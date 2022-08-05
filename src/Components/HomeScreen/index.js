@@ -94,7 +94,7 @@ const Homescreen = (props) => {
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select>
-                            <option>500 meters</option>
+                            <option>500 meterss</option>
                             <option>600 meters</option>
                             <option>700 meters</option>
                           </Form.Select>
