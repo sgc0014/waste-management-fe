@@ -1,0 +1,86 @@
+
+.dashboard-table-box {
+ margin-top: 30px;
+ background-color: #fff;
+ padding: 30px;
+ border-radius: 20px;
+}
+
+.table-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ margin-bottom: 40px;
+}
+
+.table-top-right {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+}
+
+.search-box input {
+ background-color: #f1f8fb;
+ border: none;
+ padding: 11px 11px 11px 25px;
+ font-size: 14px;
+ margin-bottom: 15px;
+}
+
+.table-top-right {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+}
+
+.dashboard-table .table tbody tr {
+ border-top: 1px dashed #82828b3d;
+}
+
+.dashboard-table .table thead tr th,
+.dashboard-table .table tbody tr td {
+ color: #82828b;
+ font-size: 14px;
+ padding: 15px 10px;
+}
+
+.dashboard-table .table thead tr th {
+ font-weight: 600;
+}
+
+.dashboard-table .table thead tr th:first-child,
+.dashboard-table .table tbody tr td:first-child {
+ padding: 15px 0;
+}
+
+.dashboard-table .table thead tr th:first-child {
+ width: 5%;
+}
+
+.dashboard-table .table thead tr th:nth-child(2) {
+ width: 25%;
+}
+
+.dashboard-table .table thead tr th:nth-child(3) {
+ width: 40%;
+}
+
+.dashboard-table .table thead tr th:nth-child(4) {
+ width: 15%;
+}
+
+.dashboard-table .table thead tr th:nth-child(5) {
+ width: 15%;
+}
+
+.dashboard-table .table thead tr {
+ padding: 15px 0;
+}
+
+select.form-select {
+ background-color: #f1f8fb;
+ border: none;
+ padding: 10px;
+ font-size: 14px;
+ margin-bottom: 15px;
+}

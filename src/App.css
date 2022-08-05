@@ -1,0 +1,311 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .show>.nav-link {
+  color: #713ce6;
+}
+
+
+/* sidebar-1 */
+.logoImage {
+  height: 65px;
+  width: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+a.logoImage {
+  margin: 0 auto;
+}
+
+nav.sidebar-nav {
+  border-right: 1px solid #f4f4f4;
+  height: 100%;
+  min-height: 100vh;
+}
+
+.logoImage img {
+  width: 38px;
+  object-fit: contain;
+}
+
+.sidebar {
+  text-align: left;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-nav.navbar-expand .navbar-nav {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+
+.navbar-nav a {
+  font-size: 18px;
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 45px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+}
+
+.navbar-nav a:hover {
+  background-color: #f1f8fb;
+}
+
+.navbar-nav a:hover svg {
+  fill: #713ce6;
+}
+
+
+/* sidebar-view */
+.sidebar-view {
+  text-align: left;
+  padding: 25px 20px;
+  box-shadow: 5px 0px 20px 0px #0000000d;
+  position: relative;
+  height: 100%;
+}
+
+.sidebar-view-page-title {
+  margin-bottom: 25px;
+}
+
+.sidebar-view-page-title h6 {
+  color: #82828b;
+  font-size: 18px;
+  margin: 0;
+}
+
+.sidebar-view-sub-menu p {
+  font-size: 12px;
+  text-transform: uppercase;
+  margin: 0;
+  color: #82828b;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+}
+
+.panel-group {
+  margin-top: 30px;
+}
+
+
+.panel-collapse {
+  max-height: 500px;
+  overflow: hidden;
+  transition: max-height .5s ease;
+}
+
+.panel-close {
+  max-height: 0;
+}
+
+
+
+/* subMenu-List */
+.subMenu-List {
+  padding-left: 13px;
+}
+
+.subMenu-List .accordion-item {
+  border: none;
+  margin-bottom: 20px;
+}
+
+.subMenu-List .accordion-header button.accordion-button {
+  padding: 0;
+  border: none;
+  color: #82828b;
+  gap: 13px;
+  font-size: 15px;
+}
+
+.subMenu-List .accordion-header button.accordion-button[aria-expanded="true"] {
+  background-color: transparent;
+  color: #713ce6;
+  border: none;
+}
+
+.subMenu-List .accordion-button:focus {
+  box-shadow: none;
+}
+
+h2.accordion-header .accordion-button:hover {
+  color: #713ce6;
+}
+
+.subMenu-List .nav {
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 16px;
+  width: 100%;
+}
+
+.subMenu-List .nav a {
+  color: #82828b;
+  position: relative;
+}
+
+.subMenu-List .nav a:after {
+  content: "";
+  position: absolute;
+  height: 6px;
+  width: 6px;
+  background-color: #82828b;
+  left: 0;
+  top: 43%;
+  border-radius: 100px;
+}
+
+.subMenu-List .nav a:hover {
+  color: #713ce6;
+}
+
+.subMenu-List .nav a:hover:after {
+  background-color: #713ce6;
+}
+
+.accordion-button::after,
+.accordion-button:not(.collapsed)::after {
+  background-size: 15px !important;
+  background-position: center;
+}
+
+
+/* dashboard-view */
+
+.dashboard-view {
+  padding: 28px 30px 30px 30px;
+  background-color: #f1f8fb;
+  height: 100%;
+  text-align: left;
+}
+
+.dashboard-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left-items {
+  display: flex;
+  align-items: end;
+  gap: 24px;
+}
+
+.header-page-location h3 {
+  color: #0f1225;
+  font-size: 22px;
+}
+
+ul.header-pagination {
+  list-style: none;
+  display: inline-flex;
+  padding: 0;
+  font-size: 14px;
+  color: #82828b;
+  gap: 3px;
+  margin-bottom: 9px;
+}
+
+ul.header-pagination li:last-child {
+  color: #0f1225;
+  font-weight: 500;
+}
+
+button.btn.view-zones-btn {
+  background-color: #e3e5eb;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: #5f6167;
+}
+
+.right-icons a {
+  width: fit-content;
+  background-color: #fff;
+  padding: 7px 13px;
+  border-radius: 5px;
+  font-size: 20px;
+}
+
+.right-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.right-icons a svg {
+  fill: #82828b;
+  transition: all 0.2s ease-in-out;
+}
+
+.right-icons a:hover svg {
+  fill: #713ce6;
+}
+
+button.add-btn {
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  margin: auto 0;
+  background-color: #82828b5c;
+  color: #82828b;
+  border: none;
+  border-radius: 100%;
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+}
+
+button.add-btn:hover {
+  background-color: #713ce6;
+}
+
+
+
+

@@ -1,0 +1,23 @@
+import React from "react";
+import { Switch, BrowserRouter, Route } from "react-router-dom";
+import Homescreen from "../Components/HomeScreen";
+import Zones from "../Pages/Zones";
+import Location from "../Pages/Location";
+import Places from "../Pages/Places";
+import Customers from "../Pages/Customers";
+import Vehicles from "../Pages/Vehicles";
+
+export default function Routes() {
+  return (
+    <div className="App">
+      <Switch>
+        <Route path="/location" component={Location} />
+        <Route path="/zones" component={Zones} />
+        <Route path="/places" component={Places} />
+        <Route path="/customers" component={Customers} />
+        <Route path="/vehicles" component={Vehicles} />
+        <Route path="/" exact component={Homescreen} />
+      </Switch>
+    </div>
+  );
+}

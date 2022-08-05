@@ -1,0 +1,236 @@
+import React, { useEffect, useState } from "react";
+
+import "../../App.css";
+
+import "bootstrap/dist/css/bootstrap.min.css";
+import {
+  Col,
+  Row,
+  Form,
+  Container,
+  Stack,
+  Button,
+  Nav,
+  Navbar,
+  NavLink,
+  Modal,
+} from "react-bootstrap";
+
+// sidebarimport { useNavigate} from 'react-router-dom'
+import logoImage from "../../../src/assets/images/logo.png";
+import { MdOutlineWork, MdDashboard } from "react-icons/md";
+import { RiBarChartLine } from "react-icons/ri";
+import { useHistory, useLocation, useNavigate } from "react-router-dom";
+
+// sidebar-view
+import Accordion from "react-bootstrap/Accordion";
+import { MdLocationOn } from "react-icons/md";
+import { TiGroup } from "react-icons/ti";
+import { AiFillCar } from "react-icons/ai";
+import { FaTruckMoving, FaCity } from "react-icons/fa";
+import { RiDeleteBin7Fill } from "react-icons/ri";
+import { IoNotificationsSharp } from "react-icons/io5";
+import { MdOutlineAdd } from "react-icons/md";
+import Homescreen from "../HomeScreen";
+// import Table from "./Components/Table";
+
+// model
+import FloatingLabel from "react-bootstrap/FloatingLabel";
+import Routes from "../../Routes";
+import Location from "../../Pages/Location";
+import Zones from "../../Pages/Zones";
+import Customers from "../../Pages/Customers";
+import Vehicles from "../../Pages/Vehicles";
+import Drivers from "../../Pages/Drivers";
+import Places from "../../Pages/Places";
+
+const SideBar = () => {
+  const history = useHistory();
+  const location = useLocation();
+  const [show, setShow] = useState(false);
+  const [path, setPath] = useState("");
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
+  useEffect(() => {
+    setPath(location?.pathname);
+  });
+  return (
+    <>
+      <Container fluid>
+        <div className="dashboard">
+          <Row>
+            <Col md={1} className="p-0">
+              <div className="sidebar">
+                <Navbar bg="" variant=" " className="sidebar-nav">
+                  <Navbar.Brand href="#home" className="logoImage">
+                    <img src={logoImage} alt="" />
+                  </Navbar.Brand>
+
+                  <Nav className="">
+                    <Nav.Link href="#home">
+                      <MdOutlineWork />
+                    </Nav.Link>
+                    <Nav.Link href="#features">
+                      <MdDashboard />{" "}
+                    </Nav.Link>
+                    <Nav.Link href="#pricing">
+                      <RiBarChartLine />{" "}
+                    </Nav.Link>
+                  </Nav>
+                </Navbar>
+              </div>
+            </Col>
+            <Col md={3} className="p-0">
+              <div className="sidebar-view">
+                <div className="sidebar-view-page-title">
+                  <h6>Configuration</h6>
+                </div>
+
+                <div className="sidebar-view-sub-menu">
+                  <p>Fleet & Customers Management</p>
+                  <div className="subMenu-List">
+                    <Accordion>
+                      <Accordion.Item eventKey="0">
+                        <Accordion.Header>
+                          <MdLocationOn />
+                          <Nav.Link onClick={() => history.push("/places")}>
+                            Places
+                          </Nav.Link>
+                        </Accordion.Header>
+                        <Accordion.Body>
+                          <Nav className="">
+                            {console.log("history", history)}
+                            <Nav.Link onClick={() => history.push("/location")}>
+                              Location
+                            </Nav.Link>
+                            <Nav.Link onClick={() => history.push("/zones")}>
+                              Zones{" "}
+                            </Nav.Link>
+                          </Nav>
+                        </Accordion.Body>
+                      </Accordion.Item>
+                      <Accordion.Item eventKey="1">
+                        <Accordion.Header>
+                          <TiGroup />
+                          <Nav.Link onClick={() => history.push("/customers")}>
+                            Customers
+                          </Nav.Link>
+                        </Accordion.Header>
+                      </Accordion.Item>
+                      <Accordion.Item eventKey="2">
+                        <Accordion.Header>
+                          <AiFillCar /> Vehicles
+                        </Accordion.Header>
+                        <Accordion.Body>
+                          <Nav className="">
+                            <Nav.Link onClick={() => history.push("/vehicles")}>
+                              Vehicles
+                            </Nav.Link>
+                            <Nav.Link onClick={() => history.push("/drivers")}>
+                              Drivers
+                            </Nav.Link>
+                          </Nav>
+                        </Accordion.Body>
+                      </Accordion.Item>
+                    </Accordion>
+                  </div>
+
+                  <p>Objects & Fields Properties</p>
+                  <div className="subMenu-List">
+                    <Accordion>
+                      <Accordion.Item eventKey="3">
+                        <Accordion.Header>
+                          <FaTruckMoving /> Trucks
+                        </Accordion.Header>
+                      </Accordion.Item>
+                      <Accordion.Item eventKey="4">
+                        <Accordion.Header>
+                          <RiDeleteBin7Fill /> Bins
+                        </Accordion.Header>
+                      </Accordion.Item>
+                      <Accordion.Item eventKey="5">
+                        <Accordion.Header>
+                          <FaCity /> Cites
+                        </Accordion.Header>
+                      </Accordion.Item>
+                    </Accordion>
+                  </div>
+                </div>
+              </div>
+            </Col>
+            {console.log("path", path, path === "/location")}
+
+            {path === "/location" && (
+              <span style={{ maxWidth: "895px" }}>
+                <Location
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </span>
+            )}
+
+            {path === "/zones" && (
+              <span style={{ maxWidth: "895px" }}>
+                <Zones
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </span>
+            )}
+
+            {path === "/customers" && (
+              <span style={{ maxWidth: "895px" }}>
+                <Customers
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </span>
+            )}
+            {path === "/vehicles" && (
+              <span style={{ maxWidth: "895px" }}>
+                <Vehicles
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </span>
+            )}
+            {path === "/places" && (
+              <span style={{ maxWidth: "895px" }}>
+                <Places
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </span>
+            )}
+            {path === "/drivers" && (
+              <span style={{ maxWidth: "895px" }}>
+                <Drivers
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </span>
+            )}
+
+            {path === "/" && (
+              <Homescreen
+                show={show}
+                handleClose={handleClose}
+                handleShow={handleShow}
+              />
+            )}
+
+            {/* <Routes/> */}
+          </Row>
+        </div>
+      </Container>
+    </>
+  );
+};
+
+export default SideBar;

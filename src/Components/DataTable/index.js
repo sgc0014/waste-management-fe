@@ -1,0 +1,130 @@
+import { Button, Col, Form, Table } from "react-bootstrap";
+import { BiSearch } from "react-icons/bi";
+import { HiFilter } from "react-icons/hi";
+import { MdOutlineAdd } from "react-icons/md";
+
+const DataTable = () => {
+  return (
+    <>
+      <Col lg={12}>
+        <div className="dashboard-table-box">
+          <div className="table-top">
+            <div className="table-top-left">
+              <Form.Group className="search-box" controlId="formBasicEmail">
+                <BiSearch />
+                <Form.Control type="search" placeholder="Search" />
+              </Form.Group>
+            </div>
+            <div className="table-top-right">
+              <Button variant="" className="btn btn-opacity">
+                <HiFilter /> Filter
+              </Button>
+              <Button variant="" className="btn btn-fill">
+                <MdOutlineAdd /> Add Zone
+              </Button>
+            </div>
+          </div>
+          <div className="dashboard-table">
+            <p>Zone Table</p>
+            <Table>
+              <thead>
+                <tr>
+                  <th>
+                    {" "}
+                    <Form.Check
+                      className="table-check-box"
+                      aria-label="option 1"
+                    />
+                  </th>
+                  <th>Name</th>
+                  <th>Description(optional)</th>
+                  <th>Added Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <Form.Check
+                      className="table-check-box"
+                      aria-label="option 1"
+                    />
+                  </td>
+                  <td>Zone A</td>
+                  <td>
+                    A description of the area can go here and of the trucks that
+                    work there…
+                  </td>
+                  <td>22 July 2021</td>
+                  <td>
+                    <Form.Select aria-label="Default select example">
+                      <option value="1">Action</option>
+                    </Form.Select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <Form.Check
+                      className="table-check-box"
+                      aria-label="option 1"
+                    />
+                  </td>
+                  <td>Zone A</td>
+                  <td>
+                    A description of the area can go here and of the trucks that
+                    work there…
+                  </td>
+                  <td>22 July 2021</td>
+                  <td>
+                    <Form.Select aria-label="Default select example">
+                      <option value="1">Action</option>
+                    </Form.Select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <Form.Check
+                      className="table-check-box"
+                      aria-label="option 1"
+                    />
+                  </td>
+                  <td>Zone A</td>
+                  <td>
+                    A description of the area can go here and of the trucks that
+                    work there…
+                  </td>
+                  <td>22 July 2021</td>
+                  <td>
+                    <Form.Select aria-label="Default select example">
+                      <option value="1">Action</option>
+                    </Form.Select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <Form.Check
+                      className="table-check-box"
+                      aria-label="option 1"
+                    />
+                  </td>
+                  <td>Zone A</td>
+                  <td>
+                    A description of the area can go here and of the trucks that
+                    work there…
+                  </td>
+                  <td>22 July 2021</td>
+                  <td>
+                    <Form.Select aria-label="Default select example">
+                      <option value="1">Action</option>
+                    </Form.Select>
+                  </td>
+                </tr>
+              </tbody>
+            </Table>
+          </div>
+        </div>
+      </Col>
+    </>
+  );
+};
+export default DataTable;
