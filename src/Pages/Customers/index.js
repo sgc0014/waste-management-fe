@@ -11,11 +11,14 @@ import {
 } from "react-bootstrap";
 
 import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { DataTable } from "../../Components";
+
+import { BiSearch } from "react-icons/bi";
+import { HiFilter } from "react-icons/hi";
+import { MdOutlineAdd } from "react-icons/md";
 
 import Header from "../../Components/Header";
 
-import "../../Css/LocationTable.css";
+import "../../Css/Customers.css";
 
 function Customers(props) {
   const { show, handleClose, handleShow } = props;
@@ -29,20 +32,37 @@ function Customers(props) {
               <Header />
             </Col>
             <Col lg={12}>
-              <Button variant="primary" onClick={handleShow}>
-                Launch demo modal
-              </Button>
               <Modal
                 className="new-wastemgmt-model"
                 show={show}
                 onHide={handleClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>New Location</Modal.Title>
+                  <Modal.Title>New Customer</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
                     <Row>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Customers Name
+                            <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control type="name" placeholder="" />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Type <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Select>
+                            <option>Default select</option>
+                          </Form.Select>
+                        </Form.Group>
+                      </Col>
+                      <p className="model-fields-title">Contact information</p>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -62,46 +82,41 @@ function Customers(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
+                            Mobile <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <FloatingLabel controlId="floatingTextarea2">
-                            <Form.Control
-                              as="textarea"
-                              placeholder="Leave a comment here"
-                              style={{ height: "150px" }}
-                            />
-                          </FloatingLabel>
+                          <Form.Control type="name" placeholder="" />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
-                        <Form.Label>
-                          Type <span className="require-star">*</span>{" "}
-                        </Form.Label>
-                        <Form.Select>
-                          <option>Default select</option>
-                        </Form.Select>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>Email </Form.Label>
+                          <Form.Control type="name" placeholder="" />
+                        </Form.Group>
+                      </Col>
+                      <p className="model-fields-title">Location information</p>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Citey <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Select>
+                            <option>Default select</option>
+                          </Form.Select>
+                        </Form.Group>
                       </Col>
                       <Col lg={6}>
-                        <Form.Label>
-                          Geofence radius{" "}
-                          <span className="require-star">*</span>{" "}
-                        </Form.Label>
-                        <Form.Select>
-                          <option>500 meters</option>
-                          <option>600 meters</option>
-                          <option>700 meters</option>
-                        </Form.Select>
-                        <Form.Text className="text-muted">
-                          <Nav.Link>Manual set Radius</Nav.Link>
-                        </Form.Text>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Zone <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Select>
+                            <option>Default select</option>
+                          </Form.Select>
+                          <Form.Text className="text-muted mx-1 d-block">
+                            <MdOutlineAdd /> Add Zone Manually
+                          </Form.Text>
+                        </Form.Group>
                       </Col>
-                      <Col lg={6}>
-                        <p className="model-text-details">
-                          The geofence radius is used to determine the location
-                          entries that are associated to this place.
-                        </p>
-                      </Col>
-                      <Col lg={12}>map</Col>
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -133,7 +148,131 @@ function Customers(props) {
           </Row>
 
           <Row className="mt-3">
-            <DataTable />
+            <Col lg={12}>
+              <div className="dashboard-table-box">
+                <div className="table-top">
+                  <div className="table-top-left">
+                    <Form.Group
+                      className="search-box"
+                      controlId="formBasicEmail"
+                    >
+                      <BiSearch />
+                      <Form.Control
+                        type="search"
+                        placeholder="Search Customers"
+                      />
+                    </Form.Group>
+                  </div>
+                  <div className="table-top-right">
+                    <Button variant="" className="btn btn-opacity">
+                      <HiFilter /> Filter
+                    </Button>
+                    <Button
+                      variant=""
+                      className="btn btn-fill"
+                      onClick={handleShow}
+                    >
+                      <MdOutlineAdd /> Add Customers
+                    </Button>
+                  </div>
+                </div>
+                <div className="dashboard-table customers-list-table">
+                  <Table>
+                    <thead>
+                      <tr>
+                        <th>
+                          {" "}
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>City</th>
+                        <th>Contact Information</th>
+                        <th>Zone</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </td>
+                        <td>Leeds</td>
+                        <td>Citys' Sub-contractor</td>
+                        <td>London</td>
+                        <td>Jhone | 23, street London +30 5678 445 454</td>
+                        <td>Zone A</td>
+                        <td>
+                          <Form.Select aria-label="Default select example">
+                            <option value="1">Action</option>
+                          </Form.Select>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </td>
+                        <td>Leeds</td>
+                        <td>Citys' Sub-contractor</td>
+                        <td>London</td>
+                        <td>Jhone | 23, street London +30 5678 445 454</td>
+                        <td>Zone A</td>
+                        <td>
+                          <Form.Select aria-label="Default select example">
+                            <option value="1">Action</option>
+                          </Form.Select>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </td>
+                        <td>Leeds</td>
+                        <td>Citys' Sub-contractor</td>
+                        <td>London</td>
+                        <td>Jhone | 23, street London +30 5678 445 454</td>
+                        <td>Zone A</td>
+                        <td>
+                          <Form.Select aria-label="Default select example">
+                            <option value="1">Action</option>
+                          </Form.Select>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </td>
+                        <td>Leeds</td>
+                        <td>Citys' Sub-contractor</td>
+                        <td>London</td>
+                        <td>Jhone | 23, street London +30 5678 445 454</td>
+                        <td>Zone A</td>
+                        <td>
+                          <Form.Select aria-label="Default select example">
+                            <option value="1">Action</option>
+                          </Form.Select>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </Table>
+                </div>
+              </div>
+            </Col>
           </Row>
         </Container>
       </div>

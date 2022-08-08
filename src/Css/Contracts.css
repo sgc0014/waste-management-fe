@@ -1,0 +1,160 @@
+
+tbody, td, tfoot, th, thead, tr{
+    border-style: inherit;
+}
+.sidebar-view.myContracts{
+    text-align: center;
+    height: 100%;
+    min-height: 100vh;
+}
+.sidebar-view.myContracts .sidebar-view-page-title{
+    margin-bottom: 20px;
+}
+.sidebar-view-page-title h6 {
+    color: #0f1225;
+    font-size: 22px;
+}
+.sidebar-view.myContracts .sidebar-view-sub-menu p {
+    text-transform: capitalize;
+    width: 80%;
+    margin: 0 auto;
+    margin-bottom: 20px;
+}
+
+
+/* alert-box */
+
+.alert-box{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #fff;
+    padding: 20px;
+}
+.alert-heading, .alert-text p {
+    font-size: 14px;
+    color: #82828b;
+}
+.alert-heading span {
+    color: #0f1225;
+}
+
+/* over-alert-box */
+
+
+/* contract-data tabs */
+.contract-data{
+    margin-top: 30px;
+    background-color: #fff;
+    padding: 30px 0;
+    border-radius: 20px;
+}
+ 
+.contract-data ul li.nav-item button {
+    font-size: 12px;
+    margin: 0 10px;
+    padding: 5px 0 18px 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #82828b;
+}
+.contract-data ul li.nav-item:first-child {
+    margin-left: 15px;
+}
+.contract-data ul li.nav-item .nav-link.active{
+    border-color: #713ce6;
+    color: #713ce6;
+}
+/* over-tabs */
+
+span.require-star {
+    color: #f11432;
+}
+/* tab-1 */
+.tab-view input {
+    background-color: #f1f8fb;
+    border: none;
+    padding: 11px;
+    font-size: 14px;
+}
+.tab-view input:focus{
+box-shadow: none;
+background-color: #f1f8fb;
+}
+.tab-content label{
+    font-size: 14px;
+}
+.contract-data ul{
+    margin-bottom: 0 !important;
+}
+ 
+.contract-data select.form-select{
+    margin-bottom: 0;
+    background-color: #f1f8fb;
+    border: none;
+    padding: 10px;
+    color: #82828b;
+    height: 43px;
+}
+span.error-msg {
+    font-size: 12px;
+    color: #f11432;
+    margin-left: 8px;
+}
+.tab-view .error-msg {
+    position: absolute;
+}
+
+.tab-bottom-btn {
+    text-align: center;
+    padding: 24px 15px 0;
+    border-top: 1px solid #82828b1f;
+}
+.map-sub-text{
+    font-size: 12px;
+    color: #82828b;
+    margin: 10px 0;
+}
+
+
+/* tab-2 */
+.tab-view .top-bar ul {
+    list-style: none;
+    padding: 20px 15px;
+    display: flex;
+    gap: 30px;
+    background-color: #e6ddfb;
+}
+
+.tab-view .top-bar ul li {
+    font-size: 13px;
+}
+.top-bar ul li a{
+    font-weight: 500;
+    color: #82828b;
+}
+.tab-view .top-bar ul li.active a{
+    color: #713ce6;
+}
+.search-box input{
+    padding: 11px 11px 11px 25px;
+}
+
+.dashboard-table.location-table .table thead tr th:nth-child(2){
+    width: 10%;
+}
+.dashboard-table.location-table .table thead tr th:nth-child(3){
+    width: 20%;
+}
+.dashboard-table.location-table .table thead tr th:nth-child(4){
+    width: 10%;
+}
+.dashboard-table.location-table .table thead tr th:nth-child(4){
+    width: 15%;
+}
+.dashboard-table.location-table .table thead tr th:nth-child(5){
+    width: 35%;
+}
+.dashboard-table.location-table .table tbody tr td:nth-child(2){
+    color: #0f1225;
+}

@@ -13,6 +13,10 @@
   }
 }
 
+.btn{
+  border-radius: 3px;
+}
+
 .App-header {
   background-color: #282c34;
   min-height: 100vh;
@@ -163,7 +167,7 @@ nav.sidebar-nav {
   border: none;
   color: #82828b;
   gap: 13px;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .subMenu-List .accordion-header button.accordion-button[aria-expanded="true"] {
@@ -289,11 +293,27 @@ button.btn.view-zones-btn {
   fill: #713ce6;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 button.add-btn {
   padding: 0;
   width: 30px;
   height: 30px;
   margin: auto 0;
+  font-size: 14px;
   background-color: #82828b5c;
   color: #82828b;
   border: none;
@@ -306,6 +326,14 @@ button.add-btn:hover {
   background-color: #713ce6;
 }
 
+
+button.btn.btn-opacity.btn {
+  background-color: #e6ddfb;
+  color: #713ce6;
+}
+button.btn.btn-opacity.btn:hover{
+  background-color: transparent;
+}
 
 
 

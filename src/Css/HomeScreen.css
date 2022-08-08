@@ -70,11 +70,12 @@
     align-items: center;
     gap: 10px;
 }
+
 .btn-null {
     background-color: transparent;
     color: #713ce6;
     border: none;
-    font-size: 16px;
+    font-size: 14px;
 }
 .btn-null:hover {
     color: #713ce6;
@@ -85,27 +86,25 @@
 .btn-outline {
     border: 1px solid #713ce6;
     padding: 8px 20px;
-    font-size: 16px;
+    font-size: 14px;
     color: #713ce6;
 }
 .btn-outline:hover {
     background-color: #713ce6;
     border: 1px solid #713ce6;
     padding: 8px 20px;
-    font-size: 16px;
     color: #fff;
 }
 .btn-fill {
     background-color: #713ce6;
     border: 1px solid #713ce6;
     padding: 8px 20px;
-    font-size: 16px;
+    font-size: 14px;
     color: #fff;
 }
 .btn-fill:hover {
     border: 1px solid #713ce6;
     padding: 8px 20px;
-    font-size: 16px;
     color: #713ce6;
 }
 
@@ -205,7 +204,7 @@ button.view-control-btn {
     color: #82828b;
     font-size: 14px;
     padding: 10px 20px;
-    min-width: 110px;
+     
 }
 button.view-control-btn:hover,
 button.view-control-btn:focus {

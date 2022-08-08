@@ -8,14 +8,17 @@ import {
   Nav,
   Modal,
   Table,
+  Badge,
 } from "react-bootstrap";
 
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
-
+import { BiSearch } from "react-icons/bi";
+import { HiFilter } from "react-icons/hi";
+import { MdOutlineAdd } from "react-icons/md";
 import Header from "../../Components/Header";
 
-import "../../Css/LocationTable.css";
+import "../../Css/Drivers.css";
 
 function Drivers(props) {
   const { show, handleClose, handleShow } = props;
@@ -29,9 +32,6 @@ function Drivers(props) {
               <Header />
             </Col>
             <Col lg={12}>
-              <Button variant="primary" onClick={handleShow}>
-                Launch demo modal
-              </Button>
               <Modal
                 className="new-wastemgmt-model"
                 show={show}
@@ -133,7 +133,128 @@ function Drivers(props) {
           </Row>
 
           <Row className="mt-3">
-            <DataTable />
+            <Col lg={12}>
+              <div className="dashboard-table-box">
+                <div className="table-top">
+                  <div className="table-top-left">
+                    <Form.Group
+                      className="search-box"
+                      controlId="formBasicEmail"
+                    >
+                      <BiSearch />
+                      <Form.Control type="search" placeholder="Search" />
+                    </Form.Group>
+                  </div>
+                  <div className="table-top-right">
+                    <Button variant="" className="btn btn-opacity">
+                      <HiFilter /> Filter
+                    </Button>
+                    <Button
+                      variant=""
+                      className="btn btn-fill"
+                      onClick={handleShow}
+                    >
+                      <MdOutlineAdd /> Add Driver
+                    </Button>
+                  </div>
+                </div>
+                <div className="dashboard-table driver-list-table">
+                  <Table>
+                    <thead>
+                      <tr>
+                        <th>
+                          {" "}
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </th>
+                        <th>Driver Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Assigned Vehicle</th>
+                        <th>Work Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </td>
+                        <td>
+                          <p className="driver-name">Scot Travis</p>
+                        </td>
+                        <td>name@email.com</td>
+                        <td>+30 65986549865</td>
+                        <td>
+                          <p className="assigned-vehicle">A7-DHHDS</p>
+                        </td>
+                        <td>
+                          <span className="work-status-badge"> off Work</span>
+                        </td>
+                        <td>
+                          <Form.Select aria-label="Default select example">
+                            <option value="1">Action</option>
+                          </Form.Select>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </td>
+                        <td>
+                          <p className="driver-name">Scot Travis</p>
+                        </td>
+                        <td>name@email.com</td>
+                        <td>+30 65986549865</td>
+                        <td>
+                          <p className="assigned-vehicle">A7-DHHDS</p>
+                        </td>
+                        <td>
+                          <span className="work-status-badge"> off Work</span>
+                        </td>
+                        <td>
+                          <Form.Select aria-label="Default select example">
+                            <option value="1">Action</option>
+                          </Form.Select>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </td>
+                        <td>
+                          <p className="driver-name">Scot Travis</p>
+                        </td>
+                        <td>name@email.com</td>
+                        <td>+30 65986549865</td>
+                        <td>
+                          <p className="assigned-vehicle">A7-DHHDS</p>
+                        </td>
+                        <td>
+                          <span className="work-status-badge"> off Work</span>
+                        </td>
+                        <td>
+                          <Form.Select aria-label="Default select example">
+                            <option value="1">Action</option>
+                          </Form.Select>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </Table>
+                </div>
+              </div>
+            </Col>
           </Row>
         </Container>
       </div>

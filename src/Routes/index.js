@@ -6,6 +6,9 @@ import Location from "../Pages/Location";
 import Places from "../Pages/Places";
 import Customers from "../Pages/Customers";
 import Vehicles from "../Pages/Vehicles";
+import Contracts from "../Pages/Contracts";
+import Bins from "../Pages/Bins";
+import Cities from "../Pages/Cities";
 
 export default function Routes() {
   return (
@@ -16,6 +19,9 @@ export default function Routes() {
         <Route path="/places" component={Places} />
         <Route path="/customers" component={Customers} />
         <Route path="/vehicles" component={Vehicles} />
+        <Route path="/contracts" component={Contracts} />
+        <Route path="/bins" component={Bins} />
+        <Route path="/cities" component={Cities} />
         <Route path="/" exact component={Homescreen} />
       </Switch>
     </div>

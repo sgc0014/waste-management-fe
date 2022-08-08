@@ -43,6 +43,9 @@ import Customers from "../../Pages/Customers";
 import Vehicles from "../../Pages/Vehicles";
 import Drivers from "../../Pages/Drivers";
 import Places from "../../Pages/Places";
+import Contracts from "../../Pages/Contracts";
+import Bins from "../../Pages/Bins";
+import Cities from "../../Pages/Cities";
 
 const SideBar = () => {
   const history = useHistory();
@@ -62,12 +65,12 @@ const SideBar = () => {
             <Col md={1} className="p-0">
               <div className="sidebar">
                 <Navbar bg="" variant=" " className="sidebar-nav">
-                  <Navbar.Brand href="#home" className="logoImage">
+                  <Navbar.Brand href="/" className="logoImage">
                     <img src={logoImage} alt="" />
                   </Navbar.Brand>
 
                   <Nav className="">
-                    <Nav.Link href="#home">
+                    <Nav.Link href="/contracts">
                       <MdOutlineWork />
                     </Nav.Link>
                     <Nav.Link href="#features">
@@ -80,143 +83,185 @@ const SideBar = () => {
                 </Navbar>
               </div>
             </Col>
-            <Col md={3} className="p-0">
-              <div className="sidebar-view">
-                <div className="sidebar-view-page-title">
-                  <h6>Configuration</h6>
-                </div>
-
-                <div className="sidebar-view-sub-menu">
-                  <p>Fleet & Customers Management</p>
-                  <div className="subMenu-List">
-                    <Accordion>
-                      <Accordion.Item eventKey="0">
-                        <Accordion.Header>
-                          <MdLocationOn />
-                          <Nav.Link onClick={() => history.push("/places")}>
-                            Places
-                          </Nav.Link>
-                        </Accordion.Header>
-                        <Accordion.Body>
-                          <Nav className="">
-                            {console.log("history", history)}
-                            <Nav.Link onClick={() => history.push("/location")}>
-                              Location
-                            </Nav.Link>
-                            <Nav.Link onClick={() => history.push("/zones")}>
-                              Zones{" "}
-                            </Nav.Link>
-                          </Nav>
-                        </Accordion.Body>
-                      </Accordion.Item>
-                      <Accordion.Item eventKey="1">
-                        <Accordion.Header>
-                          <TiGroup />
-                          <Nav.Link onClick={() => history.push("/customers")}>
-                            Customers
-                          </Nav.Link>
-                        </Accordion.Header>
-                      </Accordion.Item>
-                      <Accordion.Item eventKey="2">
-                        <Accordion.Header>
-                          <AiFillCar /> Vehicles
-                        </Accordion.Header>
-                        <Accordion.Body>
-                          <Nav className="">
-                            <Nav.Link onClick={() => history.push("/vehicles")}>
-                              Vehicles
-                            </Nav.Link>
-                            <Nav.Link onClick={() => history.push("/drivers")}>
-                              Drivers
-                            </Nav.Link>
-                          </Nav>
-                        </Accordion.Body>
-                      </Accordion.Item>
-                    </Accordion>
+            {path !== "/contracts" && (
+              <Col md={3} className="p-0">
+                <div className="sidebar-view">
+                  <div className="sidebar-view-page-title">
+                    <h6>Configuration</h6>
                   </div>
 
-                  <p>Objects & Fields Properties</p>
-                  <div className="subMenu-List">
-                    <Accordion>
-                      <Accordion.Item eventKey="3">
-                        <Accordion.Header>
-                          <FaTruckMoving /> Trucks
-                        </Accordion.Header>
-                      </Accordion.Item>
-                      <Accordion.Item eventKey="4">
-                        <Accordion.Header>
-                          <RiDeleteBin7Fill /> Bins
-                        </Accordion.Header>
-                      </Accordion.Item>
-                      <Accordion.Item eventKey="5">
-                        <Accordion.Header>
-                          <FaCity /> Cites
-                        </Accordion.Header>
-                      </Accordion.Item>
-                    </Accordion>
+                  <div className="sidebar-view-sub-menu">
+                    <p>Fleet & Customers Management </p>
+                    <div className="subMenu-List">
+                      <Accordion>
+                        <Accordion.Item eventKey="0">
+                          <Accordion.Header>
+                            <MdLocationOn />
+                            <Nav.Link onClick={() => history.push("/places")}>
+                              Places
+                            </Nav.Link>
+                          </Accordion.Header>
+                          <Accordion.Body>
+                            <Nav className="">
+                              {console.log("history", history)}
+                              <Nav.Link
+                                onClick={() => history.push("/location")}
+                              >
+                                Location
+                              </Nav.Link>
+                              <Nav.Link onClick={() => history.push("/zones")}>
+                                Zones{" "}
+                              </Nav.Link>
+                            </Nav>
+                          </Accordion.Body>
+                        </Accordion.Item>
+                        <Accordion.Item eventKey="1">
+                          <Accordion.Header>
+                            <TiGroup />
+                            <Nav.Link
+                              onClick={() => history.push("/customers")}
+                            >
+                              Customers
+                            </Nav.Link>
+                          </Accordion.Header>
+                        </Accordion.Item>
+                        <Accordion.Item eventKey="2">
+                          <Accordion.Header>
+                            <AiFillCar /> Vehicles
+                          </Accordion.Header>
+                          <Accordion.Body>
+                            <Nav className="">
+                              <Nav.Link
+                                onClick={() => history.push("/vehicles")}
+                              >
+                                Vehicles
+                              </Nav.Link>
+                              <Nav.Link
+                                onClick={() => history.push("/drivers")}
+                              >
+                                Drivers
+                              </Nav.Link>
+                            </Nav>
+                          </Accordion.Body>
+                        </Accordion.Item>
+                      </Accordion>
+                    </div>
+
+                    <p>Objects & Fields Properties</p>
+                    <div className="subMenu-List">
+                      <Accordion>
+                        <Accordion.Item eventKey="3">
+                          <Accordion.Header>
+                            <FaTruckMoving /> Trucks
+                          </Accordion.Header>
+                        </Accordion.Item>
+                        <Accordion.Item eventKey="4">
+                          <Accordion.Header>
+                            <RiDeleteBin7Fill />
+                            <Nav.Link onClick={() => history.push("/bins")}>
+                              Bins
+                            </Nav.Link>
+                          </Accordion.Header>
+                        </Accordion.Item>
+                        <Accordion.Item eventKey="5">
+                          <Accordion.Header>
+                            <FaCity />
+                            <Nav.Link onClick={() => history.push("/cities")}>
+                              Cities
+                            </Nav.Link>
+                          </Accordion.Header>
+                        </Accordion.Item>
+                      </Accordion>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Col>
+              </Col>
+            )}
             {console.log("path", path, path === "/location")}
-
             {path === "/location" && (
-              <span style={{ maxWidth: "895px" }}>
+              <Col lg={8} className="p-0">
                 <Location
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </span>
+              </Col>
             )}
-
             {path === "/zones" && (
-              <span style={{ maxWidth: "895px" }}>
+              <Col lg={8} className="p-0">
                 <Zones
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </span>
+              </Col>
+            )}
+            {path === "/contracts" && (
+              <Col lg={11} className="p-0">
+                <Contracts
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </Col>
+            )}
+
+            {path === "/bins" && (
+              <Col lg={8} className="p-0">
+                <Bins
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </Col>
+            )}
+
+            {path === "/cities" && (
+              <Col lg={8} className="p-0">
+                <Cities
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </Col>
             )}
 
             {path === "/customers" && (
-              <span style={{ maxWidth: "895px" }}>
+              <Col lg={8} className="p-0">
                 <Customers
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </span>
+              </Col>
             )}
             {path === "/vehicles" && (
-              <span style={{ maxWidth: "895px" }}>
+              <Col lg={8} className="p-0">
                 <Vehicles
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </span>
+              </Col>
             )}
             {path === "/places" && (
-              <span style={{ maxWidth: "895px" }}>
+              <Col lg={8} className="p-0">
                 <Places
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </span>
+              </Col>
             )}
             {path === "/drivers" && (
-              <span style={{ maxWidth: "895px" }}>
+              <Col lg={8} className="p-0">
                 <Drivers
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </span>
+              </Col>
             )}
-
             {path === "/" && (
               <Homescreen
                 show={show}
@@ -224,7 +269,6 @@ const SideBar = () => {
                 handleShow={handleShow}
               />
             )}
-
             {/* <Routes/> */}
           </Row>
         </div>

@@ -1,0 +1,38 @@
+.dashboard-table-box{
+    margin-top: 30px;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 20px
+  }
+.dashboard-table.customers-list-table{
+
+}
+.dashboard-table.customers-list-table .table tbody tr td:nth-child(2){
+    color: #0f1225;
+}
+.dashboard-table.customers-list-table .table thead tr th:first-child{
+    width: 5%;
+}
+.dashboard-table.customers-list-table .table thead tr th:nth-child(2){
+    width: 10%;
+}
+
+.dashboard-table.customers-list-table .table thead tr th:nth-child(3){
+    width: 20%;
+}
+
+.dashboard-table.customers-list-table .table thead tr th:nth-child(4){
+    width: 10%;
+}
+
+.dashboard-table.customers-list-table .table thead tr th:nth-child(5){
+    width: 25%;
+}
+
+.dashboard-table.customers-list-table .table thead tr th:nth-child(6){
+    width: 15%;
+}
+
+.dashboard-table.customers-list-table .table thead tr th:nth-child(7){
+    width: 15%;
+}

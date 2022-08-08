@@ -1,0 +1,205 @@
+.dashboard-table.vehicles-list-table .table thead tr th:first-child{
+    width: 5%;
+}
+.dashboard-table.vehicles-list-table .table thead tr th:nth-child(2){
+    width: 10%;
+}
+.dashboard-table.vehicles-list-table .table thead tr th:nth-child(3){
+    width: 15%;
+}
+.dashboard-table.vehicles-list-table .table thead tr th:nth-child(4){
+    width: 15%;
+}
+.dashboard-table.vehicles-list-table .table thead tr th:nth-child(5){
+    width: 15%;
+}
+.dashboard-table.vehicles-list-table .table thead tr th:nth-child(6){
+    width: 20%;
+}
+.dashboard-table.vehicles-list-table .table thead tr th:nth-child(7){
+    width: 20%;
+}
+ 
+.name-key{
+    color: #40a9e9;
+}
+.customer-detail p{
+    margin: 0;
+}
+.customer-detail p:nth-child(2) {
+    color: #cfcfcf;
+}
+.tableBadge span {
+    background-color: #40a9e921;
+    font-weight: 300;
+    padding: 5px 10px;
+}
+.tableBadge .tableBadge-one{
+    color: #40a9e9;
+    
+}
+.tableBadge-two{
+    color: #713ce6;
+}
+span.driver-name {
+    font-size: 12px;
+    border: 1px solid #82828b;
+    padding: 3px 7px;
+    border-radius: 5px !important;
+}
+
+
+/* model-css */
+
+.new-wastemgmt-model .modal-dialog {
+    min-width: 944px;
+  }
+  
+  .model-fields-title {
+    font-size: 13px;
+    color: #82828b;
+    text-transform: uppercase;
+  }
+  
+  .new-wastemgmt-model .modal-title {
+    color: #0f1225;
+    font-size: 22px;
+  }
+  
+  .new-wastemgmt-model .btn-close {
+    font-size: 14px;
+  }
+  
+  .new-wastemgmt-model .modal-header {
+    border-bottom: 1px dashed #f4f4f4;
+  }
+  
+  .new-wastemgmt-model .modal-body input {
+    background-color: #f1f8fb;
+    border: none;
+    padding: 11px;
+    font-size: 14px;
+  }
+  
+  .new-wastemgmt-model label.form-label {
+    font-size: 14px;
+  }
+  
+  .new-wastemgmt-model label.form-label span {
+    color: #f11432;
+  }
+  
+  .new-wastemgmt-model textarea {
+    resize: none;
+    background-color: #f1f8fb;
+    border: none;
+    padding: 11px;
+    font-size: 14px;
+  }
+  
+  .new-wastemgmt-model select {
+    background-color: #f1f8fb;
+    border: none;
+    padding: 11px;
+    font-size: 14px;
+  }
+  
+  .new-wastemgmt-model textarea:focus,
+  .new-wastemgmt-model select:focus,
+  .new-wastemgmt-model .modal-body input:focus {
+    box-shadow: none;
+    background-color: #f1f8fb;
+  }
+  
+  .model-text-details {
+    font-size: 12px;
+    margin: auto 0;
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+  
+  .model-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+/* model */
+.working-days-list .form-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  
+  h5.schedule-sheet-title {
+    font-size: 14px;
+    color: #82828b;
+  }
+  
+  a.working-days-split-link {
+    font-size: 14px;
+    text-decoration: underline;
+    color: #0092fa;
+  }
+  
+  .custom-input-box {
+    margin: 20px 0;
+  }
+  .form-check-input {
+  }
+  
+  .form-check-input[type=checkbox]:checked {
+      background-color: #713ce6 !important;
+  }
+  .schedule-sheet .form-control {
+    background-color: #fff !important;
+    border: 1px solid #ced4da !important;
+  }
+  .working-time-slot > div {
+    display: flex;
+    align-items: center;
+  }
+  
+  .working-time-slot > div {
+    display: flex;
+  }
+  
+  .working-time-slot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .working-time-slot label {
+    margin: 0;
+    margin-right: 10px;
+  }
+  .working-time-slot input{
+    width: 120px;
+  }
+  .save-dark{
+    background-color: #e3e5eb;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #5f6167;
+  }
+  .working-schedule-selected {
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 20px;
+  }
+  .working-schedule-selected p{
+    margin: 0;
+  }
+  .working-schedule-selected button{
+    margin-top: 10px;
+  }
+  .working-schedule-selected h6{
+    margin-bottom: 15px;
+  }
+  .working-schedule-selected p {
+    color: #82828b;
+  }
