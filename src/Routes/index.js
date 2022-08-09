@@ -9,6 +9,7 @@ import Vehicles from "../Pages/Vehicles";
 import Contracts from "../Pages/Contracts";
 import Bins from "../Pages/Bins";
 import Cities from "../Pages/Cities";
+import Login from "../Pages/Login";
 
 export default function Routes() {
   return (
@@ -22,6 +23,7 @@ export default function Routes() {
         <Route path="/contracts" component={Contracts} />
         <Route path="/bins" component={Bins} />
         <Route path="/cities" component={Cities} />
+        <Route path="/login" component={Login} />
         <Route path="/" exact component={Homescreen} />
       </Switch>
     </div>
