@@ -9,7 +9,7 @@ import {
   Modal,
   Table,
 } from "react-bootstrap";
-
+import Map from "../../Components/Map";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
 
@@ -100,7 +100,11 @@ function Location(props) {
                           entries that are associated to this place.
                         </p>
                       </Col>
-                      <Col lg={12}>map</Col>
+
+                      <Col lg={12}>
+                        {/* Embedde Map Added */}
+                        <Map />
+                      </Col>
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -153,7 +157,7 @@ function Location(props) {
                       className="btn btn-fill"
                       onClick={handleShow}
                     >
-                      <MdOutlineAdd /> Add Zone
+                      <MdOutlineAdd /> Add Location
                     </Button>
                   </div>
                 </div>
