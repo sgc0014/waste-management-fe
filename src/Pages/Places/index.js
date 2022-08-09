@@ -142,9 +142,7 @@ const Places = (props) => {
             </div>
           </Col>
         </Row>
-        <Row className="mt-3">
-          <DataTable />
-        </Row>
+        <Row className="mt-3">{/* <DataTable /> */}</Row>
       </Container>
     </div>
   );

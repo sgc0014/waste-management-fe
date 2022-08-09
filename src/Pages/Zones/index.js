@@ -11,6 +11,7 @@ import {
   NavLink,
   Modal,
 } from "react-bootstrap";
+import Map from "../../Components/Map";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -18,11 +19,24 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
 import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
-
+import { Wrapper } from "@googlemaps/react-wrapper";
 import Header from "../../Components/Header";
 
 const Zones = (props) => {
   const { show, handleClose, handleShow } = props;
+  const demo = {
+    gmap2:
+      '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d65364585.55409236!2d83.7740099433532!3d-0.6795618449940207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660046979989!5m2!1sen!2sin" width="300" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+    gmap: '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d125155.04303516205!2d77.63299624541332!3d11.400639083320366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660045610978!5m2!1sen!2sin" width="470" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+  };
+  function Iframe(props) {
+    return (
+      <div
+        dangerouslySetInnerHTML={{ __html: props.iframe ? props.iframe : "" }}
+      />
+    );
+  }
+
   return (
     <div className="dashboard-view">
       <Container fluid>
@@ -112,7 +126,16 @@ const Zones = (props) => {
                   Delete
                 </Button>
               </div>
-              <div>map</div>
+
+              <div className="mt-3">
+                {/* map */}
+                <Iframe iframe={demo["gmap"]} allow="autoplay" />
+
+                {/* <Map /> */}
+                <Wrapper
+                  apiKey={"AIzaSyClMBJz5d2q0Dr2vqHduZDI1R6p9TTZgtA"}
+                ></Wrapper>
+              </div>
             </div>
           </Col>
         </Row>

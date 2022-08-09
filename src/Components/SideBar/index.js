@@ -18,6 +18,10 @@ import {
 
 // sidebarimport { useNavigate} from 'react-router-dom'
 import logoImage from "../../../src/assets/images/logo.png";
+import listicon1 from "../../../src/assets/images/fin006.svg";
+import listicon2 from "../../../src/assets/images/gen025.svg";
+import listicon3 from "../../../src/assets/images/gen032.svg";
+
 import { MdOutlineWork, MdDashboard } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
 import { useHistory, useLocation, useNavigate } from "react-router-dom";
@@ -68,16 +72,18 @@ const SideBar = () => {
                   <Navbar.Brand href="/" className="logoImage">
                     <img src={logoImage} alt="" />
                   </Navbar.Brand>
-
                   <Nav className="">
                     <Nav.Link href="/contracts">
-                      <MdOutlineWork />
+                      <img src={listicon1} alt="" />
+                      {/* <MdOutlineWork /> */}
                     </Nav.Link>
                     <Nav.Link href="#features">
-                      <MdDashboard />{" "}
+                      <img src={listicon2} alt="" />
+                      {/* <MdDashboard />{" "} */}
                     </Nav.Link>
                     <Nav.Link href="#pricing">
-                      <RiBarChartLine />{" "}
+                      <img src={listicon3} alt="" />
+                      {/* <RiBarChartLine />{" "} */}
                     </Nav.Link>
                   </Nav>
                 </Navbar>
@@ -127,7 +133,7 @@ const SideBar = () => {
                         </Accordion.Item>
                         <Accordion.Item eventKey="2">
                           <Accordion.Header>
-                            <AiFillCar /> Vehicles
+                            <AiFillCar /> Fleet
                           </Accordion.Header>
                           <Accordion.Body>
                             <Nav className="">
