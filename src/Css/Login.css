@@ -1,0 +1,47 @@
+
+form#loginform {
+    text-align: left;
+}
+
+form#loginform input {
+    background-color: #f1f8fb;
+    border: none;
+    padding: 11px;
+    font-size: 14px;
+}
+.login-check-box{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.login-check-box label{
+    margin-bottom: 0;
+}
+.btn-login{
+    border-radius: 3px;
+}
+form#loginform .login-check-box input {
+    padding: inherit;
+}
+.page-title {
+    font-size: 24px;
+    margin: 20px 0;
+}
+.forgot-password a{
+    font-size: 14px;
+    text-decoration: underline;
+    color: #713ce6;
+}
+
+.forgot-password p {
+    display: flex;
+    font-size: 14px;
+    gap: 5px;
+}
+
+
+
+/* signup-page */
+.signup-page{
+    text-align: left;
+}
