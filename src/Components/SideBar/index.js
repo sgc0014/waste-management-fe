@@ -43,6 +43,7 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Routes from "../../Routes";
 import Location from "../../Pages/Location";
 import Zones from "../../Pages/Zones";
+import AddZone from "../../Pages/Zones/create";
 import Customers from "../../Pages/Customers";
 import Vehicles from "../../Pages/Vehicles";
 import Drivers from "../../Pages/Drivers";
@@ -99,23 +100,38 @@ const SideBar = () => {
                   <div className="sidebar-view-sub-menu">
                     <p>Fleet & Customers Management </p>
                     <div className="subMenu-List">
-                      <Accordion>
+                      <Accordion defaultActiveKey="0">
                         <Accordion.Item eventKey="0">
                           <Accordion.Header>
                             <MdLocationOn />
-                            <Nav.Link onClick={() => history.push("/places")}>
+                            <Nav.Link
+                              className={
+                                path === "/location" ||
+                                path === "/zones" ||
+                                path === "/zones/add"
+                                  ? "active"
+                                  : ""
+                              }
+                            >
                               Places
                             </Nav.Link>
                           </Accordion.Header>
                           <Accordion.Body>
                             <Nav className="">
-                              {console.log("history", history)}
                               <Nav.Link
                                 onClick={() => history.push("/location")}
+                                className={path === "/location" ? "active" : ""}
                               >
                                 Location
                               </Nav.Link>
-                              <Nav.Link onClick={() => history.push("/zones")}>
+                              <Nav.Link
+                                onClick={() => history.push("/zones")}
+                                className={
+                                  path === "/zones" || path === "/zones/add"
+                                    ? "active"
+                                    : ""
+                                }
+                              >
                                 Zones{" "}
                               </Nav.Link>
                             </Nav>
@@ -183,7 +199,6 @@ const SideBar = () => {
                 </div>
               </Col>
             )}
-            {console.log("path", path, path === "/location")}
             {path === "/location" && (
               <Col lg={8} className="p-0">
                 <Location
@@ -196,6 +211,15 @@ const SideBar = () => {
             {path === "/zones" && (
               <Col lg={8} className="p-0">
                 <Zones
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </Col>
+            )}
+            {path === "/zones/add" && (
+              <Col lg={8} className="p-0">
+                <AddZone
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}

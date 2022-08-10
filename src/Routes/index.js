@@ -9,6 +9,7 @@ import Vehicles from "../Pages/Vehicles";
 import Contracts from "../Pages/Contracts";
 import Bins from "../Pages/Bins";
 import Cities from "../Pages/Cities";
+import AddZone from "../Pages/Zones/create";
 
 export default function Routes() {
   return (
@@ -16,6 +17,7 @@ export default function Routes() {
       <Switch>
         <Route path="/location" component={Location} />
         <Route path="/zones" component={Zones} />
+        <Route path="/zones/add" component={AddZone} />
         <Route path="/places" component={Places} />
         <Route path="/customers" component={Customers} />
         <Route path="/vehicles" component={Vehicles} />

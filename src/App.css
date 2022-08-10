@@ -211,6 +211,18 @@ h2.accordion-header .accordion-button:hover {
   color: #713ce6;
 }
 
+.subMenu-List .nav a:hover {
+  color: #713ce6;
+}
+
+.subMenu-List .nav a.active {
+  color: #713ce6;
+}
+
+.subMenu-List .nav .active::after {
+  background-color: #713ce6;
+}
+
 .subMenu-List .nav a:hover:after {
   background-color: #713ce6;
 }

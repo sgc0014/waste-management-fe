@@ -1,17 +1,5 @@
 import React from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Stack,
-  Button,
-  Nav,
-  Navbar,
-  NavLink,
-  Modal,
-} from "react-bootstrap";
-import Map from "../../Components/Map";
+import { Col, Row, Form, Container, Button, Table, Nav } from "react-bootstrap";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -19,24 +7,13 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
 import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
-import { Wrapper } from "@googlemaps/react-wrapper";
+
 import Header from "../../Components/Header";
+import { DataTable } from "../../Components";
 
 const Zones = (props) => {
   const { show, handleClose, handleShow } = props;
-  const demo = {
-    gmap2:
-      '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d65364585.55409236!2d83.7740099433532!3d-0.6795618449940207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660046979989!5m2!1sen!2sin" width="300" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
-    gmap: '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d125155.04303516205!2d77.63299624541332!3d11.400639083320366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660045610978!5m2!1sen!2sin" width="470" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
-  };
-  function Iframe(props) {
-    return (
-      <div
-        dangerouslySetInnerHTML={{ __html: props.iframe ? props.iframe : "" }}
-      />
-    );
-  }
-
+  console.log("Places");
   return (
     <div className="dashboard-view">
       <Container fluid>
@@ -44,101 +21,130 @@ const Zones = (props) => {
           <Col lg={12}>
             <Header />
           </Col>
-        </Row>
-        <Row className="mt-3">
-          <Col lg={4}>
-            <div className="zone-list-wrp">
-              <Form.Group className="search-box" controlId="">
-                <BiSearch />
-                <Form.Control type="search" placeholder="Search" />
-              </Form.Group>
-              <Button className="zone-btn"> Add Zone +</Button>
-              <ul className="zone-list-data">
-                <li>
-                  <div className="left-items">
-                    <Form.Check aria-label="option 1" />
-                    <p>Zone A</p>
-                  </div>
-                  <div className="right-items">
-                    <Nav.Link>
-                      <AiOutlineSetting />
-                    </Nav.Link>
-                    <Nav.Link>
-                      <RiDeleteBin6Line />
-                    </Nav.Link>
-                  </div>
-                </li>
-                <li>
-                  <div className="left-items">
-                    <Form.Check aria-label="option 1" />
-                    <p>Zone A</p>
-                  </div>
-                  <div className="right-items">
-                    <Nav.Link>
-                      <AiOutlineSetting />
-                    </Nav.Link>
-                    <Nav.Link>
-                      <RiDeleteBin6Line />
-                    </Nav.Link>
-                  </div>
-                </li>
-                <li>
-                  <div className="left-items">
-                    <Form.Check aria-label="option 1" />
-                    <p>Zone A</p>
-                  </div>
-                  <div className="right-items">
-                    <Nav.Link>
-                      <AiOutlineSetting />
-                    </Nav.Link>
-                    <Nav.Link>
-                      <RiDeleteBin6Line />
-                    </Nav.Link>
-                  </div>
-                </li>
-                <li>
-                  <div className="left-items">
-                    <Form.Check aria-label="option 1" />
-                    <p>Zone A</p>
-                  </div>
-                  <div className="right-items">
-                    <Nav.Link>
-                      <AiOutlineSetting />
-                    </Nav.Link>
-                    <Nav.Link>
-                      <RiDeleteBin6Line />
-                    </Nav.Link>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </Col>
-          <Col lg={8}>
-            <div className="zone-map">
-              <div className="zone-map-top">
-                <Button type="button" className="view-zones-btn btn">
-                  Zones A
-                </Button>
-                <Button type="button" className="view-control-btn btn">
-                  Edit
-                </Button>
-                <Button type="button" className="view-control-btn btn">
-                  Delete
-                </Button>
+          <Col lg={12}>
+            <div className="dashboard-table-box">
+              <div className="table-top">
+                <div className="table-top-left">
+                  <Form.Group className="search-box" controlId="formBasicEmail">
+                    <BiSearch />
+                    <Form.Control type="search" placeholder="Search" />
+                  </Form.Group>
+                </div>
+                <div className="table-top-right">
+                  <Button variant="" className="btn btn-opacity">
+                    {" "}
+                    {/* <HiFilter /> Filter */} Filter
+                  </Button>
+                  <Nav.Link href="/zones/add">
+                    <Button variant="" className="btn btn-fill">
+                      <MdOutlineAdd /> Add Zone
+                    </Button>
+                  </Nav.Link>
+                </div>
               </div>
 
-              <div className="mt-3">
-                {/* map */}
-                <Iframe iframe={demo["gmap"]} allow="autoplay" />
-
-                {/* <Map /> */}
-                <Wrapper
-                  apiKey={"AIzaSyClMBJz5d2q0Dr2vqHduZDI1R6p9TTZgtA"}
-                ></Wrapper>
+              <div className="dashboard-table">
+                <p>Zone Table</p>
+                <Table>
+                  <thead>
+                    <tr>
+                      <th>
+                        {" "}
+                        <Form.Check
+                          className="table-check-box"
+                          aria-label="option 1"
+                        />
+                      </th>
+                      <th>Name</th>
+                      <th>Description(optional)</th>
+                      <th>Added Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <Form.Check
+                          className="table-check-box"
+                          aria-label="option 1"
+                        />
+                      </td>
+                      <td>Zone A</td>
+                      <td>
+                        A description of the area can go here and of the trucks
+                        that work there…
+                      </td>
+                      <td>22 July 2021</td>
+                      <td>
+                        <Form.Select aria-label="Default select example">
+                          <option value="1">Action</option>
+                        </Form.Select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <Form.Check
+                          className="table-check-box"
+                          aria-label="option 1"
+                        />
+                      </td>
+                      <td>Zone A</td>
+                      <td>
+                        A description of the area can go here and of the trucks
+                        that work there…
+                      </td>
+                      <td>22 July 2021</td>
+                      <td>
+                        <Form.Select aria-label="Default select example">
+                          <option value="1">Action</option>
+                        </Form.Select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <Form.Check
+                          className="table-check-box"
+                          aria-label="option 1"
+                        />
+                      </td>
+                      <td>Zone A</td>
+                      <td>
+                        A description of the area can go here and of the trucks
+                        that work there…
+                      </td>
+                      <td>22 July 2021</td>
+                      <td>
+                        <Form.Select aria-label="Default select example">
+                          <option value="1">Action</option>
+                        </Form.Select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <Form.Check
+                          className="table-check-box"
+                          aria-label="option 1"
+                        />
+                      </td>
+                      <td>Zone A</td>
+                      <td>
+                        A description of the area can go here and of the trucks
+                        that work there…
+                      </td>
+                      <td>22 July 2021</td>
+                      <td>
+                        <Form.Select aria-label="Default select example">
+                          <option value="1">Action</option>
+                        </Form.Select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </Table>
               </div>
             </div>
           </Col>
         </Row>
+        <Row className="mt-3">{/* <DataTable /> */}</Row>
       </Container>
     </div>
   );

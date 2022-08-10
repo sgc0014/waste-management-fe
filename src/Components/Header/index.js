@@ -7,9 +7,11 @@ import { RiBarChartLine } from "react-icons/ri";
 
 const Header = () => {
   let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
-
   let placesType =
     searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
+  if (window.location.pathname === "/zones/add") {
+    placesType = "zones";
+  }
 
   return (
     <>
@@ -35,7 +37,9 @@ const Header = () => {
             </ul>
           </div>
           <div className="view-zones">
-            <Button className="btn view-zones-btn">View {placesType}</Button>
+            <Nav.Link href="/location">
+              <Button className="btn view-zones-btn">View Location</Button>
+            </Nav.Link>{" "}
           </div>
         </div>
         <div className="header-right-items">

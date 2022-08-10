@@ -1,5 +1,11 @@
 import { useMemo } from "react";
-import { GoogleMap, useLoadScript, Marker } from "@react-google-maps/api";
+import {
+  GoogleMap,
+  useLoadScript,
+  Marker,
+  Polygon,
+  LoadScript,
+} from "@react-google-maps/api";
 import React, { useEffect, useRef, ReactElement } from "react";
 
 const Map = (props) => {

@@ -9,7 +9,7 @@ import {
   Modal,
   Table,
 } from "react-bootstrap";
-import Map from "../../Components/Map";
+import LocationMap from "../../Components/Map/LocationMap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
 
@@ -18,6 +18,7 @@ import { BiSearch } from "react-icons/bi";
 import { MdOutlineAdd } from "react-icons/md";
 import { HiFilter } from "react-icons/hi";
 import "../../Css/LocationTable.css";
+import "../../map.ts";
 
 function Location(props) {
   const { show, handleClose, handleShow } = props;
@@ -103,7 +104,7 @@ function Location(props) {
 
                       <Col lg={12}>
                         {/* Embedde Map Added */}
-                        <Map />
+                        <LocationMap />
                       </Col>
                     </Row>
                   </Form>
