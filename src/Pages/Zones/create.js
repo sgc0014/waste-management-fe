@@ -133,7 +133,7 @@ const AddZone = (props) => {
                 {/* <div id="map"></div> */}
                 {/* {console.log("gmap data ==> ", demo["gmap"])} */}
 
-                <DisplayMapFC />
+                {/* <DisplayMapFC /> */}
 
                 <Iframe iframe={demo["gmap"]} allow="autoplay" />
                 {/* <Map /> */}

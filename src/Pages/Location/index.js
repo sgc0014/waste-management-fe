@@ -108,7 +108,8 @@ function Location(props) {
                         {/* Here  Map Component */}
                         {/* <LocationSearch /> */}
                         <LocationHereMap />
-                        {/* <LocationMap /> */}
+                        Google Map
+                        <LocationMap />
                         {/* <DisplayMapFC /> */}
                       </Col>
                     </Row>
