@@ -10,9 +10,11 @@ import {
   Table,
 } from "react-bootstrap";
 import LocationMap from "../../Components/Map/LocationMap";
+
+import LocationHereMap from "../../Components/Map/LocationHereMap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
-
+import { DisplayMapFC } from "../../Components/Map/DisplayMapFC";
 import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { MdOutlineAdd } from "react-icons/md";
@@ -103,8 +105,11 @@ function Location(props) {
                       </Col>
 
                       <Col lg={12}>
-                        {/* Embedde Map Added */}
-                        <LocationMap />
+                        {/* Here  Map Component */}
+                        {/* <LocationSearch /> */}
+                        <LocationHereMap />
+                        {/* <LocationMap /> */}
+                        {/* <DisplayMapFC /> */}
                       </Col>
                     </Row>
                   </Form>

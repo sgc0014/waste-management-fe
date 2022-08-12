@@ -75,7 +75,7 @@ const Map = (props) => {
     <>
       <LoadScript
         id="script-loader"
-        googleMapsApiKey="AIzaSyClMBJz5d2q0Dr2vqHduZDI1R6p9TTZgtA"
+        googleMapsApiKey="Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"
         language="en"
         region="us"
       >
