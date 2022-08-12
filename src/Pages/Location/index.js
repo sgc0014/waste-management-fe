@@ -10,10 +10,12 @@ import {
   Table,
   Pagination,
 } from "react-bootstrap";
-import LocationMap from "../../Components/Map/LocationMap";
+import AddressGoogleMap from "../../Components/Map/AddressGoogleMap";
+
+import LocationHereMap from "../../Components/Map/LocationHereMap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
-
+import { DisplayMapFC } from "../../Components/Map/DisplayMapFC";
 import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { MdOutlineAdd } from "react-icons/md";
@@ -21,7 +23,6 @@ import { HiFilter } from "react-icons/hi";
 import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import "../../Css/LocationTable.css";
-import "../../map.ts";
 
 function Location(props) {
   const { show, handleClose, handleShow } = props;
@@ -93,10 +94,10 @@ function Location(props) {
                       </Col>
 
 
-                      <Col lg={12}>
-                        {/* Embedde Map Added */}
+                      {/* <Col lg={12}>
+                        
                         <LocationMap />
-                      </Col>
+                      </Col> */}
                       <Col lg={6} className="my-3">
                         <Form.Label>
                           Geofence radius{" "}
@@ -115,6 +116,20 @@ function Location(props) {
                           entries that are associated to this place.
                         </p>
                       </Col>
+
+
+
+                      <Col lg={12}>
+                        {/* Here  Map Component */}
+                        {/* <LocationSearch /> */}
+                        <div className="map-control"s>
+                        <LocationHereMap  />
+                        Google Map
+                        <AddressGoogleMap />
+                        </div>
+                        {/* <DisplayMapFC /> */}
+                      </Col>
+
                     </Row>
                   </Form>
                 </Modal.Body>

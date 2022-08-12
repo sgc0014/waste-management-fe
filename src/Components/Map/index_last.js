@@ -27,13 +27,11 @@ const Map = (props) => {
   //       />
   //     );
   //   }
-
   const [path, setPath] = useState([
     { lat: 52.52549080781086, lng: 13.398118538856465 },
     { lat: 52.48578559055679, lng: 13.36653284549709 },
     { lat: 52.48871246221608, lng: 13.44618372440334 },
   ]);
-
   // Define refs for Polygon instance and listeners
   const polygonRef = useRef(null);
   const listenersRef = useRef([]);
@@ -75,7 +73,7 @@ const Map = (props) => {
     <>
       <LoadScript
         id="script-loader"
-        googleMapsApiKey="AIzaSyClMBJz5d2q0Dr2vqHduZDI1R6p9TTZgtA"
+        googleMapsApiKey="Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"
         language="en"
         region="us"
       >

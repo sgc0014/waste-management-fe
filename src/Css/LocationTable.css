@@ -196,3 +196,9 @@ ul.pagination li a {
 iframe{
     width: 100%;
 }
+ 
+.autocomplete-div input {
+    width: -webkit-fill-available;
+    padding: 22px;
+    height: 310px;
+}
