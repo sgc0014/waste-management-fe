@@ -138,6 +138,8 @@ span.error-msg {
 }
 .search-box input{
     padding: 11px 11px 11px 25px;
+    width: 250px;
+    height: 44px;
 }
 
 .dashboard-table.location-table .table thead tr th:nth-child(2){

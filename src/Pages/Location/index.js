@@ -8,6 +8,7 @@ import {
   Nav,
   Modal,
   Table,
+  Pagination,
 } from "react-bootstrap";
 import LocationMap from "../../Components/Map/LocationMap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
@@ -17,6 +18,8 @@ import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { MdOutlineAdd } from "react-icons/md";
 import { HiFilter } from "react-icons/hi";
+import addIcon from "../../assets/images/add-icon.svg";
+import addIconColor from "../../assets/images/add-iconColor.svg";
 import "../../Css/LocationTable.css";
 import "../../map.ts";
 
@@ -148,22 +151,35 @@ function Location(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
+                    <Button variant="" className="btn btn-filter ms-2">
+                      <HiFilter /> Filter
+                    </Button>
                   </div>
                   <div className="table-top-right">
-                    <Button variant="" className="btn btn-opacity">
-                      <HiFilter /> Filter
+                    <Button
+                      variant=""
+                      className="btn btn-opacity"
+                      onClick={handleShow}
+                    >
+                      <img src={addIconColor} alt="" /> Add Group Type
+                    </Button>
+                    <Button
+                      variant=""
+                      className="btn btn-opacity"
+                      onClick={handleShow}
+                    >
+                      <img src={addIconColor} alt="" /> Add Type
                     </Button>
                     <Button
                       variant=""
                       className="btn btn-fill"
                       onClick={handleShow}
                     >
-                      <MdOutlineAdd /> Add Location
+                      <img src={addIcon} alt="" /> Add Location
                     </Button>
                   </div>
                 </div>
                 <div className="dashboard-table">
-                  <p>Zone Table</p>
                   <Table>
                     <thead>
                       <tr>
@@ -174,10 +190,13 @@ function Location(props) {
                             aria-label="option 1"
                           />
                         </th>
-                        <th>Name</th>
-                        <th>Description(optional)</th>
-                        <th>Added Date</th>
-                        <th>Action</th>
+                        <th>location Name</th>
+                        <th>TYPE</th>
+                        <th>ADDRESS</th>
+                        <th>customer(s)</th>
+                        <th>DESCRIPTION (OPTIONAL)</th>
+                        <th>CREATED BY</th>
+                        <th>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -188,31 +207,23 @@ function Location(props) {
                             aria-label="option 1"
                           />
                         </td>
-                        <td>Zone A</td>
+                        <td>Location 1</td>
                         <td>
-                          A description of the area can go here and of the
-                          trucks that work there…
+                          Depot
                         </td>
-                        <td>22 July 2021</td>
                         <td>
-                          <Form.Select aria-label="Default select example">
-                            <option value="1">Action</option>
-                          </Form.Select>
+                          Adress name 23
+                          Suburb City
                         </td>
-                      </tr>
-                      <tr>
                         <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          />
+                          <span className="customer-list">Customer 1</span>
                         </td>
-                        <td>Zone A</td>
                         <td>
-                          A description of the area can go here and of the
-                          trucks that work there…
+                          <p>Please add here your description of the place </p>
                         </td>
-                        <td>22 July 2021</td>
+                        <td>
+                          Supervisor
+                        </td>
                         <td>
                           <Form.Select aria-label="Default select example">
                             <option value="1">Action</option>
@@ -226,31 +237,23 @@ function Location(props) {
                             aria-label="option 1"
                           />
                         </td>
-                        <td>Zone A</td>
+                        <td>Location 1</td>
                         <td>
-                          A description of the area can go here and of the
-                          trucks that work there…
+                          Depot
                         </td>
-                        <td>22 July 2021</td>
                         <td>
-                          <Form.Select aria-label="Default select example">
-                            <option value="1">Action</option>
-                          </Form.Select>
+                          Adress name 23
+                          Suburb City
                         </td>
-                      </tr>
-                      <tr>
                         <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          />
+                          <span className="customer-list">Customer 1</span>
                         </td>
-                        <td>Zone A</td>
                         <td>
-                          A description of the area can go here and of the
-                          trucks that work there…
+                          <p>Please add here your description of the place </p>
                         </td>
-                        <td>22 July 2021</td>
+                        <td>
+                          Supervisor
+                        </td>
                         <td>
                           <Form.Select aria-label="Default select example">
                             <option value="1">Action</option>
@@ -259,6 +262,32 @@ function Location(props) {
                       </tr>
                     </tbody>
                   </Table>
+                  <Row>
+                    <Col lg={12}>
+                    <Pagination>
+                     <Pagination.Item>Previous</Pagination.Item>
+                     <Pagination.Item>{1}</Pagination.Item>
+                     <Pagination.Item active>{2}</Pagination.Item>
+                     <Pagination.Item>{3}</Pagination.Item>
+                     <Pagination.Item>Next</Pagination.Item>
+                   </Pagination>
+                    </Col>
+                  </Row>
+                </div>
+
+              </div>
+            </Col>
+          </Row>
+          <Row>
+            <Col lg={12}>
+              <div className="footer">
+                <div className="footer-left">
+                  <p>Created by <a href="">Projaix</a> </p>
+                </div>
+                <div className="footer-right">
+                  <Nav.Link>About</Nav.Link>
+                  <Nav.Link>Support</Nav.Link>
+                  <Nav.Link>Purchase</Nav.Link>
                 </div>
               </div>
             </Col>

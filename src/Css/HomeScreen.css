@@ -96,17 +96,19 @@
     color: #fff;
 }
 .btn-fill {
-    background-color: #713ce6;
-    border: 1px solid #713ce6;
-    padding: 8px 20px;
+    width: 168px;
+    height: 44px;
+    background: #7239EA;
+    font-weight: 400;
     font-size: 14px;
-    color: #fff;
+    line-height: 21px;
+    text-align: center;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
-.btn-fill:hover {
-    border: 1px solid #713ce6;
-    padding: 8px 20px;
-    color: #713ce6;
-}
+ 
 
 /* zone-list-wrp */
 

@@ -21,6 +21,12 @@ import logoImage from "../../../src/assets/images/logo.png";
 import listicon1 from "../../../src/assets/images/fin006.svg";
 import listicon2 from "../../../src/assets/images/gen025.svg";
 import listicon3 from "../../../src/assets/images/gen032.svg";
+import listicon4 from "../../../src/assets/images/user-shield.svg";
+import listicon5 from "../../../src/assets/images/location.svg";
+import listicon6 from "../../../src/assets/images/groups.svg";
+import listicon7 from "../../../src/assets/images/car.svg";
+import listicon8 from "../../../src/assets/images/objects.svg";
+import listicon9 from "../../../src/assets/images/cities.svg";
 
 import { MdOutlineWork, MdDashboard } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -76,15 +82,19 @@ const SideBar = () => {
                   </Navbar.Brand>
                   <Nav className="">
                     <Nav.Link href="/contracts">
-                      <img src={listicon1} alt="" />
+                      <img src={listicon2} alt="" />
                       {/* <MdOutlineWork /> */}
                     </Nav.Link>
                     <Nav.Link href="#features">
-                      <img src={listicon2} alt="" />
+                      <img src={listicon1} alt="" />
                       {/* <MdDashboard />{" "} */}
                     </Nav.Link>
                     <Nav.Link href="#pricing">
                       <img src={listicon3} alt="" />
+                      {/* <RiBarChartLine />{" "} */}
+                    </Nav.Link>
+                    <Nav.Link href="#pricing">
+                      <img src={listicon4} alt="" />
                       {/* <RiBarChartLine />{" "} */}
                     </Nav.Link>
                   </Nav>
@@ -104,7 +114,8 @@ const SideBar = () => {
                       <Accordion defaultActiveKey="0">
                         <Accordion.Item eventKey="0">
                           <Accordion.Header>
-                            <MdLocationOn />
+                            {/* <MdLocationOn /> */}
+                            <img src={listicon5} alt=""/> 
                             <Nav.Link
                               className={
                                 path === "/location" ||
@@ -125,6 +136,14 @@ const SideBar = () => {
                               >
                                 Location
                               </Nav.Link>
+
+                              <Nav.Link>
+                                Location Types
+                              </Nav.Link>
+
+                              <Nav.Link >
+                                Location Type Groups
+                              </Nav.Link>
                               <Nav.Link
                                 onClick={() => history.push("/zones")}
                                 className={
@@ -135,12 +154,17 @@ const SideBar = () => {
                               >
                                 Zones{" "}
                               </Nav.Link>
+                            
+                              <Nav.Link >
+                                Zone Types
+                              </Nav.Link>
                             </Nav>
                           </Accordion.Body>
                         </Accordion.Item>
                         <Accordion.Item eventKey="1">
                           <Accordion.Header>
-                            <TiGroup />
+                            {/* <TiGroup /> */}
+                            <img src={listicon6} alt=""/>
                             <Nav.Link
                               onClick={() => history.push("/customers")}
                             >
@@ -150,7 +174,8 @@ const SideBar = () => {
                         </Accordion.Item>
                         <Accordion.Item eventKey="2">
                           <Accordion.Header>
-                            <AiFillCar /> Fleet
+                            <img src={listicon7} alt=""/> 
+                             Fleet
                           </Accordion.Header>
                           <Accordion.Body>
                             <Nav className="">
@@ -175,7 +200,7 @@ const SideBar = () => {
                       <Accordion>
                         <Accordion.Item eventKey="3">
                           <Accordion.Header>
-                            <FaTruckMoving /> Trucks
+                            <img src={listicon8} alt=""/> Objects
                           </Accordion.Header>
                         </Accordion.Item>
                         <Accordion.Item eventKey="4">
@@ -188,8 +213,9 @@ const SideBar = () => {
                         </Accordion.Item>
                         <Accordion.Item eventKey="5">
                           <Accordion.Header>
-                            <FaCity />
+                          <img src={listicon9} alt=""/>
                             <Nav.Link onClick={() => history.push("/cities")}>
+
                               Cities
                             </Nav.Link>
                           </Accordion.Header>

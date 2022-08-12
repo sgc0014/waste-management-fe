@@ -52,7 +52,7 @@ function Contracts(props) {
                 </p>
 
                 <Button className="btn btn-fill btn" variant="">
-                  + Add New Contract
+                  <span>+</span> <span>Add New Contract</span>
                 </Button>
               </div>
               {/* <br />
@@ -369,6 +369,12 @@ function Contracts(props) {
                                       className="btn btn-opacity"
                                     >
                                       <HiFilter /> Filter
+                                    </Button>
+                                    <Button variant="" className="btn btn-opacity">
+                                      <MdOutlineAdd /> Add Group Type
+                                    </Button>
+                                    <Button variant="" className="btn btn-opacity">
+                                      <MdOutlineAdd /> Add Type
                                     </Button>
                                     <Button variant="" className="btn btn-fill">
                                       <MdOutlineAdd /> Add Location

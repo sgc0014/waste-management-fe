@@ -4,6 +4,7 @@ import { Button, Nav } from "react-bootstrap";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
+import infoIcon from "../../assets/images/info.svg"
 
 const Header = () => {
   let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
@@ -18,7 +19,7 @@ const Header = () => {
       <div className="dashboard-top-header">
         <div className="header-left-items">
           <div className="header-page-location">
-            <h3>{placesType} List</h3>
+            <h3>{placesType} List <img className="info-icon" src={infoIcon} alt="" /></h3> 
             <ul className="header-pagination">
               <li>
                 {" "}
@@ -39,6 +40,7 @@ const Header = () => {
           <div className="view-zones">
             <Nav.Link href="/location">
               <Button className="btn view-zones-btn">View Location</Button>
+              <Button className="btn view-zones-btn ms-3">View  Location Groups</Button>
             </Nav.Link>{" "}
           </div>
         </div>
