@@ -15,7 +15,7 @@ class AddressGoogleMap extends Component {
     mapApi: null,
     geoCoder: null,
     places: [],
-    center: [],
+    center: [41, -71],
     zoom: 9,
     address: "",
     draggable: true,
