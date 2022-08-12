@@ -104,7 +104,7 @@ a.nav-link {
   font-weight: 400;
   font-size: 15px;
   line-height: 22px;
-  color: #7239EA;
+  
 }
 .accordion-body {
   padding: 8px 14px 9px 14px;
@@ -303,6 +303,7 @@ h2.accordion-header .accordion-button:hover {
 ul.header-pagination {
   list-style: none;
   display: inline-flex;
+  flex-wrap: wrap;
   padding: 0;
   font-size: 14px;
   color: #82828b;
@@ -415,5 +416,6 @@ button.btn.btn-opacity.btn img {
   width: 20px;
 }
 
-
-
+.accordion-button:not(.collapsed){
+  box-shadow: inherit !important;
+}

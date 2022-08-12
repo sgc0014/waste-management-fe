@@ -41,7 +41,7 @@ function Location(props) {
                 onHide={handleClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>New Location</Modal.Title>
+                  <Modal.Title>Add First Location</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
@@ -51,18 +51,26 @@ function Location(props) {
                           <Form.Label>
                             Name <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control type="name" placeholder="Name Here" />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
+                        <Form.Group className=" " controlId="">
                           <Form.Label>
-                            Address <span className="require-star">*</span>{" "}
+                            Location Type <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Select aria-label="Default select example">
+                            <option>Select Type</option>
+                            <option value="1">One</option>
+                            <option value="2">Two</option>
+                            <option value="3">Three</option>
+                          </Form.Select>
                         </Form.Group>
+                        <Form.Text className="text-muted my-2 d-block">
+                          <Nav.Link>+ Create New Type</Nav.Link>
+                        </Form.Text>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Description <span className="require-star">*</span>{" "}
@@ -70,21 +78,26 @@ function Location(props) {
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
-                              placeholder="Leave a comment here"
+                              placeholder="Short Description Here (50 words)"
                               style={{ height: "150px" }}
                             />
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Label>
-                          Type <span className="require-star">*</span>{" "}
+                          Address <span className="require-star">*</span>{" "}
                         </Form.Label>
-                        <Form.Select>
-                          <option>Default select</option>
-                        </Form.Select>
+                        <Form.Control type="name" placeholder="" />
+                        <p className="location-sub-text">Drag the map marker to point location. Address field given above can be used to search location.</p>
                       </Col>
-                      <Col lg={6}>
+
+
+                      <Col lg={12}>
+                        {/* Embedde Map Added */}
+                        <LocationMap />
+                      </Col>
+                      <Col lg={6} className="my-3">
                         <Form.Label>
                           Geofence radius{" "}
                           <span className="require-star">*</span>{" "}
@@ -94,20 +107,13 @@ function Location(props) {
                           <option>600 meters</option>
                           <option>700 meters</option>
                         </Form.Select>
-                        <Form.Text className="text-muted">
-                          <Nav.Link>Manual set Radius</Nav.Link>
-                        </Form.Text>
+
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={6} className="my-3">
                         <p className="model-text-details">
                           The geofence radius is used to determine the location
                           entries that are associated to this place.
                         </p>
-                      </Col>
-
-                      <Col lg={12}>
-                        {/* Embedde Map Added */}
-                        <LocationMap />
                       </Col>
                     </Row>
                   </Form>
@@ -216,7 +222,7 @@ function Location(props) {
                           Suburb City
                         </td>
                         <td>
-                          <span className="customer-list">Customer 1</span>
+                          <span className="customer-list mb-1">Customer 1</span>
                         </td>
                         <td>
                           <p>Please add here your description of the place </p>
@@ -264,13 +270,13 @@ function Location(props) {
                   </Table>
                   <Row>
                     <Col lg={12}>
-                    <Pagination>
-                     <Pagination.Item>Previous</Pagination.Item>
-                     <Pagination.Item>{1}</Pagination.Item>
-                     <Pagination.Item active>{2}</Pagination.Item>
-                     <Pagination.Item>{3}</Pagination.Item>
-                     <Pagination.Item>Next</Pagination.Item>
-                   </Pagination>
+                      <Pagination>
+                        <Pagination.Item>Previous</Pagination.Item>
+                        <Pagination.Item>{1}</Pagination.Item>
+                        <Pagination.Item active>{2}</Pagination.Item>
+                        <Pagination.Item>{3}</Pagination.Item>
+                        <Pagination.Item>Next</Pagination.Item>
+                      </Pagination>
                     </Col>
                   </Row>
                 </div>

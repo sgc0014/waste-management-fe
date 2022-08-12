@@ -29,7 +29,11 @@
 }
 
 .new-wastemgmt-model label.form-label {
+    font-weight: 400;
     font-size: 14px;
+    line-height: 21px;
+    color: #181C32;
+    margin-bottom: 6px;
 }
 
 .new-wastemgmt-model label.form-label span {
@@ -59,11 +63,14 @@
 }
 
 .model-text-details {
-    font-size: 12px;
-    margin: auto 0;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 21px;
+    color: #A1A5B7;
     display: flex;
     align-items: center;
-    height: 100%;
+    margin-top: 27px;
 }
 .model-footer-right {
     display: flex;
@@ -72,13 +79,19 @@
 }
 
 .btn-null {
-    background-color: transparent;
-    color: #713ce6;
     border: none;
+    background-color: #F5F8FA;
+    padding: 11px 17px;
+    font-weight: 400;
     font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #7E8299;
 }
+
 .btn-null:hover {
-    color: #713ce6;
+ 
+    background-color: #F5F8FA;
 }
 .modal-footer {
     justify-content: space-between;
@@ -96,9 +109,8 @@
     color: #fff;
 }
 .btn-fill {
-    width: 168px;
     height: 44px;
-    background: #7239EA;
+    background-color: #7239EA;
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
@@ -107,6 +119,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
+} 
+.btn-fill:hover{
+    background-color: #7239EA;
+    color: #fff;
+}
+button.btn-fill:focus:not(:focus-visible){
+    background-color: #7239EA;
 }
  
 
