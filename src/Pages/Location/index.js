@@ -9,7 +9,7 @@ import {
   Modal,
   Table,
 } from "react-bootstrap";
-import LocationMap from "../../Components/Map/LocationMap";
+import AddressGoogleMap from "../../Components/Map/AddressGoogleMap";
 
 import LocationHereMap from "../../Components/Map/LocationHereMap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
@@ -20,7 +20,6 @@ import { BiSearch } from "react-icons/bi";
 import { MdOutlineAdd } from "react-icons/md";
 import { HiFilter } from "react-icons/hi";
 import "../../Css/LocationTable.css";
-import "../../map.ts";
 
 function Location(props) {
   const { show, handleClose, handleShow } = props;
@@ -109,7 +108,7 @@ function Location(props) {
                         {/* <LocationSearch /> */}
                         <LocationHereMap />
                         Google Map
-                        <LocationMap />
+                        <AddressGoogleMap />
                         {/* <DisplayMapFC /> */}
                       </Col>
                     </Row>
