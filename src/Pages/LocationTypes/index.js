@@ -418,7 +418,6 @@ function LocationTypes(props) {
                         <td>
                         System
                         </td>
-                       
                         <td>
                           <Dropdown className="action-dropdown">
                             <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -432,7 +431,6 @@ function LocationTypes(props) {
                           </Dropdown>
                         </td>
                       </tr>
-                      
                     </tbody>
                   </Table>
                   <Row>
