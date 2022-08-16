@@ -125,6 +125,9 @@ a.nav-link.active img {
 }
 
 
+.modal-footer{
+  border-top: none;
+}
 
 /* sidebar-view */
 .sidebar-view {

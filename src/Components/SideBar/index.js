@@ -62,6 +62,7 @@ import Contracts from "../../Pages/Contracts";
 import Bins from "../../Pages/Bins";
 import Cities from "../../Pages/Cities";
 import Login from "../../Pages/Login";
+import LocationTypes from "../../Pages/LocationTypes";
 
 const SideBar = () => {
   const history = useHistory();
@@ -258,6 +259,15 @@ const SideBar = () => {
             {path === "/location" && (
               <Col lg={8} className="p-0">
                 <Location
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </Col>
+            )}
+            {path === "/locationtypes" && (
+              <Col lg={8} className="p-0">
+                <LocationTypes
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}

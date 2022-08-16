@@ -11,12 +11,14 @@ import Bins from "../Pages/Bins";
 import Cities from "../Pages/Cities";
 import AddZone from "../Pages/Zones/create";
 import Login from "../Pages/Login";
+import LocationTypes from "../Pages/LocationTypes"
 
 export default function Routes() {
   return (
     <div className="App">
       <Switch>
         <Route path="/location" component={Location} />
+        <Route path="/locationtypes" component={LocationTypes} />
         <Route path="/zones" component={Zones} />
         <Route path="/zones/add" component={AddZone} />
         <Route path="/places" component={Places} />

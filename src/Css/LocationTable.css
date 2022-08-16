@@ -270,11 +270,15 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     color: #82828b;
 }
 
-.dropdown-menu.show {
+.dropdown-menu {
     font-weight: 400;
     font-size: 12px;
     line-height: 19px;
     color: #7E8299;
+}
+.dropdown-menu .dropdown-item:hover{
+    background-color: transparent;
+    color: #7239EA;
 }
 
 .delete-location {
