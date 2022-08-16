@@ -402,6 +402,9 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
 .btn-fill:focus img{
     filter: brightness(9);
 }
+.fade.new-wastemgmt-model.filter.modal .modal-footer{
+    justify-content: flex-end;
+}
 @media (min-width: 1199px) {
     .table-top-right {
         flex-wrap: wrap;
@@ -420,9 +423,6 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     .search-box input {
         width: auto;
     }
-
-    
-
 }
 
 @media (max-width: 1199px) {

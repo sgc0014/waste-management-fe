@@ -31,13 +31,14 @@ function Location(props) {
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
+  const [showFilterModal, setshowFilterModal] = useState(false);
 
   const visiblePopup = (val) => {
     setshowPopup(val);
   }
 
 
-
+  const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
 
@@ -233,7 +234,7 @@ function Location(props) {
                           <img className="auto-location" src={autoLocation} alt="" />
                           <Form.Control type="name" placeholder="" />
                         </div>
-                         
+
                       </Col>
 
 
@@ -280,7 +281,7 @@ function Location(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                          Customer(s) 
+                            Customer(s)
                           </Form.Label>
                           <div className="model-customer-box">
                             <ul>
@@ -308,7 +309,7 @@ function Location(props) {
                   </div>
                   <div className="model-footer-right">
                     <Button className="btn-outline" variant="">
-                    Delete
+                      Delete
                     </Button>
                     <Button
                       className="btn-fill"
@@ -320,6 +321,9 @@ function Location(props) {
                   </div>
                 </Modal.Footer>
               </Modal>
+
+
+
             </Col>
           </Row>
 
@@ -335,9 +339,71 @@ function Location(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter ms-2">
+                    <Button variant="" className="btn btn-filter ms-2" onClick={()=> setshowFilterModal(true)}>
                       <HiFilter /> Filter
                     </Button>
+                    <Modal show={showFilterModal}
+                      className="new-wastemgmt-model filter"
+                      onHide={handleFilterModalClose}>
+
+                      <Modal.Header closeButton>
+                        <Modal.Title>Filter Options</Modal.Title>
+                      </Modal.Header>
+                      <Modal.Body>
+                        <Form>
+                          <Row>
+                             
+                            <Col lg={12}>
+                              <Form.Group className=" " controlId="">
+                                <Form.Label>
+                                  Location Type
+                                </Form.Label>
+                                <Form.Select aria-label="Default select example">
+                                  <option>Select Type</option>
+                                  <option value="1">One</option>
+                                  <option value="2">Two</option>
+                                  <option value="3">Three</option>
+                                </Form.Select>
+                              </Form.Group>
+                            </Col>
+                           
+                            <Col lg={12} className="my-3">
+                              <Form.Label>
+                              Created By
+                              </Form.Label>
+                              <Form.Select>
+                                <option>Select</option>
+                                <option>1</option>
+
+                                
+                              </Form.Select>
+                            </Col>
+                          
+                          </Row>
+                        </Form>
+                      </Modal.Body>
+                      <Modal.Footer>
+                         
+                        <div className="model-footer-right">
+                        <Button
+                            className="btn-null"
+                            variant=""
+                            onClick={handleFilterModalClose}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            className="btn-fill"
+                            variant=""
+                            onClick={handleClose}
+                          >
+                            Apply
+                          </Button>
+                        </div>
+                      </Modal.Footer>
+                    </Modal>
+
+                    
                   </div>
                   <div className="table-top-right">
                     <Button
