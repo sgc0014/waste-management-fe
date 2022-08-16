@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Col,
   Row,
@@ -9,6 +9,7 @@ import {
   Modal,
   Table,
   Pagination,
+  Dropdown,
 } from "react-bootstrap";
 import AddressGoogleMap from "../../Components/Map/AddressGoogleMap";
 
@@ -22,10 +23,24 @@ import { MdOutlineAdd } from "react-icons/md";
 import { HiFilter } from "react-icons/hi";
 import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import autoLocation from "../../assets/images/autoLocation.svg"
 import "../../Css/LocationTable.css";
 
 function Location(props) {
   const { show, handleClose, handleShow } = props;
+  const [showPopup, setshowPopup] = useState(false);
+  const [showDeleteModal, setshowDeleteModal] = useState(false);
+  const [showEditModal, setshowEditModal] = useState(false);
+
+  const visiblePopup = (val) => {
+    setshowPopup(val);
+  }
+
+
+
+  const handleEditModalClose = () => setshowEditModal(false);
+  const handleDeleteModalClose = () => setshowDeleteModal(false);
+
 
   return (
     <>
@@ -86,10 +101,13 @@ function Location(props) {
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
-                        <Form.Label>
-                          Address <span className="require-star">*</span>{" "}
-                        </Form.Label>
-                        <Form.Control type="name" placeholder="" />
+                        <div className="add-location">
+                          <Form.Label >
+                            Address <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <img className="auto-location" src={autoLocation} alt="" />
+                          <Form.Control type="name" placeholder="" />
+                        </div>
                         <p className="location-sub-text">Drag the map marker to point location. Address field given above can be used to search location.</p>
                       </Col>
 
@@ -122,10 +140,10 @@ function Location(props) {
                       <Col lg={12}>
                         {/* Here  Map Component */}
                         {/* <LocationSearch /> */}
-                        <div className="map-control"s>
-                        <LocationHereMap  />
-                        Google Map
-                        <AddressGoogleMap />
+                        <div className="map-control" s>
+                          <LocationHereMap />
+                          Google Map
+                          <AddressGoogleMap />
                         </div>
                         {/* <DisplayMapFC /> */}
                       </Col>
@@ -153,6 +171,151 @@ function Location(props) {
                       onClick={handleClose}
                     >
                       Save Place
+                    </Button>
+                  </div>
+                </Modal.Footer>
+              </Modal>
+
+              <Modal show={showEditModal}
+                className="new-wastemgmt-model"
+
+                onHide={handleEditModalClose}
+              >
+                <Modal.Header closeButton>
+                  <Modal.Title>Edit Location 01</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                  <Form>
+                    <Row>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Name <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control type="name" placeholder="Name Here" />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className=" " controlId="">
+                          <Form.Label>
+                            Location Type <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Select aria-label="Default select example">
+                            <option>Select Type</option>
+                            <option value="1">One</option>
+                            <option value="2">Two</option>
+                            <option value="3">Three</option>
+                          </Form.Select>
+                        </Form.Group>
+                        <Form.Text className="text-muted my-2 d-block">
+                          <Nav.Link>+ Create New Type</Nav.Link>
+                        </Form.Text>
+                      </Col>
+                      <Col lg={12}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Description <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <FloatingLabel controlId="floatingTextarea2">
+                            <Form.Control
+                              as="textarea"
+                              placeholder="Short Description Here (50 words)"
+                              style={{ height: "150px" }}
+                            />
+                          </FloatingLabel>
+                        </Form.Group>
+                      </Col>
+                      <Col lg={12}>
+                        <div className="add-location">
+                          <Form.Label >
+                            Address <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <img className="auto-location" src={autoLocation} alt="" />
+                          <Form.Control type="name" placeholder="" />
+                        </div>
+                         
+                      </Col>
+
+
+                      {/* <Col lg={12}>
+                        
+                        <LocationMap />
+                      </Col> */}
+                      <Col lg={12}>
+                        {/* Here  Map Component */}
+                        {/* <LocationSearch /> */}
+                        <div className="map-control" s>
+                          <LocationHereMap />
+                          Google Map
+                          <AddressGoogleMap />
+                        </div>
+                        {/* <DisplayMapFC /> */}
+                      </Col>
+                      <Col lg={6} className="my-3">
+                        <Form.Label>
+                          Geofence radius{" "}
+                          <span className="require-star">*</span>{" "}
+                        </Form.Label>
+                        <Form.Select>
+                          <option>500 meters</option>
+                          <option>600 meters</option>
+                          <option>700 meters</option>
+                        </Form.Select>
+
+                      </Col>
+                      <Col lg={6} className="my-3">
+                        <p className="model-text-details">
+                          The geofence radius is used to determine the location
+                          entries that are associated to this place.
+                        </p>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Created by
+                          </Form.Label>
+                          <Form.Control type="text" placeholder="Supervisor 13-02-2021" />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                          Customer(s) 
+                          </Form.Label>
+                          <div className="model-customer-box">
+                            <ul>
+                              <li><span class="customer-list mb-1">Customer 1</span></li>
+                              <li><span class="customer-list mb-1">Customer 1</span></li>
+                            </ul>
+                          </div>
+                        </Form.Group>
+                      </Col>
+
+
+
+                    </Row>
+                  </Form>
+                </Modal.Body>
+                <Modal.Footer>
+                  <div className="model-footer-left">
+                    <Button
+                      className="btn-null"
+                      variant=""
+                      onClick={handleEditModalClose}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                  <div className="model-footer-right">
+                    <Button className="btn-outline" variant="">
+                    Delete
+                    </Button>
+                    <Button
+                      className="btn-fill"
+                      variant=""
+                      onClick={handleClose}
+                    >
+                      Save
                     </Button>
                   </div>
                 </Modal.Footer>
@@ -196,7 +359,7 @@ function Location(props) {
                       className="btn btn-fill"
                       onClick={handleShow}
                     >
-                      <img src={addIcon} alt="" /> Add Location
+                      <img src={addIconColor} alt="" /> Add Location
                     </Button>
                   </div>
                 </div>
@@ -237,7 +400,19 @@ function Location(props) {
                           Suburb City
                         </td>
                         <td>
-                          <span className="customer-list mb-1">Customer 1</span>
+                          <div className="customer-box">
+                            <span className="customer-list mb-1" onClick={() => visiblePopup(1)}>Customer 1</span>
+                            {showPopup === 1 ? <div>
+                              <ul className="customer-list-box">
+                                <li><span className="customer-list mb-1">Customer 3</span> </li>
+                                <li><span className="customer-list mb-1">Customer 3</span> </li>
+                                <li><span className="customer-list mb-1">Customer 3</span> </li>
+                                <li><span className="customer-list mb-1">Customer 3</span> </li>
+                                <li><span className="customer-list mb-1">Customer 3</span> </li>
+                                <li><span className="customer-list mb-1">Customer 3</span> </li>
+                              </ul>
+                            </div> : ''}
+                          </div>
                         </td>
                         <td>
                           <p>Please add here your description of the place </p>
@@ -246,9 +421,16 @@ function Location(props) {
                           Supervisor
                         </td>
                         <td>
-                          <Form.Select aria-label="Default select example">
-                            <option value="1">Action</option>
-                          </Form.Select>
+                          <Dropdown className="action-dropdown">
+                            <Dropdown.Toggle variant="" id="dropdown-basic">
+                              Action
+                            </Dropdown.Toggle>
+                            <Dropdown.Menu >
+                              <Dropdown.Item href="#">View</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={() => setshowEditModal(true)}>Edit</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={() => setshowDeleteModal(true)}>Delete</Dropdown.Item>
+                            </Dropdown.Menu>
+                          </Dropdown>
                         </td>
                       </tr>
                       <tr>
@@ -276,9 +458,16 @@ function Location(props) {
                           Supervisor
                         </td>
                         <td>
-                          <Form.Select aria-label="Default select example">
-                            <option value="1">Action</option>
-                          </Form.Select>
+                          <Dropdown className="action-dropdown">
+                            <Dropdown.Toggle variant="" id="dropdown-basic">
+                              Action
+                            </Dropdown.Toggle>
+                            <Dropdown.Menu >
+                              <Dropdown.Item href="#">View</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={() => setshowEditModal(true)}>Edit</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={() => setshowDeleteModal(true)}>Delete</Dropdown.Item>
+                            </Dropdown.Menu>
+                          </Dropdown>
                         </td>
                       </tr>
                     </tbody>
@@ -314,6 +503,23 @@ function Location(props) {
             </Col>
           </Row>
         </Container>
+      </div>
+
+      <div className="table-models">
+        <Modal className="delete-location" show={showDeleteModal} onHide={handleDeleteModalClose}>
+          <Modal.Header closeButton>
+            <Modal.Title>Delete Location</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>Are you sure you want to delete this Location?</Modal.Body>
+          <Modal.Footer>
+            <Button variant="" className="cancel" onClick={handleDeleteModalClose}>
+              Cancel
+            </Button>
+            <Button variant="" className="delete" onClick={handleDeleteModalClose}>
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
       </div>
     </>
   );

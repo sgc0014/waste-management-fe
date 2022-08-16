@@ -27,6 +27,10 @@ import listicon6 from "../../../src/assets/images/groups.svg";
 import listicon7 from "../../../src/assets/images/car.svg";
 import listicon8 from "../../../src/assets/images/objects.svg";
 import listicon9 from "../../../src/assets/images/cities.svg";
+import userImage from "../../../src/assets/images/user.png";
+import userIcon from "../../../src/assets/images/userIcon.svg";
+import chevronRight from "../../../src/assets/images/chevron_right.svg";
+import backArrow from "../../../src/assets/images/back-arrow.svg";
 
 import { MdOutlineWork, MdDashboard } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -75,6 +79,7 @@ const SideBar = () => {
         <div className="dashboard">
           <Row>
             <Col md={1} className="p-0">
+
               <div className="sidebar">
                 <Navbar bg="" variant=" " className="sidebar-nav">
                   <Navbar.Brand href="/" className="logoImage">
@@ -89,11 +94,11 @@ const SideBar = () => {
                       <img src={listicon1} alt="" />
                       {/* <MdDashboard />{" "} */}
                     </Nav.Link>
-                    <Nav.Link href="#pricing">
+                    <Nav.Link href="#userRole">
                       <img src={listicon3} alt="" />
                       {/* <RiBarChartLine />{" "} */}
                     </Nav.Link>
-                    <Nav.Link href="#pricing">
+                    <Nav.Link href="#services">
                       <img src={listicon4} alt="" />
                       {/* <RiBarChartLine />{" "} */}
                     </Nav.Link>
@@ -103,6 +108,7 @@ const SideBar = () => {
             </Col>
             {path !== "/contracts" && (
               <Col md={3} className="p-0">
+
                 <div className="sidebar-view">
                   <div className="sidebar-view-page-title">
                     <h6>Configuration</h6>
@@ -115,12 +121,12 @@ const SideBar = () => {
                         <Accordion.Item eventKey="0">
                           <Accordion.Header>
                             {/* <MdLocationOn /> */}
-                            <img src={listicon5} alt=""/> 
+                            <img src={listicon5} alt="" />
                             <Nav.Link
                               className={
                                 path === "/location" ||
-                                path === "/zones" ||
-                                path === "/zones/add"
+                                  path === "/zones" ||
+                                  path === "/zones/add"
                                   ? "active"
                                   : ""
                               }
@@ -154,7 +160,7 @@ const SideBar = () => {
                               >
                                 Zones{" "}
                               </Nav.Link>
-                            
+
                               <Nav.Link >
                                 Zone Types
                               </Nav.Link>
@@ -164,18 +170,26 @@ const SideBar = () => {
                         <Accordion.Item eventKey="1">
                           <Accordion.Header>
                             {/* <TiGroup /> */}
-                            <img src={listicon6} alt=""/>
+                            <img src={listicon6} alt="" />
                             <Nav.Link
                               onClick={() => history.push("/customers")}
                             >
                               Customers
                             </Nav.Link>
                           </Accordion.Header>
+                          <Accordion.Body>
+                            <Nav className="">
+                              <Nav.Link>
+                                Customers Type
+                              </Nav.Link>
+
+                            </Nav>
+                          </Accordion.Body>
                         </Accordion.Item>
                         <Accordion.Item eventKey="2">
                           <Accordion.Header>
-                            <img src={listicon7} alt=""/> 
-                             Fleet
+                            <img src={listicon7} alt="" />
+                            Fleet
                           </Accordion.Header>
                           <Accordion.Body>
                             <Nav className="">
@@ -200,7 +214,7 @@ const SideBar = () => {
                       <Accordion>
                         <Accordion.Item eventKey="3">
                           <Accordion.Header>
-                            <img src={listicon8} alt=""/> Objects
+                            <img src={listicon8} alt="" /> Objects
                           </Accordion.Header>
                         </Accordion.Item>
                         <Accordion.Item eventKey="4">
@@ -213,7 +227,7 @@ const SideBar = () => {
                         </Accordion.Item>
                         <Accordion.Item eventKey="5">
                           <Accordion.Header>
-                          <img src={listicon9} alt=""/>
+                            <img src={listicon9} alt="" />
                             <Nav.Link onClick={() => history.push("/cities")}>
 
                               Cities
@@ -222,7 +236,22 @@ const SideBar = () => {
                         </Accordion.Item>
                       </Accordion>
                     </div>
+
                   </div>
+                  
+            <div className="account-box">
+              <div className="user-image">
+                <img src={userImage} alt="" />
+              </div>
+              <div className="user-account">
+                <img src={userIcon} alt="" />
+                <h6>Supervisor Account</h6>
+                <img src={chevronRight} alt="" />
+              </div>
+              <div className="back-arrow">
+                <img src={backArrow} alt="" />
+              </div>
+            </div>
                 </div>
               </Col>
             )}
@@ -319,7 +348,7 @@ const SideBar = () => {
                 />
               </Col>
             )}
-             {path === "/login" && (
+            {path === "/login" && (
               <Login
                 show={show}
                 handleClose={handleClose}
@@ -333,8 +362,11 @@ const SideBar = () => {
                 handleShow={handleShow}
               />
             )}
-           
+
             {/* <Routes/> */}
+
+
+
           </Row>
         </div>
       </Container>

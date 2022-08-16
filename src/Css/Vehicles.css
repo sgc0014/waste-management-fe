@@ -97,19 +97,9 @@ span.driver-name {
     font-size: 14px;
   }
   
-  .new-wastemgmt-model select {
-    background-color: #f1f8fb;
-    border: none;
-    padding: 11px;
-    font-size: 14px;
-  }
+ 
   
-  .new-wastemgmt-model textarea:focus,
-  .new-wastemgmt-model select:focus,
-  .new-wastemgmt-model .modal-body input:focus {
-    box-shadow: none;
-    background-color: #f1f8fb;
-  }
+ 
   
   .model-text-details {
     font-style: normal;

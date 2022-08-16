@@ -22,7 +22,7 @@
 }
 
 .new-wastemgmt-model .modal-body input {
-    background-color: #f1f8fb;
+    background-color: #F5F8FA;
     border: none;
     padding: 11px;
     font-size: 14px;
@@ -49,7 +49,7 @@
 }
 
 .new-wastemgmt-model select {
-    background-color: #f1f8fb;
+    background-color: #F5F8FA;
     border: none;
     padding: 11px;
     font-size: 14px;
@@ -99,6 +99,7 @@
 .btn-outline {
     border: 1px solid #713ce6;
     padding: 8px 20px;
+    height: 44px;
     font-size: 14px;
     color: #713ce6;
 }
@@ -120,14 +121,22 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    border: none;
 } 
+button.btn-fill img{
+    width: 20px;
+    filter: brightness(9);
+}
+button.btn-fill:hover img{
+    filter: inherit;
+}
+ 
+ 
 .btn-fill:hover{
-    background-color: #7239EA;
-    color: #fff;
+    background-color: #E6DCFC;
+    color: #7239EA;
 }
-button.btn-fill:focus:not(:focus-visible){
-    background-color: #7239EA;
-}
+ 
  
 
 /* zone-list-wrp */
@@ -226,8 +235,8 @@ button.view-control-btn {
     color: #82828b;
     font-size: 14px;
     padding: 10px 20px;
-     
 }
+
 button.view-control-btn:hover,
 button.view-control-btn:focus {
     background-color: #713ce6;

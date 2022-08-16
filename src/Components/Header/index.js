@@ -1,10 +1,13 @@
 import React from "react";
 
 import { Button, Nav } from "react-bootstrap";
-import { IoNotificationsSharp } from "react-icons/io5";
+ 
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
 import infoIcon from "../../assets/images/info.svg"
+import bellIcon from "../../assets/images/bell.svg"
+import chart from "../../../src/assets/images/chart.svg";
+import addIcon from "../../../src/assets/images/add.svg";
 
 const Header = () => {
   let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
@@ -47,14 +50,16 @@ const Header = () => {
         <div className="header-right-items">
           <div className="right-icons">
             <Nav.Link>
-              <RiBarChartLine />
+              
+              <img src={chart} atl=""/> 
             </Nav.Link>
             <Nav.Link>
-              <IoNotificationsSharp />{" "}
+              
+              <img src={bellIcon} atl=""/> 
             </Nav.Link>
-            <Button className="add-btn">
-              <MdOutlineAdd />{" "}
-            </Button>
+            <Nav.Link className="add">
+              <img src={addIcon} atl=""/> 
+            </Nav.Link>
           </div>
         </div>
       </div>

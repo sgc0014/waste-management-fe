@@ -129,10 +129,10 @@ a.nav-link.active img {
 /* sidebar-view */
 .sidebar-view {
   text-align: left;
-  padding: 25px 20px;
-  box-shadow: 5px 0px 20px 0px #0000000d;
-  position: relative;
-  height: 100%;
+    padding: 25px 20px;
+    box-shadow: 5px 0px 20px 0px #0000000d;
+    position: relative;
+    height: 100%;
 }
 
 .sidebar-view-page-title {
@@ -333,9 +333,16 @@ button.btn.view-zones-btn {
 .right-icons a {
   width: fit-content;
   background-color: #fff;
-  padding: 7px 13px;
+  padding: 7px 9px;
   border-radius: 5px;
   font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+a.add.nav-link{
+  background-color: transparent;
+  padding: 0;
 }
 
 .right-icons {
@@ -395,6 +402,10 @@ button.btn-filter{
   line-height: 21px;
   text-align: center;
 }
+button.btn-filter:hover{
+  color: #fff;
+  background-color: #7239EA;
+}
 
 button.btn.btn-opacity.btn {
   background: #E6DCFC;
@@ -410,7 +421,11 @@ button.btn.btn-opacity.btn {
   color: #7239EA;
 }
 button.btn.btn-opacity.btn:hover{
-  background-color: transparent;
+  background-color: #7239EA;
+  color: #fff;
+}
+button.btn.btn-opacity.btn:hover img{
+  filter: brightness(9);
 }
 button.btn.btn-opacity.btn img {
   width: 20px;
