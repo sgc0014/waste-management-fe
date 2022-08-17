@@ -23,7 +23,7 @@ import { MdOutlineAdd } from "react-icons/md";
 import { HiFilter } from "react-icons/hi";
 import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import autoLocation from "../../assets/images/autoLocation.svg"
+import autoLocation from "../../assets/images/autoLocation.svg";
 import "../../Css/LocationTable.css";
 
 function Location(props) {
@@ -33,15 +33,61 @@ function Location(props) {
   const [showEditModal, setshowEditModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
 
+  const [AutocompleteList, setAutocompleteList] = useState([]);
+  const [Address, setAddress] = useState("");
+  const [coords, setcoords] = useState({ lat: "", lng: "" });
+  const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
+
   const visiblePopup = (val) => {
     setshowPopup(val);
-  }
-
+  };
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
+  const autosuggest = (e) => {
+    let searchString = e.target.value;
+    setAddress(searchString);
+    if (searchString != "") {
+      fetch(
+        `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
+      )
+        .then((res) => res.json())
+        .then((json) => {
+          console.log("marker list ==> ", json);
+          var innerHTML = [];
+          if (json.length != 0) {
+            let dropData = json.items.map((item) => {
+              if ((item.position != undefined) & (item.position != ""))
+                innerHTML.push({
+                  lat: item.position.lat,
+                  lng: item.position.lng,
+                  title: item.title,
+                });
+              // innerHTML += `<li onClick="addMarkerToMap(${item.position.lat},${item.position.lng},'${item.title}')">${item.title}</li>`;
+            });
+          }
+          setAutocompleteList([...innerHTML]);
+        });
+    }
+  };
 
+  const addMarkerToMap = (lat, lng, title) => {
+    setAddress(title);
+    setAutocompleteList([]);
+    // map.removeObjects(map.getObjects());
+    // document.getElementById("search").value = title;
+    // var selectedLocationMarker = new H.map.Marker({ lat, lng });
+    // map.addObject(selectedLocationMarker);
+    // document.getElementById("list").innerHTML = ``;
+    // map.setCenter({ lat, lng }, true);
+    let updatedValue = {};
+    updatedValue = { lat: lat, lng: lng };
+    setcoords((coords) => ({
+      ...coords,
+      ...updatedValue,
+    }));
+  };
 
   return (
     <>
@@ -74,7 +120,8 @@ function Location(props) {
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
                           <Form.Label>
-                            Location Type <span className="require-star">*</span>{" "}
+                            Location Type{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select aria-label="Default select example">
                             <option>Select Type</option>
@@ -102,16 +149,44 @@ function Location(props) {
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
-                        <div className="add-location">
-                          <Form.Label >
-                            Address <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <img className="auto-location" src={autoLocation} alt="" />
-                          <Form.Control type="name" placeholder="" />
-                        </div>
-                        <p className="location-sub-text">Drag the map marker to point location. Address field given above can be used to search location.</p>
+                        <Form.Label>
+                          Address <span className="require-star">*</span>{" "}
+                        </Form.Label>
+                        <Form.Control
+                          type="name"
+                          placeholder=""
+                          defaultValue={Address}
+                          // value={Address}
+                          onKeyUp={(e) => autosuggest(e)}
+                        />
+                        <p className="location-sub-text">
+                          Drag the map marker to point location. Address field
+                          given above can be used to search location.
+                        </p>
+                        {AutocompleteList.length > 0 ? (
+                          <div class="dropdowndiv">
+                            <ul>
+                              {AutocompleteList.map((todo) => {
+                                return (
+                                  <li
+                                    onClick={() =>
+                                      addMarkerToMap(
+                                        todo.lat,
+                                        todo.lng,
+                                        `${todo.title}`
+                                      )
+                                    }
+                                  >
+                                    {todo.title}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        ) : (
+                          ""
+                        )}
                       </Col>
-
 
                       {/* <Col lg={12}>
                         
@@ -127,7 +202,6 @@ function Location(props) {
                           <option>600 meters</option>
                           <option>700 meters</option>
                         </Form.Select>
-
                       </Col>
                       <Col lg={6} className="my-3">
                         <p className="model-text-details">
@@ -136,19 +210,16 @@ function Location(props) {
                         </p>
                       </Col>
 
-
-
                       <Col lg={12}>
                         {/* Here  Map Component */}
                         {/* <LocationSearch /> */}
-                        <div className="map-control" s>
-                          <LocationHereMap />
-                          Google Map
-                          <AddressGoogleMap />
+                        <div className="map-control">
+                          <LocationHereMap coords={coords} />
+
+                          {/* <AddressGoogleMap /> */}
                         </div>
                         {/* <DisplayMapFC /> */}
                       </Col>
-
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -177,9 +248,9 @@ function Location(props) {
                 </Modal.Footer>
               </Modal>
 
-              <Modal show={showEditModal}
+              <Modal
+                show={showEditModal}
                 className="new-wastemgmt-model"
-
                 onHide={handleEditModalClose}
               >
                 <Modal.Header closeButton>
@@ -199,7 +270,8 @@ function Location(props) {
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
                           <Form.Label>
-                            Location Type <span className="require-star">*</span>{" "}
+                            Location Type{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select aria-label="Default select example">
                             <option>Select Type</option>
@@ -228,15 +300,17 @@ function Location(props) {
                       </Col>
                       <Col lg={12}>
                         <div className="add-location">
-                          <Form.Label >
+                          <Form.Label>
                             Address <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <img className="auto-location" src={autoLocation} alt="" />
+                          <img
+                            className="auto-location"
+                            src={autoLocation}
+                            alt=""
+                          />
                           <Form.Control type="name" placeholder="" />
                         </div>
-
                       </Col>
-
 
                       {/* <Col lg={12}>
                         
@@ -262,7 +336,6 @@ function Location(props) {
                           <option>600 meters</option>
                           <option>700 meters</option>
                         </Form.Select>
-
                       </Col>
                       <Col lg={6} className="my-3">
                         <p className="model-text-details">
@@ -272,28 +345,32 @@ function Location(props) {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Created by
-                          </Form.Label>
-                          <Form.Control type="text" placeholder="Supervisor 13-02-2021" />
+                          <Form.Label>Created by</Form.Label>
+                          <Form.Control
+                            type="text"
+                            placeholder="Supervisor 13-02-2021"
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Customer(s)
-                          </Form.Label>
+                          <Form.Label>Customer(s)</Form.Label>
                           <div className="model-customer-box">
                             <ul>
-                              <li><span class="customer-list mb-1">Customer 1</span></li>
-                              <li><span class="customer-list mb-1">Customer 1</span></li>
+                              <li>
+                                <span class="customer-list mb-1">
+                                  Customer 1
+                                </span>
+                              </li>
+                              <li>
+                                <span class="customer-list mb-1">
+                                  Customer 1
+                                </span>
+                              </li>
                             </ul>
                           </div>
                         </Form.Group>
                       </Col>
-
-
-
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -321,9 +398,6 @@ function Location(props) {
                   </div>
                 </Modal.Footer>
               </Modal>
-
-
-
             </Col>
           </Row>
 
@@ -339,25 +413,27 @@ function Location(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter ms-2" onClick={()=> setshowFilterModal(true)}>
+                    <Button
+                      variant=""
+                      className="btn btn-filter ms-2"
+                      onClick={() => setshowFilterModal(true)}
+                    >
                       <HiFilter /> Filter
                     </Button>
-                    <Modal show={showFilterModal}
+                    <Modal
+                      show={showFilterModal}
                       className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}>
-
+                      onHide={handleFilterModalClose}
+                    >
                       <Modal.Header closeButton>
                         <Modal.Title>Filter Options</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
                           <Row>
-                             
                             <Col lg={12}>
                               <Form.Group className=" " controlId="">
-                                <Form.Label>
-                                  Location Type
-                                </Form.Label>
+                                <Form.Label>Location Type</Form.Label>
                                 <Form.Select aria-label="Default select example">
                                   <option>Select Type</option>
                                   <option value="1">One</option>
@@ -366,26 +442,20 @@ function Location(props) {
                                 </Form.Select>
                               </Form.Group>
                             </Col>
-                           
+
                             <Col lg={12} className="my-3">
-                              <Form.Label>
-                              Created By
-                              </Form.Label>
+                              <Form.Label>Created By</Form.Label>
                               <Form.Select>
                                 <option>Select</option>
                                 <option>1</option>
-
-                                
                               </Form.Select>
                             </Col>
-                          
                           </Row>
                         </Form>
                       </Modal.Body>
                       <Modal.Footer>
-                         
                         <div className="model-footer-right">
-                        <Button
+                          <Button
                             className="btn-null"
                             variant=""
                             onClick={handleFilterModalClose}
@@ -402,8 +472,6 @@ function Location(props) {
                         </div>
                       </Modal.Footer>
                     </Modal>
-
-                    
                   </div>
                   <div className="table-top-right">
                     <Button
@@ -458,43 +526,79 @@ function Location(props) {
                           />
                         </td>
                         <td>Location 1</td>
-                        <td>
-                          Depot
-                        </td>
-                        <td>
-                          Adress name 23
-                          Suburb City
-                        </td>
+                        <td>Depot</td>
+                        <td>Adress name 23 Suburb City</td>
                         <td>
                           <div className="customer-box">
-                            <span className="customer-list mb-1" onClick={() => visiblePopup(1)}>Customer 1</span>
-                            {showPopup === 1 ? <div>
-                              <ul className="customer-list-box">
-                                <li><span className="customer-list mb-1">Customer 3</span> </li>
-                                <li><span className="customer-list mb-1">Customer 3</span> </li>
-                                <li><span className="customer-list mb-1">Customer 3</span> </li>
-                                <li><span className="customer-list mb-1">Customer 3</span> </li>
-                                <li><span className="customer-list mb-1">Customer 3</span> </li>
-                                <li><span className="customer-list mb-1">Customer 3</span> </li>
-                              </ul>
-                            </div> : ''}
+                            <span
+                              className="customer-list mb-1"
+                              onClick={() => visiblePopup(1)}
+                            >
+                              Customer 1
+                            </span>
+                            {showPopup === 1 ? (
+                              <div>
+                                <ul className="customer-list-box">
+                                  <li>
+                                    <span className="customer-list mb-1">
+                                      Customer 3
+                                    </span>{" "}
+                                  </li>
+                                  <li>
+                                    <span className="customer-list mb-1">
+                                      Customer 3
+                                    </span>{" "}
+                                  </li>
+                                  <li>
+                                    <span className="customer-list mb-1">
+                                      Customer 3
+                                    </span>{" "}
+                                  </li>
+                                  <li>
+                                    <span className="customer-list mb-1">
+                                      Customer 3
+                                    </span>{" "}
+                                  </li>
+                                  <li>
+                                    <span className="customer-list mb-1">
+                                      Customer 3
+                                    </span>{" "}
+                                  </li>
+                                  <li>
+                                    <span className="customer-list mb-1">
+                                      Customer 3
+                                    </span>{" "}
+                                  </li>
+                                </ul>
+                              </div>
+                            ) : (
+                              ""
+                            )}
                           </div>
                         </td>
                         <td>
                           <p>Please add here your description of the place </p>
                         </td>
-                        <td>
-                          Supervisor
-                        </td>
+                        <td>Supervisor</td>
                         <td>
                           <Dropdown className="action-dropdown">
                             <Dropdown.Toggle variant="" id="dropdown-basic">
                               Action
                             </Dropdown.Toggle>
-                            <Dropdown.Menu >
+                            <Dropdown.Menu>
                               <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={() => setshowEditModal(true)}>Edit</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={() => setshowDeleteModal(true)}>Delete</Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={() => setshowEditModal(true)}
+                              >
+                                Edit
+                              </Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={() => setshowDeleteModal(true)}
+                              >
+                                Delete
+                              </Dropdown.Item>
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>
@@ -507,31 +611,34 @@ function Location(props) {
                           />
                         </td>
                         <td>Location 1</td>
-                        <td>
-                          Depot
-                        </td>
-                        <td>
-                          Adress name 23
-                          Suburb City
-                        </td>
+                        <td>Depot</td>
+                        <td>Adress name 23 Suburb City</td>
                         <td>
                           <span className="customer-list">Customer 1</span>
                         </td>
                         <td>
                           <p>Please add here your description of the place </p>
                         </td>
-                        <td>
-                          Supervisor
-                        </td>
+                        <td>Supervisor</td>
                         <td>
                           <Dropdown className="action-dropdown">
                             <Dropdown.Toggle variant="" id="dropdown-basic">
                               Action
                             </Dropdown.Toggle>
-                            <Dropdown.Menu >
+                            <Dropdown.Menu>
                               <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={() => setshowEditModal(true)}>Edit</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={() => setshowDeleteModal(true)}>Delete</Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={() => setshowEditModal(true)}
+                              >
+                                Edit
+                              </Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={() => setshowDeleteModal(true)}
+                              >
+                                Delete
+                              </Dropdown.Item>
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>
@@ -550,7 +657,6 @@ function Location(props) {
                     </Col>
                   </Row>
                 </div>
-
               </div>
             </Col>
           </Row>
@@ -558,7 +664,9 @@ function Location(props) {
             <Col lg={12}>
               <div className="footer">
                 <div className="footer-left">
-                  <p>Created by <a href="">Projaix</a> </p>
+                  <p>
+                    Created by <a href="">Projaix</a>{" "}
+                  </p>
                 </div>
                 <div className="footer-right">
                   <Nav.Link>About</Nav.Link>
@@ -572,16 +680,30 @@ function Location(props) {
       </div>
 
       <div className="table-models">
-        <Modal className="delete-location" show={showDeleteModal} onHide={handleDeleteModalClose}>
+        <Modal
+          className="delete-location"
+          show={showDeleteModal}
+          onHide={handleDeleteModalClose}
+        >
           <Modal.Header closeButton>
             <Modal.Title>Delete Location</Modal.Title>
           </Modal.Header>
-          <Modal.Body>Are you sure you want to delete this Location?</Modal.Body>
+          <Modal.Body>
+            Are you sure you want to delete this Location?
+          </Modal.Body>
           <Modal.Footer>
-            <Button variant="" className="cancel" onClick={handleDeleteModalClose}>
+            <Button
+              variant=""
+              className="cancel"
+              onClick={handleDeleteModalClose}
+            >
               Cancel
             </Button>
-            <Button variant="" className="delete" onClick={handleDeleteModalClose}>
+            <Button
+              variant=""
+              className="delete"
+              onClick={handleDeleteModalClose}
+            >
               Delete
             </Button>
           </Modal.Footer>
