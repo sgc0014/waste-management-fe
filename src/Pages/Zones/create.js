@@ -13,6 +13,7 @@ import {
   Pagination,
 } from "react-bootstrap";
 import Map from "../../Components/Map/index_last";
+import MapboxMap from "../../Components/Map/MapboxMap";
 import { DisplayMapFC } from "../../Components/Map/DisplayMapFC";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
@@ -229,11 +230,11 @@ const AddZone = (props) => {
                   </div>
                 {/* map */}
                 {/* <div id="map"></div> */}
-                {/* {console.log("gmap data ==> ", demo["gmap"])} */}
 
+                <MapboxMap />
                 {/* <DisplayMapFC /> */}
 
-                <Iframe iframe={demo["gmap"]} allow="autoplay" />
+                {/* <Iframe iframe={demo["gmap"]} allow="autoplay" /> */}
                 {/* <Map /> */}
                 <Wrapper apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}></Wrapper>
                   
