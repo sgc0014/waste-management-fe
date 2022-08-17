@@ -1,0 +1,7 @@
+.dashboard-table.zone-table{
+
+}
+.dashboard-table .table thead tr th:first-child{
+    width: 5%;
+}
+.dashboard-table .table thead tr th:nth-child(2){}

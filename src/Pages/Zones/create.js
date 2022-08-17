@@ -10,6 +10,7 @@ import {
   Navbar,
   NavLink,
   Modal,
+  Pagination,
 } from "react-bootstrap";
 import Map from "../../Components/Map/index_last";
 import { DisplayMapFC } from "../../Components/Map/DisplayMapFC";
@@ -22,6 +23,9 @@ import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { Wrapper } from "@googlemaps/react-wrapper";
 import Header from "../../Components/Header";
+import zoneIcon from "../../assets/images/activity_zone.svg";
+import deleteIcon from "../../assets/images/delete.svg";
+import "../../Css/create.css"
 
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
@@ -47,88 +51,182 @@ const AddZone = (props) => {
           </Col>
         </Row>
         <Row className="mt-3">
-          <Col lg={4}>
+          <Col lg={5}>
             <div className="zone-list-wrp">
-              <Form.Group className="search-box" controlId="">
-                <BiSearch />
-                <Form.Control type="search" placeholder="Search" />
-              </Form.Group>
-              <Button className="zone-btn"> Add Zone +</Button>
-              <ul className="zone-list-data">
-                <li>
-                  <div className="left-items">
-                    <Form.Check aria-label="option 1" />
-                    <p>Zone A</p>
-                  </div>
-                  <div className="right-items">
+              <div className="zone-top">
+                <Form.Group className="search-box" controlId="">
+                  <BiSearch />
+                  <Form.Control type="search" placeholder="Search" />
+                </Form.Group>
+                <Button className="zone-btn"> + Add Zone</Button>
+              </div>
+              <div className="zone-list">
+                <ul className="zone-list-data">
+                  <li>
+                    <div className="left-items">
+                      <Form.Check aria-label="option 1" />
+                      <p>Zone Name</p>
+                    </div>
+                    {/* <div className="right-items">
                     <Nav.Link>
                       <AiOutlineSetting />
                     </Nav.Link>
                     <Nav.Link>
                       <RiDeleteBin6Line />
                     </Nav.Link>
-                  </div>
-                </li>
-                <li>
-                  <div className="left-items">
-                    <Form.Check aria-label="option 1" />
-                    <p>Zone A</p>
-                  </div>
-                  <div className="right-items">
-                    <Nav.Link>
-                      <AiOutlineSetting />
-                    </Nav.Link>
-                    <Nav.Link>
-                      <RiDeleteBin6Line />
-                    </Nav.Link>
-                  </div>
-                </li>
-                <li>
-                  <div className="left-items">
-                    <Form.Check aria-label="option 1" />
-                    <p>Zone A</p>
-                  </div>
-                  <div className="right-items">
-                    <Nav.Link>
-                      <AiOutlineSetting />
-                    </Nav.Link>
-                    <Nav.Link>
-                      <RiDeleteBin6Line />
-                    </Nav.Link>
-                  </div>
-                </li>
-                <li>
-                  <div className="left-items">
-                    <Form.Check aria-label="option 1" />
-                    <p>Zone A</p>
-                  </div>
-                  <div className="right-items">
-                    <Nav.Link>
-                      <AiOutlineSetting />
-                    </Nav.Link>
-                    <Nav.Link>
-                      <RiDeleteBin6Line />
-                    </Nav.Link>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </Col>
-          <Col lg={8}>
-            <div className="zone-map">
-              <div className="zone-map-top">
-                <Button type="button" className="view-zones-btn btn">
-                  Zones A
-                </Button>
-                <Button type="button" className="view-control-btn btn">
-                  Edit
-                </Button>
-                <Button type="button" className="view-control-btn btn">
-                  Delete
-                </Button>
+                  </div> */}
+                  </li>
+                  <li>
+                    <div className="left-items">
+                      <Form.Check aria-label="option 1" />
+                      <p>Zone A</p>
+                    </div>
+                    <div className="right-items">
+                      <Nav.Link>
+                        <AiOutlineSetting />
+                      </Nav.Link>
+                      <Nav.Link>
+                        <RiDeleteBin6Line />
+                      </Nav.Link>
+                    </div>
+                  </li>
+                  <li>
+                    <div className="left-items">
+                      <Form.Check aria-label="option 1" />
+                      <p>Zone A</p>
+                    </div>
+                    <div className="right-items">
+                      <Nav.Link>
+                        <AiOutlineSetting />
+                      </Nav.Link>
+                      <Nav.Link>
+                        <RiDeleteBin6Line />
+                      </Nav.Link>
+                    </div>
+                  </li>
+                  <li>
+                    <div className="left-items">
+                      <Form.Check aria-label="option 1" />
+                      <p>Zone A</p>
+                    </div>
+                    <div className="right-items">
+                      <Nav.Link>
+                        <AiOutlineSetting />
+                      </Nav.Link>
+                      <Nav.Link>
+                        <RiDeleteBin6Line />
+                      </Nav.Link>
+                    </div>
+                  </li>
+                  <li>
+                    <div className="left-items">
+                      <Form.Check aria-label="option 1" />
+                      <p>Zone A</p>
+                    </div>
+                    <div className="right-items">
+                      <Nav.Link>
+                        <AiOutlineSetting />
+                      </Nav.Link>
+                      <Nav.Link>
+                        <RiDeleteBin6Line />
+                      </Nav.Link>
+                    </div>
+                  </li>
+                  <li>
+                    <div className="left-items">
+                      <Form.Check aria-label="option 1" />
+                      <p>Zone A</p>
+                    </div>
+                    <div className="right-items">
+                      <Nav.Link>
+                        <AiOutlineSetting />
+                      </Nav.Link>
+                      <Nav.Link>
+                        <RiDeleteBin6Line />
+                      </Nav.Link>
+                    </div>
+                  </li>
+                  <li>
+                    <div className="left-items">
+                      <Form.Check aria-label="option 1" />
+                      <p>Zone A</p>
+                    </div>
+                    <div className="right-items">
+                      <Nav.Link>
+                        <AiOutlineSetting />
+                      </Nav.Link>
+                      <Nav.Link>
+                        <RiDeleteBin6Line />
+                      </Nav.Link>
+                    </div>
+                  </li>
+
+                  <li>
+                    <div className="left-items">
+                      <Form.Check aria-label="option 1" />
+                      <p>Zone A</p>
+                    </div>
+                    <div className="right-items">
+                      <Nav.Link>
+                        <AiOutlineSetting />
+                      </Nav.Link>
+                      <Nav.Link>
+                        <RiDeleteBin6Line />
+                      </Nav.Link>
+                    </div>
+                  </li>
+                </ul>
               </div>
 
-              <div className="mt-3">
+              <div className="zone-pagination">
+                <div className="pagination-left">
+                  <p className="total-zone">23 Zones</p>
+                </div>
+                <div className="pagination-right">
+                  <Pagination>
+                    <Pagination.Item>Previous</Pagination.Item>
+                    <Pagination.Item>{1}</Pagination.Item>
+                    <Pagination.Item active>{2}</Pagination.Item>
+                    <Pagination.Item>{3}</Pagination.Item>
+                    <Pagination.Item>Next</Pagination.Item>
+                  </Pagination>
+                </div>
+              </div>
+            </div>
+
+          </Col>
+          <Col lg={7}>
+            <div className="zone-map">
+              <div className="zone-map-top">
+                <div className="zone-map-left">
+                  <Form.Group controlId="" className="selected-zone">
+                    <img src={zoneIcon} alt="" />
+                    <Form.Control type="text" placeholder="Zone A" />
+                  </Form.Group>
+                  <Form.Select aria-label="Default select example">
+                    <option>Select Zone Type</option>
+                    <option value="1">One</option>
+                    <option value="2">Two</option>
+                    <option value="3">Three</option>
+                  </Form.Select>
+                </div>
+                <div className="zone-map-right">
+                  <Button type="button" className="view-zones-btn btn">
+                    Delete Zone
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="mt-3 map-view">
+              <div className="map-control">
+                    <a href="#">
+                      <img src={zoneIcon} alt=""/>
+                    </a>
+                     
+                    <a href="#">
+                      <img src={deleteIcon} alt=""/>
+                    </a>
+                  </div>
                 {/* map */}
                 {/* <div id="map"></div> */}
                 {/* {console.log("gmap data ==> ", demo["gmap"])} */}
@@ -137,11 +235,15 @@ const AddZone = (props) => {
 
                 <Iframe iframe={demo["gmap"]} allow="autoplay" />
                 {/* <Map /> */}
-                <Wrapper
-                  apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
-                ></Wrapper>
+                <Wrapper apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}></Wrapper>
+                  
               </div>
             </div>
+          </Col>
+        </Row>
+        <Row>
+          <Col lg={12}>
+            <div class="footer"><div class="footer-left"><p>Created by <a href="">Projaix</a> </p></div><div class="footer-right"><a role="button" class="nav-link" tabindex="0" href="#">About</a><a role="button" class="nav-link" tabindex="0" href="#">Support</a><a role="button" class="nav-link" tabindex="0" href="#">Purchase</a></div></div>
           </Col>
         </Row>
       </Container>

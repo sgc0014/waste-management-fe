@@ -58,6 +58,7 @@ function LocationTypes(props) {
                 show={show}
                 onHide={handleClose}
               >
+                
                 <Modal.Header closeButton>
                   <Modal.Title>Add First Location</Modal.Title>
                 </Modal.Header>

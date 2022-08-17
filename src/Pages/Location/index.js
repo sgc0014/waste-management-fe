@@ -352,7 +352,6 @@ function Location(props) {
                       <Modal.Body>
                         <Form>
                           <Row>
-                             
                             <Col lg={12}>
                               <Form.Group className=" " controlId="">
                                 <Form.Label>
