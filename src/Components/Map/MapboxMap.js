@@ -16,6 +16,7 @@ const MapboxMap = () => {
   const onDrawCreate = ({ features }) => {
     console.log(features);
     //console.log(features[0].geometry.coordinates);
+    // Comment
     let k = features[0].geometry.coordinates;
     console.log(k[0]);
   };

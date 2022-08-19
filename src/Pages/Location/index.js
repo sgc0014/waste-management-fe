@@ -14,6 +14,7 @@ import {
 import AddressGoogleMap from "../../Components/Map/AddressGoogleMap";
 import axios from "axios";
 import LocationHereMap from "../../Components/Map/LocationHereMap";
+import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
 import { DisplayMapFC } from "../../Components/Map/DisplayMapFC";
@@ -290,7 +291,9 @@ function Location(props) {
                         {/* Here  Map Component */}
                         {/* <LocationSearch /> */}
                         <div className="map-control">
-                          <LocationHereMap coords={coords} />
+                          {/* <LocationHereMap coords={coords} /> */}
+                          {console.log("coords --> ", coords)}
+                          <GoogleCustomMap coords={coords} />
 
                           {/* <AddressGoogleMap /> */}
                         </div>
