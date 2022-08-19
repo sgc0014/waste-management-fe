@@ -4,6 +4,21 @@
 .modal-body{
     border-top: none !important;
 }
-.dashboard-table.location-type{
-    
+.dashboard-table.location-type .table thead tr th:first-child{
+    width: 5%;
+}
+.dashboard-table.location-type .table thead tr th:nth-child(2){
+    width: 20%;
+}
+.dashboard-table.location-type .table thead tr th:nth-child(3){
+    width: 20%;
+}
+.dashboard-table.location-type .table thead tr th:nth-child(4){
+    width: 25%;
+}
+.dashboard-table.location-type .table thead tr th:nth-child(5){
+    width: 20%;
+}
+.dashboard-table.location-type .table thead tr th:nth-child(6){
+    width: 10%;
 }

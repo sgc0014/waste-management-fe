@@ -1,5 +1,5 @@
 import React from "react";
-import { Col, Row, Form, Container, Button, Table, Nav, Dropdown } from "react-bootstrap";
+import { Col, Row, Form, Container, Button, Table, Nav, Dropdown, Pagination } from "react-bootstrap";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -57,9 +57,9 @@ const Zones = (props) => {
                           aria-label="option 1"
                         />
                       </th>
-                      <th>Name</th>
-                      <th>Description(optional)</th>
-                      <th>Added Date</th>
+                      <th>ZONE Type Name</th>
+                      <th>DESCRIPTION</th>
+                      <th>CREATED BY</th>
                       <th>Action</th>
                     </tr>
                   </thead>
@@ -118,6 +118,17 @@ const Zones = (props) => {
                     </tr>
                   </tbody>
                 </Table>
+                <Row>
+                    <Col lg={12}>
+                      <Pagination>
+                        <Pagination.Item>Previous</Pagination.Item>
+                        <Pagination.Item>{1}</Pagination.Item>
+                        <Pagination.Item active>{2}</Pagination.Item>
+                        <Pagination.Item>{3}</Pagination.Item>
+                        <Pagination.Item>Next</Pagination.Item>
+                      </Pagination>
+                    </Col>
+                  </Row>
               </div>
             </div>
           </Col>

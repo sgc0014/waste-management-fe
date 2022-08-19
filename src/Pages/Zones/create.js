@@ -26,6 +26,10 @@ import { Wrapper } from "@googlemaps/react-wrapper";
 import Header from "../../Components/Header";
 import zoneIcon from "../../assets/images/activity_zone.svg";
 import deleteIcon from "../../assets/images/delete.svg";
+import zoneDeleteIcon from "../../assets/images/zone-delete.svg";
+import activityZone from "../../assets/images/zone-polygon.svg";
+import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
+import zoneMap from "../../assets/images/zone-demo-map.png";
 import "../../Css/create.css"
 
 const AddZone = (props) => {
@@ -59,7 +63,88 @@ const AddZone = (props) => {
                   <BiSearch />
                   <Form.Control type="search" placeholder="Search" />
                 </Form.Group>
-                <Button className="zone-btn"> + Add Zone</Button>
+                <Button className="zone-btn" onClick={handleShow}> + Add Zone</Button>
+                <Modal
+                  className="new-wastemgmt-model"
+                  show={show}
+                  onHide={handleClose}
+                >
+                  <Modal.Header closeButton>
+                    <Modal.Title>Add New Zone</Modal.Title>
+                  </Modal.Header>
+                  <Modal.Body>
+                    <Form>
+                      <Row>
+                        <Col lg={6}>
+                          <Form.Group className="mb-3" controlId="">
+                            <Form.Label>
+                              Zone Name <span className="require-star">*</span>{" "}
+                            </Form.Label>
+                            <Form.Control type="name" placeholder="Name Here" />
+                          </Form.Group>
+                        </Col>
+                        <Col lg={6}>
+                          <Form.Group className=" " controlId="">
+                            <Form.Label>
+                              Zone Type{" "}
+                              <span className="require-star">*</span>{" "}
+                            </Form.Label>
+                            <Form.Select aria-label="Default select example">
+                              <option>Select Type</option>
+                              <option value="1">One</option>
+                              <option value="2">Two</option>
+                              <option value="3">Three</option>
+                            </Form.Select>
+                          </Form.Group>
+                        </Col>
+                        <Col lg={9}>
+                          <div className="button-polygon">
+                            <Button variant="" className="btn-dark">
+                              <img src={activityZone} alt="" /> Polygon Tool (P)
+                            </Button>
+                            <Button variant="" className="btn-dark">
+                              <img src={activityZoneDelete} alt="" /> Delete Polygon
+                            </Button>
+                          </div>
+                        </Col>
+                        <Row>
+                          <Col lg={8}>
+                            <div className="new-zone-map">
+                              <img src={zoneMap} className="img-fluid" alt=""/>
+                            </div>
+
+                          </Col>
+                          <Col lg={4} className="p-0">
+                            <div className="properties-selected">
+                              <p>Properties Selected</p>
+                            </div>
+                          </Col>
+                        </Row>
+                      </Row>
+                    </Form>
+                  </Modal.Body>
+                  <Modal.Footer>
+                    <div className="model-footer-left">
+
+                    </div>
+                    <div className="model-footer-right">
+                      <Button
+                        className="btn-null"
+                        variant=""
+                        onClick={handleClose}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        className="btn-fill"
+                        variant=""
+                        onClick={handleClose}
+                      >
+                        Save
+                      </Button>
+                    </div>
+                  </Modal.Footer>
+                </Modal>
               </div>
               <div className="zone-list">
                 <ul className="zone-list-data">
@@ -212,22 +297,23 @@ const AddZone = (props) => {
                   </Form.Select>
                 </div>
                 <div className="zone-map-right">
-                  <Button type="button" className="view-zones-btn btn">
-                    Delete Zone
-                  </Button>
+
+                  <a href="#">
+                    <img src={zoneDeleteIcon} alt="" />
+                  </a>
+
                 </div>
               </div>
-              
+
               <div className="mt-3 map-view">
-              <div className="map-control">
-                    <a href="#">
-                      <img src={zoneIcon} alt=""/>
-                    </a>
-                     
-                    <a href="#">
-                      <img src={deleteIcon} alt=""/>
-                    </a>
-                  </div>
+                <div className="map-control">
+                  <a href="#">
+                    <img src={zoneIcon} alt="" />
+                  </a>
+                  <a href="#">
+                    <img src={deleteIcon} alt="" />
+                  </a>
+                </div>
                 {/* map */}
                 {/* <div id="map"></div> */}
 
@@ -237,7 +323,7 @@ const AddZone = (props) => {
                 {/* <Iframe iframe={demo["gmap"]} allow="autoplay" /> */}
                 {/* <Map /> */}
                 <Wrapper apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}></Wrapper>
-                  
+
               </div>
             </div>
           </Col>

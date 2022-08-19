@@ -18,25 +18,19 @@
     margin-bottom: 15px;
 }
 
-button.zone-btn {
-    border: 1px solid #82828b;
-    width: 100%;
-    padding: 8px 20px;
-    font-size: 16px;
 
-    color: #82828b;
-    background-color: transparent;
-}
-
-button.zone-btn:hover,
-button.zone-btn:focus {
-    border-color: #713ce6;
-    color: #713ce6;
-    background-color: transparent;
-}
 
 .search-box {
     position: relative;
+}
+
+.search-box::placeholder {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 21px;
+    text-align: center;
+    color: #B5B5C3;
 }
 
 .search-box svg {
@@ -92,7 +86,8 @@ ul.zone-list-data li:hover .right-items {
 ul.zone-list-data li:hover .left-items p {
     color: #181C32;
 }
-.map-view{
+
+.map-view {
     position: relative;
 }
 
@@ -101,12 +96,14 @@ ul.zone-list-data li:hover .left-items p {
     padding: 25px;
     border-radius: 20px;
     position: relative;
+    height: 100%;
 }
 
 .right-items a svg {
     color: #3F4254;
     font-size: 20px;
 }
+
 .map-control {
     position: absolute;
     display: flex;
@@ -114,16 +111,19 @@ ul.zone-list-data li:hover .left-items p {
     background-color: #fff;
     left: 20px;
     top: 17px;
-     
+
     border: 1px solid #E9E9ED;
     border-radius: 10px;
 }
+
 .map-control a {
     padding: 14px 11px;
 }
-.map-control a:first-child{
+
+.map-control a:first-child {
     border-bottom: 1px solid #EFF2F5;
 }
+
 button.view-control-btn {
     color: #82828b;
     font-size: 14px;
@@ -160,6 +160,8 @@ ul.zone-list-data li:hover .form-check-input[type=checkbox] {
 
 .zone-top {
     display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
     justify-content: space-between;
 }
 
@@ -168,6 +170,24 @@ button.zone-btn {
     border-radius: 6.175px;
     color: #7239EA;
     width: fit-content;
+    background-color: transparent;
+    padding: 9px 20px;
+}
+
+button.zone-btn:hover,
+button.zone-btn:focus {
+    border-color: #713ce6;
+    color: #713ce6;
+    background-color: transparent;
+}
+
+.zone-btn {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #7239EA;
 }
 
 .zone-pagination {
@@ -184,38 +204,105 @@ button.zone-btn {
     text-transform: uppercase;
     color: #A1A5B7;
 }
- 
+
 .zone-map-left {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
 }
+
 .selected-zone {
     position: relative;
 }
+
 .selected-zone img {
     position: absolute;
-    top: 20%;
+    top: 23%;
     left: 3%;
 }
+
 .selected-zone input {
-    background-color: #F5F8FA;
-    border: none;
-    padding: 10px 12px 10px 35px;
-    font-weight: 400;
-    font-size: 13px;
-    line-height: 21px;
-    color: #B5B5C3;
+    width: 250px;
+    height: 44px;
+    left: 932px;
+    top: 130px;
+    background: #F5F8FA;
+    border: 1px solid #F5F8FA;
+    border-radius: 6.175px;
+    padding-left: 40px;
 }
-.selected-zone input
-select.form-select{
+
+.selected-zone input select.form-select {
     margin: 0;
 }
-.zone-map-left select{
+
+.zone-map-left select {
     margin-bottom: 0;
     padding: 10px 14px;
     background-color: #fff;
     border: 1px solid #E9E9ED;
-    width: 60%;
+    width: 170px;
 }
- 
+
+.new-wastemgmt-model .modal-body input {
+    height: 44px;
+}
+
+select.form-select {
+    height: 44px;
+}
+
+.btn-dark {
+    background: #E9E9ED;
+    border-radius: 6.175px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    padding: 9px 20px;
+    color: #181C32;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+.button-polygon{
+    display: flex;
+    gap: 28px;
+    margin-bottom: 19px;
+}
+.properties-selected{
+    padding: 23px;
+    background-color: #F5F8FA;
+    height: 100%;
+    border-radius: 6.175px;
+}
+.properties-selected p{
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #181C32;
+}
+
+
+@media (max-width: 1199px) {
+    
+}
+
+@media (max-width: 991px) {
+
+}
+
+@media (max-width: 767px) {
+
+}
+
+@media (max-width: 575px) {
+
+}
+
+@media (max-width: 479px) {
+
+}

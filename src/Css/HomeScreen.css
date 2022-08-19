@@ -9,8 +9,11 @@
 }
 
 .new-wastemgmt-model .modal-title {
-    color: #0f1225;
+    font-weight: 400;
     font-size: 22px;
+    line-height: 27px;
+    text-align: center;
+    color: #181C32;
 }
 
 .new-wastemgmt-model .btn-close {
@@ -18,7 +21,7 @@
 }
 
 .new-wastemgmt-model .modal-header {
-    border-bottom: 1px dashed #f4f4f4;
+    border-bottom: 1px solid #EFF2F5;
 }
 
 .new-wastemgmt-model .modal-body input {

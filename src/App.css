@@ -49,9 +49,15 @@
 
 
 /* sidebar-1 */
+.dashboard-data {
+  display: flex;
+}
+
+.left-side-menu {
+  display: flex;
+}
 .logoImage {
-  height: 65px;
-  width: 65px;
+ 
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,10 +74,11 @@ nav.sidebar-nav {
   height: 100%;
   min-height: 100vh;
   padding: 30px;
+  width: 100px;
 }
 
 .logoImage img {
-  width: 54px;
+  width: 100%;
   object-fit: contain;
 }
 
@@ -127,6 +134,7 @@ a.nav-link.active img {
 
 .modal-footer{
   border-top: none;
+  justify-content: space-between;
 }
 
 /* sidebar-view */
@@ -136,6 +144,10 @@ a.nav-link.active img {
     box-shadow: 5px 0px 20px 0px #0000000d;
     position: relative;
     height: 100%;
+    width: 325px;
+}
+.dashboard-details-wrp {
+  flex: 1 1 100%;
 }
 
 .sidebar-view-page-title {
@@ -409,14 +421,17 @@ button.btn-filter:hover{
   color: #fff;
   background-color: #7239EA;
 }
-
+button:focus:not(:focus-visible) img {
+  filter: brightness(9);
+}
 button.btn.btn-opacity.btn {
   background: #E6DCFC;
   height: 44px;
-  width: 168px;
+  min-width: 168px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   font-weight: 400;
   font-size: 14px;
   line-height: 21px;
