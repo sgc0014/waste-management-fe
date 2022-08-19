@@ -104,7 +104,7 @@ ul.zone-list-data li:hover .left-items p {
     font-size: 20px;
 }
 
-.map-control {
+/* .map-control {
     position: absolute;
     display: flex;
     flex-direction: column;
@@ -114,7 +114,7 @@ ul.zone-list-data li:hover .left-items p {
 
     border: 1px solid #E9E9ED;
     border-radius: 10px;
-}
+} */
 
 .map-control a {
     padding: 14px 11px;

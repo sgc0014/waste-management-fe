@@ -58,8 +58,10 @@ function LocationHereMap(props) {
 
   return (
     <HPlatform
-      app_id="qMxyWJt6cRhyjpDNeC7A"
-      app_code="Q390QS9ASUCs73oK0R_IwiOoAjQMk"
+      app_id="2Ts3vDUTLPW8kNUtyFRY"
+      app_code="MDivMVFtNkpim-dWuetlWw"
+      // app_id="qMxyWJt6cRhyjpDNeC7A"
+      // app_code="Q390QS9ASUCs73oK0R_IwiOoAjQMk"
       useCIT
       useHTTPS
       includeUI
@@ -79,9 +81,9 @@ function LocationHereMap(props) {
       >
         <HMapLayer mapLayerType="terrain.traffic" />
         {/* <HMapPolyLine points={points} /> */}
-
+        {/* {console.log("get coords ==> ", props.coords, coordsData)} */}
         <HMapMarker
-          coords={props.coords.lat != "" ? props.coords : coords}
+          coords={props?.coords?.lat != "" ? props.coords : coordsData}
           icon={icon}
         />
       </HMap>
