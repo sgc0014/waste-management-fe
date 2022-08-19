@@ -11,7 +11,9 @@ import Bins from "../Pages/Bins";
 import Cities from "../Pages/Cities";
 import AddZone from "../Pages/Zones/create";
 import Login from "../Pages/Login";
-import LocationTypes from "../Pages/LocationTypes"
+import LocationTypes from "../Pages/LocationTypes";
+import LocationTypeGroup from "../Pages/LocationTypeGroup";
+import ZoneTypes from "../Pages/ZoneTypes";
 
 export default function Routes() {
   return (
@@ -19,6 +21,8 @@ export default function Routes() {
       <Switch>
         <Route path="/location" component={Location} />
         <Route path="/locationtypes" component={LocationTypes} />
+        <Route path="/locationtypegroup" component={LocationTypeGroup} />
+        <Route path="/zonetypes" component={ZoneTypes} />
         <Route path="/zones" component={Zones} />
         <Route path="/zones/add" component={AddZone} />
         <Route path="/places" component={Places} />

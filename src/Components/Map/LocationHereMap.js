@@ -4,7 +4,6 @@ import HPlatform, {
   HMapPolyLine,
   HMapLayer,
   HMapMarker,
-  HMapCircle,
 } from "react-here-map";
 
 function LocationHereMap(props) {
@@ -47,26 +46,13 @@ function LocationHereMap(props) {
   };
 
   getLocation();
-  const circleCoords = { lat: 52.5309825, lng: 13.3845921 };
-
-  const circleOptions = {
-    style: {
-      strokeColor: "green", // Color of the perimeter
-      lineWidth: 2,
-      // fill: "grey",
-
-      // opacity: "50%",
-      fillColor: "green", // Color of the circle
-    },
-  };
-  const coords = props?.coords?.lat != "" ? props.coords : coordsData;
+  const coords = { lat: getLatitude, lng: getLongtitude };
 
   const icon =
     '<svg width="24" height="24" ' +
     'xmlns="http://www.w3.org/2000/svg">' +
-    '<rect stroke="white" fill="#1b468d" fill-opacity: "25%", x="1" y="1" width="22" ' +
-    'height="22" />' +
-    '<text x="12" y="18" font-size="12pt" ' +
+    '<rect stroke="white" fill="#1b468d" x="1" y="1" width="22" ' +
+    'height="22" /><text x="12" y="18" font-size="12pt" ' +
     'font-family="Arial" font-weight="bold" text-anchor="middle" ' +
     'fill="white">H</text></svg>';
 
@@ -84,10 +70,8 @@ function LocationHereMap(props) {
     >
       <HMap
         style={{
-          flex: 1,
           height: "250px",
           width: "550px",
-          borderRadius: 10,
         }}
         mapOptions={{
           center: { lat: 21.03868, lng: 105.8349 },
@@ -102,12 +86,6 @@ function LocationHereMap(props) {
           coords={props?.coords?.lat != "" ? props.coords : coordsData}
           icon={icon}
         />
-        {/* <HMapCircle
-          coords={circleCoords}
-          radius={200000}
-          // options={circleOptions}
-          icon={icon}
-        /> */}
       </HMap>
     </HPlatform>
   );

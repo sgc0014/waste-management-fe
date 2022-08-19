@@ -63,6 +63,8 @@ import Bins from "../../Pages/Bins";
 import Cities from "../../Pages/Cities";
 import Login from "../../Pages/Login";
 import LocationTypes from "../../Pages/LocationTypes";
+import LocationTypeGroup from "../../Pages/LocationTypeGroup";
+import ZoneTypes from "../../Pages/ZoneTypes";
 
 const SideBar = () => {
   const history = useHistory();
@@ -151,11 +153,21 @@ const SideBar = () => {
                                 Location Types
                               </Nav.Link>
 
-                              <Nav.Link>Location Type Groups</Nav.Link>
                               <Nav.Link
-                                onClick={() => history.push("/zones")}
+                                onClick={() =>
+                                  history.push("/locationtypegroup")
+                                }
                                 className={
-                                  path === "/zones" || path === "/zones/add"
+                                  path === "/locationtypegroup" ? "active" : ""
+                                }
+                              >
+                                Location Type Groups
+                              </Nav.Link>
+
+                              <Nav.Link
+                                onClick={() => history.push("/zones/add")}
+                                className={
+                                  path === "/zones/add" || path === "/zones/add"
                                     ? "active"
                                     : ""
                                 }
@@ -163,7 +175,14 @@ const SideBar = () => {
                                 Zones{" "}
                               </Nav.Link>
 
-                              <Nav.Link>Zone Types</Nav.Link>
+                              <Nav.Link
+                                onClick={() => history.push("/zonetypes")}
+                                className={
+                                  path === "/zonetypes" ? "active" : ""
+                                }
+                              >
+                                Zone Types
+                              </Nav.Link>
                             </Nav>
                           </Accordion.Body>
                         </Accordion.Item>
@@ -262,6 +281,24 @@ const SideBar = () => {
             {path === "/locationtypes" && (
               <Col lg={8} className="p-0">
                 <LocationTypes
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </Col>
+            )}
+            {path === "/locationtypegroup" && (
+              <Col lg={8} className="p-0">
+                <LocationTypeGroup
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </Col>
+            )}
+            {path === "/zonetypes" && (
+              <Col lg={8} className="p-0">
+                <ZoneTypes
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}

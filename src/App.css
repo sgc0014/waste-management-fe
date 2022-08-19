@@ -127,6 +127,7 @@ a.nav-link.active img {
 
 .modal-footer{
   border-top: none;
+  justify-content: space-between;
 }
 
 /* sidebar-view */
@@ -409,14 +410,17 @@ button.btn-filter:hover{
   color: #fff;
   background-color: #7239EA;
 }
-
+button:focus:not(:focus-visible) img {
+  filter: brightness(9);
+}
 button.btn.btn-opacity.btn {
   background: #E6DCFC;
   height: 44px;
-  width: 168px;
+  min-width: 168px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   font-weight: 400;
   font-size: 14px;
   line-height: 21px;

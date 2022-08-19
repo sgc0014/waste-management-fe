@@ -9,8 +9,11 @@
 }
 
 .new-wastemgmt-model .modal-title {
-    color: #0f1225;
+    font-weight: 400;
     font-size: 22px;
+    line-height: 27px;
+    text-align: center;
+    color: #181C32;
 }
 
 .new-wastemgmt-model .btn-close {
@@ -18,7 +21,7 @@
 }
 
 .new-wastemgmt-model .modal-header {
-    border-bottom: 1px dashed #f4f4f4;
+    border-bottom: 1px solid #EFF2F5;
 }
 
 .new-wastemgmt-model .modal-body input {
@@ -138,113 +141,3 @@ button.btn-fill:hover img{
 }
  
  
-
-/* zone-list-wrp */
-
-.zone-list-wrp {
-    background-color: #fff;
-    padding: 25px;
-    border-radius: 20px;
-}
-
-.zone-list-wrp .search-box input {
-    background-color: #f1f8fb;
-    border: none;
-    padding: 11px 11px 11px 25px;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-button.zone-btn {
-    border: 1px solid #82828b;
-    width: 100%;
-    padding: 8px 20px;
-    font-size: 16px;
-
-    color: #82828b;
-    background-color: transparent;
-}
-button.zone-btn:hover,
-button.zone-btn:focus {
-    border-color: #713ce6;
-    color: #713ce6;
-    background-color: transparent;
-}
-.search-box {
-    position: relative;
-}
-
-.search-box svg {
-    position: absolute;
-    left: 3%;
-    top: 32%;
-}
-
-ul.zone-list-data {
-    margin-top: 15px;
-    padding: 0;
-    list-style: none;
-}
-ul.zone-list-data li:first-child {
-    border-top: 1px dashed #f4f4f4;
-}
-ul.zone-list-data li {
-    display: flex;
-    justify-content: space-between;
-    padding: 20px 0;
-    border-bottom: 1px dashed #f4f4f4;
-}
-
-.left-items {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.right-items {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    opacity: 0;
-    transition: all 0.2s ease-in-out;
-}
-ul.zone-list-data li:hover .right-items {
-    opacity: 1;
-}
-
-.left-items p {
-    margin: 0;
-    font-size: 14px;
-    color: #82828b;
-}
-ul.zone-list-data li:hover .left-items p {
-    color: #713ce6;
-}
-.zone-map {
-    background-color: #fff;
-    padding: 25px;
-    border-radius: 20px;
-}
-.right-items a svg {
-    color: #713ce6;
-    font-size: 20px;
-}
-button.view-control-btn {
-    background-color: #f1f8fb;
-    border-color: #82828b;
-    color: #82828b;
-    font-size: 14px;
-    padding: 10px 20px;
-}
-
-button.view-control-btn:hover,
-button.view-control-btn:focus {
-    background-color: #713ce6;
-    color: #fff;
-}
-
-.zone-map-top {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
