@@ -23,7 +23,7 @@ import { MdOutlineAdd } from "react-icons/md";
 import { HiFilter } from "react-icons/hi";
 import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import autoLocation from "../../assets/images/autoLocation.svg"
+import autoLocation from "../../assets/images/autoLocation.svg";
 // import "../../Css/LocationTable.css";
 import "../../Css/LocationTypes.css";
 
@@ -36,13 +36,11 @@ function LocationTypes(props) {
 
   const visiblePopup = (val) => {
     setshowPopup(val);
-  }
-
+  };
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
-
 
   return (
     <>
@@ -67,7 +65,8 @@ function LocationTypes(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                          Location Type Name <span className="require-star">*</span>{" "}
+                            Location Type Name{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control type="name" placeholder="Name Here" />
                         </Form.Group>
@@ -75,7 +74,8 @@ function LocationTypes(props) {
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
                           <Form.Label>
-                          Location Type Attribute <span className="require-star">*</span>{" "}
+                            Location Type Attribute{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select aria-label="Default select example">
                             <option>Select Attribute </option>
@@ -99,8 +99,6 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      
-
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -129,9 +127,9 @@ function LocationTypes(props) {
                 </Modal.Footer>
               </Modal>
 
-              <Modal show={showEditModal}
+              <Modal
+                show={showEditModal}
                 className="new-wastemgmt-model"
-
                 onHide={handleEditModalClose}
               >
                 <Modal.Header closeButton>
@@ -151,7 +149,8 @@ function LocationTypes(props) {
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
                           <Form.Label>
-                            Location Type <span className="require-star">*</span>{" "}
+                            Location Type{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select aria-label="Default select example">
                             <option>Select Type</option>
@@ -178,18 +177,20 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      
+
                       <Col lg={12}>
                         <div className="add-location">
-                          <Form.Label >
+                          <Form.Label>
                             Address <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <img className="auto-location" src={autoLocation} alt="" />
+                          <img
+                            className="auto-location"
+                            src={autoLocation}
+                            alt=""
+                          />
                           <Form.Control type="name" placeholder="" />
                         </div>
-
                       </Col>
-
 
                       {/* <Col lg={12}>
                         
@@ -215,7 +216,6 @@ function LocationTypes(props) {
                           <option>600 meters</option>
                           <option>700 meters</option>
                         </Form.Select>
-
                       </Col>
                       <Col lg={6} className="my-3">
                         <p className="model-text-details">
@@ -225,28 +225,32 @@ function LocationTypes(props) {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Created by
-                          </Form.Label>
-                          <Form.Control type="text" placeholder="Supervisor 13-02-2021" />
+                          <Form.Label>Created by</Form.Label>
+                          <Form.Control
+                            type="text"
+                            placeholder="Supervisor 13-02-2021"
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Customer(s)
-                          </Form.Label>
+                          <Form.Label>Customer(s)</Form.Label>
                           <div className="model-customer-box">
                             <ul>
-                              <li><span class="customer-list mb-1">Customer 1</span></li>
-                              <li><span class="customer-list mb-1">Customer 1</span></li>
+                              <li>
+                                <span class="customer-list mb-1">
+                                  Customer 1
+                                </span>
+                              </li>
+                              <li>
+                                <span class="customer-list mb-1">
+                                  Customer 1
+                                </span>
+                              </li>
                             </ul>
                           </div>
                         </Form.Group>
                       </Col>
-
-
-
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -274,9 +278,6 @@ function LocationTypes(props) {
                   </div>
                 </Modal.Footer>
               </Modal>
-
-
-
             </Col>
           </Row>
 
@@ -292,24 +293,27 @@ function LocationTypes(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter ms-2" onClick={()=> setshowFilterModal(true)}>
+                    <Button
+                      variant=""
+                      className="btn btn-filter ms-2"
+                      onClick={() => setshowFilterModal(true)}
+                    >
                       <HiFilter /> Filter
                     </Button>
-                    <Modal show={showFilterModal}
+                    <Modal
+                      show={showFilterModal}
                       className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}>
+                      onHide={handleFilterModalClose}
+                    >
                       <Modal.Header closeButton>
                         <Modal.Title>Filter Options</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
                           <Row>
-                             
                             <Col lg={12}>
                               <Form.Group className=" " controlId="">
-                                <Form.Label>
-                                  Location Type
-                                </Form.Label>
+                                <Form.Label>Location Type</Form.Label>
                                 <Form.Select aria-label="Default select example">
                                   <option>Select Type</option>
                                   <option value="1">One</option>
@@ -318,26 +322,20 @@ function LocationTypes(props) {
                                 </Form.Select>
                               </Form.Group>
                             </Col>
-                           
+
                             <Col lg={12} className="my-3">
-                              <Form.Label>
-                              Created By
-                              </Form.Label>
+                              <Form.Label>Created By</Form.Label>
                               <Form.Select>
                                 <option>Select</option>
                                 <option>1</option>
-
-                                
                               </Form.Select>
                             </Col>
-                          
                           </Row>
                         </Form>
                       </Modal.Body>
                       <Modal.Footer>
-                         
                         <div className="model-footer-right">
-                        <Button
+                          <Button
                             className="btn-null"
                             variant=""
                             onClick={handleFilterModalClose}
@@ -354,8 +352,6 @@ function LocationTypes(props) {
                         </div>
                       </Modal.Footer>
                     </Modal>
-
-                    
                   </div>
                   <div className="table-top-right">
                     <Button
@@ -392,12 +388,11 @@ function LocationTypes(props) {
                             aria-label="option 1"
                           />
                         </th>
-                        <th>Location Type  Name</th>
+                        <th>Location Type Name</th>
                         <th>Attribute(opt.)</th>
                         <th>DESCRIPTION</th>
                         <th>CREATED BY</th>
                         <th>Actions</th>
-                        
                       </tr>
                     </thead>
                     <tbody>
@@ -409,24 +404,28 @@ function LocationTypes(props) {
                           />
                         </td>
                         <td>Default Type 1</td>
-                        <td>
-                        Default
-                        </td>
-                        <td>
-                        Please add here your description of the place 
-                        </td>
-                        <td>
-                        System
-                        </td>
+                        <td>Default</td>
+                        <td>Please add here your description of the place</td>
+                        <td>System</td>
                         <td>
                           <Dropdown className="action-dropdown">
                             <Dropdown.Toggle variant="" id="dropdown-basic">
                               Action
                             </Dropdown.Toggle>
-                            <Dropdown.Menu >
+                            <Dropdown.Menu>
                               <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={() => setshowEditModal(true)}>Edit</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={() => setshowDeleteModal(true)}>Delete</Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={() => setshowEditModal(true)}
+                              >
+                                Edit
+                              </Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={() => setshowDeleteModal(true)}
+                              >
+                                Delete
+                              </Dropdown.Item>
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>
@@ -445,7 +444,6 @@ function LocationTypes(props) {
                     </Col>
                   </Row>
                 </div>
-
               </div>
             </Col>
           </Row>
@@ -453,7 +451,9 @@ function LocationTypes(props) {
             <Col lg={12}>
               <div className="footer">
                 <div className="footer-left">
-                  <p>Created by <a href="">Projaix</a> </p>
+                  <p>
+                    Created by <a href="">Projaix</a>{" "}
+                  </p>
                 </div>
                 <div className="footer-right">
                   <Nav.Link>About</Nav.Link>

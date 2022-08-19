@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import {
   Col,
   Row,
@@ -8,11 +8,11 @@ import {
   Nav,
   Modal,
   Table,
-  Pagination,
+  // Pagination,
   Dropdown,
 } from "react-bootstrap";
 import AddressGoogleMap from "../../Components/Map/AddressGoogleMap";
-
+import axios from "axios";
 import LocationHereMap from "../../Components/Map/LocationHereMap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
@@ -25,6 +25,10 @@ import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import autoLocation from "../../assets/images/autoLocation.svg";
 import "../../Css/LocationTable.css";
+import http from "../../http-common";
+import CustomPagination from "../../CustomPagination";
+
+const baseURL = "http://127.0.0.1:8000/api/location";
 
 function Location(props) {
   const { show, handleClose, handleShow } = props;
@@ -35,8 +39,70 @@ function Location(props) {
 
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [Address, setAddress] = useState("");
+  const [Name, setName] = useState("");
+  const [locationType, setlocationType] = useState("");
+  const [geofenceRadius, setgeofenceRadius] = useState("");
+  const [Description, setDescription] = useState("");
   const [coords, setcoords] = useState({ lat: "", lng: "" });
+  const [LocationData, setLocationData] = useState([]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
+
+  //Post Request
+
+  const [post, setPost] = React.useState(null);
+
+  let PageSize = 10;
+
+  React.useEffect(() => {
+    axios.get(`${baseURL}`).then((response) => {
+      setLocationData([...response.data]);
+    });
+  }, [post]);
+
+  const currentTableData = useMemo(() => {
+    const firstPageIndex = (currentPage - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    return LocationData.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, LocationData]);
+
+  function createLocation() {
+    axios
+      .post(baseURL, {
+        name: Name,
+        type: locationType,
+        address: Address,
+        customers: "",
+        description: Description,
+        latitude: coords.lat,
+        longitude: coords.lng,
+        geofenceradius: geofenceRadius,
+        createdby: "",
+      })
+      .then((response) => {
+        setPost(response.data);
+        handleClose();
+      });
+  }
+
+  // if (!post) return "No post!";
+
+  //End Post Request
+
+  // // Get Request
+  // const [post, setPost] = React.useState(null);
+
+  // React.useEffect(() => {
+  //   axios.get(baseURL).then((response) => {
+  //     setPost(response.data);
+  //   });
+  // }, []);
+  // console.log("Lcoation Data : ", post);
+  // if (!post) return null;
+
+  // End Get Request
 
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -114,7 +180,11 @@ function Location(props) {
                           <Form.Label>
                             Name <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="Name Here" />
+                          <Form.Control
+                            type="name"
+                            placeholder="Name Here"
+                            onChange={(e) => setName(e.target.value)}
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -123,11 +193,14 @@ function Location(props) {
                             Location Type{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Select aria-label="Default select example">
+                          <Form.Select
+                            aria-label="Default select example"
+                            onChange={(e) => setlocationType(e.target.value)}
+                          >
                             <option>Select Type</option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
+                            <option value="One">One</option>
+                            <option value="Two">Two</option>
+                            <option value="Three">Three</option>
                           </Form.Select>
                         </Form.Group>
                         <Form.Text className="text-muted my-2 d-block">
@@ -144,6 +217,7 @@ function Location(props) {
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "150px" }}
+                              onChange={(e) => setDescription(e.target.value)}
                             />
                           </FloatingLabel>
                         </Form.Group>
@@ -156,8 +230,8 @@ function Location(props) {
                           type="name"
                           placeholder=""
                           defaultValue={Address}
-                          // value={Address}
-                          onKeyUp={(e) => autosuggest(e)}
+                          value={Address}
+                          onChange={(e) => autosuggest(e)}
                         />
                         <p className="location-sub-text">
                           Drag the map marker to point location. Address field
@@ -197,10 +271,12 @@ function Location(props) {
                           Geofence radius{" "}
                           <span className="require-star">*</span>{" "}
                         </Form.Label>
-                        <Form.Select>
-                          <option>500 meters</option>
-                          <option>600 meters</option>
-                          <option>700 meters</option>
+                        <Form.Select
+                          onChange={(e) => setgeofenceRadius(e.target.value)}
+                        >
+                          <option value="500">500 meters</option>
+                          <option value="1000">1000 meters</option>
+                          <option value="1500">1500 meters</option>
                         </Form.Select>
                       </Col>
                       <Col lg={6} className="my-3">
@@ -240,7 +316,7 @@ function Location(props) {
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={handleClose}
+                      onClick={createLocation}
                     >
                       Save Place
                     </Button>
@@ -518,92 +594,102 @@ function Location(props) {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          />
-                        </td>
-                        <td>Location 1</td>
-                        <td>Depot</td>
-                        <td>Adress name 23 Suburb City</td>
-                        <td>
-                          <div className="customer-box">
-                            <span
-                              className="customer-list mb-1"
-                              onClick={() => visiblePopup(1)}
-                            >
-                              Customer 1
-                            </span>
-                            {showPopup === 1 ? (
-                              <div>
-                                <ul className="customer-list-box">
-                                  <li>
-                                    <span className="customer-list mb-1">
-                                      Customer 3
-                                    </span>{" "}
-                                  </li>
-                                  <li>
-                                    <span className="customer-list mb-1">
-                                      Customer 3
-                                    </span>{" "}
-                                  </li>
-                                  <li>
-                                    <span className="customer-list mb-1">
-                                      Customer 3
-                                    </span>{" "}
-                                  </li>
-                                  <li>
-                                    <span className="customer-list mb-1">
-                                      Customer 3
-                                    </span>{" "}
-                                  </li>
-                                  <li>
-                                    <span className="customer-list mb-1">
-                                      Customer 3
-                                    </span>{" "}
-                                  </li>
-                                  <li>
-                                    <span className="customer-list mb-1">
-                                      Customer 3
-                                    </span>{" "}
-                                  </li>
-                                </ul>
-                              </div>
-                            ) : (
-                              ""
-                            )}
-                          </div>
-                        </td>
-                        <td>
-                          <p>Please add here your description of the place </p>
-                        </td>
-                        <td>Supervisor</td>
-                        <td>
-                          <Dropdown className="action-dropdown">
-                            <Dropdown.Toggle variant="" id="dropdown-basic">
-                              Action
-                            </Dropdown.Toggle>
-                            <Dropdown.Menu>
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item
-                                href="#"
-                                onClick={() => setshowEditModal(true)}
-                              >
-                                Edit
-                              </Dropdown.Item>
-                              <Dropdown.Item
-                                href="#"
-                                onClick={() => setshowDeleteModal(true)}
-                              >
-                                Delete
-                              </Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </td>
-                      </tr>
-                      <tr>
+                      {currentTableData.map((data, index) => {
+                        return (
+                          <>
+                            <tr>
+                              <td>
+                                <Form.Check
+                                  className="table-check-box"
+                                  aria-label="option 1"
+                                />
+                              </td>
+
+                              <td>{data.name}</td>
+                              <td>{data.type}</td>
+                              <td>{data.address}</td>
+                              <td>
+                                <div className="customer-box">
+                                  <span
+                                    className="customer-list mb-1"
+                                    onClick={() => visiblePopup(index)}
+                                  >
+                                    {data.customers}
+                                  </span>
+                                  {showPopup === index ? (
+                                    <div>
+                                      <ul className="customer-list-box">
+                                        <li>
+                                          <span className="customer-list mb-1">
+                                            Customer 3
+                                          </span>{" "}
+                                        </li>
+                                        <li>
+                                          <span className="customer-list mb-1">
+                                            Customer 3
+                                          </span>{" "}
+                                        </li>
+                                        <li>
+                                          <span className="customer-list mb-1">
+                                            Customer 3
+                                          </span>{" "}
+                                        </li>
+                                        <li>
+                                          <span className="customer-list mb-1">
+                                            Customer 3
+                                          </span>{" "}
+                                        </li>
+                                        <li>
+                                          <span className="customer-list mb-1">
+                                            Customer 3
+                                          </span>{" "}
+                                        </li>
+                                        <li>
+                                          <span className="customer-list mb-1">
+                                            Customer 3
+                                          </span>{" "}
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  ) : (
+                                    ""
+                                  )}
+                                </div>
+                              </td>
+                              <td>
+                                <p>{data.address}</p>
+                              </td>
+                              <td>{data.createdby}</td>
+                              <td>
+                                <Dropdown className="action-dropdown">
+                                  <Dropdown.Toggle
+                                    variant=""
+                                    id="dropdown-basic"
+                                  >
+                                    Action
+                                  </Dropdown.Toggle>
+                                  <Dropdown.Menu>
+                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => setshowEditModal(true)}
+                                    >
+                                      Edit
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => setshowDeleteModal(true)}
+                                    >
+                                      Delete
+                                    </Dropdown.Item>
+                                  </Dropdown.Menu>
+                                </Dropdown>
+                              </td>
+                            </tr>
+                          </>
+                        );
+                      })}
+                      {/* <tr>
                         <td>
                           <Form.Check
                             className="table-check-box"
@@ -642,18 +728,18 @@ function Location(props) {
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>
-                      </tr>
+                      </tr> */}
                     </tbody>
                   </Table>
                   <Row>
                     <Col lg={12}>
-                      <Pagination>
-                        <Pagination.Item>Previous</Pagination.Item>
-                        <Pagination.Item>{1}</Pagination.Item>
-                        <Pagination.Item active>{2}</Pagination.Item>
-                        <Pagination.Item>{3}</Pagination.Item>
-                        <Pagination.Item>Next</Pagination.Item>
-                      </Pagination>
+                      <CustomPagination
+                        className="pagination-bar"
+                        currentPage={currentPage}
+                        totalCount={LocationData.length}
+                        pageSize={PageSize}
+                        onPageChange={(page) => setCurrentPage(page)}
+                      />
                     </Col>
                   </Row>
                 </div>

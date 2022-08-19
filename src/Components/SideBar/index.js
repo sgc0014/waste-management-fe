@@ -80,7 +80,6 @@ const SideBar = () => {
         <div className="dashboard">
           <Row>
             <Col md={1} className="p-0">
-
               <div className="sidebar">
                 <Navbar bg="" variant=" " className="sidebar-nav">
                   <Navbar.Brand href="/" className="logoImage">
@@ -109,7 +108,6 @@ const SideBar = () => {
             </Col>
             {path !== "/contracts" && (
               <Col md={3} className="p-0">
-
                 <div className="sidebar-view">
                   <div className="sidebar-view-page-title">
                     <h6>Configuration</h6>
@@ -126,8 +124,8 @@ const SideBar = () => {
                             <Nav.Link
                               className={
                                 path === "/location" ||
-                                  path === "/zones" ||
-                                  path === "/zones/add"
+                                path === "/zones" ||
+                                path === "/zones/add"
                                   ? "active"
                                   : ""
                               }
@@ -144,13 +142,16 @@ const SideBar = () => {
                                 Location
                               </Nav.Link>
 
-                              <Nav.Link>
+                              <Nav.Link
+                                onClick={() => history.push("/locationtypes")}
+                                className={
+                                  path === "/locationtypes" ? "active" : ""
+                                }
+                              >
                                 Location Types
                               </Nav.Link>
 
-                              <Nav.Link >
-                                Location Type Groups
-                              </Nav.Link>
+                              <Nav.Link>Location Type Groups</Nav.Link>
                               <Nav.Link
                                 onClick={() => history.push("/zones")}
                                 className={
@@ -162,9 +163,7 @@ const SideBar = () => {
                                 Zones{" "}
                               </Nav.Link>
 
-                              <Nav.Link >
-                                Zone Types
-                              </Nav.Link>
+                              <Nav.Link>Zone Types</Nav.Link>
                             </Nav>
                           </Accordion.Body>
                         </Accordion.Item>
@@ -180,10 +179,7 @@ const SideBar = () => {
                           </Accordion.Header>
                           <Accordion.Body>
                             <Nav className="">
-                              <Nav.Link>
-                                Customers Type
-                              </Nav.Link>
-
+                              <Nav.Link>Customers Type</Nav.Link>
                             </Nav>
                           </Accordion.Body>
                         </Accordion.Item>
@@ -230,29 +226,27 @@ const SideBar = () => {
                           <Accordion.Header>
                             <img src={listicon9} alt="" />
                             <Nav.Link onClick={() => history.push("/cities")}>
-
                               Cities
                             </Nav.Link>
                           </Accordion.Header>
                         </Accordion.Item>
                       </Accordion>
                     </div>
-
                   </div>
-                  
-            <div className="account-box">
-              <div className="user-image">
-                <img src={userImage} alt="" />
-              </div>
-              <div className="user-account">
-                <img src={userIcon} alt="" />
-                <h6>Supervisor Account</h6>
-                <img src={chevronRight} alt="" />
-              </div>
-              <div className="back-arrow">
-                <img src={backArrow} alt="" />
-              </div>
-            </div>
+
+                  <div className="account-box">
+                    <div className="user-image">
+                      <img src={userImage} alt="" />
+                    </div>
+                    <div className="user-account">
+                      <img src={userIcon} alt="" />
+                      <h6>Supervisor Account</h6>
+                      <img src={chevronRight} alt="" />
+                    </div>
+                    <div className="back-arrow">
+                      <img src={backArrow} alt="" />
+                    </div>
+                  </div>
                 </div>
               </Col>
             )}
@@ -374,9 +368,6 @@ const SideBar = () => {
             )}
 
             {/* <Routes/> */}
-
-
-
           </Row>
         </div>
       </Container>
