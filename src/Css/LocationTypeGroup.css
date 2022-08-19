@@ -1,0 +1,30 @@
+.table-badge {
+    color: #009EF7;
+    padding: 5px;
+    background-color: #F1FAFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5.525px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 11px;
+    width: -moz-fit-content;
+    width: fit-content;
+    min-width: 73px;
+}
+.zone-type-name {
+    margin-bottom: 45px;
+}
+.new-wastemgmt-model .modal-body .zone-type-created input{
+    border: 1px solid #E9E9ED;
+    background-color: #fff;
+}
+
+.search-box input::placeholder{
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 21px;
+    color: #B5B5C3;
+}

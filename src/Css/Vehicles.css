@@ -48,75 +48,7 @@ span.driver-name {
     border-radius: 5px !important;
 }
 
-
-/* model-css */
-
-.new-wastemgmt-model .modal-dialog {
-    min-width: 944px;
-  }
-  
-  .model-fields-title {
-    font-size: 13px;
-    color: #82828b;
-    text-transform: uppercase;
-  }
-  
-  .new-wastemgmt-model .modal-title {
-    color: #0f1225;
-    font-size: 22px;
-  }
-  
-  .new-wastemgmt-model .btn-close {
-    font-size: 14px;
-  }
-  
-  .new-wastemgmt-model .modal-header {
-    border-bottom: 1px dashed #f4f4f4;
-  }
-  
-  .new-wastemgmt-model .modal-body input {
-    background-color: #f1f8fb;
-    border: none;
-    padding: 11px;
-    font-size: 14px;
-  }
-  
-  .new-wastemgmt-model label.form-label {
-    font-size: 14px;
-  }
-  
-  .new-wastemgmt-model label.form-label span {
-    color: #f11432;
-  }
-  
-  .new-wastemgmt-model textarea {
-    resize: none;
-    background-color: #f1f8fb;
-    border: none;
-    padding: 11px;
-    font-size: 14px;
-  }
-  
  
-  
- 
-  
-  .model-text-details {
-    font-style: normal;
-    font-weight: 400;
-    font-size: 10px;
-    line-height: 21px;
-    color: #A1A5B7;
-    display: flex;
-    align-items: center;
-    margin-top: 27px;
-  }
-  
-  .model-footer-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
 
 /* model */
 .working-days-list .form-check {

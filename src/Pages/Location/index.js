@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Col,
   Row,
@@ -42,7 +42,7 @@ function Location(props) {
   const [Address, setAddress] = useState("");
   const [Name, setName] = useState("");
   const [locationType, setlocationType] = useState("");
-  const [geofenceRadius, setgeofenceRadius] = useState("");
+  const [geofenceRadius, setgeofenceRadius] = useState(500);
   const [Description, setDescription] = useState("");
   const [coords, setcoords] = useState({ lat: "", lng: "" });
   const [LocationData, setLocationData] = useState([]);
@@ -155,6 +155,30 @@ function Location(props) {
       ...updatedValue,
     }));
   };
+
+  const getLocation = () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(showPosition);
+    } else {
+      // x.innerHTML = "Geolocation is not supported by this browser.";
+      alert("Geolocation is not supported by this browser.");
+    }
+  };
+
+  const showPosition = (position) => {
+    const coordsdata1 = {
+      lat: position.coords.latitude,
+      lng: position.coords.longitude,
+    };
+    setcoords((coordsData) => ({
+      ...coordsData,
+      ...coordsdata1,
+    }));
+  };
+
+  useEffect(() => {
+    getLocation();
+  }, []);
 
   return (
     <>
@@ -273,11 +297,13 @@ function Location(props) {
                           <span className="require-star">*</span>{" "}
                         </Form.Label>
                         <Form.Select
-                          onChange={(e) => setgeofenceRadius(e.target.value)}
+                          onChange={(e) =>
+                            setgeofenceRadius(parseInt(e.target.value))
+                          }
                         >
-                          <option value="500">500 meters</option>
-                          <option value="1000">1000 meters</option>
-                          <option value="1500">1500 meters</option>
+                          <option value={500}>500 meters</option>
+                          <option value={1000}>1000 meters</option>
+                          <option value={1500}>1500 meters</option>
                         </Form.Select>
                       </Col>
                       <Col lg={6} className="my-3">
@@ -289,13 +315,12 @@ function Location(props) {
 
                       <Col lg={12}>
                         {/* Here  Map Component */}
-                        {/* <LocationSearch /> */}
                         <div className="map-control">
-                          {/* <LocationHereMap coords={coords} /> */}
-                          {console.log("coords --> ", coords)}
-                          <GoogleCustomMap coords={coords} />
-
-                          {/* <AddressGoogleMap /> */}
+                          <GoogleCustomMap
+                            coords={coords}
+                            address={Address}
+                            geofenceRadius={geofenceRadius}
+                          />
                         </div>
                         {/* <DisplayMapFC /> */}
                       </Col>
