@@ -246,8 +246,10 @@ button.zone-btn:focus {
     width: 170px;
 }
 
+
 .new-wastemgmt-model .modal-body input {
     height: 44px;
+    
 }
 
 select.form-select {

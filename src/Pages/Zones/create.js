@@ -13,7 +13,9 @@ import {
   Pagination,
 } from "react-bootstrap";
 import Map from "../../Components/Map/index_last";
+// import Mapleaflet from "../../Components/Map/Mapleaflet";
 import MapboxMap from "../../Components/Map/MapboxMap";
+import MapboxMapView from "../../Components/Map/MapboxMapView";
 import { DisplayMapFC } from "../../Components/Map/DisplayMapFC";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
@@ -30,7 +32,7 @@ import zoneDeleteIcon from "../../assets/images/zone-delete.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import zoneMap from "../../assets/images/zone-demo-map.png";
-import "../../Css/create.css"
+import "../../Css/create.css";
 
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
@@ -63,7 +65,10 @@ const AddZone = (props) => {
                   <BiSearch />
                   <Form.Control type="search" placeholder="Search" />
                 </Form.Group>
-                <Button className="zone-btn" onClick={handleShow}> + Add Zone</Button>
+                <Button className="zone-btn" onClick={handleShow}>
+                  {" "}
+                  + Add Zone
+                </Button>
                 <Modal
                   className="new-wastemgmt-model"
                   show={show}
@@ -86,8 +91,7 @@ const AddZone = (props) => {
                         <Col lg={6}>
                           <Form.Group className=" " controlId="">
                             <Form.Label>
-                              Zone Type{" "}
-                              <span className="require-star">*</span>{" "}
+                              Zone Type <span className="require-star">*</span>{" "}
                             </Form.Label>
                             <Form.Select aria-label="Default select example">
                               <option>Select Type</option>
@@ -103,16 +107,17 @@ const AddZone = (props) => {
                               <img src={activityZone} alt="" /> Polygon Tool (P)
                             </Button>
                             <Button variant="" className="btn-dark">
-                              <img src={activityZoneDelete} alt="" /> Delete Polygon
+                              <img src={activityZoneDelete} alt="" /> Delete
+                              Polygon
                             </Button>
                           </div>
                         </Col>
                         <Row>
                           <Col lg={8}>
                             <div className="new-zone-map">
-                              <img src={zoneMap} className="img-fluid" alt=""/>
+                              <MapboxMap />
+                              {/* <img src={zoneMap} className="img-fluid" alt="" /> */}
                             </div>
-
                           </Col>
                           <Col lg={4} className="p-0">
                             <div className="properties-selected">
@@ -124,9 +129,7 @@ const AddZone = (props) => {
                     </Form>
                   </Modal.Body>
                   <Modal.Footer>
-                    <div className="model-footer-left">
-
-                    </div>
+                    <div className="model-footer-left"></div>
                     <div className="model-footer-right">
                       <Button
                         className="btn-null"
@@ -279,7 +282,6 @@ const AddZone = (props) => {
                 </div>
               </div>
             </div>
-
           </Col>
           <Col lg={7}>
             <div className="zone-map">
@@ -297,11 +299,9 @@ const AddZone = (props) => {
                   </Form.Select>
                 </div>
                 <div className="zone-map-right">
-
                   <a href="#">
                     <img src={zoneDeleteIcon} alt="" />
                   </a>
-
                 </div>
               </div>
 
@@ -317,20 +317,40 @@ const AddZone = (props) => {
                 {/* map */}
                 {/* <div id="map"></div> */}
 
-                <MapboxMap />
+                {/* <Mapleaflet /> */}
                 {/* <DisplayMapFC /> */}
+
+                {/* <MapboxMapView /> */}
 
                 {/* <Iframe iframe={demo["gmap"]} allow="autoplay" /> */}
                 {/* <Map /> */}
-                <Wrapper apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}></Wrapper>
-
+                <Wrapper
+                  apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
+                ></Wrapper>
               </div>
             </div>
           </Col>
         </Row>
         <Row>
           <Col lg={12}>
-            <div class="footer"><div class="footer-left"><p>Created by <a href="">Projaix</a> </p></div><div class="footer-right"><a role="button" class="nav-link" tabindex="0" href="#">About</a><a role="button" class="nav-link" tabindex="0" href="#">Support</a><a role="button" class="nav-link" tabindex="0" href="#">Purchase</a></div></div>
+            <div class="footer">
+              <div class="footer-left">
+                <p>
+                  Created by <a href="">Projaix</a>{" "}
+                </p>
+              </div>
+              <div class="footer-right">
+                <a role="button" class="nav-link" tabindex="0" href="#">
+                  About
+                </a>
+                <a role="button" class="nav-link" tabindex="0" href="#">
+                  Support
+                </a>
+                <a role="button" class="nav-link" tabindex="0" href="#">
+                  Purchase
+                </a>
+              </div>
+            </div>
           </Col>
         </Row>
       </Container>
