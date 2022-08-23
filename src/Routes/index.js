@@ -5,6 +5,7 @@ import Zones from "../Pages/Zones";
 import Location from "../Pages/Location";
 import Places from "../Pages/Places";
 import Customers from "../Pages/Customers";
+import Customertypes from "../Pages/Customertypes";
 import Vehicles from "../Pages/Vehicles";
 import Contracts from "../Pages/Contracts";
 import Bins from "../Pages/Bins";
@@ -27,6 +28,7 @@ export default function Routes() {
         <Route path="/zones/add" component={AddZone} />
         <Route path="/places" component={Places} />
         <Route path="/customers" component={Customers} />
+        <Route path="/customertypes" component={Customertypes} />
         <Route path="/vehicles" component={Vehicles} />
         <Route path="/contracts" component={Contracts} />
         <Route path="/bins" component={Bins} />
