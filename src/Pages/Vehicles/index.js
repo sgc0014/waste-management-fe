@@ -9,6 +9,7 @@ import {
   Modal,
   Table,
   Badge,
+  Dropdown,
 } from "react-bootstrap";
 
 import FloatingLabel from "react-bootstrap/FloatingLabel";
@@ -173,7 +174,8 @@ function Vehicles(props) {
                           </div>
                         </Col>
                         <Col lg={8}>
-                          <Form.Group className="mb-3" controlId="">
+                          <Form.Group className="mb-3 
+                          " controlId="">
                             <Form.Select>
                               <option>Default select</option>
                             </Form.Select>
@@ -496,11 +498,12 @@ function Vehicles(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                  </div>
-                  <div className="table-top-right">
-                    <Button variant="" className="btn btn-opacity">
+                    <Button variant="" className="btn btn-filter ms-2 btn">
                       <HiFilter /> Filter
                     </Button>
+                  </div>
+                  <div className="table-top-right">
+                  
                     <Button
                       variant=""
                       className="btn btn-fill"
@@ -526,6 +529,7 @@ function Vehicles(props) {
                         <th>Customer</th>
                         <th>Working Activity</th>
                         <th>Driver</th>
+                        <th>CREATED BY</th>
                         <th>Action</th>
                       </tr>
                     </thead>
@@ -560,10 +564,18 @@ function Vehicles(props) {
                         <td>
                           <span className="driver-name">Andrew Thjomaski</span>{" "}
                         </td>
+                        <td>Supervisor</td>
                         <td>
-                          <Form.Select aria-label="Default select example">
-                            <option value="1">Action</option>
-                          </Form.Select>
+                        <Dropdown className="action-dropdown">
+                            <Dropdown.Toggle variant="" id="dropdown-basic">
+                              Action
+                            </Dropdown.Toggle>
+                            <Dropdown.Menu >
+                              <Dropdown.Item href="#">View</Dropdown.Item>
+                              <Dropdown.Item href="#" >Edit</Dropdown.Item>
+                              <Dropdown.Item href="#">Delete</Dropdown.Item>
+                            </Dropdown.Menu>
+                          </Dropdown>
                         </td>
                       </tr>
                       <tr>
@@ -596,10 +608,18 @@ function Vehicles(props) {
                         <td>
                           <span className="driver-name">Andrew Thjomaski</span>{" "}
                         </td>
+                        <td>Supervisor</td>
                         <td>
-                          <Form.Select aria-label="Default select example">
-                            <option value="1">Action</option>
-                          </Form.Select>
+                        <Dropdown className="action-dropdown">
+                            <Dropdown.Toggle variant="" id="dropdown-basic">
+                              Action
+                            </Dropdown.Toggle>
+                            <Dropdown.Menu >
+                              <Dropdown.Item href="#">View</Dropdown.Item>
+                              <Dropdown.Item href="#" >Edit</Dropdown.Item>
+                              <Dropdown.Item href="#">Delete</Dropdown.Item>
+                            </Dropdown.Menu>
+                          </Dropdown>
                         </td>
                       </tr>
                     </tbody>
