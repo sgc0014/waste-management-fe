@@ -11,12 +11,10 @@ const Map = ReactMapboxGl({
 });
 
 // function MapboxMap() {
-
 const MapboxMap = () => {
   const onDrawCreate = ({ features }) => {
     console.log(features);
     //console.log(features[0].geometry.coordinates);
-    // Comment
     let k = features[0].geometry.coordinates;
     console.log(k[0]);
   };
@@ -26,23 +24,17 @@ const MapboxMap = () => {
   };
 
   return (
-    <>
-      <div>
-        <Map
-          style="mapbox://styles/mapbox/streets-v9" // eslint-disable-line
-          containerStyle={{
-            height: "450px",
-            width: "600px",
-          }}
-        >
-          <DrawControl
-            position="top-right"
-            onDrawCreate={onDrawCreate}
-            onDrawUpdate={onDrawUpdate}
-          />
-        </Map>
-      </div>
-    </>
+    <div>
+      <Map
+        style="mapbox://styles/mapbox/streets-v9" // eslint-disable-line
+        containerStyle={{
+          width: "355px",
+          height: "420px",
+        }}
+      >
+        <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} />
+      </Map>
+    </div>
   );
 };
 

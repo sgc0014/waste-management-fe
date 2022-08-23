@@ -104,16 +104,29 @@ ul.zone-list-data li:hover .left-items p {
     font-size: 20px;
 }
 
-.map-control {
-    /* position: absolute;
+
+/* .map-control { */
+     /* position: absolute; */
+
+/* Commented By Md */
+/* .map-control {
+    position: absolute;
+>>>>>>> 8801cf245b79373dc607ce52faf93aa60f25498f
     display: flex;
     flex-direction: column;
     background-color: #fff;
     left: 20px;
     top: 17px;
+<<<<<<< HEAD
     border: 1px solid #E9E9ED;
     border-radius: 10px; */
-}
+/* } */
+
+
+    /* border: 1px solid #E9E9ED;
+    border-radius: 10px;
+} */ 
+
 
 .map-control a {
     padding: 14px 11px;
@@ -244,8 +257,13 @@ button.zone-btn:focus {
     width: 170px;
 }
 
+
 .new-wastemgmt-model .modal-body input {
     height: 44px;
+
+
+    
+
 }
 
 select.form-select {

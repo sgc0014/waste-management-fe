@@ -1,0 +1,47 @@
+body {
+    margin: 0;
+    padding: 0;
+  }  
+button.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon {
+    position: absolute;
+    left: 4%;
+    height: 35px;
+    top: 22%;
+    width: 30px;
+    width: 30%;
+    opacity: 0;
+}
+button.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash {
+    position: absolute;
+    left: 38%;
+    height: 35px;
+    top: 22%;
+    width: 30px;
+    width: 30%;
+    opacity: 0;
+}
+
+.mapboxgl-ctrl-bottom-right {
+    pointer-events: none;
+    opacity: 0;
+}
+/* .mapboxgl-ctrl-group.mapboxgl-ctrl{
+    pointer-events: none;
+    opacity: 0;
+} */
+.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_line {
+    pointer-events: none;
+    opacity: 0;
+}
+.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_point {
+    pointer-events: none;
+    opacity: 0;
+}
+.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_combine {
+    pointer-events: none;
+    opacity: 0;
+}
+.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_uncombine {
+    pointer-events: none;
+    opacity: 0;
+}
