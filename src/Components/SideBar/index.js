@@ -55,6 +55,7 @@ import Location from "../../Pages/Location";
 import Zones from "../../Pages/Zones";
 import AddZone from "../../Pages/Zones/create";
 import Customers from "../../Pages/Customers";
+import Customertypes from "../../Pages/Customertypes";
 import Vehicles from "../../Pages/Vehicles";
 import Drivers from "../../Pages/Drivers";
 import Places from "../../Pages/Places";
@@ -182,14 +183,20 @@ const SideBar = () => {
                             {/* <TiGroup /> */}
                             <img src={listicon6} alt="" />
                             <Nav.Link
-                              onClick={() => history.push("/customers")}
+                            
                             >
                               Customers
                             </Nav.Link>
                           </Accordion.Header>
                           <Accordion.Body>
+                          <Nav className="">
+                              <Nav.Link onClick={() => history.push("/customers")}
+                                className={path === "/customers" ? "active" : ""}>Customers</Nav.Link>
+                            </Nav>
+
                             <Nav className="">
-                              <Nav.Link>Customers Type</Nav.Link>
+                              <Nav.Link onClick={() => history.push("/customertypes")}
+                                className={path === "/customertypes" ? "active" : ""}>Customers Type</Nav.Link>
                             </Nav>
                           </Accordion.Body>
                         </Accordion.Item>
@@ -363,6 +370,17 @@ const SideBar = () => {
                 />
               </div>
             )}
+            
+            {path === "/customertypes" && (
+              <div className="dashboard-details-wrp">
+                <Customertypes
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </div>
+            )}
+
             {path === "/vehicles" && (
               <div className="dashboard-details-wrp">
                 <Vehicles

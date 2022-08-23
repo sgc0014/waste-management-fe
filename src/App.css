@@ -453,6 +453,20 @@ button.btn.btn-opacity.btn img {
   box-shadow: inherit !important;
 }
 
+p.model-fields-title {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 17px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #A1A5B7;
+}
+input.custom-input.form-control {
+  background: #FFFFFF;
+  border: 1px solid #E9E9ED;
+  border-radius: 6.175px;
+}
 @media (max-width: 1366px){
   button.btn.view-header-btn{
     font-size: 12px;

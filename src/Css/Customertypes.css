@@ -1,0 +1,29 @@
+ 
+
+.dashboard-table.customers-type-list-table .table tbody tr td:nth-child(2){
+    color: #3F4254;
+}
+.dashboard-table.customers-type-list-table .table thead tr th:first-child{
+    width: 5%;
+}
+.dashboard-table.customers-type-list-table .table thead tr th:nth-child(2){
+    width: 30%;
+}
+
+.dashboard-table.customers-type-list-table .table thead tr th:nth-child(3){
+    width: 40%;
+}
+
+.dashboard-table.customers-type-list-table .table thead tr th:nth-child(4){
+    width: 10%;
+}
+
+.dashboard-table.customers-type-list-table .table thead tr th:nth-child(5){
+    width: 10%;
+}
+input.custom-input.form-control {
+    background: #FFFFFF;
+    border: 1px solid #E9E9ED;
+    border-radius: 6.175px;
+  }
+ 
