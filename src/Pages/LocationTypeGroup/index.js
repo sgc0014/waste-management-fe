@@ -378,7 +378,7 @@ function LocationTypeGroup(props) {
                       onHide={handleClose}
                     >
                       <Modal.Header closeButton>
-                        <Modal.Title>Edit Zone Group</Modal.Title>
+                        <Modal.Title>Add New Location Type Group</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
@@ -442,6 +442,7 @@ function LocationTypeGroup(props) {
                         </div>
                       </Modal.Footer>
                     </Modal>
+                    
                     <Button
                       variant=""
                       className="btn btn-fill"

@@ -42,8 +42,8 @@ const Header = () => {
           </div>
           <div className="view-zones">
             <Nav.Link href="/location">
-              <Button className="btn view-zones-btn">View Location</Button>
-              <Button className="btn view-zones-btn ms-3">View  Location Groups</Button>
+              <Button className="btn view-header-btn">View Location</Button>
+              <Button className="btn view-header-btn ms-3">View  Location Groups</Button>
             </Nav.Link>{" "}
           </div>
         </div>

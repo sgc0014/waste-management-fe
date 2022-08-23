@@ -336,7 +336,7 @@ ul.header-pagination li:last-child a{
   font-weight: 500;
 }
 
-button.btn.view-zones-btn {
+button.btn.view-header-btn {
   background-color: #E9E9ED;
   border: none;
   padding: 10px 20px;
@@ -451,4 +451,35 @@ button.btn.btn-opacity.btn img {
 
 .accordion-button:not(.collapsed){
   box-shadow: inherit !important;
+}
+
+@media (max-width: 1366px){
+  button.btn.view-header-btn{
+    font-size: 12px;
+    padding: 8px 15px;
+  }
+  ul.header-pagination li a{
+    font-size: 11px;
+  }
+  
+}
+
+@media (max-width: 1199px) {
+  
+}
+
+@media (max-width: 991px) {
+
+}
+
+@media (max-width: 767px) { 
+
+}
+
+@media (max-width: 575px) {
+ 
+}
+
+@media (max-width: 479px) {
+
 }
