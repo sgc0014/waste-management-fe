@@ -49,9 +49,15 @@
 
 
 /* sidebar-1 */
+.dashboard-data {
+  display: flex;
+}
+
+.left-side-menu {
+  display: flex;
+}
 .logoImage {
-  height: 65px;
-  width: 65px;
+ 
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,10 +74,11 @@ nav.sidebar-nav {
   height: 100%;
   min-height: 100vh;
   padding: 30px;
+  width: 100px;
 }
 
 .logoImage img {
-  width: 54px;
+  width: 100%;
   object-fit: contain;
 }
 
@@ -137,6 +144,10 @@ a.nav-link.active img {
     box-shadow: 5px 0px 20px 0px #0000000d;
     position: relative;
     height: 100%;
+    width: 325px;
+}
+.dashboard-details-wrp {
+  flex: 1 1 100%;
 }
 
 .sidebar-view-page-title {
@@ -325,7 +336,7 @@ ul.header-pagination li:last-child a{
   font-weight: 500;
 }
 
-button.btn.view-zones-btn {
+button.btn.view-header-btn {
   background-color: #E9E9ED;
   border: none;
   padding: 10px 20px;
@@ -440,4 +451,35 @@ button.btn.btn-opacity.btn img {
 
 .accordion-button:not(.collapsed){
   box-shadow: inherit !important;
+}
+
+@media (max-width: 1366px){
+  button.btn.view-header-btn{
+    font-size: 12px;
+    padding: 8px 15px;
+  }
+  ul.header-pagination li a{
+    font-size: 11px;
+  }
+  
+}
+
+@media (max-width: 1199px) {
+  
+}
+
+@media (max-width: 991px) {
+
+}
+
+@media (max-width: 767px) { 
+
+}
+
+@media (max-width: 575px) {
+ 
+}
+
+@media (max-width: 479px) {
+
 }

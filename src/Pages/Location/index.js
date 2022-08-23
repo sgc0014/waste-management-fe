@@ -564,7 +564,7 @@ function Location(props) {
                             variant=""
                             onClick={handleFilterModalClose}
                           >
-                            Cancel
+                            Reset
                           </Button>
                           <Button
                             className="btn-fill"

@@ -343,7 +343,7 @@ function LocationTypes(props) {
                             variant=""
                             onClick={handleFilterModalClose}
                           >
-                            Cancel
+                            Reset
                           </Button>
                           <Button
                             className="btn-fill"
@@ -371,7 +371,7 @@ function LocationTypes(props) {
                       className="btn btn-opacity"
                       onClick={handleShow}
                     >
-                      <img src={addIconColor} alt="" /> Add Type
+                      <img src={addIconColor} alt="" /> Add Location
                     </Button>
                     <Button
                       variant=""

@@ -78,10 +78,12 @@ const SideBar = () => {
   });
   return (
     <>
-      <Container fluid>
+      <Container fluid className="p-0">
         <div className="dashboard">
-          <Row>
-            <Col md={1} className="p-0">
+
+          <div className="dashboard-data">
+            <div className="left-side-menu">
+
               <div className="sidebar">
                 <Navbar bg="" variant=" " className="sidebar-nav">
                   <Navbar.Brand href="/" className="logoImage">
@@ -107,14 +109,13 @@ const SideBar = () => {
                   </Nav>
                 </Navbar>
               </div>
-            </Col>
-            {path !== "/contracts" && (
-              <Col md={3} className="p-0">
+
+              {path !== "/contracts" && (
+
                 <div className="sidebar-view">
                   <div className="sidebar-view-page-title">
                     <h6>Configuration</h6>
                   </div>
-
                   <div className="sidebar-view-sub-menu">
                     <p>Fleet & Customers Management </p>
                     <div className="subMenu-List">
@@ -144,25 +145,17 @@ const SideBar = () => {
                                 Location
                               </Nav.Link>
 
-                              <Nav.Link
-                                onClick={() => history.push("/locationtypes")}
-                                className={
-                                  path === "/locationtypes" ? "active" : ""
-                                }
-                              >
+
+                              <Nav.Link onClick={() => history.push("/locationtypes")}
+                                className={path === "/locationtypes" ? "active" : ""}>
                                 Location Types
                               </Nav.Link>
 
-                              <Nav.Link
-                                onClick={() =>
-                                  history.push("/locationtypegroup")
-                                }
-                                className={
-                                  path === "/locationtypegroup" ? "active" : ""
-                                }
-                              >
+                              <Nav.Link onClick={() => history.push("/locationtypegroup")}
+                                className={path === "/locationtypegroup" ? "active" : ""}>
                                 Location Type Groups
                               </Nav.Link>
+
 
                               <Nav.Link
                                 onClick={() => history.push("/zones/add")}
@@ -175,14 +168,12 @@ const SideBar = () => {
                                 Zones{" "}
                               </Nav.Link>
 
-                              <Nav.Link
-                                onClick={() => history.push("/zonetypes")}
-                                className={
-                                  path === "/zonetypes" ? "active" : ""
-                                }
-                              >
+
+                              <Nav.Link onClick={() => history.push("/zonetypes")}
+                                className={path === "/zonetypes" ? "active" : ""}>
                                 Zone Types
                               </Nav.Link>
+
                             </Nav>
                           </Accordion.Body>
                         </Accordion.Item>
@@ -233,14 +224,7 @@ const SideBar = () => {
                             <img src={listicon8} alt="" /> Objects
                           </Accordion.Header>
                         </Accordion.Item>
-                        <Accordion.Item eventKey="4">
-                          <Accordion.Header>
-                            <RiDeleteBin7Fill />
-                            <Nav.Link onClick={() => history.push("/bins")}>
-                              Bins
-                            </Nav.Link>
-                          </Accordion.Header>
-                        </Accordion.Item>
+
                         <Accordion.Item eventKey="5">
                           <Accordion.Header>
                             <img src={listicon9} alt="" />
@@ -266,128 +250,145 @@ const SideBar = () => {
                       <img src={backArrow} alt="" />
                     </div>
                   </div>
+
+
+                  <div className="account-box">
+                    <div className="user-image">
+                      <img src={userImage} alt="" />
+                    </div>
+                    <div className="user-account">
+                      <img src={userIcon} alt="" />
+                      <h6>Supervisor Account</h6>
+                      <img src={chevronRight} alt="" />
+                    </div>
+                    <div className="back-arrow">
+                      <img src={backArrow} alt="" />
+                    </div>
+                  </div>
+
                 </div>
-              </Col>
-            )}
+              )}
+            </div>
             {path === "/location" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <Location
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
+
             {path === "/locationtypes" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <LocationTypes
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
             {path === "/locationtypegroup" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <LocationTypeGroup
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
             {path === "/zonetypes" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <ZoneTypes
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
             {path === "/zones" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <Zones
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
             {path === "/zones/add" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <AddZone
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
             {path === "/contracts" && (
-              <Col lg={11} className="p-0">
+              <div className="dashboard-details-wrp">
                 <Contracts
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
 
             {path === "/bins" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <Bins
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
 
             {path === "/cities" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <Cities
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
 
             {path === "/customers" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <Customers
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
             {path === "/vehicles" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <Vehicles
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
             {path === "/places" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <Places
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
             {path === "/drivers" && (
-              <Col lg={8} className="p-0">
+              <div className="dashboard-details-wrp">
                 <Drivers
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </Col>
+              </div>
             )}
             {path === "/login" && (
               <Login
@@ -405,7 +406,12 @@ const SideBar = () => {
             )}
 
             {/* <Routes/> */}
-          </Row>
+
+
+
+
+          </div>
+
         </div>
       </Container>
     </>
