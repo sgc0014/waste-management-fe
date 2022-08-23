@@ -416,12 +416,18 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     top: 392px;
     left: 88%;
     background-color: #f5f8fa;
-    border-color: #f5f8fa;
+    border: none;
+
 }
 .locationicon:hover{
     background-color: #f5f8fa;
-    border: none;
     Text-Decoration: None !important
+}
+.locationicon:focus{
+    background-color: transparent;
+}
+.locationicon:focus:not(:focus-visible) img{
+    filter: inherit;
 }
 @media (min-width: 1199px) {
     .table-top-right {

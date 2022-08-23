@@ -33,8 +33,9 @@ import "../../Css/LocationTable.css";
 import http from "../../http-common";
 import CustomPagination from "../../CustomPagination";
 
-const baseURL = "http://127.0.0.1:8000/api/location";
-
+// const baseURL = "http://127.0.0.1:8000/api/location";
+const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
+const alllocationUrl = `http://132.145.149.69:8000/api/location/allLocation/`;
 function Location(props) {
   const { show, handleClose, handleShow } = props;
   const [showPopup, setshowPopup] = useState(false);
@@ -50,10 +51,32 @@ function Location(props) {
   const [Description, setDescription] = useState("");
   const [coords, setcoords] = useState({ lat: "", lng: "" });
   const [LocationData, setLocationData] = useState([]);
-
+  const [getAccessToken, setAccessToken] = React.useState(null);
   const [currentPage, setCurrentPage] = useState(1);
 
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
+  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+  const config = {
+    headers: {
+      Accept: "application/json",
+
+      Authorization: `Bearer ${getAccessToken}`,
+    },
+  };
+
+  useEffect(() => {
+    axios
+      .post(baseURL, {
+        email: "admin@gmail.com",
+        password: "admin@123",
+      })
+      .then((response) => {
+        // LocationTy(response.data);
+        console.log("Access Data 1: ", response.data["token"]);
+        console.log("Access Token 1: ", response.data["token"]["access"]);
+        setAccessToken(response.data["token"]["access"]);
+      });
+  }, []);
 
   //Post Request
 
@@ -62,7 +85,7 @@ function Location(props) {
   let PageSize = 10;
 
   React.useEffect(() => {
-    axios.get(`${baseURL}`).then((response) => {
+    axios.get(`${alllocationUrl}`, config).then((response) => {
       setLocationData([...response.data]);
     });
   }, [post]);
@@ -75,17 +98,21 @@ function Location(props) {
 
   function createLocation() {
     axios
-      .post(baseURL, {
-        name: Name,
-        type: locationType,
-        address: Address,
-        customers: "",
-        description: Description,
-        latitude: coords.lat,
-        longitude: coords.lng,
-        geofenceradius: geofenceRadius,
-        createdby: "",
-      })
+      .post(
+        locationUrl,
+        {
+          name: Name,
+          description: Description,
+          address: Address,
+          latitude: coords.lat,
+          longitude: coords.lng,
+          geofence_radius: geofenceRadius,
+          type: 1,
+
+          customers: [1],
+        },
+        config
+      )
       .then((response) => {
         setPost(response.data);
         handleClose();
@@ -281,7 +308,7 @@ function Location(props) {
 
                         <Button
                           text="Allow access"
-                          tone="primary"
+                          tone=""
                           onClick={requestLocation}
                           className="locationicon"
                         >

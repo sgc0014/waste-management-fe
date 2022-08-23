@@ -86,13 +86,13 @@ function LocationTypes(props) {
   const config = {
     headers: {
       Accept: "application/json",
-      "Content-Type": "application/x-www-form-urlencoded",
+
       Authorization: `Bearer ${getAccessToken}`,
     },
   };
   const usersData = {
-    attribute: "Type 2",
-    name: "STARTING POINT",
+    attribute: "STARTING POINT",
+    name: "Type1",
   };
 
   function createLocationTypes() {
