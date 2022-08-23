@@ -11,6 +11,8 @@ import {
   // Pagination,
   Dropdown,
 } from "react-bootstrap";
+// import fontawesome from "@fortawesome/fontawesome";
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import AddressGoogleMap from "../../Components/Map/AddressGoogleMap";
 import axios from "axios";
 import LocationHereMap from "../../Components/Map/LocationHereMap";
@@ -25,6 +27,8 @@ import { HiFilter } from "react-icons/hi";
 import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import autoLocation from "../../assets/images/autoLocation.svg";
+
+import locationicon from "../../assets/images/locationicon.svg";
 import "../../Css/LocationTable.css";
 import http from "../../http-common";
 import CustomPagination from "../../CustomPagination";
@@ -180,6 +184,21 @@ function Location(props) {
     getLocation();
   }, []);
 
+  // function updateLocation({ coords }) {
+  //   setFilterState({
+  //     ...filterState,
+  //     currentLocation: {
+  //       lat: coords.latitude,
+  //       lng: coords.longitude,
+  //     },
+  //   });
+  // }
+
+  function requestLocation() {
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(showPosition);
+    }
+  }
   return (
     <>
       <div className="dashboard-view">
@@ -258,6 +277,16 @@ function Location(props) {
                           value={Address}
                           onChange={(e) => autosuggest(e)}
                         />
+                        {/* <FontAwesomeIcon icon="fad fa-location" /> */}
+
+                        <Button
+                          text="Allow access"
+                          tone="primary"
+                          onClick={requestLocation}
+                          className="locationicon"
+                        >
+                          <img src={locationicon} alt="" />
+                        </Button>
                         <p className="location-sub-text">
                           Drag the map marker to point location. Address field
                           given above can be used to search location.
