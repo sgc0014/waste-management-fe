@@ -35,14 +35,18 @@ import CustomPagination from "../../CustomPagination";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
 const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
-const alllocationUrl = `http://132.145.149.69:8000/api/location/allLocation/`;
+const alllocationUrl = `http://132.145.149.69:8000/api/location/allLocations/`;
+let id = 10;
+const deleteSingleLocation = `http://132.145.149.69:8000/api/location/accessSingleLocation/{${id}}`;
+
+let PageSize = 10;
+
 function Location(props) {
   const { show, handleClose, handleShow } = props;
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
-
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [Address, setAddress] = useState("");
   const [Name, setName] = useState("");
@@ -51,15 +55,18 @@ function Location(props) {
   const [Description, setDescription] = useState("");
   const [coords, setcoords] = useState({ lat: "", lng: "" });
   const [LocationData, setLocationData] = useState([]);
-  const [getAccessToken, setAccessToken] = React.useState(null);
+  const [getAccessToken, setAccessToken] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [post, setPost] = React.useState(null);
 
+  const [deleteId, setDeleteId] = useState("");
+  var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-  const config = {
+
+  let config = {
     headers: {
       Accept: "application/json",
-
       Authorization: `Bearer ${getAccessToken}`,
     },
   };
@@ -71,30 +78,74 @@ function Location(props) {
         password: "admin@123",
       })
       .then((response) => {
-        // LocationTy(response.data);
-        console.log("Access Data 1: ", response.data["token"]);
-        console.log("Access Token 1: ", response.data["token"]["access"]);
-        setAccessToken(response.data["token"]["access"]);
+        Token = response.data.token.access;
+        setAccessToken(Token);
+        console.log("Token --> ", Token);
+
+        axios
+          .get(`${alllocationUrl}`, {
+            headers: {
+              Accept: "application/json",
+              Authorization: `Bearer ${Token}`,
+            },
+          })
+          .then((response) => {
+            console.log("Results : ", response.data.results);
+            setLocationData([...response.data.results]);
+            console.log("All Lcoation", response.data);
+          });
+        getLocation();
       });
-  }, []);
-
-  //Post Request
-
-  const [post, setPost] = React.useState(null);
-
-  let PageSize = 10;
-
-  React.useEffect(() => {
-    axios.get(`${alllocationUrl}`, config).then((response) => {
-      setLocationData([...response.data]);
-    });
   }, [post]);
 
+  // React.useEffect(() => {
+  //   axios.get(`${alllocationUrl}`, config).then((response) => {
+  //     setLocationData([...response.data]);
+  //     console.log("All Lcoation", response.data);
+  //   });
+  // }, [post]);
+
+  // useEffect(() => {
+  //   console.log("Config In Use Efect  : ", config);
+  //   console.log("Get Acess Token : ", getAccessToken);
+  //   axios.get(`${alllocationUrl}`, config).then((response) => {
+  //     setLocationData([...response.data]);
+
+  //     console.log("All Lcoation", response.data);
+  //   });
+  // }, []);
+
+  // getallLocations();
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
     return LocationData.slice(firstPageIndex, lastPageIndex);
   }, [currentPage, LocationData]);
+
+  const deletehandleClick = (event, param) => {
+    console.log(event);
+    console.log(param);
+  };
+
+  function deleteLocation() {
+    console.log("Access ID : ", deleteId);
+    axios
+      .get(
+        `http://132.145.149.69:8000/api/location/accessSingleLocation/${deleteId}`,
+        {
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${getAccessToken}`,
+          },
+        }
+      )
+      .then((response) => {
+        console.log("Delete Response  : ", response);
+        // console.log("Results : ", response.data.results);
+        // setLocationData([...response.data.results]);
+        // console.log("All Lcoation", response.data);
+      });
+  }
 
   function createLocation() {
     axios
@@ -108,7 +159,6 @@ function Location(props) {
           longitude: coords.lng,
           geofence_radius: geofenceRadius,
           type: 1,
-
           customers: [1],
         },
         config
@@ -207,9 +257,13 @@ function Location(props) {
     }));
   };
 
-  useEffect(() => {
-    getLocation();
-  }, []);
+  function navClick() {
+    alert("Clicked ");
+  }
+
+  // useEffect(() => {
+  //   getLocation();
+  // }, []);
 
   // function updateLocation({ coords }) {
   //   setFilterState({
@@ -274,8 +328,11 @@ function Location(props) {
                             <option value="Three">Three</option>
                           </Form.Select>
                         </Form.Group>
-                        <Form.Text className="text-muted my-2 d-block">
-                          <Nav.Link>+ Create New Type</Nav.Link>
+                        <Form.Text
+                          onClick={showEditModal}
+                          className="text-muted my-2 d-block"
+                        >
+                          <Nav.Link onClick={show}>+ Create New Type</Nav.Link>
                         </Form.Text>
                       </Col>
                       <Col lg={12}>
@@ -320,7 +377,7 @@ function Location(props) {
                         </p>
                         {AutocompleteList.length > 0 ? (
                           <div class="dropdowndiv">
-                            <ul>
+                            <ul className="dropdowndivul">
                               {AutocompleteList.map((todo) => {
                                 return (
                                   <li
@@ -479,10 +536,15 @@ function Location(props) {
                       <Col lg={12}>
                         {/* Here  Map Component */}
                         {/* <LocationSearch /> */}
-                        <div className="map-control" s>
-                          <LocationHereMap />
+                        <div className="map-control">
+                          <GoogleCustomMap
+                            coords={coords}
+                            address={Address}
+                            geofenceRadius={geofenceRadius}
+                          />
+                          {/* <LocationHereMap />
                           Google Map
-                          <AddressGoogleMap />
+                          <AddressGoogleMap /> */}
                         </div>
                         {/* <DisplayMapFC /> */}
                       </Col>
@@ -688,9 +750,12 @@ function Location(props) {
                                   aria-label="option 1"
                                 />
                               </td>
-
+                              {console.log(
+                                "Data In Table : ",
+                                data.type["name"]
+                              )}
                               <td>{data.name}</td>
-                              <td>{data.type}</td>
+                              <td>{data.type["name"]}</td>
                               <td>{data.address}</td>
                               <td>
                                 <div className="customer-box">
@@ -741,9 +806,9 @@ function Location(props) {
                                 </div>
                               </td>
                               <td>
-                                <p>{data.address}</p>
+                                <p>{data.description}</p>
                               </td>
-                              <td>{data.createdby}</td>
+                              <td>{data.created_by.username}</td>
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
@@ -762,7 +827,13 @@ function Location(props) {
                                     </Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
-                                      onClick={() => setshowDeleteModal(true)}
+                                      // onClick={event => deletehandleClick(event, {data.id})}
+                                      onClick={() => {
+                                        setDeleteId(data.id);
+                                        // setDeleteId({data:{data.id}})
+                                        setshowDeleteModal(true);
+                                        // showDeleteModal(true);
+                                      }}
                                     >
                                       Delete
                                     </Dropdown.Item>
@@ -869,11 +940,8 @@ function Location(props) {
             >
               Cancel
             </Button>
-            <Button
-              variant=""
-              className="delete"
-              onClick={handleDeleteModalClose}
-            >
+
+            <Button variant="" className="delete" onClick={deleteLocation}>
               Delete
             </Button>
           </Modal.Footer>

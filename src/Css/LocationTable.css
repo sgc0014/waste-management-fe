@@ -429,6 +429,9 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
 .locationicon:focus:not(:focus-visible) img{
     filter: inherit;
 }
+.dropdowndivul{
+    cursor: pointer;
+}
 @media (min-width: 1199px) {
     .table-top-right {
         flex-wrap: wrap;

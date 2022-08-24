@@ -1,5 +1,5 @@
-import React from "react";
-import { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+// import { useEffect, useMemo, useState } from "react";
 import {
   Col,
   Row,
@@ -25,26 +25,53 @@ import { HiFilter } from "react-icons/hi";
 import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import autoLocation from "../../assets/images/autoLocation.svg";
+import { ToastContainer, toast } from "react-toastify";
+import CustomPagination from "../../CustomPagination";
+import "react-toastify/dist/ReactToastify.css";
+// import Snackbar from "@material-ui/core/Snackbar";
 // import "../../Css/LocationTable.css";
 import "../../Css/LocationTypes.css";
 
 function LocationTypes(props) {
+  // All Urls
+
+  let SERVER_URL = "http://132.145.149.69:8000";
+  console.log(process.env);
+  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+  const baseLocationTypeurl = `http://132.145.149.69:8000/api/location/addLocationType/`;
+  // const baseURL = "http://132.145.149.69:8000/api/location/addLocationType/";
+  const allLocationTypesUrl = `http://132.145.149.69:8000/api/location/allLocationTypes/`;
+  // End All Urls
+  let PageSize = 10;
+  const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const { show, handleClose, handleShow } = props;
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [LocationTy, setLcoationTy] = React.useState(null);
-  const [getAccessToken, setAccessToken] = React.useState(null);
+  const [getAccessToken, setAccessToken] = React.useState("");
+  const [descriptionLocationType, setdescriptionLoationType] = useState("");
+  const [nameLocationType, setnameLocationType] = useState("");
+  const [locationTypeAttribute, setlocationTypeAttribute] = useState("");
   const visiblePopup = (val) => {
     setshowPopup(val);
   };
-  let SERVER_URL = "http://132.145.149.69:8000";
-  console.log(process.env);
-  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-  const baseLocationTypeurl = `http://132.145.149.69:8000/api/location/addLocationType/`;
-  // const baseURL = "http://132.145.149.69:8000/api/location/addLocationType/";
 
+  function notifyError() {
+    console.log("Hello");
+    toast.error("Wow so easy!");
+  }
+
+  function notifySuccess() {
+    console.log("Hello");
+    toast.error("Wow so easy!");
+  }
+  var Token = "";
+  const [openAlert, setOpenAlert] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [allLocationType, setallLocationType] = useState([]);
+  const [errors, setErrors] = useState({});
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
@@ -73,34 +100,74 @@ function LocationTypes(props) {
         password: "admin@123",
       })
       .then((response) => {
-        // LocationTy(response.data);
-        console.log("Access Data 1: ", response.data["token"]);
-        console.log("Access Token 1: ", response.data["token"]["access"]);
-        setAccessToken(response.data["token"]["access"]);
+        Token = response.data.token.access;
+        setAccessToken(Token);
+        console.log("Token --> ", Token);
+
+        axios
+          .get(`${allLocationTypesUrl}`, {
+            headers: {
+              Accept: "application/json",
+              Authorization: `Bearer ${Token}`,
+            },
+          })
+          .then((response) => {
+            console.log("Results : ", response.data.results);
+            setallLocationType([...response.data.results]);
+            console.log("All Lcoation", response.data);
+          });
+        // getLocation();
       });
   }, []);
 
-  // authToken();
-  // createLocationTypes();
-
-  const config = {
+  let config = {
     headers: {
       Accept: "application/json",
-
       Authorization: `Bearer ${getAccessToken}`,
     },
   };
+
+  // Get All Location Types API
+
   const usersData = {
-    attribute: "STARTING POINT",
-    name: "Type1",
+    name: nameLocationType,
+    attribute: locationTypeAttribute,
+    description: descriptionLocationType,
   };
 
   function createLocationTypes() {
-    axios.post(baseLocationTypeurl, usersData, config).then((response) => {
-      console.log("Response : ", response.data);
-      handleClose();
+    if (
+      nameLocationType === "" ||
+      descriptionLocationType === "" ||
+      locationTypeAttribute === ""
+    ) {
+      toast.error("Enter Require Value.");
+      setErrors({ ...errors, nameLocationType: null });
+    } else {
+      axios
+        .post(baseLocationTypeurl, usersData, config)
+        .then((response) => {
+          console.log("Response : ", response.data);
+          notifySuccess();
+          handleClose();
+        })
+        .catch((error) => {
+          notifyError();
+        });
+    }
+    let token = `Bearer ${getAccessToken}`;
+    axios.get(`${allLocationTypesUrl}`, config).then((response) => {
+      setallLocationType([...response.data]);
+
+      console.log("All Location Types From Save Places", response.data);
     });
   }
+
+  const currentTableData = useMemo(() => {
+    const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    return allLocationType.slice(firstPageIndex, lastPageIndex);
+  }, [CurrentPageLocationTypes, allLocationType]);
 
   return (
     <>
@@ -117,7 +184,7 @@ function LocationTypes(props) {
                 onHide={handleClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>Add First Location</Modal.Title>
+                  <Modal.Title>Add First LocationType</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
@@ -128,7 +195,18 @@ function LocationTypes(props) {
                             Location Type Name{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="Name Here" />
+                          <Form.Control
+                            type="text"
+                            name="nameLocationType"
+                            placeholder="Name Here"
+                            onChange={(e) =>
+                              setnameLocationType(e.target.value)
+                            }
+                            value={nameLocationType}
+                          />
+                          <Form.Control.Feedback type="invalid">
+                            {errors.nameLocationType}
+                          </Form.Control.Feedback>
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -137,11 +215,21 @@ function LocationTypes(props) {
                             Location Type Attribute{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Select aria-label="Default select example">
+                          <Form.Select
+                            aria-label="Default select example"
+                            onChange={(e) =>
+                              setlocationTypeAttribute(e.target.value)
+                            }
+                          >
                             <option>Select Attribute </option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
+
+                            <option value="STARTING POINT">
+                              STARTING POINT
+                            </option>
+                            <option value="ENDING POINT">ENDING POINT</option>
+                            <option value="DUMPING STATION">
+                              DUMPING STATION
+                            </option>
                           </Form.Select>
                         </Form.Group>
                       </Col>
@@ -155,6 +243,9 @@ function LocationTypes(props) {
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "150px" }}
+                              onChange={(e) =>
+                                setdescriptionLoationType(e.target.value)
+                              }
                             />
                           </FloatingLabel>
                         </Form.Group>
@@ -181,6 +272,7 @@ function LocationTypes(props) {
                       variant=""
                       onClick={createLocationTypes}
                     >
+                      {/* Same as */}
                       Save Place
                     </Button>
                   </div>
@@ -456,44 +548,63 @@ function LocationTypes(props) {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          />
-                        </td>
-                        <td>Default Type 1</td>
-                        <td>Default</td>
-                        <td>Please add here your description of the place</td>
-                        <td>System</td>
-                        <td>
-                          <Dropdown className="action-dropdown">
-                            <Dropdown.Toggle variant="" id="dropdown-basic">
-                              Action
-                            </Dropdown.Toggle>
-                            <Dropdown.Menu>
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item
-                                href="#"
-                                onClick={() => setshowEditModal(true)}
-                              >
-                                Edit
-                              </Dropdown.Item>
-                              <Dropdown.Item
-                                href="#"
-                                onClick={() => setshowDeleteModal(true)}
-                              >
-                                Delete
-                              </Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </td>
-                      </tr>
+                      {currentTableData.map((data, index) => {
+                        return (
+                          <>
+                            <tr>
+                              <td>
+                                <Form.Check
+                                  className="table-check-box"
+                                  aria-label="option 1"
+                                />
+                              </td>
+                              {console.log("Data In Table : ", data)}
+                              <td>{data.name}</td>
+                              <td>{data.attribute}</td>
+                              <td>{data.description}</td>
+                              <td>{data.created_by.username}</td>
+                              <td>
+                                <Dropdown className="action-dropdown">
+                                  <Dropdown.Toggle
+                                    variant=""
+                                    id="dropdown-basic"
+                                  >
+                                    Action
+                                  </Dropdown.Toggle>
+                                  <Dropdown.Menu>
+                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => setshowEditModal(true)}
+                                    >
+                                      Edit
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => setshowDeleteModal(true)}
+                                    >
+                                      Delete
+                                    </Dropdown.Item>
+                                  </Dropdown.Menu>
+                                </Dropdown>
+                              </td>
+                            </tr>
+                          </>
+                        );
+                      })}
                     </tbody>
                   </Table>
                   <Row>
                     <Col lg={12}>
+                      <CustomPagination
+                        className="pagination-bar"
+                        currentPage={CurrentPageLocationTypes}
+                        totalCount={allLocationType.length}
+                        pageSize={PageSize}
+                        onPageChange={(page) => CurrentPageLocationTypes(page)}
+                      />
+                    </Col>
+                    {/* <Col lg={12}>
                       <Pagination>
                         <Pagination.Item>Previous</Pagination.Item>
                         <Pagination.Item>{1}</Pagination.Item>
@@ -501,7 +612,7 @@ function LocationTypes(props) {
                         <Pagination.Item>{3}</Pagination.Item>
                         <Pagination.Item>Next</Pagination.Item>
                       </Pagination>
-                    </Col>
+                    </Col> */}
                   </Row>
                 </div>
               </div>
@@ -523,6 +634,38 @@ function LocationTypes(props) {
               </div>
             </Col>
           </Row>
+          {/* <Snackbar
+            open={openAlert}
+            autoHideDuration={6000}
+            onClose={() => {
+              setOpenAlert(true);
+            }}
+            anchorOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
+          >
+            <Alert
+              onClose={() => {
+                setOpenAlert(false);
+              }}
+              severity={"error"}
+            >
+              {errorMessage}
+            </Alert>
+          </Snackbar> */}
+          {/* <ToastContainer
+            position="top-right"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+          /> */}
+          <ToastContainer />
         </Container>
       </div>
     </>
