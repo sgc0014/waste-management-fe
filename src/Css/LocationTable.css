@@ -98,6 +98,15 @@
     vertical-align: baseline;
 }
 
+
+/* element.style {
+    position: absolute;
+    top: 45%;
+    left: 89%;
+    width: 35px !important;
+} */
+
+
 select.form-select {
     background-color: #F5F8FA;
     border: none;
@@ -401,6 +410,24 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
 }
 .fade.new-wastemgmt-model.filter.modal .modal-footer{
     justify-content: flex-end;
+}
+.locationicon{
+    position: absolute;
+    top: 392px;
+    left: 88%;
+    background-color: #f5f8fa;
+    border: none;
+
+}
+.locationicon:hover{
+    background-color: #f5f8fa;
+    Text-Decoration: None !important
+}
+.locationicon:focus{
+    background-color: transparent;
+}
+.locationicon:focus:not(:focus-visible) img{
+    filter: inherit;
 }
 @media (min-width: 1199px) {
     .table-top-right {
