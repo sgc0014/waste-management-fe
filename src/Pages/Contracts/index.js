@@ -119,7 +119,7 @@ function Contracts(props) {
                           <Col lg={7}>
                             <div className="account-info">
                               <h3>Contract Details</h3>
-                              <p>If you need more info, please check out <a href="#">Help Page</a> </p>
+                              <p>If you need more info, please check out <a href="#">Help Page</a> </p> 
                             </div>
                           </Col>
                           <Col lg={7}>
