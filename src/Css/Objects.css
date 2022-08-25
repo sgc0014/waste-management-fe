@@ -1,0 +1,12 @@
+.two-field-model {
+    display: flex;
+    align-items: center;
+    background-color: #F5F8FA;
+    opacity: 0.8;
+    border: 1px solid #F5F8FA;
+    border-radius: 6.175px;
+    padding: 5px 14px;
+}
+.two-field-model input:first-child{
+    padding: 0;
+}

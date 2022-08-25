@@ -1,0 +1,39 @@
+.zone-list-wrp.cities-list-wrp .search-box {
+    width: 100%;
+}
+
+.zone-list-wrp.cities-list-wrp .zone-btn {
+    width: 100%;
+}
+
+.city-details-box {
+    background: #FFFFFF;
+    box-shadow: 0px 10px 35px rgba(56, 71, 109, 0.075);
+    border-radius: 11.05px;
+    padding: 29px 29px 17px 29px;
+}
+
+.city-location-left h3 {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 29px;
+    color: #3F4254;
+}
+
+.city-location-left p {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #B5B5C3;
+}
+
+.city-location-btn-delete {
+    background-color: #E9E9ED;
+    color: #7E8299;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+}

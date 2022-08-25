@@ -154,10 +154,10 @@ function Vehicles(props) {
                       <Col lg={6}>
                         <Form.Group className="my-4" controlId="">
                           <Form.Label>
-                            Select Driver{" "}
+                            Select Driver
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Select>
+                          <Form.Select className="custom-select">
                             <option>Default select</option>
                           </Form.Select>
                           <Form.Text className="text-muted">
@@ -176,7 +176,7 @@ function Vehicles(props) {
                         <Col lg={8}>
                           <Form.Group className="mb-3 
                           " controlId="">
-                            <Form.Select>
+                            <Form.Select className="custom-select">
                               <option>Default select</option>
                             </Form.Select>
                           </Form.Group>
@@ -441,15 +441,19 @@ function Vehicles(props) {
                               </Col>
                             </Row>
                             <Row>
-                              <Col lg={5}>
+                              <Col lg={12}>
                                 <div className="working-schedule-selected">
                                   <h6>Your Selection:</h6>
                                   <p>Sat to Sun: 09:00 - 17:00</p>
                                   <p>Mon: 09:00-12:00 and 15:00 - 17:00</p>
-
-                                  <Button className="btn save-dark" variant="">
-                                    Save
-                                  </Button>
+                                  <div className="working-schedule-bottom">
+                                    <Button className="btn save-dark" variant="">
+                                      Save
+                                    </Button>
+                                    <Form.Group className="working-schedule-name" controlId="">
+                                      <Form.Control className="custom-input" type="text" placeholder="Name here" />
+                                    </Form.Group>
+                                  </div>
                                 </div>
                               </Col>
                             </Row>
@@ -503,7 +507,7 @@ function Vehicles(props) {
                     </Button>
                   </div>
                   <div className="table-top-right">
-                  
+
                     <Button
                       variant=""
                       className="btn btn-fill"
@@ -566,7 +570,7 @@ function Vehicles(props) {
                         </td>
                         <td>Supervisor</td>
                         <td>
-                        <Dropdown className="action-dropdown">
+                          <Dropdown className="action-dropdown">
                             <Dropdown.Toggle variant="" id="dropdown-basic">
                               Action
                             </Dropdown.Toggle>
@@ -610,7 +614,7 @@ function Vehicles(props) {
                         </td>
                         <td>Supervisor</td>
                         <td>
-                        <Dropdown className="action-dropdown">
+                          <Dropdown className="action-dropdown">
                             <Dropdown.Toggle variant="" id="dropdown-basic">
                               Action
                             </Dropdown.Toggle>

@@ -15,6 +15,7 @@ import Login from "../Pages/Login";
 import LocationTypes from "../Pages/LocationTypes";
 import LocationTypeGroup from "../Pages/LocationTypeGroup";
 import ZoneTypes from "../Pages/ZoneTypes";
+import Objects from "../Pages/Objects";
 
 export default function Routes() {
   return (
@@ -33,6 +34,7 @@ export default function Routes() {
         <Route path="/contracts" component={Contracts} />
         <Route path="/bins" component={Bins} />
         <Route path="/cities" component={Cities} />
+        <Route path="/objects" component={Objects} />
         <Route path="/login" component={Login} />
         <Route path="/" exact component={Homescreen} />
       </Switch>

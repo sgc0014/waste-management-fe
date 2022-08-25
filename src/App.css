@@ -467,6 +467,10 @@ input.custom-input.form-control {
   border: 1px solid #E9E9ED;
   border-radius: 6.175px;
 }
+
+.new-wastemgmt-model .modal-body .working-days-list input{
+   height: inherit;
+}
 @media (max-width: 1366px){
   button.btn.view-header-btn{
     font-size: 12px;

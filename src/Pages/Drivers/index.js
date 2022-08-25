@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import {
   Col,
   Row,
@@ -9,6 +9,7 @@ import {
   Modal,
   Table,
   Badge,
+  Dropdown,
 } from "react-bootstrap";
 
 import FloatingLabel from "react-bootstrap/FloatingLabel";
@@ -18,10 +19,14 @@ import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import Header from "../../Components/Header";
 
+
 import "../../Css/Drivers.css";
 
 function Drivers(props) {
   const { show, handleClose, handleShow } = props;
+
+  const [showFilterModal, setshowFilterModal] = useState(false);
+  const handleFilterModalClose = () => setshowFilterModal(false);
 
   return (
     <>
@@ -135,27 +140,82 @@ function Drivers(props) {
           <Row className="mt-3">
             <Col lg={12}>
               <div className="dashboard-table-box">
-                <div className="table-top">
+              <div className="table-top">
                   <div className="table-top-left">
                     <Form.Group
                       className="search-box"
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search Location Types" />
                     </Form.Group>
-                  </div>
-                  <div className="table-top-right">
-                    <Button variant="" className="btn btn-opacity">
+                    <Button variant="" className="btn btn-filter ms-2" onClick={() => setshowFilterModal(true)}>
                       <HiFilter /> Filter
                     </Button>
-                    <Button
-                      variant=""
-                      className="btn btn-fill"
-                      onClick={handleShow}
-                    >
-                      <MdOutlineAdd /> Add Driver
-                    </Button>
+
+                    <Modal show={showFilterModal}
+                      className="new-wastemgmt-model filter"
+                      onHide={handleFilterModalClose}>
+                      <Modal.Header closeButton>
+                        <Modal.Title>Filter Options</Modal.Title>
+                      </Modal.Header>
+                      <Modal.Body>
+                        <Form>
+                          <Row>
+
+                            <Col lg={12}>
+                              <Form.Group className=" " controlId="">
+                                <Form.Label>
+                                  Location Type
+                                </Form.Label>
+                                <Form.Select aria-label="Default select example">
+                                  <option>Select Type</option>
+                                  <option value="1">One</option>
+                                  <option value="2">Two</option>
+                                  <option value="3">Three</option>
+                                </Form.Select>
+                              </Form.Group>
+                            </Col>
+
+                            <Col lg={12} className="my-3">
+                              <Form.Label>
+                                Created By
+                              </Form.Label>
+                              <Form.Select>
+                                <option>Select</option>
+                                <option>1</option>
+                              </Form.Select>
+                            </Col>
+
+                          </Row>
+                        </Form>
+                      </Modal.Body>
+                      <Modal.Footer>
+
+                        <div className="model-footer-right">
+                          <Button
+                            className="btn-null"
+                            variant=""
+                            onClick={handleFilterModalClose}
+                          >
+                            Reset
+                          </Button>
+                          <Button
+                            className="btn-fill"
+                            variant=""
+                            onClick={handleClose}
+                          >
+                            Apply
+                          </Button>
+                        </div>
+                      </Modal.Footer>
+                    </Modal>
+
+
+                  </div>
+                  <div className="table-top-right">
+                 
+
                   </div>
                 </div>
                 <div className="dashboard-table driver-list-table">
@@ -172,8 +232,8 @@ function Drivers(props) {
                         <th>Driver Name</th>
                         <th>Email</th>
                         <th>Phone</th>
-                        <th>Assigned Vehicle</th>
                         <th>Work Status</th>
+                        <th>CREATED BY</th>
                         <th>Action</th>
                       </tr>
                     </thead>
@@ -190,40 +250,35 @@ function Drivers(props) {
                         </td>
                         <td>name@email.com</td>
                         <td>+30 65986549865</td>
+
                         <td>
-                          <p className="assigned-vehicle">A7-DHHDS</p>
+                          <span className="work-status-badge work-off"> off Work</span>
                         </td>
+                        <td>Supervisor</td>
                         <td>
-                          <span className="work-status-badge"> off Work</span>
-                        </td>
-                        <td>
-                          <Form.Select aria-label="Default select example">
-                            <option value="1">Action</option>
-                          </Form.Select>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          />
-                        </td>
-                        <td>
-                          <p className="driver-name">Scot Travis</p>
-                        </td>
-                        <td>name@email.com</td>
-                        <td>+30 65986549865</td>
-                        <td>
-                          <p className="assigned-vehicle">A7-DHHDS</p>
-                        </td>
-                        <td>
-                          <span className="work-status-badge"> off Work</span>
-                        </td>
-                        <td>
-                          <Form.Select aria-label="Default select example">
-                            <option value="1">Action</option>
-                          </Form.Select>
+                          <Dropdown className="action-dropdown">
+                            <Dropdown.Toggle
+                              variant=""
+                              id="dropdown-basic"
+                            >
+                              Action
+                            </Dropdown.Toggle>
+                            <Dropdown.Menu>
+                              <Dropdown.Item href="#">View</Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                
+                              >
+                                Edit
+                              </Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                
+                              >
+                                Delete
+                              </Dropdown.Item>
+                            </Dropdown.Menu>
+                          </Dropdown>
                         </td>
                       </tr>
                       <tr>
@@ -238,16 +293,35 @@ function Drivers(props) {
                         </td>
                         <td>name@email.com</td>
                         <td>+30 65986549865</td>
+
                         <td>
-                          <p className="assigned-vehicle">A7-DHHDS</p>
+                          <span className="work-status-badge work-on"> On Duty</span>
                         </td>
+                        <td>Supervisor</td>
                         <td>
-                          <span className="work-status-badge"> off Work</span>
-                        </td>
-                        <td>
-                          <Form.Select aria-label="Default select example">
-                            <option value="1">Action</option>
-                          </Form.Select>
+                          <Dropdown className="action-dropdown">
+                            <Dropdown.Toggle
+                              variant=""
+                              id="dropdown-basic"
+                            >
+                              Action
+                            </Dropdown.Toggle>
+                            <Dropdown.Menu>
+                              <Dropdown.Item href="#">View</Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                
+                              >
+                                Edit
+                              </Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                
+                              >
+                                Delete
+                              </Dropdown.Item>
+                            </Dropdown.Menu>
+                          </Dropdown>
                         </td>
                       </tr>
                     </tbody>
