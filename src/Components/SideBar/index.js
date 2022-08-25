@@ -67,6 +67,7 @@ import Register from "../../Pages/Register";
 import LocationTypes from "../../Pages/LocationTypes";
 import LocationTypeGroup from "../../Pages/LocationTypeGroup";
 import ZoneTypes from "../../Pages/ZoneTypes";
+import Objects from "../../Pages/Objects";
 
 const SideBar = () => {
   const history = useHistory();
@@ -242,15 +243,16 @@ const SideBar = () => {
                     <div className="subMenu-List">
                       <Accordion>
                         <Accordion.Item eventKey="3">
-                          <Accordion.Header>
+                          <Accordion.Header       onClick={() => history.push("/objects")}>
                             <img src={listicon8} alt="" /> Objects
                           </Accordion.Header>
+                          
                         </Accordion.Item>
 
                         <Accordion.Item eventKey="5">
-                          <Accordion.Header>
+                          <Accordion.Header  onClick={() => history.push("/cities")}>
                             <img src={listicon9} alt="" />
-                            <Nav.Link onClick={() => history.push("/cities")}>
+                            <Nav.Link >
                               Cities
                             </Nav.Link>
                           </Accordion.Header>
@@ -369,6 +371,16 @@ const SideBar = () => {
             {path === "/cities" && (
               <div className="dashboard-details-wrp">
                 <Cities
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </div>
+            )}
+
+            {path === "/objects" && (
+              <div className="dashboard-details-wrp">
+                <Objects
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}

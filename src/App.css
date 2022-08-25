@@ -288,7 +288,7 @@ h2.accordion-header .accordion-button:hover {
 
 .dashboard-view {
   padding: 28px 30px 30px 30px;
-  background-color: #f1f8fb;
+  background-color: #EFF2F5;
   height: 100%;
   text-align: left;
 }
@@ -466,6 +466,10 @@ input.custom-input.form-control {
   background: #FFFFFF;
   border: 1px solid #E9E9ED;
   border-radius: 6.175px;
+}
+
+.new-wastemgmt-model .modal-body .working-days-list input{
+   height: inherit;
 }
 @media (max-width: 1366px){
   button.btn.view-header-btn{
