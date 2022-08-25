@@ -63,6 +63,7 @@ import Contracts from "../../Pages/Contracts";
 import Bins from "../../Pages/Bins";
 import Cities from "../../Pages/Cities";
 import Login from "../../Pages/Login";
+import Register from "../../Pages/Register";
 import LocationTypes from "../../Pages/LocationTypes";
 import LocationTypeGroup from "../../Pages/LocationTypeGroup";
 import ZoneTypes from "../../Pages/ZoneTypes";
@@ -109,7 +110,7 @@ const SideBar = () => {
                 </Navbar>
               </div>
 
-              {path !== "/contracts" && (
+              {path !== "/contracts" && path !== "/" && path !== "/register" ? (
                 <div className="sidebar-view">
                   <div className="sidebar-view-page-title">
                     <h6>Configuration</h6>
@@ -286,6 +287,8 @@ const SideBar = () => {
                     </div>
                   </div>
                 </div>
+              ) : (
+                ""
               )}
             </div>
             {path === "/location" && (
@@ -420,15 +423,24 @@ const SideBar = () => {
                 />
               </div>
             )}
-            {path === "/login" && (
-              <Login
+            {path === "/register" && (
+              <Register
                 show={show}
                 handleClose={handleClose}
                 handleShow={handleShow}
               />
             )}
+
+            {/* { {path === "/register" && (
+              <Register
+                show={show}
+                handleClose={handleClose}
+                handleShow={handleShow}
+              />
+            )} } */}
+
             {path === "/" && (
-              <Homescreen
+              <Login
                 show={show}
                 handleClose={handleClose}
                 handleShow={handleShow}

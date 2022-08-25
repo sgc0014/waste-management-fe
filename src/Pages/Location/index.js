@@ -27,7 +27,8 @@ import { HiFilter } from "react-icons/hi";
 import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import autoLocation from "../../assets/images/autoLocation.svg";
-
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import locationicon from "../../assets/images/locationicon.svg";
 import "../../Css/LocationTable.css";
 import http from "../../http-common";
@@ -59,7 +60,21 @@ function Location(props) {
   const [currentPage, setCurrentPage] = useState(1);
   const [post, setPost] = React.useState(null);
 
+  //Start  States For Edit Model
+  const [addressEdit, setAddressEdit] = useState("");
+  const [nameEdit, setNameEdit] = useState("");
+  const [locationTypeEdit, setLocationTypeEdit] = useState("");
+  const [geofenceRadiusEdit, setgeofenceRadiusEdit] = useState(500);
+  const [descriptionEdit, setDescriptionEdit] = useState("");
+  const [coordsEdit, setCoordsEdit] = useState({ lat: "", lng: "" });
+  const [locationDataEdit, setLocationDataEdit] = useState([]);
+  const [AutocompleteListEdit, setAutocompleteListEdit] = useState([]);
+  const [latitudeEdit, setlatitudeEdit] = useState("");
+  const [longtitudeEdit, setlongtitudeEdit] = useState("");
+  //End   States For Edit Model
+
   const [deleteId, setDeleteId] = useState("");
+  const [editId, setEditId] = useState("");
   var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
@@ -98,23 +113,6 @@ function Location(props) {
       });
   }, [post]);
 
-  // React.useEffect(() => {
-  //   axios.get(`${alllocationUrl}`, config).then((response) => {
-  //     setLocationData([...response.data]);
-  //     console.log("All Lcoation", response.data);
-  //   });
-  // }, [post]);
-
-  // useEffect(() => {
-  //   console.log("Config In Use Efect  : ", config);
-  //   console.log("Get Acess Token : ", getAccessToken);
-  //   axios.get(`${alllocationUrl}`, config).then((response) => {
-  //     setLocationData([...response.data]);
-
-  //     console.log("All Lcoation", response.data);
-  //   });
-  // }, []);
-
   // getallLocations();
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
@@ -127,10 +125,12 @@ function Location(props) {
     console.log(param);
   };
 
+  //Start Delete Function Location
+
   function deleteLocation() {
     console.log("Access ID : ", deleteId);
     axios
-      .get(
+      .delete(
         `http://132.145.149.69:8000/api/location/accessSingleLocation/${deleteId}`,
         {
           headers: {
@@ -140,13 +140,13 @@ function Location(props) {
         }
       )
       .then((response) => {
-        console.log("Delete Response  : ", response);
-        // console.log("Results : ", response.data.results);
-        // setLocationData([...response.data.results]);
-        // console.log("All Lcoation", response.data);
+        setPost(response.data);
       });
+    handleDeleteModalClose();
   }
+  //End  Delete Function Location
 
+  // Start Add Location function
   function createLocation() {
     axios
       .post(
@@ -165,9 +165,95 @@ function Location(props) {
       )
       .then((response) => {
         setPost(response.data);
+        toast.success("Location Added Sucessfully.");
         handleClose();
       });
   }
+  // End Add Location function
+
+  // Start Handle Location Edit
+  function handleLocationEdit(id) {
+    console.log("Handle Location Edit : ", id);
+    setEditId(id);
+    setshowEditModal(true);
+    axios
+      .get(
+        `http://132.145.149.69:8000/api/location/accessSingleLocation/${id}/`,
+        {
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${getAccessToken}`,
+          },
+        }
+      )
+      .then((response) => {
+        // setPost(response.data);
+        console.log("Data  : ", response.data.geofence_radius);
+        setNameEdit(response.data.name);
+        setLocationTypeEdit(response.data.type.name);
+        setDescriptionEdit(response.data.description);
+        setAddressEdit(response.data.address);
+        setgeofenceRadiusEdit(response.data.geofence_radius);
+        setlatitudeEdit(response.data.latitude);
+        setlongtitudeEdit(response.data.longitude);
+        // let updatedValue = {};
+        // updatedValue = {
+        //   lat: response.data.latitude,
+        //   lng: response.data.longitude,
+        // };
+        // setcoords((coords) => ({
+        //   ...coords,
+        //   ...updatedValue,
+        // }));
+        console.log("Edit Data GetName  : ", response.data.name);
+        console.log("Edit Data Get Requests : ", response.data);
+        // handleEditModalClose();
+      });
+  }
+  // End Handle Location Edit
+
+  // Start Edit Location function
+  function editLocation() {
+    console.log("Edit Access ID : ", editId);
+    console.log(
+      "Edit Model Value : ",
+      addressEdit,
+      nameEdit,
+      locationTypeEdit,
+      descriptionEdit,
+      Address,
+      geofenceRadiusEdit
+    );
+    console.log("Lat Long From Edit  Model  : ", coords.lng, coords.lat);
+
+    axios
+      .put(
+        `http://132.145.149.69:8000/api/location/accessSingleLocation/${editId}/`,
+        {
+          name: nameEdit,
+          description: descriptionEdit,
+          address: Address,
+          latitude: coords.lat,
+          longitude: coords.lng,
+          geofence_radius: geofenceRadiusEdit,
+          type: 1,
+          customers: [1],
+        },
+        {
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${getAccessToken}`,
+          },
+        }
+      )
+      .then((response) => {
+        setPost(response.data);
+        // setName();
+        console.log("Edit Data Put Requests : ", response.data);
+        handleEditModalClose();
+      });
+  }
+  // End Edit Location function
 
   // if (!post) return "No post!";
 
@@ -204,6 +290,7 @@ function Location(props) {
         .then((json) => {
           console.log("marker list ==> ", json);
           var innerHTML = [];
+          var innerHTMLEdit = [];
           if (json.length != 0) {
             let dropData = json.items.map((item) => {
               if ((item.position != undefined) & (item.position != ""))
@@ -212,10 +299,16 @@ function Location(props) {
                   lng: item.position.lng,
                   title: item.title,
                 });
+              innerHTMLEdit.push({
+                lat: item.position.lat,
+                lng: item.position.lng,
+                title: item.title,
+              });
               // innerHTML += `<li onClick="addMarkerToMap(${item.position.lat},${item.position.lng},'${item.title}')">${item.title}</li>`;
             });
           }
           setAutocompleteList([...innerHTML]);
+          setAutocompleteListEdit([...innerHTMLEdit]);
         });
     }
   };
@@ -223,6 +316,7 @@ function Location(props) {
   const addMarkerToMap = (lat, lng, title) => {
     setAddress(title);
     setAutocompleteList([]);
+    setAutocompleteListEdit([]);
     // map.removeObjects(map.getObjects());
     // document.getElementById("search").value = title;
     // var selectedLocationMarker = new H.map.Marker({ lat, lng });
@@ -231,11 +325,42 @@ function Location(props) {
     // map.setCenter({ lat, lng }, true);
     let updatedValue = {};
     updatedValue = { lat: lat, lng: lng };
+    setCoordsEdit((coords) => ({
+      ...coords,
+      ...updatedValue,
+    }));
     setcoords((coords) => ({
       ...coords,
       ...updatedValue,
     }));
   };
+  // Get Edit Model Lcoation
+
+  // const getLocationEdit = () => {
+  //   if (navigator.geolocation) {
+  //     navigator.geolocation.getCurrentPosition(showPositionEdit);
+  //   } else {
+  //     // x.innerHTML = "Geolocation is not supported by this browser.";
+  //     alert("Geolocation is not supported by this browser.");
+  //   }
+  // };
+
+  // const showPositionEdit = (position) => {
+  //   const coordsdata1 = {
+  //     lat: latitudeEdit,
+  //     lng: longtitudeEdit,
+  //   };
+  //   setCoordsEdit((coordsData) => ({
+  //     ...coordsData,
+  //     ...coordsdata1,
+  //   }));
+  //   setcoords((coordsData) => ({
+  //     ...coordsData,
+  //     ...coordsdata1,
+  //   }));
+  // };
+
+  // End Edit Data Model Location
 
   const getLocation = () => {
     if (navigator.geolocation) {
@@ -247,10 +372,18 @@ function Location(props) {
   };
 
   const showPosition = (position) => {
+    // const coordsdata1 = {
+    //   lat: latitudeEdit,
+    //   lng: longtitudeEdit,
+    // };
     const coordsdata1 = {
       lat: position.coords.latitude,
       lng: position.coords.longitude,
     };
+    setCoordsEdit((coordsData) => ({
+      ...coordsData,
+      ...coordsdata1,
+    }));
     setcoords((coordsData) => ({
       ...coordsData,
       ...coordsdata1,
@@ -481,7 +614,13 @@ function Location(props) {
                           <Form.Label>
                             Name <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="Name Here" />
+                          <Form.Control
+                            type="name"
+                            placeholder="Name Here"
+                            defaultValue={nameEdit}
+                            value={nameEdit}
+                            onChange={(e) => setNameEdit(e.target.value)}
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -490,7 +629,14 @@ function Location(props) {
                             Location Type{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Select aria-label="Default select example">
+                          <Form.Select
+                            aria-label="Default select example"
+                            defaultValue={locationTypeEdit}
+                            value={locationTypeEdit}
+                            onChange={(e) =>
+                              setLocationTypeEdit(e.target.value)
+                            }
+                          >
                             <option>Select Type</option>
                             <option value="1">One</option>
                             <option value="2">Two</option>
@@ -511,6 +657,11 @@ function Location(props) {
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "150px" }}
+                              defaultValue={descriptionEdit}
+                              value={descriptionEdit}
+                              onChange={(e) =>
+                                setDescriptionEdit(e.target.value)
+                              }
                             />
                           </FloatingLabel>
                         </Form.Group>
@@ -520,13 +671,55 @@ function Location(props) {
                           <Form.Label>
                             Address <span className="require-star">*</span>{" "}
                           </Form.Label>
+                          <Form.Control
+                            type="name"
+                            placeholder={addressEdit}
+                            defaultValue={Address}
+                            value={Address}
+                            onChange={(e) => autosuggest(e)}
+                          />
+                          {/* <FontAwesomeIcon icon="fad fa-location" /> */}
+
+                          {/* <Button
+                          text="Allow access"
+                          tone=""
+                          onClick={requestLocation}
+                          className="locationicon"
+                        >
+                          <img src={locationicon} alt="" />
+                        </Button>
+                         */}
                           <img
                             className="auto-location"
+                            onClick={requestLocation}
                             src={autoLocation}
                             alt=""
                           />
-                          <Form.Control type="name" placeholder="" />
+                          {/* <Form.Control type="name" placeholder="" /> */}
                         </div>
+                        {AutocompleteListEdit.length > 0 ? (
+                          <div class="dropdowndiv">
+                            <ul className="dropdowndivul">
+                              {AutocompleteListEdit.map((todo) => {
+                                return (
+                                  <li
+                                    onClick={() =>
+                                      addMarkerToMap(
+                                        todo.lat,
+                                        todo.lng,
+                                        `${todo.title}`
+                                      )
+                                    }
+                                  >
+                                    {todo.title}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        ) : (
+                          ""
+                        )}
                       </Col>
 
                       {/* <Col lg={12}>
@@ -540,7 +733,7 @@ function Location(props) {
                           <GoogleCustomMap
                             coords={coords}
                             address={Address}
-                            geofenceRadius={geofenceRadius}
+                            geofenceRadius={geofenceRadiusEdit}
                           />
                           {/* <LocationHereMap />
                           Google Map
@@ -553,10 +746,16 @@ function Location(props) {
                           Geofence radius{" "}
                           <span className="require-star">*</span>{" "}
                         </Form.Label>
-                        <Form.Select>
-                          <option>500 meters</option>
-                          <option>600 meters</option>
-                          <option>700 meters</option>
+                        <Form.Select
+                          defaultValue={geofenceRadiusEdit}
+                          value={geofenceRadiusEdit}
+                          onChange={(e) =>
+                            setgeofenceRadiusEdit(parseInt(e.target.value))
+                          }
+                        >
+                          <option value={500}>500 meters</option>
+                          <option value={1000}>1000 meters</option>
+                          <option value={1500}>1500 meters</option>
                         </Form.Select>
                       </Col>
                       <Col lg={6} className="my-3">
@@ -601,7 +800,7 @@ function Location(props) {
                     <Button
                       className="btn-null"
                       variant=""
-                      onClick={handleEditModalClose}
+                      onClick={deleteLocation}
                     >
                       Cancel
                     </Button>
@@ -613,7 +812,7 @@ function Location(props) {
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={handleClose}
+                      onClick={editLocation}
                     >
                       Save
                     </Button>
@@ -821,7 +1020,10 @@ function Location(props) {
                                     <Dropdown.Item href="#">View</Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
-                                      onClick={() => setshowEditModal(true)}
+                                      onClick={() => {
+                                        handleLocationEdit(data.id);
+                                      }}
+                                      // onClick={() => setshowEditModal(true)}
                                     >
                                       Edit
                                     </Dropdown.Item>
@@ -946,6 +1148,7 @@ function Location(props) {
             </Button>
           </Modal.Footer>
         </Modal>
+        <ToastContainer />
       </div>
     </>
   );
