@@ -227,7 +227,7 @@ function Contracts(props) {
                               </Button>
                               <Button className="btn-null btn" variant="">
                                 Cancel
-                              </Button>
+                              </Button>   
                             </div>
                           </Col>
                         </Row>
