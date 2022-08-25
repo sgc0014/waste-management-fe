@@ -6,11 +6,16 @@
     width: 100%;
 }
 
-.city-details-box {
-    background: #FFFFFF;
-    box-shadow: 0px 10px 35px rgba(56, 71, 109, 0.075);
-    border-radius: 11.05px;
-    padding: 29px 29px 17px 29px;
+.city-data-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.city-details-tabs-list {
+    background-color: #fff;
+    padding: 0 0 10px 0;
+    border-radius: 0 0 11.005px 11.005px;
 }
 
 .city-location-left h3 {
@@ -36,4 +41,209 @@
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
+}
+
+.city-details-wrp {
+    display: flex;
+    background: #FFFFFF;
+    box-shadow: 0px 10px 35px rgb(56 71 109 / 8%);
+    border-radius: 11.005px 11.005px 0 0;
+    padding: 29px 29px 17px 29px;
+}
+
+.city-details-text {
+    flex: 1 1 auto;
+    margin-left: 23px;
+}
+
+.city-location {
+    display: flex;
+    justify-content: space-between;
+}
+
+.data-box {
+    border: 1px solid #E4E6EF;
+    border-radius: 6.175px;
+    padding: 15px;
+    max-width: 125px;
+    width: 100%;
+}
+
+.data-box p {
+    margin: 0;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #B5B5C3;
+}
+
+.data-box h5 {
+    margin: 0;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 29px;
+    color: #181C32;
+}
+
+.city-details-tabs-list .nav-item a {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 22px;
+    color: #A1A5B7;
+}
+
+.city-details-tabs-list .nav-item a.nav-link.active {
+    color: #7239EA;
+    background-color: transparent;
+}
+
+.city-details-tabs-data.tab-content {
+    margin-top: 33px;
+}
+
+.city-location-btn-Show {
+    background: #E9E9ED;
+    margin-right: 13px;
+    border-radius: 6.175px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #7E8299;
+    border: none;
+    padding: 8px 30px;
+}
+
+.city-location-btn-Show:hover {
+    background: #E9E9ED;
+    color: #7E8299;
+}
+
+.overview-row {
+    align-items: flex-end;
+}
+
+
+button.city-location-btn-clear {
+    background: #F3F6F9;
+    border: 1px solid #E9E9ED;
+    border-radius: 6.175px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #7E8299;
+    padding: 8px 30px;
+}
+
+button.city-location-btn-clear:hover {
+    color: #7E8299;
+    background: #F3F6F9;
+}
+
+.btn-add-contact {
+    background-color: #E9E9ED;
+    border-radius: 6.175px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #7E8299;
+    border: none;
+    padding: 11px 10px;
+    margin-left: 15px;
+}
+
+.btn-add-contact:hover {
+    background-color: rgb(233 233 237 / 60%);
+    color: #7E8299;
+}
+
+.add-contact {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.add-contact p {
+    margin: 0;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 21px;
+    color: #181C32;
+}
+
+.contact-box {
+    background: #FFFFFF;
+    box-shadow: 0px 10px 35px rgba(56, 71, 109, 0.075);
+    border-radius: 11.05px;
+    padding: 25px;
+    text-align: center;
+}
+.contact-profile-image {
+    width: 75px;
+    height: 75px;
+    background-color: #C4C4C4;
+    margin: 0 auto;
+    margin-bottom: 15px;
+}
+.btn-remove {
+    background-color: #F5F8FA;
+    border-radius: 5.525px;
+    border: none;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+    color: #7E8299;
+    padding: 10px 17px;
+}
+button.btn-remove:hover {
+    background-color: #F5F8FA;
+    color: #7E8299;
+}
+.contact-profile-details h3 {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #3F4254;
+}
+
+.contact-profile-details p {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 20px;
+    color: #B5B5C3;
+    margin-bottom: 5px;
+}
+p.contact-email-id{
+    margin-bottom: 39px;
+}
+.city-image {
+    height: 160px;
+    width: 160px;
+}
+.city-details-tabs-data .dashboard-table-box{
+    margin-top: 24px;
+}
+.p.tab-title{
+    margin: 0;
+}
+.sidebar-view-page-title h6 {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 23px;
+    text-align: center;
+    color: #181C32;
 }

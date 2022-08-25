@@ -11,6 +11,7 @@ import {
   Badge,
   Dropdown,
   Pagination,
+  Tab,
 } from "react-bootstrap";
 
 import Header from "../../Components/Header";
@@ -21,6 +22,10 @@ import { RiDeleteBin6Line } from "react-icons/ri";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import locationIcon from '../../assets/images/location-icon.svg'
+import removeIcon from '../../assets/images/remove-icon.svg'
+import mapImage from '../../assets/images/zone-demo-map.png'
+import { HiFilter } from "react-icons/hi";
+import addIconColor from "../../assets/images/add-iconColor.svg";
 
 
 import "../../Css/Cities.css";
@@ -625,7 +630,7 @@ function Cities(props) {
                   <div className="city-details-box">
                     <div className="city-details-wrp">
                       <div className="city-image">
-                        <img src="https://i.postimg.cc/Kv5PrRpC/Rectangle-1.png" alt="" />
+                        <img src={mapImage} className="img-fluid" alt="" />
                       </div>
                       <div className="city-details-text">
                         <div className="city-location">
@@ -637,8 +642,288 @@ function Cities(props) {
                             <Button className="city-location-btn-delete" variant="">Delete</Button>
                           </div>
                         </div>
-                        <div className=""></div>
+                        <div className="city-data-box">
+                          <div className="data-box">
+                            <h5>2</h5>
+                            <p>Contacts</p>
+                          </div>
+                          <div className="data-box">
+                            <h5>75</h5>
+                            <p>Customers</p>
+                          </div>
+                          <div className="data-box">
+                            <h5>234</h5>
+                            <p>Vehicles</p>
+                          </div>
+                        </div>
                       </div>
+                    </div>
+                    <div className="city-details-tabs">
+                      <Tab.Container id="left-tabs-example" defaultActiveKey="first">
+                        <Row>
+                          <Col sm={12}>
+                            <Nav variant="pills" className="city-details-tabs-list" >
+                              <Nav.Item>
+                                <Nav.Link eventKey="overview">Overview</Nav.Link>
+                              </Nav.Item>
+                              <Nav.Item>
+                                <Nav.Link eventKey="contacts">Contacts</Nav.Link>
+                              </Nav.Item>
+                              <Nav.Item>
+                                <Nav.Link eventKey="customers">Customers</Nav.Link>
+                              </Nav.Item>
+                              <Nav.Item>
+                                <Nav.Link eventKey="vehicles">Vehicles</Nav.Link>
+                              </Nav.Item>
+                            </Nav>
+                          </Col>
+                        </Row>
+
+
+                        <Row>
+                          <Col sm={12}>
+                            <Tab.Content className="city-details-tabs-data">
+                              <Tab.Pane eventKey="overview">
+                                <Row className="overview-row">
+                                  <Col lg={4}>
+                                    <Form.Group className="" controlId="formBasicEmail">
+                                      <Form.Label>Customers</Form.Label>
+                                      <Form.Control type="text" className="custom-input" placeholder="" />
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={4}>
+                                    <Form.Group className="" controlId="formBasicEmail">
+                                      <Form.Label>Vehicles</Form.Label>
+                                      <Form.Control type="text" className="custom-input" placeholder="" />
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={4}>
+                                    <Button className="city-location-btn-Show btn">Show</Button>
+                                    <Button className="city-location-btn-clear btn">Clear Map</Button>
+                                  </Col>
+                                </Row>
+                                <Row>
+                                  <Col lg={12}>
+                                    <div className="city-map-box mt-5">
+                                      <img src="https://iili.io/rU6GQj.png" className="img-fluid" alt="" />
+                                    </div>
+                                  </Col>
+                                </Row>
+                              </Tab.Pane>
+                              <Tab.Pane eventKey="contacts">
+                                <Row>
+                                  <Col lg={12}>
+                                    <div className="add-contact">
+                                      <p>City Contacts</p>
+                                      <Button className="btn-add-contact btn">
+                                        + Add Contact
+                                      </Button>
+                                    </div>
+                                  </Col>
+                                  <Col lg={6}>
+                                    <div className="contact-box">
+                                      <div className="contact-profile-image">
+                                        <img alt="" />
+                                      </div>
+                                      <div className="contact-profile-details">
+                                        <h3>Max Smith</h3>
+                                        <p>info@email.com</p>
+                                        <p className="contact-email-id">info@email.cpm</p>
+                                        <Button className="btn-remove"><img src={removeIcon} alt="" /> Remove</Button>
+                                      </div>
+                                    </div>
+                                  </Col>
+                                </Row>
+                              </Tab.Pane>
+                              <Tab.Pane eventKey="customers">
+                                <Row>
+                                  <Col lg={6}>
+                                    <p className="tab-title">Customers</p>
+                                  </Col>
+                                </Row>
+                                <Row>
+                                  <Col lg={12}>
+                                    <div className="dashboard-table-box">
+                                      <div className="table-top">
+                                        <div className="table-top-left">
+                                          <Form.Group
+                                            className="search-box"
+                                            controlId="formBasicEmail"
+                                          >
+                                            <BiSearch />
+                                            <Form.Control type="search" placeholder="Search" />
+                                          </Form.Group>
+                                          <Button
+                                            variant=""
+                                            className="btn btn-filter ms-2"
+
+                                          >
+                                            <HiFilter /> Filter
+                                          </Button>
+
+                                        </div>
+                                        <div className="table-top-right">
+
+                                          <Button
+                                            variant=""
+                                            className="btn btn-fill"
+                                            onClick={handleShow}
+                                          >
+                                            <img src={addIconColor} alt="" /> Add Customer
+                                          </Button>
+                                        </div>
+                                      </div>
+                                      <div className="dashboard-table location-type">
+                                        <Table>
+                                          <thead>
+                                            <tr>
+                                              <th>
+                                                {" "}
+                                                <Form.Check
+                                                  className="table-check-box"
+                                                  aria-label="option 1"
+                                                />
+                                              </th>
+                                              <th>CUSTOMER Name</th>
+                                              <th>TYPE</th>
+                                              <th>ZONE</th>
+                                              <th>Created by</th>
+                                              <th>Actions</th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            <tr>
+                                              <td>
+                                                <Form.Check
+                                                  className="table-check-box"
+                                                  aria-label="option 1"
+                                                />
+                                              </td>
+                                              <td>London 41</td>
+                                              <td>Sub-Contractor</td>
+                                              <td><span className="table-badge">Zone A</span></td>
+                                              <td>Supervisor</td>
+                                              <td>
+                                                <Dropdown className="action-dropdown">
+                                                  <Dropdown.Toggle variant="" id="dropdown-basic">
+                                                    Action
+                                                  </Dropdown.Toggle>
+                                                  <Dropdown.Menu>
+                                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                                    <Dropdown.Item href="#">
+                                                      Edit
+                                                    </Dropdown.Item>
+                                                    <Dropdown.Item href="#" >
+                                                      Delete
+                                                    </Dropdown.Item>
+                                                  </Dropdown.Menu>
+                                                </Dropdown>
+                                              </td>
+                                            </tr>
+                                          </tbody>
+                                        </Table>
+                                      </div>
+                                    </div>
+                                  </Col>
+                                </Row>
+
+                              </Tab.Pane>
+                              <Tab.Pane eventKey="vehicles">
+                              <Row>
+                                  <Col lg={6}>
+                                    <p className="tab-title">Customers</p>
+                                  </Col>
+                                </Row>
+                                <Row className="mt-1">
+                                  <Col lg={12}>
+                                    <div className="dashboard-table-box">
+                                      <div className="table-top">
+                                        <div className="table-top-left">
+                                          <Form.Group
+                                            className="search-box"
+                                            controlId="formBasicEmail"
+                                          >
+                                            <BiSearch />
+                                            <Form.Control type="search" placeholder="Search" />
+                                          </Form.Group>
+                                          <Button
+                                            variant=""
+                                            className="btn btn-filter ms-2"
+
+                                          >
+                                            <HiFilter /> Filter
+                                          </Button>
+
+                                        </div>
+                                        <div className="table-top-right">
+
+                                          <Button
+                                            variant=""
+                                            className="btn btn-fill"
+                                            onClick={handleShow}
+                                          >
+                                            <img src={addIconColor} alt="" /> Add Customer
+                                          </Button>
+                                        </div>
+                                      </div>
+                                      <div className="dashboard-table location-type">
+                                        <Table>
+                                          <thead>
+                                            <tr>
+                                              <th>
+                                                {" "}
+                                                <Form.Check
+                                                  className="table-check-box"
+                                                  aria-label="option 1"
+                                                />
+                                              </th>
+                                              <th>CUSTOMER Name</th>
+                                              <th>TYPE</th>
+                                              <th>ZONE</th>
+                                              <th>Created by</th>
+                                              <th>Actions</th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            <tr>
+                                              <td>
+                                                <Form.Check
+                                                  className="table-check-box"
+                                                  aria-label="option 1"
+                                                />
+                                              </td>
+                                              <td><p className="name-key">34-565756</p></td>
+                                              <td>Sub-Contractor</td>
+                                              <td><span className="table-badge">Zone A</span></td>
+                                              <td>Supervisor</td>
+                                              <td>
+                                                <Dropdown className="action-dropdown">
+                                                  <Dropdown.Toggle variant="" id="dropdown-basic">
+                                                    Action
+                                                  </Dropdown.Toggle>
+                                                  <Dropdown.Menu>
+                                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                                    <Dropdown.Item href="#">
+                                                      Edit
+                                                    </Dropdown.Item>
+                                                    <Dropdown.Item href="#" >
+                                                      Delete
+                                                    </Dropdown.Item>
+                                                  </Dropdown.Menu>
+                                                </Dropdown>
+                                              </td>
+                                            </tr>
+                                          </tbody>
+                                        </Table>
+                                      </div>
+                                    </div>
+                                  </Col>
+                                </Row>
+                              </Tab.Pane>
+                            </Tab.Content>
+                          </Col>
+                        </Row>
+                      </Tab.Container>
                     </div>
                   </div>
                 </Col>
@@ -646,7 +931,7 @@ function Cities(props) {
             </Col>
           </Row>
         </Container>
-      </div>
+      </div >
     </>
   );
 }
