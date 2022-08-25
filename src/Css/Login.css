@@ -1,6 +1,7 @@
 
 form#loginform {
     text-align: left;
+    width: 107.333333%;
 }
 
 form#loginform input {
@@ -39,9 +40,19 @@ form#loginform .login-check-box input {
     gap: 5px;
 }
 
+/* Login -page */
+.Login-page{
+    width: 369px;
+    padding-left: 14px;
+    margin-left: 500px;
+    margin-top: 86px;
+}
 
-
+.col-pagelogin{
+    width: 107.333333%;
+}
 /* signup-page */
 .signup-page{
     text-align: left;
+    padding-top: 60px;
 }
