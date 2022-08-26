@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useMemo, useEffect } from "react";
+import axios from "axios";
 import {
   Col,
   Row,
@@ -27,12 +28,29 @@ import autoLocation from "../../assets/images/autoLocation.svg";
 // import "../../Css/LocationTable.css";
 import "../../Css/LocationTypeGroup.css";
 
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+let PageSize = 10;
 function LocationTypeGroup(props) {
+  var Token = "";
+  // All Urls
+  const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
+  const alllocationTypeGroupUrl = `http://132.145.149.69:8000/api/location/allLocationGroups/`;
+  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+
+  const [currentPage, setCurrentPage] = useState(1);
   const { show, handleClose, handleShow } = props;
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
+  const [getAccessToken, setAccessToken] = useState("");
+  const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
+  const [LocationTypeGroupData, setLocationTypeGroupData] = useState([]);
+
+  // const [Address, setAddress] = useState("");
+  // const [Name, setName] = useState("");
+  // const [locationType, setlocationType] = useState("");
 
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -41,6 +59,72 @@ function LocationTypeGroup(props) {
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
+
+  let config = {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${getAccessToken}`,
+    },
+  };
+
+  //Start Location Type Group
+  useEffect(() => {
+    axios
+      .post(baseURL, {
+        email: "admin@gmail.com",
+        password: "admin@123",
+      })
+      .then((response) => {
+        Token = response.data.token.access;
+        setAccessToken(Token);
+        console.log("Token --> ", Token);
+
+        axios
+          .get(`${alllocationTypeGroupUrl}`, {
+            headers: {
+              Accept: "application/json",
+              Authorization: `Bearer ${Token}`,
+            },
+          })
+          .then((response) => {
+            console.log(
+              "Results Location Type Gorups  : ",
+              response.data.results
+            );
+            setLocationTypeGroupData([...response.data.results]);
+            console.log("All Location", response.data);
+          });
+        // getLocation();
+      });
+  }, [locationTypeGroup]);
+  //End Location Type Group
+
+  const LocationTypeGroupTableData = useMemo(() => {
+    const firstPageIndex = (currentPage - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    return LocationTypeGroupData.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, LocationTypeGroupData]);
+
+  // Start Add Location Type Group function
+  function createLocationTypeGroup() {
+    axios
+      .post(
+        locationTypeGroupUrl,
+        {
+          name: "Location Type Gorup 2",
+          description: "Location Type Group Description",
+          location: [7],
+        },
+        config
+      )
+      .then((response) => {
+        // setPost(response.data);
+        setLocationTypeGroup(response.data);
+        toast.success("Location Added Sucessfully.");
+        handleClose();
+      });
+  }
+  // End Add Location Type Group function
 
   return (
     <>
@@ -200,9 +284,9 @@ function LocationTypeGroup(props) {
                         {/* Here  Map Component */}
                         {/* <LocationSearch /> */}
                         <div className="map-control" s>
-                          <LocationHereMap />
+                          {/* <LocationHereMap />
                           Google Map
-                          <AddressGoogleMap />
+                          <AddressGoogleMap /> */}
                         </div>
                         {/* <DisplayMapFC /> */}
                       </Col>
@@ -389,7 +473,7 @@ function LocationTypeGroup(props) {
                                 controlId=""
                               >
                                 <Form.Label>
-                                  Zone Type Name{" "}
+                                  Location Group Name{" "}
                                   <span className="require-star">*</span>{" "}
                                 </Form.Label>
                                 <Form.Control
@@ -419,7 +503,7 @@ function LocationTypeGroup(props) {
                                 className="mb-3 zone-type-created"
                                 controlId=""
                               >
-                                <Form.Label>Created by</Form.Label>
+                                <Form.Label>Add Lcoations's</Form.Label>
                                 <Form.Control
                                   type="text"
                                   placeholder="Admin 24-08-2022"
@@ -449,7 +533,7 @@ function LocationTypeGroup(props) {
                           <Button
                             className="btn-fill"
                             variant=""
-                            onClick={handleClose}
+                            onClick={createLocationTypeGroup}
                           >
                             Save
                           </Button>
@@ -485,42 +569,58 @@ function LocationTypeGroup(props) {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          />
-                        </td>
-                        <td>Default Type 1</td>
-                        <td>Default</td>
-                        <td>
-                          <span className="table-badge">Type 1</span>
-                        </td>
-                        <td>System</td>
-                        <td>
-                          <Dropdown className="action-dropdown">
-                            <Dropdown.Toggle variant="" id="dropdown-basic">
-                              Action
-                            </Dropdown.Toggle>
-                            <Dropdown.Menu>
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item
-                                href="#"
-                                onClick={() => setshowEditModal(true)}
-                              >
-                                Edit
-                              </Dropdown.Item>
-                              <Dropdown.Item
-                                href="#"
-                                onClick={() => setshowDeleteModal(true)}
-                              >
-                                Delete
-                              </Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </td>
-                      </tr>
+                      {LocationTypeGroupTableData.map((data, index) => {
+                        return (
+                          <>
+                            <tr>
+                              <td>
+                                <Form.Check
+                                  className="table-check-box"
+                                  aria-label="option 1"
+                                />
+                              </td>
+                              <td>{data.name}</td>
+                              <td>{data.description}</td>
+                              <td>
+                                <span className="table-badge">
+                                  {data.location.map((locationdata) => (
+                                    <>
+                                      {locationdata.name}
+                                      <br />
+                                    </>
+                                  ))}
+                                </span>
+                              </td>
+                              <td>System</td>
+                              <td>
+                                <Dropdown className="action-dropdown">
+                                  <Dropdown.Toggle
+                                    variant=""
+                                    id="dropdown-basic"
+                                  >
+                                    Action
+                                  </Dropdown.Toggle>
+                                  <Dropdown.Menu>
+                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => setshowEditModal(true)}
+                                    >
+                                      Edit
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => setshowDeleteModal(true)}
+                                    >
+                                      Delete
+                                    </Dropdown.Item>
+                                  </Dropdown.Menu>
+                                </Dropdown>
+                              </td>
+                            </tr>
+                          </>
+                        );
+                      })}
                     </tbody>
                   </Table>
                   <Row>
@@ -555,6 +655,7 @@ function LocationTypeGroup(props) {
             </Col>
           </Row>
         </Container>
+        <ToastContainer />
       </div>
     </>
   );

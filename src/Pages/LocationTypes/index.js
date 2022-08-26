@@ -92,6 +92,7 @@ function LocationTypes(props) {
   const [nameLocationTypeEdit, setnameLocationTypeEdit] = useState("");
   const [locationTypeAttributeEdit, setlocationTypeAttributeEdit] =
     useState("");
+  const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
   // End Edit Location Type Edit
 
   // var session_url = "http://132.145.149.69:8000/api/user/login/";
@@ -227,8 +228,10 @@ function LocationTypes(props) {
 
   // Start Lcoation Type Delete
   function handleLocationTypeDelete(deleteId) {
+    setshowDeleteModal(true);
+    setLocationTypeDeleteId(deleteId);
     console.log("Delete Id : ", deleteId);
-    showDeleteModal();
+    // showDeleteModal();
   }
   //End Location Type Delete
 
@@ -270,6 +273,24 @@ function LocationTypes(props) {
   }
   // End Edit Location function
 
+  function deleteLocationType() {
+    console.log("Delete Button Activated : ");
+    axios
+      .delete(
+        `http://132.145.149.69:8000/api/location/accessSingleLocationType/${locationTypedeleteId}`,
+        {
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${getAccessToken}`,
+          },
+        }
+      )
+      .then((response) => {
+        setLocationType(response.data);
+        handleDeleteModalClose();
+        toast.success("Location Type Deleted");
+      });
+  }
   return (
     <>
       <div className="dashboard-view">
@@ -323,7 +344,6 @@ function LocationTypes(props) {
                             }
                           >
                             <option>Select Attribute </option>
-
                             <option value="STARTING POINT">
                               STARTING POINT
                             </option>
@@ -735,6 +755,33 @@ function LocationTypes(props) {
           /> */}
           <ToastContainer />
         </Container>
+      </div>
+      <div className="table-models">
+        <Modal
+          className="delete-location"
+          show={showDeleteModal}
+          onHide={handleDeleteModalClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete Location</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Are you sure you want to delete this Location?
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="cancel"
+              onClick={handleDeleteModalClose}
+            >
+              Cancel
+            </Button>
+
+            <Button variant="" className="delete" onClick={deleteLocationType}>
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
       </div>
     </>
   );
