@@ -34,7 +34,7 @@ let PageSize = 10;
 function LocationTypeGroup(props) {
   var Token = "";
   // All Urls
-  const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
+  const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocationGroup/`;
   const alllocationTypeGroupUrl = `http://132.145.149.69:8000/api/location/allLocationGroups/`;
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
 
@@ -48,9 +48,39 @@ function LocationTypeGroup(props) {
   const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
   const [LocationTypeGroupData, setLocationTypeGroupData] = useState([]);
 
-  // const [Address, setAddress] = useState("");
-  // const [Name, setName] = useState("");
-  // const [locationType, setlocationType] = useState("");
+  const [locationTypeGroupName, setLocationTypeGroupName] = useState("");
+  const [locationTypeGroupDescription, setLocationTypeGroupDescription] =
+    useState("");
+  const [locationTypeGroupLocation, setLocationTypeGroupLocation] =
+    useState("");
+
+  //Start Table Display Data State
+  const [locationTypeGroupEditId, setLocationTypeGroupEditId] = useState("");
+
+  const [locationTypeGroupEditName, setLocationTypeGroupEditName] =
+    useState("");
+
+  const [locationTypeGroupEditDesc, setLocationTypeGroupEditDesc] =
+    useState("");
+  const [locationTypeGroupEditLocation, setLocationTypeGroupEditLocation] =
+    useState("");
+
+  // End Table Display Data State
+
+  //Start Edit Model State
+  const [locationTypeGroupEditNameM, setLocationTypeGroupEditNameM] =
+    useState("");
+  const [locationTypeGroupEditDescM, setLocationTypeGroupEditDescM] =
+    useState("");
+
+  // const [
+  //   locationTypeGroupEditDescriptionM,
+  //   setLocationTypeGroupEditDescriptionM,
+  // ] = useState("");
+
+  const [locationTypeGroupEditLocationM, setLocationTypeGroupEditLocationM] =
+    useState("");
+  //End Edit Model State
 
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -107,24 +137,122 @@ function LocationTypeGroup(props) {
 
   // Start Add Location Type Group function
   function createLocationTypeGroup() {
+    console.log(
+      "Location Type Group Data : ",
+      locationTypeGroupName,
+      locationTypeGroupDescription,
+      locationTypeGroupLocation
+    );
+    // locationTypeGroupName;
+    // locationTypeGroupDescription;
+    // locationTypeGroupLocation;
     axios
       .post(
         locationTypeGroupUrl,
         {
-          name: "Location Type Gorup 2",
-          description: "Location Type Group Description",
-          location: [7],
+          name: locationTypeGroupName,
+          description: locationTypeGroupDescription,
+          location: [locationTypeGroupLocation],
         },
         config
       )
       .then((response) => {
         // setPost(response.data);
         setLocationTypeGroup(response.data);
-        toast.success("Location Added Sucessfully.");
+        toast.success("Location Group Added Sucessfully.");
         handleClose();
       });
   }
   // End Add Location Type Group function
+
+  // Start Location Type Group  Edit
+
+  function handleLocationTypeGroupEdit(editId) {
+    setshowEditModal(true);
+    // setLocationTypeGroupDeleteId(editId);
+    setLocationTypeGroupEditId(editId);
+    axios
+      .get(
+        `http://132.145.149.69:8000/api/location/accessSingleLocationGroup/${editId}/`,
+        {
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${getAccessToken}`,
+          },
+        }
+      )
+      .then((response) => {
+        {
+          response.data.location.map((locationdata) =>
+            setLocationTypeGroupEditLocationM(locationdata.name)
+          );
+        }
+
+        setLocationTypeGroupEditNameM(response.data.name);
+        setLocationTypeGroupEditDescM(response.data.description);
+      });
+  }
+  //End Location Type Group Edit
+
+  // Start Edit Location Group function
+
+  function editLocationTypeGroup() {
+    axios
+      .put(
+        `http://132.145.149.69:8000/api/location/accessSingleLocationGroup/${locationTypeGroupEditId}/`,
+        {
+          name: locationTypeGroupEditNameM,
+          description: locationTypeGroupEditDescM,
+          location: [locationTypeGroupEditLocationM],
+        },
+        {
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${getAccessToken}`,
+          },
+        }
+      )
+      .then((response) => {
+        setLocationTypeGroup(response.data);
+        toast.success("Location Group Updated Sucessfully.");
+        handleEditModalClose();
+      })
+      .catch((error) => {
+        toast.error("Please Enter Correct Value.");
+      });
+  }
+  // End Edit Location Type Group function
+
+  // Start Location Type Group  Delete
+
+  const [locationTypeGroupDeleteId, setLocationTypeGroupDeleteId] =
+    useState("");
+
+  function handleLocationTypeGroupDelete(deleteId) {
+    setshowDeleteModal(true);
+
+    setLocationTypeGroupDeleteId(deleteId);
+  }
+  //End Location Type Delete
+
+  function deleteLocationTypeGroup() {
+    console.log("Delete Button Activated : ");
+    axios
+      .delete(
+        `http://132.145.149.69:8000/api/location/accessSingleLocationGroup/${locationTypeGroupDeleteId}`,
+        {
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${getAccessToken}`,
+          },
+        }
+      )
+      .then((response) => {
+        setLocationTypeGroup(response.data);
+        toast.error("Location Type Deleted");
+        handleDeleteModalClose();
+      });
+  }
 
   return (
     <>
@@ -217,36 +345,30 @@ function LocationTypeGroup(props) {
                 onHide={handleEditModalClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>Edit Location 01</Modal.Title>
+                  <Modal.Title>Edit Location Group</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
                     <Row>
                       <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
+                        <Form.Group className="zone-type-name" controlId="">
                           <Form.Label>
-                            Name <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control type="name" placeholder="Name Here" />
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className=" " controlId="">
-                          <Form.Label>
-                            Location Type{" "}
+                            Location Group Name{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Select aria-label="Default select example">
-                            <option>Select Type</option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
-                          </Form.Select>
+                          <Form.Control
+                            type="name"
+                            placeholder="Name Here"
+                            defaultValue={locationTypeGroupEditNameM}
+                            Value={locationTypeGroupEditNameM}
+                            // value={locationTypeGroupEditName}
+                            onChange={(e) =>
+                              setLocationTypeGroupEditNameM(e.target.value)
+                            }
+                          />
                         </Form.Group>
-                        <Form.Text className="text-muted my-2 d-block">
-                          <Nav.Link>+ Create New Type</Nav.Link>
-                        </Form.Text>
                       </Col>
+
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -256,69 +378,20 @@ function LocationTypeGroup(props) {
                             <Form.Control
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
-                              style={{ height: "150px" }}
+                              style={{ height: "100px" }}
+                              defaultValue={locationTypeGroupEditDescM}
+                              Value={locationTypeGroupEditDescM}
+                              onChange={(e) =>
+                                setLocationTypeGroupEditDescM(e.target.value)
+                              }
                             />
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
 
-                      <Col lg={12}>
-                        <div className="add-location">
-                          <Form.Label>
-                            Address <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <img
-                            className="auto-location"
-                            src={autoLocation}
-                            alt=""
-                          />
-                          <Form.Control type="name" placeholder="" />
-                        </div>
-                      </Col>
-
-                      {/* <Col lg={12}>
-                        
-                        <LocationMap />
-                      </Col> */}
-                      <Col lg={12}>
-                        {/* Here  Map Component */}
-                        {/* <LocationSearch /> */}
-                        <div className="map-control" s>
-                          {/* <LocationHereMap />
-                          Google Map
-                          <AddressGoogleMap /> */}
-                        </div>
-                        {/* <DisplayMapFC /> */}
-                      </Col>
-                      <Col lg={6} className="my-3">
-                        <Form.Label>
-                          Geofence radius{" "}
-                          <span className="require-star">*</span>{" "}
-                        </Form.Label>
-                        <Form.Select>
-                          <option>500 meters</option>
-                          <option>600 meters</option>
-                          <option>700 meters</option>
-                        </Form.Select>
-                      </Col>
-                      <Col lg={6} className="my-3">
-                        <p className="model-text-details">
-                          The geofence radius is used to determine the location
-                          entries that are associated to this place.
-                        </p>
-                      </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Created by</Form.Label>
-                          <Form.Control
-                            type="text"
-                            placeholder="Supervisor 13-02-2021"
-                          />
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Customer(s)</Form.Label>
+                          <Form.Label>Grouped Location(s)</Form.Label>
                           <div className="model-customer-box">
                             <ul>
                               <li>
@@ -335,6 +408,32 @@ function LocationTypeGroup(props) {
                           </div>
                         </Form.Group>
                       </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>Created by</Form.Label>
+                          <Form.Control
+                            type="text"
+                            placeholder="Supervisor 13-02-2021"
+                          />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group
+                          className="mb-3 zone-type-created"
+                          controlId=""
+                        >
+                          <Form.Label>Edit Locations's</Form.Label>
+                          <Form.Control
+                            type="text"
+                            placeholder="Admin 24-08-2022"
+                            defaultValue={locationTypeGroupEditLocationM}
+                            Value={locationTypeGroupEditLocationM}
+                            onChange={(e) =>
+                              setLocationTypeGroupEditLocationM(e.target.value)
+                            }
+                          />
+                        </Form.Group>
+                      </Col>
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -349,13 +448,17 @@ function LocationTypeGroup(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button className="btn-outline" variant="">
+                    <Button
+                      className="btn-outline"
+                      variant=""
+                      onClick={deleteLocationTypeGroup}
+                    >
                       Delete
                     </Button>
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={handleClose}
+                      onClick={editLocationTypeGroup}
                     >
                       Save
                     </Button>
@@ -479,6 +582,9 @@ function LocationTypeGroup(props) {
                                 <Form.Control
                                   type="name"
                                   placeholder="Name Here"
+                                  onChange={(e) =>
+                                    setLocationTypeGroupName(e.target.value)
+                                  }
                                 />
                               </Form.Group>
                             </Col>
@@ -494,6 +600,11 @@ function LocationTypeGroup(props) {
                                     as="textarea"
                                     placeholder="Short Description Here (50 words)"
                                     style={{ height: "100px" }}
+                                    onChange={(e) =>
+                                      setLocationTypeGroupDescription(
+                                        e.target.value
+                                      )
+                                    }
                                   />
                                 </FloatingLabel>
                               </Form.Group>
@@ -503,10 +614,13 @@ function LocationTypeGroup(props) {
                                 className="mb-3 zone-type-created"
                                 controlId=""
                               >
-                                <Form.Label>Add Lcoations's</Form.Label>
+                                <Form.Label>Add Locations's</Form.Label>
                                 <Form.Control
                                   type="text"
                                   placeholder="Admin 24-08-2022"
+                                  onChange={(e) =>
+                                    setLocationTypeGroupLocation(e.target.value)
+                                  }
                                 />
                               </Form.Group>
                               <Form.Text className="text-muted my-2 d-block">
@@ -601,16 +715,27 @@ function LocationTypeGroup(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    <Dropdown.Item href="#">View</Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
-                                      onClick={() => setshowEditModal(true)}
+                                      onClick={() => {
+                                        handleLocationTypeGroupEdit(data.id);
+                                      }}
+                                    >
+                                      View
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        handleLocationTypeGroupEdit(data.id);
+                                      }}
                                     >
                                       Edit
                                     </Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
-                                      onClick={() => setshowDeleteModal(true)}
+                                      onClick={() => {
+                                        handleLocationTypeGroupDelete(data.id);
+                                      }}
                                     >
                                       Delete
                                     </Dropdown.Item>
@@ -656,6 +781,37 @@ function LocationTypeGroup(props) {
           </Row>
         </Container>
         <ToastContainer />
+      </div>
+      <div className="table-models">
+        <Modal
+          className="delete-location"
+          show={showDeleteModal}
+          onHide={handleDeleteModalClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete Location</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Are you sure you want to delete this Location?
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="cancel"
+              onClick={handleDeleteModalClose}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              variant=""
+              className="delete"
+              onClick={deleteLocationTypeGroup}
+            >
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
       </div>
     </>
   );

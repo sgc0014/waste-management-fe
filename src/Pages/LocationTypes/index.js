@@ -160,19 +160,20 @@ function LocationTypes(props) {
       descriptionLocationType === "" ||
       locationTypeAttribute === ""
     ) {
-      toast.error("Enter Require Value.");
+      toast.error("Enter All Require Value.");
       setErrors({ ...errors, nameLocationType: null });
     } else {
       axios
         .post(baseLocationTypeurl, usersData, config)
         .then((response) => {
           console.log("Response : ", response.data);
-          notifySuccess();
-          handleClose();
+
           setLocationType(response);
+          toast.success("Location Type Added Successfully.");
+          handleClose();
         })
         .catch((error) => {
-          notifyError();
+          toast.error("Please Add Correct Value.");
         });
     }
     let token = `Bearer ${getAccessToken}`;
@@ -209,16 +210,8 @@ function LocationTypes(props) {
         }
       )
       .then((response) => {
-        // setPost(response.data);
         console.log("Edit Location Type Data  : ", response.data.name);
 
-        // setNameEdit(response.data.name);
-        // setLocationTypeEdit(response.data.type.name);
-        // setDescriptionEdit(response.data.description);
-
-        // console.log("Edit Data GetName  : ", response.data.name);
-        // console.log("Edit Data Get Requests : ", response.data);
-        // handleEditModalClose();
         setlocationTypeAttributeEdit(response.data.attribute);
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);
@@ -237,13 +230,6 @@ function LocationTypes(props) {
 
   // Start Edit Location function
   function editLocationType() {
-    console.log(
-      "Edit Model Value : ",
-      locationTypeAttributeEdit,
-      nameLocationTypeEdit,
-      descriptionLocationTypeEdit
-    );
-
     axios
       .put(
         `http://132.145.149.69:8000/api/location/accessSingleLocationType/${locationTypeEditId}/`,
@@ -251,11 +237,6 @@ function LocationTypes(props) {
           name: nameLocationTypeEdit,
           description: descriptionLocationTypeEdit,
           attribute: locationTypeAttributeEdit,
-          // latitude: coords.lat,
-          // longitude: coords.lng,
-          // geofence_radius: geofenceRadiusEdit,
-          // type: 1,
-          // customers: [1],
         },
         {
           headers: {
@@ -268,7 +249,12 @@ function LocationTypes(props) {
         // setName();
         console.log("Edit Location Type  Put Requests : ", response.data);
         setLocationType(response);
+        toast.success("Location Type Updated Succesfully.");
         handleEditModalClose();
+      })
+      .catch((error) => {
+        toast.error("Please Enter Correct Value.");
+        // notifyError();
       });
   }
   // End Edit Location function
@@ -287,8 +273,8 @@ function LocationTypes(props) {
       )
       .then((response) => {
         setLocationType(response.data);
+        toast.error("Location Type Deleted Successfully.");
         handleDeleteModalClose();
-        toast.success("Location Type Deleted");
       });
   }
   return (
