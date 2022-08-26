@@ -139,6 +139,7 @@ button.city-location-btn-clear {
     text-align: center;
     color: #7E8299;
     padding: 8px 30px;
+    border: none;
 }
 
 button.city-location-btn-clear:hover {
@@ -233,6 +234,9 @@ p.contact-email-id{
     height: 160px;
     width: 160px;
 }
+.city-image img{
+    border-radius: 6.175px;
+}
 .city-details-tabs-data .dashboard-table-box{
     margin-top: 24px;
 }
@@ -244,6 +248,27 @@ p.contact-email-id{
     font-weight: 700;
     font-size: 20px;
     line-height: 23px;
-    text-align: center;
     color: #181C32;
 }
+
+@media (max-width: 1366px) {
+    .city-details-tabs-list .nav-item a{
+        font-size: 14px;
+    }
+    button.city-location-btn-clear{
+        padding: 8px 15px;
+    }
+    .city-location-btn-Show{
+        padding: 8px 15px;
+    }
+}
+
+@media (max-width: 1199px) {}
+
+@media (max-width: 991px) {}
+
+@media (max-width: 767px) {}
+
+@media (max-width: 575px) {}
+
+@media (max-width: 479px) {}

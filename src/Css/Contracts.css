@@ -69,15 +69,13 @@ tr {
 
 .contract-data ul li.nav-item button {
     font-size: 12px;
-    margin: 0 10px;
+    margin: 0 15px;
     padding: 5px 0 18px 0;
     border: none;
     color: #82828b;
 }
 
-.contract-data ul li.nav-item:first-child {
-    margin-left: 15px;
-}
+
 
 .contract-data ul li.nav-item .nav-link.active {
     border: none;
@@ -132,9 +130,9 @@ span.error-msg {
 }
 
 .tab-bottom-btn {
-    text-align: center;
-    padding: 24px 15px 0;
-    border-top: 1px solid #82828b1f;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
 }
 
 .map-sub-text {
@@ -240,14 +238,16 @@ span.error-msg {
     color: #AD8BF5;
     text-decoration: none;
 }
+
 .zone-number-box {
-    padding: 13px 49px;
+    padding: 13px 25px;
     border: 1px solid #E4E6EF;
     border-radius: 6.175px;
-    max-width: 135px;
+    min-width: 135px;
     width: 100%;
 }
-.zone-number-box p{
+
+.zone-number-box p {
     margin: 0;
     font-style: normal;
     font-weight: 400;
@@ -256,8 +256,11 @@ span.error-msg {
     text-align: center;
     color: #181C32;
 }
+
 .select-zone-number {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
@@ -265,10 +268,11 @@ span.error-msg {
     font-style: normal;
     font-weight: 400;
     font-size: 17px;
-    line-height: 26px;  
+    line-height: 26px;
     text-align: center;
     color: #181C32;
 }
+
 .select-zone-number a {
     text-decoration: none;
 }
@@ -281,4 +285,107 @@ p.form-sub-text {
     line-height: 18px;
     color: #A1A5B7;
     margin-top: 12px;
+}
+
+.vehicles-number {
+    width: 135px;
+}
+
+.services-image {
+    width: 50px;
+    min-width: 50px;
+    height: 50px;
+    background: #F3F6F9;
+    border-radius: 6.175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.services-text h3 {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 22px;
+    color: #3F4254;
+    margin: 0;
+}
+
+.services-text p {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #B5B5C3;
+    margin: 0;
+}
+
+.services-agreement-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.services-agreement-box .services-agreement-box-right input:focus {
+    background-color: #7239EA;
+}
+
+.services-agreement-box .services-agreement-box-right input::placeholder {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #A1A5B7;
+}
+
+.form-check-input:checked {
+    background-color: #7239EA;
+}
+
+.services-agreement-box-left {
+    display: flex;
+    gap: 15px;
+}
+
+.contract-members-tab label {
+    width: 100%;
+}
+
+.form-text a {
+    color: #009EF7;
+}
+
+.invite-btn button {
+    background: #009EF7;
+    border-radius: 6.175px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #FFFFFF;
+    padding: 8px 23px;
+}
+.contract-map-coverage{
+
+}
+.contract-map-coverage p.form-sub-text {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 21px;
+    margin-top: 33px;
+}
+.contract-map-coverage .map-box img {
+    width: 100%;
+}
+
+
+
+@media (max-width: 1366px) {
+ 
+    .search-box input{
+        height: auto;
+        padding: 7px 11px 7px 25px;
+      }
 }
