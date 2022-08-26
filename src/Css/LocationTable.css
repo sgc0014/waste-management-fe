@@ -440,6 +440,7 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     filter: inherit;
 }
 
+
 .btn-fill {
     height: 44px;
     background-color: #7239EA;
@@ -453,6 +454,7 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     justify-content: space-between;
     gap: 20px;
     border: none;
+
 }
 
 button.btn-fill img {

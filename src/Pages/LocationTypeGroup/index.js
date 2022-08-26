@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useMemo, useEffect } from "react";
+import axios from "axios";
 import {
   Col,
   Row,
@@ -23,26 +24,107 @@ import { MdOutlineAdd } from "react-icons/md";
 import { HiFilter } from "react-icons/hi";
 import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import autoLocation from "../../assets/images/autoLocation.svg"
+import autoLocation from "../../assets/images/autoLocation.svg";
 // import "../../Css/LocationTable.css";
 import "../../Css/LocationTypeGroup.css";
 
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+let PageSize = 10;
 function LocationTypeGroup(props) {
+  var Token = "";
+  // All Urls
+  const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
+  const alllocationTypeGroupUrl = `http://132.145.149.69:8000/api/location/allLocationGroups/`;
+  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+
+  const [currentPage, setCurrentPage] = useState(1);
   const { show, handleClose, handleShow } = props;
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
+  const [getAccessToken, setAccessToken] = useState("");
+  const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
+  const [LocationTypeGroupData, setLocationTypeGroupData] = useState([]);
+
+  // const [Address, setAddress] = useState("");
+  // const [Name, setName] = useState("");
+  // const [locationType, setlocationType] = useState("");
 
   const visiblePopup = (val) => {
     setshowPopup(val);
-  }
-
+  };
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
 
+  let config = {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${getAccessToken}`,
+    },
+  };
+
+  //Start Location Type Group
+  useEffect(() => {
+    axios
+      .post(baseURL, {
+        email: "admin@gmail.com",
+        password: "admin@123",
+      })
+      .then((response) => {
+        Token = response.data.token.access;
+        setAccessToken(Token);
+        console.log("Token --> ", Token);
+
+        axios
+          .get(`${alllocationTypeGroupUrl}`, {
+            headers: {
+              Accept: "application/json",
+              Authorization: `Bearer ${Token}`,
+            },
+          })
+          .then((response) => {
+            console.log(
+              "Results Location Type Gorups  : ",
+              response.data.results
+            );
+            setLocationTypeGroupData([...response.data.results]);
+            console.log("All Location", response.data);
+          });
+        // getLocation();
+      });
+  }, [locationTypeGroup]);
+  //End Location Type Group
+
+  const LocationTypeGroupTableData = useMemo(() => {
+    const firstPageIndex = (currentPage - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    return LocationTypeGroupData.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, LocationTypeGroupData]);
+
+  // Start Add Location Type Group function
+  function createLocationTypeGroup() {
+    axios
+      .post(
+        locationTypeGroupUrl,
+        {
+          name: "Location Type Gorup 2",
+          description: "Location Type Group Description",
+          location: [7],
+        },
+        config
+      )
+      .then((response) => {
+        // setPost(response.data);
+        setLocationTypeGroup(response.data);
+        toast.success("Location Added Sucessfully.");
+        handleClose();
+      });
+  }
+  // End Add Location Type Group function
 
   return (
     <>
@@ -58,7 +140,6 @@ function LocationTypeGroup(props) {
                 show={show}
                 onHide={handleClose}
               >
-
                 <Modal.Header closeButton>
                   <Modal.Title>Add First Location</Modal.Title>
                 </Modal.Header>
@@ -68,7 +149,8 @@ function LocationTypeGroup(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Location Type Name <span className="require-star">*</span>{" "}
+                            Location Type Name{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control type="name" placeholder="Name Here" />
                         </Form.Group>
@@ -76,7 +158,8 @@ function LocationTypeGroup(props) {
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
                           <Form.Label>
-                            Location Type Attribute <span className="require-star">*</span>{" "}
+                            Location Type Attribute{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select aria-label="Default select example">
                             <option>Select Attribute </option>
@@ -100,8 +183,6 @@ function LocationTypeGroup(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-
-
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -130,9 +211,9 @@ function LocationTypeGroup(props) {
                 </Modal.Footer>
               </Modal>
 
-              <Modal show={showEditModal}
+              <Modal
+                show={showEditModal}
                 className="new-wastemgmt-model"
-
                 onHide={handleEditModalClose}
               >
                 <Modal.Header closeButton>
@@ -152,7 +233,8 @@ function LocationTypeGroup(props) {
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
                           <Form.Label>
-                            Location Type <span className="require-star">*</span>{" "}
+                            Location Type{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select aria-label="Default select example">
                             <option>Select Type</option>
@@ -182,15 +264,17 @@ function LocationTypeGroup(props) {
 
                       <Col lg={12}>
                         <div className="add-location">
-                          <Form.Label >
+                          <Form.Label>
                             Address <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <img className="auto-location" src={autoLocation} alt="" />
+                          <img
+                            className="auto-location"
+                            src={autoLocation}
+                            alt=""
+                          />
                           <Form.Control type="name" placeholder="" />
                         </div>
-
                       </Col>
-
 
                       {/* <Col lg={12}>
                         
@@ -200,9 +284,9 @@ function LocationTypeGroup(props) {
                         {/* Here  Map Component */}
                         {/* <LocationSearch /> */}
                         <div className="map-control" s>
-                          <LocationHereMap />
+                          {/* <LocationHereMap />
                           Google Map
-                          <AddressGoogleMap />
+                          <AddressGoogleMap /> */}
                         </div>
                         {/* <DisplayMapFC /> */}
                       </Col>
@@ -216,7 +300,6 @@ function LocationTypeGroup(props) {
                           <option>600 meters</option>
                           <option>700 meters</option>
                         </Form.Select>
-
                       </Col>
                       <Col lg={6} className="my-3">
                         <p className="model-text-details">
@@ -226,28 +309,32 @@ function LocationTypeGroup(props) {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Created by
-                          </Form.Label>
-                          <Form.Control type="text" placeholder="Supervisor 13-02-2021" />
+                          <Form.Label>Created by</Form.Label>
+                          <Form.Control
+                            type="text"
+                            placeholder="Supervisor 13-02-2021"
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Customer(s)
-                          </Form.Label>
+                          <Form.Label>Customer(s)</Form.Label>
                           <div className="model-customer-box">
                             <ul>
-                              <li><span class="customer-list mb-1">Customer 1</span></li>
-                              <li><span class="customer-list mb-1">Customer 1</span></li>
+                              <li>
+                                <span class="customer-list mb-1">
+                                  Customer 1
+                                </span>
+                              </li>
+                              <li>
+                                <span class="customer-list mb-1">
+                                  Customer 1
+                                </span>
+                              </li>
                             </ul>
                           </div>
                         </Form.Group>
                       </Col>
-
-
-
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -275,9 +362,6 @@ function LocationTypeGroup(props) {
                   </div>
                 </Modal.Footer>
               </Modal>
-
-
-
             </Col>
           </Row>
 
@@ -291,27 +375,33 @@ function LocationTypeGroup(props) {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search Location Types" />
+                      <Form.Control
+                        type="search"
+                        placeholder="Search Location Types"
+                      />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter ms-2" onClick={() => setshowFilterModal(true)}>
+                    <Button
+                      variant=""
+                      className="btn btn-filter ms-2"
+                      onClick={() => setshowFilterModal(true)}
+                    >
                       <HiFilter /> Filter
                     </Button>
 
-                    <Modal show={showFilterModal}
+                    <Modal
+                      show={showFilterModal}
                       className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}>
+                      onHide={handleFilterModalClose}
+                    >
                       <Modal.Header closeButton>
                         <Modal.Title>Filter Options</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
                           <Row>
-
                             <Col lg={12}>
                               <Form.Group className=" " controlId="">
-                                <Form.Label>
-                                  Location Type
-                                </Form.Label>
+                                <Form.Label>Location Type</Form.Label>
                                 <Form.Select aria-label="Default select example">
                                   <option>Select Type</option>
                                   <option value="1">One</option>
@@ -322,20 +412,16 @@ function LocationTypeGroup(props) {
                             </Col>
 
                             <Col lg={12} className="my-3">
-                              <Form.Label>
-                                Created By
-                              </Form.Label>
+                              <Form.Label>Created By</Form.Label>
                               <Form.Select>
                                 <option>Select</option>
                                 <option>1</option>
                               </Form.Select>
                             </Col>
-
                           </Row>
                         </Form>
                       </Modal.Body>
                       <Modal.Footer>
-
                         <div className="model-footer-right">
                           <Button
                             className="btn-null"
@@ -354,8 +440,6 @@ function LocationTypeGroup(props) {
                         </div>
                       </Modal.Footer>
                     </Modal>
-
-
                   </div>
                   <div className="table-top-right">
                     <Button
@@ -384,18 +468,26 @@ function LocationTypeGroup(props) {
                         <Form>
                           <Row>
                             <Col lg={6}>
-                              <Form.Group className="zone-type-name" controlId="">
+                              <Form.Group
+                                className="zone-type-name"
+                                controlId=""
+                              >
                                 <Form.Label>
-                                  Zone Type Name <span className="require-star">*</span>{" "}
+                                  Location Group Name{" "}
+                                  <span className="require-star">*</span>{" "}
                                 </Form.Label>
-                                <Form.Control type="name" placeholder="Name Here" />
+                                <Form.Control
+                                  type="name"
+                                  placeholder="Name Here"
+                                />
                               </Form.Group>
                             </Col>
 
                             <Col lg={12}>
                               <Form.Group className="mb-3" controlId="">
                                 <Form.Label>
-                                  Description <span className="require-star">*</span>{" "}
+                                  Description{" "}
+                                  <span className="require-star">*</span>{" "}
                                 </Form.Label>
                                 <FloatingLabel controlId="floatingTextarea2">
                                   <Form.Control
@@ -407,9 +499,15 @@ function LocationTypeGroup(props) {
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
-                              <Form.Group className="mb-3 zone-type-created" controlId="" >
-                                <Form.Label>Created by</Form.Label>
-                                <Form.Control type="text" placeholder="Admin 24-08-2022" />
+                              <Form.Group
+                                className="mb-3 zone-type-created"
+                                controlId=""
+                              >
+                                <Form.Label>Add Lcoations's</Form.Label>
+                                <Form.Control
+                                  type="text"
+                                  placeholder="Admin 24-08-2022"
+                                />
                               </Form.Group>
                               <Form.Text className="text-muted my-2 d-block">
                                 <Nav.Link>+ Create New Type</Nav.Link>
@@ -435,14 +533,14 @@ function LocationTypeGroup(props) {
                           <Button
                             className="btn-fill"
                             variant=""
-                            onClick={handleClose}
+                            onClick={createLocationTypeGroup}
                           >
                             Save
                           </Button>
                         </div>
                       </Modal.Footer>
                     </Modal>
-                    
+
                     <Button
                       variant=""
                       className="btn btn-fill"
@@ -450,7 +548,6 @@ function LocationTypeGroup(props) {
                     >
                       <img src={addIconColor} alt="" /> Add Location Type Group
                     </Button>
-
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
@@ -464,45 +561,66 @@ function LocationTypeGroup(props) {
                             aria-label="option 1"
                           />
                         </th>
-                        <th>location Type Group  Name</th>
+                        <th>location Type Group Name</th>
                         <th>DESCRIPTION</th>
                         <th>grouped LOCATION TYPES</th>
                         <th>CREATED BY</th>
                         <th>Actions</th>
-
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          />
-                        </td>
-                        <td>Default Type 1</td>
-                        <td>
-                          Default
-                        </td>
-                        <td>
-                          <span className="table-badge">Type 1</span>
-                        </td>
-                        <td>
-                          System
-                        </td>
-                        <td>
-                          <Dropdown className="action-dropdown">
-                            <Dropdown.Toggle variant="" id="dropdown-basic">
-                              Action
-                            </Dropdown.Toggle>
-                            <Dropdown.Menu >
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={() => setshowEditModal(true)}>Edit</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={() => setshowDeleteModal(true)}>Delete</Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </td>
-                      </tr>
+                      {LocationTypeGroupTableData.map((data, index) => {
+                        return (
+                          <>
+                            <tr>
+                              <td>
+                                <Form.Check
+                                  className="table-check-box"
+                                  aria-label="option 1"
+                                />
+                              </td>
+                              <td>{data.name}</td>
+                              <td>{data.description}</td>
+                              <td>
+                                <span className="table-badge">
+                                  {data.location.map((locationdata) => (
+                                    <>
+                                      {locationdata.name}
+                                      <br />
+                                    </>
+                                  ))}
+                                </span>
+                              </td>
+                              <td>System</td>
+                              <td>
+                                <Dropdown className="action-dropdown">
+                                  <Dropdown.Toggle
+                                    variant=""
+                                    id="dropdown-basic"
+                                  >
+                                    Action
+                                  </Dropdown.Toggle>
+                                  <Dropdown.Menu>
+                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => setshowEditModal(true)}
+                                    >
+                                      Edit
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => setshowDeleteModal(true)}
+                                    >
+                                      Delete
+                                    </Dropdown.Item>
+                                  </Dropdown.Menu>
+                                </Dropdown>
+                              </td>
+                            </tr>
+                          </>
+                        );
+                      })}
                     </tbody>
                   </Table>
                   <Row>
@@ -517,7 +635,6 @@ function LocationTypeGroup(props) {
                     </Col>
                   </Row>
                 </div>
-
               </div>
             </Col>
           </Row>
@@ -525,7 +642,9 @@ function LocationTypeGroup(props) {
             <Col lg={12}>
               <div className="footer">
                 <div className="footer-left">
-                  <p>Created by <a href="">Projaix</a> </p>
+                  <p>
+                    Created by <a href="">Projaix</a>{" "}
+                  </p>
                 </div>
                 <div className="footer-right">
                   <Nav.Link>About</Nav.Link>
@@ -536,6 +655,7 @@ function LocationTypeGroup(props) {
             </Col>
           </Row>
         </Container>
+        <ToastContainer />
       </div>
     </>
   );

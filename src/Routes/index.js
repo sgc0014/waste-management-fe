@@ -12,6 +12,7 @@ import Bins from "../Pages/Bins";
 import Cities from "../Pages/Cities";
 import AddZone from "../Pages/Zones/create";
 import Login from "../Pages/Login";
+import Register from "../Pages/Register";
 import LocationTypes from "../Pages/LocationTypes";
 import LocationTypeGroup from "../Pages/LocationTypeGroup";
 import ZoneTypes from "../Pages/ZoneTypes";
@@ -36,7 +37,8 @@ export default function Routes() {
         <Route path="/cities" component={Cities} />
         <Route path="/objects" component={Objects} />
         <Route path="/login" component={Login} />
-        <Route path="/" exact component={Homescreen} />
+        <Route path="/register" component={Register} />
+        <Route path="/" exact component={Login} />
       </Switch>
     </div>
   );

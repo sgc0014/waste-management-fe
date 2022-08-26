@@ -63,6 +63,7 @@ import Contracts from "../../Pages/Contracts";
 import Bins from "../../Pages/Bins";
 import Cities from "../../Pages/Cities";
 import Login from "../../Pages/Login";
+import Register from "../../Pages/Register";
 import LocationTypes from "../../Pages/LocationTypes";
 import LocationTypeGroup from "../../Pages/LocationTypeGroup";
 import ZoneTypes from "../../Pages/ZoneTypes";
@@ -110,7 +111,7 @@ const SideBar = () => {
                 </Navbar>
               </div>
 
-              {path !== "/contracts" && (
+              {path !== "/contracts" && path !== "/" && path !== "/register" ? (
                 <div className="sidebar-view">
                   <div className="sidebar-view-page-title">
                     <h6>Configuration</h6>
@@ -190,21 +191,28 @@ const SideBar = () => {
                           <Accordion.Header>
                             {/* <TiGroup /> */}
                             <img src={listicon6} alt="" />
-                            <Nav.Link
-                            
-                            >
-                              Customers
-                            </Nav.Link>
+                            <Nav.Link>Customers</Nav.Link>
                           </Accordion.Header>
                           <Accordion.Body>
-                          <Nav className="">
-                              <Nav.Link onClick={() => history.push("/customers")}
-                                className={path === "/customers" ? "active" : ""}>Customers</Nav.Link>
-                            </Nav>
-
                             <Nav className="">
-                              <Nav.Link onClick={() => history.push("/customertypes")}
-                                className={path === "/customertypes" ? "active" : ""}>Customers Type</Nav.Link>
+                              <Nav.Link
+                                onClick={() => history.push("/customers")}
+                                className={
+                                  path === "/customers" ? "active" : ""
+                                }
+                              >
+                                Customers
+                              </Nav.Link>
+                            </Nav>
+                            <Nav className="">
+                              <Nav.Link
+                                onClick={() => history.push("/customertypes")}
+                                className={
+                                  path === "/customertypes" ? "active" : ""
+                                }
+                              >
+                                Customers Type
+                              </Nav.Link>
                             </Nav>
                           </Accordion.Body>
                         </Accordion.Item>
@@ -281,6 +289,8 @@ const SideBar = () => {
                     </div>
                   </div>
                 </div>
+              ) : (
+                ""
               )}
             </div>
             {path === "/location" && (
@@ -387,7 +397,7 @@ const SideBar = () => {
                 />
               </div>
             )}
-            
+
             {path === "/customertypes" && (
               <div className="dashboard-details-wrp">
                 <Customertypes
@@ -425,15 +435,24 @@ const SideBar = () => {
                 />
               </div>
             )}
-            {path === "/login" && (
-              <Login
+            {path === "/register" && (
+              <Register
                 show={show}
                 handleClose={handleClose}
                 handleShow={handleShow}
               />
             )}
+
+            {/* { {path === "/register" && (
+              <Register
+                show={show}
+                handleClose={handleClose}
+                handleShow={handleShow}
+              />
+            )} } */}
+
             {path === "/" && (
-              <Homescreen
+              <Login
                 show={show}
                 handleClose={handleClose}
                 handleShow={handleShow}
