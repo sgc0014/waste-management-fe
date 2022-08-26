@@ -698,8 +698,8 @@ function Cities(props) {
                                     </Form.Group>
                                   </Col>
                                   <Col lg={4}>
-                                    <Button className="city-location-btn-Show btn">Show</Button>
-                                    <Button className="city-location-btn-clear btn">Clear Map</Button>
+                                    <Button variant="light" className="city-location-btn-Show btn">Show</Button>
+                                    <Button variant="light" className="city-location-btn-clear btn">Clear Map</Button>
                                   </Col>
                                 </Row>
                                 <Row>

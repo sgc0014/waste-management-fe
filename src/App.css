@@ -13,7 +13,7 @@
   }
 }
 
-.btn{
+.btn {
   border-radius: 3px;
 }
 
@@ -56,8 +56,9 @@
 .left-side-menu {
   display: flex;
 }
+
 .logoImage {
- 
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,23 +107,28 @@ nav.sidebar-nav {
   margin-bottom: 10px;
   border-radius: 3px;
 }
+
 a.nav-link {
   font-style: normal;
   font-weight: 400;
   font-size: 15px;
   line-height: 22px;
-  
+
 }
+
 .accordion-body {
   padding: 8px 14px 9px 14px;
 }
+
 .navbar-nav a.nav-link img {
   width: 26px;
   filter: grayscale(1);
 }
+
 a.nav-link.active img {
   filter: inherit;
 }
+
 .navbar-nav a:hover {
   background-color: #f1f8fb;
 }
@@ -132,7 +138,7 @@ a.nav-link.active img {
 }
 
 
-.modal-footer{
+.modal-footer {
   border-top: none;
   justify-content: space-between;
 }
@@ -140,12 +146,13 @@ a.nav-link.active img {
 /* sidebar-view */
 .sidebar-view {
   text-align: left;
-    padding: 25px 20px;
-    box-shadow: 5px 0px 20px 0px #0000000d;
-    position: relative;
-    height: 100%;
-    width: 325px;
+  padding: 25px 20px;
+  box-shadow: 5px 0px 20px 0px #0000000d;
+  position: relative;
+  height: 100%;
+  width: 325px;
 }
+
 .dashboard-details-wrp {
   flex: 1 1 100%;
 }
@@ -194,6 +201,7 @@ a.nav-link.active img {
 .subMenu-List {
   padding-left: 13px;
 }
+
 .subMenu-List .accordion {
   margin-bottom: 47px;
 }
@@ -210,6 +218,7 @@ a.nav-link.active img {
   gap: 13px;
   font-size: 14px;
 }
+
 .subMenu-List .accordion-header button.accordion-button img {
   height: 18px;
   width: 18px;
@@ -223,9 +232,10 @@ a.nav-link.active img {
   border: none;
 }
 
-.subMenu-List .accordion-header button.accordion-button[aria-expanded="true"] img{
+.subMenu-List .accordion-header button.accordion-button[aria-expanded="true"] img {
   filter: inherit;
 }
+
 .subMenu-List .accordion-button:focus {
   box-shadow: none;
 }
@@ -325,13 +335,15 @@ ul.header-pagination {
   gap: 3px;
   margin-bottom: 9px;
 }
+
 ul.header-pagination li a {
   color: #A1A5B7;
   font-weight: 400;
   font-size: 13px;
   line-height: 20px;
 }
-ul.header-pagination li:last-child a{
+
+ul.header-pagination li:last-child a {
   color: #181C32;
   font-weight: 500;
 }
@@ -355,7 +367,8 @@ button.btn.view-header-btn {
   align-items: center;
   justify-content: center;
 }
-a.add.nav-link{
+
+a.add.nav-link {
   background-color: transparent;
   padding: 0;
 }
@@ -406,7 +419,8 @@ button.add-btn {
 button.add-btn:hover {
   background-color: #713ce6;
 }
-button.btn-filter{
+
+button.btn-filter {
   background-color: #F5F8FA;
   border-radius: 6.175px;
   color: #7239EA;
@@ -417,13 +431,16 @@ button.btn-filter{
   line-height: 21px;
   text-align: center;
 }
-button.btn-filter:hover{
+
+button.btn-filter:hover {
   color: #fff;
   background-color: #7239EA;
 }
+
 button:focus:not(:focus-visible) img {
   filter: brightness(9);
 }
+
 button.btn.btn-opacity.btn {
   background: #E6DCFC;
   height: 44px;
@@ -438,18 +455,21 @@ button.btn.btn-opacity.btn {
   text-align: center;
   color: #7239EA;
 }
-button.btn.btn-opacity.btn:hover{
+
+button.btn.btn-opacity.btn:hover {
   background-color: #7239EA;
   color: #fff;
 }
-button.btn.btn-opacity.btn:hover img{
+
+button.btn.btn-opacity.btn:hover img {
   filter: brightness(9);
 }
+
 button.btn.btn-opacity.btn img {
   width: 20px;
 }
 
-.accordion-button:not(.collapsed){
+.accordion-button:not(.collapsed) {
   box-shadow: inherit !important;
 }
 
@@ -462,42 +482,97 @@ p.model-fields-title {
   text-transform: uppercase;
   color: #A1A5B7;
 }
+
 input.custom-input.form-control {
   background: #FFFFFF;
   border: 1px solid #E9E9ED;
   border-radius: 6.175px;
 }
 
-.new-wastemgmt-model .modal-body .working-days-list input{
-   height: inherit;
+.new-wastemgmt-model .modal-body .working-days-list input {
+  height: inherit;
 }
-@media (max-width: 1366px){
-  button.btn.view-header-btn{
-    font-size: 12px;
-    padding: 8px 15px;
+
+
+@media (max-width: 1366px) {
+  .header-right-items a.add.nav-link img {
+    width: 22px;
   }
-  ul.header-pagination li a{
+
+  .dashboard-table .table thead tr th {
     font-size: 11px;
   }
-  
+  .dashboard-table .table tbody tr td{
+    font-size: 11px;
+  }
+
+  .action-dropdown.dropdown button{
+    font-size: 11px;
+  }
+  .header-right-items .right-icons a {
+    padding: 4px;
+  }
+
+  .header-right-items .right-icons a img {
+    width: 23px;
+  }
+
+  button.btn.view-header-btn {
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+
+  ul.header-pagination li a {
+    font-size: 11px;
+  }
+
+  button.btn.btn-opacity.btn {
+    gap: 5px;
+    height: auto;
+    width: auto;
+    min-width: auto;
+    font-size: 11px;
+  }
+
+  .btn-fill {
+    font-size: 11px;
+  }
+
+  button.btn-filter {
+    height: auto;
+    width: auto;
+    min-width: auto;
+    font-size: 11px;
+  }
+  .footer .footer-left p{
+    font-size: 11px;
+  }
+  .footer-right a{
+    font-size: 11px;
+  }
+  .pagination .page-item .page-link{
+    font-size: 11px;
+  }
+  .header-page-location h3{
+    font-size: 18px;
+  }
+  .dashboard-view{
+    padding: 20px;
+  }
+  a.nav-link{
+    font-size: 12px;
+  }
+  .subMenu-List .accordion-header button.accordion-button{
+    font-size: 12px;
+  }
 }
 
-@media (max-width: 1199px) {
-  
-}
+@media (max-width: 1199px) {}
 
-@media (max-width: 991px) {
+@media (max-width: 991px) {}
 
-}
+@media (max-width: 767px) {}
 
-@media (max-width: 767px) { 
+@media (max-width: 575px) {}
 
-}
-
-@media (max-width: 575px) {
- 
-}
-
-@media (max-width: 479px) {
-
-}
+@media (max-width: 479px) {}
