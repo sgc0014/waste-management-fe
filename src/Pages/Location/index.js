@@ -141,8 +141,9 @@ function Location(props) {
       )
       .then((response) => {
         setPost(response.data);
+        handleDeleteModalClose();
+        toast.error("Location Sucessfully Deleted");
       });
-    handleDeleteModalClose();
   }
   //End  Delete Function Location
 
@@ -167,6 +168,10 @@ function Location(props) {
         setPost(response.data);
         toast.success("Location Added Sucessfully.");
         handleClose();
+      })
+      .catch((error) => {
+        toast.error("Please Add Correct Value.");
+        // notifyError();
       });
   }
   // End Add Location function
@@ -196,6 +201,7 @@ function Location(props) {
         setgeofenceRadiusEdit(response.data.geofence_radius);
         setlatitudeEdit(response.data.latitude);
         setlongtitudeEdit(response.data.longitude);
+
         // let updatedValue = {};
         // updatedValue = {
         //   lat: response.data.latitude,
@@ -249,6 +255,7 @@ function Location(props) {
       .then((response) => {
         setPost(response.data);
         // setName();
+        toast.success("Location Updated Sucessfully.");
         console.log("Edit Data Put Requests : ", response.data);
         handleEditModalClose();
       });
