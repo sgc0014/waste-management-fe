@@ -299,6 +299,10 @@ button.zone-btn:focus {
 }
 
 
+.modelfooter{
+    padding-top: 46px;
+}
+
 @media (max-width: 1199px) {
     
 }

@@ -1,7 +1,7 @@
 .modal-body{
     padding-bottom: 20px;
     border-top: none !important;
-    height: 72vh;
+    max-height: 72vh;
     overflow: auto;
 }
   
