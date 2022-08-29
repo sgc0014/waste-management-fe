@@ -1,5 +1,15 @@
 import React from "react";
-import { Col, Row, Form, Container, Button, Table, Nav, Dropdown, Pagination } from "react-bootstrap";
+import {
+  Col,
+  Row,
+  Form,
+  Container,
+  Button,
+  Table,
+  Nav,
+  Dropdown,
+  Pagination,
+} from "react-bootstrap";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -9,7 +19,7 @@ import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
-import "../../Css/Zones.css"
+import "../../Css/Zones.css";
 import { DataTable } from "../../Components";
 
 const Zones = (props) => {
@@ -32,7 +42,6 @@ const Zones = (props) => {
                   </Form.Group>
                 </div>
                 <div className="table-top-right">
-
                   <Nav.Link href="/zones/add">
                     <Button
                       variant=""
@@ -46,7 +55,6 @@ const Zones = (props) => {
               </div>
 
               <div className="dashboard-table zone-table">
-                 
                 <Table>
                   <thead>
                     <tr>
@@ -82,7 +90,7 @@ const Zones = (props) => {
                           <Dropdown.Toggle variant="" id="dropdown-basic">
                             Action
                           </Dropdown.Toggle>
-                          <Dropdown.Menu >
+                          <Dropdown.Menu>
                             <Dropdown.Item href="#">View</Dropdown.Item>
                             <Dropdown.Item href="#">Edit</Dropdown.Item>
                             <Dropdown.Item href="#">Delete</Dropdown.Item>
@@ -108,7 +116,7 @@ const Zones = (props) => {
                           <Dropdown.Toggle variant="" id="dropdown-basic">
                             Action
                           </Dropdown.Toggle>
-                          <Dropdown.Menu >
+                          <Dropdown.Menu>
                             <Dropdown.Item href="#">View</Dropdown.Item>
                             <Dropdown.Item href="#">Edit</Dropdown.Item>
                             <Dropdown.Item href="#">Delete</Dropdown.Item>
@@ -119,16 +127,16 @@ const Zones = (props) => {
                   </tbody>
                 </Table>
                 <Row>
-                    <Col lg={12}>
-                      <Pagination>
-                        <Pagination.Item>Previous</Pagination.Item>
-                        <Pagination.Item>{1}</Pagination.Item>
-                        <Pagination.Item active>{2}</Pagination.Item>
-                        <Pagination.Item>{3}</Pagination.Item>
-                        <Pagination.Item>Next</Pagination.Item>
-                      </Pagination>
-                    </Col>
-                  </Row>
+                  <Col lg={12}>
+                    <Pagination>
+                      <Pagination.Item>Previous</Pagination.Item>
+                      <Pagination.Item>{1}</Pagination.Item>
+                      <Pagination.Item active>{2}</Pagination.Item>
+                      <Pagination.Item>{3}</Pagination.Item>
+                      <Pagination.Item>Next</Pagination.Item>
+                    </Pagination>
+                  </Col>
+                </Row>
               </div>
             </div>
           </Col>

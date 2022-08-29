@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect, useState, useMemo } from "react";
+import axios from "axios";
 import {
   Col,
   Row,
@@ -35,9 +36,13 @@ import locationicon from "../../assets/images/locationicon.svg";
 import zoneMap from "../../assets/images/zone-demo-map.png";
 import "../../Css/create.css";
 
-
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
+  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+  const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZones/`;
+  const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
+  const [allZoneTypes, setallZoneTypes] = useState([]);
+  var Token = "";
   const demo = {
     gmap2:
       '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d65364585.55409236!2d83.7740099433532!3d-0.6795618449940207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660046979989!5m2!1sen!2sin" width="300" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
@@ -50,6 +55,33 @@ const AddZone = (props) => {
       />
     );
   }
+
+  useEffect(() => {
+    axios
+      .post(baseURL, {
+        email: "admin@gmail.com",
+        password: "admin@123",
+      })
+      .then((response) => {
+        Token = response.data.token.access;
+
+        setAccessTokenZoneTypes(Token);
+
+        axios
+          .get(`${allZoneTypesUrl}`, {
+            headers: {
+              Accept: "application/json",
+              Authorization: `Bearer ${Token}`,
+            },
+          })
+          .then((response) => {
+            console.log("Results Zone  Types : ", response.data.results);
+            setallZoneTypes([...response.data.results]);
+            console.log("All Lcoation", response.data);
+          });
+        // getLocation();
+      });
+  }, []);
 
   return (
     <div className="dashboard-view">
@@ -118,9 +150,7 @@ const AddZone = (props) => {
                         <Col lg={6}>
                           <Form.Group className=" " controlId="">
                             <Form.Label>
-
                               Zone Type <span className="require-star">*</span>{" "}
-
                             </Form.Label>
                             <Form.Select aria-label="Default select example">
                               <option>Select Type</option>
@@ -136,10 +166,8 @@ const AddZone = (props) => {
                               <img src={activityZone} alt="" /> Polygon Tool (P)
                             </Button>
                             <Button variant="" className="btn-dark">
-
                               <img src={activityZoneDelete} alt="" /> Delete
                               Polygon
-
                             </Button>
                           </div>
                         </Col>
@@ -147,13 +175,9 @@ const AddZone = (props) => {
                           <Col lg={8}>
                             <div className="new-zone-map">
 
-
-
-
                               <MapboxMap />
                               {/* <img src={zoneMap} className="img-fluid" alt="" /> */}
                             </div>
-
                           </Col>
                           <Col lg={4} className="p-0">
                             <div className="properties-selected">
@@ -165,7 +189,6 @@ const AddZone = (props) => {
                     </Form>
                   </Modal.Body>
                   <Modal.Footer>
-
                     <div className="model-footer-left"></div>
 
                     <div className="model-footer-right">
@@ -204,7 +227,25 @@ const AddZone = (props) => {
                   </div> */}
                   </li>
                   <li>
-                    <div className="left-items">
+                    {allZoneTypes.map((data) => {
+                      return (
+                        <>
+                          <div className="left-items">
+                            <Form.Check aria-label="option 1" />
+                            <p>{data.name}</p>
+                          </div>
+                          <div className="right-items">
+                            <Nav.Link>
+                              <AiOutlineSetting />
+                            </Nav.Link>
+                            <Nav.Link>
+                              <RiDeleteBin6Line />
+                            </Nav.Link>
+                          </div>
+                        </>
+                      );
+                    })}
+                    {/* <div className="left-items">
                       <Form.Check aria-label="option 1" />
                       <p>Zone A</p>
                     </div>
@@ -215,12 +256,12 @@ const AddZone = (props) => {
                       <Nav.Link>
                         <RiDeleteBin6Line />
                       </Nav.Link>
-                    </div>
+                    </div> */}
                   </li>
-                  <li>
+                  {/* <li>
                     <div className="left-items">
                       <Form.Check aria-label="option 1" />
-                      <p>Zone A</p>
+                      <p></p>
                     </div>
                     <div className="right-items">
                       <Nav.Link>
@@ -301,7 +342,7 @@ const AddZone = (props) => {
                         <RiDeleteBin6Line />
                       </Nav.Link>
                     </div>
-                  </li>
+                  </li> */}
                 </ul>
               </div>
 
@@ -320,7 +361,6 @@ const AddZone = (props) => {
                 </div>
               </div>
             </div>
-
           </Col>
           <Col lg={7}>
             <div className="zone-map">
@@ -339,10 +379,12 @@ const AddZone = (props) => {
                 </div>
                 <div className="zone-map-right">
 
+
                   {/* <a href="#">
                     <img src={zoneDeleteIcon} alt="" />
                   </a> */}
                 <Button variant="" className="btn-null">Edit Polygons </Button>
+
                 </div>
               </div>
 
@@ -365,16 +407,15 @@ const AddZone = (props) => {
 
                 {/* <Iframe iframe={demo["gmap"]} allow="autoplay" /> */}
                 {/* <Map /> */}
-                <Wrapper apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}></Wrapper>
-
+                <Wrapper
+                  apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
+                ></Wrapper>
               </div>
             </div>
           </Col>
         </Row>
         <Row>
           <Col lg={12}>
-
-
 
             <div class="footer">
               <div class="footer-left">
@@ -394,7 +435,6 @@ const AddZone = (props) => {
                 </a>
               </div>
             </div>
-
           </Col>
         </Row>
       </Container>
