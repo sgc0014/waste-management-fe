@@ -28,8 +28,10 @@ import autoLocation from "../../assets/images/autoLocation.svg";
 // import "../../Css/LocationTable.css";
 import "../../Css/LocationTypeGroup.css";
 
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+// import { ToastContainer, toast } from "react-toastify";
+// import "react-toastify/dist/ReactToastify.css";
+import { Multiselect } from "multiselect-react-dropdown";
+
 let PageSize = 10;
 function LocationTypeGroup(props) {
   var Token = "";
@@ -37,6 +39,13 @@ function LocationTypeGroup(props) {
   const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocationGroup/`;
   const alllocationTypeGroupUrl = `http://132.145.149.69:8000/api/location/allLocationGroups/`;
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+
+  const data = [
+    { Country: "India", id: 1 },
+    { Country: "America", id: 2 },
+    { Country: "France", id: 3 },
+  ];
+  const [options] = useState(data);
 
   const [currentPage, setCurrentPage] = useState(1);
   const { show, handleClose, handleShow } = props;
@@ -159,7 +168,7 @@ function LocationTypeGroup(props) {
       .then((response) => {
         // setPost(response.data);
         setLocationTypeGroup(response.data);
-        toast.success("Location Group Added Sucessfully.");
+        // toast.success("Location Group Added Sucessfully.");
         handleClose();
       });
   }
@@ -214,11 +223,11 @@ function LocationTypeGroup(props) {
       )
       .then((response) => {
         setLocationTypeGroup(response.data);
-        toast.success("Location Group Updated Sucessfully.");
+        // toast.success("Location Group Updated Sucessfully.");
         handleEditModalClose();
       })
       .catch((error) => {
-        toast.error("Please Enter Correct Value.");
+        // toast.error("Please Enter Correct Value.");
       });
   }
   // End Edit Location Type Group function
@@ -249,7 +258,7 @@ function LocationTypeGroup(props) {
       )
       .then((response) => {
         setLocationTypeGroup(response.data);
-        toast.error("Location Type Deleted");
+        // toast.error("Location Type Deleted");
         handleDeleteModalClose();
       });
   }
@@ -423,6 +432,65 @@ function LocationTypeGroup(props) {
                           controlId=""
                         >
                           <Form.Label>Edit Locations's</Form.Label>
+                          {/* <Multiselect
+                            displayValue="key"
+                            onKeyPressFn={function noRefCheck() {}}
+                            onRemove={function noRefCheck() {}}
+                            onSearch={function noRefCheck() {}}
+                            onSelect={function noRefCheck() {}}
+                            options={[
+                              {
+                                cat: "Group 1",
+                                key: "Option 1",
+                              },
+                              {
+                                cat: "Group 1",
+                                key: "Option 2",
+                              },
+                              {
+                                cat: "Group 1",
+                                key: "Option 3",
+                              },
+                              {
+                                cat: "Group 2",
+                                key: "Option 4",
+                              },
+                              {
+                                cat: "Group 2",
+                                key: "Option 5",
+                              },
+                              {
+                                cat: "Group 2",
+                                key: "Option 6",
+                              },
+                              {
+                                cat: "Group 2",
+                                key: "Option 7",
+                              },
+                            ]}
+                            selectedValues={[
+                              {
+                                cat: "Group 1",
+                                key: "Option 1",
+                              },
+                              {
+                                cat: "Group 1",
+                                key: "Option 2",
+                              },
+                            ]}
+                          /> */}
+                          <Multiselect
+                            options={options}
+                            displayValue="Country"
+                          />
+                          {/* <Select
+                            closeMenuOnSelect={false}
+                            components={animatedComponents}
+                            defaultValue={[colourOptions[4], colourOptions[5]]}
+                            isMulti
+                            options={colourOptions}
+                          /> */}
+
                           <Form.Control
                             type="text"
                             placeholder="Admin 24-08-2022"
@@ -780,7 +848,7 @@ function LocationTypeGroup(props) {
             </Col>
           </Row>
         </Container>
-        <ToastContainer />
+        {/* <ToastContainer /> */}
       </div>
       <div className="table-models">
         <Modal
