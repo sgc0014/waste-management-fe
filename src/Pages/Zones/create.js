@@ -34,13 +34,16 @@ import activityZone from "../../assets/images/zone-polygon.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import zoneMap from "../../assets/images/zone-demo-map.png";
 import "../../Css/create.css";
-
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer, toast } from "react-toastify";
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZones/`;
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
+  const [coordinates, setCoordinates] = useState([]);
   const [allZoneTypes, setallZoneTypes] = useState([]);
+  const [zone, setZone] = React.useState(null);
   var Token = "";
   const demo = {
     gmap2:
@@ -80,10 +83,33 @@ const AddZone = (props) => {
           });
         // getLocation();
       });
-  }, []);
+  }, [zone]);
+
+  function handledeleteZone(deleteId) {
+    console.log("Delete Button Activated : ");
+    axios
+      .delete(
+        `http://132.145.149.69:8000/api/zone/accessSingleZones/${deleteId}`,
+        config
+        // {
+        //   headers: {
+        //     Accept: "application/json",
+        //     Authorization: `Bearer ${getAccessToken}`,
+        //   },
+        // }
+      )
+      .then((response) => {
+        // setLocationType(response.data);
+        // setZoneTypes(response.data);
+
+        toast.error("Location Type Deleted Successfully.");
+        setZone(response.data);
+        // handleDeleteModalClose();
+      });
+  }
 
   // ===============================Start Zone Add================================
-  const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZoneType/`;
+  const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZone/`;
   const [zoneTypesName, setZoneTypesName] = useState("");
   let config = {
     headers: {
@@ -91,41 +117,36 @@ const AddZone = (props) => {
       Authorization: `Bearer ${getAccessTokenZoneTypes}`,
     },
   };
-
+  let cordinates_data = { data: coordinates };
   const usersData = {
+    polygons: cordinates_data,
     name: zoneTypesName,
+    type: 1,
 
     // description: zoneTypesDescription,
   };
 
   function createZoneTypes() {
-    alert("Access");
-    console.log(
-      "Response From Creaate Zone : ",
-      zoneTypesName
-      // zoneTypesDescription
-    );
-    // if (zoneTypesName === "" || zoneTypesDescription === "") {
-    //   toast.error("Enter Require Value.");
-    //   // setErrors({ ...errors, nameLocationType: null });
-    // } else {
+    console.log("Polygon Cordinates: ", coordinates);
+    console.log("Zone Data", usersData);
 
-    // axios
-    //   .post(baseZoneTypesurl, usersData, config)
-    //   .then((response) => {
-    //     console.log("Response : ", response.data);
-    //     // notifySuccess();
-    //     toast.success("Zone Type Successfully Added.");
-    //     handleClose();
-    //     setZoneTypes([response.data]);
-    //     // setallZoneTypes(response);
-    //   })
-    //   .catch((error) => {
-    //     toast.error("Enter Correct Value.");
-    //     // notifyError();
-    //   });
+    axios
+      .post(baseZoneTypesurl, usersData, config)
+      .then((response) => {
+        console.log("Response : ", response.data);
+        setZone(response.data);
+        toast.success("Zone sucessfully added.");
+        handleClose();
+      })
+      .catch((error) => {
+        toast.success("Please enter correct details.");
+      });
   }
 
+  const handleCoordinates = (val) => {
+    setCoordinates(val);
+  };
+  console.log("Polygon Cordinates: ", coordinates);
   // ===============================End Zone Add================================
   return (
     <div className="dashboard-view">
@@ -201,7 +222,7 @@ const AddZone = (props) => {
                         <Row>
                           <Col lg={8}>
                             <div className="new-zone-map">
-                              <MapboxMap />
+                              <MapboxMap onChange={handleCoordinates} />
                               {/* <img src={zoneMap} className="img-fluid" alt="" /> */}
                             </div>
                           </Col>
@@ -214,7 +235,7 @@ const AddZone = (props) => {
                       </Row>
                     </Form>
                   </Modal.Body>
-                  <Modal.Footer>
+                  <Modal.Footer className="modelfooter">
                     <div className="model-footer-left"></div>
 
                     <div className="model-footer-right">
@@ -265,7 +286,11 @@ const AddZone = (props) => {
                             <Nav.Link>
                               <AiOutlineSetting />
                             </Nav.Link>
-                            <Nav.Link>
+                            <Nav.Link
+                              onClick={() => {
+                                handledeleteZone(data.id);
+                              }}
+                            >
                               <RiDeleteBin6Line />
                             </Nav.Link>
                           </div>
@@ -447,6 +472,7 @@ const AddZone = (props) => {
           </Col>
         </Row>
       </Container>
+      <ToastContainer />
     </div>
   );
 };
