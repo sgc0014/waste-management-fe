@@ -163,6 +163,7 @@ ul.zone-list-data li:hover .form-check-input[type=checkbox] {
     align-items: center;
     gap: 14px;
     justify-content: space-between;
+    flex-wrap: wrap;
 }
 
 .zone-list-wrp .search-box input {
@@ -260,10 +261,6 @@ button.zone-btn:focus {
 
 .new-wastemgmt-model .modal-body input {
     height: 44px;
-
-
-    
-
 }
 
  

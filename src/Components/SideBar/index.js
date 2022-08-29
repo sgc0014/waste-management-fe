@@ -162,7 +162,7 @@ const SideBar = () => {
                                   path === "/locationtypegroup" ? "active" : ""
                                 }
                               >
-                                Location Type Groups
+                                Location Groups
                               </Nav.Link>
 
                               <Nav.Link

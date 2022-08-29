@@ -853,7 +853,7 @@ function Location(props) {
                   {viewAction && (
                     <>
                       <Modal.Title>View Location 01</Modal.Title>
-                      <Button variant="outline-primary">+ Add to Group</Button>
+                      <Button variant="" className="btn-add-group">+ Add to Group</Button>
                     </>
                     //
                   )}
@@ -931,7 +931,7 @@ function Location(props) {
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
-                        <div className="add-location">
+                        <div className="add-location mb-4">
                           <Form.Label>
                             Address <span className="require-star">*</span>{" "}
                           </Form.Label>
@@ -1100,7 +1100,7 @@ function Location(props) {
                     </Form.Group>
                     <Button
                       variant=""
-                      className="btn btn-filter ms-2"
+                      className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
                     >
                       <HiFilter /> Filter

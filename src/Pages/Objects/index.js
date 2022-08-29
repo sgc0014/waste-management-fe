@@ -153,7 +153,7 @@ function Objects(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter ms-2 btn">
+                    <Button variant="" className="btn btn-filter btn">
                       <HiFilter /> Filter
                     </Button>
                   </div>

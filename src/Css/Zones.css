@@ -16,3 +16,12 @@
 .dashboard-table.zone-table .table thead tr th:nth-child(5){
     width: 10%;
 }
+
+.location-select {
+    position: relative;
+}
+ 
+.location-select .locationicon {
+    top: 42%;
+    right: 0;
+}
