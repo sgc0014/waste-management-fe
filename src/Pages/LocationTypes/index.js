@@ -49,6 +49,7 @@ function LocationTypes(props) {
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
+  const [showViewModal, setshowViewModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [LocationTy, setLcoationTy] = React.useState(null);
   const [getAccessToken, setAccessToken] = React.useState("");
@@ -85,6 +86,7 @@ function LocationTypes(props) {
   const [errors, setErrors] = useState({});
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
+  const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
 
   // Start Edit Location Type Edit
@@ -194,9 +196,15 @@ function LocationTypes(props) {
   }, [CurrentPageLocationTypes, allLocationType]);
 
   // Start Lcoation Type Edit
-  function handleLocationTypeEdit(editId) {
-    setshowEditModal(true);
-
+  function handleLocationTypeEdit(type, editId) {
+    if(type=='edit')
+    {
+      setshowEditModal(true);
+    }
+    if(type=='view')
+    {
+      setshowViewModal(true);
+    }  
     // setEditId(id);
 
     // setshowEditModal(true);
@@ -295,8 +303,8 @@ function LocationTypes(props) {
                 onHide={handleClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>Add First LocationType</Modal.Title>
-                </Modal.Header>
+                  <Modal.Title>Add New Location Type</Modal.Title>
+                </Modal.Header> 
                 <Modal.Body>
                   <Form>
                     <Row>
@@ -502,6 +510,120 @@ function LocationTypes(props) {
                   </div>
                 </Modal.Footer>
               </Modal>
+
+              <Modal
+                show={showViewModal}
+                className="new-wastemgmt-model"
+                onHide={handleViewModalClose}
+              >
+                <Modal.Header closeButton>
+                  <Modal.Title>View Location Type </Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                  <Form>
+                    <Row>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Location Type Name{" "}
+                            <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control
+                            type="text"
+                            name="nameLocationType"
+                            placeholder="Name Here"
+                            defaultValue={nameLocationTypeEdit}
+                            value={nameLocationTypeEdit}
+                            onChange={(e) =>
+                              setnameLocationTypeEdit(e.target.value)
+                            }
+                          />
+                          <Form.Control.Feedback type="invalid">
+                            {errors.nameLocationType}
+                          </Form.Control.Feedback>
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className=" " controlId="">
+                          <Form.Label>
+                            Location Type Attribute{" "}
+                            <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Select
+                            aria-label="Default select example"
+                            defaultValue={locationTypeAttributeEdit}
+                            value={locationTypeAttributeEdit}
+                            onChange={(e) =>
+                              setlocationTypeAttributeEdit(e.target.value)
+                            }
+                          >
+                            <option>Select Attribute </option>
+
+                            <option value="STARTING POINT">
+                              STARTING POINT
+                            </option>
+                            <option value="ENDING POINT">ENDING POINT</option>
+                            <option value="DUMPING STATION">
+                              DUMPING STATION
+                            </option>
+                          </Form.Select>
+                        </Form.Group>
+                      </Col>
+                      <Col lg={12}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Description <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <FloatingLabel controlId="floatingTextarea2">
+                            <Form.Control
+                              as="textarea"
+                              placeholder="Short Description Here (50 words)"
+                              style={{ height: "150px" }}
+                              defaultValue={descriptionLocationTypeEdit}
+                              value={descriptionLocationTypeEdit}
+                              onChange={(e) =>
+                                setdescriptionLoationTypeEdit(e.target.value)
+                              }
+                            />
+                          </FloatingLabel>
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>Created by</Form.Label>
+                          <Form.Control
+                            type="text"
+                            placeholder="Supervisor 13-02-2021"
+                          />
+                        </Form.Group>
+                      </Col>
+                    </Row>
+                  </Form>
+                </Modal.Body>
+                <Modal.Footer>
+                  <div className="model-footer-left">
+                    <Button
+                      className="btn-null"
+                      variant=""
+                      onClick={handleEditModalClose}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                  <div className="model-footer-right">
+                    <Button className="btn-outline" variant="">
+                      Delete
+                    </Button>
+                    <Button
+                      className="btn-fill"
+                      variant=""
+                      onClick={editLocationType}
+                    >
+                      Save
+                    </Button>
+                  </div>
+                </Modal.Footer>
+              </Modal>
             </Col>
           </Row>
 
@@ -519,7 +641,7 @@ function LocationTypes(props) {
                     </Form.Group>
                     <Button
                       variant=""
-                      className="btn btn-filter ms-2"
+                      className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
                     >
                       <HiFilter /> Filter
@@ -581,14 +703,14 @@ function LocationTypes(props) {
                     <Button
                       variant=""
                       className="btn btn-opacity"
-                      onClick={handleShow}
+                       
                     >
                       <img src={addIconColor} alt="" /> Add Group Type
                     </Button>
                     <Button
                       variant=""
                       className="btn btn-opacity"
-                      onClick={handleShow}
+                      
                     >
                       <img src={addIconColor} alt="" /> Add Location
                     </Button>
@@ -644,12 +766,16 @@ function LocationTypes(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                    <Dropdown.Item href="#"
+                                      onClick={() => {
+                                        handleLocationTypeEdit('view', data.id);
+                                      }}
+                                    >View</Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
                                       // onClick={() => setshowEditModal(true)}
                                       onClick={() => {
-                                        handleLocationTypeEdit(data.id);
+                                        handleLocationTypeEdit('edit', data.id);
                                       }}
                                     >
                                       Edit

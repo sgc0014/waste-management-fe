@@ -32,6 +32,7 @@ import deleteIcon from "../../assets/images/delete.svg";
 import zoneDeleteIcon from "../../assets/images/zone-delete.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
+import locationicon from "../../assets/images/locationicon.svg";
 import zoneMap from "../../assets/images/zone-demo-map.png";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
@@ -183,6 +184,26 @@ const AddZone = (props) => {
                   <Modal.Body>
                     <Form>
                       <Row>
+                        <Col lg={12}>
+                          <Form.Group className="location-select" controlId="">
+                            <Form.Label>
+                              Address <span className="require-star">*</span>{" "}
+                            </Form.Label>
+                            <Form.Control type="email" placeholder="" />
+                            <Button
+                              text="Allow access"
+                              tone=""
+                              className="locationicon"
+                            >
+                              <img src={locationicon} alt="" />
+                            </Button>
+                          </Form.Group>
+
+                          <p className="location-sub-text">
+                            Drag the map marker to point location. Address field
+                            given above can be used to search location.
+                          </p>
+                        </Col>
                         <Col lg={6}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>
@@ -223,6 +244,10 @@ const AddZone = (props) => {
                           <Col lg={8}>
                             <div className="new-zone-map">
                               <MapboxMap onChange={handleCoordinates} />
+                              {/* =======
+
+                              <MapboxMap />
+>>>>>>> 430c6bd96c9b23dc9d921776a6872b95fe7d7598 */}
                               {/* <img src={zoneMap} className="img-fluid" alt="" /> */}
                             </div>
                           </Col>
@@ -417,9 +442,12 @@ const AddZone = (props) => {
                   </Form.Select>
                 </div>
                 <div className="zone-map-right">
-                  <a href="#">
+                  {/* <a href="#">
                     <img src={zoneDeleteIcon} alt="" />
-                  </a>
+                  </a> */}
+                  <Button variant="" className="btn-null">
+                    Edit Polygons{" "}
+                  </Button>
                 </div>
               </div>
 

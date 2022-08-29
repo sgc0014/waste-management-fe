@@ -15,6 +15,8 @@
 .table-top-left {
     display: flex;
     align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 
@@ -30,6 +32,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
 .dashboard-table .table tbody tr {
@@ -420,7 +424,7 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
 
 .locationicon {
     position: absolute;
-    top: 392px;
+    top: 388px;
     left: 88%;
     background-color: #f5f8fa;
     border: none;
@@ -480,31 +484,46 @@ button.btn-fill:hover img {
     filter: brightness(9);
 }
 
+.btn-add-group {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 21px;
+    text-align: center;
+    color: #3292EB;
+    border: 1px solid #3292EB;
+    border-radius: 6.175px;
+    margin-left: 20px;
+}
 
 @media (max-width: 1366px) {
-    .btn-fill{
+      
+    .btn-null, .btn-outline, .btn-fill{
         gap: 5px;
         height: auto;
         width: auto;
         min-width: auto;
         font-size: 11px;
+        padding: 6px 12px;
     }
+  
 }
 
 
 
 @media (max-width: 1366px) {
-    .dashboard-table .table tbody tr td{
+    .dashboard-table .table tbody tr td {
         font-size: 11px;
     }
-    .action-dropdown.dropdown button, .dashboard-table.vehicles-list-table .table thead tr th{
+
+    .action-dropdown.dropdown button,
+    .dashboard-table.vehicles-list-table .table thead tr th {
         font-size: 11px;
     }
-    
+
 }
 
 @media (max-width: 1366px) {
-    .dashboard-table .table thead tr th{
+    .dashboard-table .table thead tr th {
         font-size: 11px;
     }
 }

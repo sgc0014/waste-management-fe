@@ -755,7 +755,7 @@ function Cities(props) {
                                           </Form.Group>
                                           <Button
                                             variant=""
-                                            className="btn btn-filter ms-2"
+                                            className="btn btn-filter"
 
                                           >
                                             <HiFilter /> Filter
@@ -848,7 +848,7 @@ function Cities(props) {
                                           </Form.Group>
                                           <Button
                                             variant=""
-                                            className="btn btn-filter ms-2"
+                                            className="btn btn-filter"
 
                                           >
                                             <HiFilter /> Filter
