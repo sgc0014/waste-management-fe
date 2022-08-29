@@ -23,8 +23,8 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
 import "../../Css/ZoneTypes.css";
 import { DataTable } from "../../Components";
-// import "react-toastify/dist/ReactToastify.css";
-// import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer, toast } from "react-toastify";
 
 // const Zones = (props) => {
 function Zones(props) {
@@ -39,6 +39,12 @@ function Zones(props) {
   const [zoneTypes, setZoneTypes] = React.useState(null);
   const [zoneTypesName, setZoneTypesName] = useState("");
   const [zoneTypesDescription, setZoneTypesDescription] = useState("");
+  const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
+
+  const [nameEdit, setNameEdit] = useState("");
+  const [nameDescriptionEdit, setDescriptionEdit] = useState("");
+  const [editId, setEditId] = useState("");
+  const [createdBy, setCreatedBy] = useState("");
 
   let PageSize = 10;
 
@@ -108,24 +114,117 @@ function Zones(props) {
       .then((response) => {
         console.log("Response : ", response.data);
         // notifySuccess();
-        // toast.success("Zone Type Successfully Added.");
+        toast.success("Zone Type Successfully Added.");
         handleClose();
         setZoneTypes([response.data]);
         // setallZoneTypes(response);
       })
       .catch((error) => {
-        // toast.error("Someting Wrong.");
+        toast.error("Enter Correct Value.");
         // notifyError();
       });
-    // }
-    // let token = `Bearer ${getAccessToken}`;
-    // axios.get(`${allLocationTypesUrl}`, config).then((response) => {
-    //   setallLocationType([...response.data]);
-
-    //   console.log("All Location Types From Save Places", response.data);
-    // });
   }
+
   // Edit Add Zone Types
+
+  // ==============================Start Delete Zone Type================================
+  const [showDeleteModal, setshowDeleteModal] = useState(false);
+  const handleDeleteModalClose = () => setshowDeleteModal(false);
+
+  function handleLocationTypeDelete(deleteId) {
+    // setshowDeleteModal(true);
+    setLocationTypeDeleteId(deleteId);
+    console.log("Delete Id : ", deleteId);
+    setshowDeleteModal(true);
+    // showDeleteModal();
+  }
+
+  function deleteLocationType() {
+    console.log("Delete Button Activated : ");
+    axios
+      .delete(
+        `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${locationTypedeleteId}`,
+        config
+        // {
+        //   headers: {
+        //     Accept: "application/json",
+        //     Authorization: `Bearer ${getAccessToken}`,
+        //   },
+        // }
+      )
+      .then((response) => {
+        // setLocationType(response.data);
+        setZoneTypes(response.data);
+        toast.error("Location Type Deleted Successfully.");
+        handleDeleteModalClose();
+      });
+  }
+  // ==============================End Delete Zone Type================================
+
+  // ==============================Start Action Zone Type================================
+
+  const [viewAction, setviewAction] = useState(false);
+  const [editAction, seteditAction] = useState(false);
+
+  function handleLocationEdit(id, name) {
+    setNameEdit("");
+    setDescriptionEdit("");
+    seteditAction(false);
+    setviewAction(false);
+    // setshowEditModal(true);
+
+    console.log("Handle Location Edit : ", id);
+    if (name === "Edit") {
+      seteditAction(true);
+      console.log("You Are Clicked Edit Button  : ", name);
+    } else {
+      setviewAction(true);
+      console.log("You Are Clicked View Button Button  : ", name);
+    }
+    handleShow();
+    // getLocationType();
+    // console.log("Display Location Type Display : ", getLocationType());
+    setEditId(id);
+
+    axios
+      .get(
+        `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${id}`,
+        config
+      )
+      .then((response) => {
+        // setPost(response.data);
+        console.log("Access Zone Types Data : ", response.data.name);
+        console.log("Access Zone Types Data : ", response.data.description);
+        // console.log("Data  : ", response.data.geofence_radius);
+        setNameEdit(response.data.name);
+
+        setCreatedBy(response.data.created_by.username);
+        setDescriptionEdit(response.data.description);
+      });
+  }
+
+  function editLocation() {
+    console.log("Edit Access ID : ", editId);
+
+    axios
+      .put(
+        `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${editId}/`,
+        {
+          name: nameEdit,
+          description: nameDescriptionEdit,
+        },
+        config
+      )
+      .then((response) => {
+        // setPost(response.data);
+        // setName();
+        setZoneTypes([response.data]);
+        toast.success("Location Updated Sucessfully.");
+        console.log("Edit Data Put Requests : ", response.data);
+        handleClose();
+      });
+  }
+
   return (
     <>
       <div className="dashboard-view">
@@ -274,10 +373,20 @@ function Zones(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    <Dropdown.Item href="#">View</Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
-                                      onClick={handleShow}
+                                      onClick={() => {
+                                        handleLocationEdit(data.id, "View");
+                                      }}
+                                    >
+                                      View
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      // onClick={handleShow}
+                                      onClick={() => {
+                                        handleLocationEdit(data.id, "Edit");
+                                      }}
                                     >
                                       Edit
                                     </Dropdown.Item>
@@ -287,9 +396,22 @@ function Zones(props) {
                                       onHide={handleClose}
                                     >
                                       <Modal.Header closeButton>
-                                        <Modal.Title>
-                                          Edit Zone Group
-                                        </Modal.Title>
+                                        {viewAction && (
+                                          <>
+                                            <Modal.Title>
+                                              View Zone Group
+                                            </Modal.Title>
+                                          </>
+                                          //
+                                        )}
+                                        {editAction && (
+                                          <>
+                                            <Modal.Title>
+                                              Edit Zone Group
+                                            </Modal.Title>
+                                          </>
+                                          //
+                                        )}
                                       </Modal.Header>
                                       <Modal.Body>
                                         <Form>
@@ -308,6 +430,11 @@ function Zones(props) {
                                                 <Form.Control
                                                   type="name"
                                                   placeholder="Name Here"
+                                                  // defaultValue={nameEdit}
+                                                  value={nameEdit}
+                                                  onChange={(e) =>
+                                                    setNameEdit(e.target.value)
+                                                  }
                                                 />
                                               </Form.Group>
                                             </Col>
@@ -328,11 +455,35 @@ function Zones(props) {
                                                     as="textarea"
                                                     placeholder="Short Description Here (50 words)"
                                                     style={{ height: "100px" }}
+                                                    // defaultValue={
+                                                    //   nameDescriptionEdit
+                                                    // }
+                                                    value={nameDescriptionEdit}
+                                                    onChange={(e) =>
+                                                      setDescriptionEdit(
+                                                        e.target.value
+                                                      )
+                                                    }
                                                   />
                                                 </FloatingLabel>
                                               </Form.Group>
                                             </Col>
                                             <Col lg={6}>
+                                              <Form.Group
+                                                className="mb-3"
+                                                controlId=""
+                                              >
+                                                <Form.Label>
+                                                  Created by
+                                                </Form.Label>
+                                                <Form.Control
+                                                  type="text"
+                                                  placeholder="Supervisor 13-02-2021"
+                                                  value={createdBy}
+                                                />
+                                              </Form.Group>
+                                            </Col>
+                                            {/* <Col lg={6}>
                                               <Form.Group
                                                 className="mb-3 zone-type-created"
                                                 controlId=""
@@ -345,7 +496,7 @@ function Zones(props) {
                                                   placeholder="Admin 24-08-2022"
                                                 />
                                               </Form.Group>
-                                            </Col>
+                                            </Col> */}
                                           </Row>
                                         </Form>
                                       </Modal.Body>
@@ -369,14 +520,20 @@ function Zones(props) {
                                           <Button
                                             className="btn-fill"
                                             variant=""
-                                            onClick={handleClose}
+                                            onClick={editLocation}
                                           >
                                             Save
                                           </Button>
                                         </div>
                                       </Modal.Footer>
                                     </Modal>
-                                    <Dropdown.Item href="#">
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        handleLocationTypeDelete(data.id);
+                                      }}
+                                      // onClick={setshowDeleteModal}
+                                    >
                                       Delete
                                     </Dropdown.Item>
                                   </Dropdown.Menu>
@@ -432,7 +589,33 @@ function Zones(props) {
           <Row className="mt-3">{/* <DataTable /> */}</Row>
         </Container>
 
-        {/* <ToastContainer /> */}
+        <ToastContainer />
+      </div>
+      <div className="table-models">
+        <Modal
+          className="delete-location"
+          show={showDeleteModal}
+          onHide={handleDeleteModalClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete Location</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Are you sure you want to delete this Location?
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="cancel"
+              onClick={handleDeleteModalClose}
+            >
+              Cancel
+            </Button>
+            <Button variant="" className="delete" onClick={deleteLocationType}>
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
       </div>
     </>
   );
