@@ -149,7 +149,7 @@ function Drivers(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search Location Types" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter ms-2" onClick={() => setshowFilterModal(true)}>
+                    <Button variant="" className="btn btn-filter" onClick={() => setshowFilterModal(true)}>
                       <HiFilter /> Filter
                     </Button>
 

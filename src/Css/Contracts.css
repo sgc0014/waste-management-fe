@@ -388,4 +388,8 @@ p.form-sub-text {
         height: auto;
         padding: 7px 11px 7px 25px;
       }
+      .selected-zone input, .zone-map-left select{
+        height: auto;
+      }
+       
 }

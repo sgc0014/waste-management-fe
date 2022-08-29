@@ -173,7 +173,7 @@ function Customers(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter ms-2" onClick={() => setshowFilterModal(true)}>
+                    <Button variant="" className="btn btn-filter" onClick={() => setshowFilterModal(true)}>
                       <HiFilter /> Filter
                     </Button>
                     <Modal show={showFilterModal}

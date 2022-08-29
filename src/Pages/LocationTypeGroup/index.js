@@ -24,7 +24,9 @@ import { MdOutlineAdd } from "react-icons/md";
 import { HiFilter } from "react-icons/hi";
 import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import addLocation from "../../assets/images/add_location.svg";
 import autoLocation from "../../assets/images/autoLocation.svg";
+import LocationClose from "../../assets/images/close.svg";
 // import "../../Css/LocationTable.css";
 import "../../Css/LocationTypeGroup.css";
 
@@ -52,6 +54,7 @@ function LocationTypeGroup(props) {
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
+  const [showViewModal, setshowViewModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [getAccessToken, setAccessToken] = useState("");
   const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
@@ -97,6 +100,7 @@ function LocationTypeGroup(props) {
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
+  const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
 
   let config = {
@@ -176,8 +180,16 @@ function LocationTypeGroup(props) {
 
   // Start Location Type Group  Edit
 
-  function handleLocationTypeGroupEdit(editId) {
-    setshowEditModal(true);
+  function handleLocationTypeGroupEdit(type, editId) {
+    if(type=='edit')
+    {
+      setshowEditModal(true);
+    }
+    if(type=='view')
+    {
+      setshowViewModal(true);
+    }  
+    
     // setLocationTypeGroupDeleteId(editId);
     setLocationTypeGroupEditId(editId);
     axios
@@ -273,94 +285,21 @@ function LocationTypeGroup(props) {
             </Col>
             <Col lg={12}>
               <Modal
-                className="new-wastemgmt-model"
-                show={show}
-                onHide={handleClose}
-              >
-                <Modal.Header closeButton>
-                  <Modal.Title>Add First Location</Modal.Title>
-                </Modal.Header>
-                <Modal.Body>
-                  <Form>
-                    <Row>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Location Type Name{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control type="name" placeholder="Name Here" />
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className=" " controlId="">
-                          <Form.Label>
-                            Location Type Attribute{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Select aria-label="Default select example">
-                            <option>Select Attribute </option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
-                          </Form.Select>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <FloatingLabel controlId="floatingTextarea2">
-                            <Form.Control
-                              as="textarea"
-                              placeholder="Short Description Here (50 words)"
-                              style={{ height: "150px" }}
-                            />
-                          </FloatingLabel>
-                        </Form.Group>
-                      </Col>
-                    </Row>
-                  </Form>
-                </Modal.Body>
-                <Modal.Footer>
-                  <div className="model-footer-left">
-                    <Button
-                      className="btn-null"
-                      variant=""
-                      onClick={handleClose}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                  <div className="model-footer-right">
-                    <Button className="btn-outline" variant="">
-                      Save & Add Another
-                    </Button>
-                    <Button
-                      className="btn-fill"
-                      variant=""
-                      onClick={handleClose}
-                    >
-                      Save Place
-                    </Button>
-                  </div>
-                </Modal.Footer>
-              </Modal>
-
-              <Modal
                 show={showEditModal}
                 className="new-wastemgmt-model"
                 onHide={handleEditModalClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>Edit Location Group</Modal.Title>
+                  <Modal.Title>Edit New Location Group</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
                     <Row>
                       <Col lg={6}>
-                        <Form.Group className="zone-type-name" controlId="">
+                        <Form.Group
+                          className="zone-type-name"
+                          controlId=""
+                        >
                           <Form.Label>
                             Location Group Name{" "}
                             <span className="require-star">*</span>{" "}
@@ -368,11 +307,8 @@ function LocationTypeGroup(props) {
                           <Form.Control
                             type="name"
                             placeholder="Name Here"
-                            defaultValue={locationTypeGroupEditNameM}
-                            Value={locationTypeGroupEditNameM}
-                            // value={locationTypeGroupEditName}
                             onChange={(e) =>
-                              setLocationTypeGroupEditNameM(e.target.value)
+                              setLocationTypeGroupName(e.target.value)
                             }
                           />
                         </Form.Group>
@@ -381,49 +317,88 @@ function LocationTypeGroup(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
+                            Description{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "100px" }}
-                              defaultValue={locationTypeGroupEditDescM}
-                              Value={locationTypeGroupEditDescM}
                               onChange={(e) =>
-                                setLocationTypeGroupEditDescM(e.target.value)
+                                setLocationTypeGroupDescription(
+                                  e.target.value
+                                )
                               }
                             />
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-
                       <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Grouped Location(s)</Form.Label>
-                          <div className="model-customer-box">
-                            <ul>
-                              <li>
-                                <span class="customer-list mb-1">
-                                  Customer 1
-                                </span>
-                              </li>
-                              <li>
-                                <span class="customer-list mb-1">
-                                  Customer 1
-                                </span>
-                              </li>
-                            </ul>
-                          </div>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Created by</Form.Label>
+                        <Form.Group
+                          className="mb-3 zone-type-created add-location-field"
+                          controlId="" >
+                          <Form.Label>Add Location(s)</Form.Label>
                           <Form.Control
                             type="text"
-                            placeholder="Supervisor 13-02-2021"
+                            placeholder="Search Location"
+                            onChange={(e) =>
+                              setLocationTypeGroupLocation(e.target.value)
+                            }
                           />
+                          <a href="#" className="add-location-icon"><img src={addLocation} className alt="" /></a>
+                        </Form.Group>
+
+                      </Col>
+
+                      <Col lg={6}>
+                        <Form.Group
+                          className="mb-3 zone-type-created"
+                          controlId=""
+                        >
+                          <Form.Label>Grouped Locations</Form.Label>
+                          <div className="grouped-locations-box">
+                            <div className="grouped-locations-list">
+                              <h3>Location 1</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+                            <div className="grouped-locations-list">
+                              <h3>Location 1</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+                            <div className="grouped-locations-list">
+                              <h3>Location 1</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+                            <div className="grouped-locations-list">
+                              <h3>Location 1</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+                          </div>
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -431,73 +406,12 @@ function LocationTypeGroup(props) {
                           className="mb-3 zone-type-created"
                           controlId=""
                         >
-                          <Form.Label>Edit Locations's</Form.Label>
-                          {/* <Multiselect
-                            displayValue="key"
-                            onKeyPressFn={function noRefCheck() {}}
-                            onRemove={function noRefCheck() {}}
-                            onSearch={function noRefCheck() {}}
-                            onSelect={function noRefCheck() {}}
-                            options={[
-                              {
-                                cat: "Group 1",
-                                key: "Option 1",
-                              },
-                              {
-                                cat: "Group 1",
-                                key: "Option 2",
-                              },
-                              {
-                                cat: "Group 1",
-                                key: "Option 3",
-                              },
-                              {
-                                cat: "Group 2",
-                                key: "Option 4",
-                              },
-                              {
-                                cat: "Group 2",
-                                key: "Option 5",
-                              },
-                              {
-                                cat: "Group 2",
-                                key: "Option 6",
-                              },
-                              {
-                                cat: "Group 2",
-                                key: "Option 7",
-                              },
-                            ]}
-                            selectedValues={[
-                              {
-                                cat: "Group 1",
-                                key: "Option 1",
-                              },
-                              {
-                                cat: "Group 1",
-                                key: "Option 2",
-                              },
-                            ]}
-                          /> */}
-                          <Multiselect
-                            options={options}
-                            displayValue="Country"
-                          />
-                          {/* <Select
-                            closeMenuOnSelect={false}
-                            components={animatedComponents}
-                            defaultValue={[colourOptions[4], colourOptions[5]]}
-                            isMulti
-                            options={colourOptions}
-                          /> */}
-
+                          <Form.Label>Created by</Form.Label>
                           <Form.Control
                             type="text"
                             placeholder="Admin 24-08-2022"
-                            defaultValue={locationTypeGroupEditLocationM}
-                            Value={locationTypeGroupEditLocationM}
                             onChange={(e) =>
-                              setLocationTypeGroupEditLocationM(e.target.value)
+                              setLocationTypeGroupLocation(e.target.value)
                             }
                           />
                         </Form.Group>
@@ -533,6 +447,155 @@ function LocationTypeGroup(props) {
                   </div>
                 </Modal.Footer>
               </Modal>
+
+              <Modal
+                show={showViewModal}
+                className="new-wastemgmt-model location-group-view-model"
+                onHide={handleViewModalClose}
+              >
+                <Modal.Header closeButton>
+                  <Modal.Title>View New Location Group</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                  <Form>
+                    <Row>
+                      <Col lg={6}>
+                        <Form.Group
+                          className="zone-type-name"
+                          controlId=""
+                        >
+                          <Form.Label>
+                            Location Group Name{" "}
+                            <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control
+                            type="name"
+                            placeholder="Name Here"
+                            onChange={(e) =>
+                              setLocationTypeGroupName(e.target.value)
+                            }
+                          />
+                        </Form.Group>
+                      </Col>
+
+                      <Col lg={12}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Description{" "}
+                            <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <FloatingLabel controlId="floatingTextarea2">
+                            <Form.Control
+                              as="textarea"
+                              placeholder="Short Description Here (50 words)"
+                              style={{ height: "100px" }}
+                              onChange={(e) =>
+                                setLocationTypeGroupDescription(
+                                  e.target.value
+                                )
+                              }
+                            />
+                          </FloatingLabel>
+                        </Form.Group>
+                      </Col>
+            
+
+                      <Col lg={12}>
+                        <Form.Group
+                          className="mb-3 zone-type-created"
+                          controlId=""
+                        >
+                          <Form.Label>Grouped Locations</Form.Label>
+                          <div className="grouped-locations-box">
+                            <div className="grouped-locations-list">
+                              <h3>Location 1</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+                            <div className="grouped-locations-list">
+                              <h3>Location 1</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+                            <div className="grouped-locations-list">
+                              <h3>Location 1</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+                            <div className="grouped-locations-list">
+                              <h3>Location 1</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+                          </div>
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group
+                          className="mb-3 zone-type-created"
+                          controlId=""
+                        >
+                          <Form.Label>Created by</Form.Label>
+                          <Form.Control
+                            type="text"
+                            placeholder="Admin 24-08-2022"
+                            onChange={(e) =>
+                              setLocationTypeGroupLocation(e.target.value)
+                            }
+                          />
+                        </Form.Group>
+                      </Col>
+                    </Row>
+                  </Form>
+                </Modal.Body>
+                <Modal.Footer>
+                  <div className="model-footer-left">
+                    <Button
+                      className="btn-null"
+                      variant=""
+                      onClick={handleEditModalClose}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                  <div className="model-footer-right">
+                    <Button
+                      className="btn-outline"
+                      variant=""
+                      onClick={deleteLocationTypeGroup}
+                    >
+                      Delete
+                    </Button>
+                    <Button
+                      className="btn-fill"
+                      variant=""
+                      onClick={editLocationTypeGroup}
+                    >
+                      Edit
+                    </Button>
+                  </div>
+                </Modal.Footer>
+              </Modal>
             </Col>
           </Row>
 
@@ -553,7 +616,7 @@ function LocationTypeGroup(props) {
                     </Form.Group>
                     <Button
                       variant=""
-                      className="btn btn-filter ms-2"
+                      className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
                     >
                       <HiFilter /> Filter
@@ -616,16 +679,25 @@ function LocationTypeGroup(props) {
                     <Button
                       variant=""
                       className="btn btn-opacity"
-                      onClick={handleShow}
+                      // onClick={handleShow}
                     >
                       <img src={addIconColor} alt="" /> Add Location Type
                     </Button>
                     <Button
                       variant=""
                       className="btn btn-opacity"
-                      onClick={handleShow}
+                      // onClick={handleShow}
                     >
                       <img src={addIconColor} alt="" /> Add Location
+                    </Button>
+
+
+                    <Button
+                      variant=""
+                      className="btn btn-fill"
+                      onClick={handleShow}
+                    >
+                      <img src={addIconColor} alt="" /> Add Location Group
                     </Button>
                     <Modal
                       className="new-wastemgmt-model"
@@ -633,7 +705,7 @@ function LocationTypeGroup(props) {
                       onHide={handleClose}
                     >
                       <Modal.Header closeButton>
-                        <Modal.Title>Add New Location Type Group</Modal.Title>
+                        <Modal.Title>Add New Location Group</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
@@ -679,10 +751,26 @@ function LocationTypeGroup(props) {
                             </Col>
                             <Col lg={6}>
                               <Form.Group
+                                className="mb-3 zone-type-created add-location-field"
+                                controlId="" >
+                                <Form.Label>Add Location(s)</Form.Label>
+                                <Form.Control
+                                  type="text"
+                                  placeholder="Search Location"
+                                  onChange={(e) =>
+                                    setLocationTypeGroupLocation(e.target.value)
+                                  }
+                                />
+                                <a href="#" className="add-location-icon"><img src={addLocation} className alt="" /></a>
+                              </Form.Group>
+
+                            </Col>
+                            {/* <Col lg={6}>
+                              <Form.Group
                                 className="mb-3 zone-type-created"
                                 controlId=""
                               >
-                                <Form.Label>Add Locations's</Form.Label>
+                                <Form.Label>Grouped Locations</Form.Label>
                                 <Form.Control
                                   type="text"
                                   placeholder="Admin 24-08-2022"
@@ -694,6 +782,56 @@ function LocationTypeGroup(props) {
                               <Form.Text className="text-muted my-2 d-block">
                                 <Nav.Link>+ Create New Type</Nav.Link>
                               </Form.Text>
+                            </Col> */}
+                            <Col lg={6}>
+                              <Form.Group
+                                className="mb-3 zone-type-created"
+                                controlId=""
+                              >
+                                <Form.Label>Grouped Locations</Form.Label>
+                                <div className="grouped-locations-box">
+                                  <div className="grouped-locations-list">
+                                    <h3>Location 1</h3>
+                                    <div className="grouped-address-cite">
+                                      <p>Adress name</p>
+                                      <span>Suburb City</span>
+                                    </div>
+                                    <a href="#" className="location-list-close-icon">
+                                      <img src={LocationClose} alt="" />
+                                    </a>
+                                  </div>
+                                  <div className="grouped-locations-list">
+                                    <h3>Location 1</h3>
+                                    <div className="grouped-address-cite">
+                                      <p>Adress name</p>
+                                      <span>Suburb City</span>
+                                    </div>
+                                    <a href="#" className="location-list-close-icon">
+                                      <img src={LocationClose} alt="" />
+                                    </a>
+                                  </div>
+                                  <div className="grouped-locations-list">
+                                    <h3>Location 1</h3>
+                                    <div className="grouped-address-cite">
+                                      <p>Adress name</p>
+                                      <span>Suburb City</span>
+                                    </div>
+                                    <a href="#" className="location-list-close-icon">
+                                      <img src={LocationClose} alt="" />
+                                    </a>
+                                  </div>
+                                  <div className="grouped-locations-list">
+                                    <h3>Location 1</h3>
+                                    <div className="grouped-address-cite">
+                                      <p>Adress name</p>
+                                      <span>Suburb City</span>
+                                    </div>
+                                    <a href="#" className="location-list-close-icon">
+                                      <img src={LocationClose} alt="" />
+                                    </a>
+                                  </div>
+                                </div>
+                              </Form.Group>
                             </Col>
                           </Row>
                         </Form>
@@ -722,14 +860,6 @@ function LocationTypeGroup(props) {
                         </div>
                       </Modal.Footer>
                     </Modal>
-
-                    <Button
-                      variant=""
-                      className="btn btn-fill"
-                      onClick={handleShow}
-                    >
-                      <img src={addIconColor} alt="" /> Add Location Type Group
-                    </Button>
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
@@ -786,7 +916,7 @@ function LocationTypeGroup(props) {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        handleLocationTypeGroupEdit(data.id);
+                                        handleLocationTypeGroupEdit('view',data.id);
                                       }}
                                     >
                                       View
@@ -794,7 +924,7 @@ function LocationTypeGroup(props) {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        handleLocationTypeGroupEdit(data.id);
+                                        handleLocationTypeGroupEdit('edit',data.id);
                                       }}
                                     >
                                       Edit

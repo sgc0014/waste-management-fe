@@ -45,7 +45,7 @@
 
 .new-wastemgmt-model textarea {
     resize: none;
-    background-color: #f1f8fb;
+    background-color: #F5F8FA;
     border: none;
     padding: 11px;
     font-size: 14px;
@@ -106,9 +106,13 @@
     font-size: 14px;
     color: #713ce6;
 }
+.btn-outline:focus{
+    border: 1px solid #713ce6;
+    color: #713ce6;
+}
 .btn-outline:hover {
     background-color: #713ce6;
     border: 1px solid #713ce6;
-    padding: 8px 20px;
+     
     color: #fff;
 }
