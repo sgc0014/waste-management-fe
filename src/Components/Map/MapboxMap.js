@@ -28,7 +28,7 @@ const MapboxMap = () => {
       <Map
         style="mapbox://styles/mapbox/streets-v9" // eslint-disable-line
         containerStyle={{
-          width: "355px",
+          width: "555px",
           height: "420px",
         }}
       >

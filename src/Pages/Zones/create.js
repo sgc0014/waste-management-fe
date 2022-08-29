@@ -82,6 +82,51 @@ const AddZone = (props) => {
       });
   }, []);
 
+  // ===============================Start Zone Add================================
+  const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZoneType/`;
+  const [zoneTypesName, setZoneTypesName] = useState("");
+  let config = {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${getAccessTokenZoneTypes}`,
+    },
+  };
+
+  const usersData = {
+    name: zoneTypesName,
+
+    // description: zoneTypesDescription,
+  };
+
+  function createZoneTypes() {
+    alert("Access");
+    console.log(
+      "Response From Creaate Zone : ",
+      zoneTypesName
+      // zoneTypesDescription
+    );
+    // if (zoneTypesName === "" || zoneTypesDescription === "") {
+    //   toast.error("Enter Require Value.");
+    //   // setErrors({ ...errors, nameLocationType: null });
+    // } else {
+
+    // axios
+    //   .post(baseZoneTypesurl, usersData, config)
+    //   .then((response) => {
+    //     console.log("Response : ", response.data);
+    //     // notifySuccess();
+    //     toast.success("Zone Type Successfully Added.");
+    //     handleClose();
+    //     setZoneTypes([response.data]);
+    //     // setallZoneTypes(response);
+    //   })
+    //   .catch((error) => {
+    //     toast.error("Enter Correct Value.");
+    //     // notifyError();
+    //   });
+  }
+
+  // ===============================End Zone Add================================
   return (
     <div className="dashboard-view">
       <Container fluid>
@@ -122,7 +167,11 @@ const AddZone = (props) => {
                             <Form.Label>
                               Zone Name <span className="require-star">*</span>{" "}
                             </Form.Label>
-                            <Form.Control type="name" placeholder="Name Here" />
+                            <Form.Control
+                              type="name"
+                              placeholder="Name Here"
+                              onChange={(e) => setZoneTypesName(e.target.value)}
+                            />
                           </Form.Group>
                         </Col>
                         <Col lg={6}>
@@ -156,11 +205,11 @@ const AddZone = (props) => {
                               {/* <img src={zoneMap} className="img-fluid" alt="" /> */}
                             </div>
                           </Col>
-                          <Col lg={4} className="p-0">
+                          {/* <Col lg={4} className="p-0">
                             <div className="properties-selected">
                               <p>Properties Selected</p>
                             </div>
-                          </Col>
+                          </Col> */}
                         </Row>
                       </Row>
                     </Form>
@@ -179,7 +228,7 @@ const AddZone = (props) => {
                       <Button
                         className="btn-fill"
                         variant=""
-                        onClick={handleClose}
+                        onClick={createZoneTypes}
                       >
                         Save
                       </Button>
@@ -203,12 +252,13 @@ const AddZone = (props) => {
                     </Nav.Link>
                   </div> */}
                   </li>
-                  <li>
-                    {allZoneTypes.map((data) => {
-                      return (
-                        <>
+                  {allZoneTypes.map((data) => {
+                    return (
+                      <>
+                        <li>
                           <div className="left-items">
                             <Form.Check aria-label="option 1" />
+
                             <p>{data.name}</p>
                           </div>
                           <div className="right-items">
@@ -219,22 +269,10 @@ const AddZone = (props) => {
                               <RiDeleteBin6Line />
                             </Nav.Link>
                           </div>
-                        </>
-                      );
-                    })}
-                    {/* <div className="left-items">
-                      <Form.Check aria-label="option 1" />
-                      <p>Zone A</p>
-                    </div>
-                    <div className="right-items">
-                      <Nav.Link>
-                        <AiOutlineSetting />
-                      </Nav.Link>
-                      <Nav.Link>
-                        <RiDeleteBin6Line />
-                      </Nav.Link>
-                    </div> */}
-                  </li>
+                        </li>
+                      </>
+                    );
+                  })}
                   {/* <li>
                     <div className="left-items">
                       <Form.Check aria-label="option 1" />
@@ -305,7 +343,6 @@ const AddZone = (props) => {
                       </Nav.Link>
                     </div>
                   </li>
-
                   <li>
                     <div className="left-items">
                       <Form.Check aria-label="option 1" />
