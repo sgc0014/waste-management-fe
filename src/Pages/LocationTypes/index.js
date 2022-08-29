@@ -26,8 +26,9 @@ import addIcon from "../../assets/images/add-icon.svg";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import autoLocation from "../../assets/images/autoLocation.svg";
 import { ToastContainer, toast } from "react-toastify";
-import CustomPagination from "../../CustomPagination";
 import "react-toastify/dist/ReactToastify.css";
+import CustomPagination from "../../CustomPagination";
+
 // import Snackbar from "@material-ui/core/Snackbar";
 // import "../../Css/LocationTable.css";
 import "../../Css/LocationTypes.css";
@@ -70,12 +71,12 @@ function LocationTypes(props) {
 
   function notifyError() {
     console.log("Hello");
-    toast.error("Wow so easy!");
+    // toast.error("Wow so easy!");
   }
 
   function notifySuccess() {
     console.log("Hello");
-    toast.success("Location Type Added Sucessfully.");
+    // toast.success("Location Type Added Sucessfully.");
   }
   var Token = "";
   const [openAlert, setOpenAlert] = useState(false);
@@ -111,7 +112,21 @@ function LocationTypes(props) {
   //   .catch(function (error) {
   //     console.log("Error on Authentication");
   //   });
-
+  function getLocationType() {
+    axios
+      .get(`${allLocationTypesUrl}`, {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${Token}`,
+        },
+      })
+      .then((response) => {
+        console.log("Results : ", response.data.results);
+        setallLocationType([...response.data.results]);
+        console.log("All Lcoation", response.data);
+        return response;
+      });
+  }
   useEffect(() => {
     axios
       .post(baseURL, {
@@ -122,19 +137,7 @@ function LocationTypes(props) {
         Token = response.data.token.access;
         setAccessToken(Token);
         console.log("Token --> ", Token);
-
-        axios
-          .get(`${allLocationTypesUrl}`, {
-            headers: {
-              Accept: "application/json",
-              Authorization: `Bearer ${Token}`,
-            },
-          })
-          .then((response) => {
-            console.log("Results : ", response.data.results);
-            setallLocationType([...response.data.results]);
-            console.log("All Lcoation", response.data);
-          });
+        getLocationType();
         // getLocation();
       });
   }, [locationType]);
@@ -160,7 +163,7 @@ function LocationTypes(props) {
       descriptionLocationType === "" ||
       locationTypeAttribute === ""
     ) {
-      toast.error("Enter All Require Value.");
+      // toast.error("Enter All Require Value.");
       setErrors({ ...errors, nameLocationType: null });
     } else {
       axios

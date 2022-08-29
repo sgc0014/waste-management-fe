@@ -1,20 +1,30 @@
 import React from "react";
 
 import { Button, Nav } from "react-bootstrap";
- 
+
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
-import infoIcon from "../../assets/images/info.svg"
-import bellIcon from "../../assets/images/bell.svg"
+import infoIcon from "../../assets/images/info.svg";
+import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
 
 const Header = () => {
   let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
+  console.log("Path Name : ", searchPath);
   let placesType =
     searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
   if (window.location.pathname === "/zones/add") {
     placesType = "zones";
+  }
+  if (window.location.pathname === "/locationtypes") {
+    placesType = "Location Type";
+  }
+  if (window.location.pathname === "/locationtypegroup") {
+    placesType = "Location Group";
+  }
+  if (window.location.pathname === "/zonetypes") {
+    placesType = "Zone Type";
   }
 
   return (
@@ -22,7 +32,10 @@ const Header = () => {
       <div className="dashboard-top-header">
         <div className="header-left-items">
           <div className="header-page-location">
-            <h3>{placesType} List <img className="info-icon" src={infoIcon} alt="" /></h3> 
+            <h3>
+              {placesType} List{" "}
+              <img className="info-icon" src={infoIcon} alt="" />
+            </h3>
             <ul className="header-pagination">
               <li>
                 {" "}
@@ -43,22 +56,22 @@ const Header = () => {
           <div className="view-zones">
             <Nav.Link href="/location">
               <Button className="btn view-header-btn">View Location</Button>
-              <Button className="btn view-header-btn ms-3">View  Location Groups</Button>
+              <Button className="btn view-header-btn ms-3">
+                View Location Groups
+              </Button>
             </Nav.Link>{" "}
           </div>
         </div>
         <div className="header-right-items">
           <div className="right-icons">
             <Nav.Link>
-              
-              <img src={chart} atl=""/> 
+              <img src={chart} atl="" />
             </Nav.Link>
             <Nav.Link>
-              
-              <img src={bellIcon} atl=""/> 
+              <img src={bellIcon} atl="" />
             </Nav.Link>
             <Nav.Link className="add">
-              <img src={addIcon} atl=""/> 
+              <img src={addIcon} atl="" />
             </Nav.Link>
           </div>
         </div>

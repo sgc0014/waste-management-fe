@@ -23,8 +23,8 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
 import "../../Css/ZoneTypes.css";
 import { DataTable } from "../../Components";
-import "react-toastify/dist/ReactToastify.css";
-import { ToastContainer, toast } from "react-toastify";
+// import "react-toastify/dist/ReactToastify.css";
+// import { ToastContainer, toast } from "react-toastify";
 
 // const Zones = (props) => {
 function Zones(props) {
@@ -108,13 +108,13 @@ function Zones(props) {
       .then((response) => {
         console.log("Response : ", response.data);
         // notifySuccess();
-        toast.success("Zone Type Successfully Added.");
+        // toast.success("Zone Type Successfully Added.");
         handleClose();
         setZoneTypes([response.data]);
         // setallZoneTypes(response);
       })
       .catch((error) => {
-        toast.error("Someting Wrong.");
+        // toast.error("Someting Wrong.");
         // notifyError();
       });
     // }
@@ -432,7 +432,7 @@ function Zones(props) {
           <Row className="mt-3">{/* <DataTable /> */}</Row>
         </Container>
 
-        <ToastContainer />
+        {/* <ToastContainer /> */}
       </div>
     </>
   );
