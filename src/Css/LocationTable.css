@@ -318,17 +318,21 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     background-color: #7239EA;
 }
 
-.cancel {
-    padding: 11px 22px;
-    background: #F5F8FA;
-    border-radius: 6.175px;
-    color: #7E8299;
-}
+ 
 
 .delete {
     background: #F1416C;
     border-radius: 6.175px;
     padding: 11px 22px;
+    color: #fff;
+    border: none;
+}
+.delete:hover{
+    background: #F1416C;
+    color: #fff;
+}
+.delete:focus{
+    background: #F1416C;
     color: #fff;
 }
 
@@ -494,7 +498,10 @@ button.btn-fill:hover img {
     border-radius: 6.175px;
     margin-left: 20px;
 }
-
+.btn-add-group:focus{
+    color: #3292EB;
+    border: 1px solid #3292EB;
+}
 @media (max-width: 1366px) {
       
     .btn-null, .btn-outline, .btn-fill{

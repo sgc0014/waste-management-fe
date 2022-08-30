@@ -87,9 +87,7 @@ ul.zone-list-data li:hover .left-items p {
     color: #181C32;
 }
 
-.map-view {
-    position: relative;
-}
+
 
 .zone-map {
     background-color: #fff;
@@ -105,27 +103,24 @@ ul.zone-list-data li:hover .left-items p {
 }
 
 
-/* .map-control { */
-     /* position: absolute; */
 
 /* Commented By Md */
-/* .map-control {
+.map-view {
+    position: relative;
+}
+.map-control {
     position: absolute;
->>>>>>> 8801cf245b79373dc607ce52faf93aa60f25498f
     display: flex;
     flex-direction: column;
     background-color: #fff;
     left: 20px;
     top: 17px;
-<<<<<<< HEAD
     border: 1px solid #E9E9ED;
-    border-radius: 10px; */
-/* } */
-
-
-    /* border: 1px solid #E9E9ED;
-    border-radius: 10px;
-} */ 
+    border-radius: 10px; 
+ } 
+.map-image{
+    width: 100%;
+}
 
 
 .map-control a {
@@ -159,7 +154,6 @@ ul.zone-list-data li:hover .form-check-input[type=checkbox] {
 
 
 .zone-map-top {
-    display: flex;
     align-items: center;
     gap: 14px;
     justify-content: space-between;
@@ -208,6 +202,7 @@ button.zone-btn:focus {
     align-items: center;
     justify-content: space-between;
     padding: 0 15px;
+    flex-wrap: wrap;
 }
 
 .total-zone {
@@ -223,6 +218,7 @@ button.zone-btn:focus {
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
+    margin-bottom: 10px;
 }
 
 .selected-zone {
@@ -303,6 +299,51 @@ button.zone-btn:focus {
     padding-top: 46px;
 }
 
+.zone-map-right{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.zone-btn-cancel{
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #5E6278;
+    border: none;
+}
+ 
+ 
+
+button.zone-btn-save{
+    background-color: #009EF7;
+    border-radius: 6.175px;
+    color: #fff;
+    padding: 6px 12px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    border: none;
+}
+button.zone-btn-save:hover{
+    background-color: #009EF7;
+    color: #fff;
+}
+button.zone-btn-save:focus{
+    background-color: #009EF7;
+    color: #fff;
+}
+button.zone-btn-save:focus:hover{
+    background-color: #009EF7;
+    color: #fff;
+}
+@media (max-width: 1366px) {
+    button.zone-btn-save{
+        font-size: 11px;
+    }
+}
 @media (max-width: 1199px) {
     
 }

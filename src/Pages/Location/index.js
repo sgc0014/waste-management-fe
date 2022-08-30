@@ -1532,7 +1532,7 @@ function Location(props) {
           <Modal.Footer>
             <Button
               variant=""
-              className="cancel"
+              className="btn-null"
               onClick={handleDeleteModalClose}
             >
               Cancel
@@ -1804,13 +1804,13 @@ function Location(props) {
             <Modal.Title>Add To Group</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            Are you sure you want to delete this Location?
+          Location Groups
             <Select options={groups} />
           </Modal.Body>
           <Modal.Footer>
             <Button
               variant=""
-              className="cancel"
+              className="cancel btn-null"
               onClick={handleGroupModalClose}
             >
               Cancel
@@ -1818,10 +1818,10 @@ function Location(props) {
             <Select options={groups} />
             <Button
               variant=""
-              className="delete"
+              className="btn-fill"
               // onClick={deleteLocation}
             >
-              Delete
+              Add
             </Button>
           </Modal.Footer>
         </Modal>
