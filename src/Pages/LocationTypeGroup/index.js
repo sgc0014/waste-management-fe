@@ -1001,7 +1001,7 @@ function LocationTypeGroup(props) {
           <Modal.Footer>
             <Button
               variant=""
-              className="cancel"
+              className="btn-null"
               onClick={handleDeleteModalClose}
             >
               Cancel

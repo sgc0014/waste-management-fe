@@ -45,6 +45,12 @@ const AddZone = (props) => {
   const [coordinates, setCoordinates] = useState([]);
   const [allZoneTypes, setallZoneTypes] = useState([]);
   const [zone, setZone] = React.useState(null);
+
+  const [ModelShow, setShow] = useState(false);
+
+  const saveModelHandleClose = () => setShow(false);
+  const saveModelHandleShow = () => setShow(true);
+
   var Token = "";
   const demo = {
     gmap2:
@@ -190,7 +196,7 @@ const AddZone = (props) => {
                               Address <span className="require-star">*</span>{" "}
                             </Form.Label>
 
-                            <Form.Control type="email" placeholder="" />
+                            <Form.Control type="" placeholder="" />
 
                             <Button
                               text="Allow access"
@@ -445,12 +451,44 @@ const AddZone = (props) => {
                   </Form.Select>
                 </div>
                 <div className="zone-map-right">
-                  {/* <a href="#">
-                    <img src={zoneDeleteIcon} alt="" />
-                  </a> */}
+
                   <Button variant="" className="btn-null">
-                    Edit Polygons{" "}
+                    Edit Mode
                   </Button>
+                  <div className="zone-map-save-cancel">
+                    <Button variant="" className="zone-btn-cancel">
+                      Cancel
+                    </Button>
+                    <Button variant="" className="zone-btn-save" onClick={saveModelHandleShow}>
+                      Save
+                    </Button>
+                    <Modal show={ModelShow} onHide={saveModelHandleClose}>
+                      <Modal.Header closeButton>
+                        <Modal.Title>Save Zone?</Modal.Title>
+                      </Modal.Header>
+                      <Modal.Body>Save zone before leaving?</Modal.Body>
+                      <Modal.Footer>
+                      
+                        <div className="model-footer-left">
+                       
+                        </div>
+                        <div className="model-footer-right">
+                          <Button className="btn-null" variant="">
+                          Cancel  
+                          </Button>
+
+                          <Button
+                            className="zone-btn-save"
+                            variant=""
+                            onClick={saveModelHandleClose}
+                          >
+                            
+                            Save 
+                          </Button>
+                        </div>
+                      </Modal.Footer>
+                    </Modal>
+                  </div>
                 </div>
               </div>
 
@@ -462,7 +500,9 @@ const AddZone = (props) => {
                   <a href="#">
                     <img src={deleteIcon} alt="" />
                   </a>
+
                 </div>
+                <img src={zoneMap} className="img-fluid map-image" alt="" />
                 {/* map */}
                 {/* <div id="map"></div> */}
 
