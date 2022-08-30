@@ -165,7 +165,7 @@ function LocationTypes(props) {
       descriptionLocationType === "" ||
       locationTypeAttribute === ""
     ) {
-      // toast.error("Enter All Require Value.");
+      toast.error("Enter All Require Value.");
       setErrors({ ...errors, nameLocationType: null });
     } else {
       axios
@@ -197,14 +197,12 @@ function LocationTypes(props) {
 
   // Start Lcoation Type Edit
   function handleLocationTypeEdit(type, editId) {
-    if(type=='edit')
-    {
+    if (type == "edit") {
       setshowEditModal(true);
     }
-    if(type=='view')
-    {
+    if (type == "view") {
       setshowViewModal(true);
-    }  
+    }
     // setEditId(id);
 
     // setshowEditModal(true);
@@ -304,7 +302,7 @@ function LocationTypes(props) {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>Add New Location Type</Modal.Title>
-                </Modal.Header> 
+                </Modal.Header>
                 <Modal.Body>
                   <Form>
                     <Row>
@@ -700,18 +698,10 @@ function LocationTypes(props) {
                     </Modal>
                   </div>
                   <div className="table-top-right">
-                    <Button
-                      variant=""
-                      className="btn btn-opacity"
-                       
-                    >
+                    <Button variant="" className="btn btn-opacity">
                       <img src={addIconColor} alt="" /> Add Group Type
                     </Button>
-                    <Button
-                      variant=""
-                      className="btn btn-opacity"
-                      
-                    >
+                    <Button variant="" className="btn btn-opacity">
                       <img src={addIconColor} alt="" /> Add Location
                     </Button>
                     <Button
@@ -766,16 +756,19 @@ function LocationTypes(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    <Dropdown.Item href="#"
+                                    <Dropdown.Item
+                                      href="#"
                                       onClick={() => {
-                                        handleLocationTypeEdit('view', data.id);
+                                        handleLocationTypeEdit("view", data.id);
                                       }}
-                                    >View</Dropdown.Item>
+                                    >
+                                      View
+                                    </Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
                                       // onClick={() => setshowEditModal(true)}
                                       onClick={() => {
-                                        handleLocationTypeEdit('edit', data.id);
+                                        handleLocationTypeEdit("edit", data.id);
                                       }}
                                     >
                                       Edit

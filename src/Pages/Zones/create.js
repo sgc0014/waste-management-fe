@@ -189,7 +189,9 @@ const AddZone = (props) => {
                             <Form.Label>
                               Address <span className="require-star">*</span>{" "}
                             </Form.Label>
+
                             <Form.Control type="email" placeholder="" />
+
                             <Button
                               text="Allow access"
                               tone=""
@@ -204,6 +206,7 @@ const AddZone = (props) => {
                             given above can be used to search location.
                           </p>
                         </Col>
+
                         <Col lg={6}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>

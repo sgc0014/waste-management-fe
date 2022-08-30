@@ -181,15 +181,13 @@ function LocationTypeGroup(props) {
   // Start Location Type Group  Edit
 
   function handleLocationTypeGroupEdit(type, editId) {
-    if(type=='edit')
-    {
+    if (type == "edit") {
       setshowEditModal(true);
     }
-    if(type=='view')
-    {
+    if (type == "view") {
       setshowViewModal(true);
-    }  
-    
+    }
+
     // setLocationTypeGroupDeleteId(editId);
     setLocationTypeGroupEditId(editId);
     axios
@@ -296,10 +294,7 @@ function LocationTypeGroup(props) {
                   <Form>
                     <Row>
                       <Col lg={6}>
-                        <Form.Group
-                          className="zone-type-name"
-                          controlId=""
-                        >
+                        <Form.Group className="zone-type-name" controlId="">
                           <Form.Label>
                             Location Group Name{" "}
                             <span className="require-star">*</span>{" "}
@@ -317,8 +312,7 @@ function LocationTypeGroup(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description{" "}
-                            <span className="require-star">*</span>{" "}
+                            Description <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
@@ -326,9 +320,7 @@ function LocationTypeGroup(props) {
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "100px" }}
                               onChange={(e) =>
-                                setLocationTypeGroupDescription(
-                                  e.target.value
-                                )
+                                setLocationTypeGroupDescription(e.target.value)
                               }
                             />
                           </FloatingLabel>
@@ -337,7 +329,8 @@ function LocationTypeGroup(props) {
                       <Col lg={6}>
                         <Form.Group
                           className="mb-3 zone-type-created add-location-field"
-                          controlId="" >
+                          controlId=""
+                        >
                           <Form.Label>Add Location(s)</Form.Label>
                           <Form.Control
                             type="text"
@@ -346,9 +339,10 @@ function LocationTypeGroup(props) {
                               setLocationTypeGroupLocation(e.target.value)
                             }
                           />
-                          <a href="#" className="add-location-icon"><img src={addLocation} className alt="" /></a>
+                          <a href="#" className="add-location-icon">
+                            <img src={addLocation} className alt="" />
+                          </a>
                         </Form.Group>
-
                       </Col>
 
                       <Col lg={6}>
@@ -460,10 +454,7 @@ function LocationTypeGroup(props) {
                   <Form>
                     <Row>
                       <Col lg={6}>
-                        <Form.Group
-                          className="zone-type-name"
-                          controlId=""
-                        >
+                        <Form.Group className="zone-type-name" controlId="">
                           <Form.Label>
                             Location Group Name{" "}
                             <span className="require-star">*</span>{" "}
@@ -481,8 +472,7 @@ function LocationTypeGroup(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description{" "}
-                            <span className="require-star">*</span>{" "}
+                            Description <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
@@ -490,15 +480,12 @@ function LocationTypeGroup(props) {
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "100px" }}
                               onChange={(e) =>
-                                setLocationTypeGroupDescription(
-                                  e.target.value
-                                )
+                                setLocationTypeGroupDescription(e.target.value)
                               }
                             />
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-            
 
                       <Col lg={12}>
                         <Form.Group
@@ -691,7 +678,6 @@ function LocationTypeGroup(props) {
                       <img src={addIconColor} alt="" /> Add Location
                     </Button>
 
-
                     <Button
                       variant=""
                       className="btn btn-fill"
@@ -752,7 +738,8 @@ function LocationTypeGroup(props) {
                             <Col lg={6}>
                               <Form.Group
                                 className="mb-3 zone-type-created add-location-field"
-                                controlId="" >
+                                controlId=""
+                              >
                                 <Form.Label>Add Location(s)</Form.Label>
                                 <Form.Control
                                   type="text"
@@ -761,9 +748,10 @@ function LocationTypeGroup(props) {
                                     setLocationTypeGroupLocation(e.target.value)
                                   }
                                 />
-                                <a href="#" className="add-location-icon"><img src={addLocation} className alt="" /></a>
+                                <a href="#" className="add-location-icon">
+                                  <img src={addLocation} className alt="" />
+                                </a>
                               </Form.Group>
-
                             </Col>
                             {/* <Col lg={6}>
                               <Form.Group
@@ -796,7 +784,10 @@ function LocationTypeGroup(props) {
                                       <p>Adress name</p>
                                       <span>Suburb City</span>
                                     </div>
-                                    <a href="#" className="location-list-close-icon">
+                                    <a
+                                      href="#"
+                                      className="location-list-close-icon"
+                                    >
                                       <img src={LocationClose} alt="" />
                                     </a>
                                   </div>
@@ -806,7 +797,10 @@ function LocationTypeGroup(props) {
                                       <p>Adress name</p>
                                       <span>Suburb City</span>
                                     </div>
-                                    <a href="#" className="location-list-close-icon">
+                                    <a
+                                      href="#"
+                                      className="location-list-close-icon"
+                                    >
                                       <img src={LocationClose} alt="" />
                                     </a>
                                   </div>
@@ -816,7 +810,10 @@ function LocationTypeGroup(props) {
                                       <p>Adress name</p>
                                       <span>Suburb City</span>
                                     </div>
-                                    <a href="#" className="location-list-close-icon">
+                                    <a
+                                      href="#"
+                                      className="location-list-close-icon"
+                                    >
                                       <img src={LocationClose} alt="" />
                                     </a>
                                   </div>
@@ -826,7 +823,10 @@ function LocationTypeGroup(props) {
                                       <p>Adress name</p>
                                       <span>Suburb City</span>
                                     </div>
-                                    <a href="#" className="location-list-close-icon">
+                                    <a
+                                      href="#"
+                                      className="location-list-close-icon"
+                                    >
                                       <img src={LocationClose} alt="" />
                                     </a>
                                   </div>
@@ -916,7 +916,10 @@ function LocationTypeGroup(props) {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        handleLocationTypeGroupEdit('view',data.id);
+                                        handleLocationTypeGroupEdit(
+                                          "view",
+                                          data.id
+                                        );
                                       }}
                                     >
                                       View
@@ -924,7 +927,10 @@ function LocationTypeGroup(props) {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        handleLocationTypeGroupEdit('edit',data.id);
+                                        handleLocationTypeGroupEdit(
+                                          "edit",
+                                          data.id
+                                        );
                                       }}
                                     >
                                       Edit

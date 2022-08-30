@@ -11,6 +11,10 @@ import {
   // Pagination,
   Dropdown,
 } from "react-bootstrap";
+
+import Select from "react-select";
+import "bootstrap/dist/css/bootstrap.min.css";
+
 // import fontawesome from "@fortawesome/fontawesome";
 // import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import AddressGoogleMap from "../../Components/Map/AddressGoogleMap";
@@ -33,13 +37,6 @@ import locationicon from "../../assets/images/locationicon.svg";
 import "../../Css/LocationTable.css";
 import http from "../../http-common";
 import CustomPagination from "../../CustomPagination";
-// import AddLocationTypeN from "../../Models/AddLocationType";
-// import getLocationType from "../../Pages/LocationTypes/index.js";
-// // Snack Bar
-// import IconButton from "@material-ui/core/IconButton";
-// import Snackbar from "@material-ui/core/Snackbar";
-// import CloseIcon from "@material-ui/icons/Close";
-// import Button from "@material-ui/core/Button";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
 const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
@@ -50,10 +47,15 @@ const deleteSingleLocation = `http://132.145.149.69:8000/api/location/accessSing
 let PageSize = 10;
 
 function Location(props) {
+  // Group Model
+  const handleGroupModalClose = () => setshowGroupModal(false);
+  const [showGroupModal, setshowGroupModal] = useState(false);
+  // End Group Model
+
   // Location Type Model States
   const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
   const handleDeleteModalCloseLT = () => setshowDeleteModalLT(false);
-
+  const [cancelValue, setCancelValue] = useState("");
   // Location Type Group Model States
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
     useState(false);
@@ -61,6 +63,11 @@ function Location(props) {
     setshowLocationGroupModalLG(false);
 
   const [addType, setaddType] = useState(false);
+
+  //Start Select All Location
+  const [selectAllLocation, setSelectAllLocation] = useState(false);
+  //End Select All Location
+
   // Location Type Model States
   const { show, handleClose, handleShow } = props;
   const [showPopup, setshowPopup] = useState(false);
@@ -129,15 +136,34 @@ function Location(props) {
     attribute: locationTypeAttribute,
     description: descriptionLocationType,
   };
+  const [emailError, setemailError] = useState("");
 
-  function createLocationTypes() {
+  function createLocationTypes(buttontype) {
+    // if (nameLocationType === "") {
+    //   // formIsValid = false;
+    //   setemailError("Email Not Valid");
+    //   return false;
+    // } else {
+    //   setemailError("");
+    //   // formIsValid = true;
+    // }
+    if (nameLocationType === "") {
+      toast.error("Please Enter Name.");
+    }
+    if (descriptionLocationType === "") {
+      toast.error("Please Enter Description.");
+    }
+    if (locationTypeAttribute === "") {
+      toast.error("Please Enter Attribute.");
+    }
+
     if (
       nameLocationType === "" ||
       descriptionLocationType === "" ||
       locationTypeAttribute === ""
     ) {
       // toast.error("Enter All Require Value.");
-      setErrors({ ...errors, nameLocationType: null });
+      setErrors({ ...errors, nameLocationType: "Enter Name" });
     } else {
       axios
         .post(baseLocationTypeurl, locationtypeData, config)
@@ -146,18 +172,21 @@ function Location(props) {
 
           // setLocationType(response);
           toast.success("Location Type Added Successfully.");
-          handleDeleteModalCloseLT();
+          if (buttontype === "save&add") {
+            setnameLocationType("");
+            setlocationTypeAttribute("");
+            setdescriptionLoationType("");
+          } else {
+            handleDeleteModalCloseLT();
+            handleAddLocation();
+          }
+
+          //
         })
         .catch((error) => {
           toast.error("Please Add Correct Value.");
         });
     }
-    // let token = `Bearer ${getAccessToken}`;
-    // axios.get(`${allLocationTypesUrl}`, config).then((response) => {
-    //   setallLocationType([...response.data]);
-
-    //   console.log("All Location Types From Save Places", response.data);
-    // });
   }
 
   // ======================End Add Location Type Handle====================================
@@ -202,7 +231,8 @@ function Location(props) {
       });
   }
   // ===========================End Location Type Group====================================
-
+  const alllocationTypeGroupUrl = `http://132.145.149.69:8000/api/location/allLocationGroups/`;
+  const [groups, setGroups] = useState([]);
   useEffect(() => {
     axios
       .post(baseURL, {
@@ -225,6 +255,40 @@ function Location(props) {
             console.log("Results : ", response.data.results);
             setLocationData([...response.data.results]);
             console.log("All Lcoation", response.data);
+          });
+
+        axios
+          .get(`${alllocationTypeGroupUrl}`, {
+            headers: {
+              Accept: "application/json",
+              Authorization: `Bearer ${Token}`,
+            },
+          })
+          .then((response) => {
+            console.log(
+              "Results Location Type Gorups  : ",
+              response.data.results
+            );
+
+            // setLocationTypeGroupData([...response.data.results]);
+            console.log("Group Data : ", [...response.data.results]);
+            response.data.results.map((item) => {
+              {
+                console.log(item.name);
+                console.log(item.id);
+                setGroups([{ label: item.name, value: item.id }]);
+              }
+            });
+            console.log("Groups :", groups);
+            // groups = [
+            //   { label: "Albania", value: 355 },
+            //   { label: "Argentina", value: 54 },
+            //   { label: "Austria", value: 43 },
+            //   { label: "Cocos Islands", value: 61 },
+            //   { label: "Kuwait", value: 965 },
+            //   { label: "Sweden", value: 46 },
+            //   { label: "Venezuela", value: 58 },
+            // ];
           });
         getLocation();
       });
@@ -613,6 +677,40 @@ function Location(props) {
       );
     }
   };
+
+  const handleAllChange = () => {
+    console.log("Access Value : ", selectAllLocation);
+    if (selectAllLocation) {
+      console.log("Access Value 2: ", selectAllLocation);
+      setSelectAllLocation(false);
+    } else {
+      setSelectAllLocation(true);
+    }
+  };
+
+  function cancelButtonLT(value) {
+    setCancelValue(value);
+    handleNewLocationType();
+    console.log("Clicked Button Value:", value);
+    if (selectAllLocation) {
+      console.log("Access Value 2: ", selectAllLocation);
+      setSelectAllLocation(false);
+    } else {
+      setSelectAllLocation(true);
+    }
+  }
+
+  function cancel() {
+    if (cancelValue === "createnewtype") {
+      handleAddLocation();
+    } else {
+      handleDeleteModalCloseLT();
+    }
+  }
+  function cancelLocation() {
+    handleClose();
+    handleDeleteModalCloseLT();
+  }
   return (
     <>
       <div className="dashboard-view">
@@ -678,7 +776,11 @@ function Location(props) {
                           onClick={showEditModal}
                           className="text-muted my-2 d-block"
                         >
-                          <Nav.Link onClick={handleNewLocationType}>
+                          <Nav.Link
+                            onClick={() => {
+                              cancelButtonLT("createnewtype");
+                            }}
+                          >
                             + Create New Type
                           </Nav.Link>
                         </Form.Text>
@@ -798,7 +900,7 @@ function Location(props) {
                     <Button
                       className="btn-null"
                       variant=""
-                      onClick={handleClose}
+                      onClick={cancelLocation}
                     >
                       Cancel
                     </Button>
@@ -853,7 +955,13 @@ function Location(props) {
                   {viewAction && (
                     <>
                       <Modal.Title>View Location 01</Modal.Title>
-                      <Button variant="" className="btn-add-group">+ Add to Group</Button>
+                      <Button
+                        variant=""
+                        className="btn-add-group"
+                        onClick={setshowGroupModal}
+                      >
+                        + Add to Group
+                      </Button>
                     </>
                     //
                   )}
@@ -1064,12 +1172,47 @@ function Location(props) {
                     <Button
                       className="btn-null"
                       variant=""
-                      onClick={deleteLocation}
+                      onClick={handleEditModalClose}
                     >
                       Cancel
                     </Button>
                   </div>
-                  <div className="model-footer-right">
+                  {editAction && (
+                    <>
+                      <div className="model-footer-right">
+                        <Button className="btn-outline" variant="">
+                          Delete
+                        </Button>
+                        <Button
+                          className="btn-fill"
+                          variant=""
+                          onClick={editLocation}
+                        >
+                          Save
+                        </Button>
+                      </div>
+                    </>
+                    //
+                  )}
+                  {viewAction && (
+                    <>
+                      <div className="model-footer-right">
+                        <Button className="btn-outline" variant="">
+                          Delete
+                        </Button>
+                        <Button
+                          className="btn-fill"
+                          variant=""
+                          onClick={editLocation}
+                        >
+                          Edit
+                        </Button>
+                      </div>
+                    </>
+                    //
+                  )}
+
+                  {/* <div className="model-footer-right">
                     <Button className="btn-outline" variant="">
                       Delete
                     </Button>
@@ -1080,7 +1223,7 @@ function Location(props) {
                     >
                       Save
                     </Button>
-                  </div>
+                  </div> */}
                 </Modal.Footer>
               </Modal>
             </Col>
@@ -1169,8 +1312,8 @@ function Location(props) {
                     <Button
                       variant=""
                       className="btn btn-opacity"
-                      // onClick={() => setaddType(true)}
-                      onClick={setshowDeleteModalLT}
+                      onClick={() => cancelButtonLT("addtype")}
+                      // onClick={setshowDeleteModalLT}
                     >
                       <img src={addIconColor} alt="" /> Add Type
                     </Button>
@@ -1193,6 +1336,8 @@ function Location(props) {
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
+                            // defaultChecked={selectAllLocation}
+                            onChange={handleAllChange}
                           />
                         </th>
                         <th>location Name</th>
@@ -1213,6 +1358,7 @@ function Location(props) {
                                 <Form.Check
                                   className="table-check-box"
                                   aria-label="option 1"
+                                  defaultChecked={selectAllLocation}
                                 />
                               </td>
 
@@ -1316,46 +1462,6 @@ function Location(props) {
                           </>
                         );
                       })}
-                      {/* <tr>
-                        <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          />
-                        </td>
-                        <td>Location 1</td>
-                        <td>Depot</td>
-                        <td>Adress name 23 Suburb City</td>
-                        <td>
-                          <span className="customer-list">Customer 1</span>
-                        </td>
-                        <td>
-                          <p>Please add here your description of the place </p>
-                        </td>
-                        <td>Supervisor</td>
-                        <td>
-                          <Dropdown className="action-dropdown">
-                            <Dropdown.Toggle variant="" id="dropdown-basic">
-                              Action
-                            </Dropdown.Toggle>
-                            <Dropdown.Menu>
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item
-                                href="#"
-                                onClick={() => setshowEditModal(true)}
-                              >
-                                Edit
-                              </Dropdown.Item>
-                              <Dropdown.Item
-                                href="#"
-                                onClick={() => setshowDeleteModal(true)}
-                              >
-                                Delete
-                              </Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </td>
-                      </tr> */}
                     </tbody>
                   </Table>
                   <Row>
@@ -1463,11 +1569,15 @@ function Location(props) {
                       name="nameLocationType"
                       placeholder="Name Here"
                       onChange={(e) => setnameLocationType(e.target.value)}
-                      // value={nameLocationType}
+                      value={nameLocationType}
                     />
-                    <Form.Control.Feedback type="invalid">
+                    {/* <small id="emailHelp" className="text-danger form-text">
+                      {emailError}
+                    </small> */}
+
+                    {/* <Form.Control.Feedback type="invalid">
                       {errors.nameLocationType}
-                    </Form.Control.Feedback>
+                    </Form.Control.Feedback> */}
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
@@ -1479,6 +1589,7 @@ function Location(props) {
                     <Form.Select
                       aria-label="Default select example"
                       onChange={(e) => setlocationTypeAttribute(e.target.value)}
+                      value={descriptionLocationType}
                     >
                       <option>Select Attribute </option>
                       <option value="STARTING POINT">STARTING POINT</option>
@@ -1500,6 +1611,7 @@ function Location(props) {
                         onChange={(e) =>
                           setdescriptionLoationType(e.target.value)
                         }
+                        value={descriptionLocationType}
                       />
                     </FloatingLabel>
                   </Form.Group>
@@ -1509,22 +1621,23 @@ function Location(props) {
           </Modal.Body>
           <Modal.Footer>
             <div className="model-footer-left">
-              <Button
-                className="btn-null"
-                variant=""
-                onClick={handleDeleteModalCloseLT}
-              >
+              <Button className="btn-null" variant="" onClick={cancel}>
                 Cancel
               </Button>
             </div>
             <div className="model-footer-right">
-              <Button className="btn-outline" variant="">
+              <Button
+                className="btn-outline"
+                variant=""
+                onClick={() => createLocationTypes("save&add")}
+              >
                 Save & Add Another
               </Button>
               <Button
                 className="btn-fill"
                 variant=""
-                onClick={createLocationTypes}
+                onClick={() => createLocationTypes("save")}
+                // onClick={createLocationTypes}
               >
                 {/* Same as */}
                 Save Place
@@ -1619,6 +1732,41 @@ function Location(props) {
           </Modal.Footer>
         </Modal>
       </Col>
+      {/* Add Group Model */}
+
+      <div className="table-models">
+        <Modal
+          className="delete-location"
+          show={showGroupModal}
+          onHide={handleGroupModalClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Add To Group</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Are you sure you want to delete this Location?
+            <Select options={groups} />
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="cancel"
+              onClick={handleGroupModalClose}
+            >
+              Cancel
+            </Button>
+            <Select options={groups} />
+            <Button
+              variant=""
+              className="delete"
+              // onClick={deleteLocation}
+            >
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
+      </div>
+
       <ToastContainer />
     </>
   );
