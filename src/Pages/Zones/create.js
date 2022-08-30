@@ -35,13 +35,16 @@ import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import zoneMap from "../../assets/images/zone-demo-map.png";
 import "../../Css/create.css";
-
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer, toast } from "react-toastify";
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZones/`;
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
+  const [coordinates, setCoordinates] = useState([]);
   const [allZoneTypes, setallZoneTypes] = useState([]);
+  const [zone, setZone] = React.useState(null);
   var Token = "";
   const demo = {
     gmap2:
@@ -81,8 +84,71 @@ const AddZone = (props) => {
           });
         // getLocation();
       });
-  }, []);
+  }, [zone]);
 
+  function handledeleteZone(deleteId) {
+    console.log("Delete Button Activated : ");
+    axios
+      .delete(
+        `http://132.145.149.69:8000/api/zone/accessSingleZones/${deleteId}`,
+        config
+        // {
+        //   headers: {
+        //     Accept: "application/json",
+        //     Authorization: `Bearer ${getAccessToken}`,
+        //   },
+        // }
+      )
+      .then((response) => {
+        // setLocationType(response.data);
+        // setZoneTypes(response.data);
+
+        toast.error("Location Type Deleted Successfully.");
+        setZone(response.data);
+        // handleDeleteModalClose();
+      });
+  }
+
+  // ===============================Start Zone Add================================
+  const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZone/`;
+  const [zoneTypesName, setZoneTypesName] = useState("");
+  let config = {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${getAccessTokenZoneTypes}`,
+    },
+  };
+  let cordinates_data = { data: coordinates };
+  const usersData = {
+    polygons: cordinates_data,
+    name: zoneTypesName,
+    type: 1,
+
+    // description: zoneTypesDescription,
+  };
+
+  function createZoneTypes() {
+    console.log("Polygon Cordinates: ", coordinates);
+    console.log("Zone Data", usersData);
+
+    axios
+      .post(baseZoneTypesurl, usersData, config)
+      .then((response) => {
+        console.log("Response : ", response.data);
+        setZone(response.data);
+        toast.success("Zone sucessfully added.");
+        handleClose();
+      })
+      .catch((error) => {
+        toast.success("Please enter correct details.");
+      });
+  }
+
+  const handleCoordinates = (val) => {
+    setCoordinates(val);
+  };
+  console.log("Polygon Cordinates: ", coordinates);
+  // ===============================End Zone Add================================
   return (
     <div className="dashboard-view">
       <Container fluid>
@@ -123,10 +189,12 @@ const AddZone = (props) => {
                             <Form.Label>
                               Address <span className="require-star">*</span>{" "}
                             </Form.Label>
-                            <Form.Control type="email" placeholder="" />
-                            <Button text="Allow access"
-                              tone=""
 
+                            <Form.Control type="email" placeholder="" />
+
+                            <Button
+                              text="Allow access"
+                              tone=""
                               className="locationicon"
                             >
                               <img src={locationicon} alt="" />
@@ -137,14 +205,18 @@ const AddZone = (props) => {
                             Drag the map marker to point location. Address field
                             given above can be used to search location.
                           </p>
-
                         </Col>
+
                         <Col lg={6}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>
                               Zone Name <span className="require-star">*</span>{" "}
                             </Form.Label>
-                            <Form.Control type="name" placeholder="Name Here" />
+                            <Form.Control
+                              type="name"
+                              placeholder="Name Here"
+                              onChange={(e) => setZoneTypesName(e.target.value)}
+                            />
                           </Form.Group>
                         </Col>
                         <Col lg={6}>
@@ -174,21 +246,24 @@ const AddZone = (props) => {
                         <Row>
                           <Col lg={8}>
                             <div className="new-zone-map">
+                              <MapboxMap onChange={handleCoordinates} />
+                              {/* =======
 
                               <MapboxMap />
+>>>>>>> 430c6bd96c9b23dc9d921776a6872b95fe7d7598 */}
                               {/* <img src={zoneMap} className="img-fluid" alt="" /> */}
                             </div>
                           </Col>
-                          <Col lg={4} className="p-0">
+                          {/* <Col lg={4} className="p-0">
                             <div className="properties-selected">
                               <p>Properties Selected</p>
                             </div>
-                          </Col>
+                          </Col> */}
                         </Row>
                       </Row>
                     </Form>
                   </Modal.Body>
-                  <Modal.Footer>
+                  <Modal.Footer className="modelfooter">
                     <div className="model-footer-left"></div>
 
                     <div className="model-footer-right">
@@ -202,7 +277,7 @@ const AddZone = (props) => {
                       <Button
                         className="btn-fill"
                         variant=""
-                        onClick={handleClose}
+                        onClick={createZoneTypes}
                       >
                         Save
                       </Button>
@@ -226,38 +301,31 @@ const AddZone = (props) => {
                     </Nav.Link>
                   </div> */}
                   </li>
-                  <li>
-                    {allZoneTypes.map((data) => {
-                      return (
-                        <>
+                  {allZoneTypes.map((data) => {
+                    return (
+                      <>
+                        <li>
                           <div className="left-items">
                             <Form.Check aria-label="option 1" />
+
                             <p>{data.name}</p>
                           </div>
                           <div className="right-items">
                             <Nav.Link>
                               <AiOutlineSetting />
                             </Nav.Link>
-                            <Nav.Link>
+                            <Nav.Link
+                              onClick={() => {
+                                handledeleteZone(data.id);
+                              }}
+                            >
                               <RiDeleteBin6Line />
                             </Nav.Link>
                           </div>
-                        </>
-                      );
-                    })}
-                    {/* <div className="left-items">
-                      <Form.Check aria-label="option 1" />
-                      <p>Zone A</p>
-                    </div>
-                    <div className="right-items">
-                      <Nav.Link>
-                        <AiOutlineSetting />
-                      </Nav.Link>
-                      <Nav.Link>
-                        <RiDeleteBin6Line />
-                      </Nav.Link>
-                    </div> */}
-                  </li>
+                        </li>
+                      </>
+                    );
+                  })}
                   {/* <li>
                     <div className="left-items">
                       <Form.Check aria-label="option 1" />
@@ -328,7 +396,6 @@ const AddZone = (props) => {
                       </Nav.Link>
                     </div>
                   </li>
-
                   <li>
                     <div className="left-items">
                       <Form.Check aria-label="option 1" />
@@ -378,13 +445,12 @@ const AddZone = (props) => {
                   </Form.Select>
                 </div>
                 <div className="zone-map-right">
-
-
                   {/* <a href="#">
                     <img src={zoneDeleteIcon} alt="" />
                   </a> */}
-                <Button variant="" className="btn-null">Edit Polygons </Button>
-
+                  <Button variant="" className="btn-null">
+                    Edit Polygons{" "}
+                  </Button>
                 </div>
               </div>
 
@@ -416,7 +482,6 @@ const AddZone = (props) => {
         </Row>
         <Row>
           <Col lg={12}>
-
             <div class="footer">
               <div class="footer-left">
                 <p>
@@ -438,6 +503,7 @@ const AddZone = (props) => {
           </Col>
         </Row>
       </Container>
+      <ToastContainer />
     </div>
   );
 };
