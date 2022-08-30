@@ -431,13 +431,18 @@ button.btn-filter {
   font-size: 14px;
   line-height: 21px;
   text-align: center;
+  border: none;
 }
 
-button.btn-filter:hover {
+button.btn-filter:hover, button.btn-filter:focus:hover{
   color: #fff;
   background-color: #7239EA;
 }
-
+button.btn-filter:focus{
+  background-color: #F5F8FA;
+  color: #7239EA;
+}
+ 
 button:focus:not(:focus-visible) img {
   filter: brightness(9);
 }
@@ -454,6 +459,7 @@ button.btn.btn-opacity.btn {
   font-size: 14px;
   line-height: 21px;
   text-align: center;
+  border: none;
   color: #7239EA;
 }
 
@@ -469,9 +475,23 @@ button.btn.btn-opacity.btn:hover img {
 button.btn.btn-opacity.btn img {
   width: 20px;
 }
+button.btn.btn-opacity.btn:focus{
+  outline: none;
+  border: none;
+}
+button.btn.btn-opacity.btn:focus img{
+  filter: inherit;
+}
+button.btn.btn-opacity.btn:focus:hover img{
+  filter: brightness(9);
+}
 
 .accordion-button:not(.collapsed) {
   box-shadow: inherit !important;
+}
+.btn-fill:focus:hover {
+  background-color: #E6DCFC;
+  color: #7239EA;
 }
 
 p.model-fields-title {
@@ -489,12 +509,17 @@ input.custom-input.form-control {
   border: 1px solid #E9E9ED;
   border-radius: 6.175px;
 }
+input.custom-input.form-control:focus{
+  background-color: #fff;
+}
 
 .new-wastemgmt-model .modal-body .working-days-list input {
   height: inherit;
 }
-
-
+.btn-close:focus{
+  box-shadow: none !important;
+}
+ 
 @media (max-width: 1366px) {
   .header-right-items a.add.nav-link img {
     width: 22px;
@@ -566,6 +591,15 @@ input.custom-input.form-control {
   .subMenu-List .accordion-header button.accordion-button{
     font-size: 12px;
   }
+  .sidebar-view{
+    width: 265px;
+  }
+  input::placeholder{
+    font-size: 14px;
+  }
+   select{
+    font-size: 14px;
+   }
 }
 
 @media (max-width: 1199px) {}

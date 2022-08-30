@@ -92,8 +92,7 @@
     color: #7E8299;
 }
 
-.btn-null:hover {
- 
+.btn-null:hover, .btn-null:focus {
     background-color: #F5F8FA;
 }
 .modal-footer {
