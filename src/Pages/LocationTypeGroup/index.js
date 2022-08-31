@@ -30,9 +30,11 @@ import LocationClose from '../../assets/images/close.svg';
 // import "../../Css/LocationTable.css";
 import '../../Css/LocationTypeGroup.css';
 
+
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Multiselect } from 'multiselect-react-dropdown';
+
 
 let PageSize = 10;
 function LocationTypeGroup(props) {
@@ -172,7 +174,9 @@ function LocationTypeGroup(props) {
       .then((response) => {
         // setPost(response.data);
         setLocationTypeGroup(response.data);
+
         toast.success('Location Group Added Sucessfully.');
+
         handleClose();
       });
   }
@@ -233,11 +237,13 @@ function LocationTypeGroup(props) {
       )
       .then((response) => {
         setLocationTypeGroup(response.data);
+
         toast.success('Location Group Updated Sucessfully.');
         handleEditModalClose();
       })
       .catch((error) => {
         toast.error('Please Enter Correct Value.');
+
       });
   }
   // End Edit Location Type Group function
@@ -268,7 +274,9 @@ function LocationTypeGroup(props) {
       )
       .then((response) => {
         setLocationTypeGroup(response.data);
+
         toast.error('Location Type Deleted');
+
         handleDeleteModalClose();
       });
   }

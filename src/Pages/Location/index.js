@@ -17,6 +17,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { CustomizedButton } from '../../Components';
 // import fontawesome from "@fortawesome/fontawesome";
 // import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import AddressGoogleMap from '../../Components/Map/AddressGoogleMap';
 import axios from 'axios';
 import LocationHereMap from '../../Components/Map/LocationHereMap';
@@ -42,6 +43,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import LocationClose from '../../assets/images/close.svg';
 import { getLocationDetail } from '../../Redux/Action/locationAction.js';
 
+
 // const baseURL = "http://127.0.0.1:8000/api/location";
 const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
 const alllocationUrl = `http://132.145.149.69:8000/api/location/allLocations/`;
@@ -50,18 +52,22 @@ const deleteSingleLocation = `http://132.145.149.69:8000/api/location/accessSing
 
 let PageSize = 10;
 const data = [
+
   { Country: 'India', id: 1 },
   { Country: 'America', id: 2 },
   { Country: 'France', id: 3 },
+
 ];
 
 function Location(props) {
   // Group Model
   const handleGroupModalClose = () => setshowGroupModal(false);
-  const { allLocation } = useSelector((state) => state.locationReducer);
-  console.log('allLocation==>', allLocation.results);
+
+  const {allLocation} = useSelector((state)=>state.locationReducer)
+  console.log("allLocation==>",allLocation.results)
   const [showGroupModal, setshowGroupModal] = useState(false);
-  const dispatch = useDispatch();
+  const dispatch=useDispatch()
+
   // End Group Model
 
   // Location Type Model States
@@ -69,8 +75,7 @@ function Location(props) {
   const handleDeleteModalCloseLT = () => setshowDeleteModalLT(false);
   const [cancelValue, setCancelValue] = useState('');
   // Location Type Group Model States
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
-    useState(false);
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] =useState(false);
   const handleLocationGroupModalCloseLG = () =>
     setshowLocationGroupModalLG(false);
 
@@ -98,6 +103,7 @@ function Location(props) {
   const [currentPage, setCurrentPage] = useState(1);
   const [post, setPost] = React.useState(null);
   const [location, setLocation] = useState(null);
+
 
   const [allLocationType, setallLocationType] = useState([]);
 
@@ -211,6 +217,7 @@ function Location(props) {
   const [locationTypeGroupDescription, setLocationTypeGroupDescription] =
     useState('');
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] =
+
     useState('');
   function createLocationTypeGroup(e) {
     if (locationTypeGroupName === '') {
@@ -226,6 +233,8 @@ function Location(props) {
     console.log('createLocationTypeGroup', e.target.name);
 
     locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
+
+    
     axios
       .post(
         locationTypeGroupUrl,
@@ -241,6 +250,7 @@ function Location(props) {
         // setLocationTypeGroup(response.data);
         toast.success('Location Group Added Sucessfully.');
 
+
         if (e.target.name === 'save') {
           handleLocationGroupModalCloseLG();
         } else {
@@ -248,6 +258,7 @@ function Location(props) {
           setLocationTypeGroupLocation([]);
           setLocationTypeGroupDescription('');
         }
+
       })
       .catch((error) => {
         toast.error('Please Add Correct Value.');
@@ -264,10 +275,12 @@ function Location(props) {
       })
       .then((response) => {
         Token = response.data.token.access;
+
         localStorage.setItem('token', Token);
         setAccessToken(Token);
         console.log('Token --> ', Token);
         dispatch(getLocationDetail());
+
         getLocation();
       });
   }, [post]);
@@ -275,7 +288,9 @@ function Location(props) {
   // getallLocations();
   // currentTableData
   // allLocation
+
   console.log('Location Data Test :', LocationData);
+
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
@@ -701,6 +716,7 @@ function Location(props) {
     handleClose();
     handleDeleteModalCloseLT();
   }
+
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
     let temp = [];
@@ -708,6 +724,7 @@ function Location(props) {
       temp.push({ id: data.id, name: data.name });
     });
     setLocation(temp);
+
   }
   return (
     <>
@@ -1305,7 +1322,9 @@ function Location(props) {
                     {/* <Button
                       variant=""
                       className="btn btn-opacity"
+
                       onClick={() => openLocationGroupModal()}
+
                     >
                       <img src={addIconColor} alt="" /> Add Group
                     </Button> */}
@@ -1367,7 +1386,9 @@ function Location(props) {
                     </thead>
                     <tbody>
                       {currentTableData?.map((data, index) => {
+
                         console.log('data', data);
+
                         return (
                           <>
                             <tr>
@@ -1700,7 +1721,9 @@ function Location(props) {
                         as="textarea"
                         placeholder="Short Description Here (50 words)"
                         value={locationTypeGroupDescription}
+
                         style={{ height: '100px' }}
+
                         onChange={(e) =>
                           setLocationTypeGroupDescription(e.target.value)
                         }
@@ -1718,6 +1741,7 @@ function Location(props) {
                       <option value="field3">Field 3</option>
                     </Form.Select>
                   </Form.Group> */}
+
                   {console.log(
                     'setLocationTypeGroupLocation',
                     locationTypeGroupLocation
@@ -1731,6 +1755,7 @@ function Location(props) {
                     onRemove={(data) => setLocationTypeGroupLocation(data)}
                   />
 
+
                   {/* <Form.Group
                     className="mb-3 zone-type-created"
                     controlId=""
@@ -1743,7 +1768,9 @@ function Location(props) {
                       )
                     } */}
                   {/* > */}
+
                   {/* <Form.Label>Add Locations's</Form.Label>
+
                     <Form.Control
                       type="text"
                       placeholder="Admin 24-08-2022"
@@ -1752,6 +1779,7 @@ function Location(props) {
                       }
                     />
                   </Form.Group> */}
+
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3 zone-type-created" controlId="">
@@ -1799,6 +1827,7 @@ function Location(props) {
                       </div>
                     </div>
                   </Form.Group>
+
                 </Col>
               </Row>
             </Form>
@@ -1814,6 +1843,7 @@ function Location(props) {
               </Button>
             </div>
             <div className="model-footer-right">
+
               <Button
                 name="saveAdd"
                 className="btn-outline"
@@ -1827,6 +1857,7 @@ function Location(props) {
                 className="btn-fill"
                 variant=""
                 onClick={(e) => createLocationTypeGroup(e)}
+
               >
                 Save
               </Button>
