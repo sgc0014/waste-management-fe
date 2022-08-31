@@ -1,3 +1,4 @@
+
 import { GET_ALL_LOCATION_DETAIL } from '../Action/types.js';
 
 const initialState = {
@@ -14,6 +15,7 @@ const locationReducer = (state = initialState, action) => {
         allLocation: action.payload,
       };
       break;
+
 
     default:
       return state;

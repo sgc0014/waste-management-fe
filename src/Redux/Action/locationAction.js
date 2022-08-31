@@ -1,3 +1,4 @@
+
 import axios from '../../axiosConfig.js';
 import { GET_ALL_LOCATION_DETAIL } from './types.js';
 export const getLocationDetail = () => (dispatch) =>
@@ -8,3 +9,4 @@ export const getLocationDetail = () => (dispatch) =>
 export const getAllLocation = (allLocation) => {
   return { type: GET_ALL_LOCATION_DETAIL, payload: allLocation };
 };
+
