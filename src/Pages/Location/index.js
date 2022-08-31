@@ -869,7 +869,6 @@ function Location(props) {
                       </Col>
 
                       {/* <Col lg={12}>
-                        
                         <LocationMap />
                       </Col> */}
                       <Col lg={6} className="my-3">
@@ -1785,16 +1784,27 @@ function Location(props) {
                   <Form.Group className="mb-3 zone-type-created" controlId="">
                     <Form.Label>Grouped Locations</Form.Label>
                     <div className="grouped-locations-box">
-                      <div className="grouped-locations-list">
-                        <h3>Location 1</h3>
-                        <div className="grouped-address-cite">
-                          <p>Adress name</p>
-                          <span>Suburb City</span>
-                        </div>
-                        <a href="#" className="location-list-close-icon">
-                          <img src={LocationClose} alt="" />
-                        </a>
-                      </div>
+                      {/* allLocation.results.map */}
+                      {/* {allLocation.results.map((data) => {
+                        return (
+                          <>
+                            <div className="grouped-locations-list">
+                              <h3>{data.name}</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+
+                            <br />
+                          </>
+                        );
+                      })} */}
+
                       <div className="grouped-locations-list">
                         <h3>Location 1</h3>
                         <div className="grouped-address-cite">
