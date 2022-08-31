@@ -520,7 +520,8 @@ function Zones(props) {
                                           <Button
                                             className="btn-fill"
                                             variant=""
-                                            onClick={editLocation}
+                                            disabled
+                                          // onClick={editLocation}
                                           >
                                             Save
                                           </Button>
@@ -532,7 +533,7 @@ function Zones(props) {
                                       onClick={() => {
                                         handleLocationTypeDelete(data.id);
                                       }}
-                                      // onClick={setshowDeleteModal}
+                                    // onClick={setshowDeleteModal}
                                     >
                                       Delete
                                     </Dropdown.Item>

@@ -12,6 +12,7 @@ import {
   Pagination,
   Dropdown,
 } from 'react-bootstrap';
+import { Multiselect } from 'multiselect-react-dropdown';
 import AddressGoogleMap from '../../Components/Map/AddressGoogleMap';
 import axios from 'axios';
 import LocationHereMap from '../../Components/Map/LocationHereMap';
@@ -34,9 +35,13 @@ import { CustomizedButton } from '../../Components';
 // import Snackbar from "@material-ui/core/Snackbar";
 // import "../../Css/LocationTable.css";
 import '../../Css/LocationTypes.css';
+import { useSelector } from 'react-redux';
 
 function LocationTypes(props) {
   // All Urls
+
+  const { allLocation } = useSelector((state) => state.locationReducer)
+  console.log("allLocation==>", allLocation.results)
 
   let SERVER_URL = 'http://132.145.149.69:8000';
   console.log(process.env);
@@ -47,7 +52,15 @@ function LocationTypes(props) {
 
   // End All Urls
   let PageSize = 10;
+
+  const [location, setLocation] = useState(null);
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
+  const [locationTypeGroupDescription, setLocationTypeGroupDescription] = useState('');
+  const [locationTypeGroupLocation, setLocationTypeGroupLocation] = useState('');
+  const handleLocationGroupModalCloseLG = () =>
+    setshowLocationGroupModalLG(false);
+
   const { show, handleClose, handleShow } = props;
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
@@ -103,6 +116,15 @@ function LocationTypes(props) {
         console.log('All Lcoation', response.data);
         return response;
       });
+  }
+  function openLocationGroupModal() {
+    setshowLocationGroupModalLG(true);
+    let temp = [];
+    allLocation.results.map((data) => {
+      temp.push({ id: data.id, name: data.name });
+    });
+    setLocation(temp);
+
   }
   useEffect(() => {
     axios
@@ -578,7 +600,7 @@ function LocationTypes(props) {
                     <Button
                       className="btn-null"
                       variant=""
-                      onClick={handleEditModalClose}
+                      onClick={handleViewModalClose}
                     >
                       Cancel
                     </Button>
@@ -590,7 +612,8 @@ function LocationTypes(props) {
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={editLocationType}
+                      disabled
+                    // onClick={editLocationType}
                     >
                       Save
                     </Button>
@@ -673,9 +696,11 @@ function LocationTypes(props) {
                     </Modal>
                   </div>
                   <div className="table-top-right">
-                    <Button variant="" className="btn btn-opacity">
-                      <img src={addIconColor} alt="" /> Add Group Type
-                    </Button>
+                    <CustomizedButton
+                      onClick={() => openLocationGroupModal()}
+                      icon={addIconColor}
+                      name="Add Group Type"
+                    />
                     {/* <CustomizedButton
                       variant=""
                       className="btn btn-fill"
@@ -847,7 +872,202 @@ function LocationTypes(props) {
             pauseOnHover
           /> */}
           <ToastContainer />
+          <Col lg={12}>
+            <Modal
+              className="new-wastemgmt-model"
+              show={showLocationGroupModalLG}
+              onHide={handleLocationGroupModalCloseLG}
+            >
+              <Modal.Header closeButton>
+                <Modal.Title>Add New Location Type Group</Modal.Title>
+              </Modal.Header>
+              <Modal.Body>
+                <Form>
+                  <Row>
+                    <Col lg={6}>
+                      <Form.Group className="zone-type-name" controlId="">
+                        <Form.Label>
+                          Location Group Name{' '}
+                          <span className="require-star">*</span>{' '}
+                        </Form.Label>
+                        <Form.Control
+                          type="name"
+                          // value={locationTypeGroupName}
+                          placeholder="Name Here"
+                        // onChange={(e) => setLocationTypeGroupName(e.target.value)}
+                        />
+                      </Form.Group>
+                    </Col>
+
+                    <Col lg={12}>
+                      <Form.Group className="mb-3" controlId="">
+                        <Form.Label>
+                          Description <span className="require-star">*</span>{' '}
+                        </Form.Label>
+                        <FloatingLabel controlId="floatingTextarea2">
+                          <Form.Control
+                            as="textarea"
+                            placeholder="Short Description Here (50 words)"
+                            value={locationTypeGroupDescription}
+
+                            style={{ height: '100px' }}
+
+                            onChange={(e) =>
+                              setLocationTypeGroupDescription(e.target.value)
+                            }
+                          />
+                        </FloatingLabel>
+                      </Form.Group>
+                    </Col>
+                    <Col lg={6}>
+                      {/* <Form.Group as={Col} controlId="my_multiselect_field">
+                    <Form.Label>My multiselect</Form.Label>
+
+                    <Form.Select aria-label="Default select example">
+                      <option value="field1">Field 1</option>
+                      <option value="field2">Field 2</option>
+                      <option value="field3">Field 3</option>
+                    </Form.Select>
+                  </Form.Group> */}
+
+                      {console.log(
+                        'setLocationTypeGroupLocation',
+                        // locationTypeGroupLocation
+                      )}
+                      <Form.Label>Add Location(s)</Form.Label>
+                      <Multiselect
+                        options={location}
+                        displayValue="name"
+                        selectedValues={locationTypeGroupLocation}
+                        onSelect={(data) => setLocationTypeGroupLocation(data)}
+                        onRemove={(data) => setLocationTypeGroupLocation(data)}
+                      />
+
+
+                      {/* <Form.Group
+                    className="mb-3 zone-type-created"
+                    controlId=""
+                    value={location}
+                    onChange={(e) =>
+                      setLocation(
+                        [].slice
+                          .call(e.target.selectedOptions)
+                          .map((item) => item.value)
+                      )
+                    } */}
+                      {/* > */}
+
+                      {/* <Form.Label>Add Locations's</Form.Label>
+
+                    <Form.Control
+                      type="text"
+                      placeholder="Admin 24-08-2022"
+                      onChange={(e) =>
+                        setLocationTypeGroupLocation(e.target.value)
+                      }
+                    />
+                  </Form.Group> */}
+
+                    </Col>
+                    <Col lg={6}>
+                      <Form.Group className="mb-3 zone-type-created" controlId="">
+                        <Form.Label>Grouped Locations</Form.Label>
+                        <div className="grouped-locations-box">
+                          {/* allLocation.results.map */}
+                          {/* {allLocation.results.map((data) => {
+                        return (
+                          <>
+                            <div className="grouped-locations-list">
+                              <h3>{data.name}</h3>
+                              <div className="grouped-address-cite">
+                                <p>Adress name</p>
+                                <span>Suburb City</span>
+                              </div>
+
+                              <a href="#" className="location-list-close-icon">
+                                <img src={LocationClose} alt="" />
+                              </a>
+                            </div>
+
+                            <br />
+                          </>
+                        );
+                      })} */}
+
+                          <div className="grouped-locations-list">
+                            <h3>Location 1</h3>
+                            <div className="grouped-address-cite">
+                              <p>Adress name</p>
+                              <span>Suburb City</span>
+                            </div>
+                            <a href="#" className="location-list-close-icon">
+                              {/* <img src={LocationClose} alt="" /> */}
+                            </a>
+                          </div>
+                          <div className="grouped-locations-list">
+                            <h3>Location 1</h3>
+                            <div className="grouped-address-cite">
+                              <p>Adress name</p>
+                              <span>Suburb City</span>
+                            </div>
+                            <a href="#" className="location-list-close-icon">
+                              {/* <img src={LocationClose} alt="" /> */}
+                            </a>
+                          </div>
+                          <div className="grouped-locations-list">
+                            <h3>Location 1</h3>
+                            <div className="grouped-address-cite">
+                              <p>Adress name</p>
+                              <span>Suburb City</span>
+                            </div>
+                            <a href="#" className="location-list-close-icon">
+                              {/* <img src={LocationClose} alt="" /> */}
+                            </a>
+                          </div>
+                        </div>
+                      </Form.Group>
+
+                    </Col>
+                  </Row>
+                </Form>
+              </Modal.Body>
+              <Modal.Footer>
+                <div className="model-footer-left">
+                  <Button
+                    className="btn-null"
+                    variant=""
+                    onClick={handleLocationGroupModalCloseLG}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+                <div className="model-footer-right">
+
+                  <Button
+                    name="saveAdd"
+                    className="btn-outline"
+                    variant=""
+                  // onClick={(e) => createLocationTypeGroup(e)}
+                  >
+                    Save & Add Another
+                  </Button>
+                  <Button
+                    name="save"
+                    className="btn-fill"
+                    variant=""
+                  // onClick={(e) => createLocationTypeGroup(e)}
+
+                  >
+                    Save
+                  </Button>
+                </div>
+              </Modal.Footer>
+            </Modal>
+          </Col>
+          {/* Add Group Model */}
+
         </Container>
+
       </div>
       <div className="table-models">
         <Modal
