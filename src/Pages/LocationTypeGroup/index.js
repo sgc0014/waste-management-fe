@@ -584,7 +584,8 @@ function LocationTypeGroup(props) {
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={editLocationTypeGroup}
+                      disabled
+                    // onClick={editLocationTypeGroup}
                     >
                       Edit
                     </Button>
@@ -674,14 +675,14 @@ function LocationTypeGroup(props) {
                     <Button
                       variant=""
                       className="btn btn-opacity"
-                      // onClick={handleShow}
+                    // onClick={handleShow}
                     >
                       <img src={addIconColor} alt="" /> Add Location Type
                     </Button>
                     <Button
                       variant=""
                       className="btn btn-opacity"
-                      // onClick={handleShow}
+                    // onClick={handleShow}
                     >
                       <img src={addIconColor} alt="" /> Add Location
                     </Button>

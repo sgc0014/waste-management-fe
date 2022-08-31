@@ -63,10 +63,10 @@ function Location(props) {
   // Group Model
   const handleGroupModalClose = () => setshowGroupModal(false);
 
-  const {allLocation} = useSelector((state)=>state.locationReducer)
-  console.log("allLocation==>",allLocation.results)
+  const { allLocation } = useSelector((state) => state.locationReducer)
+  console.log("allLocation==>", allLocation.results)
   const [showGroupModal, setshowGroupModal] = useState(false);
-  const dispatch=useDispatch()
+  const dispatch = useDispatch()
 
   // End Group Model
 
@@ -75,7 +75,7 @@ function Location(props) {
   const handleDeleteModalCloseLT = () => setshowDeleteModalLT(false);
   const [cancelValue, setCancelValue] = useState('');
   // Location Type Group Model States
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] =useState(false);
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
   const handleLocationGroupModalCloseLG = () =>
     setshowLocationGroupModalLG(false);
 
@@ -234,7 +234,7 @@ function Location(props) {
 
     locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
 
-    
+
     axios
       .post(
         locationTypeGroupUrl,
@@ -549,7 +549,7 @@ function Location(props) {
   const visiblePopup = (val) => {
     setshowPopup(val);
   };
-
+  console.log(" before address-->", addressEdit);
   const autosuggest = (e) => {
     let searchString = e.target.value;
     setAddress(searchString);
@@ -582,6 +582,8 @@ function Location(props) {
         });
     }
   };
+
+  console.log("address-->", Address);
 
   const addMarkerToMap = (lat, lng, title) => {
     setAddress(title);
@@ -939,13 +941,13 @@ function Location(props) {
                       className="btn-fill"
                       variant=""
                       onClick={() => createLocation('save')}
-                      //   (() => { // {() =>
-                      //     clearValue();
-                      //   })()(() => {
-                      //     createLocation("save");
-                      //   })()
-                      // }
-                      // {() => createLocation("save")}
+                    //   (() => { // {() =>
+                    //     clearValue();
+                    //   })()(() => {
+                    //     createLocation("save");
+                    //   })()
+                    // }
+                    // {() => createLocation("save")}
                     >
                       Save Place
                     </Button>
@@ -1118,7 +1120,7 @@ function Location(props) {
                         <div className="map-control">
                           <GoogleCustomMap
                             coords={coords}
-                            address={Address}
+                            address={addressEdit}
                             geofenceRadius={geofenceRadiusEdit}
                           />
                           {/* <LocationHereMap />
@@ -1217,7 +1219,8 @@ function Location(props) {
                         <Button
                           className="btn-fill"
                           variant=""
-                          onClick={editLocation}
+                          disabled
+                        // onClick={editLocation}
                         >
                           Edit
                         </Button>
@@ -1338,7 +1341,7 @@ function Location(props) {
                       onClick={() => cancelButtonLT('addtype')}
                       icon={addIconColor}
                       name="Add Type"
-                      // onClick={setshowDeleteModalLT}
+                    // onClick={setshowDeleteModalLT}
                     />
                     <CustomizedButton
                       variant=""
@@ -1346,7 +1349,7 @@ function Location(props) {
                       onClick={() => handleAddLocation(true)}
                       icon={addIconColor}
                       name="Add Location"
-                      // onClick={setshowDeleteModalLT}
+                    // onClick={setshowDeleteModalLT}
                     />
 
                     {/* <img src={addIconColor} alt="" /> Add Type
@@ -1476,7 +1479,7 @@ function Location(props) {
                                       onClick={() => {
                                         handleLocationEdit(data.id, 'Edit');
                                       }}
-                                      // onClick={() => setshowEditModal(true)}
+                                    // onClick={() => setshowEditModal(true)}
                                     >
                                       Edit
                                     </Dropdown.Item>
@@ -1674,7 +1677,7 @@ function Location(props) {
                 className="btn-fill"
                 variant=""
                 onClick={() => createLocationTypes('save')}
-                // onClick={createLocationTypes}
+              // onClick={createLocationTypes}
               >
                 {/* Same as */}
                 Save Place
@@ -1902,7 +1905,7 @@ function Location(props) {
             <Button
               variant=""
               className="btn-fill"
-              // onClick={deleteLocation}
+            // onClick={deleteLocation}
             >
               Add
             </Button>
