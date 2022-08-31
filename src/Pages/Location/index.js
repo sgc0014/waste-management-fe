@@ -205,6 +205,7 @@ function Location(props) {
   // ======================End Add Location Type Handle====================================
 
   // ===========================Start Location Type Group====================================
+  let tempLocation = [];
   const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocationGroup/`;
   const [locationTypeGroupName, setLocationTypeGroupName] = useState('');
   const [locationTypeGroupDescription, setLocationTypeGroupDescription] =
@@ -224,7 +225,6 @@ function Location(props) {
 
     console.log('createLocationTypeGroup', e.target.name);
 
-    let tempLocation = [];
     locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
     axios
       .post(
@@ -248,9 +248,6 @@ function Location(props) {
           setLocationTypeGroupLocation([]);
           setLocationTypeGroupDescription('');
         }
-        //   setLocationTypeGroupName("")
-        //   setLocationTypeGroupDescription("")
-        // }
       })
       .catch((error) => {
         toast.error('Please Add Correct Value.');
@@ -1755,10 +1752,6 @@ function Location(props) {
                       }
                     />
                   </Form.Group> */}
-
-                  {/* <Form.Text className="text-muted my-2 d-block">
-                    <Nav.Link>+ Create New Type</Nav.Link>
-                  </Form.Text> */}
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3 zone-type-created" controlId="">
