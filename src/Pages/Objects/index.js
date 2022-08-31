@@ -148,7 +148,7 @@ function Objects(props) {
                   <div className="table-top-left">
                     <Form.Group
                       className="search-box"
-                      controlId="formBasicEmail"
+                      controlId=""
                     >
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
