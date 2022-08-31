@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useMemo } from "react";
-import axios from "axios";
+import React, { useEffect, useState, useMemo } from 'react';
+import axios from 'axios';
 import {
   Col,
   Row,
@@ -11,40 +11,40 @@ import {
   Dropdown,
   Pagination,
   Modal,
-} from "react-bootstrap";
-import { IoNotificationsSharp } from "react-icons/io5";
-import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { BiSearch } from "react-icons/bi";
-import { AiOutlineSetting } from "react-icons/ai";
-import { RiDeleteBin6Line } from "react-icons/ri";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import Header from "../../Components/Header";
-import "../../Css/ZoneTypes.css";
-import { DataTable } from "../../Components";
-import "react-toastify/dist/ReactToastify.css";
-import { ToastContainer, toast } from "react-toastify";
+} from 'react-bootstrap';
+import { IoNotificationsSharp } from 'react-icons/io5';
+import { MdOutlineAdd } from 'react-icons/md';
+import { RiBarChartLine } from 'react-icons/ri';
+import FloatingLabel from 'react-bootstrap/FloatingLabel';
+import { BiSearch } from 'react-icons/bi';
+import { AiOutlineSetting } from 'react-icons/ai';
+import { RiDeleteBin6Line } from 'react-icons/ri';
+import addIconColor from '../../assets/images/add-iconColor.svg';
+import Header from '../../Components/Header';
+import '../../Css/ZoneTypes.css';
+import { DataTable } from '../../Components';
+import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer, toast } from 'react-toastify';
 
 // const Zones = (props) => {
 function Zones(props) {
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZoneTypes/`;
   const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZoneType/`;
-  var Token = "";
+  var Token = '';
   const [allZoneTypes, setallZoneTypes] = useState([]);
-  const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
+  const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState('');
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const { show, handleClose, handleShow } = props;
   const [zoneTypes, setZoneTypes] = React.useState(null);
-  const [zoneTypesName, setZoneTypesName] = useState("");
-  const [zoneTypesDescription, setZoneTypesDescription] = useState("");
-  const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
+  const [zoneTypesName, setZoneTypesName] = useState('');
+  const [zoneTypesDescription, setZoneTypesDescription] = useState('');
+  const [locationTypedeleteId, setLocationTypeDeleteId] = useState('');
 
-  const [nameEdit, setNameEdit] = useState("");
-  const [nameDescriptionEdit, setDescriptionEdit] = useState("");
-  const [editId, setEditId] = useState("");
-  const [createdBy, setCreatedBy] = useState("");
+  const [nameEdit, setNameEdit] = useState('');
+  const [nameDescriptionEdit, setDescriptionEdit] = useState('');
+  const [editId, setEditId] = useState('');
+  const [createdBy, setCreatedBy] = useState('');
 
   let PageSize = 10;
 
@@ -52,8 +52,8 @@ function Zones(props) {
   useEffect(() => {
     axios
       .post(baseURL, {
-        email: "admin@gmail.com",
-        password: "admin@123",
+        email: 'admin@gmail.com',
+        password: 'admin@123',
       })
       .then((response) => {
         Token = response.data.token.access;
@@ -63,14 +63,14 @@ function Zones(props) {
         axios
           .get(`${allZoneTypesUrl}`, {
             headers: {
-              Accept: "application/json",
+              Accept: 'application/json',
               Authorization: `Bearer ${Token}`,
             },
           })
           .then((response) => {
-            console.log("Results Zone  Types : ", response.data.results);
+            console.log('Results Zone  Types : ', response.data.results);
             setallZoneTypes([...response.data.results]);
-            console.log("All Lcoation", response.data);
+            console.log('All Lcoation', response.data);
           });
         // getLocation();
       });
@@ -84,7 +84,7 @@ function Zones(props) {
 
   let config = {
     headers: {
-      Accept: "application/json",
+      Accept: 'application/json',
       Authorization: `Bearer ${getAccessTokenZoneTypes}`,
     },
   };
@@ -101,7 +101,7 @@ function Zones(props) {
 
   function createZoneTypes() {
     console.log(
-      "Response From Creaate Zone : ",
+      'Response From Creaate Zone : ',
       zoneTypesName,
       zoneTypesDescription
     );
@@ -112,15 +112,15 @@ function Zones(props) {
     axios
       .post(baseZoneTypesurl, usersData, config)
       .then((response) => {
-        console.log("Response : ", response.data);
+        console.log('Response : ', response.data);
         // notifySuccess();
-        toast.success("Zone Type Successfully Added.");
+        toast.success('Zone Type Successfully Added.');
         handleClose();
         setZoneTypes([response.data]);
         // setallZoneTypes(response);
       })
       .catch((error) => {
-        toast.error("Enter Correct Value.");
+        toast.error('Enter Correct Value.');
         // notifyError();
       });
   }
@@ -134,13 +134,13 @@ function Zones(props) {
   function handleLocationTypeDelete(deleteId) {
     // setshowDeleteModal(true);
     setLocationTypeDeleteId(deleteId);
-    console.log("Delete Id : ", deleteId);
+    console.log('Delete Id : ', deleteId);
     setshowDeleteModal(true);
     // showDeleteModal();
   }
 
   function deleteLocationType() {
-    console.log("Delete Button Activated : ");
+    console.log('Delete Button Activated : ');
     axios
       .delete(
         `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${locationTypedeleteId}`,
@@ -155,7 +155,7 @@ function Zones(props) {
       .then((response) => {
         // setLocationType(response.data);
         setZoneTypes(response.data);
-        toast.error("Location Type Deleted Successfully.");
+        toast.error('Location Type Deleted Successfully.');
         handleDeleteModalClose();
       });
   }
@@ -167,19 +167,19 @@ function Zones(props) {
   const [editAction, seteditAction] = useState(false);
 
   function handleLocationEdit(id, name) {
-    setNameEdit("");
-    setDescriptionEdit("");
+    setNameEdit('');
+    setDescriptionEdit('');
     seteditAction(false);
     setviewAction(false);
     // setshowEditModal(true);
 
-    console.log("Handle Location Edit : ", id);
-    if (name === "Edit") {
+    console.log('Handle Location Edit : ', id);
+    if (name === 'Edit') {
       seteditAction(true);
-      console.log("You Are Clicked Edit Button  : ", name);
+      console.log('You Are Clicked Edit Button  : ', name);
     } else {
       setviewAction(true);
-      console.log("You Are Clicked View Button Button  : ", name);
+      console.log('You Are Clicked View Button Button  : ', name);
     }
     handleShow();
     // getLocationType();
@@ -193,8 +193,8 @@ function Zones(props) {
       )
       .then((response) => {
         // setPost(response.data);
-        console.log("Access Zone Types Data : ", response.data.name);
-        console.log("Access Zone Types Data : ", response.data.description);
+        console.log('Access Zone Types Data : ', response.data.name);
+        console.log('Access Zone Types Data : ', response.data.description);
         // console.log("Data  : ", response.data.geofence_radius);
         setNameEdit(response.data.name);
 
@@ -204,7 +204,7 @@ function Zones(props) {
   }
 
   function editLocation() {
-    console.log("Edit Access ID : ", editId);
+    console.log('Edit Access ID : ', editId);
 
     axios
       .put(
@@ -219,8 +219,8 @@ function Zones(props) {
         // setPost(response.data);
         // setName();
         setZoneTypes([response.data]);
-        toast.success("Location Updated Sucessfully.");
-        console.log("Edit Data Put Requests : ", response.data);
+        toast.success('Location Updated Sucessfully.');
+        console.log('Edit Data Put Requests : ', response.data);
         handleClose();
       });
   }
@@ -271,8 +271,8 @@ function Zones(props) {
                                   controlId=""
                                 >
                                   <Form.Label>
-                                    Zone Type Name{" "}
-                                    <span className="require-star">*</span>{" "}
+                                    Zone Type Name{' '}
+                                    <span className="require-star">*</span>{' '}
                                   </Form.Label>
                                   <Form.Control
                                     type="name"
@@ -287,14 +287,14 @@ function Zones(props) {
                               <Col lg={12}>
                                 <Form.Group className="mb-3" controlId="">
                                   <Form.Label>
-                                    Description{" "}
-                                    <span className="require-star">*</span>{" "}
+                                    Description{' '}
+                                    <span className="require-star">*</span>{' '}
                                   </Form.Label>
                                   <FloatingLabel controlId="floatingTextarea2">
                                     <Form.Control
                                       as="textarea"
                                       placeholder="Short Description Here (50 words)"
-                                      style={{ height: "100px" }}
+                                      style={{ height: '100px' }}
                                       onChange={(e) =>
                                         setZoneTypesDescription(e.target.value)
                                       }
@@ -338,7 +338,7 @@ function Zones(props) {
                     <thead>
                       <tr>
                         <th>
-                          {" "}
+                          {' '}
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
@@ -376,7 +376,7 @@ function Zones(props) {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        handleLocationEdit(data.id, "View");
+                                        handleLocationEdit(data.id, 'View');
                                       }}
                                     >
                                       View
@@ -385,7 +385,7 @@ function Zones(props) {
                                       href="#"
                                       // onClick={handleShow}
                                       onClick={() => {
-                                        handleLocationEdit(data.id, "Edit");
+                                        handleLocationEdit(data.id, 'Edit');
                                       }}
                                     >
                                       Edit
@@ -422,10 +422,10 @@ function Zones(props) {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Zone Type Name{" "}
+                                                  Zone Type Name{' '}
                                                   <span className="require-star">
                                                     *
-                                                  </span>{" "}
+                                                  </span>{' '}
                                                 </Form.Label>
                                                 <Form.Control
                                                   type="name"
@@ -445,16 +445,16 @@ function Zones(props) {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Description{" "}
+                                                  Description{' '}
                                                   <span className="require-star">
                                                     *
-                                                  </span>{" "}
+                                                  </span>{' '}
                                                 </Form.Label>
                                                 <FloatingLabel controlId="floatingTextarea2">
                                                   <Form.Control
                                                     as="textarea"
                                                     placeholder="Short Description Here (50 words)"
-                                                    style={{ height: "100px" }}
+                                                    style={{ height: '100px' }}
                                                     // defaultValue={
                                                     //   nameDescriptionEdit
                                                     // }

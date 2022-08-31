@@ -39,6 +39,7 @@ import http from '../../http-common';
 import CustomPagination from '../../CustomPagination';
 import { Multiselect } from 'multiselect-react-dropdown';
 import { useDispatch, useSelector } from 'react-redux';
+import LocationClose from '../../assets/images/close.svg';
 import { getLocationDetail } from '../../Redux/Action/locationAction.js';
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
@@ -1724,6 +1725,7 @@ function Location(props) {
                     'setLocationTypeGroupLocation',
                     locationTypeGroupLocation
                   )}
+                  <Form.Label>Add Location(s)</Form.Label>
                   <Multiselect
                     options={location}
                     displayValue="name"
@@ -1757,6 +1759,53 @@ function Location(props) {
                   {/* <Form.Text className="text-muted my-2 d-block">
                     <Nav.Link>+ Create New Type</Nav.Link>
                   </Form.Text> */}
+                </Col>
+                <Col lg={6}>
+                  <Form.Group className="mb-3 zone-type-created" controlId="">
+                    <Form.Label>Grouped Locations</Form.Label>
+                    <div className="grouped-locations-box">
+                      <div className="grouped-locations-list">
+                        <h3>Location 1</h3>
+                        <div className="grouped-address-cite">
+                          <p>Adress name</p>
+                          <span>Suburb City</span>
+                        </div>
+                        <a href="#" className="location-list-close-icon">
+                          <img src={LocationClose} alt="" />
+                        </a>
+                      </div>
+                      <div className="grouped-locations-list">
+                        <h3>Location 1</h3>
+                        <div className="grouped-address-cite">
+                          <p>Adress name</p>
+                          <span>Suburb City</span>
+                        </div>
+                        <a href="#" className="location-list-close-icon">
+                          <img src={LocationClose} alt="" />
+                        </a>
+                      </div>
+                      <div className="grouped-locations-list">
+                        <h3>Location 1</h3>
+                        <div className="grouped-address-cite">
+                          <p>Adress name</p>
+                          <span>Suburb City</span>
+                        </div>
+                        <a href="#" className="location-list-close-icon">
+                          <img src={LocationClose} alt="" />
+                        </a>
+                      </div>
+                      <div className="grouped-locations-list">
+                        <h3>Location 1</h3>
+                        <div className="grouped-address-cite">
+                          <p>Adress name</p>
+                          <span>Suburb City</span>
+                        </div>
+                        <a href="#" className="location-list-close-icon">
+                          <img src={LocationClose} alt="" />
+                        </a>
+                      </div>
+                    </div>
+                  </Form.Group>
                 </Col>
               </Row>
             </Form>
@@ -1804,7 +1853,7 @@ function Location(props) {
             <Modal.Title>Add To Group</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-          Location Groups
+            Location Groups
             <Select options={groups} />
           </Modal.Body>
           <Modal.Footer>

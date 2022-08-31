@@ -29,7 +29,8 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import CustomPagination from '../../CustomPagination';
 import { CustomizedButton } from '../../Components';
-
+// import { getLocationTypeDetail } from '../../Redux/Action/locationTypeAction.js';
+// import { useDispatch, useSelector } from 'react-redux';
 // import Snackbar from "@material-ui/core/Snackbar";
 // import "../../Css/LocationTable.css";
 import '../../Css/LocationTypes.css';
@@ -43,6 +44,7 @@ function LocationTypes(props) {
   const baseLocationTypeurl = `http://132.145.149.69:8000/api/location/addLocationType/`;
   // const baseURL = "http://132.145.149.69:8000/api/location/addLocationType/";
   const allLocationTypesUrl = `http://132.145.149.69:8000/api/location/allLocationTypes/`;
+
   // End All Urls
   let PageSize = 10;
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
@@ -61,25 +63,10 @@ function LocationTypes(props) {
   const [locationType, setLocationType] = React.useState(null);
   const [locationTypeEditId, setLocationTypeEditId] = useState('');
 
-  // const [descriptionLocationTypeEdit, setdescriptionLoationTypeEdit] =
-  //   useState("");
-  // const [nameLocationTypeEdit, setnameLocationTypeEdit] = useState("");
-  // const [locationTypeAttributeEdit, setlocationTypeAttributeEdit] =
-  //   useState("");
-
   const visiblePopup = (val) => {
     setshowPopup(val);
   };
 
-  function notifyError() {
-    console.log('Hello');
-    // toast.error("Wow so easy!");
-  }
-
-  function notifySuccess() {
-    console.log('Hello');
-    // toast.success("Location Type Added Sucessfully.");
-  }
   var Token = '';
   const [openAlert, setOpenAlert] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -98,23 +85,10 @@ function LocationTypes(props) {
     useState('');
   const [locationTypedeleteId, setLocationTypeDeleteId] = useState('');
   // End Edit Location Type Edit
+  // const { allLocationTypedata } = useSelector((state) => state.locationReducer);
+  // console.log('allLocationTypedata==>', allLocationTypedata.results);
+  // const dispatch = useDispatch();
 
-  // var session_url = "http://132.145.149.69:8000/api/user/login/";
-  // var uname = "admin@gmail.com";
-  // var pass = "admin@123";
-  // axios
-  //   .post(session_url, {
-  //     email: uname,
-  //     password: pass,
-  //   })
-  //   .then(function (response) {
-  //     console.log("Authenticated");
-
-  //     console.log("Token : ", response.data);
-  //   })
-  //   .catch(function (error) {
-  //     console.log("Error on Authentication");
-  //   });
   function getLocationType() {
     axios
       .get(`${allLocationTypesUrl}`, {
@@ -141,6 +115,7 @@ function LocationTypes(props) {
         setAccessToken(Token);
         console.log('Token --> ', Token);
         getLocationType();
+        // dispatch(getLocationTypeDetail());
         // getLocation();
       });
   }, [locationType]);
@@ -264,7 +239,6 @@ function LocationTypes(props) {
       })
       .catch((error) => {
         toast.error('Please Enter Correct Value.');
-        // notifyError();
       });
   }
   // End Edit Location function
