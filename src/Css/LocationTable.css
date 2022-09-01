@@ -20,13 +20,7 @@
 }
 
 
-.search-box input {
-    background-color: #f1f8fb;
-    border: none;
-    padding: 11px 11px 11px 25px;
-    font-size: 14px;
 
-}
 
 .table-top-right {
     display: flex;
@@ -86,7 +80,7 @@
 }
 
 .dashboard-table .table thead tr th:nth-child(6) {
-    width: 15%;
+    width: 20%;
 }
 
 .dashboard-table .table thead tr th:nth-child(7) {
@@ -94,7 +88,7 @@
 }
 
 .dashboard-table .table thead tr th:nth-child(8) {
-    width: 15%;
+    width: 10%;
 }
 
 .dashboard-table .table thead tr {
