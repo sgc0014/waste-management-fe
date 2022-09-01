@@ -4,7 +4,7 @@ import { Button } from 'react-bootstrap';
 const CustomizedButton = (props) => {
   return (
     <>
-      <Button variant="" className="btn btn-opacity" onClick={props.onClick}>
+      <Button variant="" className={props.className ? props.className : "btn btn-opacity"} onClick={props.onClick}>
         <img src={props.icon} alt="" /> {props.name}
       </Button>
     </>
