@@ -68,6 +68,8 @@ import LocationTypes from '../../Pages/LocationTypes';
 import LocationTypeGroup from '../../Pages/LocationTypeGroup';
 import ZoneTypes from '../../Pages/ZoneTypes';
 import Objects from '../../Pages/Objects';
+import Users from '../../Pages/Users';
+import Roles from '../../Pages/Roles';
 
 const SideBar = () => {
   const history = useHistory();
@@ -111,7 +113,7 @@ const SideBar = () => {
                 </Navbar>
               </div>
 
-              {path !== '/contracts' && path !== '/' && path !== '/register' ? (
+              {path !== '/contracts' && path !== '/' && path !== '/register' && path !== '/users' && path !== '/roles' ? (
                 <div className="sidebar-view">
                   <div className="sidebar-view-page-title">
                     <h6>Configuration</h6>
@@ -291,7 +293,186 @@ const SideBar = () => {
                   </div>
                 </div>
               ) : (
-                ''
+                path==='/users' || path==='/roles' ? (<>
+                  <div className="sidebar-view">
+                  <div className="sidebar-view-page-title">
+                    <h6>Users Management</h6>
+                  </div>
+                  <div className="sidebar-view-sub-menu">
+                    <p>Fleet & Customers Management </p>
+                    <div className="subMenu-List">
+                      <Accordion defaultActiveKey="0">
+                        <Accordion.Item eventKey="0">
+                          <Accordion.Header>
+                            {/* <MdLocationOn /> */}
+                            <img src={listicon5} alt="" />
+                            <Nav.Link
+                              className={
+                                path === '/location' ||
+                                path === '/zones' ||
+                                path === '/zones/add'
+                                  ? 'active'
+                                  : ''
+                              }
+                            >
+                              Places
+                            </Nav.Link>
+                          </Accordion.Header>
+                          <Accordion.Body>
+                            <Nav className="">
+                              <Nav.Link
+                                onClick={() => history.push('/location')}
+                                className={path === '/location' ? 'active' : ''}
+                              >
+                                Location
+                              </Nav.Link>
+
+                              <Nav.Link
+                                onClick={() => history.push('/locationtypes')}
+                                className={
+                                  path === '/locationtypes' ? 'active' : ''
+                                }
+                              >
+                                Location Types
+                              </Nav.Link>
+
+                              <Nav.Link
+                                onClick={() =>
+                                  history.push('/locationtypegroup')
+                                }
+                                className={
+                                  path === '/locationtypegroup' ? 'active' : ''
+                                }
+                              >
+                                Location Groups
+                              </Nav.Link>
+
+                              <Nav.Link
+                                onClick={() => history.push('/zones/add')}
+                                className={
+                                  path === '/zones/add' || path === '/zones/add'
+                                    ? 'active'
+                                    : ''
+                                }
+                              >
+                                Zones{' '}
+                              </Nav.Link>
+
+                              <Nav.Link
+                                onClick={() => history.push('/zonetypes')}
+                                className={
+                                  path === '/zonetypes' ? 'active' : ''
+                                }
+                              >
+                                Zone Types
+                              </Nav.Link>
+                            </Nav>
+                          </Accordion.Body>
+                        </Accordion.Item>
+                        <Accordion.Item eventKey="1">
+                          <Accordion.Header>
+                            {/* <TiGroup /> */}
+                            <img src={listicon6} alt="" />
+                            <Nav.Link>Customers</Nav.Link>
+                          </Accordion.Header>
+                          <Accordion.Body>
+                            <Nav className="">
+                              <Nav.Link
+                                onClick={() => history.push('/customers')}
+                                className={
+                                  path === '/customers' ? 'active' : ''
+                                }
+                              >
+                                Customers
+                              </Nav.Link>
+                            </Nav>
+                            <Nav className="">
+                              <Nav.Link
+                                onClick={() => history.push('/customertypes')}
+                                className={
+                                  path === '/customertypes' ? 'active' : ''
+                                }
+                              >
+                                Customers Type
+                              </Nav.Link>
+                            </Nav>
+                          </Accordion.Body>
+                        </Accordion.Item>
+                        <Accordion.Item eventKey="2">
+                          <Accordion.Header>
+                            <img src={listicon7} alt="" />
+                            Fleet
+                          </Accordion.Header>
+                          <Accordion.Body>
+                            <Nav className="">
+                              <Nav.Link
+                                onClick={() => history.push('/vehicles')}
+                              >
+                                Vehicles
+                              </Nav.Link>
+                              <Nav.Link
+                                onClick={() => history.push('/drivers')}
+                              >
+                                Drivers
+                              </Nav.Link>
+                            </Nav>
+                          </Accordion.Body>
+                        </Accordion.Item>
+                      </Accordion>
+                    </div>
+
+                    <p>Objects & Fields Properties</p>
+                    <div className="subMenu-List">
+                      <Accordion>
+                        <Accordion.Item eventKey="3">
+                          <Accordion.Header
+                            onClick={() => history.push('/objects')}
+                          >
+                            <img src={listicon8} alt="" /> Objects
+                          </Accordion.Header>
+                        </Accordion.Item>
+
+                        <Accordion.Item eventKey="5">
+                          <Accordion.Header
+                            onClick={() => history.push('/cities')}
+                          >
+                            <img src={listicon9} alt="" />
+                            <Nav.Link>Cities</Nav.Link>
+                          </Accordion.Header>
+                        </Accordion.Item>
+                      </Accordion>
+                    </div>
+                  </div>
+
+                  <div className="account-box">
+                    <div className="user-image">
+                      <img src={userImage} alt="" />
+                    </div>
+                    <div className="user-account">
+                      <img src={userIcon} alt="" />
+                      <h6>Supervisor Account</h6>
+                      <img src={chevronRight} alt="" />
+                    </div>
+                    <div className="back-arrow">
+                      <img src={backArrow} alt="" />
+                    </div>
+                  </div>
+
+                  <div className="account-box">
+                    <div className="user-image">
+                      <img src={userImage} alt="" />
+                    </div>
+                    <div className="user-account">
+                      <img src={userIcon} alt="" />
+                      <h6>Supervisor Account</h6>
+                      <img src={chevronRight} alt="" />
+                    </div>
+                    <div className="back-arrow">
+                      <img src={backArrow} alt="" />
+                    </div>
+                  </div>
+                </div>
+                </>)  : ''
               )}
             </div>
             {path === '/location' && (
@@ -454,6 +635,22 @@ const SideBar = () => {
 
             {path === '/' && (
               <Login
+                show={show}
+                handleClose={handleClose}
+                handleShow={handleShow}
+              />
+            )}
+
+            {path === '/users' && (
+              <Users
+                show={show}
+                handleClose={handleClose}
+                handleShow={handleShow}
+              />
+            )}
+
+            {path === '/roles' && (
+              <Roles
                 show={show}
                 handleClose={handleClose}
                 handleShow={handleShow}

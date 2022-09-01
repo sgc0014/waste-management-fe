@@ -542,7 +542,9 @@ function LocationTypeGroup(props) {
                                 <img src={LocationClose} alt="" />
                               </a>
                             </div>
+
                           </div>
+                        
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -783,8 +785,7 @@ function LocationTypeGroup(props) {
                             <Col lg={6}>
                               <Form.Group
                                 className="mb-3 zone-type-created"
-                                controlId=""
-                              >
+                                controlId="" >
                                 <Form.Label>Grouped Locations</Form.Label>
                                 <div className="grouped-locations-box">
                                   <div className="grouped-locations-list">
@@ -839,7 +840,9 @@ function LocationTypeGroup(props) {
                                       <img src={LocationClose} alt="" />
                                     </a>
                                   </div>
+
                                 </div>
+
                               </Form.Group>
                             </Col>
                           </Row>
