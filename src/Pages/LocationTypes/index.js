@@ -30,37 +30,32 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import CustomPagination from '../../CustomPagination';
 import { CustomizedButton } from '../../Components';
+import { getLocationDetail } from '../../Redux/Action/locationAction.js';
 // import { getLocationTypeDetail } from '../../Redux/Action/locationTypeAction.js';
-// import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 // import Snackbar from "@material-ui/core/Snackbar";
 // import "../../Css/LocationTable.css";
 import '../../Css/LocationTypes.css';
-import { useSelector } from 'react-redux';
+
+var Token = '';
+let tempLocation = [];  
+let PageSize = 10;
 
 function LocationTypes(props) {
   // All Urls
 
   const { allLocation } = useSelector((state) => state.locationReducer)
-  console.log("allLocation==>", allLocation.results)
-
+  const dispatch = useDispatch();
   let SERVER_URL = 'http://132.145.149.69:8000';
-  console.log(process.env);
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const baseLocationTypeurl = `http://132.145.149.69:8000/api/location/addLocationType/`;
   // const baseURL = "http://132.145.149.69:8000/api/location/addLocationType/";
   const allLocationTypesUrl = `http://132.145.149.69:8000/api/location/allLocationTypes/`;
-
-  // End All Urls
-  let PageSize = 10;
-
   const [location, setLocation] = useState(null);
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const [locationTypeGroupDescription, setLocationTypeGroupDescription] = useState('');
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] = useState('');
-  const handleLocationGroupModalCloseLG = () =>
-    setshowLocationGroupModalLG(false);
-
   const { show, handleClose, handleShow } = props;
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
@@ -69,27 +64,31 @@ function LocationTypes(props) {
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [LocationTy, setLcoationTy] = React.useState(null);
   const [getAccessToken, setAccessToken] = React.useState('');
-
+  
   const [descriptionLocationType, setdescriptionLoationType] = useState('');
   const [nameLocationType, setnameLocationType] = useState('');
   const [locationTypeAttribute, setlocationTypeAttribute] = useState('');
-  const [locationType, setLocationType] = React.useState(null);
+  const [locationType, setLocationType] = React.useState("");
   const [locationTypeEditId, setLocationTypeEditId] = useState('');
-
-  const visiblePopup = (val) => {
-    setshowPopup(val);
-  };
-
-  var Token = '';
+  const [Name, setName] = useState('');
+  const [Address, setAddress] = useState(''); 
+  const [Description, setDescription] = useState('');
+  const [geofenceRadius, setgeofenceRadius] = useState(500);
   const [openAlert, setOpenAlert] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [allLocationType, setallLocationType] = useState([]);
   const [errors, setErrors] = useState({});
+  
+  const visiblePopup = (val) => {
+    setshowPopup(val);
+  };
+  
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
-
+  const handleLocationGroupModalCloseLG = () => setshowLocationGroupModalLG(false);
+  
   // Start Edit Location Type Edit
   const [descriptionLocationTypeEdit, setdescriptionLoationTypeEdit] =
     useState('');
@@ -97,10 +96,9 @@ function LocationTypes(props) {
   const [locationTypeAttributeEdit, setlocationTypeAttributeEdit] =
     useState('');
   const [locationTypedeleteId, setLocationTypeDeleteId] = useState('');
+  const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocationGroup/`;
+  const [locationTypeGroupName, setLocationTypeGroupName] = useState('');
   // End Edit Location Type Edit
-  // const { allLocationTypedata } = useSelector((state) => state.locationReducer);
-  // console.log('allLocationTypedata==>', allLocationTypedata.results);
-  // const dispatch = useDispatch();
 
   function getLocationType() {
     axios
@@ -117,15 +115,54 @@ function LocationTypes(props) {
         return response;
       });
   }
+
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
     let temp = [];
-    allLocation.results.map((data) => {
+    allLocation?.results?.map((data) => {
       temp.push({ id: data.id, name: data.name });
     });
+    console.log("check temp val ==>", temp);
     setLocation(temp);
-
   }
+
+  function createLocationTypeGroup(e) {
+    if (locationTypeGroupName === '') {
+      toast.error('Please Enter Name');
+    }
+    if (locationTypeGroupDescription === '') {
+      toast.error('Please Enter Description.');
+    }
+    if (tempLocation === []) {
+      toast.error('Please Select Lcoation.');
+    }
+    
+    locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
+    axios
+      .post(
+        locationTypeGroupUrl,
+        {
+          name: locationTypeGroupName,
+          description: locationTypeGroupDescription,
+          location: tempLocation,
+        },
+        config
+      )
+      .then((response) => {
+        toast.success('Location Group Added Sucessfully.');
+        if (e.target.name === 'save') {
+          handleLocationGroupModalCloseLG();
+        } else {
+          setLocationTypeGroupName('');
+          setLocationTypeGroupLocation([]);
+          setLocationTypeGroupDescription('');
+        }
+      })
+      .catch((error) => {
+        toast.error('Please Add Correct Value.');
+      });
+  }
+
   useEffect(() => {
     axios
       .post(baseURL, {
@@ -135,8 +172,8 @@ function LocationTypes(props) {
       .then((response) => {
         Token = response.data.token.access;
         setAccessToken(Token);
-        console.log('Token --> ', Token);
         getLocationType();
+        dispatch(getLocationDetail());
         // dispatch(getLocationTypeDetail());
         // getLocation();
       });
@@ -150,7 +187,6 @@ function LocationTypes(props) {
   };
 
   // Get All Location Types API
-
   const usersData = {
     name: nameLocationType,
     attribute: locationTypeAttribute,
@@ -262,6 +298,16 @@ function LocationTypes(props) {
       .catch((error) => {
         toast.error('Please Enter Correct Value.');
       });
+  }
+
+  function handleAddLocation() {
+    setName('');
+    setAddress('');
+    setLocationType('');
+    setDescription('');
+    setgeofenceRadius(500);
+    getLocationType();
+    handleShow();
   }
   // End Edit Location function
 
@@ -701,26 +747,19 @@ function LocationTypes(props) {
                       icon={addIconColor}
                       name="Add Group Type"
                     />
-                    {/* <CustomizedButton
-                      variant=""
-                      className="btn btn-fill"
+
+                    <CustomizedButton
                       onClick={() => handleAddLocation(true)}
                       icon={addIconColor}
                       name="Add Location"
-                      // onClick={setshowDeleteModalLT}
-                    /> */}
+                    />
 
-                    <Button variant="" className="btn btn-opacity">
-                      <img src={addIconColor} alt="" /> Add Location
-                    </Button>
-
-                    <Button
-                      variant=""
-                      className="btn btn-fill"
+                    <CustomizedButton
                       onClick={handleShow}
-                    >
-                      <img src={addIconColor} alt="" /> Add Location Type
-                    </Button>
+                      icon={addIconColor}
+                      name="Add Location Type"
+                      className="btn btn-fill"
+                    />
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
@@ -805,7 +844,7 @@ function LocationTypes(props) {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={CurrentPageLocationTypes}
-                        totalCount={allLocationType.length}
+                        totalCount={allLocationType?.length}
                         pageSize={PageSize}
                         onPageChange={(page) => CurrentPageLocationTypes(page)}
                       />
@@ -892,9 +931,9 @@ function LocationTypes(props) {
                         </Form.Label>
                         <Form.Control
                           type="name"
-                          // value={locationTypeGroupName}
+                          value={locationTypeGroupName}
                           placeholder="Name Here"
-                        // onChange={(e) => setLocationTypeGroupName(e.target.value)}
+                          onChange={(e) => setLocationTypeGroupName(e.target.value)}
                         />
                       </Form.Group>
                     </Col>
@@ -909,9 +948,7 @@ function LocationTypes(props) {
                             as="textarea"
                             placeholder="Short Description Here (50 words)"
                             value={locationTypeGroupDescription}
-
                             style={{ height: '100px' }}
-
                             onChange={(e) =>
                               setLocationTypeGroupDescription(e.target.value)
                             }
@@ -920,21 +957,7 @@ function LocationTypes(props) {
                       </Form.Group>
                     </Col>
                     <Col lg={6}>
-                      {/* <Form.Group as={Col} controlId="my_multiselect_field">
-                    <Form.Label>My multiselect</Form.Label>
-
-                    <Form.Select aria-label="Default select example">
-                      <option value="field1">Field 1</option>
-                      <option value="field2">Field 2</option>
-                      <option value="field3">Field 3</option>
-                    </Form.Select>
-                  </Form.Group> */}
-
-                      {console.log(
-                        'setLocationTypeGroupLocation',
-                        // locationTypeGroupLocation
-                      )}
-                      <Form.Label>Add Location(s)</Form.Label>
+                      <Form.Label>Add Location(s) test</Form.Label>
                       <Multiselect
                         options={location}
                         displayValue="name"
@@ -942,58 +965,11 @@ function LocationTypes(props) {
                         onSelect={(data) => setLocationTypeGroupLocation(data)}
                         onRemove={(data) => setLocationTypeGroupLocation(data)}
                       />
-
-
-                      {/* <Form.Group
-                    className="mb-3 zone-type-created"
-                    controlId=""
-                    value={location}
-                    onChange={(e) =>
-                      setLocation(
-                        [].slice
-                          .call(e.target.selectedOptions)
-                          .map((item) => item.value)
-                      )
-                    } */}
-                      {/* > */}
-
-                      {/* <Form.Label>Add Locations's</Form.Label>
-
-                    <Form.Control
-                      type="text"
-                      placeholder="Admin 24-08-2022"
-                      onChange={(e) =>
-                        setLocationTypeGroupLocation(e.target.value)
-                      }
-                    />
-                  </Form.Group> */}
-
                     </Col>
                     <Col lg={6}>
                       <Form.Group className="mb-3 zone-type-created" controlId="">
                         <Form.Label>Grouped Locations</Form.Label>
                         <div className="grouped-locations-box">
-                          {/* allLocation.results.map */}
-                          {/* {allLocation.results.map((data) => {
-                        return (
-                          <>
-                            <div className="grouped-locations-list">
-                              <h3>{data.name}</h3>
-                              <div className="grouped-address-cite">
-                                <p>Adress name</p>
-                                <span>Suburb City</span>
-                              </div>
-
-                              <a href="#" className="location-list-close-icon">
-                                <img src={LocationClose} alt="" />
-                              </a>
-                            </div>
-
-                            <br />
-                          </>
-                        );
-                      })} */}
-
                           <div className="grouped-locations-list">
                             <h3>Location 1</h3>
                             <div className="grouped-address-cite">
@@ -1047,7 +1023,7 @@ function LocationTypes(props) {
                     name="saveAdd"
                     className="btn-outline"
                     variant=""
-                  // onClick={(e) => createLocationTypeGroup(e)}
+                    onClick={(e) => createLocationTypeGroup(e)}
                   >
                     Save & Add Another
                   </Button>
@@ -1055,7 +1031,7 @@ function LocationTypes(props) {
                     name="save"
                     className="btn-fill"
                     variant=""
-                  // onClick={(e) => createLocationTypeGroup(e)}
+                    onClick={(e) => createLocationTypeGroup(e)}
 
                   >
                     Save
