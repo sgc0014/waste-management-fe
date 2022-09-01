@@ -17,11 +17,15 @@ import LocationTypes from "../Pages/LocationTypes";
 import LocationTypeGroup from "../Pages/LocationTypeGroup";
 import ZoneTypes from "../Pages/ZoneTypes";
 import Objects from "../Pages/Objects";
+import Users from "../Pages/Users";
+import Roles from "../Pages/Roles";
 
 export default function Routes() {
   return (
     <div className="App">
       <Switch>
+        <Route path="/users" component={Users} />
+        <Route path="/roles" component={Roles} />
         <Route path="/location" component={Location} />
         <Route path="/locationtypes" component={LocationTypes} />
         <Route path="/locationtypegroup" component={LocationTypeGroup} />

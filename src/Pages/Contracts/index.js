@@ -649,7 +649,7 @@ function Contracts(props) {
                                   <MdOutlineAdd /> Add Type
                                 </Button>
                                 <Button variant="" className="btn btn-fill">
-                                  <MdOutlineAdd /> Add Location
+                                  <MdOutlineAdd /> Add Location 
                                 </Button>
                               </div>
                             </div>

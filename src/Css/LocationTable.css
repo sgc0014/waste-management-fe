@@ -201,7 +201,7 @@ ul.pagination li a {
     font-weight: 400;
     font-size: 12px;
     line-height: 21px;
-    color: #688CE8;
+    color: #3292EB;
 }
 
 .location-sub-text {
@@ -323,9 +323,13 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
 .delete {
     background: #F1416C;
     border-radius: 6.175px;
-    padding: 11px 22px;
     color: #fff;
     border: none;
+    padding: 11px 17px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
 }
 .delete:hover{
     background: #F1416C;
@@ -432,7 +436,10 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     left: 88%;
     background-color: #f5f8fa;
     border: none;
+}
 
+button.locationicon img {
+    width: 28px;
 }
 
 .locationicon:hover {
