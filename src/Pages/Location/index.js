@@ -493,8 +493,11 @@ function Location(props) {
         //   ...coords,
         //   ...updatedValue,
         // }));
-        console.log('Edit Data GetName  : ', response.data.name);
-        console.log('Edit Data Get Requests : ', response.data);
+        addMarkerToMap(
+          response.data.latitude,
+          response.data.longitude,
+          `${response.data.address}`
+        )
         // handleEditModalClose();
       });
   }
@@ -549,7 +552,7 @@ function Location(props) {
   const visiblePopup = (val) => {
     setshowPopup(val);
   };
-  console.log(" before address-->", addressEdit);
+  
   const autosuggest = (e) => {
     let searchString = e.target.value;
     setAddress(searchString);
@@ -612,6 +615,7 @@ function Location(props) {
   // End Edit Data Model Location
 
   const getLocation = () => {
+
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(showPosition);
     } else {
@@ -625,6 +629,7 @@ function Location(props) {
     //   lat: latitudeEdit,
     //   lng: longtitudeEdit,
     // };
+    console.log("check lat lng ==> ", position.coords.latitude, position.coords.longitude);
     const coordsdata1 = {
       lat: position.coords.latitude,
       lng: position.coords.longitude,
@@ -958,16 +963,15 @@ function Location(props) {
                 onHide={handleEditModalClose}
               >
                 <Modal.Header closeButton>
-                  {/* <Modal.Title>Edit Location 01</Modal.Title> */}
                   {editAction && (
                     <>
-                      <Modal.Title>Edit Location 01</Modal.Title>
+                      <Modal.Title>Edit {nameEdit}</Modal.Title>
                     </>
                     //
                   )}
                   {viewAction && (
                     <>
-                      <Modal.Title>View Location 01</Modal.Title>
+                      <Modal.Title>View {nameEdit}</Modal.Title>
                       <Button
                         variant=""
                         className="btn-add-group"
