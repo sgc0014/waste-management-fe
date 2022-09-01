@@ -639,13 +639,9 @@ function Location(props) {
     }));
   };
 
-  function navClick() {
-    alert('Clicked ');
-  }
-
-  // useEffect(() => {
-  //   getLocation();
-  // }, []);
+  useEffect(() => {
+    getLocation();
+  }, []);
 
   // function updateLocation({ coords }) {
   //   setFilterState({
@@ -875,8 +871,8 @@ function Location(props) {
                       </Col> */}
                       <Col lg={6} className="my-3">
                         <Form.Label>
-                          Geofence radius{' '}
-                          <span className="require-star">*</span>{' '}
+                          Geofence radius
+                          <span className="require-star">*</span>
                         </Form.Label>
                         <Form.Select
                           // defaultValue={geofenceRadius}
@@ -900,6 +896,7 @@ function Location(props) {
                       <Col lg={12}>
                         {/* Here  Map Component */}
                         <div className="map-control">
+                          {console.log("get coords ==> ", coords, Address, geofenceRadius)}
                           <GoogleCustomMap
                             coords={coords}
                             address={Address}
@@ -1629,7 +1626,7 @@ function Location(props) {
                     <Form.Select
                       aria-label="Default select example"
                       onChange={(e) => setlocationTypeAttribute(e.target.value)}
-                      value={descriptionLocationType}
+                      value={locationTypeAttribute}
                     >
                       <option>Select Attribute </option>
                       <option value="STARTING POINT">STARTING POINT</option>
