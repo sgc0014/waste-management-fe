@@ -63,8 +63,8 @@ function Location(props) {
   // Group Model
   const handleGroupModalClose = () => setshowGroupModal(false);
 
-  const { allLocation } = useSelector((state) => state.locationReducer)
-  console.log("allLocation==>", allLocation.results)
+  const { allLocation } = useSelector((state) => state.locationReducer);
+  console.log("allLocation==> ", allLocation.results);
   const [showGroupModal, setshowGroupModal] = useState(false);
   const dispatch = useDispatch()
 
@@ -901,7 +901,6 @@ function Location(props) {
                       <Col lg={12}>
                         {/* Here  Map Component */}
                         <div className="map-control">
-                          {console.log("get coords ==> ", coords, Address, geofenceRadius)}
                           <GoogleCustomMap
                             coords={coords}
                             address={Address}
