@@ -210,7 +210,7 @@ button.zone-btn:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 21px;
 }
 
 .selected-zone {
@@ -306,12 +306,12 @@ button.zone-btn-save {
   background-color: #009ef7;
   border-radius: 6.175px;
   color: #fff;
-  padding: 6px 12px;
+  border: none;
+  padding: 11px 17px;
   font-weight: 400;
   font-size: 14px;
   line-height: 21px;
   text-align: center;
-  border: none;
 }
 button.zone-btn-save:hover {
   background-color: #009ef7;

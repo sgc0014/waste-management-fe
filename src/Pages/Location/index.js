@@ -41,7 +41,7 @@ import CustomPagination from '../../CustomPagination';
 import { Multiselect } from 'multiselect-react-dropdown';
 import { useDispatch, useSelector } from 'react-redux';
 import LocationClose from '../../assets/images/close.svg';
-import { getLocationDetail } from '../../Redux/Action/locationAction.js';
+import { getLocationDetail, getLocationGroupsList, saveLocationToGroup } from '../../Redux/Action/locationAction.js';
 
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
@@ -60,33 +60,16 @@ const data = [
 ];
 
 function Location(props) {
-  // Group Model
-  const handleGroupModalClose = () => setshowGroupModal(false);
-
-  const { allLocation } = useSelector((state) => state.locationReducer);
-  console.log("allLocation==> ", allLocation.results);
-  const [showGroupModal, setshowGroupModal] = useState(false);
-  const dispatch = useDispatch()
-
-  // End Group Model
-
-  // Location Type Model States
-  const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
-  const handleDeleteModalCloseLT = () => setshowDeleteModalLT(false);
-  const [cancelValue, setCancelValue] = useState('');
-  // Location Type Group Model States
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
-  const handleLocationGroupModalCloseLG = () =>
-    setshowLocationGroupModalLG(false);
-
-  const [addType, setaddType] = useState(false);
-
-  //Start Select All Location
-  const [selectAllLocation, setSelectAllLocation] = useState(false);
-  //End Select All Location
-
-  // Location Type Model States
+  
+  const dispatch = useDispatch();
   const { show, handleClose, handleShow } = props;
+  const { allLocation, allLocationGroup, successAddLocationGroup } = useSelector((state) => state.locationReducer);
+  const [showGroupModal, setshowGroupModal] = useState(false);
+  const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
+  const [cancelValue, setCancelValue] = useState('');
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
+  const [addType, setaddType] = useState(false);
+  const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
@@ -103,18 +86,9 @@ function Location(props) {
   const [currentPage, setCurrentPage] = useState(1);
   const [post, setPost] = React.useState(null);
   const [location, setLocation] = useState(null);
-
-
   const [allLocationType, setallLocationType] = useState([]);
-
-  const handleFilterModalClose = () => setshowFilterModal(false);
-  const handleEditModalClose = () => setshowEditModal(false);
-  const handleDeleteModalClose = () => setshowDeleteModal(false);
-
   const [viewAction, setviewAction] = useState(false);
   const [editAction, seteditAction] = useState(false);
-
-  //Start  States For Edit Model
   const [addressEdit, setAddressEdit] = useState('');
   const [nameEdit, setNameEdit] = useState('');
   const [locationTypeEdit, setLocationTypeEdit] = useState('');
@@ -125,16 +99,46 @@ function Location(props) {
   const [AutocompleteListEdit, setAutocompleteListEdit] = useState([]);
   const [latitudeEdit, setlatitudeEdit] = useState('');
   const [longtitudeEdit, setlongtitudeEdit] = useState('');
-  //End   States For Edit Model
-
   const [deleteId, setDeleteId] = useState('');
   const [editId, setEditId] = useState('');
+  const [descriptionLocationType, setdescriptionLoationType] = useState('');
+  const [nameLocationType, setnameLocationType] = useState('');
+  const [locationTypeAttribute, setlocationTypeAttribute] = useState('');
+  const [errors, setErrors] = useState({});
+  const [emailError, setemailError] = useState('');
+  const [LocationGroup, setLocationGroup] = useState('');
+  
+  const handleFilterModalClose = () => setshowFilterModal(false);
+  const handleEditModalClose = () => setshowEditModal(false);
+  const handleDeleteModalClose = () => setshowDeleteModal(false);
+  const handleLocationGroupModalCloseLG = () => setshowLocationGroupModalLG(false);
+  const handleGroupModalClose = () => setshowGroupModal(false);
+  const handleDeleteModalCloseLT = () => setshowDeleteModalLT(false);
+
+  const handleSaveLocationGroup = () => {
+    if(LocationGroup!="")
+    {
+      const requestData = { locationId: editId, groupId: LocationGroup};
+      dispatch(saveLocationToGroup(requestData));
+    }
+    else{
+      toast.error('Please select location group');
+    }
+  }
+
+  useEffect(() => {
+    if(successAddLocationGroup?.id)
+    {
+      toast.success('Location added to group Successfully.');
+      setLocationGroup("");
+      setshowGroupModal(false);
+    }
+  },[successAddLocationGroup])
+
   var Token = '';
   const APIkey = 'Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4';
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-
-  // const [open, setOpen] = React.useState(false);
-
+  
   let config = {
     headers: {
       Accept: 'application/json',
@@ -145,27 +149,13 @@ function Location(props) {
   // ======================Start Add Location Type Handle==================================
   const baseLocationTypeurl = `http://132.145.149.69:8000/api/location/addLocationType/`;
 
-  const [descriptionLocationType, setdescriptionLoationType] = useState('');
-  const [nameLocationType, setnameLocationType] = useState('');
-  const [locationTypeAttribute, setlocationTypeAttribute] = useState('');
-  const [errors, setErrors] = useState({});
-
   const locationtypeData = {
     name: nameLocationType,
     attribute: locationTypeAttribute,
     description: descriptionLocationType,
   };
-  const [emailError, setemailError] = useState('');
 
   function createLocationTypes(buttontype) {
-    // if (nameLocationType === "") {
-    //   // formIsValid = false;
-    //   setemailError("Email Not Valid");
-    //   return false;
-    // } else {
-    //   setemailError("");
-    //   // formIsValid = true;
-    // }
     if (nameLocationType === '') {
       toast.error('Please Enter Name.');
     }
@@ -275,12 +265,9 @@ function Location(props) {
       })
       .then((response) => {
         Token = response.data.token.access;
-
         localStorage.setItem('token', Token);
         setAccessToken(Token);
-        console.log('Token --> ', Token);
         dispatch(getLocationDetail());
-
         getLocation();
       });
   }, [post]);
@@ -292,7 +279,6 @@ function Location(props) {
   // <!---- start add group in view location --->
   const handleAddToGroup = () => {
     setshowGroupModal(true);
-
   }
 
   const currentTableData = useMemo(() => {
@@ -347,33 +333,8 @@ function Location(props) {
     setDescription('');
     setgeofenceRadius(500);
     getLocationType();
-
-    // if (buttonclick === "save&add") {
-    //   setName("");
-    //   setAddress("");
-    //   setlocationType("");
-    //   setDescription("");
-    //   setgeofenceRadius(500);
-    //   createLocation(buttonclick);
-    // } else {
-    //   createLocation(buttonclick);
-    //   handleClose();
-    // }
-
     handleShow();
   }
-
-  // const handleAddLocation = () => {
-  //   myMethod1();
-  //   myMethod2();
-  //   myMethod3();
-  // };
-
-  function saveLocation(type) {
-    console.log('Type :');
-    // createLocation();
-  }
-  // Start Add Location function
 
   function createLocation(buttontype) {
     if (Name === '') {
@@ -407,29 +368,18 @@ function Location(props) {
       .then((response) => {
         setPost(response.data);
         toast.success('Location Added Sucessfully.');
-
-        // handleClose();
-        // setName("");
-        // setAddress("");
-        // setlocationType("");
-        // setDescription("");
-        // setgeofenceRadius(500);
         if (buttontype === 'save&add') {
-          // handleClose();
           setName('');
           setAddress('');
           setlocationType('');
           setDescription('');
           setgeofenceRadius(500);
-          // handleShow();
         } else {
           handleClose();
         }
-        // handleShow();
       })
       .catch((error) => {
         toast.error('Please Add Correct Value.');
-        // notifyError();
       });
   }
   // End Add Location function
@@ -556,7 +506,7 @@ function Location(props) {
   const visiblePopup = (val) => {
     setshowPopup(val);
   };
-  
+
   const autosuggest = (e) => {
     let searchString = e.target.value;
     setAddress(searchString);
@@ -650,6 +600,7 @@ function Location(props) {
 
   useEffect(() => {
     getLocation();
+    dispatch(getLocationGroupsList());
   }, []);
 
   // function updateLocation({ coords }) {
@@ -727,12 +678,12 @@ function Location(props) {
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
     let temp = [];
-    allLocation.results.map((data) => {
+    allLocation?.results?.map((data) => {
       temp.push({ id: data.id, name: data.name });
     });
     setLocation(temp);
-
   }
+  
   return (
     <>
       <div className="dashboard-view">
@@ -751,6 +702,7 @@ function Location(props) {
                   <Modal.Title>Add First Location</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
+
                   <Form>
                     <Row>
                       <Col lg={6}>
@@ -990,6 +942,32 @@ function Location(props) {
                 <Modal.Body>
                   <Form>
                     <Row>
+
+                      {/* location-add-group-model */}
+                      {showGroupModal ? <div className='location-add-group-model'>
+                        <div className='modal-header-add-group'>
+                          <div className='modal-title'>
+                            <h4>Add to Group</h4>
+                          </div>
+                          <div className='add-group-model-body'>
+                            <Form.Group className="mb-3">
+                            <Form.Label>Location Groups</Form.Label>
+                              <Form.Select aria-label="Default select example" onChange={(e) => setLocationGroup(e.target.value)}>
+                                <option value="">Select Group</option>
+                                {allLocationGroup?.results?.map((data) => (
+                                  <option value={data.id}>{data.name}</option>
+                                ))}
+                              </Form.Select>
+                            </Form.Group>
+                          </div>
+                          <div className='add-group-model-footer'>
+                            <Button variant='' className='add-group-cancel' onClick={handleGroupModalClose}>Cancel</Button>
+                            <Button variant='' className='add-group-add' onClick={handleSaveLocationGroup}>Add</Button>
+                          </div>
+                        </div>
+                      </div> : ''}
+                      {/* --- */}
+
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -1883,12 +1861,12 @@ function Location(props) {
       </Col>
       {/* Add Group Model */}
 
-      <div className="table-models">
+      {/* <div className="table-models">
         <Modal
           className="delete-location"
           show={showGroupModal}
           onHide={handleGroupModalClose}
-        >
+        > 
           <Modal.Header closeButton>
             <Modal.Title>Add To Group</Modal.Title>
           </Modal.Header>
@@ -1913,7 +1891,7 @@ function Location(props) {
             </Button>
           </Modal.Footer>
         </Modal>
-      </div>
+      </div> */}
 
       <ToastContainer />
     </>

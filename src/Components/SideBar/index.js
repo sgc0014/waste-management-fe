@@ -299,149 +299,45 @@ const SideBar = () => {
                     <h6>Users Management</h6>
                   </div>
                   <div className="sidebar-view-sub-menu">
-                    <p>Fleet & Customers Management </p>
+                     
                     <div className="subMenu-List">
                       <Accordion defaultActiveKey="0">
-                        <Accordion.Item eventKey="0">
-                          <Accordion.Header>
-                            {/* <MdLocationOn /> */}
-                            <img src={listicon5} alt="" />
-                            <Nav.Link
-                              className={
-                                path === '/location' ||
-                                path === '/zones' ||
-                                path === '/zones/add'
-                                  ? 'active'
-                                  : ''
-                              }
-                            >
-                              Places
-                            </Nav.Link>
-                          </Accordion.Header>
-                          <Accordion.Body>
-                            <Nav className="">
-                              <Nav.Link
-                                onClick={() => history.push('/location')}
-                                className={path === '/location' ? 'active' : ''}
-                              >
-                                Location
-                              </Nav.Link>
-
-                              <Nav.Link
-                                onClick={() => history.push('/locationtypes')}
-                                className={
-                                  path === '/locationtypes' ? 'active' : ''
-                                }
-                              >
-                                Location Types
-                              </Nav.Link>
-
-                              <Nav.Link
-                                onClick={() =>
-                                  history.push('/locationtypegroup')
-                                }
-                                className={
-                                  path === '/locationtypegroup' ? 'active' : ''
-                                }
-                              >
-                                Location Groups
-                              </Nav.Link>
-
-                              <Nav.Link
-                                onClick={() => history.push('/zones/add')}
-                                className={
-                                  path === '/zones/add' || path === '/zones/add'
-                                    ? 'active'
-                                    : ''
-                                }
-                              >
-                                Zones{' '}
-                              </Nav.Link>
-
-                              <Nav.Link
-                                onClick={() => history.push('/zonetypes')}
-                                className={
-                                  path === '/zonetypes' ? 'active' : ''
-                                }
-                              >
-                                Zone Types
-                              </Nav.Link>
-                            </Nav>
-                          </Accordion.Body>
-                        </Accordion.Item>
+                         
                         <Accordion.Item eventKey="1">
                           <Accordion.Header>
                             {/* <TiGroup /> */}
                             <img src={listicon6} alt="" />
-                            <Nav.Link>Customers</Nav.Link>
+                            <Nav.Link>Users &  Roles</Nav.Link>
                           </Accordion.Header>
                           <Accordion.Body>
                             <Nav className="">
                               <Nav.Link
-                                onClick={() => history.push('/customers')}
+                                onClick={() => history.push('/users')}
                                 className={
-                                  path === '/customers' ? 'active' : ''
+                                  path === '/users' ? 'active' : ''
                                 }
                               >
-                                Customers
+                                User List
                               </Nav.Link>
                             </Nav>
                             <Nav className="">
                               <Nav.Link
-                                onClick={() => history.push('/customertypes')}
+                                onClick={() => history.push('/roles')}
                                 className={
-                                  path === '/customertypes' ? 'active' : ''
+                                  path === '/roles' ? 'active' : ''
                                 }
                               >
-                                Customers Type
+                                Roles List
                               </Nav.Link>
                             </Nav>
                           </Accordion.Body>
                         </Accordion.Item>
-                        <Accordion.Item eventKey="2">
-                          <Accordion.Header>
-                            <img src={listicon7} alt="" />
-                            Fleet
-                          </Accordion.Header>
-                          <Accordion.Body>
-                            <Nav className="">
-                              <Nav.Link
-                                onClick={() => history.push('/vehicles')}
-                              >
-                                Vehicles
-                              </Nav.Link>
-                              <Nav.Link
-                                onClick={() => history.push('/drivers')}
-                              >
-                                Drivers
-                              </Nav.Link>
-                            </Nav>
-                          </Accordion.Body>
-                        </Accordion.Item>
+
+                        
                       </Accordion>
                     </div>
 
-                    <p>Objects & Fields Properties</p>
-                    <div className="subMenu-List">
-                      <Accordion>
-                        <Accordion.Item eventKey="3">
-                          <Accordion.Header
-                            onClick={() => history.push('/objects')}
-                          >
-                            <img src={listicon8} alt="" /> Objects
-                          </Accordion.Header>
-                        </Accordion.Item>
-
-                        <Accordion.Item eventKey="5">
-                          <Accordion.Header
-                            onClick={() => history.push('/cities')}
-                          >
-                            <img src={listicon9} alt="" />
-                            <Nav.Link>Cities</Nav.Link>
-                          </Accordion.Header>
-                        </Accordion.Item>
-                      </Accordion>
-                    </div>
+                    
                   </div>
 
                   <div className="account-box">

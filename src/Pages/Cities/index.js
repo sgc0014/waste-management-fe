@@ -26,6 +26,9 @@ import removeIcon from '../../assets/images/remove-icon.svg'
 import mapImage from '../../assets/images/zone-demo-map.png'
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
+import locationicon from "../../assets/images/locationicon.svg";
+import activityZone from "../../assets/images/zone-polygon.svg";
 
 
 import "../../Css/Cities.css";
@@ -125,10 +128,70 @@ function Cities(props) {
           </Row>
 
           <Row className="mt-3">
-            <Col lg={3}>
+            <Col lg={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   <Button className="zone-btn" onClick={handleShow}>+ Add City</Button>
+                  <Modal
+                    className="new-wastemgmt-model"
+                    show={show}
+                    onHide={handleClose}
+                  >
+                    <Modal.Header closeButton>
+                      <Modal.Title>Add New City</Modal.Title>
+                    </Modal.Header>
+                    <Modal.Body>
+                      <Form>
+                        <Row>
+                          
+
+                          <Col lg={6}>
+                            <Form.Group className="mb-3" controlId="">
+                              <Form.Label>
+                                Zone Name <span className="require-star">*</span>{" "}
+                              </Form.Label>
+                              <Form.Control
+                                type="name"
+                                placeholder="Name Here"
+                                // onChange={(e) => setZoneTypesName(e.target.value)}
+                              />
+                            </Form.Group>
+                          </Col>
+                        
+                           
+                          <Row>
+                            <Col lg={8}>
+                              <div className="new-zone-map">
+                                {/* <MapboxMap onChange={handleCoordinates} /> */}
+                                
+                              </div>
+                            </Col>
+                            
+                          </Row>
+                        </Row>
+                      </Form>
+                    </Modal.Body>
+                    <Modal.Footer className="modelfooter">
+                      <div className="model-footer-left"></div>
+
+                      <div className="model-footer-right">
+                        <Button
+                          className="btn-null"
+                          variant=""
+                          onClick={handleClose}
+                        >
+                          Cancel
+                        </Button>
+                        <Button
+                          className="btn-fill"
+                          variant=""
+                          // onClick={createZoneTypes}
+                        >
+                          Save
+                        </Button>
+                      </div>
+                    </Modal.Footer>
+                  </Modal>
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
@@ -263,7 +326,7 @@ function Cities(props) {
                 </div>
               </div>
             </Col>
-            <Col lg={9}>
+            <Col lg={8}>
               <Row>
                 <Col lg={12}>
                   <div className="city-details-box">
@@ -421,17 +484,17 @@ function Cities(props) {
                                             </Button>
                                           </div>
                                           <div className="model-footer-right">
-                                           
+
                                             <Button
                                               className="btn-fill"
                                               variant=""
                                               onClick={addCityHandleClose}
                                             >
-                                              Save  
+                                              Save
                                             </Button>
                                           </div>
 
-                                           
+
                                         </Modal.Footer>
                                       </Modal>
 
