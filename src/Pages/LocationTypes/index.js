@@ -68,7 +68,7 @@ function LocationTypes(props) {
   const [descriptionLocationType, setdescriptionLoationType] = useState('');
   const [nameLocationType, setnameLocationType] = useState('');
   const [locationTypeAttribute, setlocationTypeAttribute] = useState('');
-  const [locationType, setLocationType] = React.useState("");
+  const [locationType, setLocationType] = useState("");
   const [locationTypeEditId, setLocationTypeEditId] = useState('');
   const [Name, setName] = useState('');
   const [Address, setAddress] = useState(''); 
@@ -78,6 +78,10 @@ function LocationTypes(props) {
   const [errorMessage, setErrorMessage] = useState('');
   const [allLocationType, setallLocationType] = useState([]);
   const [errors, setErrors] = useState({});
+  const [showLocationModal, setshowLocationModal] = useState(false);
+  const [cancelValue, setCancelValue] = useState('');
+  const [selectAllLocation, setSelectAllLocation] = useState(false);
+  const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
   
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -88,6 +92,7 @@ function LocationTypes(props) {
   const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
   const handleLocationGroupModalCloseLG = () => setshowLocationGroupModalLG(false);
+  const handleLocationModalClose = () => setshowLocationModal(false);
   
   // Start Edit Location Type Edit
   const [descriptionLocationTypeEdit, setdescriptionLoationTypeEdit] =
@@ -120,9 +125,8 @@ function LocationTypes(props) {
     setshowLocationGroupModalLG(true);
     let temp = [];
     allLocation?.results?.map((data) => {
-      temp.push({ id: data.id, name: data.name });
+      temp.push({ id: data.id, name: data.name, address: data.address });
     });
-    console.log("check temp val ==>", temp);
     setLocation(temp);
   }
 
@@ -152,6 +156,9 @@ function LocationTypes(props) {
         toast.success('Location Group Added Sucessfully.');
         if (e.target.name === 'save') {
           handleLocationGroupModalCloseLG();
+          setLocationTypeGroupName('');
+          setLocationTypeGroupLocation([]);
+          setLocationTypeGroupDescription('');
         } else {
           setLocationTypeGroupName('');
           setLocationTypeGroupLocation([]);
@@ -270,6 +277,21 @@ function LocationTypes(props) {
     // showDeleteModal();
   }
   //End Location Type Delete
+
+  const cancelButtonLT = (value) => {
+    setCancelValue(value);
+    handleNewLocationType();
+    if (selectAllLocation) {
+      setSelectAllLocation(false);
+    } else {
+      setSelectAllLocation(true);
+    }
+  }
+
+  const handleNewLocationType = () => {
+    handleClose();
+    setshowDeleteModalLT(true);
+  }
 
   // Start Edit Location function
   function editLocationType() {
@@ -749,7 +771,7 @@ function LocationTypes(props) {
                     />
 
                     <CustomizedButton
-                      onClick={() => handleAddLocation(true)}
+                      onClick={() => setshowLocationModal(true)}
                       icon={addIconColor}
                       name="Add Location"
                     />
@@ -849,15 +871,6 @@ function LocationTypes(props) {
                         onPageChange={(page) => CurrentPageLocationTypes(page)}
                       />
                     </Col>
-                    {/* <Col lg={12}>
-                      <Pagination>
-                        <Pagination.Item>Previous</Pagination.Item>
-                        <Pagination.Item>{1}</Pagination.Item>
-                        <Pagination.Item active>{2}</Pagination.Item>
-                        <Pagination.Item>{3}</Pagination.Item>
-                        <Pagination.Item>Next</Pagination.Item>
-                      </Pagination>
-                    </Col> */}
                   </Row>
                 </div>
               </div>
@@ -879,37 +892,6 @@ function LocationTypes(props) {
               </div>
             </Col>
           </Row>
-          {/* <Snackbar
-            open={openAlert}
-            autoHideDuration={6000}
-            onClose={() => {
-              setOpenAlert(true);
-            }}
-            anchorOrigin={{
-              vertical: "top",
-              horizontal: "right",
-            }}
-          >
-            <Alert
-              onClose={() => {
-                setOpenAlert(false);
-              }}
-              severity={"error"}
-            >
-              {errorMessage}
-            </Alert>
-          </Snackbar> */}
-          {/* <ToastContainer
-            position="top-right"
-            autoClose={5000}
-            hideProgressBar={false}
-            newestOnTop={false}
-            closeOnClick
-            rtl={false}
-            pauseOnFocusLoss
-            draggable
-            pauseOnHover
-          /> */}
           <ToastContainer />
           <Col lg={12}>
             <Modal
@@ -970,36 +952,15 @@ function LocationTypes(props) {
                       <Form.Group className="mb-3 zone-type-created" controlId="">
                         <Form.Label>Grouped Locations</Form.Label>
                         <div className="grouped-locations-box">
+                          {locationTypeGroupLocation?.length > 0 && locationTypeGroupLocation.map((locadata) => (
                           <div className="grouped-locations-list">
-                            <h3>Location 1</h3>
+                            <h3>{locadata.name}</h3>
                             <div className="grouped-address-cite">
-                              <p>Adress name</p>
-                              <span>Suburb City</span>
+                              <span>{locadata.address.substr(0, 13)}</span>
                             </div>
                             <a href="#" className="location-list-close-icon">
-                              {/* <img src={LocationClose} alt="" /> */}
                             </a>
-                          </div>
-                          <div className="grouped-locations-list">
-                            <h3>Location 1</h3>
-                            <div className="grouped-address-cite">
-                              <p>Adress name</p>
-                              <span>Suburb City</span>
-                            </div>
-                            <a href="#" className="location-list-close-icon">
-                              {/* <img src={LocationClose} alt="" /> */}
-                            </a>
-                          </div>
-                          <div className="grouped-locations-list">
-                            <h3>Location 1</h3>
-                            <div className="grouped-address-cite">
-                              <p>Adress name</p>
-                              <span>Suburb City</span>
-                            </div>
-                            <a href="#" className="location-list-close-icon">
-                              {/* <img src={LocationClose} alt="" /> */}
-                            </a>
-                          </div>
+                          </div>))}
                         </div>
                       </Form.Group>
 

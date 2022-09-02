@@ -36,11 +36,19 @@
 
 .city-location-btn-delete {
     background-color: #E9E9ED;
-    color: #7E8299;
     font-style: normal;
+    border-radius: 6.175px;
+    color: #7E8299;
+    border: none;
+    padding: 11px 24px;
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
+    text-align: center;
+}
+
+.city-location-btn-delete:hover {
+    background-color: #E9E9ED;
 }
 
 .city-details-wrp {
@@ -161,7 +169,7 @@ button.city-location-btn-clear:hover {
     margin-left: 15px;
 }
 
-.btn-add-contact:focus{
+.btn-add-contact:focus {
     background-color: #E9E9ED;
     color: #7E8299;
 }
@@ -250,6 +258,7 @@ p.contact-email-id {
 .city-image img {
     border-radius: 6.175px;
 }
+
 /* 
 .city-details-tabs-data .dashboard-table-box {
     margin-top: 24px;
@@ -259,7 +268,7 @@ p.contact-email-id {
 
 .sidebar-view-page-title h6 {
     font-style: normal;
-    font-weight: 700;
+    font-weight: 400;
     font-size: 20px;
     line-height: 23px;
     color: #181C32;
@@ -270,7 +279,8 @@ p.contact-email-id {
     border: none;
     font-size: 22px;
 }
-.filter-icon:hover{
+
+.filter-icon:hover {
     color: #7239EA;
 }
 
@@ -295,7 +305,7 @@ p.contact-email-id {
     color: #3F4254;
     margin: 0;
 }
- 
+
 
 ul.show-location-list #custom-switch {
     border-radius: 100px;
@@ -325,36 +335,53 @@ ul.show-location-list li {
     display: flex;
     justify-content: space-between;
 }
+
 ul.show-location-list li span {
     width: 18px;
     height: 18px;
-    
+
     border-radius: 100px;
 }
-ul.show-location-list li span.blue{
+
+ul.show-location-list li span.blue {
     background: #3292EB;
 }
-ul.show-location-list li span.purple{
+
+ul.show-location-list li span.purple {
     background: #AD8BF5;
 }
-ul.show-location-list li span.grey{
+
+ul.show-location-list li span.grey {
     background: #7E8299;
 }
-ul.show-location-list li span.light-orange{
+
+ul.show-location-list li span.light-orange {
     background: #EA8578;
 }
-.modal-title span{
+
+.modal-title span {
     color: #7239EA;
 }
-.new-wastemgmt-model.add-customer-model .modal-body input{
+
+.new-wastemgmt-model.add-customer-model .modal-body input {
     height: auto;
     width: auto;
 }
-.new-wastemgmt-model.add-customer-model .dashboard-table-box{
+.new-wastemgmt-model.add-customer-model .modal-body .form-check-input[type=checkbox]:checked{
+    background-color: #009EF7!important;
+}
+
+.new-wastemgmt-model.add-customer-model .dashboard-table-box {
     margin-top: 0;
     padding: 0;
 }
-  
+
+@media (min-width: 1365px) {
+    .fade.new-wastemgmt-model.add-customer-model .modal-dialog {
+        min-width: 60% !important;
+    }
+}
+
 @media (max-width: 1366px) {
     .city-details-tabs-list .nav-item a {
         font-size: 14px;
@@ -375,6 +402,10 @@ ul.show-location-list li span.light-orange{
 
 @media (max-width: 767px) {}
 
-@media (max-width: 575px) {}
+@media (max-width: 575px) {
+    .city-image{
+
+    }
+}
 
 @media (max-width: 479px) {}
