@@ -552,7 +552,7 @@ function Location(props) {
   const visiblePopup = (val) => {
     setshowPopup(val);
   };
-  
+
   const autosuggest = (e) => {
     let searchString = e.target.value;
     setAddress(searchString);
@@ -747,6 +747,7 @@ function Location(props) {
                   <Modal.Title>Add First Location</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
+
                   <Form>
                     <Row>
                       <Col lg={6}>
@@ -986,6 +987,32 @@ function Location(props) {
                 <Modal.Body>
                   <Form>
                     <Row>
+
+                      {/* location-add-group-model */}
+                      {showGroupModal ? <div className='location-add-group-model'>
+                        <div className='modal-header-add-group'>
+                          <div className='modal-title'>
+                            <h4>Add to Group</h4>
+                          </div>
+                          <div className='add-group-model-body'>
+                            <Form.Group className="mb-3">
+                            <Form.Label>Location Groups</Form.Label>
+                              <Form.Select aria-label="Default select example">
+                                <option>Select  Group</option>
+                                <option value="1">One</option>
+                                <option value="2">Two</option>
+                                <option value="3">Three</option>
+                              </Form.Select>
+                            </Form.Group>
+                          </div>
+                          <div className='add-group-model-footer'>
+                            <Button variant='' className='add-group-cancel' onClick={handleGroupModalClose}>Cancel</Button>
+                            <Button variant='' className='add-group-add'>Add</Button>
+                          </div>
+                        </div>
+                      </div> : ''}
+                      {/* --- */}
+
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -1880,12 +1907,12 @@ function Location(props) {
       </Col>
       {/* Add Group Model */}
 
-      <div className="table-models">
+      {/* <div className="table-models">
         <Modal
           className="delete-location"
           show={showGroupModal}
           onHide={handleGroupModalClose}
-        >
+        > 
           <Modal.Header closeButton>
             <Modal.Title>Add To Group</Modal.Title>
           </Modal.Header>
@@ -1901,7 +1928,7 @@ function Location(props) {
             >
               Cancel
             </Button>
-            <Select options={groups} />
+
             <Button
               variant=""
               className="btn-fill"
@@ -1911,7 +1938,7 @@ function Location(props) {
             </Button>
           </Modal.Footer>
         </Modal>
-      </div>
+      </div> */}
 
       <ToastContainer />
     </>

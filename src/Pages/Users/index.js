@@ -178,8 +178,7 @@ const Users = (props) => {
                                   <Form.Check
                                     inline
                                     type="checkbox"
-                                    id="accountAdmin"
-                                  />
+                                    id="accountAdmin" />
                                 </div>
                                 <div className="new-user-role-title">
                                   <Form.Group>
