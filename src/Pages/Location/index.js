@@ -289,7 +289,11 @@ function Location(props) {
   // currentTableData
   // allLocation
 
-  console.log('Location Data Test :', LocationData);
+  // <!---- start add group in view location --->
+  const handleAddToGroup = () => {
+    setshowGroupModal(true);
+
+  }
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
@@ -974,7 +978,7 @@ function Location(props) {
                       <Button
                         variant=""
                         className="btn-add-group"
-                        onClick={setshowGroupModal}
+                        onClick={handleAddToGroup}
                       >
                         + Add to Group
                       </Button>
@@ -1326,7 +1330,6 @@ function Location(props) {
                       className="btn btn-opacity"
 
                       onClick={() => openLocationGroupModal()}
-
                     >
                       <img src={addIconColor} alt="" /> Add Group
                     </Button> */}
@@ -1901,7 +1904,6 @@ function Location(props) {
             >
               Cancel
             </Button>
-            <Select options={groups} />
             <Button
               variant=""
               className="btn-fill"
