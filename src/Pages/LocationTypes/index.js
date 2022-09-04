@@ -17,9 +17,10 @@ import AddressGoogleMap from '../../Components/Map/AddressGoogleMap';
 import axios from 'axios';
 import LocationHereMap from '../../Components/Map/LocationHereMap';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
-import { DataTable } from '../../Components';
+import { AddLocation, DataTable, AddType } from '../../Components';
 import { DisplayMapFC } from '../../Components/Map/DisplayMapFC';
 import Header from '../../Components/Header';
+// import AllsLocation from '../../Components/AllLocation';
 import { BiSearch } from 'react-icons/bi';
 import { MdOutlineAdd } from 'react-icons/md';
 import { HiFilter } from 'react-icons/hi';
@@ -64,16 +65,11 @@ function LocationTypes(props) {
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [LocationTy, setLcoationTy] = React.useState(null);
   const [getAccessToken, setAccessToken] = React.useState('');
-  
   const [descriptionLocationType, setdescriptionLoationType] = useState('');
   const [nameLocationType, setnameLocationType] = useState('');
   const [locationTypeAttribute, setlocationTypeAttribute] = useState('');
   const [locationType, setLocationType] = useState("");
   const [locationTypeEditId, setLocationTypeEditId] = useState('');
-  const [Name, setName] = useState('');
-  const [Address, setAddress] = useState(''); 
-  const [Description, setDescription] = useState('');
-  const [geofenceRadius, setgeofenceRadius] = useState(500);
   const [openAlert, setOpenAlert] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [allLocationType, setallLocationType] = useState([]);
@@ -82,17 +78,19 @@ function LocationTypes(props) {
   const [cancelValue, setCancelValue] = useState('');
   const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
-  
+  const [showAddTypeModal, setshowAddTypeModal] = useState(false);
+
   const visiblePopup = (val) => {
     setshowPopup(val);
   };
   
+  const handleAddTypeModalClose = () => showAddTypeModal ? setshowAddTypeModal(false) : setshowAddTypeModal(true);
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
   const handleLocationGroupModalCloseLG = () => setshowLocationGroupModalLG(false);
-  const handleLocationModalClose = () => setshowLocationModal(false);
+  const handleLocationModalClose = () => showLocationModal ? setshowLocationModal(false) : setshowLocationModal(true);
   
   // Start Edit Location Type Edit
   const [descriptionLocationTypeEdit, setdescriptionLoationTypeEdit] =
@@ -278,21 +276,6 @@ function LocationTypes(props) {
   }
   //End Location Type Delete
 
-  const cancelButtonLT = (value) => {
-    setCancelValue(value);
-    handleNewLocationType();
-    if (selectAllLocation) {
-      setSelectAllLocation(false);
-    } else {
-      setSelectAllLocation(true);
-    }
-  }
-
-  const handleNewLocationType = () => {
-    handleClose();
-    setshowDeleteModalLT(true);
-  }
-
   // Start Edit Location function
   function editLocationType() {
     axios
@@ -322,15 +305,6 @@ function LocationTypes(props) {
       });
   }
 
-  function handleAddLocation() {
-    setName('');
-    setAddress('');
-    setLocationType('');
-    setDescription('');
-    setgeofenceRadius(500);
-    getLocationType();
-    handleShow();
-  }
   // End Edit Location function
 
   function deleteLocationType() {
@@ -1000,6 +974,8 @@ function LocationTypes(props) {
                 </div>
               </Modal.Footer>
             </Modal>
+            {showLocationModal ? <AddLocation show={showLocationModal} handleClose={handleLocationModalClose} handleAddType={handleAddTypeModalClose} /> : ''}
+            {showAddTypeModal ? <AddType show={showAddTypeModal} handleClose={handleAddTypeModalClose} handleAddLocation={handleLocationModalClose} /> : ''}
           </Col>
           {/* Add Group Model */}
 
