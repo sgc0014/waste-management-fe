@@ -41,7 +41,7 @@ import CustomPagination from '../../CustomPagination';
 import { Multiselect } from 'multiselect-react-dropdown';
 import { useDispatch, useSelector } from 'react-redux';
 import LocationClose from '../../assets/images/close.svg';
-import { getLocationDetail, getLocationGroupsList, saveLocationToGroup } from '../../Redux/Action/locationAction.js';
+import { getLocationDetail, getLocationGroupsList, saveLocationToGroup, setInitialVal } from '../../Redux/Action/locationAction.js';
 
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
@@ -132,6 +132,7 @@ function Location(props) {
       toast.success('Location added to group Successfully.');
       setLocationGroup("");
       setshowGroupModal(false);
+      dispatch(setInitialVal());
     }
   },[successAddLocationGroup])
 
@@ -1546,28 +1547,6 @@ function Location(props) {
           </Modal.Footer>
         </Modal>
       </div>
-      {/* <Snackbar
-        anchorOrigin={{
-          horizontal: "left",
-          vertical: "bottom",
-        }}
-        open={open}
-        autoHideDuration={5000}
-        message="Sample Warning"
-        onClose={handleToClose}
-        action={
-          <React.Fragment>
-            <IconButton
-              size="small"
-              aria-label="close"
-              color="inherit"
-              onClick={handleToClose}
-            >
-              <CloseIcon fontSize="small" />
-            </IconButton>
-          </React.Fragment>
-        }
-      /> */}
       <Col lg={12}>
         <Modal
           className="new-wastemgmt-model"
@@ -1592,13 +1571,6 @@ function Location(props) {
                       onChange={(e) => setnameLocationType(e.target.value)}
                       value={nameLocationType}
                     />
-                    {/* <small id="emailHelp" className="text-danger form-text">
-                      {emailError}
-                    </small> */}
-
-                    {/* <Form.Control.Feedback type="invalid">
-                      {errors.nameLocationType}
-                    </Form.Control.Feedback> */}
                   </Form.Group>
                 </Col>
                 <Col lg={6}>

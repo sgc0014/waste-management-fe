@@ -1,10 +1,12 @@
 
-import { GET_ALL_LOCATION_DETAIL, GET_ALL_LOCATION_GROUP_DETAIL, SUCCESS_ADD_LOCATION_GROUP } from '../Action/types.js';
+import { GET_ALL_LOCATION_DETAIL, GET_ALL_LOCATION_GROUP_DETAIL, SUCCESS_ADD_LOCATION_GROUP, GET_ALL_LOCATION_TYPE_DETAIL, SUCCESS_ADD_LOCATION_TYPE } from '../Action/types.js';
 
 const initialState = {
   allLocation: {},
   allLocationGroup: {},
-  successAddLocationGroup: "",
+  allLocationType: {},
+  successAddLocationGroup: {},
+  successAddLocationType: {},
 };
 
 const locationReducer = (state = initialState, action) => {
@@ -21,12 +23,24 @@ const locationReducer = (state = initialState, action) => {
         allLocationGroup: action.payload,
       };
       break;
+    case GET_ALL_LOCATION_TYPE_DETAIL:
+      return {
+        ...state,
+        allLocationType: action.payload,
+      };
+      break;  
     case SUCCESS_ADD_LOCATION_GROUP:
       return {
         ...state,
         successAddLocationGroup: action.payload,
       };
-      break;    
+      break; 
+    case SUCCESS_ADD_LOCATION_TYPE:
+      return {
+        ...state,
+        successAddLocationType: action.payload,
+      };
+      break;      
     default:
       return state;
   }
