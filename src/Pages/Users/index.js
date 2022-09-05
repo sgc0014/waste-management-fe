@@ -205,6 +205,39 @@ const Users = (props) => {
                               </div>
                             </div>
                           </Col>
+                          <Col lg={12}>
+                            <Form.Group className="security-options-heading" controlId="">
+                              <Form.Label>
+                              Security Options <span className="require-star">*</span>{' '}
+                              </Form.Label>
+                            </Form.Group>
+                          </Col>
+                          <Col lg={12}>
+                            <div className="security_options">
+                                <div className="table-check-box">
+                                  <Form.Check
+                                    inline
+                                    type="checkbox"
+                                    id="Operator"
+                                  />
+                                </div>
+                                <div className="security_details">
+                                  <p>User can change password on first time login</p>
+                                </div>
+                            </div>
+                            <div className="security_options">
+                                <div className="table-check-box">
+                                  <Form.Check
+                                    inline
+                                    type="checkbox"
+                                    id="Operator"
+                                  />
+                                </div>
+                                <div className="security_details">
+                                  <p>Password complexity</p>
+                                </div>
+                            </div>
+                          </Col>
                         </Row>
                       </Form>
                     </Modal.Body>
@@ -216,9 +249,10 @@ const Users = (props) => {
                       </div>
                       <div className="model-footer-right">
 
-                        <Button variant="" onClick={InviteUserHandleClose}>
+                        {/* <Button variant="" onClick={InviteUserHandleClose}>
                           Invite
-                        </Button>
+                        </Button> */}
+                        <button type="button" class="zone-btn-save btn">Create</button>
                       </div>
 
 

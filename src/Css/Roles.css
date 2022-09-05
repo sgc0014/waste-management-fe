@@ -1,0 +1,51 @@
+.role-name-edit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.role-cards {
+    background-color: #fff;
+    padding: 16px 17px;
+    box-shadow: 0px 0px 20px rgba(76, 87, 125, 0.02);
+    border-radius: 8.125px;
+    margin-top: 32px;
+}
+
+.role-cards p {
+    margin: 13px 0 22px 0;
+    color: #7E8299;
+}
+
+.role-name-edit h3 {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 23px;
+    color: #181C32;
+}
+
+
+.role-cards ul {
+    list-style: none;
+}
+
+.role-cards ul li {
+    position: relative;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 20px;
+    color: #7E8299;
+}
+
+.role-cards ul li:before {
+    height: 5px;
+    width: 13px;
+    position: absolute;
+    background-color: #009EF7;
+    content: "";
+    left: -24px;
+    top: 9px;
+    border-radius: 100px;
+}
