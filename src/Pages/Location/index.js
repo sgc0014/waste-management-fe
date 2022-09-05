@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Col,
   Row,
@@ -10,39 +10,44 @@ import {
   Table,
   // Pagination,
   Dropdown,
-} from 'react-bootstrap';
+} from "react-bootstrap";
 
-import Select from 'react-select';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import { CustomizedButton } from '../../Components';
+import Select from "react-select";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { CustomizedButton } from "../../Components";
 // import fontawesome from "@fortawesome/fontawesome";
 // import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-import AddressGoogleMap from '../../Components/Map/AddressGoogleMap';
-import axios from 'axios';
-import LocationHereMap from '../../Components/Map/LocationHereMap';
-import GoogleCustomMap from '../../Components/Map/GoogleCustomMap';
-import FloatingLabel from 'react-bootstrap/FloatingLabel';
-import { DataTable } from '../../Components';
-import { DisplayMapFC } from '../../Components/Map/DisplayMapFC';
-import Header from '../../Components/Header';
-import { BiSearch } from 'react-icons/bi';
-import { MdOutlineAdd } from 'react-icons/md';
-import { HiFilter } from 'react-icons/hi';
-import addIcon from '../../assets/images/add-icon.svg';
-import addIconColor from '../../assets/images/add-iconColor.svg';
-import autoLocation from '../../assets/images/autoLocation.svg';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import locationicon from '../../assets/images/locationicon.svg';
-import '../../Css/LocationTable.css';
-import http from '../../http-common';
-import CustomPagination from '../../CustomPagination';
-import { Multiselect } from 'multiselect-react-dropdown';
-import { useDispatch, useSelector } from 'react-redux';
-import LocationClose from '../../assets/images/close.svg';
-import { getLocationDetail, getLocationGroupsList, saveLocationToGroup, setInitialVal } from '../../Redux/Action/locationAction.js';
-
+import AddressGoogleMap from "../../Components/Map/AddressGoogleMap";
+import axios from "axios";
+import LocationHereMap from "../../Components/Map/LocationHereMap";
+import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import FloatingLabel from "react-bootstrap/FloatingLabel";
+import { AddGroup } from "../../Components";
+import { DisplayMapFC } from "../../Components/Map/DisplayMapFC";
+import Header from "../../Components/Header";
+import { BiSearch } from "react-icons/bi";
+import { MdOutlineAdd } from "react-icons/md";
+import { HiFilter } from "react-icons/hi";
+import addIcon from "../../assets/images/add-icon.svg";
+import addIconColor from "../../assets/images/add-iconColor.svg";
+import autoLocation from "../../assets/images/autoLocation.svg";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import locationicon from "../../assets/images/locationicon.svg";
+import "../../Css/LocationTable.css";
+import http from "../../http-common";
+import CustomPagination from "../../CustomPagination";
+import { Multiselect } from "multiselect-react-dropdown";
+import { useDispatch, useSelector } from "react-redux";
+import LocationClose from "../../assets/images/close.svg";
+import {
+  getLocationTypesList,
+  getLocationDetail,
+  getLocationGroupsList,
+  saveLocationToGroup,
+  setInitialVal,
+} from "../../Redux/Action/locationAction.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
 const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
@@ -52,22 +57,25 @@ const deleteSingleLocation = `http://132.145.149.69:8000/api/location/accessSing
 
 let PageSize = 10;
 const data = [
-
-  { Country: 'India', id: 1 },
-  { Country: 'America', id: 2 },
-  { Country: 'France', id: 3 },
-
+  { Country: "India", id: 1 },
+  { Country: "America", id: 2 },
+  { Country: "France", id: 3 },
 ];
 
 function Location(props) {
-  
   const dispatch = useDispatch();
   const { show, handleClose, handleShow } = props;
-  const { allLocation, allLocationGroup, successAddLocationGroup } = useSelector((state) => state.locationReducer);
+  const {
+    allLocation,
+    allLocationGroup,
+    successAddLocationToGroup,
+    allLocationType,
+  } = useSelector((state) => state.locationReducer);
   const [showGroupModal, setshowGroupModal] = useState(false);
   const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
-  const [cancelValue, setCancelValue] = useState('');
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
+  const [cancelValue, setCancelValue] = useState("");
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
+    useState(false);
   const [addType, setaddType] = useState(false);
   const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [showPopup, setshowPopup] = useState(false);
@@ -75,74 +83,79 @@ function Location(props) {
   const [showEditModal, setshowEditModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [AutocompleteList, setAutocompleteList] = useState([]);
-  const [Address, setAddress] = useState('');
-  const [Name, setName] = useState('');
-  const [locationType, setlocationType] = useState('');
+  const [Address, setAddress] = useState("");
+  const [Name, setName] = useState("");
+  const [locationType, setlocationType] = useState("");
   const [geofenceRadius, setgeofenceRadius] = useState(500);
-  const [Description, setDescription] = useState('');
-  const [coords, setcoords] = useState({ lat: '', lng: '' });
+  const [Description, setDescription] = useState("");
+  const [coords, setcoords] = useState({ lat: "", lng: "" });
   const [LocationData, setLocationData] = useState([]);
-  const [getAccessToken, setAccessToken] = useState('');
+  const [getAccessToken, setAccessToken] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [post, setPost] = React.useState(null);
   const [location, setLocation] = useState(null);
-  const [allLocationType, setallLocationType] = useState([]);
   const [viewAction, setviewAction] = useState(false);
   const [editAction, seteditAction] = useState(false);
-  const [addressEdit, setAddressEdit] = useState('');
-  const [nameEdit, setNameEdit] = useState('');
-  const [locationTypeEdit, setLocationTypeEdit] = useState('');
+  const [addressEdit, setAddressEdit] = useState("");
+  const [nameEdit, setNameEdit] = useState("");
+  const [locationTypeEdit, setLocationTypeEdit] = useState("");
   const [geofenceRadiusEdit, setgeofenceRadiusEdit] = useState(500);
-  const [descriptionEdit, setDescriptionEdit] = useState('');
-  const [coordsEdit, setCoordsEdit] = useState({ lat: '', lng: '' });
+  const [descriptionEdit, setDescriptionEdit] = useState("");
+  const [coordsEdit, setCoordsEdit] = useState({ lat: "", lng: "" });
   const [locationDataEdit, setLocationDataEdit] = useState([]);
   const [AutocompleteListEdit, setAutocompleteListEdit] = useState([]);
-  const [latitudeEdit, setlatitudeEdit] = useState('');
-  const [longtitudeEdit, setlongtitudeEdit] = useState('');
-  const [deleteId, setDeleteId] = useState('');
-  const [editId, setEditId] = useState('');
-  const [descriptionLocationType, setdescriptionLoationType] = useState('');
-  const [nameLocationType, setnameLocationType] = useState('');
-  const [locationTypeAttribute, setlocationTypeAttribute] = useState('');
+  const [latitudeEdit, setlatitudeEdit] = useState("");
+  const [longtitudeEdit, setlongtitudeEdit] = useState("");
+  const [deleteId, setDeleteId] = useState("");
+  const [editId, setEditId] = useState("");
+  const [descriptionLocationType, setdescriptionLoationType] = useState("");
+  const [nameLocationType, setnameLocationType] = useState("");
+  const [locationTypeAttribute, setlocationTypeAttribute] = useState("");
   const [errors, setErrors] = useState({});
-  const [emailError, setemailError] = useState('');
-  const [LocationGroup, setLocationGroup] = useState('');
-  
+  const [emailError, setemailError] = useState("");
+  const [LocationGroup, setLocationGroup] = useState("");
+  const [currentFormType, setcurrentFormType] = useState("");
+
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
-  const handleLocationGroupModalCloseLG = () => setshowLocationGroupModalLG(false);
+  const handleLocationGroupModalCloseLG = () =>
+    setshowLocationGroupModalLG(false);
   const handleGroupModalClose = () => setshowGroupModal(false);
-  const handleDeleteModalCloseLT = () => setshowDeleteModalLT(false);
+  const handleDeleteModalCloseLT = () => {
+    setshowDeleteModalLT(false);
+    if (currentFormType == "edit") {
+      handleLocationEdit(editId, "Edit");
+    } else {
+      handleAddLocation();
+    }
+  };
 
   const handleSaveLocationGroup = () => {
-    if(LocationGroup!="")
-    {
-      const requestData = { locationId: editId, groupId: LocationGroup};
+    if (LocationGroup != "") {
+      const requestData = { locationId: editId, groupId: LocationGroup };
       dispatch(saveLocationToGroup(requestData));
+    } else {
+      toast.error("Please select location group");
     }
-    else{
-      toast.error('Please select location group');
-    }
-  }
+  };
 
   useEffect(() => {
-    if(successAddLocationGroup?.id)
-    {
-      toast.success('Location added to group Successfully.');
+    if (successAddLocationToGroup?.id) {
+      toast.success("Location added to group Successfully.");
       setLocationGroup("");
       setshowGroupModal(false);
       dispatch(setInitialVal());
     }
-  },[successAddLocationGroup])
+  }, [successAddLocationToGroup]);
 
-  var Token = '';
-  const APIkey = 'Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4';
+  var Token = "";
+  const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-  
+
   let config = {
     headers: {
-      Accept: 'application/json',
+      Accept: "application/json",
       Authorization: `Bearer ${getAccessToken}`,
     },
   };
@@ -157,44 +170,46 @@ function Location(props) {
   };
 
   function createLocationTypes(buttontype) {
-    if (nameLocationType === '') {
-      toast.error('Please Enter Name.');
+    if (nameLocationType === "") {
+      toast.error("Please Enter Name.");
     }
-    if (descriptionLocationType === '') {
-      toast.error('Please Enter Description.');
+    if (descriptionLocationType === "") {
+      toast.error("Please Enter Description.");
     }
-    if (locationTypeAttribute === '') {
-      toast.error('Please Enter Attribute.');
+    if (locationTypeAttribute === "") {
+      toast.error("Please Enter Attribute.");
     }
 
     if (
-      nameLocationType === '' ||
-      descriptionLocationType === '' ||
-      locationTypeAttribute === ''
+      nameLocationType === "" ||
+      descriptionLocationType === "" ||
+      locationTypeAttribute === ""
     ) {
       // toast.error("Enter All Require Value.");
-      setErrors({ ...errors, nameLocationType: 'Enter Name' });
+      setErrors({ ...errors, nameLocationType: "Enter Name" });
     } else {
       axios
         .post(baseLocationTypeurl, locationtypeData, config)
         .then((response) => {
-          console.log('Response : ', response.data);
-
           // setLocationType(response);
-          toast.success('Location Type Added Successfully.');
-          if (buttontype === 'save&add') {
-            setnameLocationType('');
-            setlocationTypeAttribute('');
-            setdescriptionLoationType('');
+          toast.success("Location Type Added Successfully.");
+          if (buttontype === "save&add") {
+            setnameLocationType("");
+            setlocationTypeAttribute("");
+            setdescriptionLoationType("");
           } else {
             handleDeleteModalCloseLT();
-            handleAddLocation();
+            if (currentFormType == "edit") {
+              handleLocationEdit(editId, "Edit");
+            } else {
+              handleAddLocation();
+            }
           }
 
           //
         })
         .catch((error) => {
-          toast.error('Please Add Correct Value.');
+          toast.error("Please Add Correct Value.");
         });
     }
   }
@@ -204,27 +219,25 @@ function Location(props) {
   // ===========================Start Location Type Group====================================
   let tempLocation = [];
   const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocationGroup/`;
-  const [locationTypeGroupName, setLocationTypeGroupName] = useState('');
+  const [locationTypeGroupName, setLocationTypeGroupName] = useState("");
   const [locationTypeGroupDescription, setLocationTypeGroupDescription] =
-    useState('');
+    useState("");
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] =
-
-    useState('');
+    useState("");
   function createLocationTypeGroup(e) {
-    if (locationTypeGroupName === '') {
-      toast.error('Please Enter Name');
+    if (locationTypeGroupName === "") {
+      toast.error("Please Enter Name");
     }
-    if (locationTypeGroupDescription === '') {
-      toast.error('Please Enter Description.');
+    if (locationTypeGroupDescription === "") {
+      toast.error("Please Enter Description.");
     }
     if (tempLocation === []) {
-      toast.error('Please Select Lcoation.');
+      toast.error("Please Select Lcoation.");
     }
 
-    console.log('createLocationTypeGroup', e.target.name);
+    console.log("createLocationTypeGroup", e.target.name);
 
     locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
-
 
     axios
       .post(
@@ -239,20 +252,18 @@ function Location(props) {
       .then((response) => {
         // setPost(response.data);
         // setLocationTypeGroup(response.data);
-        toast.success('Location Group Added Sucessfully.');
+        toast.success("Location Group Added Sucessfully.");
 
-
-        if (e.target.name === 'save') {
+        if (e.target.name === "save") {
           handleLocationGroupModalCloseLG();
         } else {
-          setLocationTypeGroupName('');
+          setLocationTypeGroupName("");
           setLocationTypeGroupLocation([]);
-          setLocationTypeGroupDescription('');
+          setLocationTypeGroupDescription("");
         }
-
       })
       .catch((error) => {
-        toast.error('Please Add Correct Value.');
+        toast.error("Please Add Correct Value.");
       });
   }
   // ===========================End Location Type Group====================================
@@ -261,12 +272,12 @@ function Location(props) {
   useEffect(() => {
     axios
       .post(baseURL, {
-        email: 'admin@gmail.com',
-        password: 'admin@123',
+        email: "admin@gmail.com",
+        password: "admin@123",
       })
       .then((response) => {
         Token = response.data.token.access;
-        localStorage.setItem('token', Token);
+        localStorage.setItem("token", Token);
         setAccessToken(Token);
         dispatch(getLocationDetail());
         getLocation();
@@ -280,7 +291,7 @@ function Location(props) {
   // <!---- start add group in view location --->
   const handleAddToGroup = () => {
     setshowGroupModal(true);
-  }
+  };
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
@@ -296,13 +307,13 @@ function Location(props) {
   //Start Delete Function Location
 
   function deleteLocation() {
-    console.log('Access ID : ', deleteId);
+    console.log("Access ID : ", deleteId);
     axios
       .delete(
         `http://132.145.149.69:8000/api/location/accessSingleLocation/${deleteId}`,
         {
           headers: {
-            Accept: 'application/json',
+            Accept: "application/json",
             Authorization: `Bearer ${getAccessToken}`,
           },
         }
@@ -311,7 +322,7 @@ function Location(props) {
         setPost(response.data);
         handleDeleteModalClose();
         // handleClickEvent();
-        toast.error('Location Sucessfully Deleted');
+        toast.error("Location Sucessfully Deleted");
       });
   }
   //End  Delete Function Location
@@ -319,33 +330,33 @@ function Location(props) {
   // Start Add Location function
 
   function clearValue() {
-    setName('');
-    setAddress('');
-    setlocationType('');
-    setDescription('');
+    setName("");
+    setAddress("");
+    setlocationType("");
+    setDescription("");
     setgeofenceRadius(500);
-    getLocationType();
+    dispatch(getLocationTypesList());
   }
 
   function handleAddLocation() {
-    setName('');
-    setAddress('');
-    setlocationType('');
-    setDescription('');
+    setName("");
+    setAddress("");
+    setlocationType("");
+    setDescription("");
     setgeofenceRadius(500);
-    getLocationType();
+    dispatch(getLocationTypesList());
     handleShow();
   }
 
   function createLocation(buttontype) {
-    if (Name === '') {
-      toast.error('Please Enter Name');
+    if (Name === "") {
+      toast.error("Please Enter Name");
     }
-    if (Description === '') {
-      toast.error('Please Enter Description');
+    if (Description === "") {
+      toast.error("Please Enter Description");
     }
-    if (Address === '') {
-      toast.error('Please Enter Address');
+    if (Address === "") {
+      toast.error("Please Enter Address");
     }
     axios
       .post(
@@ -368,54 +379,34 @@ function Location(props) {
       )
       .then((response) => {
         setPost(response.data);
-        toast.success('Location Added Sucessfully.');
-        if (buttontype === 'save&add') {
-          setName('');
-          setAddress('');
-          setlocationType('');
-          setDescription('');
+        toast.success("Location Added Sucessfully.");
+        if (buttontype === "save&add") {
+          setName("");
+          setAddress("");
+          setlocationType("");
+          setDescription("");
           setgeofenceRadius(500);
         } else {
           handleClose();
         }
       })
       .catch((error) => {
-        toast.error('Please Add Correct Value.');
+        toast.error("Please Add Correct Value.");
       });
   }
   // End Add Location function
-
-  const allLocationTypesUrl = `http://132.145.149.69:8000/api/location/allLocationTypes/`;
-  function getLocationType() {
-    axios
-      .get(`${allLocationTypesUrl}`, {
-        headers: {
-          Accept: 'application/json',
-          Authorization: `Bearer ${getAccessToken}`,
-        },
-      })
-      .then((response) => {
-        setallLocationType([...response.data.results]);
-
-        return response;
-      });
-  }
 
   // Start Handle Location Edit
   function handleLocationEdit(id, name) {
     seteditAction(false);
     setviewAction(false);
-    console.log('Handle Location Edit : ', id);
-    if (name === 'Edit') {
+    console.log("Handle Location Edit : ", id);
+    if (name === "Edit") {
       seteditAction(true);
-      console.log('You Are Clicked Edit Button  : ', name);
     } else {
       setviewAction(true);
-
-      console.log('You Are Clicked View Button Button  : ', name);
     }
-    getLocationType();
-    // console.log("Display Location Type Display : ", getLocationType());
+    dispatch(getLocationTypesList());
     setEditId(id);
     setshowEditModal(true);
     axios
@@ -423,16 +414,15 @@ function Location(props) {
         `http://132.145.149.69:8000/api/location/accessSingleLocation/${id}/`,
         {
           headers: {
-            Accept: 'application/json',
+            Accept: "application/json",
             Authorization: `Bearer ${getAccessToken}`,
           },
         }
       )
       .then((response) => {
         // setPost(response.data);
-        console.log('Data  : ', response.data.geofence_radius);
         setNameEdit(response.data.name);
-        setLocationTypeEdit(response.data.type.name);
+        setLocationTypeEdit(response.data.type.id);
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
         setgeofenceRadiusEdit(response.data.geofence_radius);
@@ -452,7 +442,7 @@ function Location(props) {
           response.data.latitude,
           response.data.longitude,
           `${response.data.address}`
-        )
+        );
         // handleEditModalClose();
       });
   }
@@ -460,9 +450,9 @@ function Location(props) {
 
   // Start Edit Location function
   function editLocation() {
-    console.log('Edit Access ID : ', editId);
+    console.log("Edit Access ID : ", editId);
     console.log(
-      'Edit Model Value : ',
+      "Edit Model Value : ",
       addressEdit,
       nameEdit,
       locationTypeEdit,
@@ -470,7 +460,7 @@ function Location(props) {
       Address,
       geofenceRadiusEdit
     );
-    console.log('Lat Long From Edit  Model  : ', coords.lng, coords.lat);
+    console.log("Lat Long From Edit  Model  : ", coords.lng, coords.lat);
 
     axios
       .put(
@@ -487,7 +477,7 @@ function Location(props) {
         },
         {
           headers: {
-            Accept: 'application/json',
+            Accept: "application/json",
             Authorization: `Bearer ${getAccessToken}`,
           },
         }
@@ -495,15 +485,14 @@ function Location(props) {
       .then((response) => {
         setPost(response.data);
         // setName();
-        toast.success('Location Updated Sucessfully.');
-        console.log('Edit Data Put Requests : ', response.data);
+        toast.success("Location Updated Sucessfully.");
+        console.log("Edit Data Put Requests : ", response.data);
         handleEditModalClose();
       });
   }
   // End Edit Location function
 
   //End Post Request
-
   const visiblePopup = (val) => {
     setshowPopup(val);
   };
@@ -511,18 +500,18 @@ function Location(props) {
   const autosuggest = (e) => {
     let searchString = e.target.value;
     setAddress(searchString);
-    if (searchString != '') {
+    if (searchString != "") {
       fetch(
         `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
       )
         .then((res) => res.json())
         .then((json) => {
-          console.log('marker list ==> ', json);
+          console.log("marker list ==> ", json);
           var innerHTML = [];
           var innerHTMLEdit = [];
           if (json.length != 0) {
             let dropData = json.items.map((item) => {
-              if ((item.position != undefined) & (item.position != ''))
+              if ((item.position != undefined) & (item.position != ""))
                 innerHTML.push({
                   lat: item.position.lat,
                   lng: item.position.lng,
@@ -540,8 +529,6 @@ function Location(props) {
         });
     }
   };
-
-  console.log("address-->", Address);
 
   const addMarkerToMap = (lat, lng, title) => {
     setAddress(title);
@@ -564,18 +551,16 @@ function Location(props) {
   function handleNewLocationType() {
     // handleShow();
     handleClose();
-
     setshowDeleteModalLT(true);
   }
   // End Edit Data Model Location
 
   const getLocation = () => {
-
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(showPosition);
     } else {
       // x.innerHTML = "Geolocation is not supported by this browser.";
-      alert('Geolocation is not supported by this browser.');
+      alert("Geolocation is not supported by this browser.");
     }
   };
 
@@ -584,7 +569,11 @@ function Location(props) {
     //   lat: latitudeEdit,
     //   lng: longtitudeEdit,
     // };
-    console.log("check lat lng ==> ", position.coords.latitude, position.coords.longitude);
+    console.log(
+      "check lat lng ==> ",
+      position.coords.latitude,
+      position.coords.longitude
+    );
     const coordsdata1 = {
       lat: position.coords.latitude,
       lng: position.coords.longitude,
@@ -602,20 +591,11 @@ function Location(props) {
   useEffect(() => {
     getLocation();
     dispatch(getLocationGroupsList());
+    dispatch(getLocationTypesList());
   }, []);
 
-  // function updateLocation({ coords }) {
-  //   setFilterState({
-  //     ...filterState,
-  //     currentLocation: {
-  //       lat: coords.latitude,
-  //       lng: coords.longitude,
-  //     },
-  //   });
-  // }
-
   function requestLocation() {
-    if ('geolocation' in navigator) {
+    if ("geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(showPosition);
     }
   }
@@ -626,9 +606,9 @@ function Location(props) {
 
   const getLocation2 = () => {
     if (!navigator.geolocation) {
-      setStatus('Geolocation is not supported by your browser');
+      setStatus("Geolocation is not supported by your browser");
     } else {
-      setStatus('Locating...');
+      setStatus("Locating...");
       navigator.geolocation.getCurrentPosition(
         (position) => {
           setStatus(null);
@@ -636,28 +616,28 @@ function Location(props) {
           setLng(position.coords.longitude);
         },
         () => {
-          setStatus('Unable to retrieve your location');
+          setStatus("Unable to retrieve your location");
         }
       );
     }
   };
 
   const handleAllChange = () => {
-    console.log('Access Value : ', selectAllLocation);
     if (selectAllLocation) {
-      console.log('Access Value 2: ', selectAllLocation);
       setSelectAllLocation(false);
     } else {
       setSelectAllLocation(true);
     }
   };
 
-  function cancelButtonLT(value) {
+  function cancelButtonLT(value, type = "") {
+    setcurrentFormType(type);
+    if (type == "edit") {
+      setshowEditModal(false);
+    }
     setCancelValue(value);
     handleNewLocationType();
-    console.log('Clicked Button Value:', value);
     if (selectAllLocation) {
-      console.log('Access Value 2: ', selectAllLocation);
       setSelectAllLocation(false);
     } else {
       setSelectAllLocation(true);
@@ -665,8 +645,12 @@ function Location(props) {
   }
 
   function cancel() {
-    if (cancelValue === 'createnewtype') {
-      handleAddLocation();
+    if (cancelValue === "createnewtype") {
+      if (currentFormType == "edit") {
+        handleLocationEdit(editId, "Edit");
+      } else {
+        handleAddLocation();
+      }
     } else {
       handleDeleteModalCloseLT();
     }
@@ -678,13 +662,8 @@ function Location(props) {
 
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
-    let temp = [];
-    allLocation?.results?.map((data) => {
-      temp.push({ id: data.id, name: data.name });
-    });
-    setLocation(temp);
   }
-  
+
   return (
     <>
       <div className="dashboard-view">
@@ -703,13 +682,12 @@ function Location(props) {
                   <Modal.Title>Add First Location</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-
                   <Form>
                     <Row>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Name <span className="require-star">*</span>{' '}
+                            Name <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control
                             type="name"
@@ -723,8 +701,8 @@ function Location(props) {
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
                           <Form.Label>
-                            Location Type{' '}
-                            <span className="require-star">*</span>{' '}
+                            Location Type{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select
                             aria-label="Default select example"
@@ -733,7 +711,7 @@ function Location(props) {
                             onChange={(e) => setlocationType(e.target.value)}
                           >
                             <option>Select Type</option>
-                            {allLocationType.map((data, index) => {
+                            {allLocationType?.results?.map((data, index) => {
                               return (
                                 <>
                                   <option value={data.id}>{data.name}</option>
@@ -741,10 +719,6 @@ function Location(props) {
                                 </>
                               );
                             })}
-
-                            {/* <option value="One">One</option>
-                            <option value="Two">Two</option>
-                            <option value="Three">Three</option> */}
                           </Form.Select>
                         </Form.Group>
                         <Form.Text
@@ -753,7 +727,7 @@ function Location(props) {
                         >
                           <Nav.Link
                             onClick={() => {
-                              cancelButtonLT('createnewtype');
+                              cancelButtonLT("createnewtype");
                             }}
                           >
                             + Create New Type
@@ -763,13 +737,13 @@ function Location(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{' '}
+                            Description <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
-                              style={{ height: '150px' }}
+                              style={{ height: "150px" }}
                               // defaultValue={Description}
                               value={Description}
                               onChange={(e) => setDescription(e.target.value)}
@@ -779,7 +753,7 @@ function Location(props) {
                       </Col>
                       <Col lg={12}>
                         <Form.Label>
-                          Address <span className="require-star">*</span>{' '}
+                          Address <span className="require-star">*</span>{" "}
                         </Form.Label>
                         <Form.Control
                           type="name"
@@ -824,7 +798,7 @@ function Location(props) {
                             </ul>
                           </div>
                         ) : (
-                          ''
+                          ""
                         )}
                       </Col>
 
@@ -882,7 +856,7 @@ function Location(props) {
                   <div className="model-footer-right">
                     <Button
                       className="btn-outline"
-                      onClick={() => createLocation('save&add')}
+                      onClick={() => createLocation("save&add")}
                       //     clearValue(); //   (() => { // {() =>
                       //     console.log("Clear Console Clocked");
                       //   })()(() => {
@@ -898,14 +872,14 @@ function Location(props) {
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={() => createLocation('save')}
-                    //   (() => { // {() =>
-                    //     clearValue();
-                    //   })()(() => {
-                    //     createLocation("save");
-                    //   })()
-                    // }
-                    // {() => createLocation("save")}
+                      onClick={() => createLocation("save")}
+                      //   (() => { // {() =>
+                      //     clearValue();
+                      //   })()(() => {
+                      //     createLocation("save");
+                      //   })()
+                      // }
+                      // {() => createLocation("save")}
                     >
                       Save Place
                     </Button>
@@ -938,41 +912,60 @@ function Location(props) {
                     </>
                     //
                   )}
-                  {/* <Button variant="outline-primary">+ Add to Group</Button>{" "} */}
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
                     <Row>
-
                       {/* location-add-group-model */}
-                      {showGroupModal ? <div className='location-add-group-model'>
-                        <div className='modal-header-add-group'>
-                          <div className='modal-title'>
-                            <h4>Add to Group</h4>
-                          </div>
-                          <div className='add-group-model-body'>
-                            <Form.Group className="mb-3">
-                            <Form.Label>Location Groups</Form.Label>
-                              <Form.Select aria-label="Default select example" onChange={(e) => setLocationGroup(e.target.value)}>
-                                <option value="">Select Group</option>
-                                {allLocationGroup?.results?.map((data) => (
-                                  <option value={data.id}>{data.name}</option>
-                                ))}
-                              </Form.Select>
-                            </Form.Group>
-                          </div>
-                          <div className='add-group-model-footer'>
-                            <Button variant='' className='add-group-cancel' onClick={handleGroupModalClose}>Cancel</Button>
-                            <Button variant='' className='add-group-add' onClick={handleSaveLocationGroup}>Add</Button>
+                      {showGroupModal ? (
+                        <div className="location-add-group-model">
+                          <div className="modal-header-add-group">
+                            <div className="modal-title">
+                              <h4>Add to Group</h4>
+                            </div>
+                            <div className="add-group-model-body">
+                              <Form.Group className="mb-3">
+                                <Form.Label>Location Groups</Form.Label>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  onChange={(e) =>
+                                    setLocationGroup(e.target.value)
+                                  }
+                                >
+                                  <option value="">Select Group</option>
+                                  {allLocationGroup?.results?.map((data) => (
+                                    <option value={data.id}>{data.name}</option>
+                                  ))}
+                                </Form.Select>
+                              </Form.Group>
+                            </div>
+                            <div className="add-group-model-footer">
+                              <Button
+                                variant=""
+                                className="add-group-cancel"
+                                onClick={handleGroupModalClose}
+                              >
+                                Cancel
+                              </Button>
+                              <Button
+                                variant=""
+                                className="add-group-add"
+                                onClick={handleSaveLocationGroup}
+                              >
+                                Add
+                              </Button>
+                            </div>
                           </div>
                         </div>
-                      </div> : ''}
+                      ) : (
+                        ""
+                      )}
                       {/* --- */}
 
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Name <span className="require-star">*</span>{' '}
+                            Name <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control
                             type="name"
@@ -986,8 +979,8 @@ function Location(props) {
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
                           <Form.Label>
-                            Location Type{' '}
-                            <span className="require-star">*</span>{' '}
+                            Location Type{" "}
+                            <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select
                             aria-label="Default select example"
@@ -998,36 +991,45 @@ function Location(props) {
                             }
                           >
                             <option>Select Type</option>
-                            {allLocationType.map((locationtypedata, index) => {
-                              return (
-                                <>
-                                  <option value={locationtypedata.id}>
-                                    {locationtypedata.name}
-                                  </option>
-                                  <br />
-                                </>
-                              );
-                            })}
-
-                            {/* <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option> */}
+                            {allLocationType?.results?.map(
+                              (locationtypedata, index) => {
+                                return (
+                                  <>
+                                    <option
+                                      value={locationtypedata.id}
+                                      selected={
+                                        locationTypeEdit == locationtypedata.id
+                                      }
+                                    >
+                                      {locationtypedata.name}
+                                    </option>
+                                    <br />
+                                  </>
+                                );
+                              }
+                            )}
                           </Form.Select>
                         </Form.Group>
                         <Form.Text className="text-muted my-2 d-block">
-                          <Nav.Link>+ Create New Type</Nav.Link>
+                          <Nav.Link
+                            onClick={() => {
+                              cancelButtonLT("createnewtype", "edit");
+                            }}
+                          >
+                            + Create New Type
+                          </Nav.Link>
                         </Form.Text>
                       </Col>
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{' '}
+                            Description <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
-                              style={{ height: '150px' }}
+                              style={{ height: "150px" }}
                               defaultValue={descriptionEdit}
                               value={descriptionEdit}
                               onChange={(e) =>
@@ -1040,7 +1042,7 @@ function Location(props) {
                       <Col lg={12}>
                         <div className="add-location mb-4">
                           <Form.Label>
-                            Address <span className="require-star">*</span>{' '}
+                            Address <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control
                             type="name"
@@ -1089,33 +1091,24 @@ function Location(props) {
                             </ul>
                           </div>
                         ) : (
-                          ''
+                          ""
                         )}
                       </Col>
 
-                      {/* <Col lg={12}>
-                        
-                        <LocationMap />
-                      </Col> */}
                       <Col lg={12}>
                         {/* Here  Map Component */}
-                        {/* <LocationSearch /> */}
                         <div className="map-control">
                           <GoogleCustomMap
                             coords={coords}
                             address={addressEdit}
                             geofenceRadius={geofenceRadiusEdit}
                           />
-                          {/* <LocationHereMap />
-                          Google Map
-                          <AddressGoogleMap /> */}
                         </div>
-                        {/* <DisplayMapFC /> */}
                       </Col>
                       <Col lg={6} className="my-3">
                         <Form.Label>
-                          Geofence radius{' '}
-                          <span className="require-star">*</span>{' '}
+                          Geofence radius{" "}
+                          <span className="require-star">*</span>{" "}
                         </Form.Label>
                         <Form.Select
                           defaultValue={geofenceRadiusEdit}
@@ -1203,7 +1196,7 @@ function Location(props) {
                           className="btn-fill"
                           variant=""
                           disabled
-                        // onClick={editLocation}
+                          // onClick={editLocation}
                         >
                           Edit
                         </Button>
@@ -1211,19 +1204,6 @@ function Location(props) {
                     </>
                     //
                   )}
-
-                  {/* <div className="model-footer-right">
-                    <Button className="btn-outline" variant="">
-                      Delete
-                    </Button>
-                    <Button
-                      className="btn-fill"
-                      variant=""
-                      onClick={editLocation}
-                    >
-                      Save
-                    </Button>
-                  </div> */}
                 </Modal.Footer>
               </Modal>
             </Col>
@@ -1320,10 +1300,10 @@ function Location(props) {
                     <CustomizedButton
                       variant=""
                       className="btn btn-opacity"
-                      onClick={() => cancelButtonLT('addtype')}
+                      onClick={() => cancelButtonLT("addtype")}
                       icon={addIconColor}
                       name="Add Type"
-                    // onClick={setshowDeleteModalLT}
+                      // onClick={setshowDeleteModalLT}
                     />
                     <CustomizedButton
                       variant=""
@@ -1331,7 +1311,7 @@ function Location(props) {
                       onClick={() => handleAddLocation(true)}
                       icon={addIconColor}
                       name="Add Location"
-                    // onClick={setshowDeleteModalLT}
+                      // onClick={setshowDeleteModalLT}
                     />
 
                     {/* <img src={addIconColor} alt="" /> Add Type
@@ -1351,7 +1331,7 @@ function Location(props) {
                     <thead>
                       <tr>
                         <th>
-                          {' '}
+                          {" "}
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
@@ -1370,8 +1350,7 @@ function Location(props) {
                     </thead>
                     <tbody>
                       {currentTableData?.map((data, index) => {
-
-                        console.log('data', data);
+                        console.log("data", data);
 
                         return (
                           <>
@@ -1385,7 +1364,7 @@ function Location(props) {
                               </td>
 
                               <td>{data.name}</td>
-                              <td>{data.type['name']}</td>
+                              <td>{data.type["name"]}</td>
                               <td>{data.address}</td>
                               <td>
                                 <div className="customer-box">
@@ -1401,37 +1380,37 @@ function Location(props) {
                                         <li>
                                           <span className="customer-list mb-1">
                                             Customer 3
-                                          </span>{' '}
+                                          </span>{" "}
                                         </li>
                                         <li>
                                           <span className="customer-list mb-1">
                                             Customer 3
-                                          </span>{' '}
+                                          </span>{" "}
                                         </li>
                                         <li>
                                           <span className="customer-list mb-1">
                                             Customer 3
-                                          </span>{' '}
+                                          </span>{" "}
                                         </li>
                                         <li>
                                           <span className="customer-list mb-1">
                                             Customer 3
-                                          </span>{' '}
+                                          </span>{" "}
                                         </li>
                                         <li>
                                           <span className="customer-list mb-1">
                                             Customer 3
-                                          </span>{' '}
+                                          </span>{" "}
                                         </li>
                                         <li>
                                           <span className="customer-list mb-1">
                                             Customer 3
-                                          </span>{' '}
+                                          </span>{" "}
                                         </li>
                                       </ul>
                                     </div>
                                   ) : (
-                                    ''
+                                    ""
                                   )}
                                 </div>
                               </td>
@@ -1451,7 +1430,7 @@ function Location(props) {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        handleLocationEdit(data.id, 'View');
+                                        handleLocationEdit(data.id, "View");
                                       }}
                                     >
                                       View
@@ -1459,9 +1438,9 @@ function Location(props) {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        handleLocationEdit(data.id, 'Edit');
+                                        handleLocationEdit(data.id, "Edit");
                                       }}
-                                    // onClick={() => setshowEditModal(true)}
+                                      // onClick={() => setshowEditModal(true)}
                                     >
                                       Edit
                                     </Dropdown.Item>
@@ -1506,7 +1485,7 @@ function Location(props) {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <a href="">Projaix</a>{' '}
+                    Created by <a href="">Projaix</a>{" "}
                   </p>
                 </div>
                 <div className="footer-right">
@@ -1562,7 +1541,7 @@ function Location(props) {
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>
-                      Location Type Name <span className="require-star">*</span>{' '}
+                      Location Type Name <span className="require-star">*</span>{" "}
                     </Form.Label>
                     <Form.Control
                       type="text"
@@ -1576,8 +1555,8 @@ function Location(props) {
                 <Col lg={6}>
                   <Form.Group className=" " controlId="">
                     <Form.Label>
-                      Location Type Attribute{' '}
-                      <span className="require-star">*</span>{' '}
+                      Location Type Attribute{" "}
+                      <span className="require-star">*</span>{" "}
                     </Form.Label>
                     <Form.Select
                       aria-label="Default select example"
@@ -1594,13 +1573,13 @@ function Location(props) {
                 <Col lg={12}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>
-                      Description <span className="require-star">*</span>{' '}
+                      Description <span className="require-star">*</span>{" "}
                     </Form.Label>
                     <FloatingLabel controlId="floatingTextarea2">
                       <Form.Control
                         as="textarea"
                         placeholder="Short Description Here (50 words)"
-                        style={{ height: '150px' }}
+                        style={{ height: "150px" }}
                         onChange={(e) =>
                           setdescriptionLoationType(e.target.value)
                         }
@@ -1622,15 +1601,15 @@ function Location(props) {
               <Button
                 className="btn-outline"
                 variant=""
-                onClick={() => createLocationTypes('save&add')}
+                onClick={() => createLocationTypes("save&add")}
               >
                 Save & Add Another
               </Button>
               <Button
                 className="btn-fill"
                 variant=""
-                onClick={() => createLocationTypes('save')}
-              // onClick={createLocationTypes}
+                onClick={() => createLocationTypes("save")}
+                // onClick={createLocationTypes}
               >
                 {/* Same as */}
                 Save Place
@@ -1640,196 +1619,14 @@ function Location(props) {
         </Modal>
       </Col>
       <Col lg={12}>
-        <Modal
-          className="new-wastemgmt-model"
-          show={showLocationGroupModalLG}
-          onHide={handleLocationGroupModalCloseLG}
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>Add New Location Type Group</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            <Form>
-              <Row>
-                <Col lg={6}>
-                  <Form.Group className="zone-type-name" controlId="">
-                    <Form.Label>
-                      Location Group Name{' '}
-                      <span className="require-star">*</span>{' '}
-                    </Form.Label>
-                    <Form.Control
-                      type="name"
-                      value={locationTypeGroupName}
-                      placeholder="Name Here"
-                      onChange={(e) => setLocationTypeGroupName(e.target.value)}
-                    />
-                  </Form.Group>
-                </Col>
-
-                <Col lg={12}>
-                  <Form.Group className="mb-3" controlId="">
-                    <Form.Label>
-                      Description <span className="require-star">*</span>{' '}
-                    </Form.Label>
-                    <FloatingLabel controlId="floatingTextarea2">
-                      <Form.Control
-                        as="textarea"
-                        placeholder="Short Description Here (50 words)"
-                        value={locationTypeGroupDescription}
-
-                        style={{ height: '100px' }}
-
-                        onChange={(e) =>
-                          setLocationTypeGroupDescription(e.target.value)
-                        }
-                      />
-                    </FloatingLabel>
-                  </Form.Group>
-                </Col>
-                <Col lg={6}>
-                  {/* <Form.Group as={Col} controlId="my_multiselect_field">
-                    <Form.Label>My multiselect</Form.Label>
-
-                    <Form.Select aria-label="Default select example">
-                      <option value="field1">Field 1</option>
-                      <option value="field2">Field 2</option>
-                      <option value="field3">Field 3</option>
-                    </Form.Select>
-                  </Form.Group> */}
-
-                  {console.log(
-                    'setLocationTypeGroupLocation',
-                    locationTypeGroupLocation
-                  )}
-                  <Form.Label>Add Location(s)</Form.Label>
-                  <Multiselect
-                    options={location}
-                    displayValue="name"
-                    selectedValues={locationTypeGroupLocation}
-                    onSelect={(data) => setLocationTypeGroupLocation(data)}
-                    onRemove={(data) => setLocationTypeGroupLocation(data)}
-                  />
-
-
-                  {/* <Form.Group
-                    className="mb-3 zone-type-created"
-                    controlId=""
-                    value={location}
-                    onChange={(e) =>
-                      setLocation(
-                        [].slice
-                          .call(e.target.selectedOptions)
-                          .map((item) => item.value)
-                      )
-                    } */}
-                  {/* > */}
-
-                  {/* <Form.Label>Add Locations's</Form.Label>
-
-                    <Form.Control
-                      type="text"
-                      placeholder="Admin 24-08-2022"
-                      onChange={(e) =>
-                        setLocationTypeGroupLocation(e.target.value)
-                      }
-                    />
-                  </Form.Group> */}
-
-                </Col>
-                <Col lg={6}>
-                  <Form.Group className="mb-3 zone-type-created" controlId="">
-                    <Form.Label>Grouped Locations</Form.Label>
-                    <div className="grouped-locations-box">
-                      {/* allLocation.results.map */}
-                      {/* {allLocation.results.map((data) => {
-                        return (
-                          <>
-                            <div className="grouped-locations-list">
-                              <h3>{data.name}</h3>
-                              <div className="grouped-address-cite">
-                                <p>Adress name</p>
-                                <span>Suburb City</span>
-                              </div>
-
-                              <a href="#" className="location-list-close-icon">
-                                <img src={LocationClose} alt="" />
-                              </a>
-                            </div>
-
-                            <br />
-                          </>
-                        );
-                      })} */}
-
-                      <div className="grouped-locations-list">
-                        <h3>Location 1</h3>
-                        <div className="grouped-address-cite">
-                          <p>Adress name</p>
-                          <span>Suburb City</span>
-                        </div>
-                        <a href="#" className="location-list-close-icon">
-                          <img src={LocationClose} alt="" />
-                        </a>
-                      </div>
-                      <div className="grouped-locations-list">
-                        <h3>Location 1</h3>
-                        <div className="grouped-address-cite">
-                          <p>Adress name</p>
-                          <span>Suburb City</span>
-                        </div>
-                        <a href="#" className="location-list-close-icon">
-                          <img src={LocationClose} alt="" />
-                        </a>
-                      </div>
-                      <div className="grouped-locations-list">
-                        <h3>Location 1</h3>
-                        <div className="grouped-address-cite">
-                          <p>Adress name</p>
-                          <span>Suburb City</span>
-                        </div>
-                        <a href="#" className="location-list-close-icon">
-                          <img src={LocationClose} alt="" />
-                        </a>
-                      </div>
-                    </div>
-                  </Form.Group>
-
-                </Col>
-              </Row>
-            </Form>
-          </Modal.Body>
-          <Modal.Footer>
-            <div className="model-footer-left">
-              <Button
-                className="btn-null"
-                variant=""
-                onClick={handleLocationGroupModalCloseLG}
-              >
-                Cancel
-              </Button>
-            </div>
-            <div className="model-footer-right">
-
-              <Button
-                name="saveAdd"
-                className="btn-outline"
-                variant=""
-                onClick={(e) => createLocationTypeGroup(e)}
-              >
-                Save & Add Another
-              </Button>
-              <Button
-                name="save"
-                className="btn-fill"
-                variant=""
-                onClick={(e) => createLocationTypeGroup(e)}
-
-              >
-                Save
-              </Button>
-            </div>
-          </Modal.Footer>
-        </Modal>
+        {showLocationGroupModalLG ? (
+          <AddGroup
+            show={showLocationGroupModalLG}
+            handleClose={handleLocationGroupModalCloseLG}
+          />
+        ) : (
+          ""
+        )}
       </Col>
       {/* Add Group Model */}
 
