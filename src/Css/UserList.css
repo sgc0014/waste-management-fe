@@ -1,30 +1,39 @@
-.dashboard-table.user-list-table .table thead tr th:first-child{
+.dashboard-table.user-list-table .table thead tr th:first-child {
     width: 5%;
 }
-.dashboard-table.user-list-table .table thead tr th:nth-child(2){
+
+.dashboard-table.user-list-table .table thead tr th:nth-child(2) {
     width: 20%;
 }
-.dashboard-table.user-list-table .table thead tr th:nth-child(3){
+
+.dashboard-table.user-list-table .table thead tr th:nth-child(3) {
     width: 15%;
 }
-.dashboard-table.user-list-table .table thead tr th:nth-child(4){
+
+.dashboard-table.user-list-table .table thead tr th:nth-child(4) {
     width: 15%;
 }
-.dashboard-table.user-list-table .table thead tr th:nth-child(5){
+
+.dashboard-table.user-list-table .table thead tr th:nth-child(5) {
     width: 15%;
 }
-.dashboard-table.user-list-table .table thead tr th:nth-child(6){
+
+.dashboard-table.user-list-table .table thead tr th:nth-child(6) {
     width: 20%;
 }
-.dashboard-table.user-list-table .table thead tr th:nth-child(7){
+
+.dashboard-table.user-list-table .table thead tr th:nth-child(7) {
     width: 15%;
 }
-.active-status{
+
+.active-status {
     color: #41C76D;
 }
-.invited-status{
+
+.invited-status {
     color: #3292EB;
 }
+
 .invite-user-btn {
     height: 44px;
     background-color: #E9E9ED;
@@ -39,17 +48,21 @@
     gap: 20px;
     border: none;
 }
-.invite-user-btn:hover{
-    background-color: #E9E9ED;   
+
+.invite-user-btn:hover {
+    background-color: #E9E9ED;
     color: #3292EB;
 }
-.invite-user-btn:focus{
-    background-color: #E9E9ED;   
+
+.invite-user-btn:focus {
+    background-color: #E9E9ED;
     color: #3292EB;
 }
-.invite-user-btn:focus img{
+
+.invite-user-btn:focus img {
     filter: inherit !important;
 }
+
 .modal-title {
     font-style: normal;
     font-weight: 400;
@@ -57,12 +70,14 @@
     line-height: 27px;
     color: #181C32;
 }
-.invite-new-user-model input{
+
+.invite-new-user-model input {
     background-color: #F5F8FA;
     border: none;
     padding: 11px;
     font-size: 14px;
 }
+
 .new-user-role-list {
     display: flex;
     align-items: center;
@@ -91,6 +106,225 @@
     color: #7E8299;
     margin: 0;
 }
-.new-user-role-list .form-check-input:checked[type=checkbox]{
+
+.new-user-role-list .form-check-input:checked[type=checkbox] {
     background-size: 18px;
+}
+
+.security-options-heading {
+    padding-top: 17px;
+}
+
+.security_options {
+    display: flex;
+    align-items: center;
+    padding: 0 0px 20px 0;
+}
+
+.security_details p {
+    margin: 0;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #181C32;
+}
+
+.security-options-heading {
+    margin-bottom: 6px;
+}
+
+.profile_img p {
+    margin: 0;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 29px;
+    color: #3F4254;
+    line-height: 109px;
+}
+
+.profile_img {
+    height: 109px;
+    width: 109px;
+    background: #D9D9D9;
+    border-radius: 110px;
+    text-align: center;
+}
+
+.profile_page_wrp {
+    padding-bottom: 40px;
+}
+
+.profile-details-text {
+    margin-left: 49px;
+}
+
+.profile_location {
+    display: block;
+    text-align: right;
+}
+
+.profile_img_details {
+    display: flex;
+    align-items: center;
+}
+
+.profile_heading {
+    margin-left: 49px;
+}
+
+.profile_heading p {
+    margin-bottom: 0;
+}
+
+.profile_tab_content {
+    background-color: transparent !important;
+    padding: 36px 0 !important;
+    padding-top: 0 !important;
+}
+
+.profilePage_details {
+    text-align: left;
+}
+
+.profilePage_details input {
+    height: 44px;
+    background-color: #F5F8FA;
+    border: none;
+    padding: 11px;
+    font-size: 14px;
+}
+
+.profilePage_details label {
+    margin-bottom: 6px;
+}
+
+.border-none {
+    border: none;
+}
+
+.profile_page_button {
+    padding-top: 30px;
+}
+
+.delete_profile_button {
+    background: #B5B5C3;
+    border-radius: 6.175px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #FFFFFF;
+    padding: 11px 9px;
+    border: none;
+}
+
+.profile_page_button button {
+    margin-right: 12px;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.profile_page_button {
+    text-align: left;
+}
+
+.profile_events table th {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 19px;
+    text-transform: uppercase;
+    color: #A1A5B7;
+}
+
+.profile_events table td {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #7E8299;
+    padding: 16px 11px;
+    border-top: 1px solid #EFF2F5;
+}
+
+.e_heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.events_d {
+    display: flex;
+    align-content: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #EFF2F5;
+}
+
+
+.e-details p {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 21px;
+    color: #7E8299;
+    margin-bottom: 0 !important
+}
+
+.e-details p strong {
+    color: #181C32;
+    font-weight: 400 !important;
+}
+
+.e-details p span {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 11px;
+    text-align: center;
+    color: #7239EA;
+    background: #F8F5FF;
+    border-radius: 5.525px;
+    padding: 4px 4px;
+    margin-left: 22px;
+}
+
+.events_date p {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 21px;
+    text-align: right;
+    color: #7E8299;
+    margin-bottom: 0 !important;
+}
+
+.Download_Report_button {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+    color: #009EF7;
+    background: #F1FAFF;
+    border-radius: 5.525px;
+    padding: 9px 8px;
+}
+
+.viewUser{
+    margin-top: 28px;
 }

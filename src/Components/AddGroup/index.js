@@ -1,0 +1,186 @@
+import React, { useState, useMemo, useEffect } from "react";
+import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
+import FloatingLabel from "react-bootstrap/FloatingLabel";
+import { toast } from "react-toastify";
+import { useDispatch, useSelector } from "react-redux";
+import { Multiselect } from "multiselect-react-dropdown";
+import {
+  getLocationDetail,
+  saveLocationGroup,
+  setInitialVal,
+} from "../../Redux/Action/locationAction.js";
+
+let tempLocation = [];
+
+const AddGroup = (props) => {
+  const { show, handleClose } = props;
+  const { allLocation, successAddLocationGroup } = useSelector(
+    (state) => state.locationReducer
+  );
+  const dispatch = useDispatch();
+
+  const [buttonType, setbuttonType] = useState("");
+  const [location, setLocation] = useState([]);
+  const [locationTypeGroupName, setLocationTypeGroupName] = useState("");
+  const [locationTypeGroupDescription, setLocationTypeGroupDescription] =
+    useState("");
+  const [locationTypeGroupLocation, setLocationTypeGroupLocation] = useState(
+    []
+  );
+
+  useEffect(() => {
+    let temp = [];
+    allLocation?.results?.map((data) => {
+      temp.push({ id: data.id, name: data.name, address: data.address });
+    });
+    setLocation(temp);
+  }, [allLocation]);
+
+  useEffect(() => {
+    if (successAddLocationGroup?.id) {
+      toast.success("Location Group Added Sucessfully.");
+      if (buttonType === "save") {
+        handleClose();
+        setLocationTypeGroupName("");
+        setLocationTypeGroupLocation([]);
+        setLocationTypeGroupDescription("");
+      } else {
+        setLocationTypeGroupName("");
+        setLocationTypeGroupLocation([]);
+        setLocationTypeGroupDescription("");
+      }
+      dispatch(setInitialVal());
+    }
+  }, [successAddLocationGroup]);
+
+  useEffect(() => {
+    dispatch(getLocationDetail());
+  }, []);
+
+  const createLocationTypeGroup = (e) => {
+    setbuttonType(e.target.name);
+    if (locationTypeGroupName === "") {
+      toast.error("Please Enter Name");
+    }
+    if (locationTypeGroupDescription === "") {
+      toast.error("Please Enter Description.");
+    }
+    if (tempLocation === []) {
+      toast.error("Please Select Location.");
+    }
+
+    locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
+    const requestData = {
+      name: locationTypeGroupName,
+      description: locationTypeGroupDescription,
+      location: tempLocation,
+    };
+    dispatch(saveLocationGroup(requestData));
+  };
+
+  return (
+    <>
+      <Modal className="new-wastemgmt-model" show={show} onHide={handleClose}>
+        <Modal.Header closeButton>
+          <Modal.Title>Add New Location Type Group</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form>
+            <Row>
+              <Col lg={6}>
+                <Form.Group className="zone-type-name" controlId="">
+                  <Form.Label>
+                    Location Group Name <span className="require-star">*</span>{" "}
+                  </Form.Label>
+                  <Form.Control
+                    type="name"
+                    value={locationTypeGroupName}
+                    placeholder="Name Here"
+                    onChange={(e) => setLocationTypeGroupName(e.target.value)}
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col lg={12}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>
+                    Description <span className="require-star">*</span>{" "}
+                  </Form.Label>
+                  <FloatingLabel controlId="floatingTextarea2">
+                    <Form.Control
+                      as="textarea"
+                      placeholder="Short Description Here (50 words)"
+                      value={locationTypeGroupDescription}
+                      style={{ height: "100px" }}
+                      onChange={(e) =>
+                        setLocationTypeGroupDescription(e.target.value)
+                      }
+                    />
+                  </FloatingLabel>
+                </Form.Group>
+              </Col>
+              <Col lg={6}>
+                <Form.Label>Add Location(s) test</Form.Label>
+                <Multiselect
+                  options={location}
+                  displayValue="name"
+                  selectedValues={locationTypeGroupLocation}
+                  onSelect={(data) => setLocationTypeGroupLocation(data)}
+                  onRemove={(data) => setLocationTypeGroupLocation(data)}
+                />
+              </Col>
+              <Col lg={6}>
+                <Form.Group className="mb-3 zone-type-created" controlId="">
+                  <Form.Label>Grouped Locations</Form.Label>
+                  <div className="grouped-locations-box">
+                    {console.log(
+                      "locationTypeGroupLocation ===> ",
+                      locationTypeGroupLocation
+                    )}
+                    {locationTypeGroupLocation.length > 0 &&
+                      locationTypeGroupLocation.map((locadata) => (
+                        <div className="grouped-locations-list">
+                          <h3>{locadata.name}</h3>
+                          <div className="grouped-address-cite">
+                            <span>{locadata.address.substr(0, 13)}</span>
+                          </div>
+                          <a href="#" className="location-list-close-icon"></a>
+                        </div>
+                      ))}
+                  </div>
+                </Form.Group>
+              </Col>
+            </Row>
+          </Form>
+        </Modal.Body>
+        <Modal.Footer>
+          <div className="model-footer-left">
+            <Button className="btn-null" variant="" onClick={handleClose}>
+              Cancel
+            </Button>
+          </div>
+          <div className="model-footer-right">
+            <Button
+              name="saveAdd"
+              className="btn-outline"
+              variant=""
+              onClick={(e) => createLocationTypeGroup(e)}
+            >
+              Save & Add Another
+            </Button>
+            <Button
+              name="save"
+              className="btn-fill"
+              variant=""
+              onClick={(e) => createLocationTypeGroup(e)}
+            >
+              Save
+            </Button>
+          </div>
+        </Modal.Footer>
+      </Modal>
+    </>
+  );
+};
+
+export default AddGroup;

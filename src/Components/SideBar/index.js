@@ -70,6 +70,7 @@ import ZoneTypes from '../../Pages/ZoneTypes';
 import Objects from '../../Pages/Objects';
 import Users from '../../Pages/Users';
 import Roles from '../../Pages/Roles';
+import UserDetails from '../../Pages/Users/profile';
 
 const SideBar = () => {
   const history = useHistory();
@@ -113,7 +114,7 @@ const SideBar = () => {
                 </Navbar>
               </div>
 
-              {path !== '/contracts' && path !== '/' && path !== '/register' && path !== '/users' && path !== '/roles' ? (
+              {path !== '/contracts' && path !== '/' && path !== '/register' && path !== '/users' && path !== '/roles' && path.indexOf('userdetail') === -1 ? (
                 <div className="sidebar-view">
                   <div className="sidebar-view-page-title">
                     <h6>Configuration</h6>
@@ -293,7 +294,7 @@ const SideBar = () => {
                   </div>
                 </div>
               ) : (
-                path==='/users' || path==='/roles' ? (<>
+                path==='/users' || path==='/roles' || path.indexOf('userdetail') != -1 ? (<>
                   <div className="sidebar-view">
                   <div className="sidebar-view-page-title">
                     <h6>Users Management</h6>
@@ -547,6 +548,14 @@ const SideBar = () => {
 
             {path === '/roles' && (
               <Roles
+                show={show}
+                handleClose={handleClose}
+                handleShow={handleShow}
+              />
+            )}
+            
+            {path.indexOf('userdetail') != -1 && (
+              <UserDetails
                 show={show}
                 handleClose={handleClose}
                 handleShow={handleShow}
