@@ -23,7 +23,7 @@ import axios from "axios";
 import LocationHereMap from "../../Components/Map/LocationHereMap";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { AddGroup } from "../../Components";
+import { AddGroup, AddType } from "../../Components";
 import { DisplayMapFC } from "../../Components/Map/DisplayMapFC";
 import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
@@ -126,7 +126,7 @@ function Location(props) {
     setshowDeleteModalLT(false);
     if (currentFormType == "edit") {
       handleLocationEdit(editId, "Edit");
-    } else {
+    } else if (currentFormType == "add") {
       handleAddLocation();
     }
   };
@@ -727,7 +727,7 @@ function Location(props) {
                         >
                           <Nav.Link
                             onClick={() => {
-                              cancelButtonLT("createnewtype");
+                              cancelButtonLT("createnewtype", "add");
                             }}
                           >
                             + Create New Type
@@ -848,7 +848,7 @@ function Location(props) {
                     <Button
                       className="btn-null"
                       variant=""
-                      onClick={cancelLocation}
+                      onClick={handleClose}
                     >
                       Cancel
                     </Button>
@@ -1184,7 +1184,6 @@ function Location(props) {
                         </Button>
                       </div>
                     </>
-                    //
                   )}
                   {viewAction && (
                     <>
@@ -1195,14 +1194,12 @@ function Location(props) {
                         <Button
                           className="btn-fill"
                           variant=""
-                          disabled
-                          // onClick={editLocation}
+                          onClick={() => handleLocationEdit(editId, "Edit")}
                         >
                           Edit
                         </Button>
                       </div>
                     </>
-                    //
                   )}
                 </Modal.Footer>
               </Modal>
@@ -1527,96 +1524,15 @@ function Location(props) {
         </Modal>
       </div>
       <Col lg={12}>
-        <Modal
-          className="new-wastemgmt-model"
-          show={showDeleteModalLT}
-          onHide={handleDeleteModalCloseLT}
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>Add First LocationType</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            <Form>
-              <Row>
-                <Col lg={6}>
-                  <Form.Group className="mb-3" controlId="">
-                    <Form.Label>
-                      Location Type Name <span className="require-star">*</span>{" "}
-                    </Form.Label>
-                    <Form.Control
-                      type="text"
-                      name="nameLocationType"
-                      placeholder="Name Here"
-                      onChange={(e) => setnameLocationType(e.target.value)}
-                      value={nameLocationType}
-                    />
-                  </Form.Group>
-                </Col>
-                <Col lg={6}>
-                  <Form.Group className=" " controlId="">
-                    <Form.Label>
-                      Location Type Attribute{" "}
-                      <span className="require-star">*</span>{" "}
-                    </Form.Label>
-                    <Form.Select
-                      aria-label="Default select example"
-                      onChange={(e) => setlocationTypeAttribute(e.target.value)}
-                      value={locationTypeAttribute}
-                    >
-                      <option>Select Attribute </option>
-                      <option value="STARTING POINT">STARTING POINT</option>
-                      <option value="ENDING POINT">ENDING POINT</option>
-                      <option value="DUMPING STATION">DUMPING STATION</option>
-                    </Form.Select>
-                  </Form.Group>
-                </Col>
-                <Col lg={12}>
-                  <Form.Group className="mb-3" controlId="">
-                    <Form.Label>
-                      Description <span className="require-star">*</span>{" "}
-                    </Form.Label>
-                    <FloatingLabel controlId="floatingTextarea2">
-                      <Form.Control
-                        as="textarea"
-                        placeholder="Short Description Here (50 words)"
-                        style={{ height: "150px" }}
-                        onChange={(e) =>
-                          setdescriptionLoationType(e.target.value)
-                        }
-                        value={descriptionLocationType}
-                      />
-                    </FloatingLabel>
-                  </Form.Group>
-                </Col>
-              </Row>
-            </Form>
-          </Modal.Body>
-          <Modal.Footer>
-            <div className="model-footer-left">
-              <Button className="btn-null" variant="" onClick={cancel}>
-                Cancel
-              </Button>
-            </div>
-            <div className="model-footer-right">
-              <Button
-                className="btn-outline"
-                variant=""
-                onClick={() => createLocationTypes("save&add")}
-              >
-                Save & Add Another
-              </Button>
-              <Button
-                className="btn-fill"
-                variant=""
-                onClick={() => createLocationTypes("save")}
-                // onClick={createLocationTypes}
-              >
-                {/* Same as */}
-                Save Place
-              </Button>
-            </div>
-          </Modal.Footer>
-        </Modal>
+        {showDeleteModalLT ? (
+          <AddType
+            show={showDeleteModalLT}
+            handleClose={handleDeleteModalCloseLT}
+            handleAddLocation={handleClose}
+          />
+        ) : (
+          ""
+        )}
       </Col>
       <Col lg={12}>
         {showLocationGroupModalLG ? (
@@ -1628,40 +1544,6 @@ function Location(props) {
           ""
         )}
       </Col>
-      {/* Add Group Model */}
-
-      {/* <div className="table-models">
-        <Modal
-          className="delete-location"
-          show={showGroupModal}
-          onHide={handleGroupModalClose}
-        > 
-          <Modal.Header closeButton>
-            <Modal.Title>Add To Group</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            Location Groups
-            <Select options={groups} />
-          </Modal.Body>
-          <Modal.Footer>
-            <Button
-              variant=""
-              className="cancel btn-null"
-              onClick={handleGroupModalClose}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant=""
-              className="btn-fill"
-            // onClick={deleteLocation}
-            >
-              Add
-            </Button>
-          </Modal.Footer>
-        </Modal>
-      </div> */}
-
       <ToastContainer />
     </>
   );

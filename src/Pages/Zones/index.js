@@ -15,12 +15,9 @@ import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
-import { AiOutlineSetting } from "react-icons/ai";
-import { RiDeleteBin6Line } from "react-icons/ri";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
 import "../../Css/Zones.css";
-import { DataTable } from "../../Components";
 
 const Zones = (props) => {
   const { show, handleClose, handleShow } = props;
@@ -58,13 +55,13 @@ const Zones = (props) => {
                 <Table>
                   <thead>
                     <tr>
-                      <th>
+                      {/* <th>
                         {" "}
                         <Form.Check
                           className="table-check-box"
                           aria-label="option 1"
                         />
-                      </th>
+                      </th> */}
                       <th>ZONE Type Name</th>
                       <th>DESCRIPTION</th>
                       <th>CREATED BY</th>
@@ -73,12 +70,12 @@ const Zones = (props) => {
                   </thead>
                   <tbody>
                     <tr>
-                      <td>
+                      {/* <td>
                         <Form.Check
                           className="table-check-box"
                           aria-label="option 1"
                         />
-                      </td>
+                      </td> */}
                       <td>Zone A</td>
                       <td>
                         A description of the area can go here and of the trucks
@@ -99,12 +96,12 @@ const Zones = (props) => {
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      {/* <td>
                         <Form.Check
                           className="table-check-box"
                           aria-label="option 1"
                         />
-                      </td>
+                      </td> */}
                       <td>Zone A</td>
                       <td>
                         A description of the area can go here and of the trucks

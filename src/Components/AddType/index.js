@@ -149,10 +149,9 @@ const AddType = (props) => {
                 className="btn-fill"
                 variant=""
                 onClick={() => createLocationTypes("save")}
-                // onClick={createLocationTypes}
               >
                 {/* Same as */}
-                Save Place
+                Save
               </Button>
             </div>
           </Modal.Footer>

@@ -179,9 +179,11 @@ function LocationTypes(props) {
   function handleLocationTypeEdit(type, editId) {
     if (type == "edit") {
       setshowEditModal(true);
+      setshowViewModal(false);
     }
     if (type == "view") {
       setshowViewModal(true);
+      setshowEditModal(false);
     }
     // setEditId(id);
 
@@ -595,10 +597,11 @@ function LocationTypes(props) {
                     <Button
                       className="btn-fill"
                       variant=""
-                      disabled
-                      // onClick={editLocationType}
+                      onClick={() => {
+                        handleLocationTypeEdit("edit", locationTypeEditId);
+                      }}
                     >
-                      Save
+                      Edit
                     </Button>
                   </div>
                 </Modal.Footer>

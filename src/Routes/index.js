@@ -32,7 +32,7 @@ export default function Routes() {
         <Route path="/locationtypes" component={LocationTypes} />
         <Route path="/locationtypegroup" component={LocationTypeGroup} />
         <Route path="/zonetypes" component={ZoneTypes} />
-        <Route path="/zones" component={Zones} />
+        <Route path="/zones" component={AddZone} />
         <Route path="/zones/add" component={AddZone} />
         <Route path="/places" component={Places} />
         <Route path="/customers" component={Customers} />

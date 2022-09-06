@@ -45,7 +45,8 @@ const AddZone = (props) => {
   const [coordinates, setCoordinates] = useState([]);
   const [allZoneTypes, setallZoneTypes] = useState([]);
   const [zone, setZone] = React.useState(null);
-
+  const [ZoneEdit, setZoneEdit] = React.useState(false);
+  const [EditId, setEditId] = React.useState("");
   const [ModelShow, setShow] = useState(false);
 
   const saveModelHandleClose = () => setShow(false);
@@ -153,7 +154,17 @@ const AddZone = (props) => {
   const handleCoordinates = (val) => {
     setCoordinates(val);
   };
-  console.log("Polygon Cordinates: ", coordinates);
+
+  const handleEditZone = (id) => {
+    setZoneEdit(true);
+    setEditId(id);
+  };
+
+  const handleEditZoneClose = () => {
+    setZoneEdit(false);
+    setEditId("");
+  };
+
   // ===============================End Zone Add================================
   return (
     <div className="dashboard-view">
@@ -206,7 +217,6 @@ const AddZone = (props) => {
                               <img src={locationicon} alt="" />
                             </Button>
                           </Form.Group>
-
                           <p className="location-sub-text">
                             Drag the map marker to point location. Address field
                             given above can be used to search location.
@@ -295,7 +305,7 @@ const AddZone = (props) => {
                 <ul className="zone-list-data">
                   <li>
                     <div className="left-items">
-                      <Form.Check aria-label="option 1" />
+                      {/* <Form.Check aria-label="option 1" /> */}
                       <p>Zone Name</p>
                     </div>
                     {/* <div className="right-items">
@@ -312,12 +322,12 @@ const AddZone = (props) => {
                       <>
                         <li>
                           <div className="left-items">
-                            <Form.Check aria-label="option 1" />
+                            {/* <Form.Check aria-label="option 1" /> */}
 
                             <p>{data.name}</p>
                           </div>
                           <div className="right-items">
-                            <Nav.Link>
+                            <Nav.Link onClick={() => handleEditZone(data.id)}>
                               <AiOutlineSetting />
                             </Nav.Link>
                             <Nav.Link
@@ -436,88 +446,94 @@ const AddZone = (props) => {
             </div>
           </Col>
           <Col lg={7}>
-            <div className="zone-map">
-              <div className="zone-map-top">
-                <div className="zone-map-left">
-                  <Form.Group controlId="" className="selected-zone">
-                    <img src={zoneIcon} alt="" />
-                    <Form.Control type="text" placeholder="Zone A" />
-                  </Form.Group>
-                  <Form.Select aria-label="Default select example">
-                    <option>Select Zone Type</option>
-                    <option value="1">One</option>
-                    <option value="2">Two</option>
-                    <option value="3">Three</option>
-                  </Form.Select>
-                </div>
-                <div className="zone-map-right">
-
-                  <Button variant="" className="btn-null">
-                    Edit Mode
-                  </Button>
-                  <div className="zone-map-save-cancel">
-                    <Button variant="" className="zone-btn-cancel">
-                      Cancel
+            {ZoneEdit ? (
+              <div className="zone-map">
+                <div className="zone-map-top">
+                  <div className="zone-map-left">
+                    <Form.Group controlId="" className="selected-zone">
+                      <img src={zoneIcon} alt="" />
+                      <Form.Control type="text" placeholder="Zone A" />
+                    </Form.Group>
+                    <Form.Select aria-label="Default select example">
+                      <option>Select Zone Type</option>
+                      <option value="1">One</option>
+                      <option value="2">Two</option>
+                      <option value="3">Three</option>
+                    </Form.Select>
+                  </div>
+                  <div className="zone-map-right">
+                    <Button variant="" className="btn-null">
+                      Edit Mode
                     </Button>
-                    <Button variant="" className="zone-btn-save" onClick={saveModelHandleShow}>
-                      Save
-                    </Button>
-                    <Modal show={ModelShow} onHide={saveModelHandleClose}>
-                      <Modal.Header closeButton>
-                        <Modal.Title>Save Zone?</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>Save zone before leaving?</Modal.Body>
-                      <Modal.Footer>
-                      
-                        <div className="model-footer-left">
-                       
-                        </div>
-                        <div className="model-footer-right">
-                          <Button className="btn-null" variant="">
-                          Cancel  
-                          </Button>
+                    <div className="zone-map-save-cancel">
+                      <Button
+                        variant=""
+                        className="zone-btn-cancel"
+                        onClick={handleEditZoneClose}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        variant=""
+                        className="zone-btn-save"
+                        onClick={saveModelHandleShow}
+                      >
+                        Save
+                      </Button>
+                      <Modal show={ModelShow} onHide={saveModelHandleClose}>
+                        <Modal.Header closeButton>
+                          <Modal.Title>Save Zone?</Modal.Title>
+                        </Modal.Header>
+                        <Modal.Body>Save zone before leaving?</Modal.Body>
+                        <Modal.Footer>
+                          <div className="model-footer-left"></div>
+                          <div className="model-footer-right">
+                            <Button className="btn-null" variant="">
+                              Cancel
+                            </Button>
 
-                          <Button
-                            className="zone-btn-save"
-                            variant=""
-                            onClick={saveModelHandleClose}
-                          >
-                            
-                            Save 
-                          </Button>
-                        </div>
-                      </Modal.Footer>
-                    </Modal>
+                            <Button
+                              className="zone-btn-save"
+                              variant=""
+                              onClick={saveModelHandleClose}
+                            >
+                              Save
+                            </Button>
+                          </div>
+                        </Modal.Footer>
+                      </Modal>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="mt-3 map-view">
-                <div className="map-control">
-                  <a href="#">
-                    <img src={zoneIcon} alt="" />
-                  </a>
-                  <a href="#">
-                    <img src={deleteIcon} alt="" />
-                  </a>
+                <div className="mt-3 map-view">
+                  <div className="map-control">
+                    <a href="#">
+                      <img src={zoneIcon} alt="" />
+                    </a>
+                    <a href="#">
+                      <img src={deleteIcon} alt="" />
+                    </a>
+                  </div>
+                  <img src={zoneMap} className="img-fluid map-image" alt="" />
+                  {/* map */}
+                  {/* <div id="map"></div> */}
 
+                  {/* <Mapleaflet /> */}
+                  {/* <DisplayMapFC /> */}
+
+                  {/* <MapboxMapView /> */}
+
+                  {/* <Iframe iframe={demo["gmap"]} allow="autoplay" /> */}
+                  {/* <Map /> */}
+                  <Wrapper
+                    apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
+                  ></Wrapper>
                 </div>
-                <img src={zoneMap} className="img-fluid map-image" alt="" />
-                {/* map */}
-                {/* <div id="map"></div> */}
-
-                {/* <Mapleaflet /> */}
-                {/* <DisplayMapFC /> */}
-
-                {/* <MapboxMapView /> */}
-
-                {/* <Iframe iframe={demo["gmap"]} allow="autoplay" /> */}
-                {/* <Map /> */}
-                <Wrapper
-                  apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
-                ></Wrapper>
               </div>
-            </div>
+            ) : (
+              ""
+            )}
           </Col>
         </Row>
         <Row>
