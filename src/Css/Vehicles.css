@@ -101,9 +101,8 @@ a.working-days-split-link {
   margin: 20px 0;
 }
 
-.form-check-input {}
 
-.form-check-input[type=checkbox]:checked {
+.new-vehicle .form-check-input[type=checkbox]:checked {
   background-color: #713ce6 !important;
 }
 
@@ -197,4 +196,7 @@ select.custom-select.form-select {
   border-radius: 0;
   border: none !important;
   border-bottom: 1px solid #EFF2F5 !important;
+}
+.invite-new-user-model .modal-dialog{
+  min-width: 608px;
 }

@@ -42,7 +42,7 @@ function Vehicles(props) {
             </Col>
             <Col lg={12}>
               <Modal
-                className="new-wastemgmt-model"
+                className="new-wastemgmt-model new-vehicle"
                 show={show}
                 onHide={handleClose}
               >

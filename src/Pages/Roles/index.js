@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Col,
   Row,
@@ -9,22 +9,18 @@ import {
   Nav,
   Dropdown,
   Pagination,
+  Modal,
 } from "react-bootstrap";
-import { IoNotificationsSharp } from "react-icons/io5";
-import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { BiSearch } from "react-icons/bi";
-import { AiOutlineSetting } from "react-icons/ai";
-import { RiDeleteBin6Line } from "react-icons/ri";
-import addIconColor from "../../assets/images/add-iconColor.svg";
+
 import Header from "../../Components/Header";
 import "../../Css/Roles.css";
-import { DataTable } from "../../Components";
+
 
 const Roles = (props) => {
-  const { show, handleClose, handleShow } = props;
-  console.log("Places");
+  const [show, setShow] = useState(false);
+
+  const roleHandleClose = () => setShow(false);
+  const roleHandleShow = () => setShow(true);
   return (
     <div className="dashboard-view">
       <Container fluid>
@@ -34,11 +30,11 @@ const Roles = (props) => {
           </Col>
           <Col lg={12}>
             <Row>
-              <Col lg={4}>
+              <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
                     <h3>Account Admin</h3>
-                    <Button className="btn view-header-btn ms-3">
+                    <Button className="btn view-header-btn ms-3" onClick={roleHandleShow}>
                       Edit Role
                     </Button>
                   </div>
@@ -51,7 +47,7 @@ const Roles = (props) => {
                   </ul>
                 </div>
               </Col>
-              <Col lg={4}>
+              <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
                     <h3>Administrator</h3>
@@ -68,7 +64,7 @@ const Roles = (props) => {
                   </ul>
                 </div>
               </Col>
-              <Col lg={4}>
+              <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
                     <h3>Operator</h3>
@@ -85,7 +81,7 @@ const Roles = (props) => {
                   </ul>
                 </div>
               </Col>
-              <Col lg={4}>
+              <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
                     <h3>Account Admin</h3>
@@ -102,6 +98,159 @@ const Roles = (props) => {
                   </ul>
                 </div>
               </Col>
+              <Modal show={show} onHide={roleHandleClose} className="update-role">
+                <Modal.Header closeButton>
+                  <Modal.Title>Update Role</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                  <Form>
+                    <Form.Group className="mb-3" controlId="">
+                      <Form.Label>Role Name <span class="require-star">*</span></Form.Label>
+                      <Form.Control type="text" placeholder="Role Name" />
+                    </Form.Group>
+                    <h6 className="model-title">Role Permissions</h6>
+                    <div className="user-role-table">
+                      <Table>
+                        <tbody>
+                          <tr>
+                            <td>Administrator Access</td>
+                            <td colSpan={3}>
+                              <Form.Check
+                                type="checkbox"
+                                label="Select All"
+                              />
+                            </td>
+                            <td></td>
+                            <td></td>
+                          </tr>
+                          <tr>
+                            <td>User Management</td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Read"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Write"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Create"
+                              />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Content Management</td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Read"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Write"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Create"
+                              />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Clients Management</td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Read"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Write"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Create"
+                              />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Database Management</td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Read"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Write"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Create"
+                              />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Assets Management</td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Read"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Write"
+                              />
+                            </td>
+                            <td>
+                              <Form.Check
+                                type="checkbox"
+                                label="Create"
+                              />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </Table>
+                    </div>
+                  </Form>
+                </Modal.Body>
+                <Modal.Footer>
+                  <div className="model-footer-left">
+                    
+                  </div>
+                  <div className="model-footer-right">
+                  <Button className="btn-null" variant="" onClick={roleHandleClose}>
+                      Cancel
+                    </Button>
+                    <Button
+                      name="save"
+                      className="btn-fill"
+                      variant=""
+                    >
+                      Save
+                    </Button>
+                  </div>
+                </Modal.Footer>
+              </Modal>
             </Row>
           </Col>
         </Row>

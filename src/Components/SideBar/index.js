@@ -70,6 +70,7 @@ import ZoneTypes from '../../Pages/ZoneTypes';
 import Objects from '../../Pages/Objects';
 import Users from '../../Pages/Users';
 import Roles from '../../Pages/Roles';
+import ZoneGroup from '../../Pages/ZonesGroups';
 import UserDetails from '../../Pages/Users/profile';
 
 const SideBar = () => {
@@ -106,7 +107,7 @@ const SideBar = () => {
                       <img src={listicon3} alt="" />
                       {/* <RiBarChartLine />{" "} */}
                     </Nav.Link>
-                    <Nav.Link href="#services">
+                    <Nav.Link href="/users">
                       <img src={listicon4} alt="" />
                       {/* <RiBarChartLine />{" "} */}
                     </Nav.Link>
@@ -186,6 +187,11 @@ const SideBar = () => {
                                 }
                               >
                                 Zone Types
+                              </Nav.Link>
+                              <Nav.Link
+                                onClick={() => history.push('/ZoneGroup')}
+                                className={path === '/ZoneGroup' ? 'active' : ''} >
+                                  Zones Groups
                               </Nav.Link>
                             </Nav>
                           </Accordion.Body>
@@ -333,8 +339,6 @@ const SideBar = () => {
                             </Nav>
                           </Accordion.Body>
                         </Accordion.Item>
-
-                        
                       </Accordion>
                     </div>
 
@@ -403,6 +407,15 @@ const SideBar = () => {
             {path === '/zonetypes' && (
               <div className="dashboard-details-wrp">
                 <ZoneTypes
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </div>
+            )}
+                {path === '/ZoneGroup' && (
+              <div className="dashboard-details-wrp">
+                <ZoneGroup
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
