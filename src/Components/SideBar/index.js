@@ -70,6 +70,7 @@ import ZoneTypes from "../../Pages/ZoneTypes";
 import Objects from "../../Pages/Objects";
 import Users from "../../Pages/Users";
 import Roles from "../../Pages/Roles";
+import ZoneGroups from "../../Pages/ZoneGroups";
 import UserDetails from "../../Pages/Users/profile";
 
 const SideBar = () => {
@@ -106,7 +107,7 @@ const SideBar = () => {
                       <img src={listicon3} alt="" />
                       {/* <RiBarChartLine />{" "} */}
                     </Nav.Link>
-                    <Nav.Link href="#services">
+                    <Nav.Link href="/users">
                       <img src={listicon4} alt="" />
                       {/* <RiBarChartLine />{" "} */}
                     </Nav.Link>
@@ -185,6 +186,14 @@ const SideBar = () => {
                                 }
                               >
                                 Zone Types
+                              </Nav.Link>
+                              <Nav.Link
+                                onClick={() => history.push("/zonegroups")}
+                                className={
+                                  path === "/zonegroups" ? "active" : ""
+                                }
+                              >
+                                Zones Groups
                               </Nav.Link>
                             </Nav>
                           </Accordion.Body>
@@ -330,33 +339,33 @@ const SideBar = () => {
                           </Accordion.Item>
                         </Accordion>
                       </div>
-                    </div>
 
-                    <div className="account-box">
-                      <div className="user-image">
-                        <img src={userImage} alt="" />
+                      <div className="account-box">
+                        <div className="user-image">
+                          <img src={userImage} alt="" />
+                        </div>
+                        <div className="user-account">
+                          <img src={userIcon} alt="" />
+                          <h6>Supervisor Account</h6>
+                          <img src={chevronRight} alt="" />
+                        </div>
+                        <div className="back-arrow">
+                          <img src={backArrow} alt="" />
+                        </div>
                       </div>
-                      <div className="user-account">
-                        <img src={userIcon} alt="" />
-                        <h6>Supervisor Account</h6>
-                        <img src={chevronRight} alt="" />
-                      </div>
-                      <div className="back-arrow">
-                        <img src={backArrow} alt="" />
-                      </div>
-                    </div>
 
-                    <div className="account-box">
-                      <div className="user-image">
-                        <img src={userImage} alt="" />
-                      </div>
-                      <div className="user-account">
-                        <img src={userIcon} alt="" />
-                        <h6>Supervisor Account</h6>
-                        <img src={chevronRight} alt="" />
-                      </div>
-                      <div className="back-arrow">
-                        <img src={backArrow} alt="" />
+                      <div className="account-box">
+                        <div className="user-image">
+                          <img src={userImage} alt="" />
+                        </div>
+                        <div className="user-account">
+                          <img src={userIcon} alt="" />
+                          <h6>Supervisor Account</h6>
+                          <img src={chevronRight} alt="" />
+                        </div>
+                        <div className="back-arrow">
+                          <img src={backArrow} alt="" />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -402,7 +411,17 @@ const SideBar = () => {
                 />
               </div>
             )}
-            {/* {path === "/zones" && (
+
+            {path === "/zonegroups" && (
+              <div className="dashboard-details-wrp">
+                <ZoneGroups
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </div>
+            )}
+            {/* {path === '/zones' && (
               <div className="dashboard-details-wrp">
                 <Zones
                   show={show}
@@ -410,7 +429,7 @@ const SideBar = () => {
                   handleShow={handleShow}
                 />
               </div>
-            )} */}
+            )}  */}
             {path === "/zones" && (
               <div className="dashboard-details-wrp">
                 <AddZone

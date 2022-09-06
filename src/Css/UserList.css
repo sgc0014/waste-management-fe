@@ -328,3 +328,18 @@
 .viewUser{
     margin-top: 28px;
 }
+
+.city-location-left.profile_heading p {
+    background: #E9E9ED;
+    border-radius: 5.525px;
+    text-align: center;
+}
+
+.invite-new-user-model .security_options .form-check-inline input.form-check-input[type=checkbox]:checked{
+    background-color:  #41C76D;
+}
+
+.invite-new-user-model .security_options label{
+    margin-bottom: 0;
+    margin-left: 18px;
+  }

@@ -16,6 +16,7 @@ import Register from "../Pages/Register";
 import LocationTypes from "../Pages/LocationTypes";
 import LocationTypeGroup from "../Pages/LocationTypeGroup";
 import ZoneTypes from "../Pages/ZoneTypes";
+import ZoneGroups from "../Pages/ZoneGroups";
 import Objects from "../Pages/Objects";
 import Users from "../Pages/Users";
 import UserDetails from "../Pages/Users/profile";
@@ -32,6 +33,7 @@ export default function Routes() {
         <Route path="/locationtypes" component={LocationTypes} />
         <Route path="/locationtypegroup" component={LocationTypeGroup} />
         <Route path="/zonetypes" component={ZoneTypes} />
+        <Route path="/zonegroups" component={ZoneGroups} />
         <Route path="/zones" component={AddZone} />
         <Route path="/zones/add" component={AddZone} />
         <Route path="/places" component={Places} />

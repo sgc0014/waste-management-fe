@@ -10,10 +10,12 @@
     box-shadow: 0px 0px 20px rgba(76, 87, 125, 0.02);
     border-radius: 8.125px;
     margin-top: 32px;
+    min-height: 406px;
 }
 
 .role-cards p {
     margin: 13px 0 22px 0;
+    font-size: 13px;
     color: #7E8299;
 }
 
@@ -28,6 +30,7 @@
 
 .role-cards ul {
     list-style: none;
+    ;
 }
 
 .role-cards ul li {
@@ -36,6 +39,7 @@
     font-weight: 400;
     font-size: 13px;
     line-height: 20px;
+    margin-bottom: 17px;
     color: #7E8299;
 }
 
@@ -48,4 +52,41 @@
     left: -24px;
     top: 9px;
     border-radius: 100px;
+}
+
+.role-cards button.btn.view-header-btn {
+    background-color: #F5F8FA;
+    color: #7E8299;
+}
+
+.fade.update-role input.form-control {
+    background-color: #F5F8FA;
+    border: none;
+    padding: 11px;
+    font-size: 14px;
+}
+.update-role .modal-dialog{
+    min-width: 608px;
+}
+
+.update-role .model-title {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    margin: 30px 0 10px 0;
+    color: #181C32;
+}
+.user-role-table .form-check .form-check-label{
+    margin-left: 7px;
+    color: #7E8299;
+}
+.user-role-table .table tbody tr td:first-child{
+    color: #3F4254;
+    padding-left: 0;
+}
+.user-role-table .table tbody tr{
+    border-bottom: 1px solid #EFF2F5;
+}
+.update-role .model-footer-right .btn-fill{
+    background-color: #009EF7;
 }

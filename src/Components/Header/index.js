@@ -26,6 +26,9 @@ const Header = () => {
   if (window.location.pathname === "/zonetypes") {
     placesType = "Zone Type";
   }
+  if (window.location.pathname === "/zonegroups") {
+    placesType = "Zone Group";
+  }
 
   return (
     <>
