@@ -5,8 +5,8 @@ body {
 button.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon {
     position: absolute;
     left: 4%;
-    height: 35px;
-    top: 40%;
+    height: 40px;
+    top: 45%;
     width: 30px;
     width: 30%;
     opacity: 0;
@@ -14,8 +14,8 @@ button.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon {
 button.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash {
     position: absolute;
     left: 38%;
-    height: 35px;
-    top: 40%;
+    height: 40px;
+    top: 45%;
     width: 30px;
     width: 30%;
     opacity: 0;

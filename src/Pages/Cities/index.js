@@ -205,15 +205,15 @@ function Cities(props) {
                   <ul className="zone-list-data">
                     <li>
                       <div className="left-items">
-                        <Form.Check aria-label="option 1" />
+                         
                         <p>CITY Name</p>
                       </div>
 
                     </li>
                     <li>
                       <div className="left-items">
-                        <Form.Check aria-label="option 1" />
-                        <p>Zone A</p>
+                        
+                        <p>City A</p>
                       </div>
                       <div className="right-items">
                         <Nav.Link>
@@ -226,8 +226,8 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        <Form.Check aria-label="option 1" />
-                        <p>Zone A</p>
+                        
+                        <p>London</p>
                       </div>
                       <div className="right-items">
                         <Nav.Link>
@@ -240,8 +240,8 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        <Form.Check aria-label="option 1" />
-                        <p>Zone A</p>
+                        
+                        <p>Paris</p>
                       </div>
                       <div className="right-items">
                         <Nav.Link>
@@ -254,8 +254,8 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        <Form.Check aria-label="option 1" />
-                        <p>Zone A</p>
+                        
+                        <p>City A</p>
                       </div>
                       <div className="right-items">
                         <Nav.Link>
@@ -268,8 +268,8 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        <Form.Check aria-label="option 1" />
-                        <p>Zone A</p>
+                        
+                        <p>City A</p>
                       </div>
                       <div className="right-items">
                         <Nav.Link>
@@ -282,8 +282,8 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        <Form.Check aria-label="option 1" />
-                        <p>Zone A</p>
+                        
+                        <p>City A</p>
                       </div>
                       <div className="right-items">
                         <Nav.Link>
@@ -296,8 +296,8 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        <Form.Check aria-label="option 1" />
-                        <p>Zone A</p>
+                        
+                        <p>City A</p>
                       </div>
                       <div className="right-items">
                         <Nav.Link>

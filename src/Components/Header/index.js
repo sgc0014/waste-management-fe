@@ -14,7 +14,7 @@ const Header = () => {
   console.log("Path Name : ", searchPath);
   let placesType =
     searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
-  if (window.location.pathname === "/zones/add") {
+  if (window.location.pathname === "/zones") {
     placesType = "zones";
   }
   if (window.location.pathname === "/locationtypes") {
@@ -25,6 +25,9 @@ const Header = () => {
   }
   if (window.location.pathname === "/zonetypes") {
     placesType = "Zone Type";
+  }
+  if (window.location.pathname === "/zonegroups") {
+    placesType = "Zone Group";
   }
 
   return (
