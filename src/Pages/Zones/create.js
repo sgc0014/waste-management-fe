@@ -28,12 +28,15 @@ import zoneMap from "../../assets/images/zone-demo-map.png";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
-import { getZoneTypesList } from "../../Redux/Action/zoneAction.js";
+import {
+  getZoneTypesList,
+  getZoneList,
+} from "../../Redux/Action/zoneAction.js";
 import { useDispatch, useSelector } from "react-redux";
 
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { allZoneType } = useSelector((state) => state.zoneReducer);
+  const { allZoneType, allZone } = useSelector((state) => state.zoneReducer);
   const dispatch = useDispatch();
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZones/`;
@@ -44,16 +47,22 @@ const AddZone = (props) => {
   const [ZoneEdit, setZoneEdit] = React.useState(false);
   const [EditId, setEditId] = React.useState("");
   const [ModelShow, setShow] = useState(false);
+  const [Address, setAddress] = useState("");
+  const [AutocompleteList, setAutocompleteList] = useState([]);
+  const [coords, setcoords] = useState({ lat: "", lng: "" });
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
 
   var Token = "";
+  const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
+
   const demo = {
     gmap2:
       '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d65364585.55409236!2d83.7740099433532!3d-0.6795618449940207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660046979989!5m2!1sen!2sin" width="300" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
     gmap: '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d125155.04303516205!2d77.63299624541332!3d11.400639083320366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660045610978!5m2!1sen!2sin" width="470" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
   };
+
   function Iframe(props) {
     return (
       <div
@@ -61,6 +70,66 @@ const AddZone = (props) => {
       />
     );
   }
+
+  const autosuggest = (e) => {
+    let searchString = e.target.value;
+    setAddress(searchString);
+    if (searchString != "") {
+      fetch(
+        `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
+      )
+        .then((res) => res.json())
+        .then((json) => {
+          var innerHTML = [];
+          var innerHTMLEdit = [];
+          if (json.length != 0) {
+            json.items.map((item) => {
+              if ((item.position != undefined) & (item.position != ""))
+                innerHTML.push({
+                  lat: item.position.lat,
+                  lng: item.position.lng,
+                  title: item.title,
+                });
+              innerHTMLEdit.push({
+                lat: item.position.lat,
+                lng: item.position.lng,
+                title: item.title,
+              });
+            });
+          }
+          setAutocompleteList([...innerHTML]);
+        });
+    }
+  };
+
+  const requestLocation = () => {
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(showPosition);
+    }
+  };
+
+  const showPosition = (position) => {
+    const coordsdata1 = {
+      lat: position.coords.latitude,
+      lng: position.coords.longitude,
+    };
+    setcoords((coordsData) => ({
+      ...coordsData,
+      ...coordsdata1,
+    }));
+  };
+
+  const addMarkerToMap = (lat, lng, title) => {
+    setAddress(title);
+    setAutocompleteList([]);
+
+    let updatedValue = {};
+    updatedValue = { lat: lat, lng: lng };
+    setcoords((coords) => ({
+      ...coords,
+      ...updatedValue,
+    }));
+  };
 
   useEffect(() => {
     axios
@@ -70,9 +139,7 @@ const AddZone = (props) => {
       })
       .then((response) => {
         Token = response.data.token.access;
-
         setAccessTokenZoneTypes(Token);
-
         axios
           .get(`${allZoneTypesUrl}`, {
             headers: {
@@ -81,9 +148,7 @@ const AddZone = (props) => {
             },
           })
           .then((response) => {
-            console.log("Results Zone  Types : ", response.data.results);
             setallZoneTypes([...response.data.results]);
-            console.log("All Lcoation", response.data);
           });
         // getLocation();
       });
@@ -91,6 +156,7 @@ const AddZone = (props) => {
 
   useEffect(() => {
     dispatch(getZoneTypesList());
+    dispatch(getZoneList());
   }, []);
 
   function handledeleteZone(deleteId) {
@@ -207,11 +273,17 @@ const AddZone = (props) => {
                               Address <span className="require-star">*</span>{" "}
                             </Form.Label>
 
-                            <Form.Control type="" placeholder="" />
+                            <Form.Control
+                              type="text"
+                              placeholder=""
+                              value={Address}
+                              onChange={(e) => autosuggest(e)}
+                            />
 
                             <Button
                               text="Allow access"
                               tone=""
+                              onClick={requestLocation}
                               className="locationicon"
                             >
                               <img src={locationicon} alt="" />
@@ -221,6 +293,29 @@ const AddZone = (props) => {
                             Drag the map marker to point location. Address field
                             given above can be used to search location.
                           </p>
+                          {AutocompleteList.length > 0 ? (
+                            <div class="dropdowndiv">
+                              <ul className="dropdowndivul">
+                                {AutocompleteList.map((todo) => {
+                                  return (
+                                    <li
+                                      onClick={() =>
+                                        addMarkerToMap(
+                                          todo.lat,
+                                          todo.lng,
+                                          `${todo.title}`
+                                        )
+                                      }
+                                    >
+                                      {todo.title}
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </div>
+                          ) : (
+                            ""
+                          )}
                         </Col>
 
                         <Col lg={6}>
@@ -316,7 +411,7 @@ const AddZone = (props) => {
                     </Nav.Link>
                   </div> */}
                   </li>
-                  {allZoneTypes.map((data) => {
+                  {allZone?.results?.map((data) => {
                     return (
                       <>
                         <li>

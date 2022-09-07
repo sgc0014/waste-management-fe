@@ -107,7 +107,6 @@ function Zones(props) {
     axios
       .post(baseZoneTypesurl, usersData, config)
       .then((response) => {
-        console.log("Response : ", response.data);
         // notifySuccess();
         toast.success("Zone Type Successfully Added.");
         if (type == "save") {
