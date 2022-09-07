@@ -5,6 +5,7 @@ import {
   GET_ALL_LOCATION_TYPE_DETAIL,
   SUCCESS_ADD_LOCATION_TYPE,
   SUCCESS_ADD_LOCATION_TO_GROUP,
+  DELETE_LOCATION_BY_ID,
 } from "../Action/types.js";
 
 const initialState = {
@@ -14,6 +15,7 @@ const initialState = {
   successAddLocationGroup: {},
   successAddLocationType: {},
   successAddLocationToGroup: {},
+  deleteLocationById: {},
 };
 
 const locationReducer = (state = initialState, action) => {
@@ -52,6 +54,12 @@ const locationReducer = (state = initialState, action) => {
       return {
         ...state,
         successAddLocationToGroup: action.payload,
+      };
+      break;
+    case DELETE_LOCATION_BY_ID:
+      return {
+        ...state,
+        deleteLocationById: action.payload,
       };
       break;
     default:

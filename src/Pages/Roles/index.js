@@ -64,6 +64,11 @@ const Roles = (props) => {
                   </ul>
                 </div>
               </Col>
+              <Col lg={2}>
+                <div className="new_add_role">
+                <button type="button" name="Add Zone Group " class="btn btn-fill btn"> Add New Role</button>
+                </div>
+              </Col>
               <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
@@ -108,6 +113,7 @@ const Roles = (props) => {
                       <Form.Label>Role Name <span class="require-star">*</span></Form.Label>
                       <Form.Control type="text" placeholder="Role Name" />
                     </Form.Group>
+                    <div className="role_modal_detail">
                     <h6 className="model-title">Role Permissions</h6>
                     <div className="user-role-table">
                       <Table>
@@ -230,6 +236,7 @@ const Roles = (props) => {
                           </tr>
                         </tbody>
                       </Table>
+                    </div>
                     </div>
                   </Form>
                 </Modal.Body>

@@ -75,6 +75,12 @@
 
 .left-side-menu {
   display: flex;
+
+  position: fixed;
+    background: #fff;
+    top: 0;
+    bottom: 0;
+    z-index: 9;
 }
 
 .logoImage {
@@ -325,6 +331,14 @@ h2.accordion-header .accordion-button:hover {
   text-align: left;
   width: 100%;
   min-height: 100vh;
+
+
+  flex: 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  margin-left: 425px;
+  width: fit-content;
+  overflow: hidden;
 }
 
 .dashboard-top-header {

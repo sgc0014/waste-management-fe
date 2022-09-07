@@ -6,6 +6,7 @@ import {
   GET_ALL_LOCATION_TYPE_DETAIL,
   SUCCESS_ADD_LOCATION_TYPE,
   SUCCESS_ADD_LOCATION_TO_GROUP,
+  DELETE_LOCATION_BY_ID,
 } from "./types.js";
 
 export const getLocationDetail = () => (dispatch) =>
@@ -73,9 +74,21 @@ export const getSavedLocationGroup = (AddedLocationGroup) => {
   return { type: SUCCESS_ADD_LOCATION_GROUP, payload: AddedLocationGroup };
 };
 
-export const setInitialVal = () => (dispatch) =>
-  dispatch(
-    { type: SUCCESS_ADD_LOCATION_TYPE, payload: {} },
-    { type: SUCCESS_ADD_LOCATION_TO_GROUP, payload: {} },
-    { type: SUCCESS_ADD_LOCATION_GROUP, payload: {} }
-  );
+// Delete location by id
+export const deleteLocationByModelId = (data) => (dispatch) =>
+  axios
+    .delete(`location/accessSingleLocation/${data}`)
+    .then((response) => dispatch(getdeleteLocationByModelId(response.status)));
+
+export const getdeleteLocationByModelId = (deleteLocationById) => {
+  return { type: DELETE_LOCATION_BY_ID, payload: deleteLocationById };
+};
+
+export const setInitialVal = () => (dispatch) => {
+  return Promise.all([
+    dispatch({ type: DELETE_LOCATION_BY_ID, payload: {} }),
+    dispatch({ type: SUCCESS_ADD_LOCATION_TYPE, payload: {} }),
+    dispatch({ type: SUCCESS_ADD_LOCATION_TO_GROUP, payload: {} }),
+    dispatch({ type: SUCCESS_ADD_LOCATION_GROUP, payload: {} }),
+  ]);
+};
