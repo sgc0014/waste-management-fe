@@ -47,6 +47,7 @@ import {
   getLocationGroupsList,
   saveLocationToGroup,
   setInitialVal,
+  deleteLocationByModelId,
 } from "../../Redux/Action/locationAction.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
@@ -70,6 +71,7 @@ function Location(props) {
     allLocationGroup,
     successAddLocationToGroup,
     allLocationType,
+    deleteLocationById,
   } = useSelector((state) => state.locationReducer);
   const [showGroupModal, setshowGroupModal] = useState(false);
   const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
@@ -101,12 +103,13 @@ function Location(props) {
   const [locationTypeEdit, setLocationTypeEdit] = useState("");
   const [geofenceRadiusEdit, setgeofenceRadiusEdit] = useState(500);
   const [descriptionEdit, setDescriptionEdit] = useState("");
+  const [createdbyEdit, setCreatedbyEdit] = useState("");
   const [coordsEdit, setCoordsEdit] = useState({ lat: "", lng: "" });
   const [locationDataEdit, setLocationDataEdit] = useState([]);
   const [AutocompleteListEdit, setAutocompleteListEdit] = useState([]);
   const [latitudeEdit, setlatitudeEdit] = useState("");
   const [longtitudeEdit, setlongtitudeEdit] = useState("");
-  const [deleteId, setDeleteId] = useState("");
+  const [deleteIdByModel, setDeleteIdByModel] = useState("");
   const [editId, setEditId] = useState("");
   const [descriptionLocationType, setdescriptionLoationType] = useState("");
   const [nameLocationType, setnameLocationType] = useState("");
@@ -305,30 +308,12 @@ function Location(props) {
   };
 
   //Start Delete Function Location
-
   function deleteLocation() {
-    console.log("Access ID : ", deleteId);
-    axios
-      .delete(
-        `http://132.145.149.69:8000/api/location/accessSingleLocation/${deleteId}`,
-        {
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${getAccessToken}`,
-          },
-        }
-      )
-      .then((response) => {
-        setPost(response.data);
-        handleDeleteModalClose();
-        // handleClickEvent();
-        toast.error("Location Sucessfully Deleted");
-      });
+    dispatch(deleteLocationByModelId(deleteIdByModel));
   }
   //End  Delete Function Location
 
   // Start Add Location function
-
   function clearValue() {
     setName("");
     setAddress("");
@@ -400,11 +385,14 @@ function Location(props) {
   function handleLocationEdit(id, name) {
     seteditAction(false);
     setviewAction(false);
+    setDeleteIdByModel(id);
     console.log("Handle Location Edit : ", id);
     if (name === "Edit") {
       seteditAction(true);
+      setviewAction(false);
     } else {
       setviewAction(true);
+      seteditAction(false);
     }
     dispatch(getLocationTypesList());
     setEditId(id);
@@ -422,6 +410,7 @@ function Location(props) {
       .then((response) => {
         // setPost(response.data);
         setNameEdit(response.data.name);
+        setCreatedbyEdit(response.data.created_by.username);
         setLocationTypeEdit(response.data.type.id);
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
@@ -448,20 +437,15 @@ function Location(props) {
   }
   // End Handle Location Edit
 
-  // Start Edit Location function
-  function editLocation() {
-    console.log("Edit Access ID : ", editId);
-    console.log(
-      "Edit Model Value : ",
-      addressEdit,
-      nameEdit,
-      locationTypeEdit,
-      descriptionEdit,
-      Address,
-      geofenceRadiusEdit
-    );
-    console.log("Lat Long From Edit  Model  : ", coords.lng, coords.lat);
+  // Start delete location button in model
+  function deleteLocationByModel() {
+    setshowDeleteModal(true);
+  }
+  // End delete location button in model
 
+  // Start Edit Location function
+
+  function editLocation() {
     axios
       .put(
         `http://132.145.149.69:8000/api/location/accessSingleLocation/${editId}/`,
@@ -565,15 +549,6 @@ function Location(props) {
   };
 
   const showPosition = (position) => {
-    // const coordsdata1 = {
-    //   lat: latitudeEdit,
-    //   lng: longtitudeEdit,
-    // };
-    console.log(
-      "check lat lng ==> ",
-      position.coords.latitude,
-      position.coords.longitude
-    );
     const coordsdata1 = {
       lat: position.coords.latitude,
       lng: position.coords.longitude,
@@ -593,6 +568,16 @@ function Location(props) {
     dispatch(getLocationGroupsList());
     dispatch(getLocationTypesList());
   }, []);
+
+  useEffect(() => {
+    if (deleteLocationById === 204) {
+      dispatch(getLocationDetail());
+      toast.success("Location Successfully Deleted");
+      handleDeleteModalClose();
+      handleEditModalClose();
+      dispatch(setInitialVal());
+    }
+  }, [deleteLocationById]);
 
   function requestLocation() {
     if ("geolocation" in navigator) {
@@ -1133,7 +1118,9 @@ function Location(props) {
                           <Form.Label>Created by</Form.Label>
                           <Form.Control
                             type="text"
-                            placeholder="Supervisor 13-02-2021"
+                            placeholder=""
+                            value={createdbyEdit}
+                            disabled
                           />
                         </Form.Group>
                       </Col>
@@ -1172,7 +1159,11 @@ function Location(props) {
                   {editAction && (
                     <>
                       <div className="model-footer-right">
-                        <Button className="btn-outline" variant="">
+                        <Button
+                          className="btn-outline"
+                          variant=""
+                          onClick={deleteLocationByModel}
+                        >
                           Delete
                         </Button>
                         <Button
@@ -1188,7 +1179,11 @@ function Location(props) {
                   {viewAction && (
                     <>
                       <div className="model-footer-right">
-                        <Button className="btn-outline" variant="">
+                        <Button
+                          className="btn-outline"
+                          variant=""
+                          onClick={deleteLocationByModel}
+                        >
                           Delete
                         </Button>
                         <Button
@@ -1437,18 +1432,14 @@ function Location(props) {
                                       onClick={() => {
                                         handleLocationEdit(data.id, "Edit");
                                       }}
-                                      // onClick={() => setshowEditModal(true)}
                                     >
                                       Edit
                                     </Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
-                                      // onClick={event => deletehandleClick(event, {data.id})}
                                       onClick={() => {
-                                        setDeleteId(data.id);
-                                        // setDeleteId({data:{data.id}})
+                                        setDeleteIdByModel(data.id);
                                         setshowDeleteModal(true);
-                                        // showDeleteModal(true);
                                       }}
                                     >
                                       Delete

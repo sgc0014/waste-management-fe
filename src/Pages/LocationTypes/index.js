@@ -25,6 +25,7 @@ import { getLocationDetail } from "../../Redux/Action/locationAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
+import { IoConstructOutline } from "react-icons/io5";
 
 var Token = "";
 let PageSize = 10;
@@ -86,6 +87,8 @@ function LocationTypes(props) {
     useState("");
   const [nameLocationTypeEdit, setnameLocationTypeEdit] = useState("");
   const [locationTypeAttributeEdit, setlocationTypeAttributeEdit] =
+    useState("");
+  const [createdbyLocationTypeEdit, setcreatedbyLocationTypeEdit] =
     useState("");
   const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
 
@@ -201,8 +204,7 @@ function LocationTypes(props) {
         }
       )
       .then((response) => {
-        console.log("Edit Location Type Data  : ", response.data.name);
-
+        setcreatedbyLocationTypeEdit(response.data.created_by.username);
         setlocationTypeAttributeEdit(response.data.attribute);
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);
@@ -459,7 +461,9 @@ function LocationTypes(props) {
                           <Form.Label>Created by</Form.Label>
                           <Form.Control
                             type="text"
-                            placeholder="Supervisor 13-02-2021"
+                            placeholder=""
+                            value={createdbyLocationTypeEdit}
+                            disabled
                           />
                         </Form.Group>
                       </Col>
@@ -573,7 +577,9 @@ function LocationTypes(props) {
                           <Form.Label>Created by</Form.Label>
                           <Form.Control
                             type="text"
-                            placeholder="Supervisor 13-02-2021"
+                            placeholder=""
+                            value={createdbyLocationTypeEdit}
+                            disabled
                           />
                         </Form.Group>
                       </Col>

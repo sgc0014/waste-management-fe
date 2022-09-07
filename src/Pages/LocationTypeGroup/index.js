@@ -509,7 +509,7 @@ function LocationTypeGroup(props) {
                     <Button
                       className="btn-null"
                       variant=""
-                      onClick={handleEditModalClose}
+                      onClick={handleViewModalClose}
                     >
                       Cancel
                     </Button>
