@@ -1,17 +1,15 @@
 import React from "react";
 
 import { Button, Nav } from "react-bootstrap";
-
-import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
 import infoIcon from "../../assets/images/info.svg";
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
+import { useHistory, useLocation, useNavigate } from "react-router-dom";
 
 const Header = () => {
+  const history = useHistory();
   let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
-  console.log("Path Name : ", searchPath);
   let placesType =
     searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
   if (window.location.pathname === "/zones") {
@@ -36,33 +34,32 @@ const Header = () => {
         <div className="header-left-items">
           <div className="header-page-location">
             <h3>
-              {placesType} List{" "}
+              {placesType} List
               <img className="info-icon" src={infoIcon} alt="" />
             </h3>
             <ul className="header-pagination">
               <li>
-                {" "}
-                <Nav.Link>Fleet & Customers Management</Nav.Link>{" "}
+                <Nav.Link>Fleet & Customers Management</Nav.Link>
               </li>
               <li>/</li>
               <li>
-                {" "}
-                <Nav.Link>Places</Nav.Link>{" "}
+                <Nav.Link>Places</Nav.Link>
               </li>
               <li>/</li>
               <li>
-                {" "}
-                <Nav.Link>{placesType}</Nav.Link>{" "}
+                <Nav.Link>{placesType}</Nav.Link>
               </li>
             </ul>
           </div>
           <div className="view-zones">
-            <Nav.Link href="/location">
+            <Nav.Link onClick={() => history.push("/location")}>
               <Button className="btn view-header-btn">View Location</Button>
+            </Nav.Link>
+            <Nav.Link onClick={() => history.push("/locationtypegroup")}>
               <Button className="btn view-header-btn ms-3">
                 View Location Groups
               </Button>
-            </Nav.Link>{" "}
+            </Nav.Link>
           </div>
         </div>
         <div className="header-right-items">
