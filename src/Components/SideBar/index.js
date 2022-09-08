@@ -131,7 +131,6 @@ const SideBar = () => {
                       <Accordion defaultActiveKey="0">
                         <Accordion.Item eventKey="0">
                           <Accordion.Header>
-                            {/* <MdLocationOn /> */}
                             <img src={listicon5} alt="" />
                             <Nav.Link
                               className={
