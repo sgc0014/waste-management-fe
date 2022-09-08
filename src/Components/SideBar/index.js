@@ -126,7 +126,7 @@ const SideBar = () => {
                     <h6>Configuration</h6>
                   </div>
                   <div className="sidebar-view-sub-menu">
-                    <p>Fleet & Customers Management </p>
+                    <p>Fleet & Customers Management</p>
                     <div className="subMenu-List">
                       <Accordion defaultActiveKey="0">
                         <Accordion.Item eventKey="0">

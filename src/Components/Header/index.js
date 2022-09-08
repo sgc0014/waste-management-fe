@@ -36,33 +36,32 @@ const Header = () => {
         <div className="header-left-items">
           <div className="header-page-location">
             <h3>
-              {placesType} List{" "}
+              {placesType} List
               <img className="info-icon" src={infoIcon} alt="" />
             </h3>
             <ul className="header-pagination">
               <li>
-                {" "}
-                <Nav.Link>Fleet & Customers Management</Nav.Link>{" "}
+                <Nav.Link>Fleet & Customers Management</Nav.Link>
               </li>
               <li>/</li>
               <li>
-                {" "}
-                <Nav.Link>Places</Nav.Link>{" "}
+                <Nav.Link>Places</Nav.Link>
               </li>
               <li>/</li>
               <li>
-                {" "}
-                <Nav.Link>{placesType}</Nav.Link>{" "}
+                <Nav.Link>{placesType}</Nav.Link>
               </li>
             </ul>
           </div>
           <div className="view-zones">
             <Nav.Link href="/location">
               <Button className="btn view-header-btn">View Location</Button>
+            </Nav.Link>
+            <Nav.Link href="/locationtypegroup">
               <Button className="btn view-header-btn ms-3">
                 View Location Groups
               </Button>
-            </Nav.Link>{" "}
+            </Nav.Link>
           </div>
         </div>
         <div className="header-right-items">
