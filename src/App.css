@@ -329,15 +329,13 @@ h2.accordion-header .accordion-button:hover {
   background-color: #F3F6F9;
   height: 100%;
   text-align: left;
-  width: 100%;
+  width: calc(100% - 425px);
   min-height: 100vh;
-
 
   flex: 1 auto;
   min-width: 0;
   flex-direction: column;
-  margin-left: 425px;
-  width: fit-content;
+  margin-left: 425px;  
   overflow: hidden;
 }
 
@@ -640,6 +638,10 @@ input.custom-input.form-control:focus{
   }
    select{
     font-size: 14px;
+   }
+   .dashboard-view{
+    width: calc(100% - 365px);
+    margin-left: 365px;
    }
 }
 
