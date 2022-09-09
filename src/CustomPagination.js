@@ -20,7 +20,7 @@ function CustomPagination(props) {
     pageSize,
   });
 
-  if (currentPage === 0 || paginationRange.length < 2) {
+  if (currentPage === 0 || paginationRange?.length < 2) {
     return null;
   }
 
@@ -32,45 +32,20 @@ function CustomPagination(props) {
     onPageChange(currentPage - 1);
   };
 
-  let lastPage = paginationRange[paginationRange.length - 1];
   return (
     <Pagination>
       <Pagination.Item onClick={onPrevious}>Previous</Pagination.Item>
-      {/* <li
-        className={classnames("pagination-item", {
-          disabled: currentPage === 1,
-        })}
-        onClick={onPrevious}
-      >
-        <div className="arrow left" />
-      </li> */}
-      {paginationRange.map((pageNumber) => {
+      {paginationRange?.map((pageNumber) => {
         if (pageNumber === DOTS) {
           return <Pagination.Item>&#8230;</Pagination.Item>;
         }
 
         return (
-          //   <li
-          //     className={classnames("pagination-item", {
-          //       selected: pageNumber === currentPage,
-          //     })}
-          //     onClick={() => onPageChange(pageNumber)}
-          //   >
-          //     {pageNumber}
-          //   </li>
           <Pagination.Item onClick={() => onPageChange(pageNumber)}>
             {pageNumber}
           </Pagination.Item>
         );
       })}
-      {/* <li
-        className={classnames("pagination-item", {
-          disabled: currentPage === lastPage,
-        })}
-        onClick={onNext}
-      >
-        <div className="arrow right" />
-      </li> */}
       <Pagination.Item>Next</Pagination.Item>
     </Pagination>
   );

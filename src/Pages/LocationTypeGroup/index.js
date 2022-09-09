@@ -78,6 +78,7 @@ function LocationTypeGroup(props) {
   const [showAddTypeModal, setshowAddTypeModal] = useState(false);
   const [locationTypeGroupDeleteId, setLocationTypeGroupDeleteId] =
     useState("");
+    const [CheckboxList, setCheckboxList] = useState([]);
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
@@ -221,6 +222,33 @@ function LocationTypeGroup(props) {
         handleDeleteModalClose();
       });
   }
+
+  /* start checkbox */
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    LocationTypeGroupTableData?.map((data) => {
+      if(CheckboxList.length > 0){
+        newDatas = CheckboxList?.map((Checkbox) => {
+          return { ...Checkbox, [data.id]: e.target.checked };
+        });
+      }
+      else
+      {
+        newDatas = { ...newDatas, [data.id]: e.target.checked }
+      }  
+
+    });
+    setCheckboxList(newDatas);
+  };
+
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+
+  const clearAllCheckbox = () => {
+    setCheckboxList([]);
+  }
+  /* end checkbox */
 
   return (
     <>
@@ -669,6 +697,7 @@ function LocationTypeGroup(props) {
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
+                            onChange={(e) => handleAllChange(e)}
                           />
                         </th>
                         <th>location Type Group Name</th>
@@ -687,6 +716,10 @@ function LocationTypeGroup(props) {
                                 <Form.Check
                                   className="table-check-box"
                                   aria-label="option 1"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, data.id)
+                                  }
+                                  checked={CheckboxList[data.id]}
                                 />
                               </td>
                               <td>{data.name}</td>

@@ -21,7 +21,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CustomPagination from "../../CustomPagination";
 import { CustomizedButton } from "../../Components";
-import { getLocationDetail } from "../../Redux/Action/locationAction.js";
+import { deleteLocationType, getLocationTypesList, setInitialVal } from "../../Redux/Action/locationAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
@@ -33,7 +33,7 @@ let PageSize = 10;
 function LocationTypes(props) {
   // All Urls
 
-  const { allLocation } = useSelector((state) => state.locationReducer);
+  const { suceessDeleteLocationType, allLocationType } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   let SERVER_URL = "http://132.145.149.69:8000";
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
@@ -57,13 +57,13 @@ function LocationTypes(props) {
   const [locationTypeEditId, setLocationTypeEditId] = useState("");
   const [openAlert, setOpenAlert] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [allLocationType, setallLocationType] = useState([]);
   const [errors, setErrors] = useState({});
   const [showLocationModal, setshowLocationModal] = useState(false);
   const [cancelValue, setCancelValue] = useState("");
   const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
   const [showAddTypeModal, setshowAddTypeModal] = useState(false);
+  const [CheckboxList, setCheckboxList] = useState([]);
 
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -82,7 +82,6 @@ function LocationTypes(props) {
       ? setshowLocationModal(false)
       : setshowLocationModal(true);
 
-  // Start Edit Location Type Edit
   const [descriptionLocationTypeEdit, setdescriptionLoationTypeEdit] =
     useState("");
   const [nameLocationTypeEdit, setnameLocationTypeEdit] = useState("");
@@ -92,23 +91,11 @@ function LocationTypes(props) {
     useState("");
   const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
 
-  // End Edit Location Type Edit
-
-  function getLocationType() {
-    axios
-      .get(`${allLocationTypesUrl}`, {
-        headers: {
-          Accept: "application/json",
-          Authorization: `Bearer ${Token}`,
-        },
-      })
-      .then((response) => {
-        console.log("Results : ", response.data.results);
-        setallLocationType([...response.data.results]);
-        console.log("All Lcoation", response.data);
-        return response;
-      });
+  /* start get list of location type */
+  const getLocationType = () => {
+    dispatch(getLocationTypesList());
   }
+  /* end get list of location type */
 
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
@@ -124,7 +111,7 @@ function LocationTypes(props) {
         Token = response.data.token.access;
         setAccessToken(Token);
         getLocationType();
-        dispatch(getLocationDetail());
+        // dispatch(getLocationDetail());
       });
   }, [locationType]);
 
@@ -165,18 +152,14 @@ function LocationTypes(props) {
         });
     }
     let token = `Bearer ${getAccessToken}`;
-    axios.get(`${allLocationTypesUrl}`, config).then((response) => {
-      setallLocationType([...response.data]);
-
-      console.log("All Location Types From Save Places", response.data);
-    });
+    dispatch(getLocationTypesList());
   }
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allLocationType.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageLocationTypes, allLocationType]);
+    return allLocationType?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [CurrentPageLocationTypes, allLocationType?.results]);
 
   // Start Lcoation Type Edit
   function handleLocationTypeEdit(type, editId) {
@@ -216,7 +199,6 @@ function LocationTypes(props) {
   function handleLocationTypeDelete(deleteId) {
     setshowDeleteModal(true);
     setLocationTypeDeleteId(deleteId);
-    console.log("Delete Id : ", deleteId);
     // showDeleteModal();
   }
   //End Location Type Delete
@@ -239,8 +221,6 @@ function LocationTypes(props) {
         }
       )
       .then((response) => {
-        // setName();
-        console.log("Edit Location Type  Put Requests : ", response.data);
         setLocationType(response);
         toast.success("Location Type Updated Succesfully.");
         handleEditModalClose();
@@ -250,26 +230,52 @@ function LocationTypes(props) {
       });
   }
 
-  // End Edit Location function
+  /* start checkbox */
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    currentTableData?.map((data) => {
+      if(CheckboxList.length > 0){
+        newDatas = CheckboxList?.map((Checkbox) => {
+          return { ...Checkbox, [data.id]: e.target.checked };
+        });
+      }
+      else
+      {
+        newDatas = { ...newDatas, [data.id]: e.target.checked }
+      }  
 
-  function deleteLocationType() {
-    console.log("Delete Button Activated : ");
-    axios
-      .delete(
-        `http://132.145.149.69:8000/api/location/accessSingleLocationType/${locationTypedeleteId}`,
-        {
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${getAccessToken}`,
-          },
-        }
-      )
-      .then((response) => {
-        setLocationType(response.data);
-        toast.error("Location Type Deleted Successfully.");
-        handleDeleteModalClose();
-      });
+    });
+    setCheckboxList(newDatas);
+  };
+
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+
+  const clearAllCheckbox = () => {
+    setCheckboxList([]);
   }
+  /* end checkbox */
+
+  /* start Delete location type */
+  const handledeleteLocationType = () => {
+    dispatch(deleteLocationType(locationTypedeleteId));
+  }
+
+  useEffect(() => {
+    if(suceessDeleteLocationType === 204)
+    {
+      dispatch(getLocationTypesList());
+      handleDeleteModalClose();
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      handleEditModalClose();
+      handleViewModalClose();
+      toast.success("Location Type Deleted Successfully.");
+    }
+  },[suceessDeleteLocationType]);
+  /* end Delete location type */
+
   return (
     <>
       <div className="dashboard-view">
@@ -481,7 +487,7 @@ function LocationTypes(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button className="btn-outline" variant="">
+                    <Button className="btn-outline" variant="" onClick={() => handleLocationTypeDelete(locationTypeEditId)}>
                       Delete
                     </Button>
                     <Button
@@ -597,7 +603,7 @@ function LocationTypes(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button className="btn-outline" variant="">
+                    <Button className="btn-outline" variant="" onClick={() => handleLocationTypeDelete(locationTypeEditId)}>
                       Delete
                     </Button>
                     <Button
@@ -726,6 +732,7 @@ function LocationTypes(props) {
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
+                            onChange={(e) => handleAllChange(e)}
                           />
                         </th>
                         <th>Location Type Name</th>
@@ -735,8 +742,8 @@ function LocationTypes(props) {
                         <th>Actions</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      {currentTableData.map((data, index) => {
+                    <tbody>{console.log("check  ===> ", currentTableData)}
+                      {currentTableData ? currentTableData?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -744,6 +751,10 @@ function LocationTypes(props) {
                                 <Form.Check
                                   className="table-check-box"
                                   aria-label="option 1"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, data.id)
+                                  }
+                                  checked={CheckboxList[data.id]}
                                 />
                               </td>
                               {console.log("Data In Table : ", data)}
@@ -791,7 +802,7 @@ function LocationTypes(props) {
                             </tr>
                           </>
                         );
-                      })}
+                      }) : ''}
                     </tbody>
                   </Table>
                   <Row>
@@ -799,7 +810,7 @@ function LocationTypes(props) {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={CurrentPageLocationTypes}
-                        totalCount={allLocationType?.length}
+                        totalCount={allLocationType?.results?.length}
                         pageSize={PageSize}
                         onPageChange={(page) => CurrentPageLocationTypes(page)}
                       />
@@ -879,7 +890,7 @@ function LocationTypes(props) {
               Cancel
             </Button>
 
-            <Button variant="" className="delete" onClick={deleteLocationType}>
+            <Button variant="" className="delete" onClick={handledeleteLocationType}>
               Delete
             </Button>
           </Modal.Footer>
