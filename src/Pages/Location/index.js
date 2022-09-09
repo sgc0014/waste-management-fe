@@ -52,9 +52,7 @@ import {
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
 const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
-const alllocationUrl = `http://132.145.149.69:8000/api/location/allLocations/`;
 let id = 10;
-const deleteSingleLocation = `http://132.145.149.69:8000/api/location/accessSingleLocation/{${id}}`;
 
 let PageSize = 10;
 const data = [
@@ -118,6 +116,7 @@ function Location(props) {
   const [emailError, setemailError] = useState("");
   const [LocationGroup, setLocationGroup] = useState("");
   const [currentFormType, setcurrentFormType] = useState("");
+  const [CheckboxList, setCheckboxList] = useState([]);
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
@@ -270,8 +269,6 @@ function Location(props) {
       });
   }
   // ===========================End Location Type Group====================================
-  const alllocationTypeGroupUrl = `http://132.145.149.69:8000/api/location/allLocationGroups/`;
-  const [groups, setGroups] = useState([]);
   useEffect(() => {
     axios
       .post(baseURL, {
@@ -301,11 +298,6 @@ function Location(props) {
     const lastPageIndex = firstPageIndex + PageSize;
     return allLocation?.results?.slice(firstPageIndex, lastPageIndex);
   }, [currentPage, allLocation?.results]);
-
-  const deletehandleClick = (event, param) => {
-    console.log(event);
-    console.log(param);
-  };
 
   //Start Delete Function Location
   function deleteLocation() {
@@ -356,10 +348,6 @@ function Location(props) {
           type: locationType,
           customers: [1],
         },
-        // {
-        //   Accept: "application/json",
-        //   Authorization: `Bearer ${getAccessToken}`,
-        // }
         config
       )
       .then((response) => {
@@ -572,10 +560,11 @@ function Location(props) {
   useEffect(() => {
     if (deleteLocationById === 204) {
       dispatch(getLocationDetail());
-      toast.success("Location Successfully Deleted");
       handleDeleteModalClose();
       handleEditModalClose();
       dispatch(setInitialVal());
+      clearAllCheckbox();
+      toast.success("Location Successfully Deleted");
     }
   }, [deleteLocationById]);
 
@@ -607,14 +596,33 @@ function Location(props) {
     }
   };
 
-  const handleAllChange = () => {
-    if (selectAllLocation) {
-      setSelectAllLocation(false);
-    } else {
-      setSelectAllLocation(true);
-    }
+  /* start checkbox */
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    currentTableData?.map((data) => {
+      if(CheckboxList.length > 0){
+        newDatas = CheckboxList?.map((Checkbox) => {
+          return { ...Checkbox, [data.id]: e.target.checked };
+        });
+      }
+      else
+      {
+        newDatas = { ...newDatas, [data.id]: e.target.checked }
+      }  
+      
+    });
+    setCheckboxList(newDatas);
   };
-
+  
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+  
+  const clearAllCheckbox = () => {
+    setCheckboxList([]);
+  }
+  /* end checkbox */
+  
   function cancelButtonLT(value, type = "") {
     setcurrentFormType(type);
     if (type == "edit") {
@@ -648,6 +656,7 @@ function Location(props) {
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
   }
+
 
   return (
     <>
@@ -787,9 +796,6 @@ function Location(props) {
                         )}
                       </Col>
 
-                      {/* <Col lg={12}>
-                        <LocationMap />
-                      </Col> */}
                       <Col lg={6} className="my-3">
                         <Form.Label>
                           Geofence radius
@@ -823,7 +829,6 @@ function Location(props) {
                             geofenceRadius={geofenceRadius}
                           />
                         </div>
-                        {/* <DisplayMapFC /> */}
                       </Col>
                     </Row>
                   </Form>
@@ -842,14 +847,6 @@ function Location(props) {
                     <Button
                       className="btn-outline"
                       onClick={() => createLocation("save&add")}
-                      //     clearValue(); //   (() => { // {() =>
-                      //     console.log("Clear Console Clocked");
-                      //   })()(() => {
-                      //     console.log("After Clear Console Clocked");
-                      //     createLocation("save&add");
-                      //   })()
-                      // }
-                      // {createLocation("save&add")}
                       variant=""
                     >
                       Save & Add Another
@@ -858,13 +855,6 @@ function Location(props) {
                       className="btn-fill"
                       variant=""
                       onClick={() => createLocation("save")}
-                      //   (() => { // {() =>
-                      //     clearValue();
-                      //   })()(() => {
-                      //     createLocation("save");
-                      //   })()
-                      // }
-                      // {() => createLocation("save")}
                     >
                       Save Place
                     </Button>
@@ -882,7 +872,6 @@ function Location(props) {
                     <>
                       <Modal.Title>Edit {nameEdit}</Modal.Title>
                     </>
-                    //
                   )}
                   {viewAction && (
                     <>
@@ -895,7 +884,6 @@ function Location(props) {
                         + Add to Group
                       </Button>
                     </>
-                    //
                   )}
                 </Modal.Header>
                 <Modal.Body>
@@ -1327,8 +1315,7 @@ function Location(props) {
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
-                            // defaultChecked={selectAllLocation}
-                            onChange={handleAllChange}
+                            onChange={(e) => handleAllChange(e)}
                           />
                         </th>
                         <th>location Name</th>
@@ -1342,8 +1329,6 @@ function Location(props) {
                     </thead>
                     <tbody>
                       {currentTableData?.map((data, index) => {
-                        console.log("data", data);
-
                         return (
                           <>
                             <tr>
@@ -1351,10 +1336,12 @@ function Location(props) {
                                 <Form.Check
                                   className="table-check-box"
                                   aria-label="option 1"
-                                  defaultChecked={selectAllLocation}
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, data.id)
+                                  }
+                                  checked={CheckboxList[data.id]}
                                 />
                               </td>
-
                               <td>{data.name}</td>
                               <td>{data.type["name"]}</td>
                               <td>{data.address}</td>
@@ -1364,6 +1351,7 @@ function Location(props) {
                                     className="customer-list mb-1"
                                     onClick={() => visiblePopup(index)}
                                   >
+                                    {console.log("check customers ==> ", data)}
                                     {data.customers}
                                   </span>
                                   {showPopup === index ? (
@@ -1458,7 +1446,7 @@ function Location(props) {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={LocationData.length}
+                        totalCount={allLocation?.results?.length}
                         pageSize={PageSize}
                         onPageChange={(page) => setCurrentPage(page)}
                       />
