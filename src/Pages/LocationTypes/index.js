@@ -151,7 +151,6 @@ function LocationTypes(props) {
           toast.error("Please Add Correct Value.");
         });
     }
-    let token = `Bearer ${getAccessToken}`;
     dispatch(getLocationTypesList());
   }
 
@@ -812,7 +811,7 @@ function LocationTypes(props) {
                         currentPage={CurrentPageLocationTypes}
                         totalCount={allLocationType?.results?.length}
                         pageSize={PageSize}
-                        onPageChange={(page) => CurrentPageLocationTypes(page)}
+                        onPageChange={(page) => setCurrentPageLocationTypes(page)}
                       />
                     </Col>
                   </Row>
@@ -876,10 +875,10 @@ function LocationTypes(props) {
           onHide={handleDeleteModalClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Delete Location</Modal.Title>
+            <Modal.Title>Delete Location Type</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            Are you sure you want to delete this Location?
+            Are you sure you want to delete this location type?
           </Modal.Body>
           <Modal.Footer>
             <Button

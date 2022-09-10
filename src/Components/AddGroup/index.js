@@ -133,10 +133,6 @@ const AddGroup = (props) => {
                 <Form.Group className="mb-3 zone-type-created" controlId="">
                   <Form.Label>Grouped Locations</Form.Label>
                   <div className="grouped-locations-box">
-                    {console.log(
-                      "locationTypeGroupLocation ===> ",
-                      locationTypeGroupLocation
-                    )}
                     {locationTypeGroupLocation.length > 0 &&
                       locationTypeGroupLocation.map((locadata) => (
                         <div className="grouped-locations-list">

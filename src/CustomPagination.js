@@ -34,19 +34,19 @@ function CustomPagination(props) {
 
   return (
     <Pagination>
-      <Pagination.Item onClick={onPrevious}>Previous</Pagination.Item>
+      <Pagination.Item onClick={onPrevious} disabled={currentPage==1}>Previous</Pagination.Item>
       {paginationRange?.map((pageNumber) => {
         if (pageNumber === DOTS) {
           return <Pagination.Item>&#8230;</Pagination.Item>;
         }
 
         return (
-          <Pagination.Item onClick={() => onPageChange(pageNumber)}>
+          <Pagination.Item onClick={() => onPageChange(pageNumber)} active={currentPage==pageNumber}>
             {pageNumber}
           </Pagination.Item>
         );
       })}
-      <Pagination.Item>Next</Pagination.Item>
+      <Pagination.Item onClick={onNext} disabled={currentPage==paginationRange?.length}>Next</Pagination.Item>
     </Pagination>
   );
 }

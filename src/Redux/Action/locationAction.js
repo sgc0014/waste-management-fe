@@ -7,7 +7,10 @@ import {
   SUCCESS_ADD_LOCATION_TYPE,
   SUCCESS_ADD_LOCATION_TO_GROUP,
   DELETE_LOCATION_BY_ID,
-  DELETE_LOCATION_TYPE
+  DELETE_LOCATION_TYPE,
+  DELETE_LOCATION_GROUP,
+  GET_SINGLE_LOCATION_GROUP_DETAIL,
+  UPDATE_SINGLE_LOCATION_GROUP
 } from "./types.js";
 
 export const getLocationDetail = () => (dispatch) =>
@@ -37,6 +40,26 @@ export const getLocationTypesList = () => (dispatch) =>
 
 export const getAllLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
+};
+
+// Get single location group
+export const getSingleLocationGroup = (id) => (dispatch) =>
+  axios
+    .get("/location/accessSingleLocationGroup/"+id+"/")
+    .then((response) => dispatch(getSingleLocationGroupDetail(response.data)));
+
+export const getSingleLocationGroupDetail = (SingleLocationGroup) => {
+  return { type: GET_SINGLE_LOCATION_GROUP_DETAIL, payload: SingleLocationGroup };
+};
+
+// update single location group
+export const updateSingleLocationGroup = (id, data) => (dispatch) =>
+  axios
+    .put("/location/accessSingleLocationGroup/"+id+"/", data)
+    .then((response) => dispatch(successUpdateLocationGroup(response.status)));
+
+export const successUpdateLocationGroup = (updateSingleLocationGroup) => {
+  return { type: UPDATE_SINGLE_LOCATION_GROUP, payload: updateSingleLocationGroup };
 };
 
 // save location to group
@@ -95,12 +118,24 @@ export const getdeleteLocationType = (deleteLocationType) => {
   return { type: DELETE_LOCATION_TYPE, payload: deleteLocationType };
 };
 
+// Delete location group
+export const deleteLocationGroup = (id) => (dispatch) =>
+  axios
+    .delete(`location/accessSingleLocationGroup/${id}`)
+    .then((response) => dispatch(getdeleteLocationGroup(response.status)));
+
+export const getdeleteLocationGroup = (deleteLocationGroup) => {
+  return { type: DELETE_LOCATION_GROUP, payload: deleteLocationGroup };
+};
+
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: SUCCESS_ADD_LOCATION_TYPE, payload: {} }),
     dispatch({ type: SUCCESS_ADD_LOCATION_TO_GROUP, payload: {} }),
     dispatch({ type: SUCCESS_ADD_LOCATION_GROUP, payload: {} }),
     dispatch({ type: DELETE_LOCATION_BY_ID, payload: {} }),
-    dispatch({ type: DELETE_LOCATION_TYPE, payload: {} })
+    dispatch({ type: DELETE_LOCATION_TYPE, payload: {} }),
+    dispatch({ type: DELETE_LOCATION_GROUP, payload: {} }),
+    dispatch({ type: UPDATE_SINGLE_LOCATION_GROUP, payload: {} })
   ]);
 };
