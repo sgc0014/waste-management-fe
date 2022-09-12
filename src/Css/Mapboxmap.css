@@ -71,3 +71,7 @@ button.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash {
     background-color: #fff;
   }
 
+  .mapboxgl-ctrl-group{
+    display: none;
+  }
+
