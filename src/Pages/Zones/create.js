@@ -14,6 +14,7 @@ import {
   Pagination,
 } from "react-bootstrap";
 import MapboxMap from "../../Components/Map/MapboxMap";
+import CustomPagination from "../../CustomPagination";
 import { BiSearch } from "react-icons/bi";
 import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
@@ -31,12 +32,16 @@ import { ToastContainer, toast } from "react-toastify";
 import {
   getZoneTypesList,
   getZoneList,
+  saveZone,
+  setInitialVal,
+  deleteZone,
 } from "../../Redux/Action/zoneAction.js";
 import { useDispatch, useSelector } from "react-redux";
 
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { allZoneType, allZone } = useSelector((state) => state.zoneReducer);
+  const { allZoneType, allZone, SuccessAddZone, SuccessDeleteZone } =
+    useSelector((state) => state.zoneReducer);
   const dispatch = useDispatch();
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZones/`;
@@ -50,13 +55,16 @@ const AddZone = (props) => {
   const [Address, setAddress] = useState("");
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [coords, setcoords] = useState({ center: "" });
+  const [zoneTypesName, setZoneTypesName] = useState("");
+  const [zoneType, setZoneType] = useState(0);
+  const [CurrentPageZone, setCurrentPageZone] = useState(1);
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
 
   var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-
+  let PageSize = 10;
   const demo = {
     gmap2:
       '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d65364585.55409236!2d83.7740099433532!3d-0.6795618449940207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660046979989!5m2!1sen!2sin" width="300" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
@@ -165,62 +173,49 @@ const AddZone = (props) => {
   }, []);
 
   function handledeleteZone(deleteId) {
-    console.log("Delete Button Activated : ");
-    axios
-      .delete(
-        `http://132.145.149.69:8000/api/zone/accessSingleZones/${deleteId}`,
-        config
-        // {
-        //   headers: {
-        //     Accept: "application/json",
-        //     Authorization: `Bearer ${getAccessToken}`,
-        //   },
-        // }
-      )
-      .then((response) => {
-        // setLocationType(response.data);
-        // setZoneTypes(response.data);
-
-        toast.error("Location Type Deleted Successfully.");
-        setZone(response.data);
-        // handleDeleteModalClose();
-      });
+    dispatch(deleteZone(deleteId));
   }
+
+  useEffect(() => {
+    if (SuccessDeleteZone === 201) {
+      toast.success("Location Type Deleted Successfully.");
+      dispatch(getZoneList());
+      dispatch(setInitialVal());
+    }
+  }, [SuccessDeleteZone]);
 
   // ===============================Start Zone Add================================
   const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZone/`;
-  const [zoneTypesName, setZoneTypesName] = useState("");
+
   let config = {
     headers: {
       Accept: "application/json",
       Authorization: `Bearer ${getAccessTokenZoneTypes}`,
     },
   };
-  let cordinates_data = { data: coordinates };
-  const usersData = {
-    polygons: cordinates_data,
-    name: zoneTypesName,
-    type: 1,
 
-    // description: zoneTypesDescription,
+  const hanldezonetyChange = (val) => {
+    setZoneType(val);
   };
 
   function createZoneTypes() {
-    console.log("Polygon Cordinates: ", coordinates);
-    console.log("Zone Data", usersData);
-
-    axios
-      .post(baseZoneTypesurl, usersData, config)
-      .then((response) => {
-        console.log("Response : ", response.data);
-        setZone(response.data);
-        toast.success("Zone sucessfully added.");
-        handleClose();
-      })
-      .catch((error) => {
-        toast.success("Please enter correct details.");
-      });
+    let cordinates_data = { data: coordinates };
+    const usersData = {
+      polygons: cordinates_data,
+      name: zoneTypesName,
+      type: zoneType,
+    };
+    dispatch(saveZone(usersData));
   }
+
+  useEffect(() => {
+    if (SuccessAddZone === 201) {
+      toast.success("Zone sucessfully added.");
+      handleClose();
+      dispatch(getZoneList());
+      dispatch(setInitialVal());
+    }
+  }, [SuccessAddZone]);
 
   const handleCoordinates = (val) => {
     setCoordinates(val);
@@ -235,6 +230,12 @@ const AddZone = (props) => {
     setZoneEdit(false);
     setEditId("");
   };
+
+  const currentTableData = useMemo(() => {
+    const firstPageIndex = (CurrentPageZone - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    return allZone?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [CurrentPageZone, allZone?.results]);
 
   // ===============================End Zone Add================================
   return (
@@ -341,7 +342,12 @@ const AddZone = (props) => {
                             <Form.Label>
                               Zone Type <span className="require-star">*</span>{" "}
                             </Form.Label>
-                            <Form.Select aria-label="Default select example">
+                            <Form.Select
+                              aria-label="Default select example"
+                              onChange={(e) =>
+                                hanldezonetyChange(e.target.value)
+                              }
+                            >
                               <option>Select Type</option>
                               {allZoneType?.results?.map((data) => (
                                 <option value={data.id}>{data.name}</option>
@@ -351,10 +357,30 @@ const AddZone = (props) => {
                         </Col>
                         <Col lg={9}>
                           <div className="button-polygon">
-                            <Button variant="" className="btn-dark">
+                            <Button
+                              variant=""
+                              className="btn-dark"
+                              onClick={(e) => {
+                                document
+                                  .querySelector(
+                                    ".mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon"
+                                  )
+                                  .click();
+                              }}
+                            >
                               <img src={activityZone} alt="" /> Polygon Tool (P)
                             </Button>
-                            <Button variant="" className="btn-dark">
+                            <Button
+                              variant=""
+                              className="btn-dark"
+                              onClick={(e) => {
+                                document
+                                  .querySelector(
+                                    ".mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash"
+                                  )
+                                  .click();
+                              }}
+                            >
                               <img src={activityZoneDelete} alt="" /> Delete
                               Polygon
                             </Button>
@@ -420,7 +446,7 @@ const AddZone = (props) => {
                     </Nav.Link>
                   </div> */}
                   </li>
-                  {allZone?.results?.map((data) => {
+                  {currentTableData?.map((data) => {
                     return (
                       <>
                         <li>
@@ -450,16 +476,16 @@ const AddZone = (props) => {
 
               <div className="zone-pagination">
                 <div className="pagination-left">
-                  <p className="total-zone">23 Zones</p>
+                  <p className="total-zone">{allZone?.results?.length} Zones</p>
                 </div>
                 <div className="pagination-right">
-                  <Pagination>
-                    <Pagination.Item>Previous</Pagination.Item>
-                    <Pagination.Item>{1}</Pagination.Item>
-                    <Pagination.Item active>{2}</Pagination.Item>
-                    <Pagination.Item>{3}</Pagination.Item>
-                    <Pagination.Item>Next</Pagination.Item>
-                  </Pagination>
+                  <CustomPagination
+                    className="pagination-bar"
+                    currentPage={CurrentPageZone}
+                    totalCount={allZone?.results?.length}
+                    pageSize={PageSize}
+                    onPageChange={(page) => setCurrentPageZone(page)}
+                  />
                 </div>
               </div>
             </div>
@@ -473,7 +499,10 @@ const AddZone = (props) => {
                       <img src={zoneIcon} alt="" />
                       <Form.Control type="text" placeholder="Zone A" />
                     </Form.Group>
-                    <Form.Select aria-label="Default select example">
+                    <Form.Select
+                      aria-label="Default select example"
+                      onChange={(e) => hanldezonetyChange(e.target.value)}
+                    >
                       <option>Select Zone Type</option>
                       {allZoneType?.results?.map((data) => (
                         <option value={data.id}>{data.name}</option>

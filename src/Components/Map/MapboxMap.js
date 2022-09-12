@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import ReactDOM from "react-dom";
 import ReactMapboxGl, { Marker } from "react-mapbox-gl";
 import Pointer from "../../assets/images/pointer.png";
@@ -23,6 +23,16 @@ const MapboxMap = (props) => {
     console.log(features);
   };
 
+  const [data, setData] = useState({
+    id: 1,
+    name: "",
+    latitude: props?.coords?.center[0],
+    longitude: props?.coords?.center[0],
+    circle: {
+      radius: 500,
+    },
+  });
+
   return (
     <div>
       <Map
@@ -37,6 +47,7 @@ const MapboxMap = (props) => {
             : [-73.985428, 40.748817]
         }
         zoom={[8]}
+        place={data}
       >
         <Marker
           coordinates={
