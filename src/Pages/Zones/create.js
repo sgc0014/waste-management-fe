@@ -49,7 +49,7 @@ const AddZone = (props) => {
   const [ModelShow, setShow] = useState(false);
   const [Address, setAddress] = useState("");
   const [AutocompleteList, setAutocompleteList] = useState([]);
-  const [coords, setcoords] = useState({ lat: "", lng: "" });
+  const [coords, setcoords] = useState({ center: "" });
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
@@ -73,27 +73,32 @@ const AddZone = (props) => {
 
   const autosuggest = (e) => {
     let searchString = e.target.value;
+    const mapBoxAPIkey =
+      "pk.eyJ1IjoiZGFpbWsiLCJhIjoiY2ttbmt2dzc2MXZ1bjJwcGZsZndoaGdkbiJ9.KzEXKpaGb0yYkV8Npdg65g";
     setAddress(searchString);
     if (searchString != "") {
       fetch(
-        `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
+        `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&autocomplete=true`
+        // `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
       )
         .then((res) => res.json())
         .then((json) => {
           var innerHTML = [];
           var innerHTMLEdit = [];
           if (json.length != 0) {
-            json.items.map((item) => {
-              if ((item.position != undefined) & (item.position != ""))
+            json.features.map((item) => {
+              if ((item.center != undefined) & (item.center != ""))
                 innerHTML.push({
-                  lat: item.position.lat,
-                  lng: item.position.lng,
-                  title: item.title,
+                  // lat: item.center.lat,
+                  // lng: item.center.lng,
+                  title: item.text,
+                  center: item.center,
                 });
               innerHTMLEdit.push({
-                lat: item.position.lat,
-                lng: item.position.lng,
-                title: item.title,
+                // lat: item.center.lat,
+                // lng: item.center.lng,
+                title: item.text,
+                center: item.center,
               });
             });
           }
@@ -119,12 +124,12 @@ const AddZone = (props) => {
     }));
   };
 
-  const addMarkerToMap = (lat, lng, title) => {
+  const addMarkerToMap = (center, title) => {
     setAddress(title);
     setAutocompleteList([]);
 
     let updatedValue = {};
-    updatedValue = { lat: lat, lng: lng };
+    updatedValue = { center: center };
     setcoords((coords) => ({
       ...coords,
       ...updatedValue,
@@ -301,8 +306,9 @@ const AddZone = (props) => {
                                     <li
                                       onClick={() =>
                                         addMarkerToMap(
-                                          todo.lat,
-                                          todo.lng,
+                                          // todo.lat,
+                                          // todo.lng,
+                                          todo.center,
                                           `${todo.title}`
                                         )
                                       }
@@ -357,7 +363,10 @@ const AddZone = (props) => {
                         <Row>
                           <Col lg={8}>
                             <div className="new-zone-map">
-                              <MapboxMap onChange={handleCoordinates} />
+                              <MapboxMap
+                                onChange={handleCoordinates}
+                                coords={coords}
+                              />
                               {/* =======
 
                               <MapboxMap />
