@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import ReactMapboxGl from "react-mapbox-gl";
+import ReactMapboxGl, { Marker } from "react-mapbox-gl";
+import Pointer from "../../assets/images/pointer.png";
 import DrawControl from "react-mapbox-gl-draw";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import "../../Css/Mapboxmap.css";
@@ -13,8 +14,6 @@ const Map = ReactMapboxGl({
 // function MapboxMap() {
 const MapboxMap = (props) => {
   const onDrawCreate = ({ features }) => {
-    console.log(features);
-    //console.log(features[0].geometry.coordinates);
     let k = features[0].geometry.coordinates;
     console.log(k[0]);
     props.onChange(k[0]);
@@ -32,7 +31,24 @@ const MapboxMap = (props) => {
           width: "555px",
           height: "420px",
         }}
+        center={
+          props.coords.center.length > 0
+            ? props.coords.center
+            : [-73.985428, 40.748817]
+        }
+        zoom={[8]}
       >
+        <Marker
+          coordinates={
+            props.coords.center.length > 0
+              ? props.coords.center
+              : [-73.985428, 40.748817]
+          }
+          anchor="bottom"
+        >
+          <div className="mapMarkerStyle" />
+          {/* <img src={Pointer} style={{ width: "10%" }} /> */}
+        </Marker>
         <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} />
       </Map>
     </div>

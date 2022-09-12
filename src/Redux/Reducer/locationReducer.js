@@ -9,7 +9,7 @@ import {
   DELETE_LOCATION_TYPE,
   DELETE_LOCATION_GROUP,
   GET_SINGLE_LOCATION_GROUP_DETAIL,
-  UPDATE_SINGLE_LOCATION_GROUP
+  UPDATE_SINGLE_LOCATION_GROUP,
 } from "../Action/types.js";
 
 const initialState = {
@@ -23,7 +23,7 @@ const initialState = {
   suceessDeleteLocationType: {},
   suceessDeleteLocationGroup: {},
   singleLocationGroup: {},
-  successUpdatedSingleLocationGroup: {}
+  successUpdatedSingleLocationGroup: {},
 };
 
 const locationReducer = (state = initialState, action) => {
@@ -75,25 +75,25 @@ const locationReducer = (state = initialState, action) => {
         ...state,
         suceessDeleteLocationType: action.payload,
       };
-      break; 
+      break;
     case DELETE_LOCATION_GROUP:
       return {
         ...state,
         suceessDeleteLocationGroup: action.payload,
       };
-      break;  
+      break;
     case GET_SINGLE_LOCATION_GROUP_DETAIL:
       return {
         ...state,
         singleLocationGroup: action.payload,
       };
-      break;  
+      break;
     case UPDATE_SINGLE_LOCATION_GROUP:
       return {
         ...state,
         successUpdatedSingleLocationGroup: action.payload,
       };
-      break;      
+      break;
     default:
       return state;
   }
