@@ -10,7 +10,7 @@ import {
   DELETE_LOCATION_TYPE,
   DELETE_LOCATION_GROUP,
   GET_SINGLE_LOCATION_GROUP_DETAIL,
-  UPDATE_SINGLE_LOCATION_GROUP
+  UPDATE_SINGLE_LOCATION_GROUP,
 } from "./types.js";
 
 export const getLocationDetail = () => (dispatch) =>
@@ -45,21 +45,27 @@ export const getAllLocationTypes = (allLocationTypes) => {
 // Get single location group
 export const getSingleLocationGroup = (id) => (dispatch) =>
   axios
-    .get("/location/accessSingleLocationGroup/"+id+"/")
+    .get("/location/accessSingleLocationGroup/" + id + "/")
     .then((response) => dispatch(getSingleLocationGroupDetail(response.data)));
 
 export const getSingleLocationGroupDetail = (SingleLocationGroup) => {
-  return { type: GET_SINGLE_LOCATION_GROUP_DETAIL, payload: SingleLocationGroup };
+  return {
+    type: GET_SINGLE_LOCATION_GROUP_DETAIL,
+    payload: SingleLocationGroup,
+  };
 };
 
 // update single location group
 export const updateSingleLocationGroup = (id, data) => (dispatch) =>
   axios
-    .put("/location/accessSingleLocationGroup/"+id+"/", data)
+    .put("/location/accessSingleLocationGroup/" + id + "/", data)
     .then((response) => dispatch(successUpdateLocationGroup(response.status)));
 
 export const successUpdateLocationGroup = (updateSingleLocationGroup) => {
-  return { type: UPDATE_SINGLE_LOCATION_GROUP, payload: updateSingleLocationGroup };
+  return {
+    type: UPDATE_SINGLE_LOCATION_GROUP,
+    payload: updateSingleLocationGroup,
+  };
 };
 
 // save location to group
@@ -136,6 +142,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: DELETE_LOCATION_BY_ID, payload: {} }),
     dispatch({ type: DELETE_LOCATION_TYPE, payload: {} }),
     dispatch({ type: DELETE_LOCATION_GROUP, payload: {} }),
-    dispatch({ type: UPDATE_SINGLE_LOCATION_GROUP, payload: {} })
+    dispatch({ type: UPDATE_SINGLE_LOCATION_GROUP, payload: {} }),
   ]);
 };

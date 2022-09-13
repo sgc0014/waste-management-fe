@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import ReactDOM from "react-dom";
-import ReactMapboxGl, { Marker } from "react-mapbox-gl";
+import ReactMapboxGl, { Layer, Feature, Marker } from "react-mapbox-gl";
+import MapboxGL from "react-mapbox-gl";
 import Pointer from "../../assets/images/pointer.png";
 import DrawControl from "react-mapbox-gl-draw";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
@@ -19,6 +20,14 @@ const MapboxMap = (props) => {
     props.onChange(k[0]);
   };
 
+  const [polygon, setPolygon] = useState({
+    type: "Feature",
+    geometry: {
+      type: "Polygon",
+      coordinates: [props?.polygons],
+    },
+  });
+
   const onDrawUpdate = ({ features }) => {
     console.log(features);
   };
@@ -26,8 +35,10 @@ const MapboxMap = (props) => {
   const [data, setData] = useState({
     id: 1,
     name: "",
-    latitude: props?.coords?.center[0],
-    longitude: props?.coords?.center[0],
+    latitude:
+      props?.coords?.center.length > 0 ? props?.coords?.center[0] : -73.985428,
+    longitude:
+      props?.coords?.center.length > 0 ? props?.coords?.center[1] : 40.748817,
     circle: {
       radius: 500,
     },
@@ -38,7 +49,7 @@ const MapboxMap = (props) => {
       <Map
         style="mapbox://styles/mapbox/streets-v9" // eslint-disable-line
         containerStyle={{
-          width: "555px",
+          width: props.edit ? "100%" : "555px",
           height: "420px",
         }}
         center={
@@ -60,7 +71,25 @@ const MapboxMap = (props) => {
           <div className="mapMarkerStyle" />
           {/* <img src={Pointer} style={{ width: "10%" }} /> */}
         </Marker>
-        <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} />
+        {(props.edit && props.editMode) || !props.edit ? (
+          <DrawControl
+            onDrawCreate={onDrawCreate}
+            onDrawUpdate={onDrawUpdate}
+          />
+        ) : (
+          ""
+        )}
+        {console.log("polygon data ==> ", polygon)}
+        {props.edit && props?.polygons
+          ? // <MapboxGL.ShapeSource id="source" shape={polygon}>
+            //   <MapboxGL.FillLayer id="fill" style={{ fillColor: "blue" }} />
+            //   <MapboxGL.LineLayer
+            //     id="line"
+            //     style={{ lineColor: "red", lineWidth: 2 }}
+            //   />
+            // </MapboxGL.ShapeSource>
+            ""
+          : ""}
       </Map>
     </div>
   );

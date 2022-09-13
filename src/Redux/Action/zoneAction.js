@@ -4,6 +4,8 @@ import {
   GET_ALL_ZONE_DETAIL,
   SUCCESS_ADD_ZONE,
   SUCCESS_DELETE_ZONE,
+  GET_SINGLE_ZONE_DETAIL,
+  UPDATE_SINGLE_ZONE_DETAIL,
 } from "./types.js";
 
 // Get zone types
@@ -46,9 +48,30 @@ export const getZonedeletedSuccess = (AddedZone) => {
   return { type: SUCCESS_DELETE_ZONE, payload: AddedZone };
 };
 
+// get single zone details
+export const getSingleZone = (id) => (dispatch) =>
+  axios
+    .get(`zone/accessSingleZones/${id}/`)
+    .then((response) => dispatch(getSingleZoneResponse(response.data)));
+
+export const getSingleZoneResponse = (singleZone) => {
+  return { type: GET_SINGLE_ZONE_DETAIL, payload: singleZone };
+};
+
+// get single zone details
+export const updateSingleZone = (id, data) => (dispatch) =>
+  axios
+    .put(`zone/accessSingleZones/${id}/`, data)
+    .then((response) => dispatch(getUpdateSingleZoneResponse(response.status)));
+
+export const getUpdateSingleZoneResponse = (updateSingleZone) => {
+  return { type: UPDATE_SINGLE_ZONE_DETAIL, payload: updateSingleZone };
+};
+
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: SUCCESS_ADD_ZONE, payload: {} }),
     dispatch({ type: SUCCESS_DELETE_ZONE, payload: {} }),
+    dispatch({ type: UPDATE_SINGLE_ZONE_DETAIL, payload: {} }),
   ]);
 };

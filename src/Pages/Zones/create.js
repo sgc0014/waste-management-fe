@@ -35,13 +35,21 @@ import {
   saveZone,
   setInitialVal,
   deleteZone,
+  getSingleZone,
+  updateSingleZone,
 } from "../../Redux/Action/zoneAction.js";
 import { useDispatch, useSelector } from "react-redux";
 
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { allZoneType, allZone, SuccessAddZone, SuccessDeleteZone } =
-    useSelector((state) => state.zoneReducer);
+  const {
+    allZoneType,
+    allZone,
+    SuccessAddZone,
+    SuccessDeleteZone,
+    singleZone,
+    SuccessUpdateZone,
+  } = useSelector((state) => state.zoneReducer);
   const dispatch = useDispatch();
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZones/`;
@@ -51,6 +59,7 @@ const AddZone = (props) => {
   const [zone, setZone] = React.useState(null);
   const [ZoneEdit, setZoneEdit] = React.useState(false);
   const [EditId, setEditId] = React.useState("");
+  const [DeleteId, setDeleteId] = React.useState("");
   const [ModelShow, setShow] = useState(false);
   const [Address, setAddress] = useState("");
   const [AutocompleteList, setAutocompleteList] = useState([]);
@@ -58,9 +67,16 @@ const AddZone = (props) => {
   const [zoneTypesName, setZoneTypesName] = useState("");
   const [zoneType, setZoneType] = useState(0);
   const [CurrentPageZone, setCurrentPageZone] = useState(1);
+  const [EditZoneName, setEditZoneName] = useState("");
+  const [EditZoneType, setEditZoneType] = useState("");
+  const [EditZoneCoords, setEditZoneCoords] = useState({ center: "" });
+  const [EditZonePolygons, setEditZonePolygons] = useState([]);
+  const [MapEditMode, setMapEditMode] = useState(false);
+  const [showDeleteModal, setshowDeleteModal] = useState(false);
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
+  const handleDeleteModalClose = () => setshowDeleteModal(false);
 
   var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
@@ -172,15 +188,21 @@ const AddZone = (props) => {
     dispatch(getZoneList());
   }, []);
 
-  function handledeleteZone(deleteId) {
-    dispatch(deleteZone(deleteId));
-  }
+  const handledeleteZone = (deleteId) => {
+    setDeleteId(deleteId);
+    setshowDeleteModal(true);
+  };
+
+  const handleDeleteZoneFromModal = () => {
+    dispatch(deleteZone(DeleteId));
+  };
 
   useEffect(() => {
-    if (SuccessDeleteZone === 201) {
-      toast.success("Location Type Deleted Successfully.");
+    if (SuccessDeleteZone === 204) {
+      toast.success("Zone Deleted Successfully.");
       dispatch(getZoneList());
       dispatch(setInitialVal());
+      setshowDeleteModal(false);
     }
   }, [SuccessDeleteZone]);
 
@@ -198,19 +220,19 @@ const AddZone = (props) => {
     setZoneType(val);
   };
 
-  function createZoneTypes() {
-    let cordinates_data = { data: coordinates };
+  const createZoneTypes = () => {
+    let cordinates_data = { data: coordinates, center: coords?.center };
     const usersData = {
       polygons: cordinates_data,
       name: zoneTypesName,
       type: zoneType,
     };
     dispatch(saveZone(usersData));
-  }
+  };
 
   useEffect(() => {
     if (SuccessAddZone === 201) {
-      toast.success("Zone sucessfully added.");
+      toast.success("Zone created sucessfully.");
       handleClose();
       dispatch(getZoneList());
       dispatch(setInitialVal());
@@ -224,12 +246,53 @@ const AddZone = (props) => {
   const handleEditZone = (id) => {
     setZoneEdit(true);
     setEditId(id);
+    dispatch(getSingleZone(id));
   };
+
+  useEffect(() => {
+    if (singleZone) {
+      setEditZoneName(singleZone.name);
+      setEditZoneType(singleZone?.type?.id);
+      setEditZonePolygons(singleZone?.polygons?.data);
+      if (singleZone?.polygons?.center) {
+        setEditZoneCoords({ center: singleZone?.polygons?.center });
+      }
+    }
+  }, [singleZone]);
 
   const handleEditZoneClose = () => {
     setZoneEdit(false);
     setEditId("");
   };
+
+  const handleEditMode = () => {
+    setMapEditMode(true);
+  };
+
+  const handleUpdateZone = () => {
+    if (EditZoneName == "") {
+      toast.error("Please enter zone name");
+    }
+    if (EditZoneType == "") {
+      toast.error("Please select any zone type");
+    }
+    let cordinates_data = { data: coordinates, center: EditZoneCoords?.center };
+    const usersData = {
+      polygons: cordinates_data,
+      name: EditZoneName,
+      type: EditZoneType,
+    };
+    dispatch(updateSingleZone(EditId, usersData));
+  };
+
+  useEffect(() => {
+    if (SuccessUpdateZone === 200) {
+      saveModelHandleClose();
+      dispatch(getZoneList());
+      dispatch(setInitialVal());
+      toast.success("Zone updated successfully.");
+    }
+  }, [SuccessUpdateZone]);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageZone - 1) * PageSize;
@@ -497,20 +560,34 @@ const AddZone = (props) => {
                   <div className="zone-map-left">
                     <Form.Group controlId="" className="selected-zone">
                       <img src={zoneIcon} alt="" />
-                      <Form.Control type="text" placeholder="Zone A" />
+                      <Form.Control
+                        type="text"
+                        placeholder="Zone A"
+                        value={EditZoneName}
+                        onChange={(e) => setEditZoneName(e.target.value)}
+                      />
                     </Form.Group>
                     <Form.Select
                       aria-label="Default select example"
-                      onChange={(e) => hanldezonetyChange(e.target.value)}
+                      onChange={(e) => setEditZoneType(e.target.value)}
                     >
                       <option>Select Zone Type</option>
                       {allZoneType?.results?.map((data) => (
-                        <option value={data.id}>{data.name}</option>
+                        <option
+                          value={data.id}
+                          selected={EditZoneType == data.id}
+                        >
+                          {data.name}
+                        </option>
                       ))}
                     </Form.Select>
                   </div>
                   <div className="zone-map-right">
-                    <Button variant="" className="btn-null">
+                    <Button
+                      variant=""
+                      className="btn-null"
+                      onClick={handleEditMode}
+                    >
                       Edit Mode
                     </Button>
                     <div className="zone-map-save-cancel">
@@ -536,14 +613,18 @@ const AddZone = (props) => {
                         <Modal.Footer>
                           <div className="model-footer-left"></div>
                           <div className="model-footer-right">
-                            <Button className="btn-null" variant="">
+                            <Button
+                              className="btn-null"
+                              variant=""
+                              onClick={saveModelHandleClose}
+                            >
                               Cancel
                             </Button>
 
                             <Button
                               className="zone-btn-save"
                               variant=""
-                              onClick={saveModelHandleClose}
+                              onClick={handleUpdateZone}
                             >
                               Save
                             </Button>
@@ -556,14 +637,39 @@ const AddZone = (props) => {
 
                 <div className="mt-3 map-view">
                   <div className="map-control">
-                    <a href="#">
+                    <a
+                      href="#"
+                      onClick={(e) => {
+                        document
+                          .querySelector(
+                            ".mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon"
+                          )
+                          .click();
+                      }}
+                    >
                       <img src={zoneIcon} alt="" />
                     </a>
-                    <a href="#">
+                    <a
+                      href="#"
+                      onClick={(e) => {
+                        document
+                          .querySelector(
+                            ".mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash"
+                          )
+                          .click();
+                      }}
+                    >
                       <img src={deleteIcon} alt="" />
                     </a>
                   </div>
-                  <img src={zoneMap} className="img-fluid map-image" alt="" />
+                  <MapboxMap
+                    onChange={handleCoordinates}
+                    polygons={EditZonePolygons}
+                    coords={EditZoneCoords}
+                    edit
+                    editMode={MapEditMode}
+                  />
+                  {/* <img src={zoneMap} className="img-fluid map-image" alt="" /> */}
                   <Wrapper
                     apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
                   ></Wrapper>
@@ -598,6 +704,35 @@ const AddZone = (props) => {
         </Row>
       </Container>
       <ToastContainer />
+      <div className="table-models">
+        <Modal
+          className="delete-location"
+          show={showDeleteModal}
+          onHide={handleDeleteModalClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete Zone</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>Are you sure you want to delete this zone?</Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="btn-null"
+              onClick={handleDeleteModalClose}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              variant=""
+              className="delete"
+              onClick={handleDeleteZoneFromModal}
+            >
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
+      </div>
     </div>
   );
 };

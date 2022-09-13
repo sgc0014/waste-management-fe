@@ -62,7 +62,7 @@ const AddType = (props) => {
       } else {
         handleClose();
         dispatch(getLocationTypesList());
-        handleAddLocation();
+        // handleAddLocation();
       }
       dispatch(setInitialVal());
     }
