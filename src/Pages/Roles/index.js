@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Multiselect } from "multiselect-react-dropdown";
 import {
   Col,
   Row,
@@ -66,7 +67,7 @@ const Roles = (props) => {
               </Col>
               <Col lg={2}>
                 <div className="new_add_role">
-                <button type="button" name="Add Zone Group " class="btn btn-fill btn"> Add New Role</button>
+                  <button type="button" name="Add Zone Group " class="btn btn-fill btn"> Add New Role</button>
                 </div>
               </Col>
               <Col lg={5}>
@@ -113,139 +114,147 @@ const Roles = (props) => {
                       <Form.Label>Role Name <span class="require-star">*</span></Form.Label>
                       <Form.Control type="text" placeholder="Role Name" />
                     </Form.Group>
-                    <div className="role_modal_detail">
-                    <h6 className="model-title">Role Permissions</h6>
-                    <div className="user-role-table">
-                      <Table>
-                        <tbody>
-                          <tr>
-                            <td>Administrator Access</td>
-                            <td colSpan={3}>
-                              <Form.Check
-                                type="checkbox"
-                                label="Select All"
-                              />
-                            </td>
-                            <td></td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td>User Management</td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Read"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Write"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Create"
-                              />
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Content Management</td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Read"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Write"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Create"
-                              />
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Clients Management</td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Read"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Write"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Create"
-                              />
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Database Management</td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Read"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Write"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Create"
-                              />
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Assets Management</td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Read"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Write"
-                              />
-                            </td>
-                            <td>
-                              <Form.Check
-                                type="checkbox"
-                                label="Create"
-                              />
-                            </td>
-                          </tr>
-                        </tbody>
-                      </Table>
+                    <div className="role_modal_detail mb-3">
+                      <h6 className="model-title">Role Permissions</h6>
+                      <div className="user-role-table">
+                        <Table>
+                          <tbody>
+                            <tr>
+                              <td>Administrator Access</td>
+                              <td colSpan={3}>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Select All"
+                                />
+                              </td>
+                              <td></td>
+                              <td></td>
+                            </tr>
+                            <tr>
+                              <td>User Management</td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Read"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Write"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Create"
+                                />
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Content Management</td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Read"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Write"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Create"
+                                />
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Clients Management</td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Read"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Write"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Create"
+                                />
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Database Management</td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Read"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Write"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Create"
+                                />
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Assets Management</td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Read"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Write"
+                                />
+                              </td>
+                              <td>
+                                <Form.Check
+                                  type="checkbox"
+                                  label="Create"
+                                />
+                              </td>
+                            </tr>
+                          </tbody>
+                        </Table>
+                      </div>
                     </div>
-                    </div>
+                    <Form.Group className="mb-3" controlId="formBasicEmail">
+                      <Form.Label>Assign to Customer</Form.Label>
+                      <Multiselect/>
+                    </Form.Group>
+                    <Form.Group className="mb-3" controlId="formBasicEmail">
+                      <Form.Label>Assign to Contract</Form.Label>
+                      <Multiselect/>
+                    </Form.Group>
                   </Form>
                 </Modal.Body>
                 <Modal.Footer>
                   <div className="model-footer-left">
-                    
+
                   </div>
                   <div className="model-footer-right">
-                  <Button className="btn-null" variant="" onClick={roleHandleClose}>
+                    <Button className="btn-null" variant="" onClick={roleHandleClose}>
                       Cancel
                     </Button>
                     <Button

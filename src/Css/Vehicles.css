@@ -42,6 +42,9 @@
 .customer-detail p:nth-child(2) {
   color: #cfcfcf;
 }
+.tableBadge{
+  position: relative;
+}
 
 .tableBadge span {
   font-style: normal;
@@ -51,14 +54,9 @@
   text-align: center;
 }
 
-.tableBadge .tableBadge-one {
-  background: #F1FAFF;
-border-radius: 5.525px;
-color: #009EF7;
+ 
 
-}
-
-.tableBadge-two {
+.tableBadge-schedule {
   color: #7239EA;
   background-color:#E6DCFC;
   border-radius: 5.525px;
@@ -199,4 +197,55 @@ select.custom-select.form-select {
 }
 .invite-new-user-model .modal-dialog{
   min-width: 608px;
+}
+
+
+
+.schedule-box {
+  background: #FFFFFF;
+  box-shadow: 0px 0px 50px rgba(82, 63, 105, 0.15);
+  border-radius: 6.175px;
+  padding: 14px;
+  position: absolute;
+  height: 141px;
+  overflow-y: scroll;
+  z-index: 1;
+}
+
+.schedule-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.schedule-box ul li {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 21px;
+  color: #3F4254;
+  margin-bottom: 10px;
+}
+/* width */
+.schedule-box::-webkit-scrollbar {
+  width: 5px;
+
+  
+}
+
+/* Track */
+.schedule-box::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+ 
+/* Handle */
+.schedule-box::-webkit-scrollbar-thumb {
+  background: #B5B5C3; 
+  border-radius: 10px;
+
+}
+
+/* Handle on hover */
+.schedule-box::-webkit-scrollbar-thumb:hover {
+  background: #B5B5C3; 
+  
 }
