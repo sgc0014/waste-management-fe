@@ -1,13 +1,13 @@
-import React, { useState, useMemo, useEffect } from "react";
-import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { toast } from "react-toastify";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useState, useMemo, useEffect } from 'react';
+import { Col, Row, Form, Button, Nav, Modal } from 'react-bootstrap';
+import FloatingLabel from 'react-bootstrap/FloatingLabel';
+import { toast } from 'react-toastify';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   saveLocationType,
   getLocationTypesList,
   setInitialVal,
-} from "../../Redux/Action/locationAction.js";
+} from '../../Redux/Action/locationAction.js';
 
 const AddType = (props) => {
   const { show, handleClose, handleAddLocation } = props;
@@ -15,10 +15,10 @@ const AddType = (props) => {
     (state) => state.locationReducer
   );
   const dispatch = useDispatch();
-  const [nameLocationType, setnameLocationType] = useState("");
-  const [locationTypeAttribute, setlocationTypeAttribute] = useState("");
-  const [descriptionLocationType, setdescriptionLoationType] = useState("");
-  const [buttonType, setbuttonType] = useState("");
+  const [nameLocationType, setnameLocationType] = useState('');
+  const [locationTypeAttribute, setlocationTypeAttribute] = useState('');
+  const [descriptionLocationType, setdescriptionLoationType] = useState('');
+  const [buttonType, setbuttonType] = useState('');
   const [errors, setErrors] = useState({});
 
   // ======================Start Add Location Type Handle==================================
@@ -30,23 +30,23 @@ const AddType = (props) => {
 
   const createLocationTypes = (type) => {
     setbuttonType(type);
-    if (nameLocationType === "") {
-      toast.error("Please Enter Name.");
+    if (nameLocationType === '') {
+      toast.error('Please Enter Name.');
     }
-    if (descriptionLocationType === "") {
-      toast.error("Please Enter Description.");
+    if (descriptionLocationType === '') {
+      toast.error('Please Enter Description.');
     }
-    if (locationTypeAttribute === "") {
-      toast.error("Please Enter Attribute.");
+    if (locationTypeAttribute === '') {
+      toast.error('Please Enter Attribute.');
     }
 
     if (
-      nameLocationType === "" ||
-      descriptionLocationType === "" ||
-      locationTypeAttribute === ""
+      nameLocationType === '' ||
+      descriptionLocationType === '' ||
+      locationTypeAttribute === ''
     ) {
       // toast.error("Enter All Require Value.");
-      setErrors({ ...errors, nameLocationType: "Enter Name" });
+      setErrors({ ...errors, nameLocationType: 'Enter Name' });
     } else {
       dispatch(saveLocationType(locationtypeData));
     }
@@ -54,11 +54,11 @@ const AddType = (props) => {
 
   useEffect(() => {
     if (successAddLocationType?.id) {
-      toast.success("Location Type Added Successfully.");
-      if (buttonType === "save&add") {
-        setnameLocationType("");
-        setlocationTypeAttribute("");
-        setdescriptionLoationType("");
+      toast.success('Location Type Added Successfully.');
+      if (buttonType === 'save&add') {
+        setnameLocationType('');
+        setlocationTypeAttribute('');
+        setdescriptionLoationType('');
       } else {
         handleClose();
         dispatch(getLocationTypesList());
@@ -81,7 +81,7 @@ const AddType = (props) => {
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>
-                      Location Type Name <span className="require-star">*</span>{" "}
+                      Location Type Name <span className="require-star">*</span>{' '}
                     </Form.Label>
                     <Form.Control
                       type="text"
@@ -95,8 +95,8 @@ const AddType = (props) => {
                 <Col lg={6}>
                   <Form.Group className=" " controlId="">
                     <Form.Label>
-                      Location Type Attribute{" "}
-                      <span className="require-star">*</span>{" "}
+                      Location Type Attribute{' '}
+                      <span className="require-star">*</span>{' '}
                     </Form.Label>
                     <Form.Select
                       aria-label="Default select example"
@@ -113,13 +113,13 @@ const AddType = (props) => {
                 <Col lg={12}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>
-                      Description <span className="require-star">*</span>{" "}
+                      Description <span className="require-star">*</span>{' '}
                     </Form.Label>
                     <FloatingLabel controlId="floatingTextarea2">
                       <Form.Control
                         as="textarea"
                         placeholder="Short Description Here (50 words)"
-                        style={{ height: "150px" }}
+                        style={{ height: '150px' }}
                         onChange={(e) =>
                           setdescriptionLoationType(e.target.value)
                         }
@@ -141,14 +141,14 @@ const AddType = (props) => {
               <Button
                 className="btn-outline"
                 variant=""
-                onClick={() => createLocationTypes("save&add")}
+                onClick={() => createLocationTypes('save&add')}
               >
                 Save & Add Another
               </Button>
               <Button
                 className="btn-fill"
                 variant=""
-                onClick={() => createLocationTypes("save")}
+                onClick={() => createLocationTypes('save')}
               >
                 {/* Same as */}
                 Save
