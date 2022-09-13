@@ -143,7 +143,7 @@ function Cities(props) {
                     <Modal.Body>
                       <Form>
                         <Row>
-                          
+
 
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
@@ -153,20 +153,20 @@ function Cities(props) {
                               <Form.Control
                                 type="name"
                                 placeholder="Name Here"
-                                // onChange={(e) => setZoneTypesName(e.target.value)}
+                              // onChange={(e) => setZoneTypesName(e.target.value)}
                               />
                             </Form.Group>
                           </Col>
-                        
-                           
+
+
                           <Row>
                             <Col lg={8}>
                               <div className="new-zone-map">
                                 {/* <MapboxMap onChange={handleCoordinates} /> */}
-                                
+
                               </div>
                             </Col>
-                            
+
                           </Row>
                         </Row>
                       </Form>
@@ -185,7 +185,7 @@ function Cities(props) {
                         <Button
                           className="btn-fill"
                           variant=""
-                          // onClick={createZoneTypes}
+                        // onClick={createZoneTypes}
                         >
                           Save
                         </Button>
@@ -205,14 +205,14 @@ function Cities(props) {
                   <ul className="zone-list-data">
                     <li>
                       <div className="left-items">
-                         
+
                         <p>CITY Name</p>
                       </div>
 
                     </li>
                     <li>
                       <div className="left-items">
-                        
+
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -226,7 +226,7 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        
+
                         <p>London</p>
                       </div>
                       <div className="right-items">
@@ -240,7 +240,7 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        
+
                         <p>Paris</p>
                       </div>
                       <div className="right-items">
@@ -254,7 +254,7 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        
+
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -268,7 +268,7 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        
+
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -282,7 +282,7 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        
+
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -296,7 +296,7 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-                        
+
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -596,6 +596,7 @@ function Cities(props) {
                                                     <Dropdown.Item href="#" >
                                                       Delete
                                                     </Dropdown.Item>
+                                              
                                                   </Dropdown.Menu>
                                                 </Dropdown>
                                               </td>

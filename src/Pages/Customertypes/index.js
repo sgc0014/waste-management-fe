@@ -30,6 +30,11 @@ function Customertypes(props) {
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
 
+  const [showDeleteModal,  deleteModaSetShow] = useState(false);
+
+  const deleteModalHandleClose = () => deleteModaSetShow(false);
+  const deleteModalhandleShow = () => deleteModaSetShow(true);
+
   const editCustomerOpen = () => {
     setModalIsOpen(true)
     console.log(1)
@@ -304,7 +309,32 @@ function Customertypes(props) {
                             <Dropdown.Menu >
                               <Dropdown.Item href="#">View</Dropdown.Item>
                               <Dropdown.Item href="#" onClick={editCustomerOpen} >Edit</Dropdown.Item>
-                              <Dropdown.Item href="#">Delete</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={deleteModalhandleShow}>Delete</Dropdown.Item>
+                              <Modal
+                                className="delete-location"
+                                show={showDeleteModal}
+                                onHide={deleteModalHandleClose}
+                              >
+                                <Modal.Header closeButton>
+                                  <Modal.Title>Delete Customer Type</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  Are you sure you want to delete this Location?
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <Button
+                                    variant=""
+                                    className="btn-null"
+                                    onClick={deleteModalHandleClose}
+                                  >
+                                    Cancel
+                                  </Button>
+
+                                  <Button variant="" className="delete" onClick={deleteModalHandleClose}>
+                                    Delete
+                                  </Button>
+                                </Modal.Footer>
+                              </Modal>
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>

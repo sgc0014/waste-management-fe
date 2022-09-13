@@ -600,29 +600,26 @@ function Location(props) {
   const handleAllChange = (e) => {
     let newDatas = [];
     currentTableData?.map((data) => {
-      if(CheckboxList.length > 0){
+      if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
         });
+      } else {
+        newDatas = { ...newDatas, [data.id]: e.target.checked };
       }
-      else
-      {
-        newDatas = { ...newDatas, [data.id]: e.target.checked }
-      }  
-      
     });
     setCheckboxList(newDatas);
   };
-  
+
   const handleSingleChecked = (e, id) => {
     setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
   };
-  
+
   const clearAllCheckbox = () => {
     setCheckboxList([]);
-  }
+  };
   /* end checkbox */
-  
+
   function cancelButtonLT(value, type = "") {
     setcurrentFormType(type);
     if (type == "edit") {
@@ -656,7 +653,6 @@ function Location(props) {
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
   }
-
 
   return (
     <>

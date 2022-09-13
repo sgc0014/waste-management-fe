@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from "react";
-import axios from "axios";
+import React, { useState, useMemo, useEffect } from 'react';
+import axios from 'axios';
 import {
   Col,
   Row,
@@ -11,36 +11,49 @@ import {
   Table,
   Pagination,
   Dropdown,
-} from "react-bootstrap";
-import { CustomizedButton } from "../../Components";
-import CustomPagination from "../../CustomPagination";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import Header from "../../Components/Header";
-import { BiSearch } from "react-icons/bi";
-import { HiFilter } from "react-icons/hi";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import addLocation from "../../assets/images/add_location.svg";
-import LocationClose from "../../assets/images/close.svg";
-import "../../Css/LocationTypeGroup.css";
-import { AddLocation, AddType, AddGroup } from "../../Components";
-import { deleteLocationGroup, getLocationGroupsList, setInitialVal, getSingleLocationGroup, getLocationDetail, updateSingleLocationGroup } from "../../Redux/Action/locationAction.js";
-import { ToastContainer, toast } from "react-toastify";
-import { useDispatch, useSelector } from "react-redux";
-import { Multiselect } from "multiselect-react-dropdown";
-import "react-toastify/dist/ReactToastify.css";
-
+} from 'react-bootstrap';
+import { CustomizedButton } from '../../Components';
+import CustomPagination from '../../CustomPagination';
+import FloatingLabel from 'react-bootstrap/FloatingLabel';
+import Header from '../../Components/Header';
+import { BiSearch } from 'react-icons/bi';
+import { HiFilter } from 'react-icons/hi';
+import addIconColor from '../../assets/images/add-iconColor.svg';
+import addLocation from '../../assets/images/add_location.svg';
+import LocationClose from '../../assets/images/close.svg';
+import '../../Css/LocationTypeGroup.css';
+import { AddLocation, AddType, AddGroup } from '../../Components';
+import {
+  deleteLocationGroup,
+  getLocationGroupsList,
+  setInitialVal,
+  getSingleLocationGroup,
+  getLocationDetail,
+  updateSingleLocationGroup,
+} from '../../Redux/Action/locationAction.js';
+import { ToastContainer, toast } from 'react-toastify';
+import { useDispatch, useSelector } from 'react-redux';
+import { Multiselect } from 'multiselect-react-dropdown';
+import 'react-toastify/dist/ReactToastify.css';
+import Tooltip from '@material-ui/core/Tooltip';
 let PageSize = 10;
 function LocationTypeGroup(props) {
-  var Token = "";
+  var Token = '';
   // All Urls
-  
+
   const data = [
-    { Country: "India", id: 1 },
-    { Country: "America", id: 2 },
-    { Country: "France", id: 3 },
+    { Country: 'India', id: 1 },
+    { Country: 'America', id: 2 },
+    { Country: 'France', id: 3 },
   ];
-  
-  const { suceessDeleteLocationGroup, allLocationGroup, singleLocationGroup, allLocation, successUpdatedSingleLocationGroup } = useSelector((state) => state.locationReducer);
+
+  const {
+    suceessDeleteLocationGroup,
+    allLocationGroup,
+    singleLocationGroup,
+    allLocation,
+    successUpdatedSingleLocationGroup,
+  } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   const [options] = useState(data);
   const [currentPage, setCurrentPage] = useState(1);
@@ -49,35 +62,35 @@ function LocationTypeGroup(props) {
   const [showEditModal, setshowEditModal] = useState(false);
   const [showViewModal, setshowViewModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
-  const [getAccessToken, setAccessToken] = useState("");
+  const [getAccessToken, setAccessToken] = useState('');
   const [location, setLocation] = useState([]);
   const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
   const [LocationTypeGroupData, setLocationTypeGroupData] = useState([]);
-  const [locationTypeGroupName, setLocationTypeGroupName] = useState("");
+  const [locationTypeGroupName, setLocationTypeGroupName] = useState('');
   const [locationTypeGroupDescription, setLocationTypeGroupDescription] =
-    useState("");
+    useState('');
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] =
-    useState("");
-  const [locationTypeGroupEditId, setLocationTypeGroupEditId] = useState("");
+    useState('');
+  const [locationTypeGroupEditId, setLocationTypeGroupEditId] = useState('');
   const [locationTypeGroupEditName, setLocationTypeGroupEditName] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditDesc, setLocationTypeGroupEditDesc] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditLocation, setLocationTypeGroupEditLocation] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditNameM, setLocationTypeGroupEditNameM] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditDescM, setLocationTypeGroupEditDescM] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditLocationM, setLocationTypeGroupEditLocationM] =
-    useState("");
+    useState('');
   const [showLocationModal, setshowLocationModal] = useState(false);
   const [showAddTypeModal, setshowAddTypeModal] = useState(false);
   const [locationTypeGroupDeleteId, setLocationTypeGroupDeleteId] =
-    useState("");
+    useState('');
   const [CheckboxList, setCheckboxList] = useState([]);
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
-  const [createdByEdit, setCreatedByEdit] = useState("");
+  const [createdByEdit, setCreatedByEdit] = useState('');
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
@@ -92,7 +105,7 @@ function LocationTypeGroup(props) {
 
   let config = {
     headers: {
-      Accept: "application/json",
+      Accept: 'application/json',
       Authorization: `Bearer ${getAccessToken}`,
     },
   };
@@ -111,39 +124,42 @@ function LocationTypeGroup(props) {
 
   // Start Location Type Group  Edit
   const handleLocationTypeGroupEdit = (type, editId) => {
-    if (type == "edit") {
+    if (type == 'edit') {
       setshowEditModal(true);
       setshowViewModal(false);
     }
-    if (type == "view") {
+    if (type == 'view') {
       setshowViewModal(true);
       setshowEditModal(false);
     }
-    
+
     setLocationTypeGroupEditId(editId);
     dispatch(getSingleLocationGroup(editId));
     dispatch(getLocationDetail());
-  }
+  };
 
   useEffect(() => {
-    if(singleLocationGroup)
-    {
+    if (singleLocationGroup) {
       let temp = [];
-      singleLocationGroup?.location && singleLocationGroup?.location.map((locationdata) => {
-        allLocation?.results?.map((data) => {
-          if(data.id==locationdata.id)
-          {
-            temp.push({ id: data.id, name: data.name, address: data.address });
-          }
+      singleLocationGroup?.location &&
+        singleLocationGroup?.location.map((locationdata) => {
+          allLocation?.results?.map((data) => {
+            if (data.id == locationdata.id) {
+              temp.push({
+                id: data.id,
+                name: data.name,
+                address: data.address,
+              });
+            }
+          });
         });
-      });
       setLocationTypeGroupLocation(temp);
       setLocationTypeGroupEditNameM(singleLocationGroup.name);
       setLocationTypeGroupEditDescM(singleLocationGroup.description);
       setCreatedByEdit(singleLocationGroup?.created_by?.username);
     }
-  },[singleLocationGroup, allLocation]);
-  
+  }, [singleLocationGroup, allLocation]);
+
   const editLocationTypeGroup = () => {
     let tempLocation = [];
     locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
@@ -152,18 +168,17 @@ function LocationTypeGroup(props) {
       description: locationTypeGroupEditDescM,
       location: tempLocation,
     };
-    dispatch(updateSingleLocationGroup(locationTypeGroupEditId, updateData))
-  }
-      
+    dispatch(updateSingleLocationGroup(locationTypeGroupEditId, updateData));
+  };
+
   useEffect(() => {
-    if(successUpdatedSingleLocationGroup === 200)
-    {
+    if (successUpdatedSingleLocationGroup === 200) {
       dispatch(getLocationGroupsList());
       handleEditModalClose();
       dispatch(setInitialVal());
-      toast.success("Location Group Updated Sucessfully.");
+      toast.success('Location Group Updated Sucessfully.');
     }
-  },[successUpdatedSingleLocationGroup]);
+  }, [successUpdatedSingleLocationGroup]);
   // End Edit Location Type Group function
 
   // Start Location Type Group  Delete
@@ -176,35 +191,31 @@ function LocationTypeGroup(props) {
   /* start delete location group */
   const deleteLocationTypeGroup = () => {
     dispatch(deleteLocationGroup(locationTypeGroupDeleteId));
-  }
+  };
 
   useEffect(() => {
-    if(suceessDeleteLocationGroup===204)
-    {
-      toast.success("Location Group Deleted Successfully");
+    if (suceessDeleteLocationGroup === 204) {
+      toast.success('Location Group Deleted Successfully');
       dispatch(getLocationGroupsList());
       handleDeleteModalClose();
       handleEditModalClose();
       handleViewModalClose();
       dispatch(setInitialVal());
     }
-  },[suceessDeleteLocationGroup]);
+  }, [suceessDeleteLocationGroup]);
   /* end delete location group */
 
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
     LocationTypeGroupTableData?.map((data) => {
-      if(CheckboxList.length > 0){
+      if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
         });
+      } else {
+        newDatas = { ...newDatas, [data.id]: e.target.checked };
       }
-      else
-      {
-        newDatas = { ...newDatas, [data.id]: e.target.checked }
-      }  
-
     });
     setCheckboxList(newDatas);
   };
@@ -215,7 +226,7 @@ function LocationTypeGroup(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
-  }
+  };
 
   useEffect(() => {
     let temp = [];
@@ -225,6 +236,13 @@ function LocationTypeGroup(props) {
     setLocation(temp);
   }, [allLocation]);
   /* end checkbox */
+
+  function MouseOver(event) {
+    console.log('Access Group Over ');
+  }
+  function MouseOut(event) {
+    console.log('Access Group out ');
+  }
 
   return (
     <>
@@ -249,8 +267,8 @@ function LocationTypeGroup(props) {
                       <Col lg={6}>
                         <Form.Group className="zone-type-name" controlId="">
                           <Form.Label>
-                            Location Group Name{" "}
-                            <span className="require-star">*</span>{" "}
+                            Location Group Name{' '}
+                            <span className="require-star">*</span>{' '}
                           </Form.Label>
                           <Form.Control
                             type="name"
@@ -266,13 +284,13 @@ function LocationTypeGroup(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
+                            Description <span className="require-star">*</span>{' '}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
-                              style={{ height: "100px" }}
+                              style={{ height: '100px' }}
                               value={locationTypeGroupEditDescM}
                               onChange={(e) =>
                                 setLocationTypeGroupEditDescM(e.target.value)
@@ -291,8 +309,12 @@ function LocationTypeGroup(props) {
                             options={location}
                             displayValue="name"
                             selectedValues={locationTypeGroupLocation}
-                            onSelect={(data) => setLocationTypeGroupLocation(data)}
-                            onRemove={(data) => setLocationTypeGroupLocation(data)}
+                            onSelect={(data) =>
+                              setLocationTypeGroupLocation(data)
+                            }
+                            onRemove={(data) =>
+                              setLocationTypeGroupLocation(data)
+                            }
                           />
                         </Form.Group>
                       </Col>
@@ -304,16 +326,23 @@ function LocationTypeGroup(props) {
                         >
                           <Form.Label>Grouped Locations</Form.Label>
                           <div className="grouped-locations-box">
-                          {locationTypeGroupLocation.length > 0 &&
-                            locationTypeGroupLocation.map((locadata) => (
-                              <div className="grouped-locations-list">
-                                <h3>{locadata.name}</h3>
-                                <div className="grouped-address-cite">
-                                  <span>{locadata.address.substr(0, 13)}</span>
+                            {locationTypeGroupLocation.length > 0 &&
+                              locationTypeGroupLocation.map((locadata) => (
+                                <div className="grouped-locations-list">
+                                  <h3>{locadata.name}</h3>
+                                  <Tooltip title={locadata.address}>
+                                    <div className="grouped-address-cite">
+                                      <span>
+                                        {locadata.address.substr(0, 13)}
+                                      </span>
+                                    </div>
+                                  </Tooltip>
+                                  <a
+                                    href="#"
+                                    className="location-list-close-icon"
+                                  ></a>
                                 </div>
-                                <a href="#" className="location-list-close-icon"></a>
-                              </div>
-                          ))}
+                              ))}
                           </div>
                         </Form.Group>
                       </Col>
@@ -348,7 +377,9 @@ function LocationTypeGroup(props) {
                     <Button
                       className="btn-outline"
                       variant=""
-                      onClick={() => handleLocationTypeGroupDelete(locationTypeGroupEditId)}
+                      onClick={() =>
+                        handleLocationTypeGroupDelete(locationTypeGroupEditId)
+                      }
                     >
                       Delete
                     </Button>
@@ -377,8 +408,8 @@ function LocationTypeGroup(props) {
                       <Col lg={6}>
                         <Form.Group className="zone-type-name" controlId="">
                           <Form.Label>
-                            Location Group Name{" "}
-                            <span className="require-star">*</span>{" "}
+                            Location Group Name{' '}
+                            <span className="require-star">*</span>{' '}
                           </Form.Label>
                           <Form.Control
                             type="name"
@@ -392,13 +423,13 @@ function LocationTypeGroup(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
+                            Description <span className="require-star">*</span>{' '}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
-                              style={{ height: "100px" }}
+                              style={{ height: '100px' }}
                               value={locationTypeGroupEditDescM}
                               disabled
                             />
@@ -417,14 +448,17 @@ function LocationTypeGroup(props) {
                               locationTypeGroupLocation.map((locadata) => (
                                 <div className="grouped-locations-list">
                                   <h3>{locadata.name}</h3>
-                                  <div className="grouped-address-cite">
-                                    <span>{locadata.address}</span>
-                                  </div>
+                                  <Tooltip title={locadata.address}>
+                                    <div className="grouped-address-cite">
+                                      <span>{locadata.address}</span>
+                                    </div>
+                                  </Tooltip>
+
                                   {/* <a href="#" className="location-list-close-icon">
                                     <img src={LocationClose} alt="" />
                                   </a> */}
                                 </div>
-                            ))}
+                              ))}
                           </div>
                         </Form.Group>
                       </Col>
@@ -459,17 +493,21 @@ function LocationTypeGroup(props) {
                     <Button
                       className="btn-outline"
                       variant=""
-                      onClick={() => handleLocationTypeGroupDelete(locationTypeGroupEditId)}
+                      onClick={() =>
+                        handleLocationTypeGroupDelete(locationTypeGroupEditId)
+                      }
                     >
                       Delete
                     </Button>
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={() => handleLocationTypeGroupEdit(
-                        "edit",
-                        locationTypeGroupEditId
-                      )}
+                      onClick={() =>
+                        handleLocationTypeGroupEdit(
+                          'edit',
+                          locationTypeGroupEditId
+                        )
+                      }
                     >
                       Edit
                     </Button>
@@ -581,7 +619,7 @@ function LocationTypeGroup(props) {
                     {show ? (
                       <AddGroup show={show} handleClose={handleClose} />
                     ) : (
-                      ""
+                      ''
                     )}
                     {showLocationModal ? (
                       <AddLocation
@@ -590,7 +628,7 @@ function LocationTypeGroup(props) {
                         handleAddType={handleAddTypeModalClose}
                       />
                     ) : (
-                      ""
+                      ''
                     )}
                     {showAddTypeModal ? (
                       <AddType
@@ -599,7 +637,7 @@ function LocationTypeGroup(props) {
                         handleAddLocation={handleLocationModalClose}
                       />
                     ) : (
-                      ""
+                      ''
                     )}
                   </div>
                 </div>
@@ -608,7 +646,7 @@ function LocationTypeGroup(props) {
                     <thead>
                       <tr>
                         <th>
-                          {" "}
+                          {' '}
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
@@ -641,14 +679,17 @@ function LocationTypeGroup(props) {
                               <td>{data.description}</td>
                               <td>
                                 {data.location.length > 0 ? (
-                                <span className="table-badge">
-                                  {data?.location?.map((locationdata) => (
-                                    <>
-                                      {locationdata.name}
-                                      <br />
-                                    </>
-                                  ))}
-                                </span>) : ''}
+                                  <span className="table-badge">
+                                    {data?.location?.map((locationdata) => (
+                                      <>
+                                        {locationdata.name}
+                                        <br />
+                                      </>
+                                    ))}
+                                  </span>
+                                ) : (
+                                  ''
+                                )}
                               </td>
                               <td>{data.created_by.username}</td>
                               <td>
@@ -664,7 +705,7 @@ function LocationTypeGroup(props) {
                                       href="#"
                                       onClick={() => {
                                         handleLocationTypeGroupEdit(
-                                          "view",
+                                          'view',
                                           data.id
                                         );
                                       }}
@@ -675,7 +716,7 @@ function LocationTypeGroup(props) {
                                       href="#"
                                       onClick={() => {
                                         handleLocationTypeGroupEdit(
-                                          "edit",
+                                          'edit',
                                           data.id
                                         );
                                       }}
@@ -706,7 +747,9 @@ function LocationTypeGroup(props) {
                         currentPage={CurrentPageLocationTypes}
                         totalCount={allLocationGroup?.results?.length}
                         pageSize={PageSize}
-                        onPageChange={(page) => setCurrentPageLocationTypes(page)}
+                        onPageChange={(page) =>
+                          setCurrentPageLocationTypes(page)
+                        }
                       />
                     </Col>
                   </Row>
@@ -719,7 +762,7 @@ function LocationTypeGroup(props) {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <a href="">Projaix</a>{" "}
+                    Created by <a href="">Projaix</a>{' '}
                   </p>
                 </div>
                 <div className="footer-right">

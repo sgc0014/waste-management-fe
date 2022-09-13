@@ -20,9 +20,16 @@ import { MdChevronLeft } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import { HiFilter } from "react-icons/hi";
 import "../../Css/Objects.css";
+import { useState } from "react";
 
 function Objects(props) {
   const { show, handleClose, handleShow } = props;
+
+  
+  const [showDeleteModal,  deleteModaSetShow] = useState(false);
+
+  const deleteModalHandleClose = () => deleteModaSetShow(false);
+  const deleteModalhandleShow = () => deleteModaSetShow(true);
 
   return (
     <>
@@ -225,7 +232,32 @@ function Objects(props) {
                             <Dropdown.Menu >
                               <Dropdown.Item href="#">View</Dropdown.Item>
                               <Dropdown.Item href="#" >Edit</Dropdown.Item>
-                              <Dropdown.Item href="#">Delete</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={deleteModalhandleShow}>Delete</Dropdown.Item>
+                              <Modal
+                                className="delete-location"
+                                show={showDeleteModal}
+                                onHide={deleteModalHandleClose}
+                              >
+                                <Modal.Header closeButton>
+                                  <Modal.Title>Delete Customer Type</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  Are you sure you want to delete this Location?
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <Button
+                                    variant=""
+                                    className="btn-null"
+                                    onClick={deleteModalHandleClose}
+                                  >
+                                    Cancel
+                                  </Button>
+
+                                  <Button variant="" className="delete" onClick={deleteModalHandleClose}>
+                                    Delete
+                                  </Button>
+                                </Modal.Footer>
+                              </Modal>
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>

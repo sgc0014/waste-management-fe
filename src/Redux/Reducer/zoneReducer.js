@@ -3,6 +3,8 @@ import {
   GET_ALL_ZONE_DETAIL,
   SUCCESS_ADD_ZONE,
   SUCCESS_DELETE_ZONE,
+  GET_SINGLE_ZONE_DETAIL,
+  UPDATE_SINGLE_ZONE_DETAIL,
 } from "../Action/types.js";
 
 const initialState = {
@@ -10,6 +12,8 @@ const initialState = {
   allZone: {},
   SuccessAddZone: {},
   SuccessDeleteZone: {},
+  singleZone: {},
+  SuccessUpdateZone: {},
 };
 
 const zoneReducer = (state = initialState, action) => {
@@ -36,6 +40,18 @@ const zoneReducer = (state = initialState, action) => {
       return {
         ...state,
         SuccessDeleteZone: action.payload,
+      };
+      break;
+    case GET_SINGLE_ZONE_DETAIL:
+      return {
+        ...state,
+        singleZone: action.payload,
+      };
+      break;
+    case UPDATE_SINGLE_ZONE_DETAIL:
+      return {
+        ...state,
+        SuccessUpdateZone: action.payload,
       };
       break;
     default:
