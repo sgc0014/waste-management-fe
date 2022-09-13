@@ -258,6 +258,22 @@ const SideBar = () => {
                           >
                             <img src={listicon8} alt="" /> Objects
                           </Accordion.Header>
+                          <Accordion.Body>
+                            <Nav className="">
+                              <Nav.Link
+                              >
+                                Assets
+                              </Nav.Link>
+                              <Nav.Link
+                              >
+                                Assets Types
+                              </Nav.Link>
+                              <Nav.Link
+                              >
+                                Asset Properties
+                              </Nav.Link>
+                            </Nav>
+                          </Accordion.Body>
                         </Accordion.Item>
 
                         <Accordion.Item eventKey="5">

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Col,
   Row,
@@ -26,11 +26,16 @@ import { RiDeleteBin6Line } from "react-icons/ri";
 import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
+import ImportCSV from "../../assets/images/Import-CSV.svg";
 
 import "../../Css/Vehicles.css";
 
 function Vehicles(props) {
   const { show, handleClose, handleShow } = props;
+  const [showDeleteModal, deleteModaSetShow] = useState(false);
+
+  const deleteModalHandleClose = () => deleteModaSetShow(false);
+  const deleteModalhandleShow = () => deleteModaSetShow(true);
 
   return (
     <>
@@ -507,7 +512,13 @@ function Vehicles(props) {
                     </Button>
                   </div>
                   <div className="table-top-right">
+                    <Button
+                      variant=""
+                      className="btn invite-user-btn"
 
+                    >
+                      <img src={ImportCSV} alt="" /> Import from CSV
+                    </Button>
                     <Button
                       variant=""
                       className="btn btn-fill"
@@ -557,12 +568,18 @@ function Vehicles(props) {
                         </td>
                         <td>
                           <div className="tableBadge">
-                            <Badge className="tableBadge-one" bg="">
-                              4 Days/Week
+
+                            <Badge className="tableBadge-schedule" bg="">
+                              See Schedule
                             </Badge>
-                            <Badge className="tableBadge-two" bg="">
-                              4 Days/Week
-                            </Badge>
+                            <div className="schedule-box">
+                              <ul>
+                                <li>Sat to Sun : <span>09:00-09:00</span>  </li>
+                                <li>Wed : <span>09:00-12:00</span> </li>
+                                <li>Thur : <span>09:00-12:00</span>
+                                  <span>13:00-16:00</span></li>
+                              </ul>
+                            </div>
                           </div>
                         </td>
                         <td>
@@ -577,7 +594,32 @@ function Vehicles(props) {
                             <Dropdown.Menu >
                               <Dropdown.Item href="#">View</Dropdown.Item>
                               <Dropdown.Item href="#" >Edit</Dropdown.Item>
-                              <Dropdown.Item href="#">Delete</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={deleteModalhandleShow}>Delete</Dropdown.Item>
+                              <Modal
+                                className="delete-location"
+                                show={showDeleteModal}
+                                onHide={deleteModalHandleClose}
+                              >
+                                <Modal.Header closeButton>
+                                  <Modal.Title>Delete Customer Type</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  Are you sure you want to delete this Location?
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <Button
+                                    variant=""
+                                    className="btn-null"
+                                    onClick={deleteModalHandleClose}
+                                  >
+                                    Cancel
+                                  </Button>
+
+                                  <Button variant="" className="delete" onClick={deleteModalHandleClose}>
+                                    Delete
+                                  </Button>
+                                </Modal.Footer>
+                              </Modal>
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>
@@ -601,11 +643,8 @@ function Vehicles(props) {
                         </td>
                         <td>
                           <div className="tableBadge">
-                            <Badge className="tableBadge-one" bg="">
-                              4 Days/Week
-                            </Badge>
-                            <Badge className="tableBadge-two" bg="">
-                              4 Days/Week
+                            <Badge className="tableBadge-schedule" bg="">
+                              See Schedule
                             </Badge>
                           </div>
                         </td>
@@ -621,7 +660,7 @@ function Vehicles(props) {
                             <Dropdown.Menu >
                               <Dropdown.Item href="#">View</Dropdown.Item>
                               <Dropdown.Item href="#" >Edit</Dropdown.Item>
-                              <Dropdown.Item href="#">Delete</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={deleteModalhandleShow}>Delete</Dropdown.Item>
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>

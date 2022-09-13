@@ -120,7 +120,7 @@ const AddGroup = (props) => {
                 </Form.Group>
               </Col>
               <Col lg={6}>
-                <Form.Label>Add Location(s) test</Form.Label>
+                <Form.Label>Add Location(s)</Form.Label>
                 <Multiselect
                   options={location}
                   displayValue="name"

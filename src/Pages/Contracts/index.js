@@ -42,7 +42,6 @@ function Contracts(props) {
   return (
     <>
       <div className="getting-started-wrp">
-
         <div className="sidebar-view myContracts">
           <div className="sidebar-view-page-title">
             <h6>My <br /> Contracts</h6>
@@ -54,7 +53,6 @@ function Contracts(props) {
               <span>+</span> <span>Add New Contract</span>
             </Button>
           </div>
-
         </div>
 
         <div className="dashboard-view">

@@ -43,3 +43,21 @@ span.work-status-badge.work-on{
     color: #40a9e9;
     margin: 0;
 }
+.custom-search{
+    position: relative;
+}
+.add-location-btn{
+    position: absolute;
+    right: 9px;
+    top: 17px;
+    background-color: transparent;
+    border: none;
+}
+.add-location-btn:focus:not(:focus-visible) img{
+    filter: inherit;
+}
+.new-wastemgmt-model.model-outline input, .new-wastemgmt-model.model-outline .form-select{
+    border: 1px solid #E9E9ED;
+    background-color: transparent;
+}
+  

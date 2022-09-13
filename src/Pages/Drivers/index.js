@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import {
   Col,
   Row,
@@ -18,6 +18,9 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import Header from "../../Components/Header";
+import { Multiselect } from "multiselect-react-dropdown";
+import addLocation from "../../assets/images/add_location.svg";
+import closeIcon from "../../assets/images/close.svg";
 
 
 import "../../Css/Drivers.css";
@@ -27,6 +30,29 @@ function Drivers(props) {
 
   const [showFilterModal, setshowFilterModal] = useState(false);
   const handleFilterModalClose = () => setshowFilterModal(false);
+
+  const [addDriverShow, addDriverSetShow] = useState(false);
+
+  const addDriverHandleClose = () => addDriverSetShow(false);
+  const addDriverHandleShow = () => addDriverSetShow(true);
+
+
+  const [showDeleteModal, deleteModaSetShow] = useState(false);
+
+  const deleteModalHandleClose = () => deleteModaSetShow(false);
+  const deleteModalhandleShow = () => deleteModaSetShow(true);
+
+  const [editDriverShow, editDriverSetShow] = useState(false);
+
+  const editDriverHandleClose = () => editDriverSetShow(false);
+  const editDriverHandleShow = () => editDriverSetShow(true);
+
+
+
+  const [viewDriverShow, viewDriverSetShow] = useState(false);
+
+  const viewDriverHandleClose = () => viewDriverSetShow(false);
+  const viewDriverHandleShow = () => viewDriverSetShow(true);
 
   return (
     <>
@@ -140,7 +166,7 @@ function Drivers(props) {
           <Row className="mt-3">
             <Col lg={12}>
               <div className="dashboard-table-box">
-              <div className="table-top">
+                <div className="table-top">
                   <div className="table-top-left">
                     <Form.Group
                       className="search-box"
@@ -214,7 +240,113 @@ function Drivers(props) {
 
                   </div>
                   <div className="table-top-right">
-                 
+
+                    <Button variant="" className="btn btn-fill" onClick={addDriverHandleShow}>
+                      <MdOutlineAdd /> Add Driver
+                    </Button>
+
+                    <Modal
+                      className="new-wastemgmt-model"
+                      show={addDriverShow}
+                      onHide={addDriverHandleClose}
+                    >
+                      <Modal.Header closeButton>
+                        <Modal.Title>Add New Driver</Modal.Title>
+                      </Modal.Header>
+                      <Modal.Body>
+                        <Form>
+                          <Row>
+                            <Col lg={6}>
+                              <Form.Group className="mb-3" controlId="">
+                                <Form.Label>
+                                  First Name
+                                </Form.Label>
+                                <Form.Control type="name" placeholder="First Name Here" />
+                              </Form.Group>
+                            </Col>
+                            <Col lg={6}>
+                              <Form.Group className="mb-3" controlId="">
+                                <Form.Label>
+                                  Last Name
+                                </Form.Label>
+                                <Form.Control type="name" placeholder="Last Name Here" />
+                              </Form.Group>
+                            </Col>
+                            <Col lg={6}>
+                              <Form.Group className="mb-3" controlId="">
+                                <Form.Label>
+                                  Email
+                                </Form.Label>
+                                <Form.Control type="name" placeholder="Email  Here" />
+                              </Form.Group>
+                            </Col>
+                            <Col lg={6}>
+                              <Form.Group className="mb-3" controlId="">
+                                <Form.Label>
+                                  Phone
+                                </Form.Label>
+                                <Form.Control type="name" placeholder="Phone Here" />
+                              </Form.Group>
+                            </Col>
+                            <Col lg={6}>
+                              <Form.Group className="mb-3" controlId="">
+                                <Form.Label>Work Status</Form.Label>
+                                <Form.Select>
+                                  <option selected>Select Work Status</option>
+                                </Form.Select>
+                              </Form.Group>
+                            </Col>
+                            <Row>
+                              <Col lg={6}>
+                                <Form.Group className="" controlId="">
+                                  <Form.Label>
+                                    Assign Vehicle(s)
+                                  </Form.Label>
+                                  <div className="custom-search">
+                                    <Multiselect />
+                                    <button className="add-location-btn"><img src={addLocation} /></button>
+                                  </div>
+                                </Form.Group>
+                              </Col>
+                              <Col lg={6}>
+                                <Form.Group className="mb-3 zone-type-created" controlId="">
+                                  <Form.Label>Grouped Locations</Form.Label>
+                                  <div className="grouped-locations-box">
+
+
+
+                                  </div>
+                                </Form.Group>
+                              </Col>
+                            </Row>
+
+                          </Row>
+                        </Form>
+                      </Modal.Body>
+                      <Modal.Footer>
+                        <div className="model-footer-left">
+                          <Button
+                            className="btn-null"
+                            variant=""
+                            onClick={addDriverHandleClose}
+                          >
+                            Cancel
+                          </Button>
+                        </div>
+                        <div className="model-footer-right">
+                          <Button className="btn-outline" variant="">
+                            Save & Add Another
+                          </Button>
+                          <Button
+                            className="btn-fill"
+                            variant=""
+                            onClick={addDriverHandleClose}
+                          >
+                            Create
+                          </Button>
+                        </div>
+                      </Modal.Footer>
+                    </Modal>
 
                   </div>
                 </div>
@@ -264,19 +396,272 @@ function Drivers(props) {
                               Action
                             </Dropdown.Toggle>
                             <Dropdown.Menu>
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item
-                                href="#"
-                                
+                              <Dropdown.Item href="#" onClick={viewDriverHandleShow}>View</Dropdown.Item>
+
+                              <Modal
+                                className="new-wastemgmt-model model-outline"
+                                show={viewDriverShow}
+                                onHide={viewDriverHandleClose}
                               >
-                                Edit
-                              </Dropdown.Item>
+                                <Modal.Header closeButton>
+                                  <Modal.Title>View Driver</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  <Form>
+                                    <Row>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            First Name
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="First Name Here" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Last Name
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Last Name Here" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Email
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Email  Here" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Phone
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Phone Here" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>Work Status</Form.Label>
+                                          <Form.Select>
+                                            <option selected>Select Work Status</option>
+                                          </Form.Select>
+                                        </Form.Group>
+                                      </Col>
+
+                                      <Col lg={12}>
+                                        <Form.Group className="" controlId="">
+                                          <Form.Label>
+                                            Assign Vehicle(s)
+                                          </Form.Label>
+                                          <div className="grouped-locations-box">
+                                            <div className="grouped-locations-list">
+                                              <h3>Location  1</h3>
+                                              <div className="grouped-address-cite">
+                                                <span>Adress name 23</span>
+                                                <p>Suburb City</p>
+                                              </div>
+                                              <a href="#" className="location-list-close-icon">
+                                                <img src={closeIcon} alt="" />
+                                              </a>
+                                            </div>
+                                            <div className="grouped-locations-list">
+                                              <h3>Location  1</h3>
+                                              <div className="grouped-address-cite">
+                                                <span>Adress name 23</span>
+                                                <p>Suburb City</p>
+                                              </div>
+                                              <a href="#" className="location-list-close-icon">
+                                                <img src={closeIcon} alt="" />
+                                              </a>
+                                            </div>
+                                            <div className="grouped-locations-list">
+                                              <h3>Location  1</h3>
+                                              <div className="grouped-address-cite">
+                                                <span>Adress name 23</span>
+                                                <p>Suburb City</p>
+                                              </div>
+                                              <a href="#" className="location-list-close-icon">
+                                                <img src={closeIcon} alt="" />
+                                              </a>
+                                            </div>
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mt-3" controlId="">
+                                          <Form.Label>
+                                            Created by
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder=""/>
+                                        </Form.Group>
+                                      </Col>
+
+                                    </Row>
+                                  </Form>
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <div className="model-footer-left">
+                                    <Button
+                                      className="btn-null"
+                                      variant=""
+                                      onClick={viewDriverHandleClose}
+                                    >
+                                      Cancel
+                                    </Button>
+                                  </div>
+                                  <div className="model-footer-right">
+                                    <Button className="btn-outline" variant="">
+                                    Delete
+                                    </Button>
+                                    <Button
+                                      className="btn-fill"
+                                      variant=""
+                                      onClick={viewDriverHandleClose}
+                                    >
+                                      Edit
+                                    </Button>
+                                  </div>
+                                </Modal.Footer>
+                              </Modal>
+
+
+                              <Dropdown.Item
+                                onClick={editDriverHandleShow}
+                                href="#">
+                                Edit </Dropdown.Item>
+
+                              <Modal
+                                className="new-wastemgmt-model"
+                                show={editDriverShow}
+                                onHide={editDriverHandleClose}
+
+                              >
+                                <Modal.Header closeButton>
+                                  <Modal.Title>Edit Driver</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  <Form>
+                                    <Row>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            First Name
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="First Name Here" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Last Name
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Last Name Here" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Email
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Email  Here" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Phone
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Phone Here" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>Work Status</Form.Label>
+                                          <Form.Select>
+                                            <option selected>Select Work Status</option>
+                                          </Form.Select>
+                                        </Form.Group>
+                                      </Col>
+                                      <Row>
+                                        <Col lg={6}>
+                                          <Form.Group className="" controlId="">
+                                            <Form.Label>
+                                              Assign Vehicle(s)
+                                            </Form.Label>
+                                            <div className="custom-search">
+                                              <Multiselect />
+                                              <button className="add-location-btn"><img src={addLocation} /></button>
+                                            </div>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={6}>
+                                          <Form.Group className="mb-3 zone-type-created" controlId="">
+                                            <Form.Label>Grouped Locations</Form.Label>
+                                            <div className="grouped-locations-box">
+                                            </div>
+                                          </Form.Group>
+                                        </Col>
+                                      </Row>
+                                    </Row>
+                                  </Form>
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <div className="model-footer-left">
+                                    <Button
+                                      className="btn-null"
+                                      variant=""
+                                      onClick={editDriverHandleClose}
+                                    >
+                                      Cancel
+                                    </Button>
+                                  </div>
+                                  <div className="model-footer-right">
+                                    <Button className="btn-outline" variant="">
+                                    Delete
+                                    </Button>
+                                    <Button
+                                      className="btn-fill"
+                                      variant=""
+                                      onClick={editDriverHandleClose}
+                                    >
+                                      Save
+                                    </Button>
+                                  </div>
+                                </Modal.Footer>
+                              </Modal>
+
                               <Dropdown.Item
                                 href="#"
-                                
+                                onClick={deleteModalhandleShow}
                               >
                                 Delete
                               </Dropdown.Item>
+                              <Modal
+                                className="delete-location"
+                                show={showDeleteModal}
+                                onHide={deleteModalHandleClose}
+                              >
+                                <Modal.Header closeButton>
+                                  <Modal.Title>Delete Customer Type</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  Are you sure you want to delete this Location?
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <Button
+                                    variant=""
+                                    className="btn-null"
+                                    onClick={deleteModalHandleClose}
+                                  >
+                                    Cancel
+                                  </Button>
+                                  <Button variant="" className="delete" onClick={deleteModalHandleClose}>
+                                    Delete
+                                  </Button>
+                                </Modal.Footer>
+                              </Modal>
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>
@@ -293,7 +678,6 @@ function Drivers(props) {
                         </td>
                         <td>name@email.com</td>
                         <td>+30 65986549865</td>
-
                         <td>
                           <span className="work-status-badge work-on"> On Duty</span>
                         </td>
@@ -307,16 +691,16 @@ function Drivers(props) {
                               Action
                             </Dropdown.Toggle>
                             <Dropdown.Menu>
-                              <Dropdown.Item href="#">View</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={viewDriverHandleShow}>View</Dropdown.Item>
                               <Dropdown.Item
                                 href="#"
-                                
+                                onClick={editDriverHandleShow}
                               >
                                 Edit
                               </Dropdown.Item>
                               <Dropdown.Item
                                 href="#"
-                                
+                                onClick={deleteModalhandleShow}
                               >
                                 Delete
                               </Dropdown.Item>
