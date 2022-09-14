@@ -49,7 +49,7 @@
     border: none;
 }
 
-.invite-user-btn:hover {
+.btn.invite-user-btn:hover {
     background-color: #E9E9ED;
     color: #3292EB;
 }

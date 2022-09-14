@@ -1,27 +1,45 @@
-.dashboard-table.zone-table{
-
-}
-.dashboard-table.zone-table .table thead tr th:first-child{
+.dashboard-table.zone-table .table thead tr th:first-child {
     width: 5%;
 }
-.dashboard-table.zone-table .table thead tr th:nth-child(2){
+
+.dashboard-table.zone-table .table thead tr th:nth-child(2) {
     width: 20%;
 }
-.dashboard-table.zone-table .table thead tr th:nth-child(3){
+
+.dashboard-table.zone-table .table thead tr th:nth-child(3) {
     width: 55%;
 }
-.dashboard-table.zone-table .table thead tr th:nth-child(4){
+
+.dashboard-table.zone-table .table thead tr th:nth-child(4) {
     width: 10%;
 }
-.dashboard-table.zone-table .table thead tr th:nth-child(5){
+
+.dashboard-table.zone-table .table thead tr th:nth-child(5) {
     width: 10%;
 }
 
 .location-select {
     position: relative;
 }
- 
+
 .location-select .locationicon {
     top: 42%;
     right: 0;
+}
+
+.add-vehicles-label {
+    margin: 25px 0 23px 0;
+}
+
+.vehicles-added-zone {
+    border: 1px solid #E9E9ED;
+    border-radius: 6.175px;
+    min-height: 208px;
+}
+.clear-list{
+    text-align: right;
+    display: block;
+    margin-top: 8px;
+    color: #B5B5C3;
+    text-decoration: none;
 }

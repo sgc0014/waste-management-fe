@@ -1,0 +1,63 @@
+.dashboard-table.vehicleGroups-list-table .table thead tr th:first-child {
+    width: 5%;
+}
+
+.dashboard-table.vehicleGroups-list-table .table thead tr th:nth-child(2) {
+    width: 15%;
+}
+
+.dashboard-table.vehicleGroups-list-table .table thead tr th:nth-child(3) {
+    width: 20%;
+}
+
+.dashboard-table.vehicleGroups-list-table .table thead tr th:nth-child(4) {
+    width: 15%;
+}
+
+.dashboard-table.vehicleGroups-list-table .table thead tr th:nth-child(5) {
+    width: 20%;
+}
+
+.dashboard-table.vehicleGroups-list-table .table thead tr th:nth-child(6) {
+    width: 20%;
+}
+
+.dashboard-table.vehicleGroups-list-table .table thead tr th:nth-child(7) {
+    width: 15%;
+}
+
+span.tableBadge-vehicles.badge {
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 11px;
+    text-align: center;
+    color: #7239EA;
+    background-color: rgb(230 220 252 / 30%);
+}
+
+.light-bg {
+    background-color: #F5F8FA;
+    border: 1px solid #F5F8FA;
+    border-radius: 6.175px;
+    margin: 0px 8px;
+    padding-top: 19px;
+    margin-bottom: 29px;
+    padding-bottom: 5px;
+}
+
+.active-day .working-time-slot {
+    background-color: rgb(233 233 237 / 30%);
+    padding: 10px;
+}
+
+.new-wastemgmt-model .modal-body .inherit-schedule input {
+    height: inherit;
+}
+
+.inherit-schedule label {
+    margin-right: 27px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #3F4254;
+}

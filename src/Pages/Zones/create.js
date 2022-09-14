@@ -26,6 +26,7 @@ import activityZone from "../../assets/images/zone-polygon.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import zoneMap from "../../assets/images/zone-demo-map.png";
+import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
@@ -400,6 +401,7 @@ const AddZone = (props) => {
                             />
                           </Form.Group>
                         </Col>
+
                         <Col lg={6}>
                           <Form.Group className=" " controlId="">
                             <Form.Label>
@@ -418,6 +420,7 @@ const AddZone = (props) => {
                             </Form.Select>
                           </Form.Group>
                         </Col>
+
                         <Col lg={9}>
                           <div className="button-polygon">
                             <Button
@@ -449,6 +452,7 @@ const AddZone = (props) => {
                             </Button>
                           </div>
                         </Col>
+
                         <Row>
                           <Col lg={8}>
                             <div className="new-zone-map">
@@ -467,6 +471,51 @@ const AddZone = (props) => {
                               <p>Properties Selected</p>
                             </div>
                           </Col> */}
+                        </Row>
+                        <Row>
+                          <h6 className="add-vehicles-label">Add Vehicles to Zone</h6>
+                          <Col lg={5}>
+                            <Form.Group
+                              className="mb-3 zone-type-created add-location-field"
+                              controlId=""
+                            >
+                              <Form.Label>Add Location(s)</Form.Label>
+                              <Form.Control
+                                type="text"
+                                placeholder="Search Vehicles"
+
+                              />
+                              <a href="#" className="add-location-icon">
+                                <img src={addLocation} className alt="" />
+                              </a>
+                            </Form.Group>
+                            <Form.Group
+                              className="mb-3 zone-type-created add-location-field"
+                              controlId=""
+                            >
+                              <Form.Label>Add Vehicle Group(s)</Form.Label>
+                              <Form.Control
+                                type="text"
+                                placeholder="Search Vehicles"
+
+                              />
+                              <a href="#" className="add-location-icon">
+                                <img src={addLocation} className alt="" />
+                              </a>
+                            </Form.Group>
+                          </Col>
+                          <Col lg={7}>
+                            <Form.Group
+                              className="mb-3 zone-type-created add-location-field"
+                              controlId=""
+                            >
+                              <Form.Label>Vehicles added to this zone</Form.Label>
+                              <div className="vehicles-added-zone">
+
+                              </div>
+                              <a href="#" className="clear-list">Clear List</a>
+                            </Form.Group>
+                          </Col>
                         </Row>
                       </Row>
                     </Form>
@@ -515,8 +564,8 @@ const AddZone = (props) => {
                         <li>
                           <div className="left-items">
                             {/* <Form.Check aria-label="option 1" /> */}
-
                             <p>{data.name}</p>
+                            <p>5 Vehicles</p>
                           </div>
                           <div className="right-items">
                             <Nav.Link onClick={() => handleEditZone(data.id)}>
@@ -591,6 +640,13 @@ const AddZone = (props) => {
                       Edit Mode
                     </Button>
                     <div className="zone-map-save-cancel">
+                    <Button
+                        variant=""
+                        className="zone-btn-saved"
+                        onClick={saveModelHandleShow}
+                      >
+                        Saved
+                      </Button>
                       <Button
                         variant=""
                         className="zone-btn-cancel"
@@ -674,6 +730,51 @@ const AddZone = (props) => {
                     apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
                   ></Wrapper>
                 </div>
+                <Row>
+                  <h6 className="add-vehicles-label">Add Vehicles to Zone</h6>
+                  <Col lg={5}>
+                    <Form.Group
+                      className="mb-3 zone-type-created add-location-field"
+                      controlId=""
+                    >
+                      <Form.Label>Add Location(s)</Form.Label>
+                      <Form.Control
+                        type="text"
+                        placeholder="Search Vehicles"
+
+                      />
+                      <a href="#" className="add-location-icon">
+                        <img src={addLocation} className alt="" />
+                      </a>
+                    </Form.Group>
+                    <Form.Group
+                      className="mb-3 zone-type-created add-location-field"
+                      controlId=""
+                    >
+                      <Form.Label>Add Vehicle Group(s)</Form.Label>
+                      <Form.Control
+                        type="text"
+                        placeholder="Search Vehicles"
+
+                      />
+                      <a href="#" className="add-location-icon">
+                        <img src={addLocation} className alt="" />
+                      </a>
+                    </Form.Group>
+                  </Col>
+                  <Col lg={7}>
+                    <Form.Group
+                      className="mb-3 zone-type-created add-location-field"
+                      controlId=""
+                    >
+                      <Form.Label>Vehicles added to this zone</Form.Label>
+                      <div className="vehicles-added-zone">
+
+                      </div>
+                      <a href="#" className="clear-list">Clear List</a>
+                    </Form.Group>
+                  </Col>
+                </Row>
               </div>
             ) : (
               ""

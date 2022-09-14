@@ -11,6 +11,9 @@ import {
   DELETE_LOCATION_GROUP,
   GET_SINGLE_LOCATION_GROUP_DETAIL,
   UPDATE_SINGLE_LOCATION_GROUP,
+  DELETE_SELECTED_LOCATION,
+  DELETE_SELECTED_LOCATION_TYPE,
+  DELETE_SELECTED_LOCATION_GROUP,
 } from "./types.js";
 
 export const getLocationDetail = () => (dispatch) =>
@@ -107,7 +110,7 @@ export const getSavedLocationGroup = (AddedLocationGroup) => {
 // Delete location by id
 export const deleteLocationByModelId = (id) => (dispatch) =>
   axios
-    .delete(`location/accessSingleLocation/${id}`)
+    .delete(`location/accessSingleLocation/${id}/`)
     .then((response) => dispatch(getdeleteLocationByModelId(response.status)));
 
 export const getdeleteLocationByModelId = (deleteLocationById) => {
@@ -117,7 +120,7 @@ export const getdeleteLocationByModelId = (deleteLocationById) => {
 // Delete location type
 export const deleteLocationType = (id) => (dispatch) =>
   axios
-    .delete(`location/accessSingleLocationType/${id}`)
+    .delete(`location/accessSingleLocationType/${id}/`)
     .then((response) => dispatch(getdeleteLocationType(response.status)));
 
 export const getdeleteLocationType = (deleteLocationType) => {
@@ -127,11 +130,57 @@ export const getdeleteLocationType = (deleteLocationType) => {
 // Delete location group
 export const deleteLocationGroup = (id) => (dispatch) =>
   axios
-    .delete(`location/accessSingleLocationGroup/${id}`)
+    .delete(`location/accessSingleLocationGroup/${id}/`)
     .then((response) => dispatch(getdeleteLocationGroup(response.status)));
 
 export const getdeleteLocationGroup = (deleteLocationGroup) => {
   return { type: DELETE_LOCATION_GROUP, payload: deleteLocationGroup };
+};
+
+// Delete all locations
+export const deleteSelectedLocations = (ids) => (dispatch) =>
+  axios
+    .delete(`location/deleteSelectedLocations/${ids}/`)
+    .then((response) =>
+      dispatch(getSelectedDeletedLocationResponse(response.status))
+    );
+
+export const getSelectedDeletedLocationResponse = (deleteSelectedLocation) => {
+  return { type: DELETE_SELECTED_LOCATION, payload: deleteSelectedLocation };
+};
+
+// Delete all location Types
+export const deleteSelectedLocationTypes = (ids) => (dispatch) =>
+  axios
+    .delete(`location/deleteSelectedLocationType/${ids}/`)
+    .then((response) =>
+      dispatch(getSelectedDeletedLocationTypeResponse(response.status))
+    );
+
+export const getSelectedDeletedLocationTypeResponse = (
+  deleteSelectedLocationType
+) => {
+  return {
+    type: DELETE_SELECTED_LOCATION_TYPE,
+    payload: deleteSelectedLocationType,
+  };
+};
+
+// Delete all location Groups
+export const deleteSelectedLocationGroups = (ids) => (dispatch) =>
+  axios
+    .delete(`location/deleteSelectedLocationGroups/${ids}/`)
+    .then((response) =>
+      dispatch(getSelectedDeletedLocationGroupResponse(response.status))
+    );
+
+export const getSelectedDeletedLocationGroupResponse = (
+  deleteSelectedLocationGroup
+) => {
+  return {
+    type: DELETE_SELECTED_LOCATION_GROUP,
+    payload: deleteSelectedLocationGroup,
+  };
 };
 
 export const setInitialVal = () => (dispatch) => {
@@ -143,5 +192,8 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: DELETE_LOCATION_TYPE, payload: {} }),
     dispatch({ type: DELETE_LOCATION_GROUP, payload: {} }),
     dispatch({ type: UPDATE_SINGLE_LOCATION_GROUP, payload: {} }),
+    dispatch({ type: DELETE_SELECTED_LOCATION, payload: {} }),
+    dispatch({ type: DELETE_SELECTED_LOCATION_TYPE, payload: {} }),
+    dispatch({ type: DELETE_SELECTED_LOCATION_GROUP, payload: {} }),
   ]);
 };

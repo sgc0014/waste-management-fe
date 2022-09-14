@@ -55,8 +55,9 @@ ul.zone-list-data li:hover {
 
 .left-items {
   display: flex;
-  gap: 8px;
   align-items: center;
+  justify-content: space-between;
+  width: 60%;
 }
 
 .right-items {
@@ -65,6 +66,7 @@ ul.zone-list-data li:hover {
   gap: 20px;
   opacity: 0;
   transition: all 0.2s ease-in-out;
+  width: 19%;
 }
 
 ul.zone-list-data li:hover .right-items {
@@ -99,7 +101,7 @@ ul.zone-list-data li:hover .left-items p {
 }
 
 /* Commented By Md */
-/* .map-view {
+.map-view {
   position: relative;
 }
 .map-control {
@@ -111,7 +113,8 @@ ul.zone-list-data li:hover .left-items p {
   top: 17px;
   border: 1px solid #e9e9ed;
   border-radius: 10px;
-} */
+  z-index: 1;
+}
 .map-image {
   width: 100%;
 }
@@ -323,6 +326,11 @@ button.zone-btn-save:focus:hover {
   background-color: #009ef7;
   color: #fff;
 }
+.btn.zone-btn-saved, .btn.zone-btn-saved:hover{
+  background-color: #41C76D;
+  color: #fff;
+}
+
 @media (max-width: 1366px) {
   button.zone-btn-save {
     font-size: 11px;

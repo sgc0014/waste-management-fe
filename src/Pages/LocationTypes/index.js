@@ -21,7 +21,12 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CustomPagination from "../../CustomPagination";
 import { CustomizedButton } from "../../Components";
-import { deleteLocationType, getLocationTypesList, setInitialVal } from "../../Redux/Action/locationAction.js";
+import {
+  deleteLocationType,
+  getLocationTypesList,
+  setInitialVal,
+  deleteSelectedLocationTypes,
+} from "../../Redux/Action/locationAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
@@ -33,7 +38,11 @@ let PageSize = 10;
 function LocationTypes(props) {
   // All Urls
 
-  const { suceessDeleteLocationType, allLocationType } = useSelector((state) => state.locationReducer);
+  const {
+    suceessDeleteLocationType,
+    allLocationType,
+    successSelectedDeleteLocationType,
+  } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   let SERVER_URL = "http://132.145.149.69:8000";
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
@@ -55,15 +64,14 @@ function LocationTypes(props) {
   const [locationTypeAttribute, setlocationTypeAttribute] = useState("");
   const [locationType, setLocationType] = useState("");
   const [locationTypeEditId, setLocationTypeEditId] = useState("");
-  const [openAlert, setOpenAlert] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
   const [errors, setErrors] = useState({});
   const [showLocationModal, setshowLocationModal] = useState(false);
-  const [cancelValue, setCancelValue] = useState("");
-  const [selectAllLocation, setSelectAllLocation] = useState(false);
-  const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
   const [showAddTypeModal, setshowAddTypeModal] = useState(false);
   const [CheckboxList, setCheckboxList] = useState([]);
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [SelectedLocationType, setSelectedLocationType] = useState([]);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [buttonVisible, setbuttonVisible] = useState(false);
 
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -77,6 +85,8 @@ function LocationTypes(props) {
   const handleDeleteModalClose = () => setshowDeleteModal(false);
   const handleLocationGroupModalCloseLG = () =>
     setshowLocationGroupModalLG(false);
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
   const handleLocationModalClose = () =>
     showLocationModal
       ? setshowLocationModal(false)
@@ -94,7 +104,7 @@ function LocationTypes(props) {
   /* start get list of location type */
   const getLocationType = () => {
     dispatch(getLocationTypesList());
-  }
+  };
   /* end get list of location type */
 
   function openLocationGroupModal() {
@@ -233,16 +243,13 @@ function LocationTypes(props) {
   const handleAllChange = (e) => {
     let newDatas = [];
     currentTableData?.map((data) => {
-      if(CheckboxList.length > 0){
+      if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
         });
+      } else {
+        newDatas = { ...newDatas, [data.id]: e.target.checked };
       }
-      else
-      {
-        newDatas = { ...newDatas, [data.id]: e.target.checked }
-      }  
-
     });
     setCheckboxList(newDatas);
   };
@@ -253,17 +260,16 @@ function LocationTypes(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
-  }
+  };
   /* end checkbox */
 
   /* start Delete location type */
   const handledeleteLocationType = () => {
     dispatch(deleteLocationType(locationTypedeleteId));
-  }
+  };
 
   useEffect(() => {
-    if(suceessDeleteLocationType === 204)
-    {
+    if (suceessDeleteLocationType === 204) {
       dispatch(getLocationTypesList());
       handleDeleteModalClose();
       dispatch(setInitialVal());
@@ -272,8 +278,43 @@ function LocationTypes(props) {
       handleViewModalClose();
       toast.success("Location Type Deleted Successfully.");
     }
-  },[suceessDeleteLocationType]);
+  }, [suceessDeleteLocationType]);
   /* end Delete location type */
+
+  const handleMultipleLocationDelete = () => {
+    const Ids = SelectedLocationType.join(",");
+    dispatch(deleteSelectedLocationTypes(Ids));
+  };
+
+  useEffect(() => {
+    if (successSelectedDeleteLocationType === 204) {
+      dispatch(getLocationTypesList());
+      handleMultipleDeleteModalClose();
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      toast.success("Location Types Deleted Successfully");
+    }
+  }, [successSelectedDeleteLocationType]);
+
+  useEffect(() => {
+    if (CheckboxList) {
+      let checkeduserList = 0;
+      let selectedLocation = [];
+      Object.keys(CheckboxList).map((key, i) => {
+        if (CheckboxList[key]) {
+          selectedLocation.push(key);
+          checkeduserList++;
+        }
+      });
+      if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedLocationType(selectedLocation);
+        setbuttonVisible(true);
+      } else {
+        setbuttonVisible(false);
+      }
+    }
+  }, [CheckboxList]);
 
   return (
     <>
@@ -486,7 +527,13 @@ function LocationTypes(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button className="btn-outline" variant="" onClick={() => handleLocationTypeDelete(locationTypeEditId)}>
+                    <Button
+                      className="btn-outline"
+                      variant=""
+                      onClick={() =>
+                        handleLocationTypeDelete(locationTypeEditId)
+                      }
+                    >
                       Delete
                     </Button>
                     <Button
@@ -526,6 +573,7 @@ function LocationTypes(props) {
                             onChange={(e) =>
                               setnameLocationTypeEdit(e.target.value)
                             }
+                            readOnly
                           />
                           <Form.Control.Feedback type="invalid">
                             {errors.nameLocationType}
@@ -545,6 +593,7 @@ function LocationTypes(props) {
                             onChange={(e) =>
                               setlocationTypeAttributeEdit(e.target.value)
                             }
+                            disabled
                           >
                             <option>Select Attribute </option>
 
@@ -573,6 +622,7 @@ function LocationTypes(props) {
                               onChange={(e) =>
                                 setdescriptionLoationTypeEdit(e.target.value)
                               }
+                              readOnly
                             />
                           </FloatingLabel>
                         </Form.Group>
@@ -602,7 +652,13 @@ function LocationTypes(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button className="btn-outline" variant="" onClick={() => handleLocationTypeDelete(locationTypeEditId)}>
+                    <Button
+                      className="btn-outline"
+                      variant=""
+                      onClick={() =>
+                        handleLocationTypeDelete(locationTypeEditId)
+                      }
+                    >
                       Delete
                     </Button>
                     <Button
@@ -702,24 +758,41 @@ function LocationTypes(props) {
                     </Modal>
                   </div>
                   <div className="table-top-right">
-                    <CustomizedButton
-                      onClick={() => openLocationGroupModal()}
-                      icon={addIconColor}
-                      name="Add Group Type"
-                    />
+                    {buttonVisible ? (
+                      <div className="delete-items">
+                        <a href="#">
+                          <span>{CheckboxListCount}</span> Selected
+                        </a>
+                        <Button
+                          className="btn-delete"
+                          variant=""
+                          onClick={() => setShowMultipleDeleteModal(true)}
+                        >
+                          Delete Selected
+                        </Button>
+                      </div>
+                    ) : (
+                      <>
+                        <CustomizedButton
+                          onClick={() => openLocationGroupModal()}
+                          icon={addIconColor}
+                          name="Add Group Type"
+                        />
 
-                    <CustomizedButton
-                      onClick={() => setshowLocationModal(true)}
-                      icon={addIconColor}
-                      name="Add Location"
-                    />
+                        <CustomizedButton
+                          onClick={() => setshowLocationModal(true)}
+                          icon={addIconColor}
+                          name="Add Location"
+                        />
 
-                    <CustomizedButton
-                      onClick={handleShow}
-                      icon={addIconColor}
-                      name="Add Location Type"
-                      className="btn btn-fill"
-                    />
+                        <CustomizedButton
+                          onClick={handleShow}
+                          icon={addIconColor}
+                          name="Add Location Type"
+                          className="btn btn-fill"
+                        />
+                      </>
+                    )}
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
@@ -741,67 +814,76 @@ function LocationTypes(props) {
                         <th>Actions</th>
                       </tr>
                     </thead>
-                    <tbody>{console.log("check  ===> ", currentTableData)}
-                      {currentTableData ? currentTableData?.map((data, index) => {
-                        return (
-                          <>
-                            <tr>
-                              <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
-                              </td>
-                              {console.log("Data In Table : ", data)}
-                              <td>{data.name}</td>
-                              <td>{data.attribute}</td>
-                              <td>{data.description}</td>
-                              <td>{data.created_by.username}</td>
-                              <td>
-                                <Dropdown className="action-dropdown">
-                                  <Dropdown.Toggle
-                                    variant=""
-                                    id="dropdown-basic"
-                                  >
-                                    Action
-                                  </Dropdown.Toggle>
-                                  <Dropdown.Menu>
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationTypeEdit("view", data.id);
-                                      }}
-                                    >
-                                      View
-                                    </Dropdown.Item>
-                                    <Dropdown.Item
-                                      href="#"
-                                      // onClick={() => setshowEditModal(true)}
-                                      onClick={() => {
-                                        handleLocationTypeEdit("edit", data.id);
-                                      }}
-                                    >
-                                      Edit
-                                    </Dropdown.Item>
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationTypeDelete(data.id);
-                                      }}
-                                    >
-                                      Delete
-                                    </Dropdown.Item>
-                                  </Dropdown.Menu>
-                                </Dropdown>
-                              </td>
-                            </tr>
-                          </>
-                        );
-                      }) : ''}
+                    <tbody>
+                      {console.log("check  ===> ", currentTableData)}
+                      {currentTableData
+                        ? currentTableData?.map((data, index) => {
+                            return (
+                              <>
+                                <tr>
+                                  <td>
+                                    <Form.Check
+                                      className="table-check-box"
+                                      aria-label="option 1"
+                                      onChange={(e) =>
+                                        handleSingleChecked(e, data.id)
+                                      }
+                                      checked={CheckboxList[data.id]}
+                                    />
+                                  </td>
+                                  {console.log("Data In Table : ", data)}
+                                  <td>{data.name}</td>
+                                  <td>{data.attribute}</td>
+                                  <td>{data.description}</td>
+                                  <td>{data.created_by.username}</td>
+                                  <td>
+                                    <Dropdown className="action-dropdown">
+                                      <Dropdown.Toggle
+                                        variant=""
+                                        id="dropdown-basic"
+                                      >
+                                        Action
+                                      </Dropdown.Toggle>
+                                      <Dropdown.Menu>
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeEdit(
+                                              "view",
+                                              data.id
+                                            );
+                                          }}
+                                        >
+                                          View
+                                        </Dropdown.Item>
+                                        <Dropdown.Item
+                                          href="#"
+                                          // onClick={() => setshowEditModal(true)}
+                                          onClick={() => {
+                                            handleLocationTypeEdit(
+                                              "edit",
+                                              data.id
+                                            );
+                                          }}
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeDelete(data.id);
+                                          }}
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      </Dropdown.Menu>
+                                    </Dropdown>
+                                  </td>
+                                </tr>
+                              </>
+                            );
+                          })
+                        : ""}
                     </tbody>
                   </Table>
                   <Row>
@@ -811,7 +893,9 @@ function LocationTypes(props) {
                         currentPage={CurrentPageLocationTypes}
                         totalCount={allLocationType?.results?.length}
                         pageSize={PageSize}
-                        onPageChange={(page) => setCurrentPageLocationTypes(page)}
+                        onPageChange={(page) =>
+                          setCurrentPageLocationTypes(page)
+                        }
                       />
                     </Col>
                   </Row>
@@ -889,7 +973,40 @@ function LocationTypes(props) {
               Cancel
             </Button>
 
-            <Button variant="" className="delete" onClick={handledeleteLocationType}>
+            <Button
+              variant=""
+              className="delete"
+              onClick={handledeleteLocationType}
+            >
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
+        <Modal
+          className="delete-location"
+          show={ShowMultipleDeleteModal}
+          onHide={handleMultipleDeleteModalClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete Location</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Are you sure you want to delete all selected Location types?
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="btn-null"
+              onClick={handleMultipleDeleteModalClose}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              variant=""
+              className="delete"
+              onClick={handleMultipleLocationDelete}
+            >
               Delete
             </Button>
           </Modal.Footer>
