@@ -379,7 +379,12 @@ ul.header-pagination {
   gap: 3px;
   margin-bottom: 9px;
 }
-
+.pagination .page-item .page-link{
+  border: none;
+}
+.page-link:hover{
+  border-radius: 6.175px;
+}
 ul.header-pagination li a {
   color: #A1A5B7;
   font-weight: 400;
@@ -535,7 +540,7 @@ button.btn.btn-opacity.btn:focus:hover img{
 .accordion-button:not(.collapsed) {
   box-shadow: inherit !important;
 }
-.btn-fill:focus:hover {
+.btn.btn-fill:focus:hover {
   background-color: #E6DCFC;
   color: #7239EA;
 }

@@ -134,7 +134,7 @@ a.working-days-split-link {
   width: 120px;
 }
 
-.save-dark {
+.btn.save-dark {
   background-color: #B5B5C3;
   border: none;
   padding: 10px 20px;
@@ -142,7 +142,7 @@ a.working-days-split-link {
   color: #181C32;
 }
 
-.save-dark:hover {
+.btn.save-dark:hover {
   background-color: #B5B5C3;
 }
 
@@ -248,4 +248,7 @@ select.custom-select.form-select {
 .schedule-box::-webkit-scrollbar-thumb:hover {
   background: #B5B5C3; 
   
+}
+.view-vehicle-model input{
+
 }

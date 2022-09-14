@@ -81,7 +81,7 @@
     gap: 10px;
 }
 
-.btn-null {
+.btn.btn-null {
     border: none;
     background-color: #F5F8FA;
     padding: 11px 17px;
@@ -92,24 +92,24 @@
     color: #7E8299;
 }
 
-.btn-null:hover, .btn-null:focus {
+.btn.btn-null:hover, .btn.btn-null:focus {
     background-color: #F5F8FA;
 }
 .modal-footer {
     justify-content: space-between;
 }
-.btn-outline {
+.btn.btn-outline {
     border: 1px solid #713ce6;
     padding: 8px 20px;
     height: 44px;
     font-size: 14px;
     color: #713ce6;
 }
-.btn-outline:focus{
+.btn.btn-outline:focus{
     border: 1px solid #713ce6;
     color: #713ce6;
 }
-.btn-outline:hover {
+.btn.btn-outline:hover {
     background-color: #713ce6;
     border: 1px solid #713ce6;
      

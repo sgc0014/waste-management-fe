@@ -7,6 +7,7 @@ import Places from "../Pages/Places";
 import Customers from "../Pages/Customers";
 import Customertypes from "../Pages/Customertypes";
 import Vehicles from "../Pages/Vehicles";
+import VehicleGroups from "../Pages/VehicleGroups";
 import Contracts from "../Pages/Contracts";
 import Bins from "../Pages/Bins";
 import Cities from "../Pages/Cities";
@@ -40,6 +41,7 @@ export default function Routes() {
         <Route path="/customers" component={Customers} />
         <Route path="/customertypes" component={Customertypes} />
         <Route path="/vehicles" component={Vehicles} />
+        <Route path="/vehicleGroups" component={VehicleGroups} />
         <Route path="/contracts" component={Contracts} />
         <Route path="/bins" component={Bins} />
         <Route path="/cities" component={Cities} />
