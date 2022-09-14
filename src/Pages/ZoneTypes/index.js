@@ -12,19 +12,19 @@ import {
   Pagination,
   Modal,
 } from "react-bootstrap";
-import { IoNotificationsSharp } from "react-icons/io5";
-import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
-import { AiOutlineSetting } from "react-icons/ai";
-import { RiDeleteBin6Line } from "react-icons/ri";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
 import "../../Css/ZoneTypes.css";
-import { DataTable } from "../../Components";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  getZoneTypesList,
+  setInitialVal,
+} from "../../Redux/Action/zoneAction.js";
+import CustomPagination from "../../CustomPagination";
 
 // const Zones = (props) => {
 function Zones(props) {
@@ -32,19 +32,24 @@ function Zones(props) {
   const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZoneTypes/`;
   const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZoneType/`;
   var Token = "";
-  const [allZoneTypes, setallZoneTypes] = useState([]);
+  const dispatch = useDispatch();
+  const { allZoneType } = useSelector((state) => state.zoneReducer);
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const { show, handleClose, handleShow } = props;
   const [zoneTypes, setZoneTypes] = React.useState(null);
-  const [zoneTypesName, setZoneTypesName] = useState("");
+  const [zoneTypesName, setZoneTypesName] = React.useState("");
   const [zoneTypesDescription, setZoneTypesDescription] = useState("");
   const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
-
+  const [viewAction, setviewAction] = useState(false);
+  const [editAction, seteditAction] = useState(false);
   const [nameEdit, setNameEdit] = useState("");
   const [nameDescriptionEdit, setDescriptionEdit] = useState("");
   const [editId, setEditId] = useState("");
   const [createdBy, setCreatedBy] = useState("");
+  const [showEdit, setshowEdit] = useState(false);
+
+  const handleEditClose = () => setshowEdit(false);
 
   let PageSize = 10;
 
@@ -60,27 +65,31 @@ function Zones(props) {
 
         setAccessTokenZoneTypes(Token);
 
-        axios
-          .get(`${allZoneTypesUrl}`, {
-            headers: {
-              Accept: "application/json",
-              Authorization: `Bearer ${Token}`,
-            },
-          })
-          .then((response) => {
-            console.log("Results Zone  Types : ", response.data.results);
-            setallZoneTypes([...response.data.results]);
-            console.log("All Lcoation", response.data);
-          });
+        // axios
+        //   .get(`${allZoneTypesUrl}`, {
+        //     headers: {
+        //       Accept: "application/json",
+        //       Authorization: `Bearer ${Token}`,
+        //     },
+        //   })
+        //   .then((response) => {
+        //     console.log("Results Zone  Types : ", response.data.results);
+        //     setallZoneTypes([...response.data.results]);
+        //     console.log("All Lcoation", response.data);
+        //   });
         // getLocation();
       });
   }, [zoneTypes]);
 
+  useEffect(() => {
+    dispatch(getZoneTypesList());
+  }, []);
+
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allZoneTypes.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageLocationTypes, allZoneTypes]);
+    return allZoneType?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [CurrentPageLocationTypes, allZoneType?.results]);
 
   let config = {
     headers: {
@@ -139,7 +148,6 @@ function Zones(props) {
   }
 
   function deleteLocationType() {
-    console.log("Delete Button Activated : ");
     axios
       .delete(
         `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${locationTypedeleteId}`,
@@ -154,16 +162,13 @@ function Zones(props) {
       .then((response) => {
         // setLocationType(response.data);
         setZoneTypes(response.data);
-        toast.error("Location Type Deleted Successfully.");
+        toast.error("Zone Type Deleted Successfully.");
         handleDeleteModalClose();
       });
   }
   // ==============================End Delete Zone Type================================
 
   // ==============================Start Action Zone Type================================
-
-  const [viewAction, setviewAction] = useState(false);
-  const [editAction, seteditAction] = useState(false);
 
   function handleLocationEdit(id, name) {
     setNameEdit("");
@@ -180,7 +185,7 @@ function Zones(props) {
       setviewAction(true);
       console.log("You Are Clicked View Button Button  : ", name);
     }
-    handleShow();
+    setshowEdit(true);
     // getLocationType();
     // console.log("Display Location Type Display : ", getLocationType());
     setEditId(id);
@@ -253,89 +258,88 @@ function Zones(props) {
                       >
                         <img src={addIconColor} alt="" /> Add Zone Type
                       </Button>
-                      <Modal
-                        className="new-wastemgmt-model"
-                        show={show}
-                        onHide={handleClose}
-                      >
-                        <Modal.Header closeButton>
-                          <Modal.Title>Add New Zone Types</Modal.Title>
-                        </Modal.Header>
-                        <Modal.Body>
-                          <Form>
-                            <Row>
-                              <Col lg={6}>
-                                <Form.Group
-                                  className="zone-type-name"
-                                  controlId=""
-                                >
-                                  <Form.Label>
-                                    Zone Type Name{" "}
-                                    <span className="require-star">*</span>{" "}
-                                  </Form.Label>
+                    </Nav.Link>
+                    <Modal
+                      className="new-wastemgmt-model"
+                      show={show}
+                      onHide={handleClose}
+                    >
+                      <Modal.Header closeButton>
+                        <Modal.Title>Add New Zone Types</Modal.Title>
+                      </Modal.Header>
+                      <Modal.Body>
+                        <Form>
+                          <Row>
+                            <Col lg={6}>
+                              <Form.Group
+                                className="zone-type-name"
+                                controlId=""
+                              >
+                                <Form.Label>
+                                  Zone Type Name
+                                  <span className="require-star">*</span>
+                                </Form.Label>
+                                <Form.Control
+                                  type="name"
+                                  placeholder="Name Here"
+                                  value={zoneTypesName}
+                                  onChange={(e) =>
+                                    setZoneTypesName(e.target.value)
+                                  }
+                                />
+                              </Form.Group>
+                            </Col>
+
+                            <Col lg={12}>
+                              <Form.Group className="mb-3" controlId="">
+                                <Form.Label>
+                                  Description{" "}
+                                  <span className="require-star">*</span>{" "}
+                                </Form.Label>
+                                <FloatingLabel controlId="floatingTextarea2">
                                   <Form.Control
-                                    type="name"
-                                    placeholder="Name Here"
-                                    value={zoneTypesName}
+                                    as="textarea"
+                                    placeholder="Short Description Here (50 words)"
+                                    style={{ height: "100px" }}
+                                    value={zoneTypesDescription}
                                     onChange={(e) =>
-                                      setZoneTypesName(e.target.value)
+                                      setZoneTypesDescription(e.target.value)
                                     }
                                   />
-                                </Form.Group>
-                              </Col>
-
-                              <Col lg={12}>
-                                <Form.Group className="mb-3" controlId="">
-                                  <Form.Label>
-                                    Description{" "}
-                                    <span className="require-star">*</span>{" "}
-                                  </Form.Label>
-                                  <FloatingLabel controlId="floatingTextarea2">
-                                    <Form.Control
-                                      as="textarea"
-                                      placeholder="Short Description Here (50 words)"
-                                      style={{ height: "100px" }}
-                                      defaultValue={zoneTypesDescription}
-                                      value={zoneTypesDescription}
-                                      onChange={(e) =>
-                                        setZoneTypesDescription(e.target.value)
-                                      }
-                                    />
-                                  </FloatingLabel>
-                                </Form.Group>
-                              </Col>
-                            </Row>
-                          </Form>
-                        </Modal.Body>
-                        <Modal.Footer>
-                          <div className="model-footer-left">
-                            <Button
-                              className="btn-null"
-                              variant=""
-                              onClick={handleClose}
-                            >
-                              Cancel
-                            </Button>
-                          </div>
-                          <div className="model-footer-right">
-                            <Button
-                              className="btn-outline"
-                              variant=""
-                              onClick={() => createZoneTypes("save&add")}
-                            >
-                              Save & Add Another
-                            </Button>
-                            <Button
-                              className="btn-fill"
-                              variant=""
-                              onClick={() => createZoneTypes("save")}
-                            >
-                              Save
-                            </Button>
-                          </div>
-                        </Modal.Footer>
-                      </Modal>
-                    </Nav.Link>
+                                </FloatingLabel>
+                              </Form.Group>
+                            </Col>
+                          </Row>
+                        </Form>
+                      </Modal.Body>
+                      <Modal.Footer>
+                        <div className="model-footer-left">
+                          <Button
+                            className="btn-null"
+                            variant=""
+                            onClick={handleClose}
+                          >
+                            Cancel
+                          </Button>
+                        </div>
+                        <div className="model-footer-right">
+                          <Button
+                            className="btn-outline"
+                            variant=""
+                            onClick={() => createZoneTypes("save&add")}
+                          >
+                            Save & Add Another
+                          </Button>
+                          <Button
+                            className="btn-fill"
+                            variant=""
+                            onClick={() => createZoneTypes("save")}
+                          >
+                            Save
+                          </Button>
+                        </div>
+                      </Modal.Footer>
+                    </Modal>
                   </div>
                 </div>
 
@@ -357,7 +361,7 @@ function Zones(props) {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData.map((data, index) => {
+                      {currentTableData?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -389,151 +393,12 @@ function Zones(props) {
                                     </Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
-                                      // onClick={handleShow}
                                       onClick={() => {
                                         handleLocationEdit(data.id, "Edit");
                                       }}
                                     >
                                       Edit
                                     </Dropdown.Item>
-                                    <Modal
-                                      className="new-wastemgmt-model"
-                                      show={show}
-                                      onHide={handleClose}
-                                    >
-                                      <Modal.Header closeButton>
-                                        {viewAction && (
-                                          <>
-                                            <Modal.Title>
-                                              View Zone Group
-                                            </Modal.Title>
-                                          </>
-                                          //
-                                        )}
-                                        {editAction && (
-                                          <>
-                                            <Modal.Title>
-                                              Edit Zone Group
-                                            </Modal.Title>
-                                          </>
-                                          //
-                                        )}
-                                      </Modal.Header>
-                                      <Modal.Body>
-                                        <Form>
-                                          <Row>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="zone-type-name"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Zone Type Name{" "}
-                                                  <span className="require-star">
-                                                    *
-                                                  </span>{" "}
-                                                </Form.Label>
-                                                <Form.Control
-                                                  type="name"
-                                                  placeholder="Name Here"
-                                                  // defaultValue={nameEdit}
-                                                  value={nameEdit}
-                                                  onChange={(e) =>
-                                                    setNameEdit(e.target.value)
-                                                  }
-                                                />
-                                              </Form.Group>
-                                            </Col>
-
-                                            <Col lg={12}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Description{" "}
-                                                  <span className="require-star">
-                                                    *
-                                                  </span>{" "}
-                                                </Form.Label>
-                                                <FloatingLabel controlId="floatingTextarea2">
-                                                  <Form.Control
-                                                    as="textarea"
-                                                    placeholder="Short Description Here (50 words)"
-                                                    style={{ height: "100px" }}
-                                                    // defaultValue={
-                                                    //   nameDescriptionEdit
-                                                    // }
-                                                    value={nameDescriptionEdit}
-                                                    onChange={(e) =>
-                                                      setDescriptionEdit(
-                                                        e.target.value
-                                                      )
-                                                    }
-                                                  />
-                                                </FloatingLabel>
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Created by
-                                                </Form.Label>
-                                                <Form.Control
-                                                  type="text"
-                                                  placeholder="Supervisor 13-02-2021"
-                                                  value={createdBy}
-                                                />
-                                              </Form.Group>
-                                            </Col>
-                                            {/* <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3 zone-type-created"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Created by
-                                                </Form.Label>
-                                                <Form.Control
-                                                  type="text"
-                                                  placeholder="Admin 24-08-2022"
-                                                />
-                                              </Form.Group>
-                                            </Col> */}
-                                          </Row>
-                                        </Form>
-                                      </Modal.Body>
-                                      <Modal.Footer>
-                                        <div className="model-footer-left">
-                                          <Button
-                                            className="btn-null"
-                                            variant=""
-                                            onClick={handleClose}
-                                          >
-                                            Cancel
-                                          </Button>
-                                        </div>
-                                        <div className="model-footer-right">
-                                          <Button
-                                            className="btn-outline"
-                                            variant=""
-                                          >
-                                            Save & Add Another
-                                          </Button>
-                                          <Button
-                                            className="btn-fill"
-                                            variant=""
-                                            disabled
-                                            // onClick={editLocation}
-                                          >
-                                            Save
-                                          </Button>
-                                        </div>
-                                      </Modal.Footer>
-                                    </Modal>
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -550,43 +415,19 @@ function Zones(props) {
                           </>
                         );
                       })}
-                      {/* <tr>
-                        <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          />
-                        </td>
-                        <td>Zone A</td>
-                        <td>
-                          A description of the area can go here and of the
-                          trucks that work there…
-                        </td>
-                        <td>22 July 2021</td>
-                        <td>
-                          <Dropdown className="action-dropdown">
-                            <Dropdown.Toggle variant="" id="dropdown-basic">
-                              Action
-                            </Dropdown.Toggle>
-                            <Dropdown.Menu>
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item href="#">Edit</Dropdown.Item>
-                              <Dropdown.Item href="#">Delete</Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </td>
-                      </tr> */}
                     </tbody>
                   </Table>
                   <Row>
                     <Col lg={12}>
-                      <Pagination>
-                        <Pagination.Item>Previous</Pagination.Item>
-                        <Pagination.Item>{1}</Pagination.Item>
-                        <Pagination.Item active>{2}</Pagination.Item>
-                        <Pagination.Item>{3}</Pagination.Item>
-                        <Pagination.Item>Next</Pagination.Item>
-                      </Pagination>
+                      <CustomPagination
+                        className="pagination-bar"
+                        currentPage={CurrentPageLocationTypes}
+                        totalCount={allZoneType?.results?.length}
+                        pageSize={PageSize}
+                        onPageChange={(page) =>
+                          setCurrentPageLocationTypes(page)
+                        }
+                      />
                     </Col>
                   </Row>
                 </div>
@@ -605,10 +446,10 @@ function Zones(props) {
           onHide={handleDeleteModalClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Delete Location</Modal.Title>
+            <Modal.Title>Delete Zone Type</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            Are you sure you want to delete this Location?
+            Are you sure you want to delete this Zone Type?
           </Modal.Body>
           <Modal.Footer>
             <Button
@@ -621,6 +462,122 @@ function Zones(props) {
             <Button variant="" className="delete" onClick={deleteLocationType}>
               Delete
             </Button>
+          </Modal.Footer>
+        </Modal>
+        <Modal
+          className="new-wastemgmt-model"
+          show={showEdit}
+          onHide={handleEditClose}
+        >
+          <Modal.Header closeButton>
+            {viewAction && (
+              <>
+                <Modal.Title>View Zone Group</Modal.Title>
+              </>
+              //
+            )}
+            {editAction && (
+              <>
+                <Modal.Title>Edit Zone Group</Modal.Title>
+              </>
+              //
+            )}
+          </Modal.Header>
+          <Modal.Body>
+            <Form>
+              <Row>
+                <Col lg={6}>
+                  <Form.Group className="zone-type-name" controlId="">
+                    <Form.Label>
+                      Zone Type Name <span className="require-star">*</span>{" "}
+                    </Form.Label>
+                    <Form.Control
+                      type="name"
+                      placeholder="Name Here"
+                      // defaultValue={nameEdit}
+                      value={nameEdit}
+                      onChange={(e) => setNameEdit(e.target.value)}
+                      readOnly={viewAction}
+                    />
+                  </Form.Group>
+                </Col>
+
+                <Col lg={12}>
+                  <Form.Group className="mb-3" controlId="">
+                    <Form.Label>
+                      Description <span className="require-star">*</span>{" "}
+                    </Form.Label>
+                    <FloatingLabel controlId="floatingTextarea2">
+                      <Form.Control
+                        as="textarea"
+                        placeholder="Short Description Here (50 words)"
+                        style={{ height: "100px" }}
+                        // defaultValue={
+                        //   nameDescriptionEdit
+                        // }
+                        value={nameDescriptionEdit}
+                        onChange={(e) => setDescriptionEdit(e.target.value)}
+                        readOnly={viewAction}
+                      />
+                    </FloatingLabel>
+                  </Form.Group>
+                </Col>
+                <Col lg={6}>
+                  <Form.Group className="mb-3" controlId="">
+                    <Form.Label>Created by</Form.Label>
+                    <Form.Control
+                      type="text"
+                      placeholder="Supervisor 13-02-2021"
+                      value={createdBy}
+                      readOnly={viewAction}
+                    />
+                  </Form.Group>
+                </Col>
+              </Row>
+            </Form>
+          </Modal.Body>
+          <Modal.Footer>
+            <div className="model-footer-left">
+              <Button className="btn-null" variant="" onClick={handleEditClose}>
+                Cancel
+              </Button>
+            </div>
+            <div className="model-footer-right">
+              {!viewAction && !editAction ? (
+                <Button className="btn-outline" variant="">
+                  Save & Add Another
+                </Button>
+              ) : (
+                ""
+              )}
+              <Button
+                className="btn-outline"
+                variant=""
+                onClick={() => handleLocationTypeDelete(editId)}
+              >
+                Delete
+              </Button>
+              {!viewAction ? (
+                <Button
+                  className="btn-fill"
+                  variant=""
+                  disabled
+                  // onClick={editLocation}
+                >
+                  Save
+                </Button>
+              ) : (
+                <Button
+                  className="btn-fill"
+                  variant=""
+                  onClick={() => {
+                    handleLocationEdit(editId, "Edit");
+                  }}
+                >
+                  Edit
+                </Button>
+              )}
+            </div>
           </Modal.Footer>
         </Modal>
       </div>

@@ -60,11 +60,9 @@ const Users = (props) => {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
         });
+      } else {
+        newDatas = { ...newDatas, [data.id]: e.target.checked };
       }
-      else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked }
-      }
-
     });
     setCheckboxList(newDatas);
   };
@@ -84,8 +82,7 @@ const Users = (props) => {
       });
       if (checkeduserList > 0) {
         setbuttonVisible(true);
-      }
-      else {
+      } else {
         setbuttonVisible(false);
       }
     }
@@ -93,17 +90,30 @@ const Users = (props) => {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
-  }
+  };
   /* end checkbox */
 
   const allUsers = {
-    results: [{
-      id: 1,
-      username: 'Emma Smith', email: 'emma@email.com', role: 'Account Admin', status: 'Active', lastlogin: "3 days ago", joinedDate: '10 Mar 2022, 22:00'
-    }, {
-      id: 2,
-      username: 'Emma Smith', email: 'emma@email.com', role: 'Account Admin', status: 'Invited', lastlogin: "3 days ago", joinedDate: '10 Mar 2022, 22:00'
-    }]
+    results: [
+      {
+        id: 1,
+        username: "Emma Smith",
+        email: "emma@email.com",
+        role: "Account Admin",
+        status: "Active",
+        lastlogin: "3 days ago",
+        joinedDate: "10 Mar 2022, 22:00",
+      },
+      {
+        id: 2,
+        username: "Emma Smith",
+        email: "emma@email.com",
+        role: "Account Admin",
+        status: "Invited",
+        lastlogin: "3 days ago",
+        joinedDate: "10 Mar 2022, 22:00",
+      },
+    ],
   };
 
   const currentTableData = useMemo(() => {
@@ -131,66 +141,79 @@ const Users = (props) => {
                     <Button
                       variant=""
                       className="btn btn-filter"
-                    onClick={() => setShowFilterModal(!false)}
+                      onClick={() => setShowFilterModal(!false)}
                     >
                       <HiFilter /> Filter
                     </Button>
-                    {showFilterModal===true ? <div className="filter-model" show={showFilterModal}>
-                      <div className="filter-header">
-                        <h3>Filter Options</h3>
-                      </div>
-                      <div className="filter-body">
-                        <Row>
-                          <Col lg={12}>
-                            <Form.Group className=" " controlId="">
-                              <Form.Label>
-                                Role
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Select aria-label="Default select example">
-                                <option>Select Attribute </option>
-
-                              </Form.Select>
-                            </Form.Group>
-                          </Col>
-                          <Col lg={12}>
-                            <Form.Group className=" " controlId="">
-                              <Form.Label>
-                                Status
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Select aria-label="Default select example">
-                                <option>Select Attribute </option>
-
-                              </Form.Select>
-                            </Form.Group>
-                          </Col>
-                        </Row>
-                      </div>
-                      <div className="filter-footer modal-footer">
-                        <div className="model-footer-left"></div>
-                        <div className="model-footer-right">
-                          <button type="button" class="btn-null btn" onClick={() => setShowFilterModal(false)}>Cancel</button>
-                          <button type="button" class="btn-fill btn">Save Place</button>
+                    {showFilterModal === true ? (
+                      <div className="filter-model" show={showFilterModal}>
+                        <div className="filter-header">
+                          <h3>Filter Options</h3>
+                        </div>
+                        <div className="filter-body">
+                          <Row>
+                            <Col lg={12}>
+                              <Form.Group className=" " controlId="">
+                                <Form.Label>
+                                  Role
+                                  <span className="require-star">*</span>{" "}
+                                </Form.Label>
+                                <Form.Select aria-label="Default select example">
+                                  <option>Select Attribute </option>
+                                </Form.Select>
+                              </Form.Group>
+                            </Col>
+                            <Col lg={12}>
+                              <Form.Group className=" " controlId="">
+                                <Form.Label>
+                                  Status
+                                  <span className="require-star">*</span>{" "}
+                                </Form.Label>
+                                <Form.Select aria-label="Default select example">
+                                  <option>Select Attribute </option>
+                                </Form.Select>
+                              </Form.Group>
+                            </Col>
+                          </Row>
+                        </div>
+                        <div className="filter-footer modal-footer">
+                          <div className="model-footer-left"></div>
+                          <div className="model-footer-right">
+                            <button
+                              type="button"
+                              class="btn-null btn"
+                              onClick={() => setShowFilterModal(false)}
+                            >
+                              Cancel
+                            </button>
+                            <button type="button" class="btn-fill btn">
+                              Save Place
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    </div> : null}
-                   
+                    ) : null}
                   </div>
                 </div>
                 <div className="table-top-right">
-                  {buttonVisible ?
+                  {buttonVisible ? (
                     <div className="delete-items">
-                      <a href="#"><span>1</span> Selected</a>
-                      <Button className="btn-delete" variant="">Delete Selected</Button>
-                    </div> :
+                      <a href="#">
+                        <span>1</span> Selected
+                      </a>
+                      <Button className="btn-delete" variant="">
+                        Delete Selected
+                      </Button>
+                    </div>
+                  ) : (
                     <Button
                       variant=""
                       className="btn invite-user-btn"
                       onClick={InviteUserHandleShow}
                     >
                       <img src={addInviteUser} alt="" /> Invite User
-                    </Button>}
+                    </Button>
+                  )}
 
                   {/* Invite User model  */}
                   <Modal
@@ -418,14 +441,17 @@ const Users = (props) => {
                     </Modal.Footer>
                   </Modal>
                   {/* Invite User model  over */}
-                  {!buttonVisible ?
+                  {!buttonVisible ? (
                     <Button
                       variant=""
                       className="btn btn-fill"
                       onClick={addUserHandleShow}
                     >
                       <img src={addIconColor} alt="" /> Add User
-                    </Button> : ''}
+                    </Button>
+                  ) : (
+                    ""
+                  )}
                   {/* Add User model  */}
                   <Modal
                     show={addUserShow}
@@ -692,13 +718,13 @@ const Users = (props) => {
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
-                            onChange={(e) =>
-                              handleSingleChecked(e, data.id)
-                            }
+                            onChange={(e) => handleSingleChecked(e, data.id)}
                             checked={CheckboxList[data.id]}
                           />
                         </td>
-                        <td>{data.username} {data.email}</td>
+                        <td>
+                          {data.username} {data.email}
+                        </td>
                         <td>{data.role}</td>
                         <td>
                           <span className="active-status">{data.status}</span>
@@ -711,9 +737,18 @@ const Users = (props) => {
                               Action
                             </Dropdown.Toggle>
                             <Dropdown.Menu>
-                              <Dropdown.Item href="#" onClick={userViewHandleShow}>View</Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={userViewHandleShow}
+                              >
+                                View
+                              </Dropdown.Item>
 
-                              <Modal show={userView} onHide={userViewHandleClose} className="invite-new-user-model">
+                              <Modal
+                                show={userView}
+                                onHide={userViewHandleClose}
+                                className="invite-new-user-model"
+                              >
                                 <Modal.Header closeButton>
                                   <Modal.Title>View New User</Modal.Title>
                                 </Modal.Header>
@@ -721,10 +756,15 @@ const Users = (props) => {
                                   <Form>
                                     <Row>
                                       <Col lg={6}>
-                                        <Form.Group className="mb-3" controlId="">
+                                        <Form.Group
+                                          className="mb-3"
+                                          controlId=""
+                                        >
                                           <Form.Label>
                                             Location Type Name{" "}
-                                            <span className="require-star">*</span>{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                           <Form.Control
                                             type="text"
@@ -737,7 +777,9 @@ const Users = (props) => {
                                         <Form.Group className=" " controlId="">
                                           <Form.Label>
                                             Location Type Attribute{" "}
-                                            <span className="require-star">*</span>{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                           <Form.Select aria-label="Default select example">
                                             <option>Select Attribute </option>
@@ -754,10 +796,15 @@ const Users = (props) => {
                                         </Form.Group>
                                       </Col>
                                       <Col lg={6}>
-                                        <Form.Group className="mb-3" controlId="">
+                                        <Form.Group
+                                          className="mb-3"
+                                          controlId=""
+                                        >
                                           <Form.Label>
                                             Email
-                                            <span className="require-star">*</span>{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                           <Form.Control
                                             type="text"
@@ -769,7 +816,10 @@ const Users = (props) => {
                                       <Col lg={12}>
                                         <Form.Group className="" controlId="">
                                           <Form.Label>
-                                            Role <span className="require-star">*</span>{" "}
+                                            Role{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                         </Form.Group>
                                       </Col>
@@ -789,8 +839,8 @@ const Users = (props) => {
                                                   Account Admin
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -809,8 +859,8 @@ const Users = (props) => {
                                                   Administrator
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -829,8 +879,8 @@ const Users = (props) => {
                                                   Operator
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -849,8 +899,8 @@ const Users = (props) => {
                                                   Reporter
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -869,8 +919,8 @@ const Users = (props) => {
                                                   Service & Support (Help desk)
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -884,7 +934,9 @@ const Users = (props) => {
                                         >
                                           <Form.Label>
                                             Security Options{" "}
-                                            <span className="require-star">*</span>{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                         </Form.Group>
                                       </Col>
@@ -928,15 +980,26 @@ const Users = (props) => {
                                     {/* <Button variant="" onClick={InviteUserHandleClose}>
                             Invite
                           </Button> */}
-                                    <button type="button" class="zone-btn-save btn">
+                                    <button
+                                      type="button"
+                                      class="zone-btn-save btn"
+                                    >
                                       Create
                                     </button>
                                   </div>
                                 </Modal.Footer>
-
                               </Modal>
-                              <Dropdown.Item href="#" onClick={editUserHandleShow}>Edit</Dropdown.Item>
-                              <Modal show={editUserShow} onHide={editUserHandleClose} className="invite-new-user-model">
+                              <Dropdown.Item
+                                href="#"
+                                onClick={editUserHandleShow}
+                              >
+                                Edit
+                              </Dropdown.Item>
+                              <Modal
+                                show={editUserShow}
+                                onHide={editUserHandleClose}
+                                className="invite-new-user-model"
+                              >
                                 <Modal.Header closeButton>
                                   <Modal.Title>View New User</Modal.Title>
                                 </Modal.Header>
@@ -944,10 +1007,15 @@ const Users = (props) => {
                                   <Form>
                                     <Row>
                                       <Col lg={6}>
-                                        <Form.Group className="mb-3" controlId="">
+                                        <Form.Group
+                                          className="mb-3"
+                                          controlId=""
+                                        >
                                           <Form.Label>
                                             Location Type Name{" "}
-                                            <span className="require-star">*</span>{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                           <Form.Control
                                             type="text"
@@ -960,7 +1028,9 @@ const Users = (props) => {
                                         <Form.Group className=" " controlId="">
                                           <Form.Label>
                                             Location Type Attribute{" "}
-                                            <span className="require-star">*</span>{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                           <Form.Select aria-label="Default select example">
                                             <option>Select Attribute </option>
@@ -977,10 +1047,15 @@ const Users = (props) => {
                                         </Form.Group>
                                       </Col>
                                       <Col lg={6}>
-                                        <Form.Group className="mb-3" controlId="">
+                                        <Form.Group
+                                          className="mb-3"
+                                          controlId=""
+                                        >
                                           <Form.Label>
                                             Email
-                                            <span className="require-star">*</span>{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                           <Form.Control
                                             type="text"
@@ -992,7 +1067,10 @@ const Users = (props) => {
                                       <Col lg={12}>
                                         <Form.Group className="" controlId="">
                                           <Form.Label>
-                                            Role <span className="require-star">*</span>{" "}
+                                            Role{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                         </Form.Group>
                                       </Col>
@@ -1012,8 +1090,8 @@ const Users = (props) => {
                                                   Account Admin
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -1032,8 +1110,8 @@ const Users = (props) => {
                                                   Administrator
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -1052,8 +1130,8 @@ const Users = (props) => {
                                                   Operator
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -1072,8 +1150,8 @@ const Users = (props) => {
                                                   Reporter
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -1092,8 +1170,8 @@ const Users = (props) => {
                                                   Service & Support (Help desk)
                                                 </Form.Label>
                                                 <p>
-                                                  Best for business owners and company
-                                                  administrators
+                                                  Best for business owners and
+                                                  company administrators
                                                 </p>
                                               </Form.Group>
                                             </div>
@@ -1107,7 +1185,9 @@ const Users = (props) => {
                                         >
                                           <Form.Label>
                                             Security Options{" "}
-                                            <span className="require-star">*</span>{" "}
+                                            <span className="require-star">
+                                              *
+                                            </span>{" "}
                                           </Form.Label>
                                         </Form.Group>
                                       </Col>
@@ -1151,15 +1231,22 @@ const Users = (props) => {
                                     {/* <Button variant="" onClick={InviteUserHandleClose}>
                             Invite
                           </Button> */}
-                                    <button type="button" class="zone-btn-save btn">
+                                    <button
+                                      type="button"
+                                      class="zone-btn-save btn"
+                                    >
                                       Create
                                     </button>
                                   </div>
                                 </Modal.Footer>
-
                               </Modal>
 
-                              <Dropdown.Item href="#" onClick={deleteModalhandleShow}>Delete</Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={deleteModalhandleShow}
+                              >
+                                Delete
+                              </Dropdown.Item>
                               <Modal
                                 className="delete-location"
                                 show={showDeleteModal}
@@ -1180,7 +1267,11 @@ const Users = (props) => {
                                     Cancel
                                   </Button>
 
-                                  <Button variant="" className="delete" onClick={deleteModalHandleClose}>
+                                  <Button
+                                    variant=""
+                                    className="delete"
+                                    onClick={deleteModalHandleClose}
+                                  >
                                     Delete
                                   </Button>
                                 </Modal.Footer>
