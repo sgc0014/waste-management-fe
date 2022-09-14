@@ -474,7 +474,7 @@ button.btn-fill:hover img {
     filter: inherit;
 }
 
-.btn-fill:hover {
+.btn.btn-fill:hover {
     background-color: #E6DCFC;
     color: #7239EA;
 }

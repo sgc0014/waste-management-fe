@@ -72,6 +72,7 @@ import Users from "../../Pages/Users";
 import Roles from "../../Pages/Roles";
 import ZoneGroups from "../../Pages/ZoneGroups";
 import UserDetails from "../../Pages/Users/profile";
+import VehicleGroups from "../../Pages/VehicleGroups";
 
 const SideBar = () => {
   const history = useHistory();
@@ -237,6 +238,11 @@ const SideBar = () => {
                                 onClick={() => history.push("/vehicles")}
                               >
                                 Vehicles
+                              </Nav.Link>
+                              <Nav.Link
+                                onClick={() => history.push("/vehicleGroups")}
+                              >
+                                Vehicle Groups
                               </Nav.Link>
                               <Nav.Link
                                 onClick={() => history.push("/drivers")}
@@ -517,6 +523,15 @@ const SideBar = () => {
             {path === "/vehicles" && (
               <div className="dashboard-details-wrp">
                 <Vehicles
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </div>
+            )}
+              {path === "/vehicleGroups" && (
+              <div className="dashboard-details-wrp">
+                <VehicleGroups
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
