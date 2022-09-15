@@ -26,6 +26,10 @@
     top: 42%;
     right: 0;
 }
+.zone-map .add-location-icon{
+    bottom: 10%;
+    top: inherit;
+}
 
 .add-vehicles-label {
     margin: 25px 0 23px 0;

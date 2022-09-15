@@ -34,7 +34,7 @@
     color: #B5B5C3;
 }
 
-.city-location-btn-delete {
+.btn.city-location-btn-delete {
     background-color: #E9E9ED;
     font-style: normal;
     border-radius: 6.175px;
@@ -47,8 +47,9 @@
     text-align: center;
 }
 
-.city-location-btn-delete:hover {
-    background-color: #E9E9ED;
+.btn.city-location-btn-delete:hover {
+    background-color: rgb(233 233 237 / 60%);
+    color: #7E8299;
 }
 
 .city-details-wrp {

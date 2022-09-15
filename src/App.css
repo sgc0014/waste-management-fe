@@ -52,7 +52,9 @@
   padding: 11px 11px 11px 25px;
   font-size: 14px;
 }
-
+.form-control:focus, select.form-select:focus{
+  box-shadow: none !important;
+}
 .search-box input {
   padding: 11px 11px 11px 25px;
   width: 100%;
@@ -75,7 +77,6 @@
 
 .left-side-menu {
   display: flex;
-
   position: fixed;
     background: #fff;
     top: 0;
@@ -407,6 +408,7 @@ button.btn.view-header-btn {
 }
 button.btn.view-header-btn:hover{
   background-color: #e9e9ed8a;
+  color: rgb(94 98 120 / 60%);
 }
 
 .right-icons a {
@@ -454,25 +456,30 @@ a.add.nav-link {
 
 
 
-button.add-btn {
+button.btn.add-btn {
   padding: 0;
   width: 30px;
   height: 30px;
   margin: auto 0;
   font-size: 14px;
-  background-color: #82828b5c;
+  background-color: rgb(181 181 195 / 30%);
   color: #82828b;
   border: none;
   border-radius: 100%;
   overflow: hidden;
   transition: all 0.2s ease-in-out;
 }
-
-button.add-btn:hover {
-  background-color: #713ce6;
+button.btn.add-btn:hover{
+  background-color: rgb(181 181 195 / 30%);
+}
+button.btn.add-btn:hover svg{
+  color: #713ce6;
+}
+button.btn.add-btn svg{
+  font-size: 20px;
 }
 
-button.btn-filter {
+button.btn.btn-filter {
   background-color: #F5F8FA;
   border-radius: 6.175px;
   color: #7239EA;
@@ -485,11 +492,11 @@ button.btn-filter {
   border: none;
 }
 
-button.btn-filter:hover, button.btn-filter:focus:hover{
+button.btn.btn-filter:hover, button.btn.btn-filter:focus:hover{
   color: #fff;
   background-color: #7239EA;
 }
-button.btn-filter:focus{
+button.btn.btn-filter:focus{
   background-color: #F5F8FA;
   color: #7239EA;
 }
@@ -583,7 +590,7 @@ input.custom-input.form-control:focus{
     font-size: 11px;
   }
 
-  .action-dropdown.dropdown button{
+  .action-dropdown.dropdown button.btn{
     font-size: 11px;
   }
   .header-right-items .right-icons a {

@@ -73,7 +73,7 @@ function Contracts(props) {
                       <Nav.Link>
                         <IoNotificationsSharp />{" "}
                       </Nav.Link>
-                      <Button className="add-btn">
+                      <Button variant="" className="add-btn">
                         <MdOutlineAdd />{" "}
                       </Button>
                     </div>
