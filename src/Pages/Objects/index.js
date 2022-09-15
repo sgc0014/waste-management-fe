@@ -18,6 +18,7 @@ import { BiSearch } from "react-icons/bi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import closeIcon from "../../assets/images/close.svg";
 import { HiFilter } from "react-icons/hi";
 import "../../Css/Objects.css";
 import { useState } from "react";
@@ -25,11 +26,22 @@ import { useState } from "react";
 function Objects(props) {
   const { show, handleClose, handleShow } = props;
 
-  
-  const [showDeleteModal,  deleteModaSetShow] = useState(false);
 
-  const deleteModalHandleClose = () => deleteModaSetShow(false);
-  const deleteModalhandleShow = () => deleteModaSetShow(true);
+  const [showDeleteModal, deleteModelSetShow] = useState(false);
+
+  const deleteModelHandleClose = () => deleteModelSetShow(false);
+  const deleteModelHandleShow = () => deleteModelSetShow(true);
+
+
+  const [objectViewShow, objectViewSetShow] = useState(false);
+
+  const objectViewHandleClose = () => objectViewSetShow(false);
+  const objectViewHandleShow = () => objectViewSetShow(true);
+
+  const [objectEditShow, objectEditSetShow] = useState(false);
+
+  const objectEditHandleClose = () => objectEditSetShow(false);
+  const objectEditHandleShow = () => objectEditSetShow(true);
 
   return (
     <>
@@ -93,28 +105,28 @@ function Objects(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Link to Vehicle<span className="require-star">*</span>{" "}
+                            Link to Vehicle(s) <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select>
-                            <option>Default select</option>
+                            <option>Select Vehicle</option>
                           </Form.Select>
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Assign to Customer<span className="require-star">*</span>{" "}
+                            Assign to Customer(s) <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select>
-                            <option>Default select</option>
+                            <option>Select Customer</option>
                           </Form.Select>
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Assign to Customer</Form.Label>
+                          <Form.Label>Link to Location(s)</Form.Label>
                           <Form.Select>
-                            <option>Default select</option>
+                            <option>Select Location</option>
                           </Form.Select>
                         </Form.Group>
                       </Col>
@@ -171,14 +183,14 @@ function Objects(props) {
                       className="btn btn-opacity"
                       onClick={handleShow}
                     >
-                      <img src={addIconColor} alt="" /> Add Customer Type
+                      <img src={addIconColor} alt="" /> Add Object Type
                     </Button>
                     <Button
                       variant=""
                       className="btn btn-fill"
                       onClick={handleShow}
                     >
-                      <img src={addIconColor} alt="" /> Add Customer
+                      <img src={addIconColor} alt="" /> Add Object
                     </Button>
                   </div>
                 </div>
@@ -230,13 +242,255 @@ function Objects(props) {
                               Action
                             </Dropdown.Toggle>
                             <Dropdown.Menu >
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item href="#" >Edit</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={deleteModalhandleShow}>Delete</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={objectViewHandleShow}>View</Dropdown.Item>
+                              <Modal
+                                className="new-wastemgmt-model view-object-model"
+                                show={objectViewShow} 
+                                onHide={objectViewHandleClose}
+                              >
+                                <Modal.Header closeButton>
+                                  <Modal.Title>View Object</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  <Form>
+                                    <Row>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Object Name<span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Control className="custom-input" type="name" placeholder="" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={12}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Object Type
+                                          </Form.Label>
+                                          <Form.Select className="custom-select">
+                                            <option>Search Object Type</option>
+                                          </Form.Select>
+                                        </Form.Group>
+                                      </Col>
+                                      <p class="model-fields-title">select object type first to show property type selection accoridinly</p>
+                                      <Col lg={12}>
+                                        <Form.Group className="mb-4" controlId="">
+                                          <Form.Label>Property Type 1 </Form.Label>
+                                          <div className="two-field-model">
+                                            <Form.Control type="name" placeholder="Select Type" />
+                                            <Form.Control className="custom-input" type="name" placeholder="Type Value" />
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={12}>
+                                        <Form.Group className="mb-4" controlId="">
+                                          <Form.Label>Property Type 2 </Form.Label>
+                                          <div className="two-field-model">
+                                            <Form.Control type="name" placeholder="Select Type" />
+                                            <Form.Control className="custom-input" type="name" placeholder="Type Value" />
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <p class="model-fields-title">CUSTODY</p>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Link to Vehicle(s) <span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <div className="view-object-input-box">
+                                              <ul>
+                                                <li><span>45-34557</span></li>
+                                              </ul>
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Assign to Customer(s) <span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <div className="view-object-input-box">
+                                              <ul>
+                                                <li><span>Customer 2</span></li>
+                                                <li><span>Customer 2</span></li>
+                                              </ul>
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>Link to Location(s)</Form.Label>
+                                          <div className="view-object-input-box">
+                                              <ul>
+                                                <li><span>Location 1</span></li>
+                                                <li><span>Location 2</span></li>
+                                                <li><span>Location 3</span></li>
+                                              </ul>
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Row>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>Created by</Form.Label>
+                                          <Form.Control className="custom-input" type="name" placeholder="Type Value" />
+                                        </Form.Group>
+                                      </Col>
+                                      </Row>
+                                    </Row>
+                                  </Form>
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <div className="model-footer-left">
+                                    <Button
+                                      className="btn-null"
+                                      variant=""
+                                      onClick={objectViewHandleClose}
+                                    >
+                                      Cancel
+                                    </Button>
+                                  </div>
+                                  <div className="model-footer-right">
+                                    <Button className="btn-outline" variant="">
+                                    Delete
+                                    </Button>
+                                    <Button
+                                      className="btn-fill"
+                                      variant=""
+                                      onClick={objectViewHandleClose}
+                                    >
+                                      Edit
+                                    </Button>
+                                  </div>
+                                </Modal.Footer>
+                              </Modal>
+                              <Dropdown.Item href="#" onClick={objectEditHandleShow}>Edit</Dropdown.Item>
+                              <Modal
+                                className="new-wastemgmt-model view-object-model"
+                                show={objectEditShow} 
+                                onHide={objectEditHandleClose}
+                              >
+                                <Modal.Header closeButton>
+                                  <Modal.Title>Edit Object</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  <Form>
+                                    <Row>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Object Name<span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Control className="custom-input" type="name" placeholder="" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={12}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Object Type
+                                          </Form.Label>
+                                          <Form.Select className="custom-select">
+                                            <option>Search Object Type</option>
+                                          </Form.Select>
+                                        </Form.Group>
+                                      </Col>
+                                      <p class="model-fields-title">select object type first to show property type selection accoridinly</p>
+                                      <Col lg={12}>
+                                        <Form.Group className="mb-4" controlId="">
+                                          <Form.Label>Property Type 1 </Form.Label>
+                                          <div className="two-field-model">
+                                            <Form.Control type="name" placeholder="Select Type" />
+                                            <Form.Control className="custom-input" type="name" placeholder="Type Value" />
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={12}>
+                                        <Form.Group className="mb-4" controlId="">
+                                          <Form.Label>Property Type 2 </Form.Label>
+                                          <div className="two-field-model">
+                                            <Form.Control type="name" placeholder="Select Type" />
+                                            <Form.Control className="custom-input" type="name" placeholder="Type Value" />
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <p class="model-fields-title">CUSTODY</p>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Link to Vehicle(s) <span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <div className="view-object-input-box">
+                                              <ul>
+                                                <li><span>45-34557 <img src={closeIcon} alt=""/> </span></li>
+                                              </ul>
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Assign to Customer(s) <span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <div className="view-object-input-box">
+                                              <ul>
+                                                <li><span>Customer 2 <img src={closeIcon} alt=""/></span></li>
+                                                <li><span>Customer 2 <img src={closeIcon} alt=""/></span></li>
+                                              </ul>
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>Link to Location(s)</Form.Label>
+                                          <div className="view-object-input-box">
+                                              <ul>
+                                                <li><span>Location 1 <img src={closeIcon} alt=""/></span></li>
+                                                <li><span>Location 2 <img src={closeIcon} alt=""/></span></li>
+                                                <li><span>Location 3 <img src={closeIcon} alt=""/></span></li>
+                                              </ul>
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Row>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>Created by</Form.Label>
+                                          <Form.Control className="custom-input" type="name" placeholder="Type Value" />
+                                        </Form.Group>
+                                      </Col>
+                                      </Row>
+                                    </Row>
+                                  </Form>
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <div className="model-footer-left">
+                                    <Button
+                                      className="btn-null"
+                                      variant=""
+                                      onClick={objectEditHandleClose}
+                                    >
+                                      Cancel
+                                    </Button>
+                                  </div>
+                                  <div className="model-footer-right">
+                                    <Button className="btn-outline" variant="">
+                                    Delete
+                                    </Button>
+                                    <Button
+                                      className="btn-fill"
+                                      variant=""
+                                      onClick={objectEditHandleClose}
+                                    >
+                                      Edit
+                                    </Button>
+                                  </div>
+                                </Modal.Footer>
+                              </Modal>
+                              <Dropdown.Item href="#" onClick={deleteModelHandleShow}>Delete</Dropdown.Item>
                               <Modal
                                 className="delete-location"
                                 show={showDeleteModal}
-                                onHide={deleteModalHandleClose}
+                                onHide={deleteModelHandleClose}
                               >
                                 <Modal.Header closeButton>
                                   <Modal.Title>Delete Customer Type</Modal.Title>
@@ -248,12 +502,12 @@ function Objects(props) {
                                   <Button
                                     variant=""
                                     className="btn-null"
-                                    onClick={deleteModalHandleClose}
+                                    onClick={deleteModelHandleClose}
                                   >
                                     Cancel
                                   </Button>
 
-                                  <Button variant="" className="delete" onClick={deleteModalHandleClose}>
+                                  <Button variant="" className="delete" onClick={deleteModelHandleClose}>
                                     Delete
                                   </Button>
                                 </Modal.Footer>
@@ -289,9 +543,9 @@ function Objects(props) {
                               Action
                             </Dropdown.Toggle>
                             <Dropdown.Menu >
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item href="#" >Edit</Dropdown.Item>
-                              <Dropdown.Item href="#">Delete</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={objectViewHandleShow}>View</Dropdown.Item>
+                              <Dropdown.Item href="#"  onClick={objectEditHandleShow}>Edit</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={deleteModelHandleShow}>Delete</Dropdown.Item>
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>

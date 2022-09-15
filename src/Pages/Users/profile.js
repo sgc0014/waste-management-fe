@@ -353,7 +353,7 @@ const UserDetails = (props) => {
                                                     </div>
                                                     <div className="events_d">
                                                         <div className="e-details">
-                                                            <p>Invoice<strong>#KIO-45656</strong>status has changed from <span className="blue-span">Pending</span></p>
+                                                            <p>Invoice<strong>#KIO-45656</strong>status has changed from <span className="pending-status">Pending</span></p>
                                                         </div>
                                                         <div className="events_date">
                                                             <p>20 Jun 2022, 9:23 pm</p>
@@ -361,15 +361,7 @@ const UserDetails = (props) => {
                                                     </div>
                                                     <div className="events_d">
                                                         <div className="e-details">
-                                                            <p>Invoice<strong>#KIO-45656</strong> status has changed from In Transit to<span className="blue-span">Approved</span></p>
-                                                        </div>
-                                                        <div className="events_date">
-                                                            <p>20 Jun 2022, 9:23 pm</p>
-                                                        </div>
-                                                    </div>
-                                                    <div className="events_d">
-                                                        <div className="e-details">
-                                                            <p>Melody Macy has made payment to<strong>#XRS-45670</strong> <span className="blue-span">In Progress</span></p>
+                                                            <p>Invoice<strong>#KIO-45656</strong> status has changed from In Transit to<span className="approved-status">Approved</span></p>
                                                         </div>
                                                         <div className="events_date">
                                                             <p>20 Jun 2022, 9:23 pm</p>
@@ -383,6 +375,7 @@ const UserDetails = (props) => {
                                                             <p>20 Jun 2022, 9:23 pm</p>
                                                         </div>
                                                     </div>
+                                                   
                                                     <div className="events_d">
                                                         <div className="e-details">
                                                             <p>Melody Macy has made payment to<strong>#XRS-45670</strong> <span className="blue-span">In Progress</span></p>
@@ -393,23 +386,7 @@ const UserDetails = (props) => {
                                                     </div>
                                                     <div className="events_d">
                                                         <div className="e-details">
-                                                            <p>Invoice<strong>#LOP-45640</strong> has been<span className="blue-span">In Progress</span></p>
-                                                        </div>
-                                                        <div className="events_date">
-                                                            <p>20 Jun 2022, 9:23 pm</p>
-                                                        </div>
-                                                    </div>
-                                                    <div className="events_d">
-                                                        <div className="e-details">
-                                                            <p>Melody Macy has made payment to<strong>#XRS-45670</strong> <span className="blue-span">In Progress</span></p>
-                                                        </div>
-                                                        <div className="events_date">
-                                                            <p>20 Jun 2022, 9:23 pm</p>
-                                                        </div>
-                                                    </div>
-                                                    <div className="events_d">
-                                                        <div className="e-details">
-                                                            <p>Max Smith has made payment to<strong>#SDK-45670</strong> <span className="blue-span">In Progress</span></p>
+                                                            <p>Invoice<strong>#LOP-45640</strong> has been<span className="declined-status">Declined</span></p>
                                                         </div>
                                                         <div className="events_date">
                                                             <p>20 Jun 2022, 9:23 pm</p>

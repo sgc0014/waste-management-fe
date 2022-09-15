@@ -258,7 +258,7 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     padding-right: 10px;
 }
 
-.action-dropdown.dropdown button {
+.action-dropdown.dropdown button.btn {
     background-color: #F5F8FA;
     border: none;
     padding: 10px 14px;
@@ -602,7 +602,7 @@ button.btn-fill:hover img {
         font-size: 11px;
     }
 
-    .action-dropdown.dropdown button,
+    .action-dropdown.dropdown button.btn,
     .dashboard-table.vehicles-list-table .table thead tr th {
         font-size: 11px;
     }
