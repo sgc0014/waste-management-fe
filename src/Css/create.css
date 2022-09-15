@@ -104,7 +104,19 @@ ul.zone-list-data li:hover .left-items p {
 .map-view {
   position: relative;
 }
+
 .map-control {
+  /* position: absolute; */
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  left: 20px;
+  top: 17px;
+  border: 1px solid #e9e9ed;
+  border-radius: 10px;
+  z-index: 1;
+}
+.map-control-view {
   position: absolute;
   display: flex;
   flex-direction: column;
@@ -119,11 +131,11 @@ ul.zone-list-data li:hover .left-items p {
   width: 100%;
 }
 
-.map-control a {
+.map-control-view a {
   padding: 14px 11px;
 }
 
-.map-control a:first-child {
+.map-control-view a:first-child {
   border-bottom: 1px solid #eff2f5;
 }
 
@@ -174,8 +186,8 @@ button.zone-btn {
   padding: 9px 20px;
 }
 
-button.zone-btn:hover,
-button.zone-btn:focus {
+button.btn.zone-btn:hover,
+button.btn.zone-btn:focus {
   border-color: #713ce6;
   color: #713ce6;
   background-color: transparent;
@@ -303,7 +315,7 @@ button.zone-btn:focus {
   border: none;
 }
 
-button.zone-btn-save {
+button.btn.zone-btn-save {
   background-color: #009ef7;
   border-radius: 6.175px;
   color: #fff;
@@ -314,15 +326,15 @@ button.zone-btn-save {
   line-height: 21px;
   text-align: center;
 }
-button.zone-btn-save:hover {
+button.btn.zone-btn-save:hover {
   background-color: #009ef7;
   color: #fff;
 }
-button.zone-btn-save:focus {
+button.btn.zone-btn-save:focus {
   background-color: #009ef7;
   color: #fff;
 }
-button.zone-btn-save:focus:hover {
+button.btn.zone-btn-save:focus:hover {
   background-color: #009ef7;
   color: #fff;
 }
@@ -332,7 +344,7 @@ button.zone-btn-save:focus:hover {
 }
 
 @media (max-width: 1366px) {
-  button.zone-btn-save {
+  button.btn.zone-btn-save {
     font-size: 11px;
   }
 }

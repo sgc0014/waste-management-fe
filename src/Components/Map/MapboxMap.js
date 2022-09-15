@@ -1,11 +1,9 @@
 import React, { useState } from "react";
-import ReactDOM from "react-dom";
-import ReactMapboxGl, { Layer, Feature, Marker } from "react-mapbox-gl";
-import MapboxGL from "react-mapbox-gl";
-import Pointer from "../../assets/images/pointer.png";
+import ReactMapboxGl, { Layer, Feature, Marker, Source } from "react-mapbox-gl";
 import DrawControl from "react-mapbox-gl-draw";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import "../../Css/Mapboxmap.css";
+import { useEffect } from "react";
 
 const Map = ReactMapboxGl({
   accessToken:
@@ -20,29 +18,46 @@ const MapboxMap = (props) => {
     props.onChange(k[0]);
   };
 
-  const [polygon, setPolygon] = useState({
-    type: "Feature",
-    geometry: {
-      type: "Polygon",
-      coordinates: [props?.polygons],
-    },
-  });
-
   const onDrawUpdate = ({ features }) => {
     console.log(features);
   };
 
   const [data, setData] = useState({
-    id: 1,
-    name: "",
-    latitude:
-      props?.coords?.center.length > 0 ? props?.coords?.center[0] : -73.985428,
-    longitude:
-      props?.coords?.center.length > 0 ? props?.coords?.center[1] : 40.748817,
-    circle: {
-      radius: 500,
-    },
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        properties: {},
+        geometry: {
+          coordinates: [
+            [
+              [-75.5856776286231, 41.23684186475407],
+              [-74.93827199427498, 41.142109341604936],
+              [-75.57368863539462, 40.9477057071216],
+              [-75.5856776286231, 41.23684186475407],
+            ],
+          ],
+          type: "Polygon",
+        },
+      },
+    ],
   });
+
+  // useEffect(() => {
+  //   setData({
+  //     type: "FeatureCollection",
+  //     features: [
+  //       {
+  //         type: "Feature",
+  //         properties: {},
+  //         geometry: {
+  //           coordinates: [props?.polygons],
+  //           type: "Polygon",
+  //         },
+  //       },
+  //     ],
+  //   });
+  // }, [props]);
 
   return (
     <div>
@@ -57,8 +72,8 @@ const MapboxMap = (props) => {
             ? props.coords.center
             : [-73.985428, 40.748817]
         }
-        zoom={[8]}
         place={data}
+        doubleClickZoom={false}
       >
         <Marker
           coordinates={
@@ -69,25 +84,21 @@ const MapboxMap = (props) => {
           anchor="bottom"
         >
           <div className="mapMarkerStyle" />
-          {/* <img src={Pointer} style={{ width: "10%" }} /> */}
         </Marker>
-        {(props.edit && props.editMode) || !props.edit ? (
-          <DrawControl
-            onDrawCreate={onDrawCreate}
-            onDrawUpdate={onDrawUpdate}
-          />
-        ) : (
+        {/* {(props.edit && props.editMode) || !props.edit ? ( */}
+        {console.log("draw data ==> ", data)}
+        <DrawControl
+          data={data}
+          onDrawCreate={onDrawCreate}
+          onDrawUpdate={onDrawUpdate}
+        />
+        {/* ) : (
           ""
-        )}
-        {console.log("polygon data ==> ", polygon)}
+        )} */}
         {props.edit && props?.polygons
-          ? // <MapboxGL.ShapeSource id="source" shape={polygon}>
-            //   <MapboxGL.FillLayer id="fill" style={{ fillColor: "blue" }} />
-            //   <MapboxGL.LineLayer
-            //     id="line"
-            //     style={{ lineColor: "red", lineWidth: 2 }}
-            //   />
-            // </MapboxGL.ShapeSource>
+          ? // <Source id="my-data" type="geojson" data={geojson}>
+            //   <Layer {...layerStyle} />
+            // </Source>
             ""
           : ""}
       </Map>

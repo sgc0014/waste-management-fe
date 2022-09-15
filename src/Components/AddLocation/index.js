@@ -346,13 +346,13 @@ const AddLocation = (props) => {
 
                 <Col lg={12}>
                   {/* Here  Map Component */}
-                  <div className="map-control">
-                    <GoogleCustomMap
-                      coords={coords}
-                      address={Address}
-                      geofenceRadius={geofenceRadius}
-                    />
-                  </div>
+                  {/* <div className="map-control"> */}
+                  <GoogleCustomMap
+                    coords={coords}
+                    address={Address}
+                    geofenceRadius={geofenceRadius}
+                  />
+                  {/* </div> */}
                   {/* <DisplayMapFC /> */}
                 </Col>
               </Row>

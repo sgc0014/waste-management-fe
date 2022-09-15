@@ -30,6 +30,7 @@ import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
+import { Multiselect } from "multiselect-react-dropdown";
 import {
   getZoneTypesList,
   getZoneList,
@@ -39,6 +40,7 @@ import {
   getSingleZone,
   updateSingleZone,
 } from "../../Redux/Action/zoneAction.js";
+import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import { useDispatch, useSelector } from "react-redux";
 
 const AddZone = (props) => {
@@ -51,6 +53,7 @@ const AddZone = (props) => {
     singleZone,
     SuccessUpdateZone,
   } = useSelector((state) => state.zoneReducer);
+  const { allVehicle } = useSelector((state) => state.fleetReducer);
   const dispatch = useDispatch();
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZones/`;
@@ -74,6 +77,10 @@ const AddZone = (props) => {
   const [EditZonePolygons, setEditZonePolygons] = useState([]);
   const [MapEditMode, setMapEditMode] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
+  const [UpdatedZone, setUpdatedZone] = useState(false);
+  const [SelectedVehicles, setSelectedVehicles] = useState([]);
+  const [MultipleVehicle, setMultipleVehicle] = useState([]);
+  const [EditSelectedVehicle, setEditSelectedVehicle] = useState([]);
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
@@ -104,7 +111,6 @@ const AddZone = (props) => {
     if (searchString != "") {
       fetch(
         `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&autocomplete=true`
-        // `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
       )
         .then((res) => res.json())
         .then((json) => {
@@ -114,15 +120,11 @@ const AddZone = (props) => {
             json.features.map((item) => {
               if ((item.center != undefined) & (item.center != ""))
                 innerHTML.push({
-                  // lat: item.center.lat,
-                  // lng: item.center.lng,
-                  title: item.text,
+                  title: item.place_name,
                   center: item.center,
                 });
               innerHTMLEdit.push({
-                // lat: item.center.lat,
-                // lng: item.center.lng,
-                title: item.text,
+                title: item.place_name,
                 center: item.center,
               });
             });
@@ -227,6 +229,7 @@ const AddZone = (props) => {
       polygons: cordinates_data,
       name: zoneTypesName,
       type: zoneType,
+      vehicles: SelectedVehicles,
     };
     dispatch(saveZone(usersData));
   };
@@ -245,9 +248,11 @@ const AddZone = (props) => {
   };
 
   const handleEditZone = (id) => {
+    setUpdatedZone(false);
     setZoneEdit(true);
     setEditId(id);
     dispatch(getSingleZone(id));
+    dispatch(getAllVehicles());
   };
 
   useEffect(() => {
@@ -282,12 +287,14 @@ const AddZone = (props) => {
       polygons: cordinates_data,
       name: EditZoneName,
       type: EditZoneType,
+      vehicles: EditSelectedVehicle,
     };
     dispatch(updateSingleZone(EditId, usersData));
   };
 
   useEffect(() => {
     if (SuccessUpdateZone === 200) {
+      setUpdatedZone(true);
       saveModelHandleClose();
       dispatch(getZoneList());
       dispatch(setInitialVal());
@@ -300,6 +307,14 @@ const AddZone = (props) => {
     const lastPageIndex = firstPageIndex + PageSize;
     return allZone?.results?.slice(firstPageIndex, lastPageIndex);
   }, [CurrentPageZone, allZone?.results]);
+
+  useEffect(() => {
+    let temp = [];
+    allVehicle?.results?.map((data) => {
+      temp.push({ id: data.id, name: data.vehicle_name });
+    });
+    setMultipleVehicle(temp);
+  }, [allVehicle]);
 
   // ===============================End Zone Add================================
   return (
@@ -473,17 +488,21 @@ const AddZone = (props) => {
                           </Col> */}
                         </Row>
                         <Row>
-                          <h6 className="add-vehicles-label">Add Vehicles to Zone</h6>
-                          <Col lg={5}>
+                          <h6 className="add-vehicles-label">
+                            Add Vehicles to Zone
+                          </h6>
+                          <Col lg={6}>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
                             >
-                              <Form.Label>Add Location(s)</Form.Label>
-                              <Form.Control
-                                type="text"
-                                placeholder="Search Vehicles"
-
+                              <Form.Label>Add Vehicle(s)</Form.Label>
+                              <Multiselect
+                                options={MultipleVehicle}
+                                displayValue="name"
+                                selectedValues={SelectedVehicles}
+                                onSelect={(data) => setSelectedVehicles(data)}
+                                onRemove={(data) => setSelectedVehicles(data)}
                               />
                               <a href="#" className="add-location-icon">
                                 <img src={addLocation} className alt="" />
@@ -497,23 +516,24 @@ const AddZone = (props) => {
                               <Form.Control
                                 type="text"
                                 placeholder="Search Vehicles"
-
                               />
                               <a href="#" className="add-location-icon">
                                 <img src={addLocation} className alt="" />
                               </a>
                             </Form.Group>
                           </Col>
-                          <Col lg={7}>
+                          <Col lg={6}>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
                             >
-                              <Form.Label>Vehicles added to this zone</Form.Label>
-                              <div className="vehicles-added-zone">
-
-                              </div>
-                              <a href="#" className="clear-list">Clear List</a>
+                              <Form.Label>
+                                Vehicles added to this zone
+                              </Form.Label>
+                              <div className="vehicles-added-zone"></div>
+                              <a href="#" className="clear-list">
+                                Clear List
+                              </a>
                             </Form.Group>
                           </Col>
                         </Row>
@@ -640,27 +660,28 @@ const AddZone = (props) => {
                       Edit Mode
                     </Button>
                     <div className="zone-map-save-cancel">
-                    <Button
-                        variant=""
-                        className="zone-btn-saved"
-                        onClick={saveModelHandleShow}
-                      >
-                        Saved
-                      </Button>
-                      <Button
-                        variant=""
-                        className="zone-btn-cancel"
-                        onClick={handleEditZoneClose}
-                      >
-                        Cancel
-                      </Button>
-                      <Button
-                        variant=""
-                        className="zone-btn-save"
-                        onClick={saveModelHandleShow}
-                      >
-                        Save
-                      </Button>
+                      {UpdatedZone ? (
+                        <Button variant="" className="zone-btn-saved">
+                          Saved
+                        </Button>
+                      ) : (
+                        <>
+                          <Button
+                            variant=""
+                            className="zone-btn-cancel"
+                            onClick={handleEditZoneClose}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            variant=""
+                            className="zone-btn-save"
+                            onClick={saveModelHandleShow}
+                          >
+                            Save
+                          </Button>
+                        </>
+                      )}
                       <Modal show={ModelShow} onHide={saveModelHandleClose}>
                         <Modal.Header closeButton>
                           <Modal.Title>Save Zone?</Modal.Title>
@@ -692,7 +713,7 @@ const AddZone = (props) => {
                 </div>
 
                 <div className="mt-3 map-view">
-                  <div className="map-control">
+                  <div className="map-control-view">
                     <a
                       href="#"
                       onClick={(e) => {
@@ -737,11 +758,13 @@ const AddZone = (props) => {
                       className="mb-3 zone-type-created add-location-field"
                       controlId=""
                     >
-                      <Form.Label>Add Location(s)</Form.Label>
-                      <Form.Control
-                        type="text"
-                        placeholder="Search Vehicles"
-
+                      <Form.Label>Add Vehicle(s)</Form.Label>
+                      <Multiselect
+                        options={MultipleVehicle}
+                        displayValue="name"
+                        selectedValues={EditSelectedVehicle}
+                        onSelect={(data) => setEditSelectedVehicle(data)}
+                        onRemove={(data) => setEditSelectedVehicle(data)}
                       />
                       <a href="#" className="add-location-icon">
                         <img src={addLocation} className alt="" />
@@ -754,8 +777,7 @@ const AddZone = (props) => {
                       <Form.Label>Add Vehicle Group(s)</Form.Label>
                       <Form.Control
                         type="text"
-                        placeholder="Search Vehicles"
-
+                        placeholder="Search Vehicle groups"
                       />
                       <a href="#" className="add-location-icon">
                         <img src={addLocation} className alt="" />
@@ -768,10 +790,10 @@ const AddZone = (props) => {
                       controlId=""
                     >
                       <Form.Label>Vehicles added to this zone</Form.Label>
-                      <div className="vehicles-added-zone">
-
-                      </div>
-                      <a href="#" className="clear-list">Clear List</a>
+                      <div className="vehicles-added-zone"></div>
+                      <a href="#" className="clear-list">
+                        Clear List
+                      </a>
                     </Form.Group>
                   </Col>
                 </Row>

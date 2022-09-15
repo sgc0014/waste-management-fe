@@ -774,12 +774,14 @@ function Location(props) {
 
                       <Col lg={12}>
                         {/* Here  Map Component */}
-                        <div className="map-control">
-                          <GoogleCustomMap
-                            coords={coords}
-                            address={Address}
-                            geofenceRadius={geofenceRadius}
-                          />
+                        <div className="map-view">
+                          <div className="map-control">
+                            <GoogleCustomMap
+                              coords={coords}
+                              address={Address}
+                              geofenceRadius={geofenceRadius}
+                            />
+                          </div>
                         </div>
                       </Col>
                     </Row>
