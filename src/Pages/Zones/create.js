@@ -80,6 +80,7 @@ const AddZone = (props) => {
   const [UpdatedZone, setUpdatedZone] = useState(false);
   const [SelectedVehicles, setSelectedVehicles] = useState([]);
   const [MultipleVehicle, setMultipleVehicle] = useState([]);
+  const [EditSelectedVehicle, setEditSelectedVehicle] = useState([]);
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
@@ -110,7 +111,6 @@ const AddZone = (props) => {
     if (searchString != "") {
       fetch(
         `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&autocomplete=true`
-        // `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
       )
         .then((res) => res.json())
         .then((json) => {
@@ -120,15 +120,11 @@ const AddZone = (props) => {
             json.features.map((item) => {
               if ((item.center != undefined) & (item.center != ""))
                 innerHTML.push({
-                  // lat: item.center.lat,
-                  // lng: item.center.lng,
-                  title: item.text,
+                  title: item.place_name,
                   center: item.center,
                 });
               innerHTMLEdit.push({
-                // lat: item.center.lat,
-                // lng: item.center.lng,
-                title: item.text,
+                title: item.place_name,
                 center: item.center,
               });
             });
@@ -233,6 +229,7 @@ const AddZone = (props) => {
       polygons: cordinates_data,
       name: zoneTypesName,
       type: zoneType,
+      vehicles: SelectedVehicles,
     };
     dispatch(saveZone(usersData));
   };
@@ -290,6 +287,7 @@ const AddZone = (props) => {
       polygons: cordinates_data,
       name: EditZoneName,
       type: EditZoneType,
+      vehicles: EditSelectedVehicle,
     };
     dispatch(updateSingleZone(EditId, usersData));
   };
@@ -493,7 +491,7 @@ const AddZone = (props) => {
                           <h6 className="add-vehicles-label">
                             Add Vehicles to Zone
                           </h6>
-                          <Col lg={5}>
+                          <Col lg={6}>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
@@ -524,7 +522,7 @@ const AddZone = (props) => {
                               </a>
                             </Form.Group>
                           </Col>
-                          <Col lg={7}>
+                          <Col lg={6}>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
@@ -662,10 +660,6 @@ const AddZone = (props) => {
                       Edit Mode
                     </Button>
                     <div className="zone-map-save-cancel">
-                      {console.log(
-                        "check value of UpdatedZone ==> ",
-                        UpdatedZone
-                      )}
                       {UpdatedZone ? (
                         <Button variant="" className="zone-btn-saved">
                           Saved
@@ -719,7 +713,7 @@ const AddZone = (props) => {
                 </div>
 
                 <div className="mt-3 map-view">
-                  <div className="map-control">
+                  <div className="map-control-view">
                     <a
                       href="#"
                       onClick={(e) => {
@@ -768,9 +762,9 @@ const AddZone = (props) => {
                       <Multiselect
                         options={MultipleVehicle}
                         displayValue="name"
-                        selectedValues={SelectedVehicles}
-                        onSelect={(data) => setSelectedVehicles(data)}
-                        onRemove={(data) => setSelectedVehicles(data)}
+                        selectedValues={EditSelectedVehicle}
+                        onSelect={(data) => setEditSelectedVehicle(data)}
+                        onRemove={(data) => setEditSelectedVehicle(data)}
                       />
                       <a href="#" className="add-location-icon">
                         <img src={addLocation} className alt="" />

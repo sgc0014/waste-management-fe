@@ -70,6 +70,10 @@
 .form-check-input:focus, .page-link:focus{
   box-shadow: none !important;
 }
+.search-wrapper {
+  border: none;
+  padding: 0;
+}
 /* sidebar-1 */
 .dashboard-data {
   display: flex;

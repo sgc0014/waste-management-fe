@@ -116,15 +116,26 @@ ul.zone-list-data li:hover .left-items p {
   border-radius: 10px;
   z-index: 1;
 }
+.map-control-view {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  left: 20px;
+  top: 17px;
+  border: 1px solid #e9e9ed;
+  border-radius: 10px;
+  z-index: 1;
+}
 .map-image {
   width: 100%;
 }
 
-.map-control a {
+.map-control-view a {
   padding: 14px 11px;
 }
 
-.map-control a:first-child {
+.map-control-view a:first-child {
   border-bottom: 1px solid #eff2f5;
 }
 
