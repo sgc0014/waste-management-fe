@@ -62,22 +62,7 @@ function Zones(props) {
       })
       .then((response) => {
         Token = response.data.token.access;
-
         setAccessTokenZoneTypes(Token);
-
-        // axios
-        //   .get(`${allZoneTypesUrl}`, {
-        //     headers: {
-        //       Accept: "application/json",
-        //       Authorization: `Bearer ${Token}`,
-        //     },
-        //   })
-        //   .then((response) => {
-        //     console.log("Results Zone  Types : ", response.data.results);
-        //     setallZoneTypes([...response.data.results]);
-        //     console.log("All Lcoation", response.data);
-        //   });
-        // getLocation();
       });
   }, [zoneTypes]);
 
@@ -142,7 +127,6 @@ function Zones(props) {
   function handleLocationTypeDelete(deleteId) {
     // setshowDeleteModal(true);
     setLocationTypeDeleteId(deleteId);
-    console.log("Delete Id : ", deleteId);
     setshowDeleteModal(true);
     // showDeleteModal();
   }
@@ -197,9 +181,7 @@ function Zones(props) {
       });
   }
 
-  function editLocation() {
-    console.log("Edit Access ID : ", editId);
-
+  const editZoneType = () => {
     axios
       .put(
         `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${editId}/`,
@@ -210,14 +192,12 @@ function Zones(props) {
         config
       )
       .then((response) => {
-        // setPost(response.data);
-        // setName();
         setZoneTypes([response.data]);
+        dispatch(getZoneTypesList());
         toast.success("Location Updated Sucessfully.");
-        console.log("Edit Data Put Requests : ", response.data);
-        handleClose();
+        handleEditClose();
       });
-  }
+  };
 
   return (
     <>
@@ -548,12 +528,7 @@ function Zones(props) {
                 Delete
               </Button>
               {!viewAction ? (
-                <Button
-                  className="btn-fill"
-                  variant=""
-                  disabled
-                  // onClick={editLocation}
-                >
+                <Button className="btn-fill" variant="" onClick={editZoneType}>
                   Save
                 </Button>
               ) : (
