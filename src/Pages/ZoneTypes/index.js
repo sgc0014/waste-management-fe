@@ -23,17 +23,19 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   getZoneTypesList,
   setInitialVal,
+  deleteSelectedZoneType,
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
 
 // const Zones = (props) => {
 function Zones(props) {
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-  const allZoneTypesUrl = `http://132.145.149.69:8000/api/zone/allZoneTypes/`;
   const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZoneType/`;
   var Token = "";
   const dispatch = useDispatch();
-  const { allZoneType } = useSelector((state) => state.zoneReducer);
+  const { allZoneType, SuccessDeleteSelectedZoneType } = useSelector(
+    (state) => state.zoneReducer
+  );
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const { show, handleClose, handleShow } = props;
@@ -48,8 +50,16 @@ function Zones(props) {
   const [editId, setEditId] = useState("");
   const [createdBy, setCreatedBy] = useState("");
   const [showEdit, setshowEdit] = useState(false);
+  const [buttonVisible, setbuttonVisible] = useState(false);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
+  const [CheckboxList, setCheckboxList] = useState([]);
+  const [SelectedZoneType, setSelectedZoneType] = useState([]);
 
   const handleEditClose = () => setshowEdit(false);
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
 
   let PageSize = 10;
 
@@ -61,7 +71,7 @@ function Zones(props) {
         password: "admin@123",
       })
       .then((response) => {
-        Token = response.data.token.access;
+        Token = response?.data?.token.access;
         setAccessTokenZoneTypes(Token);
       });
   }, [zoneTypes]);
@@ -199,6 +209,65 @@ function Zones(props) {
       });
   };
 
+  /* start checkbox */
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    currentTableData?.map((data) => {
+      if (CheckboxList.length > 0) {
+        newDatas = CheckboxList?.map((Checkbox) => {
+          return { ...Checkbox, [data.id]: e.target.checked };
+        });
+      } else {
+        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      }
+    });
+    setCheckboxList(newDatas);
+  };
+
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+
+  const clearAllCheckbox = () => {
+    setCheckboxList([]);
+  };
+
+  useEffect(() => {
+    if (CheckboxList) {
+      let checkeduserList = 0;
+      let selectedLocation = [];
+      Object.keys(CheckboxList).map((key, i) => {
+        if (CheckboxList[key]) {
+          selectedLocation.push(key);
+          checkeduserList++;
+        }
+      });
+      if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedZoneType(selectedLocation);
+        setbuttonVisible(true);
+      } else {
+        setbuttonVisible(false);
+      }
+    }
+  }, [CheckboxList]);
+  /* end checkbox */
+
+  const handleMultipleZoneTypeDelete = () => {
+    const Ids = SelectedZoneType.join(",");
+    dispatch(deleteSelectedZoneType(Ids));
+  };
+
+  useEffect(() => {
+    if (SuccessDeleteSelectedZoneType === 204) {
+      dispatch(getZoneTypesList());
+      handleMultipleDeleteModalClose();
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      toast.success("Zone Types Deleted Successfully");
+    }
+  }, [SuccessDeleteSelectedZoneType]);
+
   return (
     <>
       <div className="dashboard-view">
@@ -220,15 +289,32 @@ function Zones(props) {
                     </Form.Group>
                   </div>
                   <div className="table-top-right">
-                    <Nav.Link>
-                      <Button
-                        variant=""
-                        className="btn btn-fill"
-                        onClick={handleShow}
-                      >
-                        <img src={addIconColor} alt="" /> Add Zone Type
-                      </Button>
-                    </Nav.Link>
+                    {buttonVisible ? (
+                      <div className="delete-items">
+                        <a href="#">
+                          <span>{CheckboxListCount}</span> Selected
+                        </a>
+                        <Button
+                          className="btn-delete"
+                          variant=""
+                          onClick={() => setShowMultipleDeleteModal(true)}
+                        >
+                          Delete Selected
+                        </Button>
+                      </div>
+                    ) : (
+                      <>
+                        <Nav.Link>
+                          <Button
+                            variant=""
+                            className="btn btn-fill"
+                            onClick={handleShow}
+                          >
+                            <img src={addIconColor} alt="" /> Add Zone Type
+                          </Button>
+                        </Nav.Link>{" "}
+                      </>
+                    )}
                     <Modal
                       className="new-wastemgmt-model"
                       show={show}
@@ -322,6 +408,7 @@ function Zones(props) {
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
+                            onChange={(e) => handleAllChange(e)}
                           />
                         </th>
                         <th>ZONE Type Name</th>
@@ -339,6 +426,10 @@ function Zones(props) {
                                 <Form.Check
                                   className="table-check-box"
                                   aria-label="option 1"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, data.id)
+                                  }
+                                  checked={CheckboxList[data.id]}
                                 />
                               </td>
                               <td>{data.name}</td>
@@ -543,6 +634,35 @@ function Zones(props) {
                 </Button>
               )}
             </div>
+          </Modal.Footer>
+        </Modal>
+        <Modal
+          className="delete-location"
+          show={ShowMultipleDeleteModal}
+          onHide={handleMultipleDeleteModalClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete Location</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Are you sure you want to delete all selected Location groups?
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="btn-null"
+              onClick={handleMultipleDeleteModalClose}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              variant=""
+              className="delete"
+              onClick={handleMultipleZoneTypeDelete}
+            >
+              Delete
+            </Button>
           </Modal.Footer>
         </Modal>
       </div>
