@@ -10,10 +10,6 @@ import {
   Dropdown,
   Pagination,
 } from "react-bootstrap";
-import { IoNotificationsSharp } from "react-icons/io5";
-import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
@@ -21,7 +17,7 @@ import "../../Css/Zones.css";
 
 const Zones = (props) => {
   const { show, handleClose, handleShow } = props;
-  console.log("Places");
+
   return (
     <div className="dashboard-view">
       <Container fluid>

@@ -104,8 +104,9 @@ ul.zone-list-data li:hover .left-items p {
 .map-view {
   position: relative;
 }
+
 .map-control {
-  position: absolute;
+  /* position: absolute; */
   display: flex;
   flex-direction: column;
   background-color: #fff;

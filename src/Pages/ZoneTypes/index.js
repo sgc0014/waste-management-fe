@@ -177,17 +177,12 @@ function Zones(props) {
     setviewAction(false);
     // setshowEditModal(true);
 
-    console.log("Handle Location Edit : ", id);
     if (name === "Edit") {
       seteditAction(true);
-      console.log("You Are Clicked Edit Button  : ", name);
     } else {
       setviewAction(true);
-      console.log("You Are Clicked View Button Button  : ", name);
     }
     setshowEdit(true);
-    // getLocationType();
-    // console.log("Display Location Type Display : ", getLocationType());
     setEditId(id);
 
     axios
@@ -196,12 +191,7 @@ function Zones(props) {
         config
       )
       .then((response) => {
-        // setPost(response.data);
-        console.log("Access Zone Types Data : ", response.data.name);
-        console.log("Access Zone Types Data : ", response.data.description);
-        // console.log("Data  : ", response.data.geofence_radius);
         setNameEdit(response.data.name);
-
         setCreatedBy(response.data.created_by.username);
         setDescriptionEdit(response.data.description);
       });
