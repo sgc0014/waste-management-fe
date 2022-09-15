@@ -6,6 +6,7 @@ import {
   SUCCESS_DELETE_ZONE,
   GET_SINGLE_ZONE_DETAIL,
   UPDATE_SINGLE_ZONE_DETAIL,
+  SUCCESS_DELETE_SELECTED_ZONE_TYPE,
 } from "./types.js";
 
 // Get zone types
@@ -68,10 +69,21 @@ export const getUpdateSingleZoneResponse = (updateSingleZone) => {
   return { type: UPDATE_SINGLE_ZONE_DETAIL, payload: updateSingleZone };
 };
 
+// delete all zone types
+export const deleteSelectedZoneType = (id) => (dispatch) =>
+  axios
+    .delete(`zone/deleteSelectedZoneType/${id}/`)
+    .then((response) => dispatch(getDeleteZoneTypeResponse(response.status)));
+
+export const getDeleteZoneTypeResponse = (updateSingleZone) => {
+  return { type: SUCCESS_DELETE_SELECTED_ZONE_TYPE, payload: updateSingleZone };
+};
+
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: SUCCESS_ADD_ZONE, payload: {} }),
     dispatch({ type: SUCCESS_DELETE_ZONE, payload: {} }),
     dispatch({ type: UPDATE_SINGLE_ZONE_DETAIL, payload: {} }),
+    dispatch({ type: SUCCESS_DELETE_SELECTED_ZONE_TYPE, payload: {} }),
   ]);
 };
