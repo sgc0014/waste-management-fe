@@ -398,7 +398,7 @@ function Location(props) {
         setPost(response.data);
         // setName();
         toast.success('Location Updated Sucessfully.');
-        console.log('Edit Data Put Requests : ', response.data);
+
         handleEditModalClose();
       });
   }
@@ -418,7 +418,6 @@ function Location(props) {
       )
         .then((res) => res.json())
         .then((json) => {
-          console.log('marker list ==> ', json);
           var innerHTML = [];
           var innerHTMLEdit = [];
           if (json.length != 0) {
@@ -1322,7 +1321,6 @@ function Location(props) {
                                     className="customer-list mb-1"
                                     onClick={() => visiblePopup(index)}
                                   >
-                                    {console.log('check customers ==> ', data)}
                                     {data.customers}
                                   </span>
                                   {showPopup === index ? (
