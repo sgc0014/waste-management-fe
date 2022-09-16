@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useMemo } from "react";
-import axios from "axios";
+import React, { useEffect, useState, useMemo } from 'react';
+import axios from 'axios';
 import {
   Col,
   Row,
@@ -11,44 +11,44 @@ import {
   Dropdown,
   Pagination,
   Modal,
-} from "react-bootstrap";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { BiSearch } from "react-icons/bi";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import Header from "../../Components/Header";
-import "../../Css/ZoneTypes.css";
-import "react-toastify/dist/ReactToastify.css";
-import { ToastContainer, toast } from "react-toastify";
-import { useDispatch, useSelector } from "react-redux";
+} from 'react-bootstrap';
+import FloatingLabel from 'react-bootstrap/FloatingLabel';
+import { BiSearch } from 'react-icons/bi';
+import addIconColor from '../../assets/images/add-iconColor.svg';
+import Header from '../../Components/Header';
+import '../../Css/ZoneTypes.css';
+import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer, toast } from 'react-toastify';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   getZoneTypesList,
   setInitialVal,
   deleteSelectedZoneType,
-} from "../../Redux/Action/zoneAction.js";
-import CustomPagination from "../../CustomPagination";
+} from '../../Redux/Action/zoneAction.js';
+import CustomPagination from '../../CustomPagination';
 
 // const Zones = (props) => {
 function Zones(props) {
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZoneType/`;
-  var Token = "";
+  var Token = '';
   const dispatch = useDispatch();
   const { allZoneType, SuccessDeleteSelectedZoneType } = useSelector(
     (state) => state.zoneReducer
   );
-  const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
+  const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState('');
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const { show, handleClose, handleShow } = props;
   const [zoneTypes, setZoneTypes] = React.useState(null);
-  const [zoneTypesName, setZoneTypesName] = React.useState("");
-  const [zoneTypesDescription, setZoneTypesDescription] = useState("");
-  const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
+  const [zoneTypesName, setZoneTypesName] = React.useState('');
+  const [zoneTypesDescription, setZoneTypesDescription] = useState('');
+  const [locationTypedeleteId, setLocationTypeDeleteId] = useState('');
   const [viewAction, setviewAction] = useState(false);
   const [editAction, seteditAction] = useState(false);
-  const [nameEdit, setNameEdit] = useState("");
-  const [nameDescriptionEdit, setDescriptionEdit] = useState("");
-  const [editId, setEditId] = useState("");
-  const [createdBy, setCreatedBy] = useState("");
+  const [nameEdit, setNameEdit] = useState('');
+  const [nameDescriptionEdit, setDescriptionEdit] = useState('');
+  const [editId, setEditId] = useState('');
+  const [createdBy, setCreatedBy] = useState('');
   const [showEdit, setshowEdit] = useState(false);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
@@ -67,8 +67,8 @@ function Zones(props) {
   useEffect(() => {
     axios
       .post(baseURL, {
-        email: "admin@gmail.com",
-        password: "admin@123",
+        email: 'admin@gmail.com',
+        password: 'admin@123',
       })
       .then((response) => {
         Token = response?.data?.token.access;
@@ -88,7 +88,7 @@ function Zones(props) {
 
   let config = {
     headers: {
-      Accept: "application/json",
+      Accept: 'application/json',
       Authorization: `Bearer ${getAccessTokenZoneTypes}`,
     },
   };
@@ -99,7 +99,6 @@ function Zones(props) {
 
   const usersData = {
     name: zoneTypesName,
-
     description: zoneTypesDescription,
   };
 
@@ -112,18 +111,18 @@ function Zones(props) {
       .post(baseZoneTypesurl, usersData, config)
       .then((response) => {
         // notifySuccess();
-        toast.success("Zone Type Successfully Added.");
-        if (type == "save") {
+        toast.success('Zone Type Successfully Added.');
+        if (type == 'save') {
           handleClose();
         } else {
-          setZoneTypesName("");
-          setZoneTypesDescription("");
+          setZoneTypesName('');
+          setZoneTypesDescription('');
         }
         setZoneTypes([response.data]);
         // setallZoneTypes(response);
       })
       .catch((error) => {
-        toast.error("Enter Correct Value.");
+        toast.error('Enter Correct Value.');
         // notifyError();
       });
   }
@@ -156,7 +155,7 @@ function Zones(props) {
       .then((response) => {
         // setLocationType(response.data);
         setZoneTypes(response.data);
-        toast.error("Zone Type Deleted Successfully.");
+        toast.error('Zone Type Deleted Successfully.');
         handleDeleteModalClose();
       });
   }
@@ -165,13 +164,13 @@ function Zones(props) {
   // ==============================Start Action Zone Type================================
 
   function handleLocationEdit(id, name) {
-    setNameEdit("");
-    setDescriptionEdit("");
+    setNameEdit('');
+    setDescriptionEdit('');
     seteditAction(false);
     setviewAction(false);
     // setshowEditModal(true);
 
-    if (name === "Edit") {
+    if (name === 'Edit') {
       seteditAction(true);
     } else {
       setviewAction(true);
@@ -204,7 +203,7 @@ function Zones(props) {
       .then((response) => {
         setZoneTypes([response.data]);
         dispatch(getZoneTypesList());
-        toast.success("Location Updated Sucessfully.");
+        toast.success('Location Updated Sucessfully.');
         handleEditClose();
       });
   };
@@ -254,7 +253,7 @@ function Zones(props) {
   /* end checkbox */
 
   const handleMultipleZoneTypeDelete = () => {
-    const Ids = SelectedZoneType.join(",");
+    const Ids = SelectedZoneType.join(',');
     dispatch(deleteSelectedZoneType(Ids));
   };
 
@@ -264,7 +263,7 @@ function Zones(props) {
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
-      toast.success("Zone Types Deleted Successfully");
+      toast.success('Zone Types Deleted Successfully');
     }
   }, [SuccessDeleteSelectedZoneType]);
 
@@ -312,7 +311,7 @@ function Zones(props) {
                           >
                             <img src={addIconColor} alt="" /> Add Zone Type
                           </Button>
-                        </Nav.Link>{" "}
+                        </Nav.Link>{' '}
                       </>
                     )}
                     <Modal
@@ -349,14 +348,14 @@ function Zones(props) {
                             <Col lg={12}>
                               <Form.Group className="mb-3" controlId="">
                                 <Form.Label>
-                                  Description{" "}
-                                  <span className="require-star">*</span>{" "}
+                                  Description{' '}
+                                  <span className="require-star">*</span>{' '}
                                 </Form.Label>
                                 <FloatingLabel controlId="floatingTextarea2">
                                   <Form.Control
                                     as="textarea"
                                     placeholder="Short Description Here (50 words)"
-                                    style={{ height: "100px" }}
+                                    style={{ height: '100px' }}
                                     value={zoneTypesDescription}
                                     onChange={(e) =>
                                       setZoneTypesDescription(e.target.value)
@@ -382,14 +381,14 @@ function Zones(props) {
                           <Button
                             className="btn-outline"
                             variant=""
-                            onClick={() => createZoneTypes("save&add")}
+                            onClick={() => createZoneTypes('save&add')}
                           >
                             Save & Add Another
                           </Button>
                           <Button
                             className="btn-fill"
                             variant=""
-                            onClick={() => createZoneTypes("save")}
+                            onClick={() => createZoneTypes('save')}
                           >
                             Save
                           </Button>
@@ -404,7 +403,7 @@ function Zones(props) {
                     <thead>
                       <tr>
                         <th>
-                          {" "}
+                          {' '}
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
@@ -447,7 +446,7 @@ function Zones(props) {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        handleLocationEdit(data.id, "View");
+                                        handleLocationEdit(data.id, 'View');
                                       }}
                                     >
                                       View
@@ -455,7 +454,7 @@ function Zones(props) {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        handleLocationEdit(data.id, "Edit");
+                                        handleLocationEdit(data.id, 'Edit');
                                       }}
                                     >
                                       Edit
@@ -550,7 +549,7 @@ function Zones(props) {
                 <Col lg={6}>
                   <Form.Group className="zone-type-name" controlId="">
                     <Form.Label>
-                      Zone Type Name <span className="require-star">*</span>{" "}
+                      Zone Type Name <span className="require-star">*</span>{' '}
                     </Form.Label>
                     <Form.Control
                       type="name"
@@ -566,13 +565,13 @@ function Zones(props) {
                 <Col lg={12}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>
-                      Description <span className="require-star">*</span>{" "}
+                      Description <span className="require-star">*</span>{' '}
                     </Form.Label>
                     <FloatingLabel controlId="floatingTextarea2">
                       <Form.Control
                         as="textarea"
                         placeholder="Short Description Here (50 words)"
-                        style={{ height: "100px" }}
+                        style={{ height: '100px' }}
                         // defaultValue={
                         //   nameDescriptionEdit
                         // }
@@ -609,7 +608,7 @@ function Zones(props) {
                   Save & Add Another
                 </Button>
               ) : (
-                ""
+                ''
               )}
               <Button
                 className="btn-outline"
@@ -627,7 +626,7 @@ function Zones(props) {
                   className="btn-fill"
                   variant=""
                   onClick={() => {
-                    handleLocationEdit(editId, "Edit");
+                    handleLocationEdit(editId, 'Edit');
                   }}
                 >
                   Edit
