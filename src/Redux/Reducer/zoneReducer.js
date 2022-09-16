@@ -1,15 +1,17 @@
 import {
   GET_ALL_ZONE_TYPE_DETAIL,
   GET_ALL_ZONE_DETAIL,
+  GET_ALL_ZONE_GROUP_DETAIL,
   SUCCESS_ADD_ZONE,
   SUCCESS_DELETE_ZONE,
   GET_SINGLE_ZONE_DETAIL,
   UPDATE_SINGLE_ZONE_DETAIL,
   SUCCESS_DELETE_SELECTED_ZONE_TYPE,
-} from "../Action/types.js";
+} from '../Action/types.js';
 
 const initialState = {
   allZoneType: {},
+  allZoneGroups: {},
   allZone: {},
   SuccessAddZone: {},
   SuccessDeleteZone: {},
@@ -30,6 +32,12 @@ const zoneReducer = (state = initialState, action) => {
       return {
         ...state,
         allZone: action.payload,
+      };
+      break;
+    case GET_ALL_ZONE_GROUP_DETAIL:
+      return {
+        ...state,
+        allZoneGroups: action.payload,
       };
       break;
     case SUCCESS_ADD_ZONE:

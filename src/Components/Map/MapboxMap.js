@@ -13,35 +13,34 @@ const Map = ReactMapboxGl({
 // function MapboxMap() {
 const MapboxMap = (props) => {
   const onDrawCreate = ({ features }) => {
+    console.log("data on drawn ==> ", features);
     let k = features[0].geometry.coordinates;
     console.log(k[0]);
     props.onChange(k[0]);
   };
 
   const onDrawUpdate = ({ features }) => {
-    console.log(features);
+    console.log("Hiiii", features);
   };
 
-  const [data, setData] = useState({
-    type: "FeatureCollection",
-    features: [
-      {
-        type: "Feature",
-        properties: {},
-        geometry: {
-          coordinates: [
-            [
-              [-75.5856776286231, 41.23684186475407],
-              [-74.93827199427498, 41.142109341604936],
-              [-75.57368863539462, 40.9477057071216],
-              [-75.5856776286231, 41.23684186475407],
-            ],
+  const [data, setData] = useState([
+    {
+      type: "Feature",
+      properties: {},
+      geometry: {
+        coordinates: [
+          [
+            [-74.02568644378871, 40.77639119818278],
+            [-73.8945586512298, 40.76847850490904],
+            [-73.88672232896543, 40.75027573437242],
+            [-74.04658330316096, 40.749088424025075],
+            [-74.02568644378871, 40.77639119818278],
           ],
-          type: "Polygon",
-        },
+        ],
+        type: "Polygon",
       },
-    ],
-  });
+    },
+  ]);
 
   // useEffect(() => {
   //   setData({
@@ -59,6 +58,18 @@ const MapboxMap = (props) => {
   //   });
   // }, [props]);
 
+  const [Placedata, setPlacedata] = useState({
+    id: 1,
+    name: "",
+    latitude:
+      props?.coords?.center.length > 0 ? props?.coords?.center[0] : -73.985428,
+    longitude:
+      props?.coords?.center.length > 0 ? props?.coords?.center[1] : 40.748817,
+    circle: {
+      radius: 500,
+    },
+  });
+
   return (
     <div>
       <Map
@@ -72,7 +83,7 @@ const MapboxMap = (props) => {
             ? props.coords.center
             : [-73.985428, 40.748817]
         }
-        place={data}
+        place={Placedata}
         doubleClickZoom={false}
       >
         <Marker
@@ -86,7 +97,7 @@ const MapboxMap = (props) => {
           <div className="mapMarkerStyle" />
         </Marker>
         {/* {(props.edit && props.editMode) || !props.edit ? ( */}
-        {console.log("draw data ==> ", data)}
+
         <DrawControl
           data={data}
           onDrawCreate={onDrawCreate}

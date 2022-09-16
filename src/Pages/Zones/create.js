@@ -446,7 +446,7 @@ const AddZone = (props) => {
                               onClick={(e) => {
                                 document
                                   .querySelector(
-                                    ".mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon"
+                                    ".new-zone-map .mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon"
                                   )
                                   .click();
                               }}
@@ -459,7 +459,7 @@ const AddZone = (props) => {
                               onClick={(e) => {
                                 document
                                   .querySelector(
-                                    ".mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash"
+                                    ".new-zone-map .mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash"
                                   )
                                   .click();
                               }}
@@ -721,7 +721,7 @@ const AddZone = (props) => {
                       onClick={(e) => {
                         document
                           .querySelector(
-                            ".mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon"
+                            ".zone-map .mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon"
                           )
                           .click();
                       }}
@@ -733,7 +733,7 @@ const AddZone = (props) => {
                       onClick={(e) => {
                         document
                           .querySelector(
-                            ".mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash"
+                            ".zone-map .mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash"
                           )
                           .click();
                       }}

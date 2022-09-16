@@ -1,4 +1,4 @@
-import axios from "../../axiosConfig.js";
+import axios from '../../axiosConfig.js';
 import {
   GET_ALL_ZONE_TYPE_DETAIL,
   GET_ALL_ZONE_DETAIL,
@@ -7,12 +7,13 @@ import {
   GET_SINGLE_ZONE_DETAIL,
   UPDATE_SINGLE_ZONE_DETAIL,
   SUCCESS_DELETE_SELECTED_ZONE_TYPE,
-} from "./types.js";
+  GET_ALL_ZONE_GROUP_DETAIL,
+} from './types.js';
 
 // Get zone types
 export const getZoneTypesList = () => (dispatch) =>
   axios
-    .get("/zone/allZoneTypes/")
+    .get('/zone/allZoneTypes/')
     .then((response) => dispatch(getAllZoneTypes(response.data)));
 
 export const getAllZoneTypes = (allZoneTypes) => {
@@ -22,7 +23,7 @@ export const getAllZoneTypes = (allZoneTypes) => {
 // Get zones
 export const getZoneList = () => (dispatch) =>
   axios
-    .get("/zone/allZones/")
+    .get('/zone/allZones/')
     .then((response) => dispatch(getAllZones(response.data)));
 
 export const getAllZones = (allZones) => {
@@ -32,7 +33,7 @@ export const getAllZones = (allZones) => {
 // save zone
 export const saveZone = (data) => (dispatch) =>
   axios
-    .post("/zone/addZone/", data)
+    .post('/zone/addZone/', data)
     .then((response) => dispatch(getZoneCreatedSuccess(response.status)));
 
 export const getZoneCreatedSuccess = (AddedZone) => {
@@ -42,7 +43,7 @@ export const getZoneCreatedSuccess = (AddedZone) => {
 // delete zone
 export const deleteZone = (id) => (dispatch) =>
   axios
-    .delete("/zone/accessSingleZones/" + id)
+    .delete('/zone/accessSingleZones/' + id)
     .then((response) => dispatch(getZonedeletedSuccess(response.status)));
 
 export const getZonedeletedSuccess = (AddedZone) => {
@@ -79,11 +80,22 @@ export const getDeleteZoneTypeResponse = (updateSingleZone) => {
   return { type: SUCCESS_DELETE_SELECTED_ZONE_TYPE, payload: updateSingleZone };
 };
 
+// get zone gorup list
+export const getZoneGroupList = () => (dispatch) =>
+  axios
+    .get('/zone/allZoneGroups/')
+    .then((response) => dispatch(getAllZoneGroups(response.data)));
+
+export const getAllZoneGroups = (allZoneGroups) => {
+  return { type: GET_ALL_ZONE_GROUP_DETAIL, payload: allZoneGroups };
+};
+
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: SUCCESS_ADD_ZONE, payload: {} }),
     dispatch({ type: SUCCESS_DELETE_ZONE, payload: {} }),
     dispatch({ type: UPDATE_SINGLE_ZONE_DETAIL, payload: {} }),
     dispatch({ type: SUCCESS_DELETE_SELECTED_ZONE_TYPE, payload: {} }),
+    dispatch({ type: GET_ALL_ZONE_GROUP_DETAIL, payload: {} }),
   ]);
 };

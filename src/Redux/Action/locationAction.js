@@ -1,4 +1,4 @@
-import axios from "../../axiosConfig.js";
+import axios from '../../axiosConfig.js';
 import {
   GET_ALL_LOCATION_DETAIL,
   GET_ALL_LOCATION_GROUP_DETAIL,
@@ -14,11 +14,11 @@ import {
   DELETE_SELECTED_LOCATION,
   DELETE_SELECTED_LOCATION_TYPE,
   DELETE_SELECTED_LOCATION_GROUP,
-} from "./types.js";
+} from './types.js';
 
 export const getLocationDetail = () => (dispatch) =>
   axios
-    .get("/location/allLocations/")
+    .get('/location/allLocations/')
     .then((response) => dispatch(getAllLocation(response.data)));
 
 export const getAllLocation = (allLocation) => {
@@ -28,7 +28,7 @@ export const getAllLocation = (allLocation) => {
 // Get location group lists
 export const getLocationGroupsList = () => (dispatch) =>
   axios
-    .get("/location/allLocationGroups/")
+    .get('/location/allLocationGroups/')
     .then((response) => dispatch(getAllLocationGroups(response.data)));
 
 export const getAllLocationGroups = (allLocationGroups) => {
@@ -38,7 +38,7 @@ export const getAllLocationGroups = (allLocationGroups) => {
 // Get location types
 export const getLocationTypesList = () => (dispatch) =>
   axios
-    .get("/location/allLocationTypes/")
+    .get('/location/allLocationTypes/')
     .then((response) => dispatch(getAllLocationTypes(response.data)));
 
 export const getAllLocationTypes = (allLocationTypes) => {
@@ -48,7 +48,7 @@ export const getAllLocationTypes = (allLocationTypes) => {
 // Get single location group
 export const getSingleLocationGroup = (id) => (dispatch) =>
   axios
-    .get("/location/accessSingleLocationGroup/" + id + "/")
+    .get('/location/accessSingleLocationGroup/' + id + '/')
     .then((response) => dispatch(getSingleLocationGroupDetail(response.data)));
 
 export const getSingleLocationGroupDetail = (SingleLocationGroup) => {
@@ -61,7 +61,7 @@ export const getSingleLocationGroupDetail = (SingleLocationGroup) => {
 // update single location group
 export const updateSingleLocationGroup = (id, data) => (dispatch) =>
   axios
-    .put("/location/accessSingleLocationGroup/" + id + "/", data)
+    .put('/location/accessSingleLocationGroup/' + id + '/', data)
     .then((response) => dispatch(successUpdateLocationGroup(response.status)));
 
 export const successUpdateLocationGroup = (updateSingleLocationGroup) => {
@@ -75,11 +75,11 @@ export const successUpdateLocationGroup = (updateSingleLocationGroup) => {
 export const saveLocationToGroup = (data) => (dispatch) =>
   axios
     .post(
-      "/location/addLocationToGroup/" +
+      '/location/addLocationToGroup/' +
         data.locationId +
-        "/" +
+        '/' +
         data.groupId +
-        "/"
+        '/'
     )
     .then((response) => dispatch(getSavedLocationToGroup(response.data)));
 
@@ -90,7 +90,7 @@ export const getSavedLocationToGroup = (AddedGroup) => {
 // save location type
 export const saveLocationType = (data) => (dispatch) =>
   axios
-    .post("/location/addLocationType/", data)
+    .post('/location/addLocationType/', data)
     .then((response) => dispatch(getSavedLocationType(response.data)));
 
 export const getSavedLocationType = (AddedGroup) => {
@@ -100,7 +100,7 @@ export const getSavedLocationType = (AddedGroup) => {
 // save group
 export const saveLocationGroup = (data) => (dispatch) =>
   axios
-    .post("/location/addLocationGroup/", data)
+    .post('/location/addLocationGroup/', data)
     .then((response) => dispatch(getSavedLocationGroup(response.data)));
 
 export const getSavedLocationGroup = (AddedLocationGroup) => {
