@@ -107,10 +107,12 @@ const AddZone = (props) => {
     let searchString = e.target.value;
     const mapBoxAPIkey =
       "pk.eyJ1IjoiZGFpbWsiLCJhIjoiY2ttbmt2dzc2MXZ1bjJwcGZsZndoaGdkbiJ9.KzEXKpaGb0yYkV8Npdg65g";
+    const googleAPI = "AIzaSyB8Srbyo1bcu5i2PWHXdECuFhZwml5YD7U";
     setAddress(searchString);
     if (searchString != "") {
       fetch(
-        `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&autocomplete=true`
+        `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&types=address&limit=5&autocomplete=true`
+        // `https://maps.googleapis.com/maps/api/js?key=${googleAPI}&libraries=places&callback=initMap`
       )
         .then((res) => res.json())
         .then((json) => {
