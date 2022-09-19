@@ -75,3 +75,11 @@ button.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash {
     display: none;
   }
 
+  .markerImg {
+    background-image: url('../assets/images/Marker.png');
+    background-size: cover;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+  }

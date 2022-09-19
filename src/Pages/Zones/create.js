@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo, useCallback } from "react";
 import axios from "axios";
 import {
   Col,
@@ -42,6 +42,12 @@ import {
 } from "../../Redux/Action/zoneAction.js";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import { useDispatch, useSelector } from "react-redux";
+import {
+  AddressAutofill,
+  AddressMinimap,
+  useConfirmAddress,
+  config,
+} from "@mapbox/search-js-react";
 
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
@@ -81,6 +87,12 @@ const AddZone = (props) => {
   const [SelectedVehicles, setSelectedVehicles] = useState([]);
   const [MultipleVehicle, setMultipleVehicle] = useState([]);
   const [EditSelectedVehicle, setEditSelectedVehicle] = useState([]);
+  const [MapBoxToken, setMapBoxToken] = useState("");
+  const [showFormExpanded, setShowFormExpanded] = useState(false);
+  const [showMinimap, setShowMinimap] = useState(false);
+  const [feature, setFeature] = useState();
+  const [showValidationText, setShowValidationText] = useState(false);
+  const [PolygonFeature, setPolygonFeature] = useState([]);
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
@@ -103,19 +115,50 @@ const AddZone = (props) => {
     );
   }
 
+  /* Start Autocomplete code */
+  const uuidv4 = () => {
+    return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
+      (
+        c ^
+        (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
+      ).toString(16)
+    );
+  };
+
+  useEffect(() => {
+    const accessToken =
+      "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
+    setMapBoxToken(accessToken);
+    config.accessToken = accessToken;
+  }, []);
+
+  const handleRetrieve = useCallback(
+    (res) => {
+      const feature = res.features[0];
+      setAddress(feature.properties.address_line1);
+      setFeature(feature);
+      setShowMinimap(true);
+      setShowFormExpanded(true);
+    },
+    [setFeature, setShowMinimap]
+  );
+
   const autosuggest = (e) => {
     let searchString = e.target.value;
     const mapBoxAPIkey =
-      "pk.eyJ1IjoiZGFpbWsiLCJhIjoiY2ttbmt2dzc2MXZ1bjJwcGZsZndoaGdkbiJ9.KzEXKpaGb0yYkV8Npdg65g";
+      "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
     const googleAPI = "AIzaSyB8Srbyo1bcu5i2PWHXdECuFhZwml5YD7U";
+    const session_token = uuidv4();
     setAddress(searchString);
     if (searchString != "") {
       fetch(
-        `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&types=address&limit=5&autocomplete=true`
-        // `https://maps.googleapis.com/maps/api/js?key=${googleAPI}&libraries=places&callback=initMap`
+        // `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&types=address&limit=10&autocomplete=true`
+        // `https://api.mapbox.com/search/v1/suggest/${searchString}?language=en&limit=5&session_token=${session_token}&proximity=33.738045,73.084488&country=US&access_token=${mapBoxAPIkey}`
+        `https://api.mapbox.com/autofill/v1/suggest/${searchString}?access_token=${mapBoxAPIkey}&language=en-US&session_token=${session_token}&proximity=ip`
       )
         .then((res) => res.json())
         .then((json) => {
+          console.log("auto complete response ==> ", json);
           var innerHTML = [];
           var innerHTMLEdit = [];
           if (json.length != 0) {
@@ -135,6 +178,7 @@ const AddZone = (props) => {
         });
     }
   };
+  /* End Autocomplete code */
 
   const requestLocation = () => {
     if ("geolocation" in navigator) {
@@ -226,7 +270,7 @@ const AddZone = (props) => {
   };
 
   const createZoneTypes = () => {
-    let cordinates_data = { data: coordinates, center: coords?.center };
+    let cordinates_data = { polygon_features: PolygonFeature, marker_features: feature };
     const usersData = {
       polygons: cordinates_data,
       name: zoneTypesName,
@@ -247,6 +291,7 @@ const AddZone = (props) => {
 
   const handleCoordinates = (val) => {
     setCoordinates(val);
+    setPolygonFeature(val);
   };
 
   const handleEditZone = (id) => {
@@ -261,10 +306,7 @@ const AddZone = (props) => {
     if (singleZone) {
       setEditZoneName(singleZone.name);
       setEditZoneType(singleZone?.type?.id);
-      setEditZonePolygons(singleZone?.polygons?.data);
-      if (singleZone?.polygons?.center) {
-        setEditZoneCoords({ center: singleZone?.polygons?.center });
-      }
+      setEditZonePolygons(singleZone?.polygons);
     }
   }, [singleZone]);
 
@@ -360,27 +402,36 @@ const AddZone = (props) => {
                               Address <span className="require-star">*</span>{" "}
                             </Form.Label>
 
-                            <Form.Control
-                              type="text"
-                              placeholder=""
-                              value={Address}
-                              onChange={(e) => autosuggest(e)}
-                            />
-
-                            <Button
-                              text="Allow access"
-                              tone=""
-                              onClick={requestLocation}
-                              className="locationicon"
-                            >
-                              <img src={locationicon} alt="" />
-                            </Button>
+                            <div className="grid grid--gut24 mb60">
+                              <div className="col col--auto-mm w-full">
+                                <AddressAutofill
+                                  accessToken={MapBoxToken}
+                                  onRetrieve={handleRetrieve}
+                                >
+                                  <Form.Control
+                                    type="text"
+                                    placeholder=""
+                                    value={Address}
+                                    autoComplete="address-line1"
+                                    onChange={(e) => setAddress(e.target.value)}
+                                  />
+                                  <Button
+                                    text="Allow access"
+                                    tone=""
+                                    onClick={requestLocation}
+                                    className="locationicon"
+                                  >
+                                    <img src={locationicon} alt="" />
+                                  </Button>
+                                </AddressAutofill>
+                              </div>
+                            </div>
                           </Form.Group>
                           <p className="location-sub-text">
                             Drag the map marker to point location. Address field
                             given above can be used to search location.
                           </p>
-                          {AutocompleteList.length > 0 ? (
+                          {/* {AutocompleteList.length > 0 ? (
                             <div class="dropdowndiv">
                               <ul className="dropdowndivul">
                                 {AutocompleteList.map((todo) => {
@@ -403,7 +454,7 @@ const AddZone = (props) => {
                             </div>
                           ) : (
                             ""
-                          )}
+                          )} */}
                         </Col>
 
                         <Col lg={6}>
@@ -476,6 +527,7 @@ const AddZone = (props) => {
                               <MapboxMap
                                 onChange={handleCoordinates}
                                 coords={coords}
+                                feature={feature}
                               />
                               {/* =======
 
@@ -743,8 +795,8 @@ const AddZone = (props) => {
                   </div>
                   <MapboxMap
                     onChange={handleCoordinates}
-                    polygons={EditZonePolygons}
-                    coords={EditZoneCoords}
+                    polygons={EditZonePolygons?.polygon_features}
+                    feature={EditZonePolygons?.marker_features}
                     edit
                     editMode={MapEditMode}
                   />

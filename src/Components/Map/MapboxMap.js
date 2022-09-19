@@ -3,6 +3,7 @@ import ReactMapboxGl, { Layer, Feature, Marker, Source } from "react-mapbox-gl";
 import DrawControl from "react-mapbox-gl-draw";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import "../../Css/Mapboxmap.css";
+import MarkerImg from "../../assets/images/Marker.png"
 import { useEffect } from "react";
 
 const Map = ReactMapboxGl({
@@ -13,10 +14,9 @@ const Map = ReactMapboxGl({
 // function MapboxMap() {
 const MapboxMap = (props) => {
   const onDrawCreate = ({ features }) => {
-    console.log("data on drawn ==> ", features);
     let k = features[0].geometry.coordinates;
-    console.log(k[0]);
-    props.onChange(k[0]);
+    // props.onChange(k[0]);
+    props.onChange(features);
   };
 
   const onDrawUpdate = ({ features }) => {
@@ -58,17 +58,17 @@ const MapboxMap = (props) => {
   //   });
   // }, [props]);
 
-  const [Placedata, setPlacedata] = useState({
-    id: 1,
-    name: "",
-    latitude:
-      props?.coords?.center.length > 0 ? props?.coords?.center[0] : -73.985428,
-    longitude:
-      props?.coords?.center.length > 0 ? props?.coords?.center[1] : 40.748817,
-    circle: {
-      radius: 500,
-    },
-  });
+  // const [Placedata, setPlacedata] = useState({
+  //   id: 1,
+  //   name: "",
+  //   latitude:
+  //     props?.coords?.center.length > 0 ? props?.coords?.center[0] : -73.985428,
+  //   longitude:
+  //     props?.coords?.center.length > 0 ? props?.coords?.center[1] : 40.748817,
+  //   circle: {
+  //     radius: 500,
+  //   },
+  // });
 
   return (
     <div>
@@ -78,28 +78,28 @@ const MapboxMap = (props) => {
           width: props.edit ? "100%" : "555px",
           height: "420px",
         }}
-        center={
-          props.coords.center.length > 0
-            ? props.coords.center
-            : [-73.985428, 40.748817]
-        }
-        place={Placedata}
-        doubleClickZoom={false}
+        // center={
+        //   props.coords.center.length > 0
+        //     ? props.coords.center
+        //     : [-73.985428, 40.748817]
+        // }
+        center={props?.feature ? props?.feature?.geometry?.coordinates : [-73.985428, 40.748817]}
+        // place={Placedata}
+        feature={props?.feature}
+        satelliteToggle={true}
       >
         <Marker
-          coordinates={
-            props.coords.center.length > 0
-              ? props.coords.center
-              : [-73.985428, 40.748817]
-          }
+          coordinates={props?.feature ? props?.feature?.geometry?.coordinates : [-73.985428, 40.748817]}
           anchor="bottom"
         >
-          <div className="mapMarkerStyle" />
+          {/* <div className="mapMarkerStyle" /> */}
+          <div className="markerImg" />
+          {/* <img src={MarkerImg} style={{width:"6%"}} /> */}
         </Marker>
         {/* {(props.edit && props.editMode) || !props.edit ? ( */}
-
+        {console.log("check polygon value ==> ", props.polygons)}
         <DrawControl
-          data={data}
+          data={props?.polygons}
           onDrawCreate={onDrawCreate}
           onDrawUpdate={onDrawUpdate}
         />
