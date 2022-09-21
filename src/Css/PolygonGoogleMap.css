@@ -1,0 +1,51 @@
+#panel {
+  width: 200px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  float: right;
+  margin: 10px;
+}
+
+#color-palette {
+  clear: both;
+}
+
+.color-button {
+  width: 14px;
+  height: 14px;
+  font-size: 0;
+  margin: 2px;
+  float: left;
+  cursor: pointer;
+}
+
+#delete-button {
+  margin-top: 5px;
+}
+
+#polygonmap{
+    z-index: 9999;
+    height: 420px;
+    width: 100%;
+  }
+  
+#editpolygonmap{
+  /* z-index: 9999; */
+  height: 420px;
+  width: 100%;
+}
+  
+  .pac-container{
+    z-index: 9999 !important;
+    position: absolute !important;
+  }
+
+  .gmnoprint > div {
+    display: none;
+}
+.gmnoprint > div:first-child{
+    display: block;
+}
+.zone-map .gmnoprint > div{
+  display: none;
+}
