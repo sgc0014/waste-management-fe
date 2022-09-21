@@ -14,6 +14,8 @@ import {
   Pagination,
 } from "react-bootstrap";
 import MapboxMap from "../../Components/Map/MapboxMap";
+import PolygonGoogleMap from "../../Components/Map/PolygonGoogleMap";
+import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
 import CustomPagination from "../../CustomPagination";
 import { BiSearch } from "react-icons/bi";
 import { AiOutlineSetting } from "react-icons/ai";
@@ -90,7 +92,7 @@ const AddZone = (props) => {
   const [MapBoxToken, setMapBoxToken] = useState("");
   const [showFormExpanded, setShowFormExpanded] = useState(false);
   const [showMinimap, setShowMinimap] = useState(false);
-  const [feature, setFeature] = useState();
+  const [feature, setFeature] = useState([]);
   const [showValidationText, setShowValidationText] = useState(false);
   const [PolygonFeature, setPolygonFeature] = useState([]);
 
@@ -131,17 +133,16 @@ const AddZone = (props) => {
     setMapBoxToken(accessToken);
     config.accessToken = accessToken;
   }, []);
-
-  const handleRetrieve = useCallback(
-    (res) => {
-      const feature = res.features[0];
-      setAddress(feature.properties.address_line1);
-      setFeature(feature);
-      setShowMinimap(true);
-      setShowFormExpanded(true);
-    },
-    [setFeature, setShowMinimap]
-  );
+  // const handleRetrieve = useCallback(
+  //   (res) => {
+  //     const feature = res.features[0];
+  //     setAddress(feature.properties.address_line1);
+  //     setFeature(feature);
+  //     setShowMinimap(true);
+  //     setShowFormExpanded(true);
+  //   },
+  //   [setFeature, setShowMinimap]
+  // );
 
   const autosuggest = (e) => {
     let searchString = e.target.value;
@@ -269,8 +270,20 @@ const AddZone = (props) => {
     setZoneType(val);
   };
 
+  const handleMapCoordinates = (val) => {
+    setFeature(val);
+  };
+
+  const handlePolygonCoordinates = (val) => {
+    setPolygonFeature(val);
+  };
+
   const createZoneTypes = () => {
-    let cordinates_data = { polygon_features: PolygonFeature, marker_features: feature };
+    let cordinates_data = {
+      polygon_latlng: PolygonFeature,
+      marker_latlng: feature,
+    };
+
     const usersData = {
       polygons: cordinates_data,
       name: zoneTypesName,
@@ -291,7 +304,7 @@ const AddZone = (props) => {
 
   const handleCoordinates = (val) => {
     setCoordinates(val);
-    setPolygonFeature(val);
+    // setPolygonFeature(val);
   };
 
   const handleEditZone = (id) => {
@@ -307,6 +320,8 @@ const AddZone = (props) => {
       setEditZoneName(singleZone.name);
       setEditZoneType(singleZone?.type?.id);
       setEditZonePolygons(singleZone?.polygons);
+      setPolygonFeature(singleZone?.polygons?.polygon_latlng);
+      setFeature(singleZone?.polygons?.marker_latlng);
     }
   }, [singleZone]);
 
@@ -326,7 +341,10 @@ const AddZone = (props) => {
     if (EditZoneType == "") {
       toast.error("Please select any zone type");
     }
-    let cordinates_data = { data: coordinates, center: EditZoneCoords?.center };
+    let cordinates_data = {
+      polygon_latlng: PolygonFeature,
+      marker_latlng: feature,
+    };
     const usersData = {
       polygons: cordinates_data,
       name: EditZoneName,
@@ -402,30 +420,22 @@ const AddZone = (props) => {
                               Address <span className="require-star">*</span>{" "}
                             </Form.Label>
 
-                            <div className="grid grid--gut24 mb60">
-                              <div className="col col--auto-mm w-full">
-                                <AddressAutofill
-                                  accessToken={MapBoxToken}
-                                  onRetrieve={handleRetrieve}
-                                >
-                                  <Form.Control
-                                    type="text"
-                                    placeholder=""
-                                    value={Address}
-                                    autoComplete="address-line1"
-                                    onChange={(e) => setAddress(e.target.value)}
-                                  />
-                                  <Button
-                                    text="Allow access"
-                                    tone=""
-                                    onClick={requestLocation}
-                                    className="locationicon"
-                                  >
-                                    <img src={locationicon} alt="" />
-                                  </Button>
-                                </AddressAutofill>
-                              </div>
-                            </div>
+                            <Form.Control
+                              type="text"
+                              placeholder=""
+                              // value={Address}
+                              autoComplete="address-line1"
+                              // onChange={(e) => setAddress(e.target.value)}
+                              id="address-pac-input"
+                            />
+                            <Button
+                              text="Allow access"
+                              tone=""
+                              onClick={requestLocation}
+                              className="locationicon"
+                            >
+                              <img src={locationicon} alt="" />
+                            </Button>
                           </Form.Group>
                           <p className="location-sub-text">
                             Drag the map marker to point location. Address field
@@ -497,7 +507,7 @@ const AddZone = (props) => {
                               onClick={(e) => {
                                 document
                                   .querySelector(
-                                    ".new-zone-map .mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon"
+                                    ".gmnoprint div:last-child button"
                                   )
                                   .click();
                               }}
@@ -509,9 +519,7 @@ const AddZone = (props) => {
                               className="btn-dark"
                               onClick={(e) => {
                                 document
-                                  .querySelector(
-                                    ".new-zone-map .mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash"
-                                  )
+                                  .querySelector(".delete-polygon")
                                   .click();
                               }}
                             >
@@ -521,26 +529,29 @@ const AddZone = (props) => {
                           </div>
                         </Col>
 
-                        <Row>
-                          <Col lg={8}>
-                            <div className="new-zone-map">
-                              <MapboxMap
+                        <Col lg={12}>
+                          <div className="new-zone-map">
+                            {/* <MapboxMap
                                 onChange={handleCoordinates}
                                 coords={coords}
                                 feature={feature}
-                              />
-                              {/* =======
+                              /> */}
+                            <PolygonGoogleMap
+                              onClick={handleMapCoordinates}
+                              onChange={handlePolygonCoordinates}
+                            />
+                            {/* =======
 
                               <MapboxMap />
                               {/* <img src={zoneMap} className="img-fluid" alt="" /> */}
-                            </div>
-                          </Col>
-                          {/* <Col lg={4} className="p-0">
+                          </div>
+                        </Col>
+                        {/* <Col lg={4} className="p-0">
                             <div className="properties-selected">
                               <p>Properties Selected</p>
                             </div>
                           </Col> */}
-                        </Row>
+
                         <Row>
                           <h6 className="add-vehicles-label">
                             Add Vehicles to Zone
@@ -623,14 +634,6 @@ const AddZone = (props) => {
                       {/* <Form.Check aria-label="option 1" /> */}
                       <p>Zone Name</p>
                     </div>
-                    {/* <div className="right-items">
-                    <Nav.Link>
-                      <AiOutlineSetting />
-                    </Nav.Link>
-                    <Nav.Link>
-                      <RiDeleteBin6Line />
-                    </Nav.Link>
-                  </div> */}
                   </li>
                   {currentTableData?.map((data) => {
                     return (
@@ -773,10 +776,11 @@ const AddZone = (props) => {
                       onClick={(e) => {
                         document
                           .querySelector(
-                            ".zone-map .mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon"
+                            ".zone-map .gmnoprint div:last-child button"
                           )
                           .click();
                       }}
+                      className={!MapEditMode ? "anchorDisabled" : ""}
                     >
                       <img src={zoneIcon} alt="" />
                     </a>
@@ -784,23 +788,29 @@ const AddZone = (props) => {
                       href="#"
                       onClick={(e) => {
                         document
-                          .querySelector(
-                            ".zone-map .mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_trash"
-                          )
+                          .querySelector(".zone-map .delete-polygon")
                           .click();
                       }}
+                      className={!MapEditMode ? "anchorDisabled" : ""}
                     >
                       <img src={deleteIcon} alt="" />
                     </a>
                   </div>
-                  <MapboxMap
+                  {/* <MapboxMap
                     onChange={handleCoordinates}
                     polygons={EditZonePolygons?.polygon_features}
                     feature={EditZonePolygons?.marker_features}
                     edit
                     editMode={MapEditMode}
-                  />
+                  /> */}
                   {/* <img src={zoneMap} className="img-fluid map-image" alt="" /> */}
+                  <EditPolygonGoogleMap
+                    onClick={handleMapCoordinates}
+                    onChange={handlePolygonCoordinates}
+                    editMode={MapEditMode}
+                    coordinates={EditZonePolygons}
+                    edit
+                  />
                   <Wrapper
                     apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
                   ></Wrapper>
