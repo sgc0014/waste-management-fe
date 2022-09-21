@@ -346,15 +346,6 @@ function Location(props) {
           }
         });
 
-        // let updatedValue = {};
-        // updatedValue = {
-        //   lat: response.data.latitude,
-        //   lng: response.data.longitude,
-        // };
-        // setcoords((coords) => ({
-        //   ...coords,
-        //   ...updatedValue,
-        // }));
         addMarkerToMap(
           response.data.latitude,
           response.data.longitude,
