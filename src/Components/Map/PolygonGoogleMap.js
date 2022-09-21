@@ -20,7 +20,7 @@ var colorButtons = {};
 
 const PolygonGoogleMap = (props) => {
   const google = window.google;
-  
+
   const clearSelection = () => {
     if (selectedShape) {
       if (selectedShape.type !== "marker") {
@@ -111,15 +111,14 @@ const PolygonGoogleMap = (props) => {
   };
 
   const initialize = () => {
-    
     var map = new google.maps.Map(document.getElementById("polygonmap"), {
       zoom: 8,
       center: new google.maps.LatLng(52.25097, 20.97114),
       mapTypeId: google.maps.MapTypeId.ROADMAP,
       disableDefaultUI: true,
-      zoomControl: false
+      zoomControl: false,
     });
-    
+
     var polyOptions = {
       strokeWeight: 0,
       fillOpacity: 0.45,
@@ -245,7 +244,7 @@ const PolygonGoogleMap = (props) => {
           anchor: new google.maps.Point(17, 34),
           scaledSize: new google.maps.Size(25, 25),
         };
-        
+
         // Create a marker for each place.
         markers.push(
           new google.maps.Marker({
@@ -262,7 +261,6 @@ const PolygonGoogleMap = (props) => {
         } else {
           bounds.extend(place.geometry.location);
         }
-        
       });
       map.fitBounds(bounds);
       props.onClick(places[0].geometry.location);

@@ -20,7 +20,7 @@ var colorButtons = {};
 
 const EditPolygonGoogleMap = (props) => {
   const google = window.google;
-  
+
   const clearSelection = () => {
     if (selectedShape) {
       if (selectedShape.type !== "marker") {
@@ -111,13 +111,15 @@ const EditPolygonGoogleMap = (props) => {
   };
 
   const initialize = () => {
-    
     var map = new google.maps.Map(document.getElementById("editpolygonmap"), {
       zoom: 8,
-      center: new google.maps.LatLng(props.edit ? props.coordinates?.marker_latlng?.['lat'] : 52.25097, props.edit ? props.coordinates?.marker_latlng?.['lng'] : 20.97114),
+      center: new google.maps.LatLng(
+        props.edit ? props.coordinates?.marker_latlng?.["lat"] : 52.25097,
+        props.edit ? props.coordinates?.marker_latlng?.["lng"] : 20.97114
+      ),
       mapTypeId: google.maps.MapTypeId.ROADMAP,
       disableDefaultUI: true,
-      zoomControl: false
+      zoomControl: true,
     });
 
     // var autocomplete = new google.maps.places.Autocomplete(input);
@@ -128,22 +130,27 @@ const EditPolygonGoogleMap = (props) => {
     //     anchorPoint: new google.maps.Point(0, -29)
     // });
     var triangleCoords = [];
-      for (var i = 0; i < props.coordinates?.polygon_latlng.length; i++) {
-        triangleCoords.push(new google.maps.LatLng(props.coordinates?.polygon_latlng[i]));
-      }
-      var myPolygon = new google.maps.Polygon({
-        paths: triangleCoords,
-        draggable: props.editMode, // turn off if it gets annoying
-        editable: props.editMode,
-        strokeColor: '#1E90FF',
-        strokeOpacity: 0.8,
-        strokeWeight: 0,
-        fillColor: '#1E90FF',
-        fillOpacity: 0.45
-      });
-    
-      myPolygon.setMap(map);
-      // polyOptions.path = triangleCoords;
+    for (var i = 0; i < props.coordinates?.polygon_latlng?.length; i++) {
+      triangleCoords.push(
+        new google.maps.LatLng(
+          props.coordinates?.polygon_latlng[i]["lat"],
+          props.coordinates?.polygon_latlng[i]["lng"]
+        )
+      );
+    }
+    console.log("polygons ===> ", triangleCoords);
+    var myPolygon = new google.maps.Polygon({
+      paths: triangleCoords,
+      draggable: true, // turn off if it gets annoying
+      editable: true,
+      strokeColor: "#1E90FF",
+      strokeOpacity: 0.8,
+      strokeWeight: 0,
+      fillColor: "#1E90FF",
+      fillOpacity: 0.45,
+    });
+
+    myPolygon.setMap(map);
 
     var polyOptions = {
       strokeWeight: 0,
@@ -271,7 +278,7 @@ const EditPolygonGoogleMap = (props) => {
           anchor: new google.maps.Point(17, 34),
           scaledSize: new google.maps.Size(25, 25),
         };
-        
+
         // Create a marker for each place.
         markers.push(
           new google.maps.Marker({
@@ -288,7 +295,6 @@ const EditPolygonGoogleMap = (props) => {
         } else {
           bounds.extend(place.geometry.location);
         }
-        
       });
       map.fitBounds(bounds);
       props.onClick(places[0].geometry.location);
