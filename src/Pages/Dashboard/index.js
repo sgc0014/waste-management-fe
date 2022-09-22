@@ -33,6 +33,7 @@ import rightArrow from "../../assets/images/right-arrow.svg"
 import statusChart from "../../assets/images/status-chart.svg"
 import workingHoursChart from "../../assets/images/Working-hours-chart.svg"
 import chartIcon from "../../assets/images/chart-icon.svg"
+import settingIcon from "../../assets/images/settings.svg"
 
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
@@ -602,8 +603,35 @@ function Dashboard(props) {
                     </div>
                     <div className="right-sidebar">
                         <div className="sidebar-top">
-                            <img src={chartIcon}/>
+                            <img src={chartIcon} />
                             <h6>Select Dashboards</h6>
+                        </div>
+                        <div className="dashboard-type">
+                            <div className="dashboard-type-radio">
+                                <Form.Check type="radio" name="dashboardType" label="General Dashboard" id="generalDashboard" aria-label="radio1" />
+
+                                <img src={moreView} alt="" />
+                            </div>
+                            <div className="dashboard-type-radio">
+                                <Form.Check type="radio" name="dashboardType" label="Dashboard 1" id="dashboardOne" aria-label="radio1" />
+                                <img src={moreView} alt="" />
+                            </div>
+                            <div className="dashboard-type-radio">
+                                <Form.Check type="radio" name="dashboardType" label="Dashboard 1" id="dashboardTwo" aria-label="radio1" />
+                                <img src={moreView} alt="" />
+                            </div>
+                            <div className="manage-dashboards">
+                                <a href="#">
+                                    <img src={settingIcon} alt="" />
+                                    <p>Manage Dashboards</p>
+                                </a>
+                            </div>
+                            <div className="add-dashboards">
+                                <button className="btn-outline-green">+ New Dashboard</button>
+                            </div>
+                            <div className="update-box">
+                                <button className="btn btn-blue">Update</button>
+                            </div>
                         </div>
                     </div>
                     <Row className="mt-3">

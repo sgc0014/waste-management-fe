@@ -128,7 +128,9 @@
     border-radius: 6.175px;
     padding: 8px 15px;
 }
-
+button.map-filter-btn:focus img, button.widgets-btn:focus img{
+    filter: inherit;
+}
 .widgets-btn {
     background-color: #F5F8FA;
     border-radius: 6.175px;
@@ -587,4 +589,78 @@ span.search-items.rangeDate {
     background: #FFFFFF;
     border-radius: 0px;
     padding: 34px 18px;
+    z-index: 1;
+}
+.sidebar-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sidebar-top h6 {
+    margin: 0;
+}
+.dashboard-type {
+    margin-top: 62px;
+}
+.dashboard-type-radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.dashboard-type-radio img {
+    transform: rotate(90deg);
+}
+.dashboard-type-radio .form-check-input:checked[type=radio]{
+    background-image: inherit;
+}
+.dashboard-type-radio .form-check-input:checked{
+    background-color: #009EF7;
+}
+.dashboard-type-radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.dashboard-type-radio label, .manage-dashboards a{
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+    color: #7E8299;
+}
+.manage-dashboards a {
+    display: flex;
+    text-decoration: none;
+ 
+}
+
+.manage-dashboards a p {
+    margin: 0;
+    padding-left: 11px;
+}
+.add-dashboards {
+    text-align: center;
+    margin-top: 37px;
+}
+button.btn-outline-green {
+    border: 1px solid #41C76D;
+    border-radius: 6.175px;
+    padding: 11px 8px;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #41C76D;
+    background-color: transparent;
+}
+
+.update-box {
+    text-align: center;
+    position: absolute;
+    bottom: 20%;
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin: 0 auto;
 }
