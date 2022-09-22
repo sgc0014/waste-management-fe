@@ -17,10 +17,11 @@ var selectedShape;
 var colors = ["#1E90FF", "#FF1493", "#32CD32", "#FF8C00", "#4B0082"];
 var selectedColor;
 var colorButtons = {};
+var drawnPolygon = [];
 
 const PolygonGoogleMap = (props) => {
   const google = window.google;
-  
+
   const clearSelection = () => {
     if (selectedShape) {
       if (selectedShape.type !== "marker") {
@@ -42,7 +43,13 @@ const PolygonGoogleMap = (props) => {
 
   const deleteSelectedShape = () => {
     if (selectedShape) {
+      var selectedShapeCoords = selectedShape.latLngs.Rd[0].Rd;
+      var checkExist = drawnPolygon.indexOf(selectedShapeCoords);
+      if (checkExist != -1) {
+        var NewdrawnPolygon = drawnPolygon.splice(checkExist, 1);
+      }
       selectedShape.setMap(null);
+      props.onChange(drawnPolygon);
     }
   };
 
@@ -111,15 +118,14 @@ const PolygonGoogleMap = (props) => {
   };
 
   const initialize = () => {
-    
     var map = new google.maps.Map(document.getElementById("polygonmap"), {
       zoom: 8,
       center: new google.maps.LatLng(52.25097, 20.97114),
       mapTypeId: google.maps.MapTypeId.ROADMAP,
       disableDefaultUI: true,
-      zoomControl: false
+      zoomControl: false,
     });
-    
+
     var polyOptions = {
       strokeWeight: 0,
       fillOpacity: 0.45,
@@ -185,10 +191,10 @@ const PolygonGoogleMap = (props) => {
         }
 
         var coords = e.overlay.getPath().getArray();
-        props.onChange(coords);
+        drawnPolygon.push(coords);
+        props.onChange(drawnPolygon);
       }
     );
-
     // Clear the current selection when the drawing mode is changed, or when the
     // map is clicked.
     google.maps.event.addListener(
@@ -245,7 +251,7 @@ const PolygonGoogleMap = (props) => {
           anchor: new google.maps.Point(17, 34),
           scaledSize: new google.maps.Size(25, 25),
         };
-        
+
         // Create a marker for each place.
         markers.push(
           new google.maps.Marker({
@@ -262,7 +268,6 @@ const PolygonGoogleMap = (props) => {
         } else {
           bounds.extend(place.geometry.location);
         }
-        
       });
       map.fitBounds(bounds);
       props.onClick(places[0].geometry.location);

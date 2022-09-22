@@ -22,6 +22,7 @@ import Objects from "../Pages/Objects";
 import Users from "../Pages/Users";
 import UserDetails from "../Pages/Users/profile";
 import Roles from "../Pages/Roles";
+import Dashboard from "../Pages/Dashboard";
 
 export default function Routes() {
   return (
@@ -48,6 +49,7 @@ export default function Routes() {
         <Route path="/objects" component={Objects} />
         <Route path="/login" component={Login} />
         <Route path="/register" component={Register} />
+        <Route path="/dashboard" component={Dashboard} />
         <Route path="/" exact component={Login} />
       </Switch>
     </div>

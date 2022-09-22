@@ -7,6 +7,7 @@ import {
   GET_SINGLE_ZONE_DETAIL,
   UPDATE_SINGLE_ZONE_DETAIL,
   SUCCESS_DELETE_SELECTED_ZONE_TYPE,
+  SUCCESS_DELETE_SELECTED_ZONE_GROUP,
   GET_ALL_ZONE_GROUP_DETAIL,
 } from './types.js';
 
@@ -80,6 +81,19 @@ export const getDeleteZoneTypeResponse = (updateSingleZone) => {
   return { type: SUCCESS_DELETE_SELECTED_ZONE_TYPE, payload: updateSingleZone };
 };
 
+// delete all zone groups
+export const deleteSelectedZoneGroup = (id) => (dispatch) =>
+  axios
+    .delete(`zone/deleteSelectedZoneGroup/${id}/`)
+    .then((response) => dispatch(getDeleteZoneGroupResponse(response.status)));
+
+export const getDeleteZoneGroupResponse = (updateSingleZone) => {
+  return {
+    type: SUCCESS_DELETE_SELECTED_ZONE_GROUP,
+    payload: updateSingleZone,
+  };
+};
+
 // get zone gorup list
 export const getZoneGroupList = () => (dispatch) =>
   axios
@@ -96,6 +110,7 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: SUCCESS_DELETE_ZONE, payload: {} }),
     dispatch({ type: UPDATE_SINGLE_ZONE_DETAIL, payload: {} }),
     dispatch({ type: SUCCESS_DELETE_SELECTED_ZONE_TYPE, payload: {} }),
+    dispatch({ type: SUCCESS_DELETE_SELECTED_ZONE_GROUP, payload: {} }),
     dispatch({ type: GET_ALL_ZONE_GROUP_DETAIL, payload: {} }),
   ]);
 };

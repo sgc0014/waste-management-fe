@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from "react";
-import axios from "axios";
+import React, { useState, useMemo, useEffect } from 'react';
+import axios from 'axios';
 import {
   Col,
   Row,
@@ -11,42 +11,45 @@ import {
   Table,
   Pagination,
   Dropdown,
-} from "react-bootstrap";
+} from 'react-bootstrap';
 
-import { CustomizedButton } from "../../Components";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import Header from "../../Components/Header";
-import { BiSearch } from "react-icons/bi";
-import { HiFilter } from "react-icons/hi";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import addLocation from "../../assets/images/add_location.svg";
-import LocationClose from "../../assets/images/close.svg";
-import "../../Css/LocationTypeGroup.css";
-import { AddLocation, AddType, AddGroup } from "../../Components";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useDispatch, useSelector } from "react-redux";
+import { CustomizedButton } from '../../Components';
+import FloatingLabel from 'react-bootstrap/FloatingLabel';
+import Header from '../../Components/Header';
+import { BiSearch } from 'react-icons/bi';
+import { HiFilter } from 'react-icons/hi';
+import addIconColor from '../../assets/images/add-iconColor.svg';
+import addLocation from '../../assets/images/add_location.svg';
+import LocationClose from '../../assets/images/close.svg';
+import '../../Css/LocationTypeGroup.css';
+import { AddLocation, AddType, AddGroup } from '../../Components';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   getZoneGroupList,
   getZoneList,
-} from "../../Redux/Action/zoneAction.js";
-import CustomPagination from "../../CustomPagination";
-import { Multiselect } from "multiselect-react-dropdown";
+  setInitialVal,
+  deleteSelectedZoneGroup,
+} from '../../Redux/Action/zoneAction.js';
+import CustomPagination from '../../CustomPagination';
+import { Multiselect } from 'multiselect-react-dropdown';
 let PageSize = 10;
 function ZoneGroup(props) {
-  var Token = "";
+  var Token = '';
   // All Urls
   const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocationGroup/`;
   const alllocationTypeGroupUrl = `http://132.145.149.69:8000/api/location/allLocationGroups/`;
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const dispatch = useDispatch();
-  const [zoneGroupName, setZoneGroupName] = React.useState("");
+  const [zoneGroupName, setZoneGroupName] = React.useState('');
   const [zoneGorups, setZoneGroups] = useState([]);
-  const { allZoneGroups, allZone } = useSelector((state) => state.zoneReducer);
+  const { allZoneGroups, allZone, SuccessDeleteSelectedZoneGroup } =
+    useSelector((state) => state.zoneReducer);
   const data = [
-    { Country: "India", id: 1 },
-    { Country: "America", id: 2 },
-    { Country: "France", id: 3 },
+    { Country: 'India', id: 1 },
+    { Country: 'America', id: 2 },
+    { Country: 'France', id: 3 },
   ];
   const [options] = useState(data);
   const [currentPage, setCurrentPage] = useState(1);
@@ -56,30 +59,30 @@ function ZoneGroup(props) {
   const [showEditModal, setshowEditModal] = useState(false);
   const [showViewModal, setshowViewModal] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
-  const [getAccessToken, setAccessToken] = useState("");
+  const [getAccessToken, setAccessToken] = useState('');
   const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
   const [LocationTypeGroupData, setLocationTypeGroupData] = useState([]);
-  const [locationTypeGroupName, setLocationTypeGroupName] = useState("");
-  const [zoneGroupDescription, setZoneGroupDescription] = useState("");
+  const [locationTypeGroupName, setLocationTypeGroupName] = useState('');
+  const [zoneGroupDescription, setZoneGroupDescription] = useState('');
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] =
-    useState("");
-  const [locationTypeGroupEditId, setLocationTypeGroupEditId] = useState("");
+    useState('');
+  const [locationTypeGroupEditId, setLocationTypeGroupEditId] = useState('');
   const [locationTypeGroupEditName, setLocationTypeGroupEditName] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditDesc, setLocationTypeGroupEditDesc] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditLocation, setLocationTypeGroupEditLocation] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditNameM, setLocationTypeGroupEditNameM] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditDescM, setLocationTypeGroupEditDescM] =
-    useState("");
+    useState('');
   const [locationTypeGroupEditLocationM, setLocationTypeGroupEditLocationM] =
-    useState("");
+    useState('');
   const [showLocationModal, setshowLocationModal] = useState(false);
   const [showAddTypeModal, setshowAddTypeModal] = useState(false);
   const [locationTypeGroupDeleteId, setLocationTypeGroupDeleteId] =
-    useState("");
+    useState('');
   const [CheckboxList, setCheckboxList] = useState([]);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
@@ -104,7 +107,7 @@ function ZoneGroup(props) {
 
   let config = {
     headers: {
-      Accept: "application/json",
+      Accept: 'application/json',
       Authorization: `Bearer ${getAccessToken}`,
     },
   };
@@ -113,8 +116,8 @@ function ZoneGroup(props) {
   useEffect(() => {
     axios
       .post(baseURL, {
-        email: "admin@gmail.com",
-        password: "admin@123",
+        email: 'admin@gmail.com',
+        password: 'admin@123',
       })
       .then((response) => {
         Token = response.data.token.access;
@@ -122,13 +125,13 @@ function ZoneGroup(props) {
         axios
           .get(`${alllocationTypeGroupUrl}`, {
             headers: {
-              Accept: "application/json",
+              Accept: 'application/json',
               Authorization: `Bearer ${Token}`,
             },
           })
           .then((response) => {
             setLocationTypeGroupData([...response.data.results]);
-            console.log("All Location", response.data);
+            console.log('All Location', response.data);
           });
         // getLocation();
       });
@@ -156,10 +159,10 @@ function ZoneGroup(props) {
 
   // Start Location Type Group  Edit
   function handleLocationTypeGroupEdit(type, editId) {
-    if (type == "edit") {
+    if (type == 'edit') {
       setshowEditModal(true);
     }
-    if (type == "view") {
+    if (type == 'view') {
       setshowViewModal(true);
     }
 
@@ -170,7 +173,7 @@ function ZoneGroup(props) {
         `http://132.145.149.69:8000/api/location/accessSingleLocationGroup/${editId}/`,
         {
           headers: {
-            Accept: "application/json",
+            Accept: 'application/json',
             Authorization: `Bearer ${getAccessToken}`,
           },
         }
@@ -201,7 +204,7 @@ function ZoneGroup(props) {
         },
         {
           headers: {
-            Accept: "application/json",
+            Accept: 'application/json',
             Authorization: `Bearer ${getAccessToken}`,
           },
         }
@@ -209,11 +212,11 @@ function ZoneGroup(props) {
       .then((response) => {
         setLocationTypeGroup(response.data);
 
-        toast.success("Location Group Updated Sucessfully.");
+        toast.success('Location Group Updated Sucessfully.');
         handleEditModalClose();
       })
       .catch((error) => {
-        toast.error("Please Enter Correct Value.");
+        toast.error('Please Enter Correct Value.');
       });
   }
   // End Edit Location Type Group function
@@ -227,13 +230,13 @@ function ZoneGroup(props) {
   //End Location Type Delete
 
   function deleteLocationTypeGroup() {
-    console.log("Delete Button Activated : ");
+    console.log('Delete Button Activated : ');
     axios
       .delete(
         `http://132.145.149.69:8000/api/location/accessSingleLocationGroup/${locationTypeGroupDeleteId}`,
         {
           headers: {
-            Accept: "application/json",
+            Accept: 'application/json',
             Authorization: `Bearer ${getAccessToken}`,
           },
         }
@@ -241,7 +244,7 @@ function ZoneGroup(props) {
       .then((response) => {
         setLocationTypeGroup(response.data);
 
-        toast.error("Location Type Deleted");
+        toast.error('Location Type Deleted');
 
         handleDeleteModalClose();
       });
@@ -289,13 +292,25 @@ function ZoneGroup(props) {
       }
     }
   }, [CheckboxList]);
-  /* end checkbox */
 
+  /* end checkbox */
+  /* start checkbox functionality */
   const handleMultipleZoneGroupDelete = () => {
-    const Ids = SelectedLocation.join(",");
-    // dispatch(deleteSelectedLocations(Ids));
+    const Ids = SelectedLocation.join(',');
+
+    dispatch(deleteSelectedZoneGroup(Ids));
   };
 
+  useEffect(() => {
+    if (SuccessDeleteSelectedZoneGroup === 204) {
+      dispatch(getZoneGroupList());
+      handleMultipleDeleteModalClose();
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      toast.success('Zone Group Deleted Successfully');
+    }
+  }, [SuccessDeleteSelectedZoneGroup]);
+  /* end checkbox functionality */
   // ---------------
 
   // ---------------
@@ -338,13 +353,13 @@ function ZoneGroup(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
+                            Description <span className="require-star">*</span>{' '}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
-                              style={{ height: "100px" }}
+                              style={{ height: '100px' }}
                               value={zoneGroupDescription}
                               onChange={(e) =>
                                 setZoneGroupDescription(e.target.value)
@@ -496,13 +511,13 @@ function ZoneGroup(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
+                            Description <span className="require-star">*</span>{' '}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
-                              style={{ height: "100px" }}
+                              style={{ height: '100px' }}
                               //   onChange={(e) =>
                               //     setLocationTypeGroupDescription(e.target.value)
                               //   }
@@ -723,7 +738,7 @@ function ZoneGroup(props) {
                     <thead>
                       <tr>
                         <th>
-                          {" "}
+                          {' '}
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
@@ -765,7 +780,7 @@ function ZoneGroup(props) {
                                     ))}
                                   </span>
                                 ) : (
-                                  ""
+                                  ''
                                 )}
 
                                 {/* <span className="table-badge">Zone 1</span> */}
@@ -784,7 +799,7 @@ function ZoneGroup(props) {
                                       href="#"
                                       onClick={() => {
                                         handleLocationTypeGroupEdit(
-                                          "view",
+                                          'view',
                                           data.id
                                         );
                                       }}
@@ -795,7 +810,7 @@ function ZoneGroup(props) {
                                       href="#"
                                       onClick={() => {
                                         handleLocationTypeGroupEdit(
-                                          "edit",
+                                          'edit',
                                           data.id
                                         );
                                       }}
@@ -839,7 +854,7 @@ function ZoneGroup(props) {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <a href="">Projaix</a>{" "}
+                    Created by <a href="">Projaix</a>{' '}
                   </p>
                 </div>
                 <div className="footer-right">

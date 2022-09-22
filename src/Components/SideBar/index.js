@@ -73,6 +73,7 @@ import Roles from "../../Pages/Roles";
 import ZoneGroups from "../../Pages/ZoneGroups";
 import UserDetails from "../../Pages/Users/profile";
 import VehicleGroups from "../../Pages/VehicleGroups";
+import Dashboard from "../../Pages/Dashboard";
 
 const SideBar = () => {
   const history = useHistory();
@@ -529,7 +530,7 @@ const SideBar = () => {
                 />
               </div>
             )}
-              {path === "/vehicleGroups" && (
+            {path === "/vehicleGroups" && (
               <div className="dashboard-details-wrp">
                 <VehicleGroups
                   show={show}
@@ -563,7 +564,15 @@ const SideBar = () => {
                 handleShow={handleShow}
               />
             )}
-
+            {path === "/dashboard" && (
+              <div className="dashboard-details-wrp">
+                <Dashboard
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              </div>
+            )}
             {/* { {path === "/register" && (
               <Register
                 show={show}

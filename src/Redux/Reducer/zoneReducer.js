@@ -7,6 +7,7 @@ import {
   GET_SINGLE_ZONE_DETAIL,
   UPDATE_SINGLE_ZONE_DETAIL,
   SUCCESS_DELETE_SELECTED_ZONE_TYPE,
+  SUCCESS_DELETE_SELECTED_ZONE_GROUP,
 } from '../Action/types.js';
 
 const initialState = {
@@ -18,6 +19,7 @@ const initialState = {
   singleZone: {},
   SuccessUpdateZone: {},
   SuccessDeleteSelectedZoneType: {},
+  SuccessDeleteSelectedZoneGroup: {},
 };
 
 const zoneReducer = (state = initialState, action) => {
@@ -70,6 +72,13 @@ const zoneReducer = (state = initialState, action) => {
         SuccessDeleteSelectedZoneType: action.payload,
       };
       break;
+    case SUCCESS_DELETE_SELECTED_ZONE_GROUP:
+      return {
+        ...state,
+        SuccessDeleteSelectedZoneGroup: action.payload,
+      };
+      break;
+
     default:
       return state;
   }

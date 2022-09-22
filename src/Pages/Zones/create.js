@@ -95,6 +95,8 @@ const AddZone = (props) => {
   const [feature, setFeature] = useState([]);
   const [showValidationText, setShowValidationText] = useState(false);
   const [PolygonFeature, setPolygonFeature] = useState([]);
+  const [EditFeature, setEditFeature] = useState([]);
+  const [EditPolygonFeature, setEditPolygonFeature] = useState([]);
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
@@ -275,7 +277,16 @@ const AddZone = (props) => {
   };
 
   const handlePolygonCoordinates = (val) => {
+    console.log("check that polygon coords ==> ", val);
     setPolygonFeature(val);
+  };
+
+  const handleEditMapCoordinates = (val) => {
+    setEditFeature(val);
+  };
+
+  const handleEditPolygonCoordinates = (val) => {
+    setEditPolygonFeature(val);
   };
 
   const createZoneTypes = () => {
@@ -283,7 +294,6 @@ const AddZone = (props) => {
       polygon_latlng: PolygonFeature,
       marker_latlng: feature,
     };
-
     const usersData = {
       polygons: cordinates_data,
       name: zoneTypesName,
@@ -320,8 +330,8 @@ const AddZone = (props) => {
       setEditZoneName(singleZone.name);
       setEditZoneType(singleZone?.type?.id);
       setEditZonePolygons(singleZone?.polygons);
-      setPolygonFeature(singleZone?.polygons?.polygon_latlng);
-      setFeature(singleZone?.polygons?.marker_latlng);
+      setEditPolygonFeature(singleZone?.polygons?.polygon_latlng);
+      setEditFeature(singleZone?.polygons?.marker_latlng);
     }
   }, [singleZone]);
 
@@ -342,8 +352,8 @@ const AddZone = (props) => {
       toast.error("Please select any zone type");
     }
     let cordinates_data = {
-      polygon_latlng: PolygonFeature,
-      marker_latlng: feature,
+      polygon_latlng: EditPolygonFeature,
+      marker_latlng: EditFeature,
     };
     const usersData = {
       polygons: cordinates_data,
@@ -360,6 +370,7 @@ const AddZone = (props) => {
       saveModelHandleClose();
       dispatch(getZoneList());
       dispatch(setInitialVal());
+      setMapEditMode(false);
       toast.success("Zone updated successfully.");
     }
   }, [SuccessUpdateZone]);
@@ -507,7 +518,7 @@ const AddZone = (props) => {
                               onClick={(e) => {
                                 document
                                   .querySelector(
-                                    ".gmnoprint div:last-child button"
+                                    ".new-zone-map .gmnoprint div:last-child button"
                                   )
                                   .click();
                               }}
@@ -519,7 +530,9 @@ const AddZone = (props) => {
                               className="btn-dark"
                               onClick={(e) => {
                                 document
-                                  .querySelector(".delete-polygon")
+                                  .querySelector(
+                                    ".new-zone-map .delete-polygon"
+                                  )
                                   .click();
                               }}
                             >
@@ -805,8 +818,8 @@ const AddZone = (props) => {
                   /> */}
                   {/* <img src={zoneMap} className="img-fluid map-image" alt="" /> */}
                   <EditPolygonGoogleMap
-                    onClick={handleMapCoordinates}
-                    onChange={handlePolygonCoordinates}
+                    onClick={handleEditMapCoordinates}
+                    onChange={handleEditPolygonCoordinates}
                     editMode={MapEditMode}
                     coordinates={EditZonePolygons}
                     edit
