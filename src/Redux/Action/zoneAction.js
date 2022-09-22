@@ -1,4 +1,4 @@
-import axios from '../../axiosConfig.js';
+import axios from "../../axiosConfig.js";
 import {
   GET_ALL_ZONE_TYPE_DETAIL,
   GET_ALL_ZONE_DETAIL,
@@ -9,12 +9,14 @@ import {
   SUCCESS_DELETE_SELECTED_ZONE_TYPE,
   SUCCESS_DELETE_SELECTED_ZONE_GROUP,
   GET_ALL_ZONE_GROUP_DETAIL,
-} from './types.js';
+  SUCCESS_ADD_ZONE_GROUP,
+  GET_SINGLE_ZONE_GROUP_DETAIL,
+} from "./types.js";
 
 // Get zone types
 export const getZoneTypesList = () => (dispatch) =>
   axios
-    .get('/zone/allZoneTypes/')
+    .get("/zone/allZoneTypes/")
     .then((response) => dispatch(getAllZoneTypes(response.data)));
 
 export const getAllZoneTypes = (allZoneTypes) => {
@@ -24,7 +26,7 @@ export const getAllZoneTypes = (allZoneTypes) => {
 // Get zones
 export const getZoneList = () => (dispatch) =>
   axios
-    .get('/zone/allZones/')
+    .get("/zone/allZones/")
     .then((response) => dispatch(getAllZones(response.data)));
 
 export const getAllZones = (allZones) => {
@@ -34,7 +36,7 @@ export const getAllZones = (allZones) => {
 // save zone
 export const saveZone = (data) => (dispatch) =>
   axios
-    .post('/zone/addZone/', data)
+    .post("/zone/addZone/", data)
     .then((response) => dispatch(getZoneCreatedSuccess(response.status)));
 
 export const getZoneCreatedSuccess = (AddedZone) => {
@@ -44,7 +46,7 @@ export const getZoneCreatedSuccess = (AddedZone) => {
 // delete zone
 export const deleteZone = (id) => (dispatch) =>
   axios
-    .delete('/zone/accessSingleZones/' + id)
+    .delete("/zone/accessSingleZones/" + id)
     .then((response) => dispatch(getZonedeletedSuccess(response.status)));
 
 export const getZonedeletedSuccess = (AddedZone) => {
@@ -97,11 +99,31 @@ export const getDeleteZoneGroupResponse = (updateSingleZone) => {
 // get zone gorup list
 export const getZoneGroupList = () => (dispatch) =>
   axios
-    .get('/zone/allZoneGroups/')
+    .get("/zone/allZoneGroups/")
     .then((response) => dispatch(getAllZoneGroups(response.data)));
 
 export const getAllZoneGroups = (allZoneGroups) => {
   return { type: GET_ALL_ZONE_GROUP_DETAIL, payload: allZoneGroups };
+};
+
+// save zone group
+export const saveZoneGroup = (data) => (dispatch) =>
+  axios
+    .post("/zone/addZoneGroup/", data)
+    .then((response) => dispatch(getZoneGroupCreatedSuccess(response.status)));
+
+export const getZoneGroupCreatedSuccess = (AddedZoneGroup) => {
+  return { type: SUCCESS_ADD_ZONE_GROUP, payload: AddedZoneGroup };
+};
+
+// get zone gorup list
+export const getSingleZoneGroup = (id) => (dispatch) =>
+  axios
+    .get(`/zone/accessSingleZoneGroups/${id}/`)
+    .then((response) => dispatch(getSingleZoneGroupReponse(response.data)));
+
+export const getSingleZoneGroupReponse = (SingleZoneGroups) => {
+  return { type: GET_SINGLE_ZONE_GROUP_DETAIL, payload: SingleZoneGroups };
 };
 
 export const setInitialVal = () => (dispatch) => {
@@ -112,5 +134,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: SUCCESS_DELETE_SELECTED_ZONE_TYPE, payload: {} }),
     dispatch({ type: SUCCESS_DELETE_SELECTED_ZONE_GROUP, payload: {} }),
     dispatch({ type: GET_ALL_ZONE_GROUP_DETAIL, payload: {} }),
+    dispatch({ type: SUCCESS_ADD_ZONE_GROUP, payload: {} }),
   ]);
 };

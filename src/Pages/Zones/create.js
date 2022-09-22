@@ -277,7 +277,6 @@ const AddZone = (props) => {
   };
 
   const handlePolygonCoordinates = (val) => {
-    console.log("check that polygon coords ==> ", val);
     setPolygonFeature(val);
   };
 
