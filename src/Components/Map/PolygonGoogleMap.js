@@ -17,6 +17,7 @@ var selectedShape;
 var colors = ["#1E90FF", "#FF1493", "#32CD32", "#FF8C00", "#4B0082"];
 var selectedColor;
 var colorButtons = {};
+var drawnPolygon = [];
 
 const PolygonGoogleMap = (props) => {
   const google = window.google;
@@ -42,7 +43,13 @@ const PolygonGoogleMap = (props) => {
 
   const deleteSelectedShape = () => {
     if (selectedShape) {
+      var selectedShapeCoords = selectedShape.latLngs.Rd[0].Rd;
+      var checkExist = drawnPolygon.indexOf(selectedShapeCoords);
+      if (checkExist != -1) {
+        var NewdrawnPolygon = drawnPolygon.splice(checkExist, 1);
+      }
       selectedShape.setMap(null);
+      props.onChange(drawnPolygon);
     }
   };
 
@@ -184,10 +191,10 @@ const PolygonGoogleMap = (props) => {
         }
 
         var coords = e.overlay.getPath().getArray();
-        props.onChange(coords);
+        drawnPolygon.push(coords);
+        props.onChange(drawnPolygon);
       }
     );
-
     // Clear the current selection when the drawing mode is changed, or when the
     // map is clicked.
     google.maps.event.addListener(

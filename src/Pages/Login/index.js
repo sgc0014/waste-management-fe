@@ -91,7 +91,7 @@ function Login() {
                   type="submit"
                   className="btn btn-fill btn-login"
                   variant=""
-                  onClick={() => history.push("/location")}
+                  onClick={() => history.push("/dashboard")}
                 >
                   Login
                 </Button>

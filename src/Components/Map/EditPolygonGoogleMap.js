@@ -17,6 +17,7 @@ var selectedShape;
 var colors = ["#1E90FF", "#FF1493", "#32CD32", "#FF8C00", "#4B0082"];
 var selectedColor;
 var colorButtons = {};
+var drawnPolygon = [];
 
 const EditPolygonGoogleMap = (props) => {
   const google = window.google;
@@ -42,7 +43,13 @@ const EditPolygonGoogleMap = (props) => {
 
   const deleteSelectedShape = () => {
     if (selectedShape) {
+      var selectedShapeCoords = selectedShape.latLngs.Rd[0].Rd;
+      var checkExist = drawnPolygon.indexOf(selectedShapeCoords);
+      if (checkExist != -1) {
+        var NewdrawnPolygon = drawnPolygon.splice(checkExist, 1);
+      }
       selectedShape.setMap(null);
+      props.onChange(drawnPolygon);
     }
   };
 
@@ -122,35 +129,42 @@ const EditPolygonGoogleMap = (props) => {
       zoomControl: true,
     });
 
-    // var autocomplete = new google.maps.places.Autocomplete(input);
-    // autocomplete.bindTo('bounds', map);
-
-    // var marker = new google.maps.Marker({
-    //     map: map,
-    //     anchorPoint: new google.maps.Point(0, -29)
-    // });
-    var triangleCoords = [];
-    for (var i = 0; i < props.coordinates?.polygon_latlng?.length; i++) {
-      triangleCoords.push(
-        new google.maps.LatLng(
-          props.coordinates?.polygon_latlng[i]["lat"],
-          props.coordinates?.polygon_latlng[i]["lng"]
-        )
-      );
-    }
-    console.log("polygons ===> ", triangleCoords);
-    var myPolygon = new google.maps.Polygon({
-      paths: triangleCoords,
-      draggable: true, // turn off if it gets annoying
-      editable: true,
-      strokeColor: "#1E90FF",
-      strokeOpacity: 0.8,
-      strokeWeight: 0,
-      fillColor: "#1E90FF",
-      fillOpacity: 0.45,
+    new google.maps.Marker({
+        position: props.coordinates?.marker_latlng,
+        map: map,
     });
 
-    myPolygon.setMap(map);
+    drawnPolygon = props.coordinates?.polygon_latlng;
+    var polygonsArray = [];
+    // var bounds = new google.maps.LatLngBounds();
+    // for (var i = 0; i < props.coordinates?.polygon_latlng?.length; i++) {
+    //   var triangleCoords = [];
+    //   for (var j = 0; j < props.coordinates?.polygon_latlng[i].length; j++) {
+    //     triangleCoords.push(
+    //       new google.maps.LatLng(
+    //         parseFloat(props.coordinates?.polygon_latlng[i][j]["lat"]),
+    //         parseFloat(props.coordinates?.polygon_latlng[i][j]["lng"])
+    //       )
+    //     );
+
+    //     bounds.extend(triangleCoords[triangleCoords.length - 1])
+    //   }
+      
+    //   polygonsArray.push(new google.maps.Polygon({
+    //     paths: triangleCoords,
+    //     draggable: props.editMode, // turn off if it gets annoying
+    //     editable: props.editMode,
+    //     strokeColor: "#1E90FF",
+    //     strokeOpacity: 0.8,
+    //     strokeWeight: 0,
+    //     fillColor: "#1E90FF",
+    //     fillOpacity: 0.45,
+    //   }));
+      
+    //   polygonsArray[polygonsArray.length - 1].setMap(map);
+    // }  
+    
+    // map.fitBounds(bounds);
 
     var polyOptions = {
       strokeWeight: 0,
@@ -161,6 +175,118 @@ const EditPolygonGoogleMap = (props) => {
 
     // Creates a drawing manager attached to the map that allows the user to draw
     // markers, lines, and shapes.
+    var existingPolygon = null;
+    if (typeof props.coordinates?.polygon_latlng !== 'undefined') {
+      if (!google.maps.Polygon.prototype.getBounds) {
+          google.maps.Polygon.prototype.getBounds = function() {
+              var bounds = new google.maps.LatLngBounds();
+              this.getPath().forEach(function(element, _) {
+                  bounds.extend(element);
+              });
+              return bounds;
+          };
+      }
+
+      /**
+       * used for tracking polygon bounds changes within the drawing manager
+       */
+      google.maps.Polygon.prototype.enableCoordinatesChangedEvent = function() {
+          var me = this,
+              isBeingDragged = false,
+              triggerCoordinatesChanged = function() {
+                  //broadcast normalized event
+                  google.maps.event.trigger(me, "coordinates_changed");
+              };
+
+          //if  the overlay is being dragged, set_at gets called repeatedly, so either we can debounce that or igore while dragging, ignoring is more efficient
+          google.maps.event.addListener(me, "dragstart", function() {
+              isBeingDragged = true;
+          });
+
+          //if the overlay is dragged
+          google.maps.event.addListener(me, "dragend", function() {
+              triggerCoordinatesChanged();
+              isBeingDragged = false;
+          });
+
+          //or vertices are added to any of the possible paths, or deleted
+          var paths = me.getPaths();
+          paths.forEach(function(path, i) {
+              google.maps.event.addListener(path, "insert_at", function() {
+                  triggerCoordinatesChanged();
+              });
+              google.maps.event.addListener(path, "set_at", function() {
+                  if (!isBeingDragged) {
+                      triggerCoordinatesChanged();
+                  }
+              });
+              google.maps.event.addListener(path, "remove_at", function() {
+                  triggerCoordinatesChanged();
+              });
+          });
+      };
+
+      function extractPolygonPoints(data) {
+          var MVCarray = data.getPath().getArray();
+          return MVCarray;
+          var to_return = MVCarray.map(function(point) {
+              return `(${point.lat()},${point.lng()})`;
+          });
+          // first and last must be same
+          return to_return.concat(to_return[0]).join(",");
+      }
+
+      // existingPolygon = new google.maps.Polygon({
+      //     paths: points,
+      //     editable: true,
+      //     draggable: false,
+      //     map: map,
+      //     ...polyOptions
+      // });
+      // map.fitBounds(existingPolygon.getBounds());
+
+      var bounds = new google.maps.LatLngBounds();
+      for (var i = 0; i < props.coordinates?.polygon_latlng?.length; i++) {
+        var triangleCoords = [];
+        for (var j = 0; j < props.coordinates?.polygon_latlng[i].length; j++) {
+          triangleCoords.push(
+            new google.maps.LatLng(
+              parseFloat(props.coordinates?.polygon_latlng[i][j]["lat"]),
+              parseFloat(props.coordinates?.polygon_latlng[i][j]["lng"])
+            )
+          );
+
+          bounds.extend(triangleCoords[triangleCoords.length - 1])
+        }
+        
+        polygonsArray.push(new google.maps.Polygon({
+          paths: triangleCoords,
+          draggable: props.editMode, // turn off if it gets annoying
+          editable: props.editMode,
+          strokeColor: "#1E90FF",
+          strokeOpacity: 0.8,
+          strokeWeight: 0,
+          fillColor: "#1E90FF",
+          fillOpacity: 0.45,
+        }));
+        
+        polygonsArray[polygonsArray.length - 1].setMap(map);
+      }  
+      
+      for (var k = 0; k < polygonsArray?.length; k++) {
+        console.log("check poly array ==> ", polygonsArray[k]);
+        polygonsArray[k].enableCoordinatesChangedEvent();
+        google.maps.event.addListener(polygonsArray[k], 'coordinates_changed', function() {
+          var coords = polygonsArray[k]['latLngs']['Rd'][0]['Rd'];
+          console.log('coordinates changed!', coords)
+          //  drawnPolygon.push(coords);
+          //  props.onChange(drawnPolygon);
+        });
+      }  
+      map.fitBounds(bounds);
+
+      // My guess is to use a conditional statement to check if the map has any coordinates saved?
+  } 
     drawingManager = new google.maps.drawing.DrawingManager({
       drawingMode: null,
       markerOptions: {
@@ -191,6 +317,7 @@ const EditPolygonGoogleMap = (props) => {
           // Add an event listener that selects the newly-drawn shape when the user
           // mouses down on it.
           google.maps.event.addListener(newShape, "click", function (e) {
+            console.log("chekc 0 ");
             if (e.vertex !== undefined) {
               if (newShape.type === google.maps.drawing.OverlayType.POLYGON) {
                 var path = newShape.getPaths().getAt(e.path);
@@ -218,7 +345,8 @@ const EditPolygonGoogleMap = (props) => {
         }
 
         var coords = e.overlay.getPath().getArray();
-        props.onChange(coords);
+        drawnPolygon.push(coords);
+        props.onChange(drawnPolygon);
       }
     );
 

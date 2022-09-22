@@ -277,6 +277,7 @@ const AddZone = (props) => {
   };
 
   const handlePolygonCoordinates = (val) => {
+    console.log("check that polygon coords ==> ", val);
     setPolygonFeature(val);
   };
 
@@ -293,14 +294,13 @@ const AddZone = (props) => {
       polygon_latlng: PolygonFeature,
       marker_latlng: feature,
     };
-    console.log("Check coordinates ==> ", cordinates_data);
-    // const usersData = {
-    //   polygons: cordinates_data,
-    //   name: zoneTypesName,
-    //   type: zoneType,
-    //   vehicles: SelectedVehicles,
-    // };
-    // dispatch(saveZone(usersData));
+    const usersData = {
+      polygons: cordinates_data,
+      name: zoneTypesName,
+      type: zoneType,
+      vehicles: SelectedVehicles,
+    };
+    dispatch(saveZone(usersData));
   };
 
   useEffect(() => {
@@ -370,6 +370,7 @@ const AddZone = (props) => {
       saveModelHandleClose();
       dispatch(getZoneList());
       dispatch(setInitialVal());
+      setMapEditMode(false);
       toast.success("Zone updated successfully.");
     }
   }, [SuccessUpdateZone]);
