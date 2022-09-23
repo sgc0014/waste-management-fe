@@ -1,5 +1,9 @@
 import axios from "../../axiosConfig.js";
-import { GET_ALL_CUSTOMERS } from "./types.js";
+import {
+  GET_ALL_CUSTOMERS,
+  GET_DELETE_CUSTOMER_RESPONSE,
+  GET_DELETE_SELECTED_CUSTOMER_RESPONSE,
+} from "./types.js";
 
 // Get all customers
 export const getAllCustomers = () => (dispatch) =>
@@ -9,4 +13,34 @@ export const getAllCustomers = () => (dispatch) =>
 
 export const getAllCustomersResponse = (allCustomers) => {
   return { type: GET_ALL_CUSTOMERS, payload: allCustomers };
+};
+
+// Delete single customer
+export const deleteSingleCustomer = (id) => (dispatch) =>
+  axios
+    .delete(`/user/operateSingleCustomer/${id}/`)
+    .then((response) => dispatch(getDeleteCustomerResponse(response.status)));
+
+export const getDeleteCustomerResponse = (SingleCustomer) => {
+  return { type: GET_DELETE_CUSTOMER_RESPONSE, payload: SingleCustomer };
+};
+
+// Delete all customer
+export const deleteSelectedCustomers = (id) => (dispatch) =>
+  axios
+    .delete(`/user/operateSingleCustomer/${id}/`)
+    .then((response) => dispatch(getDeletedCustomerResponse(response.status)));
+
+export const getDeletedCustomerResponse = (SingleCustomer) => {
+  return {
+    type: GET_DELETE_SELECTED_CUSTOMER_RESPONSE,
+    payload: SingleCustomer,
+  };
+};
+
+export const setInitialVal = () => (dispatch) => {
+  return Promise.all([
+    dispatch({ type: GET_DELETE_CUSTOMER_RESPONSE, payload: {} }),
+    dispatch({ type: GET_DELETE_SELECTED_CUSTOMER_RESPONSE, payload: {} }),
+  ]);
 };

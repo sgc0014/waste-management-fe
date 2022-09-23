@@ -95,21 +95,28 @@ const SideBar = () => {
       <Container fluid className="p-0">
         <div className="dashboard">
           <div className="dashboard-data">
-
             <div>
-
-              <Button variant="primary" id="sidebar-resp-btn" className="d-lg-none" onClick={sidebarHandleShow} style={{display:"none"}}>
-              Launch
-            </Button>
-
+              <Button
+                variant="primary"
+                id="sidebar-resp-btn"
+                className="d-lg-none"
+                onClick={sidebarHandleShow}
+                style={{ display: "none" }}
+              >
+                Launch
+              </Button>
             </div>
-            <Offcanvas show={sidebarShow} onHide={sidebarHandleClose} responsive="lg" className="dashboard-sidebar-left">
-               
-              <Offcanvas.Body >
+            <Offcanvas
+              show={sidebarShow}
+              onHide={sidebarHandleClose}
+              responsive="lg"
+              className="dashboard-sidebar-left"
+            >
+              <Offcanvas.Body>
                 <div className="left-side-menu">
-                  <div className="sidebar" >
+                  <div className="sidebar">
                     <Navbar bg="" variant=" " className="sidebar-nav">
-                      <Navbar.Brand href="/" className="logoImage">
+                      <Navbar.Brand href="/dashboard" className="logoImage">
                         <img src={logoImage} alt="" />
                       </Navbar.Brand>
                       <Nav className="">
@@ -134,11 +141,11 @@ const SideBar = () => {
                   </div>
 
                   {path !== "/contracts" &&
-                    path !== "/" &&
-                    path !== "/register" &&
-                    path !== "/users" &&
-                    path !== "/roles" &&
-                    path.indexOf("userdetail") === -1 ? (
+                  path !== "/" &&
+                  path !== "/register" &&
+                  path !== "/users" &&
+                  path !== "/roles" &&
+                  path.indexOf("userdetail") === -1 ? (
                     <div className="sidebar-view">
                       <div className="sidebar-view-page-title">
                         <h6>Configuration</h6>
@@ -164,13 +171,17 @@ const SideBar = () => {
                                 <Nav className="">
                                   <Nav.Link
                                     onClick={() => history.push("/location")}
-                                    className={path === "/location" ? "active" : ""}
+                                    className={
+                                      path === "/location" ? "active" : ""
+                                    }
                                   >
                                     Location
                                   </Nav.Link>
 
                                   <Nav.Link
-                                    onClick={() => history.push("/locationtypes")}
+                                    onClick={() =>
+                                      history.push("/locationtypes")
+                                    }
                                     className={
                                       path === "/locationtypes" ? "active" : ""
                                     }
@@ -183,7 +194,9 @@ const SideBar = () => {
                                       history.push("/locationtypegroup")
                                     }
                                     className={
-                                      path === "/locationtypegroup" ? "active" : ""
+                                      path === "/locationtypegroup"
+                                        ? "active"
+                                        : ""
                                     }
                                   >
                                     Location Groups
@@ -191,7 +204,9 @@ const SideBar = () => {
 
                                   <Nav.Link
                                     onClick={() => history.push("/zones")}
-                                    className={path === "/zones" ? "active" : ""}
+                                    className={
+                                      path === "/zones" ? "active" : ""
+                                    }
                                   >
                                     Zones{" "}
                                   </Nav.Link>
@@ -234,7 +249,9 @@ const SideBar = () => {
                                 </Nav>
                                 <Nav className="">
                                   <Nav.Link
-                                    onClick={() => history.push("/customertypes")}
+                                    onClick={() =>
+                                      history.push("/customertypes")
+                                    }
                                     className={
                                       path === "/customertypes" ? "active" : ""
                                     }
@@ -257,7 +274,9 @@ const SideBar = () => {
                                     Vehicles
                                   </Nav.Link>
                                   <Nav.Link
-                                    onClick={() => history.push("/vehicleGroups")}
+                                    onClick={() =>
+                                      history.push("/vehicleGroups")
+                                    }
                                   >
                                     Vehicle Groups
                                   </Nav.Link>
@@ -283,18 +302,9 @@ const SideBar = () => {
                               </Accordion.Header>
                               <Accordion.Body>
                                 <Nav className="">
-                                  <Nav.Link
-                                  >
-                                    Assets
-                                  </Nav.Link>
-                                  <Nav.Link
-                                  >
-                                    Assets Types
-                                  </Nav.Link>
-                                  <Nav.Link
-                                  >
-                                    Asset Properties
-                                  </Nav.Link>
+                                  <Nav.Link>Assets</Nav.Link>
+                                  <Nav.Link>Assets Types</Nav.Link>
+                                  <Nav.Link>Asset Properties</Nav.Link>
                                 </Nav>
                               </Accordion.Body>
                             </Accordion.Item>
@@ -360,7 +370,9 @@ const SideBar = () => {
                                   <Nav className="">
                                     <Nav.Link
                                       onClick={() => history.push("/users")}
-                                      className={path === "/users" ? "active" : ""}
+                                      className={
+                                        path === "/users" ? "active" : ""
+                                      }
                                     >
                                       User List
                                     </Nav.Link>
@@ -368,7 +380,9 @@ const SideBar = () => {
                                   <Nav className="">
                                     <Nav.Link
                                       onClick={() => history.push("/roles")}
-                                      className={path === "/roles" ? "active" : ""}
+                                      className={
+                                        path === "/roles" ? "active" : ""
+                                      }
                                     >
                                       Roles List
                                     </Nav.Link>
@@ -414,7 +428,6 @@ const SideBar = () => {
                 </div>
               </Offcanvas.Body>
             </Offcanvas>
-
 
             {path === "/location" && (
               <div className="dashboard-details-wrp">
