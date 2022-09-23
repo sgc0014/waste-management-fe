@@ -34,7 +34,9 @@ import {
   setInitialVal,
   deleteSelectedZoneGroup,
   saveZoneGroup,
+  updateZoneGroup,
   getSingleZoneGroup,
+  deleteSingleZoneGroup
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
 import { Multiselect } from "multiselect-react-dropdown";
@@ -51,7 +53,9 @@ function ZoneGroup(props) {
     allZone,
     SuccessDeleteSelectedZoneGroup,
     SuccessAddZoneGroup,
+    SuccessUpdateZoneGroup,
     SingleZoneGroup,
+    SuccessDeleteZoneGroup
   } = useSelector((state) => state.zoneReducer);
   const data = [
     { Country: "India", id: 1 },
@@ -103,6 +107,7 @@ function ZoneGroup(props) {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [addZoneShow, addZonesetShow] = useState(false);
   const [ZoneGroupBtnType, setZoneGroupBtnType] = useState("");
+  const [ActionType, setActionType] = useState("");
 
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => addZonesetShow(true);
@@ -173,14 +178,8 @@ function ZoneGroup(props) {
 
   // Start zone Group  Edit
   const handleZoneGroupEdit = (type, editId) => {
-    if (type == "edit") {
-      setshowEditModal(true);
-    }
-    if (type == "view") {
-      setshowViewModal(true);
-    }
-
-    // setLocationTypeGroupDeleteId(editId);
+    setActionType(type);
+    setshowViewModal(true);
     setLocationTypeGroupEditId(editId);
     dispatch(getSingleZoneGroup(editId));
   };
@@ -196,62 +195,59 @@ function ZoneGroup(props) {
 
   // Start Edit Location Group function
 
-  function editLocationTypeGroup() {
-    axios
-      .put(
-        `http://132.145.149.69:8000/api/location/accessSingleLocationGroup/${locationTypeGroupEditId}/`,
-        {
-          name: locationTypeGroupEditNameM,
-          description: locationTypeGroupEditDescM,
-          location: [locationTypeGroupEditLocationM],
-        },
-        {
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${getAccessToken}`,
-          },
-        }
-      )
-      .then((response) => {
-        setLocationTypeGroup(response.data);
-
-        toast.success("Location Group Updated Sucessfully.");
-        handleEditModalClose();
-      })
-      .catch((error) => {
-        toast.error("Please Enter Correct Value.");
-      });
+  const handleUpdateZoneGroup = () => {
+    if (EditZoneGroupName === "") {
+      toast.error("Please add zone group name");
+    }
+    if (EditZoneGroupDesc === "") {
+      toast.error("Please add description");
+    } 
+    let tempZoneGroup = [];
+    EditZoneGroupedList?.map((data) => tempZoneGroup.push(data.id));
+    const insertData = {
+      name: EditZoneGroupName,
+      description: EditZoneGroupDesc,
+      zones: tempZoneGroup,
+    };
+    console.log("insertData ==> ",insertData);
+    dispatch(updateZoneGroup(insertData, locationTypeGroupEditId));
   }
+
+  useEffect(() => {
+    if(SuccessUpdateZoneGroup==200)
+    {
+      dispatch(getZoneGroupList());
+      handleViewModalClose();
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      toast.success("Zone group updated successfully");
+    }
+  },[SuccessUpdateZoneGroup]);
   // End Edit Location Type Group function
 
   // Start Location Type Group  Delete
   function handleLocationTypeGroupDelete(deleteId) {
     setshowDeleteModal(true);
-
     setLocationTypeGroupDeleteId(deleteId);
   }
   //End Location Type Delete
 
   function deleteLocationTypeGroup() {
     console.log("Delete Button Activated : ");
-    axios
-      .delete(
-        `http://132.145.149.69:8000/api/location/accessSingleLocationGroup/${locationTypeGroupDeleteId}`,
-        {
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${getAccessToken}`,
-          },
-        }
-      )
-      .then((response) => {
-        setLocationTypeGroup(response.data);
-
-        toast.error("Location Type Deleted");
-
-        handleDeleteModalClose();
-      });
+    dispatch(deleteSingleZoneGroup(locationTypeGroupDeleteId));
   }
+
+  useEffect(() => {
+      if(SuccessDeleteZoneGroup === 204)
+      {
+        dispatch(getZoneGroupList());
+        handleDeleteModalClose();
+        dispatch(setInitialVal());
+        clearAllCheckbox();
+        handleViewModalClose();
+        toast.success("Zone group Deleted");
+    }
+  },[SuccessDeleteZoneGroup]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -453,7 +449,7 @@ function ZoneGroup(props) {
                         >
                           <Form.Label>Grouped Zones</Form.Label>
                           <div className="grouped-locations-box">
-                            {locationTypeGroupLocation.length > 0 &&
+                            {locationTypeGroupLocation?.length > 0 &&
                               locationTypeGroupLocation.map((locadata) => (
                                 <div className="grouped-locations-list">
                                   <h3>{locadata.name}</h3>
@@ -516,7 +512,7 @@ function ZoneGroup(props) {
                 onHide={handleViewModalClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>View New Zone Group</Modal.Title>
+                  <Modal.Title>{ActionType == 'edit' ? "Edit" : "View"} New Zone Group</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
@@ -530,8 +526,9 @@ function ZoneGroup(props) {
                           <Form.Control
                             type="name"
                             placeholder="Name Here"
-                            value={locationTypeGroupName}
-                            readonly
+                            value={EditZoneGroupName}
+                            readOnly={ActionType == 'view'}
+                            onChange={(e) => setEditZoneGroupName(e.target.value)}
                           />
                         </Form.Group>
                       </Col>
@@ -546,79 +543,64 @@ function ZoneGroup(props) {
                               as="textarea"
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "100px" }}
-                              //   onChange={(e) =>
-                              //     setLocationTypeGroupDescription(e.target.value)
-                              //   }
+                              value={EditZoneGroupDesc}
+                              readOnly={ActionType == 'view'}
+                              onChange={(e) => setEditZoneGroupDesc(e.target.value)}
                             />
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
+                    {ActionType == 'edit' ?                
                       <Col lg={6}>
                         <Form.Group
                           className="mb-3 zone-type-created add-location-field"
                           controlId=""
                         >
                           <Form.Label>Add Zone(s)</Form.Label>
-                          <Form.Control
-                            type="text"
-                            placeholder="Search Location"
-                            onChange={(e) =>
-                              setLocationTypeGroupLocation(e.target.value)
+                          <Multiselect
+                            options={zoneGorups}
+                            displayValue="name"
+                            selectedValues={EditZoneGroupedList}
+                            onSelect={(data) =>
+                              setEditZoneGroupedList(data)
+                            }
+                            onRemove={(data) =>
+                              setEditZoneGroupedList(data)
                             }
                           />
-                          <a href="#" className="add-location-icon">
-                            <img src={addLocation} className alt="" />
-                          </a>
                         </Form.Group>
-                      </Col>
+                      </Col> : ''}
 
-                      <Col lg={6}>
+                      <Col lg={ActionType == 'edit' ? 6 : 12}>
                         <Form.Group
                           className="mb-3 zone-type-created"
                           controlId=""
                         >
-                          <Form.Label>Grouped Locations</Form.Label>
+                          <Form.Label>Grouped Zones</Form.Label>
                           <div className="grouped-locations-box">
-                            <div className="grouped-locations-list">
-                              <h3>Location 1</h3>
-                              <div className="grouped-address-cite">
-                                <p>Adress name</p>
-                                <span>Suburb City</span>
+                          {EditZoneGroupedList?.length > 0 &&
+                            EditZoneGroupedList.map((locadata) => (
+                              <div className="grouped-locations-list">
+                                <h3>{locadata.name}</h3>
+                                {/* <Tooltip title={locadata.address}>
+                                  <div className="grouped-address-cite">
+                                    <span>
+                                      {locadata.address.substr(0, 13)}
+                                    </span>
+                                  </div>
+                                </Tooltip> */}
+                                {ActionType == 'edit' ? 
+                                <a
+                                  href="#"
+                                  className="location-list-close-icon"
+                                  onClick={() =>
+                                    handleRemoveGroupedLocation(locadata.id)
+                                  }
+                                >
+                                  <img src={closeIcon} alt="remove" />
+                                </a> : ''}
                               </div>
-                              <a href="#" className="location-list-close-icon">
-                                <img src={LocationClose} alt="" />
-                              </a>
-                            </div>
-                            <div className="grouped-locations-list">
-                              <h3>Location 1</h3>
-                              <div className="grouped-address-cite">
-                                <p>Adress name</p>
-                                <span>Suburb City</span>
-                              </div>
-                              <a href="#" className="location-list-close-icon">
-                                <img src={LocationClose} alt="" />
-                              </a>
-                            </div>
-                            <div className="grouped-locations-list">
-                              <h3>Location 1</h3>
-                              <div className="grouped-address-cite">
-                                <p>Adress name</p>
-                                <span>Suburb City</span>
-                              </div>
-                              <a href="#" className="location-list-close-icon">
-                                <img src={LocationClose} alt="" />
-                              </a>
-                            </div>
-                            <div className="grouped-locations-list">
-                              <h3>Location 1</h3>
-                              <div className="grouped-address-cite">
-                                <p>Adress name</p>
-                                <span>Suburb City</span>
-                              </div>
-                              <a href="#" className="location-list-close-icon">
-                                <img src={LocationClose} alt="" />
-                              </a>
-                            </div>
+                          ))}
                           </div>
                         </Form.Group>
                       </Col>
@@ -630,7 +612,7 @@ function ZoneGroup(props) {
                     <Button
                       className="btn-null"
                       variant=""
-                      onClick={handleEditModalClose}
+                      onClick={handleViewModalClose}
                     >
                       Cancel
                     </Button>
@@ -639,18 +621,25 @@ function ZoneGroup(props) {
                     <Button
                       className="btn-outline"
                       variant=""
-                      onClick={deleteLocationTypeGroup}
+                      onClick={() => handleLocationTypeGroupDelete(locationTypeGroupEditId)}
                     >
                       Delete
                     </Button>
+                    {ActionType == 'edit' ? 
                     <Button
                       className="btn-fill"
                       variant=""
-                      disabled
-                      // onClick={editLocationTypeGroup}
+                      onClick={handleUpdateZoneGroup}
+                    >
+                      Save
+                    </Button> : 
+                    <Button
+                      className="btn-fill"
+                      variant=""
+                      onClick={() => handleZoneGroupEdit("edit", locationTypeGroupEditId)}
                     >
                       Edit
-                    </Button>
+                    </Button>}
                   </div>
                 </Modal.Footer>
               </Modal>
@@ -897,10 +886,10 @@ function ZoneGroup(props) {
           onHide={handleDeleteModalClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Delete Location</Modal.Title>
+            <Modal.Title>Delete Zone Group</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            Are you sure you want to delete this Location?
+            Are you sure you want to delete this Zone Group?
           </Modal.Body>
           <Modal.Footer>
             <Button

@@ -11,6 +11,8 @@ import {
   GET_ALL_ZONE_GROUP_DETAIL,
   SUCCESS_ADD_ZONE_GROUP,
   GET_SINGLE_ZONE_GROUP_DETAIL,
+  SUCCESS_UPDATE_ZONE_GROUP,
+  SUCCESS_DELETE_SINGLE_ZONE_GROUP
 } from "./types.js";
 
 // Get zone types
@@ -116,6 +118,16 @@ export const getZoneGroupCreatedSuccess = (AddedZoneGroup) => {
   return { type: SUCCESS_ADD_ZONE_GROUP, payload: AddedZoneGroup };
 };
 
+// update zone group
+export const updateZoneGroup = (data, id) => (dispatch) =>
+  axios
+    .put(`/zone/accessSingleZoneGroups/${id}/`, data)
+    .then((response) => dispatch(getZoneGroupUpdatedSuccess(response.status)));
+
+export const getZoneGroupUpdatedSuccess = (UpdatedZoneGroup) => {
+  return { type: SUCCESS_UPDATE_ZONE_GROUP, payload: UpdatedZoneGroup };
+};
+
 // get zone gorup list
 export const getSingleZoneGroup = (id) => (dispatch) =>
   axios
@@ -124,6 +136,19 @@ export const getSingleZoneGroup = (id) => (dispatch) =>
 
 export const getSingleZoneGroupReponse = (SingleZoneGroups) => {
   return { type: GET_SINGLE_ZONE_GROUP_DETAIL, payload: SingleZoneGroups };
+};
+
+// delete single zone groups
+export const deleteSingleZoneGroup = (id) => (dispatch) =>
+  axios
+    .delete(`zone/accessSingleZoneGroups/${id}/`)
+    .then((response) => dispatch(getDeleteSingleZoneGroupResponse(response.status)));
+
+export const getDeleteSingleZoneGroupResponse = (updateSingleZone) => {
+  return {
+    type: SUCCESS_DELETE_SINGLE_ZONE_GROUP,
+    payload: updateSingleZone,
+  };
 };
 
 export const setInitialVal = () => (dispatch) => {
@@ -135,5 +160,7 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: SUCCESS_DELETE_SELECTED_ZONE_GROUP, payload: {} }),
     dispatch({ type: GET_ALL_ZONE_GROUP_DETAIL, payload: {} }),
     dispatch({ type: SUCCESS_ADD_ZONE_GROUP, payload: {} }),
+    dispatch({ type: SUCCESS_UPDATE_ZONE_GROUP, payload: {}}),
+    dispatch({ type: SUCCESS_DELETE_SINGLE_ZONE_GROUP, payload: {}})
   ]);
 };
