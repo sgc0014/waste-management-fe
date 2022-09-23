@@ -539,7 +539,6 @@ function Dashboard(props) {
               </Modal>
             </Col>
           </Row>
-
           <div className="dashboard-header">
             <div className="overview-box">
               <div className="overview-box-title">
@@ -661,7 +660,7 @@ function Dashboard(props) {
                 <button className="btn btn-blue">Update</button>
               </div>
             </div>
-          </div>
+              </div> */}
           <Row className="mt-3">
             <Col lg={6}>
               <div className="map-filter-box">
@@ -723,8 +722,7 @@ function Dashboard(props) {
                 </div>
               </div>
             </Col>
-          </Row> */}
-
+          </Row>
           <div className="PowerBiContainer">
             <PowerBIEmbed
               className="PowerBiContainer"
@@ -734,7 +732,7 @@ function Dashboard(props) {
                 embedUrl:
                   "https://app.powerbi.com/reportEmbed?reportId=c833e41e-633d-4050-8bc6-f9209178548f&config=eyJjbHVzdGVyVXJsIjoiaHR0cHM6Ly9XQUJJLVVTLUNFTlRSQUwtQi1QUklNQVJZLXJlZGlyZWN0LmFuYWx5c2lzLndpbmRvd3MubmV0IiwiZW1iZWRGZWF0dXJlcyI6eyJtb2Rlcm5FbWJlZCI6dHJ1ZSwidXNhZ2VNZXRyaWNzVk5leHQiOnRydWUsInNraXBRdWVyeURhdGFTYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFQYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFFeHBvcnRUbyI6dHJ1ZX19",
                 accessToken:
-                  "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSIsImtpZCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSJ9.eyJhdWQiOiJodHRwczovL2FuYWx5c2lzLndpbmRvd3MubmV0L3Bvd2VyYmkvYXBpIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkLyIsImlhdCI6MTY2MzkwMTY5MSwibmJmIjoxNjYzOTAxNjkxLCJleHAiOjE2NjM5MDYyODgsImFjY3QiOjAsImFjciI6IjEiLCJhaW8iOiJBVlFBcS84VEFBQUFlQVNOWUdCU3pRT0FVMGdHUkRWTFQrWjFmWWFuZHVKeUg3aWZTc3pTc0lwa3ZhaURaNzZ6Z2pMYU9nTmZLdHBYeVFvUkJYN0R3K1lLS3NYMHovcGFQWFhnR3pWdDlTMlJxdUNzd0R3U3hSWT0iLCJhbXIiOlsicHdkIiwibWZhIl0sImFwcGlkIjoiMThmYmNhMTYtMjIyNC00NWY2LTg1YjAtZjdiZjJiMzliM2YzIiwiYXBwaWRhY3IiOiIwIiwiZ2l2ZW5fbmFtZSI6IlBvd2VyQkkiLCJpcGFkZHIiOiIxNjMuNTMuMTc3LjYzIiwibmFtZSI6IlBvd2VyQkkiLCJvaWQiOiI5NTNhNjgzZS1kMmNkLTRjZDYtYjM3OC00Y2QzNmVmZGYxMTMiLCJwdWlkIjoiMTAwMzIwMDIyNUM4NkZDQiIsInJoIjoiMC5BVmtBaHlmb1RSRVU0a0dFNVZ1QWZJU1puUWtBQUFBQUFBQUF3QUFBQUFBQUFBQ2RBTzguIiwic2NwIjoiQXBwLlJlYWQuQWxsIENhcGFjaXR5LlJlYWQuQWxsIENhcGFjaXR5LlJlYWRXcml0ZS5BbGwgQ29udGVudC5DcmVhdGUgRGFzaGJvYXJkLlJlYWQuQWxsIERhc2hib2FyZC5SZWFkV3JpdGUuQWxsIERhdGFmbG93LlJlYWQuQWxsIERhdGFmbG93LlJlYWRXcml0ZS5BbGwgRGF0YXNldC5SZWFkLkFsbCBEYXRhc2V0LlJlYWRXcml0ZS5BbGwgR2F0ZXdheS5SZWFkLkFsbCBHYXRld2F5LlJlYWRXcml0ZS5BbGwgUGlwZWxpbmUuRGVwbG95IFBpcGVsaW5lLlJlYWQuQWxsIFBpcGVsaW5lLlJlYWRXcml0ZS5BbGwgUmVwb3J0LlJlYWQuQWxsIFJlcG9ydC5SZWFkV3JpdGUuQWxsIFN0b3JhZ2VBY2NvdW50LlJlYWQuQWxsIFN0b3JhZ2VBY2NvdW50LlJlYWRXcml0ZS5BbGwgVGVuYW50LlJlYWQuQWxsIFRlbmFudC5SZWFkV3JpdGUuQWxsIFVzZXJTdGF0ZS5SZWFkV3JpdGUuQWxsIFdvcmtzcGFjZS5SZWFkLkFsbCBXb3Jrc3BhY2UuUmVhZFdyaXRlLkFsbCIsInNpZ25pbl9zdGF0ZSI6WyJrbXNpIl0sInN1YiI6IlE3WnlHc1hOLWF0YWZRdWExNWhxMGp6Y1dnbnREU1djTkFSRF9iYVBENDgiLCJ0aWQiOiI0ZGU4Mjc4Ny0xNDExLTQxZTItODRlNS01YjgwN2M4NDk5OWQiLCJ1bmlxdWVfbmFtZSI6InBvd2VyYmlAUHJvakFJWC5vbm1pY3Jvc29mdC5jb20iLCJ1cG4iOiJwb3dlcmJpQFByb2pBSVgub25taWNyb3NvZnQuY29tIiwidXRpIjoiSFk1RnJpRnFZVS0xTmxYRVlHTTFBQSIsInZlciI6IjEuMCIsIndpZHMiOlsiYTllYTg5OTYtMTIyZi00Yzc0LTk1MjAtOGVkY2QxOTI4MjZjIiwiMTE2NDg1OTctOTI2Yy00Y2YzLTljMzYtYmNlYmIwYmE4ZGNjIiwiYjc5ZmJmNGQtM2VmOS00Njg5LTgxNDMtNzZiMTk0ZTg1NTA5Il19.UlIbDsDHg1KPr0mYoq-LMUNqUsFh8rjRRrFD305Oc1tIpjNq-bwhJJ5IxspVr3kbF2Hcl8WroXOeX1v4I8vaD3NPitBslq1ape8uc4mPHZJYXn8YHEnluH72olWa7VCIQ3eHA-SGgZu20fE3XgHQBE6iRLzK20MHzH4utCvvPV5s4nLubpQpwxOThTBZAh9BfmxRjbfYQvs3VThDrs83-3lwpc2ztsrK9bCXXo8e-FrxJ2OfVZD3NbP7O0MCBS5ZXf0X-E8yU811bvQeju6myY95K9_tvkrgPxi9jv8NVSxW0zPy5_jALSnPiNnWGrsBKMsNWvkEQ9FrtzTRqSSyKw",
+                  "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSIsImtpZCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSJ9.eyJhdWQiOiJodHRwczovL2FuYWx5c2lzLndpbmRvd3MubmV0L3Bvd2VyYmkvYXBpIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkLyIsImlhdCI6MTY2MzkxMzEyNywibmJmIjoxNjYzOTEzMTI3LCJleHAiOjE2NjM5MTgxMjksImFjY3QiOjAsImFjciI6IjEiLCJhaW8iOiJBVlFBcS84VEFBQUFBbUwvZCtkL1hIa0Jwd0tOTDJUWjcvcDZTUitKN0NlVG1LSTh2ZXNzNDNRenh6N0tjdXZGUEF2bTR2aVNNVm9kMmFSQW9xemlpNTVCdi9mM3JuYit3RXlLUjN2RUpMZURyOVNVSmdTOXFORT0iLCJhbXIiOlsicHdkIiwibWZhIl0sImFwcGlkIjoiMThmYmNhMTYtMjIyNC00NWY2LTg1YjAtZjdiZjJiMzliM2YzIiwiYXBwaWRhY3IiOiIwIiwiZ2l2ZW5fbmFtZSI6IlBvd2VyQkkiLCJpcGFkZHIiOiIxNjMuNTMuMTc3LjYzIiwibmFtZSI6IlBvd2VyQkkiLCJvaWQiOiI5NTNhNjgzZS1kMmNkLTRjZDYtYjM3OC00Y2QzNmVmZGYxMTMiLCJwdWlkIjoiMTAwMzIwMDIyNUM4NkZDQiIsInJoIjoiMC5BVmtBaHlmb1RSRVU0a0dFNVZ1QWZJU1puUWtBQUFBQUFBQUF3QUFBQUFBQUFBQ2RBTzguIiwic2NwIjoiQXBwLlJlYWQuQWxsIENhcGFjaXR5LlJlYWQuQWxsIENhcGFjaXR5LlJlYWRXcml0ZS5BbGwgQ29udGVudC5DcmVhdGUgRGFzaGJvYXJkLlJlYWQuQWxsIERhc2hib2FyZC5SZWFkV3JpdGUuQWxsIERhdGFmbG93LlJlYWQuQWxsIERhdGFmbG93LlJlYWRXcml0ZS5BbGwgRGF0YXNldC5SZWFkLkFsbCBEYXRhc2V0LlJlYWRXcml0ZS5BbGwgR2F0ZXdheS5SZWFkLkFsbCBHYXRld2F5LlJlYWRXcml0ZS5BbGwgUGlwZWxpbmUuRGVwbG95IFBpcGVsaW5lLlJlYWQuQWxsIFBpcGVsaW5lLlJlYWRXcml0ZS5BbGwgUmVwb3J0LlJlYWQuQWxsIFJlcG9ydC5SZWFkV3JpdGUuQWxsIFN0b3JhZ2VBY2NvdW50LlJlYWQuQWxsIFN0b3JhZ2VBY2NvdW50LlJlYWRXcml0ZS5BbGwgVGVuYW50LlJlYWQuQWxsIFRlbmFudC5SZWFkV3JpdGUuQWxsIFVzZXJTdGF0ZS5SZWFkV3JpdGUuQWxsIFdvcmtzcGFjZS5SZWFkLkFsbCBXb3Jrc3BhY2UuUmVhZFdyaXRlLkFsbCIsInNpZ25pbl9zdGF0ZSI6WyJrbXNpIl0sInN1YiI6IlE3WnlHc1hOLWF0YWZRdWExNWhxMGp6Y1dnbnREU1djTkFSRF9iYVBENDgiLCJ0aWQiOiI0ZGU4Mjc4Ny0xNDExLTQxZTItODRlNS01YjgwN2M4NDk5OWQiLCJ1bmlxdWVfbmFtZSI6InBvd2VyYmlAUHJvakFJWC5vbm1pY3Jvc29mdC5jb20iLCJ1cG4iOiJwb3dlcmJpQFByb2pBSVgub25taWNyb3NvZnQuY29tIiwidXRpIjoiMEhUQkFRUFhFa0NCanJIUkxMMGtBQSIsInZlciI6IjEuMCIsIndpZHMiOlsiYTllYTg5OTYtMTIyZi00Yzc0LTk1MjAtOGVkY2QxOTI4MjZjIiwiMTE2NDg1OTctOTI2Yy00Y2YzLTljMzYtYmNlYmIwYmE4ZGNjIiwiYjc5ZmJmNGQtM2VmOS00Njg5LTgxNDMtNzZiMTk0ZTg1NTA5Il19.hQNX69u7HmhutKEWLcJnoFCv9sHFeuj0o3ibJcLYD4l9uA9x8m9B28Z4xon84h4qsncWhb-pSmPbx13XnjgiSEeSHVGUqfPE7hsdup4KJaGPTEOH3tsWjMKyOIS9nrp6oeDQCulw3TlIu3rksExCz-B0puqD_NrWGg40EIeXBFk7vGs66gCA7kXapeJJ_aNXhST-D7eFtPG8-PdSPWM1w4SswkGRFlIoH2ATpyOYDSTMaNyEUlZU9iI7qwNSgjVePVxviKy2uoRd610t42Ud_lwpBN6oGSNhc0NoHZOHHrukjytwtfj8sJL65l3MmCc0UDmELXE0VQgPu2iFg0lMXQ",
                 tokenType: models.TokenType.Aad,
                 settings: {
                   panes: {
@@ -773,9 +771,8 @@ function Dashboard(props) {
               }}
             />
           </div>
-
           {/* dashboard-search */}
-          {/* <div className="dashboard-header my-3 d-none">
+          <div className="dashboard-header my-3 d-none">
             <div className="overview-box">
               <div className="overview-box-title">
                 <h3>Overview</h3>
@@ -835,11 +832,10 @@ function Dashboard(props) {
                 </div>
               </div>
             </div>
-          </div> */}
+          </div>
           {/* dashboard-search-over */}
-
           {/* dashboard seach 3 */}
-          {/* <Row className="d-none">
+          <Row className="d-none">
             <Col lg={4}>
               <div className="task-dashboard">
                 <div className="dashboard-task-nav">
@@ -1039,11 +1035,10 @@ function Dashboard(props) {
                 </Col>
               </Row>
             </Col>
-          </Row> */}
+          </Row>
           {/* dashboard seach 3 over */}
-
           {/* 15 01 dashboard seach 4 */}
-          {/* <Row className="mt-3 d-none">
+          <Row className="mt-3 d-none">
             <Col lg={6}>
               <div className="status-box working-status-box">
                 <div className="status-box-header">
@@ -1067,7 +1062,7 @@ function Dashboard(props) {
                 </div>
               </div>
             </Col>
-          </Row> */}
+          </Row>
           {/* 15 01 dashboard seach over */}
         </Container>
       </div>

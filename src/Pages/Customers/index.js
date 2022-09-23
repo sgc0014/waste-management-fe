@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Col,
   Row,
@@ -10,36 +10,139 @@ import {
   Table,
   Dropdown,
 } from "react-bootstrap";
-
 import FloatingLabel from "react-bootstrap/FloatingLabel";
-
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-
 import Header from "../../Components/Header";
-
 import "../../Css/Customers.css";
+import {
+  getAllCustomers,
+  deleteSingleCustomer,
+  setInitialVal,
+} from "../../Redux/Action/userAction.js";
+import { useDispatch, useSelector } from "react-redux";
+import CustomPagination from "../../CustomPagination";
+import { toast } from "react-toastify";
 
+let PageSize = 10;
 function Customers(props) {
   const { show, handleClose, handleShow } = props;
+  const dispatch = useDispatch();
+  const { allCustomer, successDeleteCustomer } = useSelector(
+    (state) => state.userReducer
+  );
+
   const [showFilterModal, setshowFilterModal] = useState(false);
-  const handleFilterModalClose = () => setshowFilterModal(false);
-
   const [modalIsOpen, setModalIsOpen] = useState(false);
-  const [showDeleteModal,  deleteModaSetShow] = useState(false);
+  const [showDeleteModal, deleteModaSetShow] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [CheckboxList, setCheckboxList] = useState([]);
+  const [SelectedCustId, setSelectedCustId] = useState("");
+  const [buttonVisible, setbuttonVisible] = useState(false);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [SelectedCustomer, setSelectedCustomer] = useState([]);
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
 
+  const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
 
   const editCustomerOpen = () => {
-    setModalIsOpen(true)
-    console.log(1)
-  }
+    setModalIsOpen(true);
+  };
+
   const editCustomerOpenClose = () => {
-    setModalIsOpen(false)
-  }   
+    setModalIsOpen(false);
+  };
+
+  const handleDeleteCustomer = (id) => {
+    deleteModalhandleShow();
+    setSelectedCustId(id);
+  };
+
+  const currentTableData = useMemo(() => {
+    const firstPageIndex = (currentPage - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    return allCustomer?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, allCustomer?.results]);
+
+  /* start checkbox */
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    currentTableData?.map((data) => {
+      if (CheckboxList.length > 0) {
+        newDatas = CheckboxList?.map((Checkbox) => {
+          return { ...Checkbox, [data.id]: e.target.checked };
+        });
+      } else {
+        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      }
+    });
+    setCheckboxList(newDatas);
+  };
+
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+
+  const clearAllCheckbox = () => {
+    setCheckboxList([]);
+  };
+
+  useEffect(() => {
+    if (CheckboxList) {
+      let checkeduserList = 0;
+      let selectedLocation = [];
+      Object.keys(CheckboxList).map((key, i) => {
+        if (CheckboxList[key]) {
+          selectedLocation.push(key);
+          checkeduserList++;
+        }
+      });
+      if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedCustomer(selectedLocation);
+        setbuttonVisible(true);
+      } else {
+        setbuttonVisible(false);
+      }
+    }
+  }, [CheckboxList]);
+  /* end checkbox */
+
+  const DeleteCustomer = () => {
+    dispatch(deleteSingleCustomer(SelectedCustId));
+  };
+
+  const handleMultipleCustomerDelete = () => {
+    const Ids = SelectedCustomer.join(",");
+    // dispatch(deleteSelectedCustomers(Ids));
+  };
+
+  // useEffect(() => {
+  //   if (successSelectedDeleteCustomer === 204) {
+  //     dispatch(getAllCustomers());
+  //     handleMultipleDeleteModalClose();
+  //   }
+  // }, [successSelectedDeleteCustomer]);
+
+  useEffect(() => {
+    if (successDeleteCustomer === 204) {
+      toast.success("Customer deleted successfully");
+      deleteModalHandleClose();
+      dispatch(getAllCustomers());
+      dispatch(setInitialVal());
+    }
+  }, [successDeleteCustomer]);
+
+  useEffect(() => {
+    dispatch(getAllCustomers());
+  }, []);
+
   return (
     <>
       <div className="dashboard-view">
@@ -109,7 +212,10 @@ function Customers(props) {
                           <Form.Label>
                             Name<span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="Costas Costas" />
+                          <Form.Control
+                            type="name"
+                            placeholder="Costas Costas"
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -124,7 +230,10 @@ function Customers(props) {
                           <Form.Label>
                             Mobile<span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="+34 553 343 4343" />
+                          <Form.Control
+                            type="name"
+                            placeholder="+34 553 343 4343"
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -132,7 +241,10 @@ function Customers(props) {
                           <Form.Label>
                             Email<span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="Email@email.com" />
+                          <Form.Control
+                            type="name"
+                            placeholder="Email@email.com"
+                          />
                         </Form.Group>
                       </Col>
                     </Row>
@@ -177,24 +289,27 @@ function Customers(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter" onClick={() => setshowFilterModal(true)}>
+                    <Button
+                      variant=""
+                      className="btn btn-filter"
+                      onClick={() => setshowFilterModal(true)}
+                    >
                       <HiFilter /> Filter
                     </Button>
-                    <Modal show={showFilterModal}
+                    <Modal
+                      show={showFilterModal}
                       className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}>
+                      onHide={handleFilterModalClose}
+                    >
                       <Modal.Header closeButton>
                         <Modal.Title>Filter Options</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
                           <Row>
-
                             <Col lg={12}>
                               <Form.Group className=" " controlId="">
-                                <Form.Label>
-                                  Location Type
-                                </Form.Label>
+                                <Form.Label>Location Type</Form.Label>
                                 <Form.Select aria-label="Default select example">
                                   <option>Select Type</option>
                                   <option value="1">One</option>
@@ -205,22 +320,16 @@ function Customers(props) {
                             </Col>
 
                             <Col lg={12} className="my-3">
-                              <Form.Label>
-                                Created By
-                              </Form.Label>
+                              <Form.Label>Created By</Form.Label>
                               <Form.Select>
                                 <option>Select</option>
                                 <option>1</option>
-
-
                               </Form.Select>
                             </Col>
-
                           </Row>
                         </Form>
                       </Modal.Body>
                       <Modal.Footer>
-
                         <div className="model-footer-right">
                           <Button
                             className="btn-null"
@@ -241,20 +350,37 @@ function Customers(props) {
                     </Modal>
                   </div>
                   <div className="table-top-right">
-                    <Button
-                      variant=""
-                      className="btn btn-opacity"
-                      onClick={handleShow}
-                    >
-                      <img src={addIconColor} alt="" /> Add Customer Type
-                    </Button>
-                    <Button
-                      variant=""
-                      className="btn btn-fill"
-                      onClick={handleShow}
-                    >
-                      <img src={addIconColor} alt="" /> Add Customer
-                    </Button>
+                    {buttonVisible ? (
+                      <div className="delete-items">
+                        <a href="#">
+                          <span>{CheckboxListCount}</span> Selected
+                        </a>
+                        <Button
+                          className="btn-delete"
+                          variant=""
+                          onClick={() => setShowMultipleDeleteModal(true)}
+                        >
+                          Delete Selected
+                        </Button>
+                      </div>
+                    ) : (
+                      <>
+                        <Button
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={handleShow}
+                        >
+                          <img src={addIconColor} alt="" /> Add Customer Type
+                        </Button>
+                        <Button
+                          variant=""
+                          className="btn btn-fill"
+                          onClick={handleShow}
+                        >
+                          <img src={addIconColor} alt="" /> Add Customer
+                        </Button>
+                      </>
+                    )}
                   </div>
                 </div>
                 <div className="dashboard-table customers-list-table">
@@ -275,13 +401,17 @@ function Customers(props) {
                                 Customers Name
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Form.Control type="name" placeholder="Name Here" />
+                              <Form.Control
+                                type="name"
+                                placeholder="Name Here"
+                              />
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                                Customer Type<span className="require-star">*</span>{" "}
+                                Customer Type
+                                <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <Form.Select>
                                 <option>Default select</option>
@@ -291,7 +421,9 @@ function Customers(props) {
                               </Form.Text>
                             </Form.Group>
                           </Col>
-                          <p className="model-fields-title">LOCATION INFORMATION</p>
+                          <p className="model-fields-title">
+                            LOCATION INFORMATION
+                          </p>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
@@ -312,40 +444,62 @@ function Customers(props) {
                               </Form.Select>
                             </Form.Group>
                           </Col>
-                          <p className="model-fields-title">Contact information</p>
+                          <p className="model-fields-title">
+                            Contact information
+                          </p>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
                                 Name<span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Form.Control type="name" placeholder="Costas Costas" />
+                              <Form.Control
+                                type="name"
+                                placeholder="Costas Costas"
+                              />
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Address</Form.Label>
-                              <Form.Control type="name" placeholder="address 23" />
+                              <Form.Control
+                                type="name"
+                                placeholder="address 23"
+                              />
                             </Form.Group>
                           </Col>
-                          <p className="model-fields-title">Location information</p>
+                          <p className="model-fields-title">
+                            Location information
+                          </p>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
                                 Mobile<span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Form.Control type="name" placeholder="+34 553 343 4343" />
+                              <Form.Control
+                                type="name"
+                                placeholder="+34 553 343 4343"
+                              />
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Email<span className="require-star">*</span></Form.Label>
-                              <Form.Control type="name" placeholder="Email@email.com" />
+                              <Form.Label>
+                                Email<span className="require-star">*</span>
+                              </Form.Label>
+                              <Form.Control
+                                type="name"
+                                placeholder="Email@email.com"
+                              />
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Created by</Form.Label>
-                              <Form.Control className="custom-input" type="name" placeholder="Admin 23-08-2022" />
+                              <Form.Control
+                                className="custom-input"
+                                type="name"
+                                placeholder="Admin 23-08-2022"
+                              />
                             </Form.Group>
                           </Col>
                         </Row>
@@ -369,7 +523,8 @@ function Customers(props) {
                         <Button
                           className="btn-fill"
                           variant=""
-                          onClick={editCustomerOpenClose}>
+                          onClick={editCustomerOpenClose}
+                        >
                           Save
                         </Button>
                       </div>
@@ -382,7 +537,9 @@ function Customers(props) {
                         <th>
                           <Form.Check
                             className="table-check-box"
-                            aria-label="option 1" />
+                            aria-label="option 1"
+                            onChange={(e) => handleAllChange(e)}
+                          />
                         </th>
                         <th>CUSTOMER Name</th>
                         <th>Type</th>
@@ -394,65 +551,143 @@ function Customers(props) {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1" />
-                        </td>
-                        <td>London 41</td>
-                        <td>Sub-Contractor</td>
-                        <td>London</td>
-                        <td><span class="table-badge">Zone A</span></td>
-                        <td>Jhone | 23, street London +30 5678 445 454</td>
-                        <td>Supervisor</td>
-                        <td>
-                          <Dropdown className="action-dropdown">
-                            <Dropdown.Toggle variant="" id="dropdown-basic">
-                              Action
-                            </Dropdown.Toggle>
-                            <Dropdown.Menu >
-                              <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={editCustomerOpen} >Edit</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={deleteModalhandleShow}>Delete</Dropdown.Item>
-                              <Modal
-                                className="delete-location"
-                                show={showDeleteModal}
-                                onHide={deleteModalHandleClose}
-                              >
-                                <Modal.Header closeButton>
-                                  <Modal.Title>Delete Customer</Modal.Title>
-                                </Modal.Header>
-                                <Modal.Body>
-                                  Are you sure you want to delete this Location?
-                                </Modal.Body>
-                                <Modal.Footer>
-                                  <Button
+                      {currentTableData?.map((data, index) => {
+                        return (
+                          <>
+                            <tr>
+                              <td>
+                                <Form.Check
+                                  className="table-check-box"
+                                  aria-label="option 1"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, data.id)
+                                  }
+                                  checked={CheckboxList[data.id]}
+                                />
+                              </td>
+                              <td>
+                                {data.first_name} {data.last_name}
+                              </td>
+                              <td>{data.role}</td>
+                              <td>{data.city}</td>
+                              <td>
+                                {data.zones.length > 0 ? (
+                                  <span class="table-badge">
+                                    {data?.zones?.map((singleZone) => (
+                                      <>{singleZone.name}</>
+                                    ))}
+                                  </span>
+                                ) : (
+                                  ""
+                                )}
+                              </td>
+                              <td>
+                                {/* Jhone | 23, street London +30 5678 445 454 */}
+                                {data.mobile}
+                              </td>
+                              <td>{data.created_by}</td>
+                              <td>
+                                <Dropdown className="action-dropdown">
+                                  <Dropdown.Toggle
                                     variant=""
-                                    className="btn-null"
-                                    onClick={deleteModalHandleClose}
+                                    id="dropdown-basic"
                                   >
-                                    Cancel
-                                  </Button>
-
-                                  <Button variant="" className="delete" onClick={deleteModalHandleClose}>
-                                    Delete
-                                  </Button>
-                                </Modal.Footer>
-                              </Modal>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </td>
-                      </tr>
-
+                                    Action
+                                  </Dropdown.Toggle>
+                                  <Dropdown.Menu>
+                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={editCustomerOpen}
+                                    >
+                                      Edit
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() =>
+                                        handleDeleteCustomer(data.id)
+                                      }
+                                    >
+                                      Delete
+                                    </Dropdown.Item>
+                                  </Dropdown.Menu>
+                                </Dropdown>
+                              </td>
+                            </tr>
+                          </>
+                        );
+                      })}
                     </tbody>
                   </Table>
+                  <Row>
+                    <Col lg={12}>
+                      <CustomPagination
+                        className="pagination-bar"
+                        currentPage={currentPage}
+                        totalCount={allCustomer?.results?.length}
+                        pageSize={PageSize}
+                        onPageChange={(page) => setCurrentPage(page)}
+                      />
+                    </Col>
+                  </Row>
                 </div>
               </div>
             </Col>
           </Row>
         </Container>
       </div>
+      <Modal
+        className="delete-location"
+        show={showDeleteModal}
+        onHide={deleteModalHandleClose}
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Delete Customer</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>Are you sure you want to delete this Customer?</Modal.Body>
+        <Modal.Footer>
+          <Button
+            variant=""
+            className="btn-null"
+            onClick={deleteModalHandleClose}
+          >
+            Cancel
+          </Button>
+          <Button variant="" className="delete" onClick={DeleteCustomer}>
+            Delete
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
+      <Modal
+        className="delete-location"
+        show={ShowMultipleDeleteModal}
+        onHide={handleMultipleDeleteModalClose}
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Delete Location</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          Are you sure you want to delete all selected Location?
+        </Modal.Body>
+        <Modal.Footer>
+          <Button
+            variant=""
+            className="btn-null"
+            onClick={handleMultipleDeleteModalClose}
+          >
+            Cancel
+          </Button>
+
+          <Button
+            variant=""
+            className="delete"
+            onClick={handleMultipleCustomerDelete}
+          >
+            Delete
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </>
   );
 }

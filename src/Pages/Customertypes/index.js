@@ -30,22 +30,21 @@ function Customertypes(props) {
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
 
-  const [showDeleteModal,  deleteModaSetShow] = useState(false);
+  const [showDeleteModal, deleteModaSetShow] = useState(false);
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
 
   const editCustomerOpen = () => {
-    setModalIsOpen(true)
-    console.log(1)
-  }
+    setModalIsOpen(true);
+    console.log(1);
+  };
   const editCustomerOpenClose = () => {
-    setModalIsOpen(false)
-  }
+    setModalIsOpen(false);
+  };
 
   return (
     <>
-
       <div className="dashboard-view">
         <Container fluid>
           <Row>
@@ -86,7 +85,6 @@ function Customertypes(props) {
                           />
                         </FloatingLabel>
                       </Col>
-
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -129,24 +127,27 @@ function Customertypes(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter" onClick={() => setshowFilterModal(true)}>
+                    <Button
+                      variant=""
+                      className="btn btn-filter"
+                      onClick={() => setshowFilterModal(true)}
+                    >
                       <HiFilter /> Filter
                     </Button>
-                    <Modal show={showFilterModal}
+                    <Modal
+                      show={showFilterModal}
                       className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}>
+                      onHide={handleFilterModalClose}
+                    >
                       <Modal.Header closeButton>
                         <Modal.Title>Filter Options</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
                           <Row>
-
                             <Col lg={12}>
                               <Form.Group className=" " controlId="">
-                                <Form.Label>
-                                  Location Type
-                                </Form.Label>
+                                <Form.Label>Location Type</Form.Label>
                                 <Form.Select aria-label="Default select example">
                                   <option>Select Type</option>
                                   <option value="1">One</option>
@@ -157,22 +158,16 @@ function Customertypes(props) {
                             </Col>
 
                             <Col lg={12} className="my-3">
-                              <Form.Label>
-                                Created By
-                              </Form.Label>
+                              <Form.Label>Created By</Form.Label>
                               <Form.Select>
                                 <option>Select</option>
                                 <option>1</option>
-
-
                               </Form.Select>
                             </Col>
-
                           </Row>
                         </Form>
                       </Modal.Body>
                       <Modal.Footer>
-
                         <div className="model-footer-right">
                           <Button
                             className="btn-null"
@@ -195,17 +190,17 @@ function Customertypes(props) {
                   <div className="table-top-right">
                     <Button
                       variant=""
-                      className="btn btn-opacity"
-                      onClick={handleShow}
-                    >
-                      <img src={addIconColor} alt="" /> Add Customer Type
-                    </Button>
-                    <Button
-                      variant=""
                       className="btn btn-fill"
                       onClick={handleShow}
                     >
                       <img src={addIconColor} alt="" /> Add Customer
+                    </Button>
+                    <Button
+                      variant=""
+                      className="btn btn-opacity"
+                      onClick={handleShow}
+                    >
+                      <img src={addIconColor} alt="" /> Add Customer Type
                     </Button>
                   </div>
                 </div>
@@ -227,16 +222,20 @@ function Customertypes(props) {
                                 Customers Name
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Form.Control type="name" placeholder="Name Here" />
+                              <Form.Control
+                                type="name"
+                                placeholder="Name Here"
+                              />
                             </Form.Group>
                           </Col>
                           <Col lg={12}>
                             <Form.Label>
-                              Description <span className="require-star">*</span>
+                              Description{" "}
+                              <span className="require-star">*</span>
                             </Form.Label>
                             <FloatingLabel controlId="floatingTextarea2">
                               <Form.Control
-                              className="mb-3"
+                                className="mb-3"
                                 as="textarea"
                                 placeholder="Short Description Here (50 words)"
                                 style={{ height: "150px" }}
@@ -246,7 +245,11 @@ function Customertypes(props) {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Created by</Form.Label>
-                              <Form.Control className="custom-input" type="name" placeholder="Admin 23-08-2022" />
+                              <Form.Control
+                                className="custom-input"
+                                type="name"
+                                placeholder="Admin 23-08-2022"
+                              />
                             </Form.Group>
                           </Col>
                         </Row>
@@ -269,7 +272,8 @@ function Customertypes(props) {
                         <Button
                           className="btn-fill"
                           variant=""
-                          onClick={editCustomerOpenClose}>
+                          onClick={editCustomerOpenClose}
+                        >
                           Save
                         </Button>
                       </div>
@@ -282,9 +286,10 @@ function Customertypes(props) {
                         <th>
                           <Form.Check
                             className="table-check-box"
-                            aria-label="option 1" />
+                            aria-label="option 1"
+                          />
                         </th>
-                        <th>CUSTOMER  TYPE Name</th>
+                        <th>CUSTOMER TYPE Name</th>
                         <th>DESCRIPTION</th>
                         <th>CREATED BY</th>
 
@@ -296,7 +301,8 @@ function Customertypes(props) {
                         <td>
                           <Form.Check
                             className="table-check-box"
-                            aria-label="option 1" />
+                            aria-label="option 1"
+                          />
                         </td>
                         <td>Sub Contractor</td>
                         <td>Please add here your description of the type </td>
@@ -306,17 +312,29 @@ function Customertypes(props) {
                             <Dropdown.Toggle variant="" id="dropdown-basic">
                               Action
                             </Dropdown.Toggle>
-                            <Dropdown.Menu >
+                            <Dropdown.Menu>
                               <Dropdown.Item href="#">View</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={editCustomerOpen} >Edit</Dropdown.Item>
-                              <Dropdown.Item href="#" onClick={deleteModalhandleShow}>Delete</Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={editCustomerOpen}
+                              >
+                                Edit
+                              </Dropdown.Item>
+                              <Dropdown.Item
+                                href="#"
+                                onClick={deleteModalhandleShow}
+                              >
+                                Delete
+                              </Dropdown.Item>
                               <Modal
                                 className="delete-location"
                                 show={showDeleteModal}
                                 onHide={deleteModalHandleClose}
                               >
                                 <Modal.Header closeButton>
-                                  <Modal.Title>Delete Customer Type</Modal.Title>
+                                  <Modal.Title>
+                                    Delete Customer Type
+                                  </Modal.Title>
                                 </Modal.Header>
                                 <Modal.Body>
                                   Are you sure you want to delete this Location?
@@ -330,7 +348,11 @@ function Customertypes(props) {
                                     Cancel
                                   </Button>
 
-                                  <Button variant="" className="delete" onClick={deleteModalHandleClose}>
+                                  <Button
+                                    variant=""
+                                    className="delete"
+                                    onClick={deleteModalHandleClose}
+                                  >
                                     Delete
                                   </Button>
                                 </Modal.Footer>

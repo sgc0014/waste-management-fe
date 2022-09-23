@@ -35,13 +35,15 @@ const Header = () => {
       <div className="dashboard-top-header">
         <div className="header-left-items">
           <div className="header-page-location">
-            <Button variant="" className="d-lg-none navigation-btn" onClick={(e) => document
-                                  .querySelector(
-                                    "#sidebar-resp-btn"
-                                  )
-                                  .click()}>
-              <img src={navigationBar} alt=""/> 
-            </Button>   
+            <Button
+              variant=""
+              className="d-lg-none navigation-btn"
+              onClick={(e) =>
+                document.querySelector("#sidebar-resp-btn").click()
+              }
+            >
+              <img src={navigationBar} alt="" />
+            </Button>
             <div>
               <h3>
                 {placesType} List
@@ -62,16 +64,22 @@ const Header = () => {
               </ul>
             </div>
           </div>
-          <div className="view-zones">
-            <Nav.Link onClick={() => history.push("/location")}>
-              <Button className="btn view-header-btn">View Location</Button>
-            </Nav.Link>
-            <Nav.Link onClick={() => history.push("/locationtypegroup")}>
-              <Button className="btn view-header-btn">
-                View Location Groups
-              </Button>
-            </Nav.Link>
-          </div>
+          {window.location.pathname != "/dashboard" &&
+          window.location.pathname != "/users" &&
+          window.location.pathname != "/roles" ? (
+            <div className="view-zones">
+              <Nav.Link onClick={() => history.push("/location")}>
+                <Button className="btn view-header-btn">View Location</Button>
+              </Nav.Link>
+              <Nav.Link onClick={() => history.push("/locationtypegroup")}>
+                <Button className="btn view-header-btn">
+                  View Location Groups
+                </Button>
+              </Nav.Link>
+            </div>
+          ) : (
+            ""
+          )}
         </div>
         <div className="header-right-items">
           <div className="right-icons">
