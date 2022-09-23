@@ -2,7 +2,7 @@
 
 .zone-list-wrp {
   background-color: #fff;
-
+  margin-top: 30px;
   border-radius: 20px;
 }
 
@@ -34,7 +34,8 @@
 .search-box svg {
   position: absolute;
   left: 3%;
-  top: 32%;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 ul.zone-list-data {
@@ -90,6 +91,7 @@ ul.zone-list-data li:hover .left-items p {
 .zone-map {
   background-color: #fff;
   padding: 25px;
+  margin-top: 30px;
   border-radius: 20px;
   position: relative;
   height: 100%;
@@ -116,6 +118,7 @@ ul.zone-list-data li:hover .left-items p {
   border-radius: 10px;
   z-index: 1;
 }
+
 .map-control-view {
   position: absolute;
   display: flex;
@@ -127,6 +130,7 @@ ul.zone-list-data li:hover .left-items p {
   border-radius: 10px;
   z-index: 1;
 }
+
 .map-image {
   width: 100%;
 }
@@ -245,6 +249,9 @@ button.btn.zone-btn:focus {
   border: 1px solid #f5f8fa;
   border-radius: 6.175px;
   padding-left: 40px;
+  font-size: 13px;
+  line-height: 21px;
+  color: #B5B5C3;
 }
 
 .selected-zone input select.form-select {
@@ -253,10 +260,10 @@ button.btn.zone-btn:focus {
 
 .zone-map-left select {
   margin-bottom: 0;
-  padding: 10px 14px;
+  padding: 10px 32px 10px 14px;
   background-color: #fff;
   border: 1px solid #e9e9ed;
-  width: 170px;
+  width: fit-content;
 }
 
 .new-wastemgmt-model .modal-body input {
@@ -277,17 +284,20 @@ button.btn.zone-btn:focus {
   align-items: center;
   gap: 13px;
 }
+
 .button-polygon {
   display: flex;
   gap: 28px;
   margin-bottom: 19px;
 }
+
 .properties-selected {
   padding: 23px;
   background-color: #f5f8fa;
   height: 100%;
   border-radius: 6.175px;
 }
+
 .properties-selected p {
   font-style: normal;
   font-weight: 400;
@@ -305,6 +315,7 @@ button.btn.zone-btn:focus {
   align-items: center;
   justify-content: space-between;
 }
+
 .zone-btn-cancel {
   font-style: normal;
   font-weight: 400;
@@ -315,7 +326,8 @@ button.btn.zone-btn:focus {
   border: none;
 }
 
-button.btn.zone-btn-save {
+button.btn.zone-btn-save,
+button.btn.btn-blue {
   background-color: #009ef7;
   border-radius: 6.175px;
   color: #fff;
@@ -326,29 +338,34 @@ button.btn.zone-btn-save {
   line-height: 21px;
   text-align: center;
 }
-button.btn.zone-btn-save:hover {
+
+button.btn.zone-btn-save:hover,
+button.btn.btn-blue:hover {
   background-color: #009ef7;
   color: #fff;
 }
+
 button.btn.zone-btn-save:focus {
   background-color: #009ef7;
   color: #fff;
 }
+
 button.btn.zone-btn-save:focus:hover {
   background-color: #009ef7;
   color: #fff;
 }
-.btn.zone-btn-saved, .btn.zone-btn-saved:hover{
+
+.btn.zone-btn-saved,
+.btn.zone-btn-saved:hover {
   background-color: #41C76D;
   color: #fff;
 }
 
-mapbox-search-listbox div{
+mapbox-search-listbox div {
   z-index: 9999 !important;
 }
 
-.anchorDisabled
-{
+.anchorDisabled {
   pointer-events: none;
   cursor: default;
 }
@@ -358,17 +375,17 @@ mapbox-search-listbox div{
     font-size: 11px;
   }
 }
-@media (max-width: 1199px) {
-}
+
+@media (max-width: 1199px) {}
 
 @media (max-width: 991px) {
+  .zone-map{
+    height: auto;
+  }
 }
 
-@media (max-width: 767px) {
-}
+@media (max-width: 767px) {}
 
-@media (max-width: 575px) {
-}
+@media (max-width: 575px) {}
 
-@media (max-width: 479px) {
-}
+@media (max-width: 479px) {}

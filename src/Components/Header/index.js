@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 
 import { Button, Nav } from "react-bootstrap";
 import infoIcon from "../../assets/images/info.svg";
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
+import navigationBar from "../../../src/assets/images/global-navigation-bar.svg";
+
 import { useHistory, useLocation, useNavigate } from "react-router-dom";
 
 const Header = () => {
@@ -33,30 +35,39 @@ const Header = () => {
       <div className="dashboard-top-header">
         <div className="header-left-items">
           <div className="header-page-location">
-            <h3>
-              {placesType} List
-              <img className="info-icon" src={infoIcon} alt="" />
-            </h3>
-            <ul className="header-pagination">
-              <li>
-                <Nav.Link>Fleet & Customers Management</Nav.Link>
-              </li>
-              <li>/</li>
-              <li>
-                <Nav.Link>Places</Nav.Link>
-              </li>
-              <li>/</li>
-              <li>
-                <Nav.Link>{placesType}</Nav.Link>
-              </li>
-            </ul>
+            <Button variant="" className="d-lg-none navigation-btn" onClick={(e) => document
+                                  .querySelector(
+                                    "#sidebar-resp-btn"
+                                  )
+                                  .click()}>
+              <img src={navigationBar} alt=""/> 
+            </Button>   
+            <div>
+              <h3>
+                {placesType} List
+                <img className="info-icon" src={infoIcon} alt="" />
+              </h3>
+              <ul className="header-pagination">
+                <li>
+                  <Nav.Link>Fleet & Customers Management</Nav.Link>
+                </li>
+                <li>/</li>
+                <li>
+                  <Nav.Link>Places</Nav.Link>
+                </li>
+                <li>/</li>
+                <li>
+                  <Nav.Link>{placesType}</Nav.Link>
+                </li>
+              </ul>
+            </div>
           </div>
           <div className="view-zones">
             <Nav.Link onClick={() => history.push("/location")}>
               <Button className="btn view-header-btn">View Location</Button>
             </Nav.Link>
             <Nav.Link onClick={() => history.push("/locationtypegroup")}>
-              <Button className="btn view-header-btn ms-3">
+              <Button className="btn view-header-btn">
                 View Location Groups
               </Button>
             </Nav.Link>
