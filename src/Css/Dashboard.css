@@ -664,3 +664,12 @@ button.btn-outline-green {
     width: fit-content;
     margin: 0 auto;
 }
+
+.PowerBiContainer{
+    height: 660px;
+    margin-top: 20px;
+}
+
+.PowerBiContainer > .Embed-container{
+    height: 100%;
+}
