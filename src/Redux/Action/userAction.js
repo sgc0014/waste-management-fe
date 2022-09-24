@@ -28,7 +28,7 @@ export const getDeleteCustomerResponse = (SingleCustomer) => {
 // Delete all customer
 export const deleteSelectedCustomers = (id) => (dispatch) =>
   axios
-    .delete(`/user/operateSingleCustomer/${id}/`)
+    .delete(`/user/deleteSelectedCustomer/${id}/`)
     .then((response) => dispatch(getDeletedCustomerResponse(response.status)));
 
 export const getDeletedCustomerResponse = (SingleCustomer) => {
