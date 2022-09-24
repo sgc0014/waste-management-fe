@@ -21,6 +21,7 @@ import {
   getAllCustomers,
   deleteSingleCustomer,
   setInitialVal,
+  deleteSelectedCustomers,
 } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
@@ -30,9 +31,8 @@ let PageSize = 10;
 function Customers(props) {
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
-  const { allCustomer, successDeleteCustomer } = useSelector(
-    (state) => state.userReducer
-  );
+  const { allCustomer, successDeleteCustomer, successDeleteSelectedCustomer } =
+    useSelector((state) => state.userReducer);
 
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -120,15 +120,17 @@ function Customers(props) {
 
   const handleMultipleCustomerDelete = () => {
     const Ids = SelectedCustomer.join(",");
-    // dispatch(deleteSelectedCustomers(Ids));
+    dispatch(deleteSelectedCustomers(Ids));
   };
 
-  // useEffect(() => {
-  //   if (successSelectedDeleteCustomer === 204) {
-  //     dispatch(getAllCustomers());
-  //     handleMultipleDeleteModalClose();
-  //   }
-  // }, [successSelectedDeleteCustomer]);
+  useEffect(() => {
+    if (successDeleteSelectedCustomer === 204) {
+      dispatch(getAllCustomers());
+      handleMultipleDeleteModalClose();
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+    }
+  }, [successDeleteSelectedCustomer]);
 
   useEffect(() => {
     if (successDeleteCustomer === 204) {
@@ -136,6 +138,7 @@ function Customers(props) {
       deleteModalHandleClose();
       dispatch(getAllCustomers());
       dispatch(setInitialVal());
+      clearAllCheckbox();
     }
   }, [successDeleteCustomer]);
 
@@ -568,7 +571,7 @@ function Customers(props) {
                               <td>
                                 {data.first_name} {data.last_name}
                               </td>
-                              <td>{data.role}</td>
+                              <td>{data?.customer_type?.name}</td>
                               <td>{data.city}</td>
                               <td>
                                 {data.zones.length > 0 ? (
@@ -585,7 +588,7 @@ function Customers(props) {
                                 {/* Jhone | 23, street London +30 5678 445 454 */}
                                 {data.mobile}
                               </td>
-                              <td>{data.created_by}</td>
+                              <td>{data.created_by.username}</td>
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
