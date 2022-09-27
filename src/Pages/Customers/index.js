@@ -167,7 +167,24 @@ function Customers(props) {
     dispatch(getAllCustomers());
   }, []);
 
-  const handleSaveCustomer = () => {};
+  const handleSaveCustomer = () => {
+    // let requiredCheck = false;
+    // if (CustType === "") {
+    //   toast.error("Please select customer type");
+    //   requiredCheck = true;
+    // }
+    // if (CustName === "") {
+    //   toast.error("Please enter customer name");
+    //   requiredCheck = true;
+    // }
+    // if (CustName === "") {
+    //   toast.error("Please enter customer name");
+    //   requiredCheck = true;
+    // }
+    // if (requiredCheck) {
+    //   return false;
+    // }
+  };
 
   return (
     <>

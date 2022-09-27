@@ -203,7 +203,10 @@ const SideBar = () => {
                                   </Nav.Link>
 
                                   <Nav.Link
-                                    onClick={() => history.push("/zones")}
+                                    onClick={
+                                      () => (window.location.href = "zones")
+                                      // history.push("/zones")
+                                    }
                                     className={
                                       path === "/zones" ? "active" : ""
                                     }
