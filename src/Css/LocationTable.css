@@ -266,11 +266,12 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     color: #82828b;
 }
 
-.action-dropdown.dropdown{
+.action-dropdown.dropdown {
     background-color: #F5F8FA;
     border-radius: 5.525px;
 }
-.action-dropdown.dropdown .dropdown-toggle::after{
+
+.action-dropdown.dropdown .dropdown-toggle::after {
     right: 15%;
 }
 
@@ -540,7 +541,7 @@ button.btn-fill:hover img {
     background-color: #fff;
 }
 
-.add-group-model-footer{
+.add-group-model-footer {
     padding: 0 18px 17px 18px;
     display: flex;
     justify-content: flex-end;
@@ -561,10 +562,13 @@ button.btn-fill:hover img {
     padding: 11px 17px;
     border: none;
 }
-.add-group-cancel:hover, .add-group-cancel:focus{
+
+.add-group-cancel:hover,
+.add-group-cancel:focus {
     background-color: #F5F8FA;
     color: #7E8299;
 }
+
 .add-group-add {
     font-style: normal;
     font-weight: 400;
@@ -577,17 +581,20 @@ button.btn-fill:hover img {
     padding: 11px 17px;
     border: none;
 }
-.add-group-add:hover, .add-group-add:focus{
+
+.add-group-add:hover,
+.add-group-add:focus {
     background-color: #3292EB;
     color: #FFFFFF;
 }
+
 .location-add-group-model {
     position: absolute;
     right: 3%;
     top: 3%;
     z-index: 99;
 }
- 
+
 @media (max-width: 1366px) {
 
     .btn-null,
@@ -626,15 +633,61 @@ button.btn-fill:hover img {
 @media (max-width: 1199px) {}
 
 @media (max-width: 991px) {
-    .action-dropdown.dropdown .dropdown-toggle::after{
+    .action-dropdown.dropdown .dropdown-toggle::after {
         right: 7%;
         width: 9px;
         height: 7px;
     }
 }
 
-@media (max-width: 767px) {}
+@media (max-width: 767px) {
 
-@media (max-width: 575px) {}
+    .dashboard-table {
+        overflow-x: scroll;
+    }
+}
+
+@media (max-width: 575px) {
+    .new-wastemgmt-model .modal-dialog {
+        min-width: 90vw !important;
+    }
+
+    .table-top {
+        display: block;
+    }
+
+    .table-top-right {
+        justify-content: start;
+        margin-top: 21px;
+    }
+
+    /* .logoImage img{
+        max-width: 100%;
+    } */
+    /* nav.sidebar-nav {
+        padding: 21px;
+        width: 70px;
+    } */
+    .sidebar-view {
+        width: 235px;
+    }
+
+    .logoImage img {
+        max-width: 40px;
+        width: 100%;
+        padding-top: 30px;
+    }
+
+    nav.sidebar-nav {
+        padding: 0px;
+        width: 70px;
+    }
+
+    .offcanvas-lg {
+        max-width: 50%;
+    }
+
+}
+
 
 @media (max-width: 479px) {}
