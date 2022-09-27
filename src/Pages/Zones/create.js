@@ -449,7 +449,7 @@ const AddZone = (props) => {
                     <Form>
                       <Row>
                         <Col lg={12}>
-                          <Form.Group className="location-select" controlId="">
+                          <Form.Group className="location-select">
                             <Form.Label>
                               Address <span className="require-star">*</span>{" "}
                             </Form.Label>

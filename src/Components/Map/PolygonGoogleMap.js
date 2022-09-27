@@ -21,6 +21,7 @@ var drawnPolygon = [];
 
 const PolygonGoogleMap = (props) => {
   const googleM = window.google;
+  const [polygonMap, setpolygonMap] = useState("");
 
   const clearSelection = () => {
     if (selectedShape) {
@@ -125,6 +126,7 @@ const PolygonGoogleMap = (props) => {
       disableDefaultUI: true,
       zoomControl: false,
     });
+    setpolygonMap(map);
 
     var polyOptions = {
       strokeWeight: 0,
@@ -260,7 +262,7 @@ const PolygonGoogleMap = (props) => {
             position: place.geometry.location,
           })
         );
-
+        console.log("check use of markers ===> ", markers);
         if (place.geometry.viewport) {
           // Only geocodes have viewport.
           bounds.union(place.geometry.viewport);
