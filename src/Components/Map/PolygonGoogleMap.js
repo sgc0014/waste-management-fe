@@ -43,7 +43,7 @@ const PolygonGoogleMap = (props) => {
 
   const deleteSelectedShape = () => {
     if (selectedShape) {
-      var selectedShapeCoords = selectedShape.latLngs.Rd[0].Rd;
+      var selectedShapeCoords = selectedShape.getPath().getArray();
       var checkExist = drawnPolygon.indexOf(selectedShapeCoords);
       if (checkExist != -1) {
         var NewdrawnPolygon = drawnPolygon.splice(checkExist, 1);

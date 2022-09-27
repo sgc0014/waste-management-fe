@@ -44,7 +44,7 @@ function LocationTypes(props) {
     suceessDeleteLocationType,
     allLocationType,
     successSelectedDeleteLocationType,
-    successAddLocationType
+    successAddLocationType,
   } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   let SERVER_URL = "http://132.145.149.69:8000";
@@ -75,7 +75,7 @@ function LocationTypes(props) {
   const [SelectedLocationType, setSelectedLocationType] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [buttonVisible, setbuttonVisible] = useState(false);
-  const [buttonType, setbuttonType] = useState('');
+  const [buttonType, setbuttonType] = useState("");
 
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -146,16 +146,15 @@ function LocationTypes(props) {
   function createLocationTypes(type) {
     setbuttonType(type);
     let requiredCheck = false;
-    if (nameLocationType === '') {
-      toast.error('Please Enter Name.');
+    if (nameLocationType === "") {
+      toast.error("Please Enter Name.");
       requiredCheck = true;
     }
-    if (locationTypeAttribute === '') {
-      toast.error('Please Enter Attribute.');
+    if (locationTypeAttribute === "") {
+      toast.error("Please Enter Attribute.");
       requiredCheck = true;
     }
-    if(requiredCheck)
-    {
+    if (requiredCheck) {
       return false;
     }
     const locationtypeData = {
@@ -168,11 +167,11 @@ function LocationTypes(props) {
 
   useEffect(() => {
     if (successAddLocationType?.id) {
-      toast.success('Location Type Added Successfully.');
-      if (buttonType === 'save&add') {
-        setnameLocationType('');
-        setlocationTypeAttribute('');
-        setdescriptionLoationType('');
+      toast.success("Location Type Added Successfully.");
+      if (buttonType === "save&add") {
+        setnameLocationType("");
+        setlocationTypeAttribute("");
+        setdescriptionLoationType("");
       } else {
         handleClose();
         dispatch(getLocationTypesList());
@@ -232,16 +231,15 @@ function LocationTypes(props) {
   // Start Edit Location function
   function editLocationType() {
     let requiredCheck = false;
-    if (nameLocationTypeEdit === '') {
-      toast.error('Please Enter Name.');
+    if (nameLocationTypeEdit === "") {
+      toast.error("Please Enter Name.");
       requiredCheck = true;
     }
-    if (locationTypeAttributeEdit === '') {
-      toast.error('Please Enter Attribute.');
+    if (locationTypeAttributeEdit === "") {
+      toast.error("Please Enter Attribute.");
       requiredCheck = true;
     }
-    if(requiredCheck)
-    {
+    if (requiredCheck) {
       return false;
     }
     axios
@@ -413,9 +411,7 @@ function LocationTypes(props) {
                       </Col>
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description{" "}
-                          </Form.Label>
+                          <Form.Label>Description </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
@@ -442,13 +438,17 @@ function LocationTypes(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button className="btn-outline" variant="" onClick={() => createLocationTypes('save&add')}>
+                    <Button
+                      className="btn-outline"
+                      variant=""
+                      onClick={() => createLocationTypes("save&add")}
+                    >
                       Save & Add Another
                     </Button>
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={() => createLocationTypes('save')}
+                      onClick={() => createLocationTypes("save")}
                     >
                       {/* Same as */}
                       Save
@@ -517,9 +517,7 @@ function LocationTypes(props) {
                       </Col>
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description{" "}
-                          </Form.Label>
+                          <Form.Label>Description </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
@@ -641,9 +639,7 @@ function LocationTypes(props) {
                       </Col>
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description{" "}
-                          </Form.Label>
+                          <Form.Label>Description </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
@@ -870,10 +866,10 @@ function LocationTypes(props) {
                                   <td>{data.description}</td>
                                   <td>{data.created_by.username}</td>
                                   <td>
-                                {moment(data.createdAt).format(
-                                  "DD-MM-YYYY hh:mm:ss"
-                                )}
-                              </td>
+                                    {moment(data.createdAt).format(
+                                      "DD-MM-YYYY hh:mm:ss"
+                                    )}
+                                  </td>
                                   <td>
                                     <Dropdown className="action-dropdown">
                                       <Dropdown.Toggle

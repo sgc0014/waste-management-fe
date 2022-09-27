@@ -1131,13 +1131,14 @@ function Location(props) {
                           {viewAction ? (
                             <div className="model-customer-box">
                               <ul>
-                                {CustomersEdit?.map((row) => (
-                                  <li>
-                                    <span class="customer-list mb-1">
-                                      {row.name}
-                                    </span>
-                                  </li>
-                                ))}
+                                {CustomersEdit.length > 0 &&
+                                  CustomersEdit?.map((row) => (
+                                    <li>
+                                      <span class="customer-list mb-1">
+                                        {row.name}
+                                      </span>
+                                    </li>
+                                  ))}
                               </ul>
                             </div>
                           ) : (
