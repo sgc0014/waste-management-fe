@@ -76,7 +76,7 @@
 }
 /* sidebar-1 */
 .dashboard-data {
-  display: flex;
+  /* display: flex; */
 }
 
 .left-side-menu {
@@ -709,7 +709,14 @@ button.navigation-btn.btn {
   }
 }
 
-@media (max-width: 767px) {}
+@media (max-width: 767px) {
+  .dashboard-data{
+    display: block;
+  }
+  /* .dashboard-top-header{
+    display: block;
+  } */
+}
 
 @media (max-width: 575px) {}
 

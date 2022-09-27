@@ -260,7 +260,7 @@ const AddZone = (props) => {
 
   const handleAddressChange = (val) => {
     setAddress(val);
-  }
+  };
 
   // ===============================Start Zone Add================================
   const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZone/`;
@@ -542,7 +542,7 @@ const AddZone = (props) => {
                               onClick={(e) => {
                                 document
                                   .querySelector(
-                                    ".new-zone-map .gmnoprint div:last-child button"
+                                    ".new-zone-map .gmnoprint[role='menubar'] div:last-child button"
                                   )
                                   .click();
                               }}
@@ -814,7 +814,7 @@ const AddZone = (props) => {
                       onClick={(e) => {
                         document
                           .querySelector(
-                            ".zone-map .gmnoprint div:last-child button"
+                            ".zone-map .gmnoprint[role='menubar'] div:last-child button"
                           )
                           .click();
                       }}

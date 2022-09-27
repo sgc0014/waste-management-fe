@@ -40,12 +40,12 @@
     position: absolute !important;
   }
 
-  .gmnoprint > div {
+  .gmnoprint[role="menubar"] > div {
     display: none;
 }
-.gmnoprint > div:first-child{
+.gmnoprint[role="menubar"] > div:first-child{
     display: block;
 }
-.zone-map .gmnoprint > div{
+.zone-map .gmnoprint[role="menubar"] > div{
   display: none;
 }
