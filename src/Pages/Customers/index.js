@@ -23,7 +23,9 @@ import {
   deleteSingleCustomer,
   setInitialVal,
   deleteSelectedCustomers,
+  getAllCustomerTypes,
 } from "../../Redux/Action/userAction.js";
+import { getZoneList } from "../../Redux/Action/zoneAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
 import { toast } from "react-toastify";
@@ -32,8 +34,13 @@ let PageSize = 10;
 function Customers(props) {
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
-  const { allCustomer, successDeleteCustomer, successDeleteSelectedCustomer } =
-    useSelector((state) => state.userReducer);
+  const { allZone } = useSelector((state) => state.zoneReducer);
+  const {
+    allCustomer,
+    successDeleteCustomer,
+    successDeleteSelectedCustomer,
+    allCustomerType,
+  } = useSelector((state) => state.userReducer);
 
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -45,6 +52,13 @@ function Customers(props) {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [SelectedCustomer, setSelectedCustomer] = useState([]);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [CustType, setCustType] = useState("");
+  const [CustName, setCustName] = useState("");
+  const [CustCity, setCustCity] = useState("");
+  const [CustAddress, setCustAddress] = useState("");
+  const [CustMobile, setCustMobile] = useState("");
+  const [CustEmail, setCustEmail] = useState("");
+  const [CustContactName, setCustContactName] = useState("");
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
@@ -124,6 +138,12 @@ function Customers(props) {
     dispatch(deleteSelectedCustomers(Ids));
   };
 
+  const handleAddCustomer = () => {
+    handleShow();
+    dispatch(getAllCustomerTypes());
+    dispatch(getZoneList());
+  };
+
   useEffect(() => {
     if (successDeleteSelectedCustomer === 204) {
       dispatch(getAllCustomers());
@@ -146,6 +166,8 @@ function Customers(props) {
   useEffect(() => {
     dispatch(getAllCustomers());
   }, []);
+
+  const handleSaveCustomer = () => {};
 
   return (
     <>
@@ -173,7 +195,12 @@ function Customers(props) {
                             Customers Name
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="Name Here" />
+                          <Form.Control
+                            type="name"
+                            placeholder="Name Here"
+                            onChange={(e) => setCustName(e.target.value)}
+                            value={CustName}
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -181,8 +208,20 @@ function Customers(props) {
                           <Form.Label>
                             Customer Type<span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Select>
-                            <option>Default select</option>
+                          <Form.Select
+                            onChange={(e) => setCustType(e.target.value)}
+                            value={CustType}
+                          >
+                            <option value="">Select type</option>
+                            {allCustomerType?.results?.map((cusData) => {
+                              return (
+                                <>
+                                  <option value={cusData.id}>
+                                    {cusData.name}
+                                  </option>
+                                </>
+                              );
+                            })}
                           </Form.Select>
                           <Form.Text className="text-muted my-2 d-block">
                             <Nav.Link>+ Create New Type</Nav.Link>
@@ -195,7 +234,10 @@ function Customers(props) {
                           <Form.Label>
                             City<span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Select>
+                          <Form.Select
+                            onChange={(e) => setCustCity(e.target.value)}
+                            value={CustCity}
+                          >
                             <option>Select City</option>
                           </Form.Select>
                         </Form.Group>
@@ -206,7 +248,16 @@ function Customers(props) {
                             Zone<span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select>
-                            <option>Select Zone</option>
+                            <option value="">Select Zone</option>
+                            {allZone?.results?.map((zoneData) => {
+                              return (
+                                <>
+                                  <option value={zoneData.id}>
+                                    {zoneData.name}
+                                  </option>
+                                </>
+                              );
+                            })}
                           </Form.Select>
                         </Form.Group>
                       </Col>
@@ -219,13 +270,20 @@ function Customers(props) {
                           <Form.Control
                             type="name"
                             placeholder="Costas Costas"
+                            onChange={(e) => setCustContactName(e.target.value)}
+                            value={CustContactName}
                           />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Address</Form.Label>
-                          <Form.Control type="name" placeholder="address 23" />
+                          <Form.Control
+                            type="name"
+                            placeholder="address 23"
+                            onChange={(e) => setCustAddress(e.target.value)}
+                            value={CustAddress}
+                          />
                         </Form.Group>
                       </Col>
                       <p className="model-fields-title">Location information</p>
@@ -237,6 +295,8 @@ function Customers(props) {
                           <Form.Control
                             type="name"
                             placeholder="+34 553 343 4343"
+                            onChange={(e) => setCustMobile(e.target.value)}
+                            value={CustMobile}
                           />
                         </Form.Group>
                       </Col>
@@ -248,6 +308,8 @@ function Customers(props) {
                           <Form.Control
                             type="name"
                             placeholder="Email@email.com"
+                            onChange={(e) => setCustEmail(e.target.value)}
+                            value={CustEmail}
                           />
                         </Form.Group>
                       </Col>
@@ -271,7 +333,7 @@ function Customers(props) {
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={handleClose}
+                      onClick={handleSaveCustomer}
                     >
                       Save Place
                     </Button>
@@ -379,7 +441,7 @@ function Customers(props) {
                         <Button
                           variant=""
                           className="btn btn-fill"
-                          onClick={handleShow}
+                          onClick={handleAddCustomer}
                         >
                           <img src={addIconColor} alt="" /> Add Customer
                         </Button>

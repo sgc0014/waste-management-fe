@@ -3,6 +3,7 @@ import {
   GET_ALL_CUSTOMERS,
   GET_DELETE_CUSTOMER_RESPONSE,
   GET_DELETE_SELECTED_CUSTOMER_RESPONSE,
+  GET_ALL_CUSTOMER_TYPES,
 } from "./types.js";
 
 // Get all customers
@@ -13,6 +14,16 @@ export const getAllCustomers = () => (dispatch) =>
 
 export const getAllCustomersResponse = (allCustomers) => {
   return { type: GET_ALL_CUSTOMERS, payload: allCustomers };
+};
+
+// Get all customer types
+export const getAllCustomerTypes = () => (dispatch) =>
+  axios
+    .get("/user/allCustomerType/")
+    .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));
+
+export const getAllCustomerTypesResponse = (allCustomerTypes) => {
+  return { type: GET_ALL_CUSTOMER_TYPES, payload: allCustomerTypes };
 };
 
 // Delete single customer
