@@ -1,41 +1,51 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { Col, Row, Form, Button, Nav, Modal } from 'react-bootstrap';
-import FloatingLabel from 'react-bootstrap/FloatingLabel';
-import locationicon from '../../assets/images/locationicon.svg';
-import GoogleCustomMap from '../../Components/Map/GoogleCustomMap';
-import { toast } from 'react-toastify';
-import axios from 'axios';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useState, useMemo, useEffect } from "react";
+import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
+import FloatingLabel from "react-bootstrap/FloatingLabel";
+import locationicon from "../../assets/images/locationicon.svg";
+import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import { toast } from "react-toastify";
+import axios from "axios";
+import { useDispatch, useSelector } from "react-redux";
+import { Multiselect } from "multiselect-react-dropdown";
 import {
   getLocationDetail,
   getLocationTypesList,
-} from '../../Redux/Action/locationAction.js';
-import { AddType } from '../../Components';
+  setInitialVal,
+  saveLocation,
+} from "../../Redux/Action/locationAction.js";
+import { AddType } from "../../Components";
+import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
 const AddLocation = (props) => {
-  var Token = '';
-  const APIkey = 'Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4';
+  var Token = "";
+  const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
   const baseURL = `http://132.145.149.69:8000/api/user/login/`;
   const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
 
   const { show, handleClose, handleAddType } = props;
-  const { allLocationType } = useSelector((state) => state.locationReducer);
+  const { allLocationType, successAddLocation } = useSelector(
+    (state) => state.locationReducer
+  );
+  const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
-  const [Name, setName] = useState('');
-  const [Address, setAddress] = useState('');
-  const [Description, setDescription] = useState('');
+  const [Name, setName] = useState("");
+  const [Address, setAddress] = useState("");
+  const [Description, setDescription] = useState("");
   const [geofenceRadius, setgeofenceRadius] = useState(500);
   const [selectAllLocation, setSelectAllLocation] = useState(false);
-  const [locationType, setLocationType] = useState('');
+  const [locationType, setLocationType] = useState("");
   const [showEditModal, setshowEditModal] = useState(false);
   const [AutocompleteList, setAutocompleteList] = useState([]);
-  const [coords, setcoords] = useState({ lat: '', lng: '' });
-  const [getAccessToken, setAccessToken] = useState('');
+  const [coords, setcoords] = useState({ lat: "", lng: "" });
+  const [getAccessToken, setAccessToken] = useState("");
   const [post, setPost] = React.useState(null);
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [CustomerGroups, setCustomerGroups] = useState("");
+  const [AddLocationBtnType, setAddLocationBtnType] = useState("");
 
   let config = {
     headers: {
-      Accept: 'application/json',
+      Accept: "application/json",
       Authorization: `Bearer ${getAccessToken}`,
     },
   };
@@ -43,17 +53,28 @@ const AddLocation = (props) => {
   useEffect(() => {
     axios
       .post(baseURL, {
-        email: 'admin@gmail.com',
-        password: 'admin@123',
+        email: "admin@gmail.com",
+        password: "admin@123",
       })
       .then((response) => {
         Token = response.data.token.access;
-        localStorage.setItem('token', Token);
+        localStorage.setItem("token", Token);
         setAccessToken(Token);
         dispatch(getLocationDetail());
         getLocation();
       });
   }, [post]);
+
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.user,
+        name: data.first_name + " " + data.last_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
 
   useEffect(() => {
     dispatch(getLocationTypesList());
@@ -69,7 +90,7 @@ const AddLocation = (props) => {
       navigator.geolocation.getCurrentPosition(showPosition);
     } else {
       // x.innerHTML = "Geolocation is not supported by this browser.";
-      alert('Geolocation is not supported by this browser.');
+      alert("Geolocation is not supported by this browser.");
     }
   };
 
@@ -87,7 +108,7 @@ const AddLocation = (props) => {
   };
 
   const requestLocation = () => {
-    if ('geolocation' in navigator) {
+    if ("geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(showPosition);
     }
   };
@@ -122,18 +143,18 @@ const AddLocation = (props) => {
   const autosuggest = (e) => {
     let searchString = e.target.value;
     setAddress(searchString);
-    if (searchString != '') {
+    if (searchString != "") {
       fetch(
         `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
       )
         .then((res) => res.json())
         .then((json) => {
-          console.log('marker list ==> ', json);
+          console.log("marker list ==> ", json);
           var innerHTML = [];
           var innerHTMLEdit = [];
           if (json.length != 0) {
             let dropData = json.items.map((item) => {
-              if ((item.position != undefined) & (item.position != ''))
+              if ((item.position != undefined) & (item.position != ""))
                 innerHTML.push({
                   lat: item.position.lat,
                   lng: item.position.lng,
@@ -152,47 +173,56 @@ const AddLocation = (props) => {
   };
 
   const createLocation = (buttontype) => {
-    if (Name === '') {
-      toast.error('Please Enter Name');
+    let requiredCheck = false;
+    if (Name === "") {
+      toast.error("Please enter name");
+      requiredCheck = true;
     }
-    if (Description === '') {
-      toast.error('Please Enter Description');
+    if (locationType === "") {
+      toast.error("Please select location type");
+      requiredCheck = true;
     }
-    if (Address === '') {
-      toast.error('Please Enter Address');
+    if (Address === "") {
+      toast.error("Please enter address");
+      requiredCheck = true;
     }
-    axios
-      .post(
-        locationUrl,
-        {
-          name: Name,
-          description: Description,
-          address: Address,
-          latitude: coords.lat,
-          longitude: coords.lng,
-          geofence_radius: geofenceRadius,
-          type: locationType,
-          customers: [1],
-        },
-        config
-      )
-      .then((response) => {
-        setPost(response.data);
-        toast.success('Location Added Sucessfully.');
-        if (buttontype === 'save&add') {
-          setName('');
-          setAddress('');
-          setLocationType('');
-          setDescription('');
-          setgeofenceRadius(500);
-        } else {
-          handleClose();
-        }
+    if (requiredCheck) {
+      return false;
+    }
+    setAddLocationBtnType(buttontype);
+    let tempCustomers = [];
+    CustomerGroups &&
+      CustomerGroups?.map((data) => tempCustomers.push(data.id));
+    dispatch(
+      saveLocation({
+        name: Name,
+        description: Description,
+        address: Address,
+        latitude: coords.lat,
+        longitude: coords.lng,
+        geofence_radius: geofenceRadius,
+        type: locationType,
+        customers: tempCustomers,
       })
-      .catch((error) => {
-        toast.error('Please Add Correct Value.');
-      });
+    );
   };
+
+  useEffect(() => {
+    if (successAddLocation === 201) {
+      toast.success("Location Added Sucessfully.");
+      if (AddLocationBtnType === "save&add") {
+        setName("");
+        setAddress("");
+        setLocationType("");
+        setDescription("");
+        setgeofenceRadius(500);
+      } else {
+        handleClose();
+      }
+      dispatch(getLocationDetail());
+      dispatch(setInitialVal());
+    }
+  }, [successAddLocation]);
 
   return (
     <>
@@ -207,7 +237,7 @@ const AddLocation = (props) => {
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>
-                      Name <span className="require-star">*</span>{' '}
+                      Name <span className="require-star">*</span>{" "}
                     </Form.Label>
                     <Form.Control
                       type="name"
@@ -221,7 +251,7 @@ const AddLocation = (props) => {
                 <Col lg={6}>
                   <Form.Group className=" " controlId="">
                     <Form.Label>
-                      Location Type <span className="require-star">*</span>{' '}
+                      Location Type <span className="require-star">*</span>{" "}
                     </Form.Label>
                     <Form.Select
                       aria-label="Default select example"
@@ -251,14 +281,12 @@ const AddLocation = (props) => {
                 </Col>
                 <Col lg={12}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>
-                      Description <span className="require-star">*</span>{' '}
-                    </Form.Label>
+                    <Form.Label>Description </Form.Label>
                     <FloatingLabel controlId="floatingTextarea2">
                       <Form.Control
                         as="textarea"
                         placeholder="Short Description Here (50 words)"
-                        style={{ height: '150px' }}
+                        style={{ height: "150px" }}
                         // defaultValue={Description}
                         value={Description}
                         onChange={(e) => setDescription(e.target.value)}
@@ -268,7 +296,7 @@ const AddLocation = (props) => {
                 </Col>
                 <Col lg={12}>
                   <Form.Label>
-                    Address <span className="require-star">*</span>{' '}
+                    Address <span className="require-star">*</span>{" "}
                   </Form.Label>
                   <Form.Control
                     type="name"
@@ -313,7 +341,7 @@ const AddLocation = (props) => {
                       </ul>
                     </div>
                   ) : (
-                    ''
+                    ""
                   )}
                 </Col>
 
@@ -321,10 +349,7 @@ const AddLocation = (props) => {
                     <LocationMap />
                 </Col> */}
                 <Col lg={6} className="my-3">
-                  <Form.Label>
-                    Geofence radius
-                    <span className="require-star">*</span>
-                  </Form.Label>
+                  <Form.Label>Geofence radius</Form.Label>
                   <Form.Select
                     // defaultValue={geofenceRadius}
                     value={geofenceRadius}
@@ -355,6 +380,17 @@ const AddLocation = (props) => {
                   {/* </div> */}
                   {/* <DisplayMapFC /> */}
                 </Col>
+
+                <Col lg={6} className="my-3">
+                  <Form.Label>Add Customer(s)</Form.Label>
+                  <Multiselect
+                    options={CustomersOptions}
+                    displayValue="name"
+                    selectedValues={CustomerGroups}
+                    onSelect={(data) => setCustomerGroups(data)}
+                    onRemove={(data) => setCustomerGroups(data)}
+                  />
+                </Col>
               </Row>
             </Form>
           </Modal.Body>
@@ -367,7 +403,7 @@ const AddLocation = (props) => {
             <div className="model-footer-right">
               <Button
                 className="btn-outline"
-                onClick={() => createLocation('save&add')}
+                onClick={() => createLocation("save&add")}
                 //     clearValue(); //   (() => { // {() =>
                 //     console.log("Clear Console Clocked");
                 //   })()(() => {
@@ -383,7 +419,7 @@ const AddLocation = (props) => {
               <Button
                 className="btn-fill"
                 variant=""
-                onClick={() => createLocation('save')}
+                onClick={() => createLocation("save")}
                 //   (() => { // {() =>
                 //     clearValue();
                 //   })()(() => {

@@ -55,6 +55,9 @@
     color: #7E8299;
     border-radius: 0;
 }
+.hide-option-preview .search-wrapper span {
+    display: none;
+}
 .search-wrapper input.searchBox {
     background-color: #fff;
     border: 1px solid #ced4da;

@@ -10,6 +10,7 @@ import {
   Table,
   Dropdown,
 } from "react-bootstrap";
+import moment from "moment";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { CustomizedButton } from "../../Components";
 import axios from "axios";
@@ -259,18 +260,27 @@ function Location(props) {
   }
 
   function createLocation(buttontype) {
+    let requiredCheck = false;
     if (Name === "") {
-      toast.error("Please Enter Name");
+      toast.error("Please enter name");
+      requiredCheck = true;
     }
-    if (Description === "") {
-      toast.error("Please Enter Description");
+    if (locationType === "") {
+      toast.error("Please select location type");
+      requiredCheck = true;
     }
     if (Address === "") {
-      toast.error("Please Enter Address");
+      toast.error("Please enter address");
+      requiredCheck = true;
+    }
+    console.log("check add locatgion -=> ", requiredCheck, CustomerGroups);
+    if (requiredCheck) {
+      return false;
     }
     setAddLocationBtnType(buttontype);
     let tempCustomers = [];
-    CustomerGroups?.map((data) => tempCustomers.push(data.id));
+    CustomerGroups &&
+      CustomerGroups?.map((data) => tempCustomers.push(data.id));
     dispatch(
       saveLocation({
         name: Name,
@@ -378,8 +388,25 @@ function Location(props) {
   // Start Edit Location function
 
   function editLocation() {
+    let requiredCheck = false;
+    if (nameEdit === "") {
+      toast.error("Please enter name");
+      requiredCheck = true;
+    }
+    if (locationTypeEdit === "") {
+      toast.error("Please select location type");
+      requiredCheck = true;
+    }
+    if (Address === "") {
+      toast.error("Please enter address");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
     let tempCustomers = [];
-    EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
+    EditCustomerGroups &&
+      EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
     axios
       .put(
         `http://132.145.149.69:8000/api/location/accessSingleLocation/${editId}/`,
@@ -404,7 +431,7 @@ function Location(props) {
         setPost(response.data);
         // setName();
         toast.success("Location Updated Sucessfully.");
-
+        dispatch(getLocationDetail());
         handleEditModalClose();
       });
   }
@@ -417,7 +444,11 @@ function Location(props) {
 
   const autosuggest = (e) => {
     let searchString = e.target.value;
-    setAddress(searchString);
+    if (editAction) {
+      setAddressEdit(searchString);
+    } else {
+      setAddress(searchString);
+    }
     if (searchString != "") {
       fetch(
         `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
@@ -448,7 +479,11 @@ function Location(props) {
   };
 
   const addMarkerToMap = (lat, lng, title) => {
-    setAddress(title);
+    if (editAction) {
+      setAddressEdit(title);
+    } else {
+      setAddress(title);
+    }
     setAutocompleteList([]);
     setAutocompleteListEdit([]);
 
@@ -695,9 +730,7 @@ function Location(props) {
                       </Col>
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
-                          </Form.Label>
+                          <Form.Label>Description </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
@@ -762,10 +795,7 @@ function Location(props) {
                       </Col>
 
                       <Col lg={6} className="my-3">
-                        <Form.Label>
-                          Geofence radius
-                          <span className="require-star">*</span>
-                        </Form.Label>
+                        <Form.Label>Geofence radius</Form.Label>
                         <Form.Select
                           // defaultValue={geofenceRadius}
                           value={geofenceRadius}
@@ -799,10 +829,7 @@ function Location(props) {
                       </Col>
 
                       <Col lg={6} className="my-3">
-                        <Form.Label>
-                          Add Customer(s)
-                          <span className="require-star">*</span>
-                        </Form.Label>
+                        <Form.Label>Add Customer(s)</Form.Label>
                         <Multiselect
                           options={CustomersOptions}
                           displayValue="name"
@@ -991,9 +1018,7 @@ function Location(props) {
                       </Col>
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
-                          </Form.Label>
+                          <Form.Label>Description </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
@@ -1017,8 +1042,8 @@ function Location(props) {
                           <Form.Control
                             type="name"
                             placeholder={addressEdit}
-                            defaultValue={Address}
-                            value={Address}
+                            defaultValue={addressEdit}
+                            value={addressEdit}
                             onChange={(e) => autosuggest(e)}
                             readOnly={viewAction}
                           />
@@ -1069,10 +1094,7 @@ function Location(props) {
                         </div>
                       </Col>
                       <Col lg={6} className="my-3">
-                        <Form.Label>
-                          Geofence radius{" "}
-                          <span className="require-star">*</span>{" "}
-                        </Form.Label>
+                        <Form.Label>Geofence radius </Form.Label>
                         <Form.Select
                           defaultValue={geofenceRadiusEdit}
                           value={geofenceRadiusEdit}
@@ -1106,7 +1128,6 @@ function Location(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Customer(s)</Form.Label>
-                          <span className="require-star">*</span>
                           {viewAction ? (
                             <div className="model-customer-box">
                               <ul>
@@ -1330,6 +1351,7 @@ function Location(props) {
                         <th>customer(s)</th>
                         <th>DESCRIPTION (OPTIONAL)</th>
                         <th>CREATED BY</th>
+                        <th>CREATED AT</th>
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -1394,6 +1416,11 @@ function Location(props) {
                                 <p>{data.description}</p>
                               </td>
                               <td>{data.created_by.username}</td>
+                              <td>
+                                {moment(data.createdAt).format(
+                                  "DD-MM-YYYY hh:mm:ss"
+                                )}
+                              </td>
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle

@@ -14,6 +14,7 @@ import {
 } from 'react-bootstrap';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import { BiSearch } from 'react-icons/bi';
+import moment from "moment";
 import addIconColor from '../../assets/images/add-iconColor.svg';
 import Header from '../../Components/Header';
 import '../../Css/ZoneTypes.css';
@@ -97,16 +98,21 @@ function Zones(props) {
 
   // Start Add Zone Types
 
-  const usersData = {
-    name: zoneTypesName,
-    description: zoneTypesDescription,
-  };
-
+  
   function createZoneTypes(type) {
-    // if (zoneTypesName === "" || zoneTypesDescription === "") {
-    //   toast.error("Enter Require Value.");
-    //   // setErrors({ ...errors, nameLocationType: null });
-    // } else {
+      let requiredCheck = false;
+      if (zoneTypesName === '') {
+        toast.error('Please enter zone type name.');
+        requiredCheck = true;
+      }
+      if(requiredCheck)
+      {
+        return false;
+      }
+      const usersData = {
+        name: zoneTypesName,
+        description: zoneTypesDescription,
+      };
     axios
       .post(baseZoneTypesurl, usersData, config)
       .then((response) => {
@@ -120,6 +126,7 @@ function Zones(props) {
         }
         setZoneTypes([response.data]);
         // setallZoneTypes(response);
+        dispatch(getZoneTypesList());
       })
       .catch((error) => {
         toast.error('Enter Correct Value.');
@@ -157,6 +164,7 @@ function Zones(props) {
         setZoneTypes(response.data);
         toast.error('Zone Type Deleted Successfully.');
         handleDeleteModalClose();
+        handleEditClose();
       });
   }
   // ==============================End Delete Zone Type================================
@@ -191,6 +199,15 @@ function Zones(props) {
   }
 
   const editZoneType = () => {
+    let requiredCheck = false;
+    if (nameEdit === '') {
+      toast.error('Please enter zone type name.');
+      requiredCheck = true;
+    }
+    if(requiredCheck)
+    {
+      return false;
+    }
     axios
       .put(
         `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${editId}/`,
@@ -349,7 +366,6 @@ function Zones(props) {
                               <Form.Group className="mb-3" controlId="">
                                 <Form.Label>
                                   Description{' '}
-                                  <span className="require-star">*</span>{' '}
                                 </Form.Label>
                                 <FloatingLabel controlId="floatingTextarea2">
                                   <Form.Control
@@ -413,6 +429,7 @@ function Zones(props) {
                         <th>ZONE Type Name</th>
                         <th>DESCRIPTION</th>
                         <th>CREATED BY</th>
+                        <th>CREATED AT</th>
                         <th>Action</th>
                       </tr>
                     </thead>
@@ -434,6 +451,11 @@ function Zones(props) {
                               <td>{data.name}</td>
                               <td>{data.description}</td>
                               <td>{data.created_by.username}</td>
+                              <td>
+                                {moment(data.createdAt).format(
+                                  "DD-MM-YYYY hh:mm:ss"
+                                )}
+                              </td>
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
@@ -565,7 +587,7 @@ function Zones(props) {
                 <Col lg={12}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>
-                      Description <span className="require-star">*</span>{' '}
+                      Description {' '}
                     </Form.Label>
                     <FloatingLabel controlId="floatingTextarea2">
                       <Form.Control

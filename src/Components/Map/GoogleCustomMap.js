@@ -39,7 +39,7 @@ const GoogleCustomMap = (props) => {
       center={{ lat: data.latitude, lng: data.longitude }}
       zoom={12}
       place={data}
-      googleMapURL="https://maps.googleapis.com/maps/api/js?key="
+      googleMapURL="https://maps.googleapis.com/maps/api/js?key=AIzaSyAHkqvMVI1iM37kxdLO1tDqLL-6J8oU2SA"
       loadingElement={<div style={{ height: `100%` }} />}
       containerElement={<div style={{ height: `300px` }} />}
       mapElement={<div style={{ height: `100%` }} />}

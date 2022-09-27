@@ -13,6 +13,7 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import { CustomizedButton } from "../../Components";
+import moment from "moment";
 import closeIcon from "../../assets/images/close.svg";
 import CustomPagination from "../../CustomPagination";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
@@ -171,7 +172,20 @@ function LocationTypeGroup(props) {
 
   const editLocationTypeGroup = () => {
     let tempLocation = [];
-    locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
+    locationTypeGroupLocation && locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
+    let requiredCheck = false;
+    if (locationTypeGroupEditNameM === "") {
+      toast.error("Please Enter Name");
+      requiredCheck = true;
+    }
+    if (tempLocation.length <= 0) {
+      toast.error("Please Select Location.");
+      requiredCheck = true;
+    }
+    if(requiredCheck)
+    {
+      return false;
+    }
     const updateData = {
       name: locationTypeGroupEditNameM,
       description: locationTypeGroupEditDescM,
@@ -329,7 +343,7 @@ function LocationTypeGroup(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
+                            Description{" "}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
@@ -344,12 +358,12 @@ function LocationTypeGroup(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={6} className="hide-option-preview">
                         <Form.Group
                           className="mb-3 zone-type-created add-location-field"
                           controlId=""
                         >
-                          <Form.Label>Add Location(s)</Form.Label>
+                          <Form.Label>Add Location(s)<span className="require-star">*</span>{" "}</Form.Label>
                           <Multiselect
                             options={location}
                             displayValue="name"
@@ -473,7 +487,7 @@ function LocationTypeGroup(props) {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
+                            Description{" "}
                           </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
@@ -663,7 +677,7 @@ function LocationTypeGroup(props) {
                           variant=""
                           onClick={() => setshowAddTypeModal(true)}
                           icon={addIconColor}
-                          name="Add Location Type"
+                          name="Add Type"
                         />
 
                         <CustomizedButton
@@ -678,7 +692,7 @@ function LocationTypeGroup(props) {
                           className="btn btn-fill"
                           onClick={handleShow}
                           icon={addIconColor}
-                          name="Add Location Type Group"
+                          name="Add Group"
                         />
                       </>
                     )}
@@ -724,6 +738,7 @@ function LocationTypeGroup(props) {
                         <th>DESCRIPTION</th>
                         <th>grouped LOCATION TYPES</th>
                         <th>CREATED BY</th>
+                        <th>CREATED AT</th>
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -759,6 +774,11 @@ function LocationTypeGroup(props) {
                                 )}
                               </td>
                               <td>{data.created_by.username}</td>
+                              <td>
+                                {moment(data.createdAt).format(
+                                  "DD-MM-YYYY hh:mm:ss"
+                                )}
+                              </td>
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
