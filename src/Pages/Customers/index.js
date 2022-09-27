@@ -12,6 +12,7 @@ import {
 } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
+import moment from "moment";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
@@ -550,6 +551,7 @@ function Customers(props) {
                         <th>ZONE</th>
                         <th>CONTACT INFORMATION</th>
                         <th>CREATED BY</th>
+                        <th>CREATED AT</th>
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -589,6 +591,11 @@ function Customers(props) {
                                 {data.mobile}
                               </td>
                               <td>{data.created_by.username}</td>
+                              <td>
+                                {moment(data.createdAt).format(
+                                  "DD-MM-YYYY hh:mm:ss"
+                                )}
+                              </td>
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle

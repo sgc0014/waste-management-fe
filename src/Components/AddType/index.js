@@ -22,34 +22,28 @@ const AddType = (props) => {
   const [errors, setErrors] = useState({});
 
   // ======================Start Add Location Type Handle==================================
-  const locationtypeData = {
-    name: nameLocationType,
-    attribute: locationTypeAttribute,
-    description: descriptionLocationType,
-  };
-
+  
   const createLocationTypes = (type) => {
     setbuttonType(type);
+    let requiredCheck = false;
     if (nameLocationType === '') {
       toast.error('Please Enter Name.');
-    }
-    if (descriptionLocationType === '') {
-      toast.error('Please Enter Description.');
+      requiredCheck = true;
     }
     if (locationTypeAttribute === '') {
       toast.error('Please Enter Attribute.');
+      requiredCheck = true;
     }
-
-    if (
-      nameLocationType === '' ||
-      descriptionLocationType === '' ||
-      locationTypeAttribute === ''
-    ) {
-      // toast.error("Enter All Require Value.");
-      setErrors({ ...errors, nameLocationType: 'Enter Name' });
-    } else {
-      dispatch(saveLocationType(locationtypeData));
+    if(requiredCheck)
+    {
+      return false;
     }
+    const locationtypeData = {
+      name: nameLocationType,
+      attribute: locationTypeAttribute,
+      description: descriptionLocationType,
+    };
+    dispatch(saveLocationType(locationtypeData));
   };
 
   useEffect(() => {
@@ -113,7 +107,7 @@ const AddType = (props) => {
                 <Col lg={12}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>
-                      Description <span className="require-star">*</span>{' '}
+                      Description {' '}
                     </Form.Label>
                     <FloatingLabel controlId="floatingTextarea2">
                       <Form.Control
