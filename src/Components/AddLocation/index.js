@@ -242,9 +242,10 @@ const AddLocation = (props) => {
                     <Form.Control
                       type="name"
                       placeholder="Name Here"
+                      require
                       // defaultValue={Name}
                       value={Name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => setName(e.target.value) }
                     />
                   </Form.Group>
                 </Col>
@@ -348,6 +349,19 @@ const AddLocation = (props) => {
                 {/* <Col lg={12}>
                     <LocationMap />
                 </Col> */}
+               
+
+                <Col lg={12}>
+                  {/* Here  Map Component */}
+                  {/* <div className="map-control"> */}
+                  <GoogleCustomMap
+                    coords={coords}
+                    address={Address}
+                    geofenceRadius={geofenceRadius}
+                  />
+                  {/* </div> */}
+                  {/* <DisplayMapFC /> */}
+                </Col>
                 <Col lg={6} className="my-3">
                   <Form.Label>Geofence radius</Form.Label>
                   <Form.Select
@@ -369,19 +383,7 @@ const AddLocation = (props) => {
                   </p>
                 </Col>
 
-                <Col lg={12}>
-                  {/* Here  Map Component */}
-                  {/* <div className="map-control"> */}
-                  <GoogleCustomMap
-                    coords={coords}
-                    address={Address}
-                    geofenceRadius={geofenceRadius}
-                  />
-                  {/* </div> */}
-                  {/* <DisplayMapFC /> */}
-                </Col>
-
-                <Col lg={6} className="my-3">
+                {/* <Col lg={6} className="my-3">
                   <Form.Label>Add Customer(s)</Form.Label>
                   <Multiselect
                     options={CustomersOptions}
@@ -390,7 +392,7 @@ const AddLocation = (props) => {
                     onSelect={(data) => setCustomerGroups(data)}
                     onRemove={(data) => setCustomerGroups(data)}
                   />
-                </Col>
+                </Col> */}
               </Row>
             </Form>
           </Modal.Body>

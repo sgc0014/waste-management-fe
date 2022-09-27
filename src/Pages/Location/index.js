@@ -1300,7 +1300,7 @@ function Location(props) {
                         <CustomizedButton
                           onClick={() => openLocationGroupModal()}
                           icon={addIconColor}
-                          name="Add Group"
+                          name="Add Group Type"
                         />
                         <CustomizedButton
                           variant=""
@@ -1351,7 +1351,7 @@ function Location(props) {
                         <th>customer(s)</th>
                         <th>DESCRIPTION (OPTIONAL)</th>
                         <th>CREATED BY</th>
-                        <th>CREATED AT</th>
+                        {/* <th>CREATED AT</th> */}
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -1416,11 +1416,11 @@ function Location(props) {
                                 <p>{data.description}</p>
                               </td>
                               <td>{data.created_by.username}</td>
-                              <td>
+                              {/* <td>
                                 {moment(data.createdAt).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
-                              </td>
+                              </td> */}
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle

@@ -269,6 +269,7 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
 .action-dropdown.dropdown {
     background-color: #F5F8FA;
     border-radius: 5.525px;
+    width: 90px;
 }
 
 .action-dropdown.dropdown .dropdown-toggle::after {
@@ -279,6 +280,18 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     font-weight: 400;
     font-size: 12px;
     line-height: 19px;
+    color: #7E8299;
+    background: #FFFFFF;
+    box-shadow: 0px 0px 50px rgba(82, 63, 105, 0.15);
+    border-radius: 6.175px;
+    min-width: 130px;
+    width: 100%;
+    height: 150px;
+    padding-top: 20px;
+}
+
+a.dropdown-item {
+    margin-bottom: 12px;
     color: #7E8299;
 }
 
