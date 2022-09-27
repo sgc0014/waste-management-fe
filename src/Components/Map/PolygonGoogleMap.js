@@ -20,7 +20,7 @@ var colorButtons = {};
 var drawnPolygon = [];
 
 const PolygonGoogleMap = (props) => {
-  const google = window.google;
+  const googleM = window.google;
 
   const clearSelection = () => {
     if (selectedShape) {
@@ -82,7 +82,7 @@ const PolygonGoogleMap = (props) => {
 
   const setSelectedShapeColor = (color) => {
     if (selectedShape) {
-      if (selectedShape.type == google.maps.drawing.OverlayType.POLYLINE) {
+      if (selectedShape.type == googleM.maps.drawing.OverlayType.POLYLINE) {
         selectedShape.set("strokeColor", color);
       } else {
         selectedShape.set("fillColor", color);
@@ -98,7 +98,7 @@ const PolygonGoogleMap = (props) => {
       selectColor(color);
       setSelectedShapeColor(color);
     });
-    // google.maps.event.addEventListener(button, "click", function () {
+    // googleM.maps.event.addEventListener(button, "click", function () {
     //   selectColor(color);
     //   setSelectedShapeColor(color);
     // });
@@ -118,10 +118,10 @@ const PolygonGoogleMap = (props) => {
   };
 
   const initialize = () => {
-    var map = new google.maps.Map(document.getElementById("polygonmap"), {
+    var map = new googleM.maps.Map(document.getElementById("polygonmap"), {
       zoom: 8,
-      center: new google.maps.LatLng(52.25097, 20.97114),
-      mapTypeId: google.maps.MapTypeId.ROADMAP,
+      center: new googleM.maps.LatLng(52.25097, 20.97114),
+      mapTypeId: googleM.maps.MapTypeId.ROADMAP,
       disableDefaultUI: true,
       zoomControl: false,
     });
@@ -134,7 +134,7 @@ const PolygonGoogleMap = (props) => {
     };
     // Creates a drawing manager attached to the map that allows the user to draw
     // markers, lines, and shapes.
-    drawingManager = new google.maps.drawing.DrawingManager({
+    drawingManager = new googleM.maps.drawing.DrawingManager({
       drawingMode: null,
       markerOptions: {
         draggable: true,
@@ -149,7 +149,7 @@ const PolygonGoogleMap = (props) => {
       map: map,
     });
 
-    google.maps.event.addListener(
+    googleM.maps.event.addListener(
       drawingManager,
       "overlaycomplete",
       function (e) {
@@ -157,22 +157,22 @@ const PolygonGoogleMap = (props) => {
 
         newShape.type = e.type;
 
-        if (e.type !== google.maps.drawing.OverlayType.MARKER) {
+        if (e.type !== googleM.maps.drawing.OverlayType.MARKER) {
           // Switch back to non-drawing mode after drawing a shape.
           drawingManager.setDrawingMode(null);
 
           // Add an event listener that selects the newly-drawn shape when the user
           // mouses down on it.
-          google.maps.event.addListener(newShape, "click", function (e) {
+          googleM.maps.event.addListener(newShape, "click", function (e) {
             if (e.vertex !== undefined) {
-              if (newShape.type === google.maps.drawing.OverlayType.POLYGON) {
+              if (newShape.type === googleM.maps.drawing.OverlayType.POLYGON) {
                 var path = newShape.getPaths().getAt(e.path);
                 path.removeAt(e.vertex);
                 if (path.length < 3) {
                   newShape.setMap(null);
                 }
               }
-              if (newShape.type === google.maps.drawing.OverlayType.POLYLINE) {
+              if (newShape.type === googleM.maps.drawing.OverlayType.POLYLINE) {
                 var path = newShape.getPath();
                 path.removeAt(e.vertex);
                 if (path.length < 2) {
@@ -184,7 +184,7 @@ const PolygonGoogleMap = (props) => {
           });
           setSelection(newShape);
         } else {
-          google.maps.event.addListener(newShape, "click", function (e) {
+          googleM.maps.event.addListener(newShape, "click", function (e) {
             setSelection(newShape);
           });
           setSelection(newShape);
@@ -197,13 +197,13 @@ const PolygonGoogleMap = (props) => {
     );
     // Clear the current selection when the drawing mode is changed, or when the
     // map is clicked.
-    google.maps.event.addListener(
+    googleM.maps.event.addListener(
       drawingManager,
       "drawingmode_changed",
       clearSelection
     );
-    google.maps.event.addListener(map, "click", clearSelection);
-    // google.maps.event.addEventListener(
+    googleM.maps.event.addListener(map, "click", clearSelection);
+    // googleM.maps.event.addEventListener(
     //   document.getElementById("delete-button"),
     //   "click",
     //   deleteSelectedShape
@@ -214,7 +214,7 @@ const PolygonGoogleMap = (props) => {
     // SearchBox code
     // Create the search box and link it to the UI element.
     var input = document.getElementById("address-pac-input");
-    var searchBox = new google.maps.places.SearchBox(input);
+    var searchBox = new googleM.maps.places.SearchBox(input);
 
     // Bias the SearchBox results towards current map's viewport.
     map.addListener("bounds_changed", function () {
@@ -238,7 +238,7 @@ const PolygonGoogleMap = (props) => {
       markers = [];
 
       // For each place, get the icon, name and location.
-      var bounds = new google.maps.LatLngBounds();
+      var bounds = new googleM.maps.LatLngBounds();
       places.forEach(function (place) {
         if (!place.geometry) {
           console.log("Returned place contains no geometry");
@@ -246,15 +246,14 @@ const PolygonGoogleMap = (props) => {
         }
         var icon = {
           url: place.icon,
-          size: new google.maps.Size(71, 71),
-          origin: new google.maps.Point(0, 0),
-          anchor: new google.maps.Point(17, 34),
-          scaledSize: new google.maps.Size(25, 25),
+          size: new googleM.maps.Size(71, 71),
+          origin: new googleM.maps.Point(0, 0),
+          anchor: new googleM.maps.Point(17, 34),
+          scaledSize: new googleM.maps.Size(25, 25),
         };
-
         // Create a marker for each place.
         markers.push(
-          new google.maps.Marker({
+          new googleM.maps.Marker({
             map: map,
             icon: icon,
             title: place.name,
@@ -270,6 +269,7 @@ const PolygonGoogleMap = (props) => {
         }
       });
       map.fitBounds(bounds);
+      props.handleAddressChange(places[0].formatted_address);
       props.onClick(places[0].geometry.location);
     });
   };

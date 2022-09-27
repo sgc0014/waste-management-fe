@@ -77,7 +77,7 @@ const AddZone = (props) => {
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [coords, setcoords] = useState({ center: "" });
   const [zoneTypesName, setZoneTypesName] = useState("");
-  const [zoneType, setZoneType] = useState(0);
+  const [zoneType, setZoneType] = useState("");
   const [CurrentPageZone, setCurrentPageZone] = useState(1);
   const [EditZoneName, setEditZoneName] = useState("");
   const [EditZoneType, setEditZoneType] = useState("");
@@ -258,6 +258,10 @@ const AddZone = (props) => {
     }
   }, [SuccessDeleteZone]);
 
+  const handleAddressChange = (val) => {
+    setAddress(val);
+  }
+
   // ===============================Start Zone Add================================
   const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZone/`;
 
@@ -289,6 +293,26 @@ const AddZone = (props) => {
   };
 
   const createZoneTypes = () => {
+    let requiredCheck = false;
+    if (Address === "") {
+      toast.error("Please enter address");
+      requiredCheck = true;
+    }
+    if (zoneTypesName === "") {
+      toast.error("Please enter zone name");
+      requiredCheck = true;
+    }
+    if (zoneType === "") {
+      toast.error("Please select zone type");
+      requiredCheck = true;
+    }
+    if (PolygonFeature <= 0) {
+      toast.error("Please add polygon on map");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
     let cordinates_data = {
       polygon_latlng: PolygonFeature,
       marker_latlng: feature,
@@ -433,9 +457,9 @@ const AddZone = (props) => {
                             <Form.Control
                               type="text"
                               placeholder=""
-                              // value={Address}
+                              value={Address}
                               autoComplete="address-line1"
-                              // onChange={(e) => setAddress(e.target.value)}
+                              onChange={(e) => setAddress(e.target.value)}
                               id="address-pac-input"
                             />
                             <Button
@@ -500,8 +524,9 @@ const AddZone = (props) => {
                               onChange={(e) =>
                                 hanldezonetyChange(e.target.value)
                               }
+                              value={zoneType}
                             >
-                              <option>Select Type</option>
+                              <option value="">Select Type</option>
                               {allZoneType?.results?.map((data) => (
                                 <option value={data.id}>{data.name}</option>
                               ))}
@@ -551,6 +576,7 @@ const AddZone = (props) => {
                             <PolygonGoogleMap
                               onClick={handleMapCoordinates}
                               onChange={handlePolygonCoordinates}
+                              handleAddressChange={handleAddressChange}
                             />
                             {/* =======
 
