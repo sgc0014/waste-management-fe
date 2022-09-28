@@ -13,6 +13,7 @@ import {
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
 import moment from "moment";
+import axios from "axios";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
@@ -24,11 +25,13 @@ import {
   setInitialVal,
   deleteSelectedCustomers,
   getAllCustomerTypes,
+  AddCustomer,
 } from "../../Redux/Action/userAction.js";
 import { getZoneList } from "../../Redux/Action/zoneAction.js";
+import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
-import { toast } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
 
 let PageSize = 10;
 function Customers(props) {
@@ -39,8 +42,10 @@ function Customers(props) {
     allCustomer,
     successDeleteCustomer,
     successDeleteSelectedCustomer,
+    successAddCustomer,
     allCustomerType,
   } = useSelector((state) => state.userReducer);
+  const { allCity } = useSelector((state) => state.cityReducer);
 
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -58,7 +63,11 @@ function Customers(props) {
   const [CustAddress, setCustAddress] = useState("");
   const [CustMobile, setCustMobile] = useState("");
   const [CustEmail, setCustEmail] = useState("");
-  const [CustContactName, setCustContactName] = useState("");
+  const [CustUserName, setCustUserName] = useState("");
+  const [ButtonType, setButtonType] = useState("");
+  const [CustPassword, setCustPassword] = useState("");
+  const [CustConfirmPassword, setCustConfirmPassword] = useState("");
+  const [CustZone, setCustZone] = useState("");
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
@@ -142,6 +151,7 @@ function Customers(props) {
     handleShow();
     dispatch(getAllCustomerTypes());
     dispatch(getZoneList());
+    dispatch(getAllCities());
   };
 
   useEffect(() => {
@@ -167,24 +177,95 @@ function Customers(props) {
     dispatch(getAllCustomers());
   }, []);
 
-  const handleSaveCustomer = () => {
-    // let requiredCheck = false;
-    // if (CustType === "") {
-    //   toast.error("Please select customer type");
-    //   requiredCheck = true;
-    // }
-    // if (CustName === "") {
-    //   toast.error("Please enter customer name");
-    //   requiredCheck = true;
-    // }
-    // if (CustName === "") {
-    //   toast.error("Please enter customer name");
-    //   requiredCheck = true;
-    // }
-    // if (requiredCheck) {
-    //   return false;
-    // }
+  const handleSaveCustomer = (buttonType) => {
+    setButtonType(buttonType);
+    let requiredCheck = false;
+    if (CustName === "") {
+      toast.error("Please enter customer name");
+      requiredCheck = true;
+    }
+    if (CustType === "") {
+      toast.error("Please select customer type");
+      requiredCheck = true;
+    }
+    if (CustUserName === "") {
+      toast.error("Please enter username");
+      requiredCheck = true;
+    }
+    if (CustMobile === "") {
+      toast.error("Please enter customer mobile");
+      requiredCheck = true;
+    }
+    if (CustEmail === "") {
+      toast.error("Please enter customer email");
+      requiredCheck = true;
+    }
+    if (CustPassword === "") {
+      toast.error("Please enter password");
+      requiredCheck = true;
+    }
+    if (CustConfirmPassword === "") {
+      toast.error("Please enter confirm password");
+      requiredCheck = true;
+    }
+    if (CustConfirmPassword != CustPassword) {
+      toast.error("Password and confirm password should be same");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
+    const customerData = {
+      email: CustEmail,
+      username: CustUserName,
+      first_name: CustName,
+      password: CustPassword,
+      password2: CustConfirmPassword,
+      city: CustCity,
+      address: CustAddress,
+      mobile: CustMobile,
+      role: CustType,
+      zones: [CustZone],
+      customer_type: CustType,
+    };
+    dispatch(AddCustomer(customerData));
   };
+
+  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+  useEffect(() => {
+    axios
+      .post(baseURL, {
+        email: "abc@gmail.com",
+        password: "Admin@123",
+      })
+      .then((response) => {
+        const Token = response.data.token.access;
+        localStorage.setItem("token", Token);
+      });
+  }, []);
+
+  useEffect(() => {
+    if (successAddCustomer === 200) {
+      toast.success("Customer create successfully");
+      dispatch(getAllCustomers());
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      if (ButtonType == "save") {
+        handleClose();
+      } else {
+        setCustEmail("");
+        setCustUserName("");
+        setCustName("");
+        setCustPassword("");
+        setCustConfirmPassword("");
+        setCustCity("");
+        setCustAddress("");
+        setCustMobile("");
+        setCustType("");
+        setCustZone("");
+      }
+    }
+  }, [successAddCustomer]);
 
   return (
     <>
@@ -230,6 +311,15 @@ function Customers(props) {
                             value={CustType}
                           >
                             <option value="">Select type</option>
+                            {/* <option value="Admin">Admin</option>
+                            <option value="Operator">Operator</option>
+                            <option value="Zone Level Admin">
+                              Zone Level Admin
+                            </option>
+                            <option value="Service & Support">
+                              Service & Support
+                            </option>
+                            <option value="Reporter">Reporter</option> */}
                             {allCustomerType?.results?.map((cusData) => {
                               return (
                                 <>
@@ -240,31 +330,39 @@ function Customers(props) {
                               );
                             })}
                           </Form.Select>
-                          <Form.Text className="text-muted my-2 d-block">
+                          {/* <Form.Text className="text-muted my-2 d-block">
                             <Nav.Link>+ Create New Type</Nav.Link>
-                          </Form.Text>
+                          </Form.Text> */}
                         </Form.Group>
                       </Col>
                       <p className="model-fields-title">LOCATION INFORMATION</p>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            City<span className="require-star">*</span>{" "}
-                          </Form.Label>
+                          <Form.Label>City </Form.Label>
                           <Form.Select
                             onChange={(e) => setCustCity(e.target.value)}
                             value={CustCity}
                           >
                             <option>Select City</option>
+                            {allCity?.results?.map((cityData) => {
+                              return (
+                                <>
+                                  <option value={cityData.id}>
+                                    {cityData.name}
+                                  </option>
+                                </>
+                              );
+                            })}
                           </Form.Select>
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Zone<span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Select>
+                          <Form.Label>Zone </Form.Label>
+                          <Form.Select
+                            onChange={(e) => setCustZone(e.target.value)}
+                            value={CustZone}
+                          >
                             <option value="">Select Zone</option>
                             {allZone?.results?.map((zoneData) => {
                               return (
@@ -287,8 +385,8 @@ function Customers(props) {
                           <Form.Control
                             type="name"
                             placeholder="Costas Costas"
-                            onChange={(e) => setCustContactName(e.target.value)}
-                            value={CustContactName}
+                            onChange={(e) => setCustUserName(e.target.value)}
+                            value={CustUserName}
                           />
                         </Form.Group>
                       </Col>
@@ -330,6 +428,33 @@ function Customers(props) {
                           />
                         </Form.Group>
                       </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Password<span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control
+                            type="password"
+                            onChange={(e) => setCustPassword(e.target.value)}
+                            value={CustPassword}
+                          />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Confirm Password
+                            <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control
+                            type="password"
+                            onChange={(e) =>
+                              setCustConfirmPassword(e.target.value)
+                            }
+                            value={CustConfirmPassword}
+                          />
+                        </Form.Group>
+                      </Col>
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -344,15 +469,19 @@ function Customers(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button className="btn-outline" variant="">
+                    <Button
+                      className="btn-outline"
+                      variant=""
+                      onClick={() => handleSaveCustomer("save&add")}
+                    >
                       Save & Add Another
                     </Button>
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={handleSaveCustomer}
+                      onClick={() => handleSaveCustomer("save")}
                     >
-                      Save Place
+                      Save
                     </Button>
                   </div>
                 </Modal.Footer>
@@ -777,6 +906,8 @@ function Customers(props) {
           </Button>
         </Modal.Footer>
       </Modal>
+
+      <ToastContainer />
     </>
   );
 }

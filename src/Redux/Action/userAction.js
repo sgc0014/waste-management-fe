@@ -4,6 +4,7 @@ import {
   GET_DELETE_CUSTOMER_RESPONSE,
   GET_DELETE_SELECTED_CUSTOMER_RESPONSE,
   GET_ALL_CUSTOMER_TYPES,
+  GET_SUCCESS_ADDED_CUSTOMER,
 } from "./types.js";
 
 // Get all customers
@@ -14,6 +15,16 @@ export const getAllCustomers = () => (dispatch) =>
 
 export const getAllCustomersResponse = (allCustomers) => {
   return { type: GET_ALL_CUSTOMERS, payload: allCustomers };
+};
+
+// Add customer
+export const AddCustomer = (data) => (dispatch) =>
+  axios
+    .post("/user/addCustomer/", data)
+    .then((response) => dispatch(getAddCustomerResponse(response.status)));
+
+export const getAddCustomerResponse = (AddedCustomer) => {
+  return { type: GET_SUCCESS_ADDED_CUSTOMER, payload: AddedCustomer };
 };
 
 // Get all customer types
@@ -53,5 +64,6 @@ export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_DELETE_CUSTOMER_RESPONSE, payload: {} }),
     dispatch({ type: GET_DELETE_SELECTED_CUSTOMER_RESPONSE, payload: {} }),
+    dispatch({ type: GET_SUCCESS_ADDED_CUSTOMER, payload: {} }),
   ]);
 };
