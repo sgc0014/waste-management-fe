@@ -195,7 +195,7 @@ function Location(props) {
         dispatch(getLocationDetail());
         getLocation();
       });
-  }, [post]);
+  }, []);
 
   useEffect(() => {
     if (CheckboxList) {

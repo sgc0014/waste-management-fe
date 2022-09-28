@@ -577,13 +577,13 @@ function Customers(props) {
                       </div>
                     ) : (
                       <>
-                        <Button
+                        {/* <Button
                           variant=""
                           className="btn btn-opacity"
                           onClick={handleShow}
                         >
                           <img src={addIconColor} alt="" /> Add Customer Type
-                        </Button>
+                        </Button> */}
                         <Button
                           variant=""
                           className="btn btn-fill"
