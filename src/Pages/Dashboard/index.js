@@ -15,8 +15,14 @@ import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
 import mapFilter from "../../assets/images/map-filter.svg";
-import mapImage from "../../assets/images/zone-demo-map.png";
+import avtimer from "../../assets/images/avtimer.svg";
+import mapImage from "../../assets/images/map-img.png";
 import widgets from "../../assets/images/widgets.svg";
+import colorimg from "../../assets/images/color-img.png"
+import position from "../../assets/images/position-img.png"
+import capacity from "../../assets/images/capacity-img.png"
+import bookmarks from "../../assets/images/bookmarks.svg"
+import bookmarkadd from "../../assets/images/bookmarkadd.svg"
 import workingChart from "../../assets/images/working-hours.png";
 import upArrow from "../../assets/images/up-arrow.svg";
 import moreView from "../../assets/images/more_vert.svg";
@@ -52,6 +58,7 @@ import ImportCSV from "../../assets/images/Import-CSV.svg";
 // import { models } from "powerbi-client";
 
 import "../../Css/Dashboard.css";
+import { colors } from "@material-ui/core";
 
 function Dashboard(props) {
   const { show, handleClose, handleShow } = props;
@@ -539,16 +546,17 @@ function Dashboard(props) {
               </Modal>
             </Col>
           </Row>
+
           <div className="dashboard-header">
             <div className="overview-box">
               <div className="overview-box-title">
-                <h3>Overview</h3>
+                {/* <h3>Overview</h3> */}
               </div>
               <div className="left-dropdown">
                 <Dropdown>
                   <Dropdown.Toggle variant="" id="dropdown-basic">
-                    <span>Favorite 1</span>
-                    <p>Location / Location 1</p>
+                    <span>Total Collected Bins</span>
+                    <p>Updated 21/9/2022</p>
                   </Dropdown.Toggle>
 
                   <Dropdown.Menu>
@@ -563,8 +571,8 @@ function Dashboard(props) {
                 </Dropdown>
                 <Dropdown>
                   <Dropdown.Toggle variant="" id="dropdown-basic">
-                    <span>Favorite 2</span>
-                    <p>Location / Location 2</p>
+                    <span>Dashboard </span>
+                    <p>Default </p>
                   </Dropdown.Toggle>
 
                   <Dropdown.Menu>
@@ -577,35 +585,25 @@ function Dashboard(props) {
                     </Dropdown.Item>
                   </Dropdown.Menu>
                 </Dropdown>
-              </div>
-            </div>
-            <div className="dashboard-header-right">
-              <p>Show data for</p>
-              <div className="dashboard-right">
-                <div className="select-time">
-                  <Form.Select aria-label="Default select example">
-                    <option selected>Last Week</option>
-                    <option value="1">One</option>
-                    <option value="2">Two</option>
-                    <option value="3">Three</option>
-                  </Form.Select>
-                </div>
-                <div className="date-picker">
-                  <Form.Group className="" controlId="">
-                    <Form.Control type="date" placeholder="" />
-                  </Form.Group>
-                </div>
-                {/* <div className="right-icons">
-                  <Nav.Link>
-                    <img src={chart} atl="" />
-                  </Nav.Link>
-                  <Nav.Link>
-                    <img src={bellIcon} atl="" />
-                  </Nav.Link>
-                  <Nav.Link className="add">
-                    <img src={addIcon} atl="" />
-                  </Nav.Link>
-                </div> */}
+
+                <Dropdown className="favorite">
+                  <Dropdown.Toggle variant="" id="dropdown-basic" >
+                    <img src={bookmarks} atl="" />
+                  </Dropdown.Toggle>
+
+                  <Dropdown.Menu >
+                    <Dropdown.Item href="#/action-1"><h3>Favorite Dashboard</h3></Dropdown.Item>
+                    <Dropdown.Item href="#/action-2">
+                      <img src={bookmarkadd} atl="" className="me-2" />
+                      Add to Favorite Dashboard
+                    </Dropdown.Item>
+                    <Dropdown.Item href="#/action-3">
+                      <img src={bookmarks} atl="" className="me-2" />
+                      Show Favorite Dashboards
+                      <span></span>
+                    </Dropdown.Item>
+                  </Dropdown.Menu>
+                </Dropdown>
               </div>
             </div>
           </div>
@@ -662,19 +660,70 @@ function Dashboard(props) {
             </div>
               </div> */}
           <Row className="mt-3">
-            <Col lg={6}>
+            <Col lg={12}>
               <div className="map-filter-box">
-                <button className="map-filter-btn">
-                  <img src={mapFilter} alt="" />
-                </button>
+
                 <div className="map-box">
                   <div className="map-box-header">
-                    <h3>Map</h3>
+                    <div className="d-sm-flex align-items-center">
+                      <h3>Map</h3>
+                      <Dropdown>
+                        <Dropdown.Toggle variant="" id="dropdown-basic">
+                          <span>City</span>
+                        </Dropdown.Toggle>
+
+                        <Dropdown.Menu>
+                          <Dropdown.Item href="#/action-1">City</Dropdown.Item>
+                          <Dropdown.Item href="#/action-2">
+                            City
+                          </Dropdown.Item>
+                          <Dropdown.Item href="#/action-3">
+                            City
+                          </Dropdown.Item>
+                        </Dropdown.Menu>
+                      </Dropdown>
+                      <Dropdown>
+                        <Dropdown.Toggle variant="" id="dropdown-basic">
+                          <span>Zone</span>
+                        </Dropdown.Toggle>
+
+                        <Dropdown.Menu>
+                          <Dropdown.Item href="#/action-1">Zone</Dropdown.Item>
+                          <Dropdown.Item href="#/action-2">
+                            Zone
+                          </Dropdown.Item>
+                          <Dropdown.Item href="#/action-3">
+                            Zone
+                          </Dropdown.Item>
+                        </Dropdown.Menu>
+                      </Dropdown>
+                      <Dropdown>
+
+                        <Dropdown.Toggle variant="" id="dropdown-basic">
+                          <span>Location</span>
+                        </Dropdown.Toggle>
+
+                        <Dropdown.Menu>
+                          <Dropdown.Item href="#/action-1">Location</Dropdown.Item>
+                          <Dropdown.Item href="#/action-2">
+                            Location
+                          </Dropdown.Item>
+                          <Dropdown.Item href="#/action-3">
+                            Location
+                          </Dropdown.Item>
+                        </Dropdown.Menu>
+                      </Dropdown>
+                      <button className="map-filter-btn">
+                        <img src={mapFilter} alt="" />
+                      </button>
+                    </div>
+
                     <button className="widgets-btn">
                       <img src={widgets} alt="" />
                     </button>
                   </div>
-                  <div className="map-view">
+
+                  <div className="map-view text-center">
                     <img src={mapImage} className="img-fluid" alt="" />
                   </div>
                 </div>
@@ -682,46 +731,59 @@ function Dashboard(props) {
             </Col>
             <Col lg={6}>
               <div className="dashboard-right-box">
-                <div className="working-hours-box">
-                  <div className="working-hours-header">
-                    <h6>Working Hours</h6>
-                  </div>
-                  <div className="working-hours-chart-box">
-                    <img src={workingChart} alt="" class="img-fluid" />
-                  </div>
-                </div>
                 <div className="bottom-number-boxes">
                   <div className="number-boxes">
-                    <h6>Number of Vehicles</h6>
-                    <h3>327</h3>
-                    <span>
-                      <img src={upArrow} alt="" />
-                      2.1%
-                    </span>
+                    <h6>Total Bins</h6>
+                    <h3>3407</h3>
                   </div>
                   <div className="number-boxes">
-                    <h6>Number of Vehicles</h6>
-                    <h3>327</h3>
-                    <span>
-                      <img src={upArrow} alt="" />
-                      2.1%
-                    </span>
+                    <h6>Total Lifts</h6>
+                    <h3>3407</h3>
+                  </div>
+                  <div className="number-boxes">
+                    <h6>Total Lifts</h6>
+                    <h3>3407</h3>
+                  </div>
+                </div>
+                <div className="d-sm-flex">
+                  <div className="">
+                    <div className="first-lift">
+                      <h6>First Lift</h6>
+                      <h3>2022-09-21  21:30:56</h3>
+                    </div>
+                    <div className="first-lift">
+                      <h6>Last Lift</h6>
+                      <h3>2022-09-21  21:30:56</h3>
+                    </div>
+                  </div>
+                  <div className="first-lift average-time">
+                    <img src={avtimer} alt="" />
+                    <h6>Average Lift Time</h6>
+                    <h3>34 : 07</h3>
                   </div>
                 </div>
               </div>
             </Col>
-            <Col lg={12}>
-              <div className="select-pages">
-                <div className="page-box">
-                  <span>Page 1</span>
-                  <img src={moreView} alt="" />
+            <Col lg={6}>
+              <div className="d-flex mt-3">
+                <div className="bin me-3 mb-3 ">
+                  <img src={capacity} alt="" />
                 </div>
-                <div className="page-box">
-                  <span>Page 1</span>
-                  <img src={moreView} alt="" />
+                <div className="bin">
+
+                  <img src={position} alt="" />
+                </div>
+              </div>
+              <div className="d-flex">
+                <div className="bin me-3 mb-3">
+                  <img src={capacity} alt="" />
+                </div>
+                <div className="bin">
+                  <img src={position} alt="" />
                 </div>
               </div>
             </Col>
+
           </Row>
           {/* <div className="PowerBiContainer">
             <PowerBIEmbed
@@ -801,35 +863,6 @@ function Dashboard(props) {
                     </div>
                   </div>
                 </Form.Group>
-              </div>
-            </div>
-            <div className="dashboard-header-right">
-              <p>Show data for</p>
-              <div className="dashboard-right">
-                <div className="select-time">
-                  <Form.Select aria-label="Default select example">
-                    <option selected>Last Week</option>
-                    <option value="1">One</option>
-                    <option value="2">Two</option>
-                    <option value="3">Three</option>
-                  </Form.Select>
-                </div>
-                <div className="date-picker">
-                  <Form.Group className="" controlId="">
-                    <Form.Control type="date" placeholder="" />
-                  </Form.Group>
-                </div>
-                <div className="right-icons">
-                  <Nav.Link>
-                    <img src={chart} atl="" />
-                  </Nav.Link>
-                  <Nav.Link>
-                    <img src={bellIcon} atl="" />
-                  </Nav.Link>
-                  <Nav.Link className="add">
-                    <img src={addIcon} atl="" />
-                  </Nav.Link>
-                </div>
               </div>
             </div>
           </div>
