@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import { Button, Nav } from "react-bootstrap";
+import { Button, Nav, Form } from "react-bootstrap";
 import infoIcon from "../../assets/images/info.svg";
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
@@ -81,7 +81,38 @@ const Header = () => {
             ""
           )}
         </div>
-        <div className="header-right-items">
+        
+        <div className="header-right-items d-flex align-items-end">
+        {window.location.pathname == "/dashboard" ?
+        <div className="dashboard-header-right me-2">
+              <p>Show data for</p>
+              <div className="dashboard-right">
+                <div className="select-time">
+                  {/* <Form.Select aria-label="Default select example">
+                    <option selected>Last Week</option>
+                    <option value="1">One</option>
+                    <option value="2">Two</option>
+                    <option value="3">Three</option>
+                  </Form.Select> */}
+                </div>
+                <div className="date-picker">
+                  <Form.Group className="" controlId="">
+                    <Form.Control type="date" placeholder="" />
+                  </Form.Group>
+                </div>
+                {/* <div className="right-icons">
+                  <Nav.Link>
+                    <img src={chart} atl="" />
+                  </Nav.Link>
+                  <Nav.Link>
+                    <img src={bellIcon} atl="" />
+                  </Nav.Link>
+                  <Nav.Link className="add">
+                    <img src={addIcon} atl="" />
+                  </Nav.Link>
+                </div> */}
+              </div>
+            </div> : ''}
           <div className="right-icons">
             <Nav.Link>
               <img src={chart} atl="" />
