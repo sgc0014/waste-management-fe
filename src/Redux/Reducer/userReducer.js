@@ -3,6 +3,7 @@ import {
   GET_DELETE_CUSTOMER_RESPONSE,
   GET_DELETE_SELECTED_CUSTOMER_RESPONSE,
   GET_ALL_CUSTOMER_TYPES,
+  GET_SUCCESS_ADDED_CUSTOMER,
 } from "../Action/types.js";
 
 const initialState = {
@@ -10,6 +11,7 @@ const initialState = {
   successDeleteCustomer: {},
   successDeleteSelectedCustomer: {},
   allCustomerType: {},
+  successAddCustomer: {},
 };
 
 const userReducer = (state = initialState, action) => {
@@ -36,6 +38,12 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         allCustomerType: action.payload,
+      };
+      break;
+    case GET_SUCCESS_ADDED_CUSTOMER:
+      return {
+        ...state,
+        successAddCustomer: action.payload,
       };
       break;
     default:
