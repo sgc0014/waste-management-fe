@@ -771,7 +771,7 @@ function Dashboard(props) {
                 </div>
                 <div className="bin">
 
-                  <img src={position} alt="" />
+                  <img src={capacity} alt="" />
                 </div>
               </div>
               <div className="d-flex">
@@ -779,7 +779,7 @@ function Dashboard(props) {
                   <img src={capacity} alt="" />
                 </div>
                 <div className="bin">
-                  <img src={position} alt="" />
+                  <img src={capacity} alt="" />
                 </div>
               </div>
             </Col>
