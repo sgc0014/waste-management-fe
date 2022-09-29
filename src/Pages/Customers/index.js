@@ -235,8 +235,10 @@ function Customers(props) {
   useEffect(() => {
     axios
       .post(baseURL, {
-        email: "abc@gmail.com",
-        password: "Admin@123",
+        // email: "abc@gmail.com",
+        // password: "Admin@123",
+        email: "admin@gmail.com",
+        password: "admin@123",
       })
       .then((response) => {
         const Token = response.data.token.access;
