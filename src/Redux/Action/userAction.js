@@ -5,6 +5,8 @@ import {
   GET_DELETE_SELECTED_CUSTOMER_RESPONSE,
   GET_ALL_CUSTOMER_TYPES,
   GET_SUCCESS_ADDED_CUSTOMER,
+  GET_SINGLE_CUSTOMER,
+  GET_UPDATED_SELECTED_CUSTOMER_RESPONSE
 } from "./types.js";
 
 // Get all customers
@@ -21,10 +23,10 @@ export const getAllCustomersResponse = (allCustomers) => {
 export const AddCustomer = (data) => (dispatch) =>
   axios
     .post("/user/addCustomer/", data)
-    .then((response) => dispatch(getAddCustomerResponse(response.status)));
+    .then((response) => dispatch(getAddCustomerResponse(response)));
 
 export const getAddCustomerResponse = (AddedCustomer) => {
-  return { type: GET_SUCCESS_ADDED_CUSTOMER, payload: AddedCustomer };
+  return { type: GET_SUCCESS_ADDED_CUSTOMER, payload: {status: AddedCustomer.status, data: AddedCustomer.data}};
 };
 
 // Get all customer types
@@ -35,6 +37,16 @@ export const getAllCustomerTypes = () => (dispatch) =>
 
 export const getAllCustomerTypesResponse = (allCustomerTypes) => {
   return { type: GET_ALL_CUSTOMER_TYPES, payload: allCustomerTypes };
+};
+
+// Get single customers
+export const getSingleCustomer = (id) => (dispatch) =>
+  axios
+    .get(`/user/operateSingleCustomer/${id}/`)
+    .then((response) => dispatch(getSingleCustomersResponse(response.data)));
+
+export const getSingleCustomersResponse = (SingleCustomers) => {
+  return { type: GET_SINGLE_CUSTOMER, payload: SingleCustomers };
 };
 
 // Delete single customer
@@ -60,10 +72,24 @@ export const getDeletedCustomerResponse = (SingleCustomer) => {
   };
 };
 
+// Update Single customer
+export const updateSelectedCustomer = (id, data) => (dispatch) =>
+  axios
+    .put(`/user/operateSingleCustomer/${id}/`, data)
+    .then((response) => dispatch(getUpdatedCustomerResponse(response.status)));
+
+export const getUpdatedCustomerResponse = (SingleCustomer) => {
+  return {
+    type: GET_UPDATED_SELECTED_CUSTOMER_RESPONSE,
+    payload: SingleCustomer,
+  };
+};
+
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_DELETE_CUSTOMER_RESPONSE, payload: {} }),
     dispatch({ type: GET_DELETE_SELECTED_CUSTOMER_RESPONSE, payload: {} }),
     dispatch({ type: GET_SUCCESS_ADDED_CUSTOMER, payload: {} }),
+    dispatch({ type: GET_UPDATED_SELECTED_CUSTOMER_RESPONSE, payload: {} }),
   ]);
 };
