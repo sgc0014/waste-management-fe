@@ -777,7 +777,7 @@ function Dashboard(props) {
               </div>
             </Col>
           </Row>
-          {/* <div className="PowerBiContainer">
+          <div className="PowerBiContainer">
             <PowerBIEmbed
               className="PowerBiContainer"
               embedConfig={{
@@ -824,7 +824,7 @@ function Dashboard(props) {
                 window.report = embeddedReport;
               }}
             />
-          </div> */}
+          </div>
           {/* dashboard-search */}
           <div className="dashboard-header my-3 d-none">
             <div className="overview-box">
