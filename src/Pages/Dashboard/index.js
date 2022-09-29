@@ -54,8 +54,8 @@ import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import ImportCSV from "../../assets/images/Import-CSV.svg";
-// import { PowerBIEmbed } from "powerbi-client-react";
-// import { models } from "powerbi-client";
+import { PowerBIEmbed } from "powerbi-client-react";
+import { models } from "powerbi-client";
 
 import "../../Css/Dashboard.css";
 import { colors } from "@material-ui/core";
@@ -777,7 +777,7 @@ function Dashboard(props) {
               </div>
             </Col>
           </Row>
-          {/* <div className="PowerBiContainer">
+          <div className="PowerBiContainer">
             <PowerBIEmbed
               className="PowerBiContainer"
               embedConfig={{
@@ -824,7 +824,7 @@ function Dashboard(props) {
                 window.report = embeddedReport;
               }}
             />
-          </div> */}
+          </div>
           {/* dashboard-search */}
           <div className="dashboard-header my-3 d-none">
             <div className="overview-box">
