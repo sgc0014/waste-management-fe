@@ -237,7 +237,14 @@ const SideBar = () => {
                               <Accordion.Header>
                                 {/* <TiGroup /> */}
                                 <img src={listicon6} alt="" />
-                                <Nav.Link>Customers</Nav.Link>
+                                <Nav.Link
+                                  onClick={() => history.push("/customers")}
+                                  className={
+                                    path === "/customers" ? "active" : ""
+                                  }
+                                >
+                                  Customers
+                                </Nav.Link>
                               </Accordion.Header>
                               <Accordion.Body>
                                 <Nav className="">

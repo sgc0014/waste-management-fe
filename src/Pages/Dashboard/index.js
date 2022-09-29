@@ -18,11 +18,11 @@ import mapFilter from "../../assets/images/map-filter.svg";
 import avtimer from "../../assets/images/avtimer.svg";
 import mapImage from "../../assets/images/map-img.png";
 import widgets from "../../assets/images/widgets.svg";
-import colorimg from "../../assets/images/color-img.png"
-import position from "../../assets/images/position-img.png"
-import capacity from "../../assets/images/capacity-img.png"
-import bookmarks from "../../assets/images/bookmarks.svg"
-import bookmarkadd from "../../assets/images/bookmarkadd.svg"
+import colorimg from "../../assets/images/color-img.png";
+import position from "../../assets/images/position-img.png";
+import capacity from "../../assets/images/capacity-img.png";
+import bookmarks from "../../assets/images/bookmarks.svg";
+import bookmarkadd from "../../assets/images/bookmarkadd.svg";
 import workingChart from "../../assets/images/working-hours.png";
 import upArrow from "../../assets/images/up-arrow.svg";
 import moreView from "../../assets/images/more_vert.svg";
@@ -54,8 +54,8 @@ import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import ImportCSV from "../../assets/images/Import-CSV.svg";
-// import { PowerBIEmbed } from "powerbi-client-react";
-// import { models } from "powerbi-client";
+import { PowerBIEmbed } from "powerbi-client-react";
+import { models } from "powerbi-client";
 
 import "../../Css/Dashboard.css";
 import { colors } from "@material-ui/core";
@@ -587,12 +587,14 @@ function Dashboard(props) {
                 </Dropdown>
 
                 <Dropdown className="favorite">
-                  <Dropdown.Toggle variant="" id="dropdown-basic" >
+                  <Dropdown.Toggle variant="" id="dropdown-basic">
                     <img src={bookmarks} atl="" />
                   </Dropdown.Toggle>
 
-                  <Dropdown.Menu >
-                    <Dropdown.Item href="#/action-1"><h3>Favorite Dashboard</h3></Dropdown.Item>
+                  <Dropdown.Menu>
+                    <Dropdown.Item href="#/action-1">
+                      <h3>Favorite Dashboard</h3>
+                    </Dropdown.Item>
                     <Dropdown.Item href="#/action-2">
                       <img src={bookmarkadd} atl="" className="me-2" />
                       Add to Favorite Dashboard
@@ -662,7 +664,6 @@ function Dashboard(props) {
           <Row className="mt-3">
             <Col lg={12}>
               <div className="map-filter-box">
-
                 <div className="map-box">
                   <div className="map-box-header">
                     <div className="d-sm-flex align-items-center">
@@ -674,12 +675,8 @@ function Dashboard(props) {
 
                         <Dropdown.Menu>
                           <Dropdown.Item href="#/action-1">City</Dropdown.Item>
-                          <Dropdown.Item href="#/action-2">
-                            City
-                          </Dropdown.Item>
-                          <Dropdown.Item href="#/action-3">
-                            City
-                          </Dropdown.Item>
+                          <Dropdown.Item href="#/action-2">City</Dropdown.Item>
+                          <Dropdown.Item href="#/action-3">City</Dropdown.Item>
                         </Dropdown.Menu>
                       </Dropdown>
                       <Dropdown>
@@ -689,22 +686,19 @@ function Dashboard(props) {
 
                         <Dropdown.Menu>
                           <Dropdown.Item href="#/action-1">Zone</Dropdown.Item>
-                          <Dropdown.Item href="#/action-2">
-                            Zone
-                          </Dropdown.Item>
-                          <Dropdown.Item href="#/action-3">
-                            Zone
-                          </Dropdown.Item>
+                          <Dropdown.Item href="#/action-2">Zone</Dropdown.Item>
+                          <Dropdown.Item href="#/action-3">Zone</Dropdown.Item>
                         </Dropdown.Menu>
                       </Dropdown>
                       <Dropdown>
-
                         <Dropdown.Toggle variant="" id="dropdown-basic">
                           <span>Location</span>
                         </Dropdown.Toggle>
 
                         <Dropdown.Menu>
-                          <Dropdown.Item href="#/action-1">Location</Dropdown.Item>
+                          <Dropdown.Item href="#/action-1">
+                            Location
+                          </Dropdown.Item>
                           <Dropdown.Item href="#/action-2">
                             Location
                           </Dropdown.Item>
@@ -749,11 +743,11 @@ function Dashboard(props) {
                   <div className="">
                     <div className="first-lift">
                       <h6>First Lift</h6>
-                      <h3>2022-09-21  21:30:56</h3>
+                      <h3>2022-09-21 21:30:56</h3>
                     </div>
                     <div className="first-lift">
                       <h6>Last Lift</h6>
-                      <h3>2022-09-21  21:30:56</h3>
+                      <h3>2022-09-21 21:30:56</h3>
                     </div>
                   </div>
                   <div className="first-lift average-time">
@@ -770,7 +764,6 @@ function Dashboard(props) {
                   <img src={capacity} alt="" />
                 </div>
                 <div className="bin">
-
                   <img src={position} alt="" />
                 </div>
               </div>
@@ -783,7 +776,6 @@ function Dashboard(props) {
                 </div>
               </div>
             </Col>
-
           </Row>
           {/* <div className="PowerBiContainer">
             <PowerBIEmbed
