@@ -225,8 +225,7 @@ function Customers(props) {
       address: CustAddress,
       mobile: CustMobile,
       role: CustType,
-      zones: [CustZone],
-      customer_type: CustType,
+      zones: CustZone != "" ? [CustZone] : [],
     };
     dispatch(AddCustomer(customerData));
   };
@@ -235,10 +234,10 @@ function Customers(props) {
   useEffect(() => {
     axios
       .post(baseURL, {
-        // email: "abc@gmail.com",
-        // password: "Admin@123",
-        email: "admin@gmail.com",
-        password: "admin@123",
+        email: "abc@gmail.com",
+        password: "Admin@123",
+        // email: "admin@gmail.com",
+        // password: "admin@123",
       })
       .then((response) => {
         const Token = response.data.token.access;
@@ -247,7 +246,7 @@ function Customers(props) {
   }, []);
 
   useEffect(() => {
-    if (successAddCustomer === 200) {
+    if (successAddCustomer === 201) {
       toast.success("Customer create successfully");
       dispatch(getAllCustomers());
       dispatch(setInitialVal());
@@ -313,7 +312,7 @@ function Customers(props) {
                             value={CustType}
                           >
                             <option value="">Select type</option>
-                            {/* <option value="Admin">Admin</option>
+                            <option value="Admin">Admin</option>
                             <option value="Operator">Operator</option>
                             <option value="Zone Level Admin">
                               Zone Level Admin
@@ -321,8 +320,8 @@ function Customers(props) {
                             <option value="Service & Support">
                               Service & Support
                             </option>
-                            <option value="Reporter">Reporter</option> */}
-                            {allCustomerType?.results?.map((cusData) => {
+                            <option value="Reporter">Reporter</option>
+                            {/* {allCustomerType?.results?.map((cusData) => {
                               return (
                                 <>
                                   <option value={cusData.id}>
@@ -330,7 +329,7 @@ function Customers(props) {
                                   </option>
                                 </>
                               );
-                            })}
+                            })} */}
                           </Form.Select>
                           {/* <Form.Text className="text-muted my-2 d-block">
                             <Nav.Link>+ Create New Type</Nav.Link>
@@ -783,7 +782,7 @@ function Customers(props) {
                               <td>
                                 {data.first_name} {data.last_name}
                               </td>
-                              <td>{data?.customer_type?.name}</td>
+                              <td>{data?.role}</td>
                               <td>{data.city}</td>
                               <td>
                                 {data.zones.length > 0 ? (
