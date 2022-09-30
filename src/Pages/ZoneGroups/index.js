@@ -134,27 +134,19 @@ function ZoneGroup(props) {
 
   //Start Location Type Group
   useEffect(() => {
+    setAccessToken(localStorage.getItem("token"));
     axios
-      .post(baseURL, {
-        email: "admin@gmail.com",
-        password: "admin@123",
+      .get(`${alllocationTypeGroupUrl}`, {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${Token}`,
+        },
       })
       .then((response) => {
-        Token = response.data.token.access;
-        setAccessToken(Token);
-        axios
-          .get(`${alllocationTypeGroupUrl}`, {
-            headers: {
-              Accept: "application/json",
-              Authorization: `Bearer ${Token}`,
-            },
-          })
-          .then((response) => {
-            setLocationTypeGroupData([...response.data.results]);
-            console.log("All Location", response.data);
-          });
-        // getLocation();
+        setLocationTypeGroupData([...response.data.results]);
+        console.log("All Location", response.data);
       });
+    // getLocation();
   }, [locationTypeGroup]);
   //End Location Type Group
 

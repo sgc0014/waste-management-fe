@@ -116,17 +116,9 @@ function LocationTypes(props) {
   }
 
   useEffect(() => {
-    axios
-      .post(baseURL, {
-        email: "admin@gmail.com",
-        password: "admin@123",
-      })
-      .then((response) => {
-        Token = response.data.token.access;
-        setAccessToken(Token);
-        getLocationType();
-        // dispatch(getLocationDetail());
-      });
+    setAccessToken(localStorage.getItem("token"));
+    getLocationType();
+    // dispatch(getLocationDetail());
   }, [locationType]);
 
   let config = {

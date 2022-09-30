@@ -213,26 +213,18 @@ const AddZone = (props) => {
   };
 
   useEffect(() => {
+    setAccessTokenZoneTypes(localStorage.getItem("token"));
     axios
-      .post(baseURL, {
-        email: "admin@gmail.com",
-        password: "admin@123",
+      .get(`${allZoneTypesUrl}`, {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${Token}`,
+        },
       })
       .then((response) => {
-        Token = response.data.token.access;
-        setAccessTokenZoneTypes(Token);
-        axios
-          .get(`${allZoneTypesUrl}`, {
-            headers: {
-              Accept: "application/json",
-              Authorization: `Bearer ${Token}`,
-            },
-          })
-          .then((response) => {
-            setallZoneTypes([...response.data.results]);
-          });
-        // getLocation();
+        setallZoneTypes([...response.data.results]);
       });
+    // getLocation();
   }, [zone]);
 
   useEffect(() => {

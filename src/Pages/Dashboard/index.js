@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Col,
   Row,
@@ -11,6 +11,7 @@ import {
   Badge,
   Dropdown,
 } from "react-bootstrap";
+
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
@@ -56,7 +57,7 @@ import { MdChevronLeft } from "react-icons/md";
 import ImportCSV from "../../assets/images/Import-CSV.svg";
 import { PowerBIEmbed } from "powerbi-client-react";
 import { models } from "powerbi-client";
-
+import axios from "axios";
 import "../../Css/Dashboard.css";
 import { colors } from "@material-ui/core";
 
@@ -74,7 +75,32 @@ function Dashboard(props) {
 
   const [showText, setShowText] = useState(false);
   const schedule = () => setShowText(!false);
-  console.log(schedule);
+
+  // const getPowerBIToken = () => {
+  //   axios
+  //     .post(
+  //       "https://login.windows.net/common/oauth2/token",
+  //       `grant_type=password
+  //         &username=powerbi@ProjAIX.onmicrosoft.com
+  //         &password=Yaw61740
+  //         &client_id=cf5d7e7b-6677-45a5-8b59-0834497fb3df
+  //         &client_secret=WdH8Q~SnGdxyAQL1WLTuFBTZAuRIdLXCk_NfWa~r
+  //         &resource=https://analysis.windows.net/powerbi/api`,
+  //       {
+  //         headers: {
+  //           "Content-Type": "text/plain",
+  //         },
+  //       }
+  //     )
+  //     .then((response) => {
+  //       console.log("check toke response ==> ", response);
+  //     });
+  // };
+
+  // useEffect(() => {
+  //   getPowerBIToken();
+  // }, []);
+
   return (
     <>
       <div className="dashboard-view">
@@ -707,6 +733,7 @@ function Dashboard(props) {
                           </Dropdown.Item>
                         </Dropdown.Menu>
                       </Dropdown>
+
                       <button className="map-filter-btn">
                         <img src={mapFilter} alt="" />
                       </button>
@@ -759,34 +786,174 @@ function Dashboard(props) {
               </div>
             </Col>
             <Col lg={6}>
-              <div className="d-flex mt-3">
-                <div className="bin me-3 mb-3 ">
-                  <img src={capacity} alt="" />
+              <div className="d-flex my-3">
+                <div className="bin me-3">
+                  <div className="color-box d-flex align-items-center justify-content-between">
+                    <h5>Bin Color</h5>
+                    <Dropdown>
+                      <Dropdown.Toggle variant="" id="dropdown-basic">
+                        <button className="map-filter-btn">
+                          <img src={mapFilter} alt="" />
+                        </button>
+                      </Dropdown.Toggle>
+
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
+                        <hr></hr>
+                        <h6 className="ms-3">Color</h6>
+                        <Form.Select>
+                          <option>Select Color</option>
+                          <option value="1">Red</option>
+                          <option value="2">Green</option>
+                          <option value="3">Blue</option>
+                        </Form.Select>
+                        <div className="text-end mt-5">
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
+                        </div>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                  <div className="color-img">
+                    <img src={capacity} alt="" />
+                  </div>
                 </div>
                 <div className="bin">
-                  <img src={position} alt="" />
+                  <div className="color-box d-flex align-items-center justify-content-between">
+                    <h5>Bin Color</h5>
+                    <Dropdown>
+                      <Dropdown.Toggle variant="" id="dropdown-basic">
+                        <button className="map-filter-btn">
+                          <img src={mapFilter} alt="" />
+                        </button>
+                      </Dropdown.Toggle>
+
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
+                        <hr></hr>
+                        <h6 className="ms-3">Color</h6>
+                        <Form.Select>
+                          <option>Select Color</option>
+                          <option value="1">Red</option>
+                          <option value="2">Green</option>
+                          <option value="3">Blue</option>
+                        </Form.Select>
+                        <div className="text-end mt-5">
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
+                        </div>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                  <div className="color-img">
+                    <img src={capacity} alt="" />
+                  </div>
                 </div>
               </div>
               <div className="d-flex">
-                <div className="bin me-3 mb-3">
-                  <img src={capacity} alt="" />
+                <div className="bin me-3">
+                  <div className="color-box d-flex align-items-center justify-content-between">
+                    <h5>Bin Color</h5>
+                    <Dropdown>
+                      <Dropdown.Toggle variant="" id="dropdown-basic">
+                        <button className="map-filter-btn">
+                          <img src={mapFilter} alt="" />
+                        </button>
+                      </Dropdown.Toggle>
+
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
+                        <hr></hr>
+                        <h6 className="ms-3">Color</h6>
+                        <Form.Select>
+                          <option>Select Color</option>
+                          <option value="1">Red</option>
+                          <option value="2">Green</option>
+                          <option value="3">Blue</option>
+                        </Form.Select>
+                        <div className="text-end mt-5">
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
+                        </div>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                  <div className="color-img">
+                    <img src={capacity} alt="" />
+                  </div>
                 </div>
                 <div className="bin">
-                  <img src={position} alt="" />
+                  <div className="color-box d-flex align-items-center justify-content-between">
+                    <h5>Bin Color</h5>
+                    <Dropdown>
+                      <Dropdown.Toggle variant="" id="dropdown-basic">
+                        <button className="map-filter-btn">
+                          <img src={mapFilter} alt="" />
+                        </button>
+                      </Dropdown.Toggle>
+
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
+                        <hr></hr>
+                        <h6 className="ms-3">Color</h6>
+                        <Form.Select>
+                          <option>Select Color</option>
+                          <option value="1">Red</option>
+                          <option value="2">Green</option>
+                          <option value="3">Blue</option>
+                        </Form.Select>
+                        <div className="text-end mt-5">
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
+                        </div>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                  <div className="color-img">
+                    <img src={capacity} alt="" />
+                  </div>
                 </div>
               </div>
             </Col>
           </Row>
-          <div className="PowerBiContainer">
+          {/* <div className="PowerBiContainer">
             <PowerBIEmbed
               className="PowerBiContainer"
               embedConfig={{
                 type: "report", // Supported types: report, dashboard, tile, visual and qna
                 id: "c833e41e-633d-4050-8bc6-f9209178548f",
                 embedUrl:
-                  "https://app.powerbi.com/reportEmbed?reportId=c833e41e-633d-4050-8bc6-f9209178548f&config=eyJjbHVzdGVyVXJsIjoiaHR0cHM6Ly9XQUJJLVVTLUNFTlRSQUwtQi1QUklNQVJZLXJlZGlyZWN0LmFuYWx5c2lzLndpbmRvd3MubmV0IiwiZW1iZWRGZWF0dXJlcyI6eyJtb2Rlcm5FbWJlZCI6dHJ1ZSwidXNhZ2VNZXRyaWNzVk5leHQiOnRydWUsInNraXBRdWVyeURhdGFTYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFQYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFFeHBvcnRUbyI6dHJ1ZX19",
+                  "https://app.powerbi.com/reportEmbed?reportId=bf32a6c6-e386-4548-ba89-895170a4644f&config=eyJjbHVzdGVyVXJsIjoiaHR0cHM6Ly9XQUJJLVVTLUNFTlRSQUwtQi1QUklNQVJZLXJlZGlyZWN0LmFuYWx5c2lzLndpbmRvd3MubmV0IiwiZW1iZWRGZWF0dXJlcyI6eyJtb2Rlcm5FbWJlZCI6dHJ1ZSwidXNhZ2VNZXRyaWNzVk5leHQiOnRydWUsInNraXBRdWVyeURhdGFTYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFQYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFFeHBvcnRUbyI6dHJ1ZX19",
                 accessToken:
-                  "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSIsImtpZCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSJ9.eyJhdWQiOiJodHRwczovL2FuYWx5c2lzLndpbmRvd3MubmV0L3Bvd2VyYmkvYXBpIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkLyIsImlhdCI6MTY2NDQ1NTM4NywibmJmIjoxNjY0NDU1Mzg3LCJleHAiOjE2NjQ0NjA2NDksImFjY3QiOjAsImFjciI6IjEiLCJhaW8iOiJBVlFBcS84VEFBQUFSd0JlR0FSeEpJMEhWMWhidzRYUi8yQlNUbCt2bHFLS0UrdTlDVFVsaG5EbWtiMzB2VUppU3Zxb3VsOHJNSGhQVk1sSzR4QU5RWndwNVVtRjczLy80SGVjN2ZoN3Rvbk9nV3lKZmVyVlFKZz0iLCJhbXIiOlsicHdkIiwibWZhIl0sImFwcGlkIjoiMThmYmNhMTYtMjIyNC00NWY2LTg1YjAtZjdiZjJiMzliM2YzIiwiYXBwaWRhY3IiOiIwIiwiZ2l2ZW5fbmFtZSI6IlBvd2VyQkkiLCJpcGFkZHIiOiIxNjMuNTMuMTc3LjYzIiwibmFtZSI6IlBvd2VyQkkiLCJvaWQiOiI5NTNhNjgzZS1kMmNkLTRjZDYtYjM3OC00Y2QzNmVmZGYxMTMiLCJwdWlkIjoiMTAwMzIwMDIyNUM4NkZDQiIsInJoIjoiMC5BVmtBaHlmb1RSRVU0a0dFNVZ1QWZJU1puUWtBQUFBQUFBQUF3QUFBQUFBQUFBQ2RBTzguIiwic2NwIjoiQXBwLlJlYWQuQWxsIENhcGFjaXR5LlJlYWQuQWxsIENhcGFjaXR5LlJlYWRXcml0ZS5BbGwgQ29udGVudC5DcmVhdGUgRGFzaGJvYXJkLlJlYWQuQWxsIERhc2hib2FyZC5SZWFkV3JpdGUuQWxsIERhdGFmbG93LlJlYWQuQWxsIERhdGFmbG93LlJlYWRXcml0ZS5BbGwgRGF0YXNldC5SZWFkLkFsbCBEYXRhc2V0LlJlYWRXcml0ZS5BbGwgR2F0ZXdheS5SZWFkLkFsbCBHYXRld2F5LlJlYWRXcml0ZS5BbGwgUGlwZWxpbmUuRGVwbG95IFBpcGVsaW5lLlJlYWQuQWxsIFBpcGVsaW5lLlJlYWRXcml0ZS5BbGwgUmVwb3J0LlJlYWQuQWxsIFJlcG9ydC5SZWFkV3JpdGUuQWxsIFN0b3JhZ2VBY2NvdW50LlJlYWQuQWxsIFN0b3JhZ2VBY2NvdW50LlJlYWRXcml0ZS5BbGwgVGVuYW50LlJlYWQuQWxsIFRlbmFudC5SZWFkV3JpdGUuQWxsIFVzZXJTdGF0ZS5SZWFkV3JpdGUuQWxsIFdvcmtzcGFjZS5SZWFkLkFsbCBXb3Jrc3BhY2UuUmVhZFdyaXRlLkFsbCIsInNpZ25pbl9zdGF0ZSI6WyJrbXNpIl0sInN1YiI6IlE3WnlHc1hOLWF0YWZRdWExNWhxMGp6Y1dnbnREU1djTkFSRF9iYVBENDgiLCJ0aWQiOiI0ZGU4Mjc4Ny0xNDExLTQxZTItODRlNS01YjgwN2M4NDk5OWQiLCJ1bmlxdWVfbmFtZSI6InBvd2VyYmlAUHJvakFJWC5vbm1pY3Jvc29mdC5jb20iLCJ1cG4iOiJwb3dlcmJpQFByb2pBSVgub25taWNyb3NvZnQuY29tIiwidXRpIjoidVpMZnpWbWZjME9HUUc5bkk1NXJBQSIsInZlciI6IjEuMCIsIndpZHMiOlsiYTllYTg5OTYtMTIyZi00Yzc0LTk1MjAtOGVkY2QxOTI4MjZjIiwiZjI4YTFmNTAtZjZlNy00NTcxLTgxOGItNmExMmYyYWY2YjZjIiwiNjJlOTAzOTQtNjlmNS00MjM3LTkxOTAtMDEyMTc3MTQ1ZTEwIiwiMTE2NDg1OTctOTI2Yy00Y2YzLTljMzYtYmNlYmIwYmE4ZGNjIiwiYjc5ZmJmNGQtM2VmOS00Njg5LTgxNDMtNzZiMTk0ZTg1NTA5Il19.rNYvUSxzfc6ucPjorJSdjItklK5sVJO0zDEpcCN13hOrwirn9XqMQL74nuhSlAcYZ1z0RytEvkaw2WOXU2BgtuLdn-xw0LMJ5eLv_f70XtxTgcY9xP9AWJykqp8E1Z2KBOYxfe3H5Lt1Tky-smiSPjK_dh57a5eIS8pf1VJK9VCi0D-DNjm350FaFLKjb12jqkO7AA-ysPmUfVkrIFPgrUiAERa0aCbhvDFjCBwylPWjNAI3yvh1G2uo_piDn_sav1VAIIq0NIzDYguVnBndDT3TVBwL8JuV-JI6Kqju5rEiO2eHwt2RBuudH2QNnfiSolJYyTlc2_P2lFmVDvAcTg",
+                  "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSIsImtpZCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSJ9.eyJhdWQiOiJodHRwczovL2FuYWx5c2lzLndpbmRvd3MubmV0L3Bvd2VyYmkvYXBpIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkLyIsImlhdCI6MTY2NDU0NzExNywibmJmIjoxNjY0NTQ3MTE3LCJleHAiOjE2NjQ1NTE3NzIsImFjY3QiOjAsImFjciI6IjEiLCJhaW8iOiJBVFFBeS84VEFBQUFCZlRYM2ZDenpaMGZkcFFzK0NMaXpPWDVqVlEwUFRBaXhybUg1c2QxR3dUbVFzNEgvRE1VbU53SnpZclFrclRZIiwiYW1yIjpbInB3ZCJdLCJhcHBpZCI6ImNmNWQ3ZTdiLTY2NzctNDVhNS04YjU5LTA4MzQ0OTdmYjNkZiIsImFwcGlkYWNyIjoiMSIsImdpdmVuX25hbWUiOiJQb3dlckJJIiwiaXBhZGRyIjoiMTYzLjUzLjE3Ny42MyIsIm5hbWUiOiJQb3dlckJJIiwib2lkIjoiOTUzYTY4M2UtZDJjZC00Y2Q2LWIzNzgtNGNkMzZlZmRmMTEzIiwicHVpZCI6IjEwMDMyMDAyMjVDODZGQ0IiLCJyaCI6IjAuQVZrQWh5Zm9UUkVVNGtHRTVWdUFmSVNablFrQUFBQUFBQUFBd0FBQUFBQUFBQUNkQU84LiIsInNjcCI6IkFwcC5SZWFkLkFsbCBDYXBhY2l0eS5SZWFkLkFsbCBDYXBhY2l0eS5SZWFkV3JpdGUuQWxsIENvbnRlbnQuQ3JlYXRlIERhc2hib2FyZC5SZWFkLkFsbCBEYXNoYm9hcmQuUmVhZFdyaXRlLkFsbCBEYXRhZmxvdy5SZWFkLkFsbCBEYXRhZmxvdy5SZWFkV3JpdGUuQWxsIERhdGFzZXQuUmVhZC5BbGwgRGF0YXNldC5SZWFkV3JpdGUuQWxsIEdhdGV3YXkuUmVhZC5BbGwgR2F0ZXdheS5SZWFkV3JpdGUuQWxsIFBpcGVsaW5lLkRlcGxveSBQaXBlbGluZS5SZWFkLkFsbCBQaXBlbGluZS5SZWFkV3JpdGUuQWxsIFJlcG9ydC5SZWFkLkFsbCBSZXBvcnQuUmVhZFdyaXRlLkFsbCBTdG9yYWdlQWNjb3VudC5SZWFkLkFsbCBTdG9yYWdlQWNjb3VudC5SZWFkV3JpdGUuQWxsIFRlbmFudC5SZWFkLkFsbCBUZW5hbnQuUmVhZFdyaXRlLkFsbCBVc2VyU3RhdGUuUmVhZFdyaXRlLkFsbCBXb3Jrc3BhY2UuUmVhZC5BbGwgV29ya3NwYWNlLlJlYWRXcml0ZS5BbGwiLCJzdWIiOiJRN1p5R3NYTi1hdGFmUXVhMTVocTBqemNXZ250RFNXY05BUkRfYmFQRDQ4IiwidGlkIjoiNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkIiwidW5pcXVlX25hbWUiOiJwb3dlcmJpQFByb2pBSVgub25taWNyb3NvZnQuY29tIiwidXBuIjoicG93ZXJiaUBQcm9qQUlYLm9ubWljcm9zb2Z0LmNvbSIsInV0aSI6ImxpWDRaSXFVNzBHUUJ1cXI4TVdXQUEiLCJ2ZXIiOiIxLjAiLCJ3aWRzIjpbImE5ZWE4OTk2LTEyMmYtNGM3NC05NTIwLThlZGNkMTkyODI2YyIsImYyOGExZjUwLWY2ZTctNDU3MS04MThiLTZhMTJmMmFmNmI2YyIsIjYyZTkwMzk0LTY5ZjUtNDIzNy05MTkwLTAxMjE3NzE0NWUxMCIsIjExNjQ4NTk3LTkyNmMtNGNmMy05YzM2LWJjZWJiMGJhOGRjYyIsImI3OWZiZjRkLTNlZjktNDY4OS04MTQzLTc2YjE5NGU4NTUwOSJdfQ.GL2D4ethGqP9A6huC14KRRUEMLevWUoPOtyn7oICWLWznTokto4tivY5priPzfAoVUi4Oi_r5gMwvW9hYwUr__siYpiOg_fqFZGu7QlybapxiHZ8muiZhqylXxQDtnTF92CbhFsjgKp1JL0Jz7vfyOE6SQ51KSlOa58rPPuwPihoZBfMwRtZWjnqqGu--4vOmBX_9UIB-hXbb7haiPY6LTVbSP_GDxO3UofQVWDaot9AqbNdEW_z5Y-tFB1T6M9NwiSYKakZWo5l1GNsoqEBNGWAtwTpEK3nTD28ZeeOt7PLe6wvz1ShEWFPL5PrAOQ3P6B_EO3WdckYQONmT9nRYQ",
                 tokenType: models.TokenType.Aad,
                 settings: {
                   panes: {
@@ -824,7 +991,7 @@ function Dashboard(props) {
                 window.report = embeddedReport;
               }}
             />
-          </div>
+          </div> */}
           {/* dashboard-search */}
           <div className="dashboard-header my-3 d-none">
             <div className="overview-box">

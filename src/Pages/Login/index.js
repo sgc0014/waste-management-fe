@@ -1,11 +1,18 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Row, Col, Container, Form, Button, Nav } from "react-bootstrap";
 import Logo from "../../assets/images/logo.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../../Css/Login.css";
 import { useHistory } from "react-router-dom";
+import { ToastContainer, toast } from "react-toastify";
+import { login, setInitialVal } from "../../Redux/Action/userAction.js";
+import { useDispatch, useSelector } from "react-redux";
+import { BiWindows } from "react-icons/bi";
+
 function Login() {
   const history = useHistory();
+  const dispatch = useDispatch();
+  const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
   const [passwordError, setpasswordError] = useState("");
@@ -16,22 +23,22 @@ function Login() {
 
     if (!email.match(/^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$/)) {
       formIsValid = false;
-      setemailError("Email Not Valid");
+      toast.error("Email Not Valid");
       return false;
-    } else {
-      setemailError("");
-      formIsValid = true;
     }
 
-    if (!password.match(/^[a-zA-Z]{8,22}$/)) {
+    // if (!password.match(/^[a-zA-Z0-9]{8,22}$/)) {
+    //   formIsValid = false;
+    //   toast.error(
+    //     "Letters and digits and length must best min 8 Chracters and Max 22 Chracters"
+    //   );
+    //   return false;
+    // }
+
+    if (password == "") {
+      toast.error("Please enter password.");
       formIsValid = false;
-      setpasswordError(
-        "Only Letters and length must best min 8 Chracters and Max 22 Chracters"
-      );
       return false;
-    } else {
-      setpasswordError("");
-      formIsValid = true;
     }
 
     return formIsValid;
@@ -40,7 +47,24 @@ function Login() {
   const loginSubmit = (e) => {
     e.preventDefault();
     handleValidation();
+    const loginData = { email: email, password: password };
+    dispatch(login(loginData));
   };
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      history.push("dashboard");
+    }
+  }, [isLoggedIn]);
+
+  useEffect(() => {
+    if (LoginError?.errors) {
+      LoginError?.errors.non_field_errors.map((data) => {
+        toast.error(data);
+      });
+      dispatch(setInitialVal());
+    }
+  }, [LoginError]);
 
   return (
     <>
@@ -91,7 +115,6 @@ function Login() {
                   type="submit"
                   className="btn btn-fill btn-login"
                   variant=""
-                  onClick={() => history.push("/dashboard")}
                 >
                   Login
                 </Button>
@@ -107,6 +130,7 @@ function Login() {
             </Col>
           </Row>
         </Container>
+        <ToastContainer />
       </div>
       {/* <div className="signup-page">
         <Container>

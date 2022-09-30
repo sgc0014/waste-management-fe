@@ -183,18 +183,9 @@ function Location(props) {
 
   // ===========================End Location Type Group====================================
   useEffect(() => {
-    axios
-      .post(baseURL, {
-        email: "admin@gmail.com",
-        password: "admin@123",
-      })
-      .then((response) => {
-        Token = response.data.token.access;
-        localStorage.setItem("token", Token);
-        setAccessToken(Token);
-        dispatch(getLocationDetail());
-        getLocation();
-      });
+    setAccessToken(localStorage.getItem("token"));
+    dispatch(getLocationDetail());
+    getLocation();
   }, []);
 
   useEffect(() => {
