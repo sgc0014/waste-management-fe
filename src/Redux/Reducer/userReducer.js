@@ -5,7 +5,8 @@ import {
   GET_ALL_CUSTOMER_TYPES,
   GET_SUCCESS_ADDED_CUSTOMER,
   GET_SINGLE_CUSTOMER,
-  GET_UPDATED_SELECTED_CUSTOMER_RESPONSE
+  GET_UPDATED_SELECTED_CUSTOMER_RESPONSE,
+  LOGIN,
 } from "../Action/types.js";
 
 const initialState = {
@@ -15,11 +16,21 @@ const initialState = {
   allCustomerType: {},
   successAddCustomer: {},
   SingleCustomer: {},
-  successUpdatedCustomer: {}
+  successUpdatedCustomer: {},
+  loginformSubmitted: {},
+  AuthData: {},
 };
 
 const userReducer = (state = initialState, action) => {
   switch (action.type) {
+    case LOGIN:
+      // console.log("login", action.payload.user);
+      return {
+        ...state,
+        AuthData: action.payload,
+        loginformSubmitted: false, // after update user formsubmition reset
+      };
+      break;
     case GET_ALL_CUSTOMERS:
       return {
         ...state,
@@ -55,13 +66,13 @@ const userReducer = (state = initialState, action) => {
         ...state,
         SingleCustomer: action.payload,
       };
-      break;  
+      break;
     case GET_UPDATED_SELECTED_CUSTOMER_RESPONSE:
       return {
         ...state,
         successUpdatedCustomer: action.payload,
       };
-      break;    
+      break;
     default:
       return state;
   }

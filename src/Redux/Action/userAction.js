@@ -6,7 +6,8 @@ import {
   GET_ALL_CUSTOMER_TYPES,
   GET_SUCCESS_ADDED_CUSTOMER,
   GET_SINGLE_CUSTOMER,
-  GET_UPDATED_SELECTED_CUSTOMER_RESPONSE
+  GET_UPDATED_SELECTED_CUSTOMER_RESPONSE,
+  LOGIN,
 } from "./types.js";
 
 // Get all customers
@@ -26,7 +27,10 @@ export const AddCustomer = (data) => (dispatch) =>
     .then((response) => dispatch(getAddCustomerResponse(response)));
 
 export const getAddCustomerResponse = (AddedCustomer) => {
-  return { type: GET_SUCCESS_ADDED_CUSTOMER, payload: {status: AddedCustomer.status, data: AddedCustomer.data}};
+  return {
+    type: GET_SUCCESS_ADDED_CUSTOMER,
+    payload: { status: AddedCustomer.status, data: AddedCustomer.data },
+  };
 };
 
 // Get all customer types
@@ -84,6 +88,9 @@ export const getUpdatedCustomerResponse = (SingleCustomer) => {
     payload: SingleCustomer,
   };
 };
+
+// login action
+export const login = (user) => ({ type: LOGIN, payload: { user } });
 
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
