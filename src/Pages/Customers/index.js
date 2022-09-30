@@ -305,6 +305,9 @@ function Customers(props) {
     } else if (successAddCustomer?.status === 409) {
       toast.error(successAddCustomer.data);
       dispatch(setInitialVal());
+    } else if (successAddCustomer?.status === 403) {
+      toast.error(successAddCustomer.data);
+      // dispatch(setInitialVal());
     }
   }, [successAddCustomer]);
 
