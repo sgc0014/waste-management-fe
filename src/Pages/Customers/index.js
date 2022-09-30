@@ -27,7 +27,7 @@ import {
   getAllCustomerTypes,
   AddCustomer,
   getSingleCustomer,
-  updateSelectedCustomer
+  updateSelectedCustomer,
 } from "../../Redux/Action/userAction.js";
 import { getZoneList } from "../../Redux/Action/zoneAction.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
@@ -47,7 +47,7 @@ function Customers(props) {
     successAddCustomer,
     allCustomerType,
     SingleCustomer,
-    successUpdatedCustomer
+    successUpdatedCustomer,
   } = useSelector((state) => state.userReducer);
   const { allCity } = useSelector((state) => state.cityReducer);
 
@@ -92,8 +92,7 @@ function Customers(props) {
   };
 
   useEffect(() => {
-    if(SingleCustomer?.id)
-    { 
+    if (SingleCustomer?.id) {
       setCustType(SingleCustomer.role);
       setCustName(SingleCustomer.first_name);
       setCustCity(SingleCustomer.city);
@@ -103,7 +102,7 @@ function Customers(props) {
       setCustEmail(SingleCustomer.email);
       setCustUserName(SingleCustomer.username);
     }
-  },[SingleCustomer]);
+  }, [SingleCustomer]);
 
   const editCustomerOpenClose = () => {
     setModalIsOpen(false);
@@ -174,7 +173,7 @@ function Customers(props) {
   };
 
   const handleAddCustomer = () => {
-    setActionType('add');
+    setActionType("add");
     handleShow();
     dispatch(getAllCustomerTypes());
     dispatch(getZoneList());
@@ -268,20 +267,20 @@ function Customers(props) {
     dispatch(AddCustomer(customerData));
   };
 
-  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-  useEffect(() => {
-    axios
-      .post(baseURL, {
-        email: "abc@gmail.com",
-        password: "Admin@123",
-        // email: "admin@gmail.com",
-        // password: "admin@123",
-      })
-      .then((response) => {
-        const Token = response.data.token.access;
-        localStorage.setItem("token", Token);
-      });
-  }, []);
+  // const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+  // useEffect(() => {
+  //   axios
+  //     .post(baseURL, {
+  //       email: "abc@gmail.com",
+  //       password: "Admin@123",
+  //       // email: "admin@gmail.com",
+  //       // password: "admin@123",
+  //     })
+  //     .then((response) => {
+  //       const Token = response.data.token.access;
+  //       localStorage.setItem("token", Token);
+  //     });
+  // }, []);
 
   useEffect(() => {
     if (successAddCustomer?.status === 201) {
@@ -303,8 +302,7 @@ function Customers(props) {
         setCustType("");
         setCustZone("");
       }
-    }
-    else if (successAddCustomer?.status === 409) {
+    } else if (successAddCustomer?.status === 409) {
       toast.error(successAddCustomer.data);
       dispatch(setInitialVal());
     }
@@ -346,7 +344,7 @@ function Customers(props) {
       zones: CustZone != "" ? [CustZone] : [],
     };
     dispatch(updateSelectedCustomer(EditId, customerData));
-  }
+  };
 
   useEffect(() => {
     if (successUpdatedCustomer === 200) {
@@ -373,7 +371,14 @@ function Customers(props) {
                 onHide={handleClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>{ActionType == 'add' ? 'Add New' : (ActionType == 'edit' ? 'Edit' : 'View')} Customer</Modal.Title>
+                  <Modal.Title>
+                    {ActionType == "add"
+                      ? "Add New"
+                      : ActionType == "edit"
+                      ? "Edit"
+                      : "View"}{" "}
+                    Customer
+                  </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
@@ -389,7 +394,7 @@ function Customers(props) {
                             placeholder="Name Here"
                             onChange={(e) => setCustName(e.target.value)}
                             value={CustName}
-                            readOnly={ActionType=='view'}
+                            readOnly={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -401,7 +406,7 @@ function Customers(props) {
                           <Form.Select
                             onChange={(e) => setCustType(e.target.value)}
                             value={CustType}
-                            disabled={ActionType=='view'}
+                            disabled={ActionType == "view"}
                           >
                             <option value="">Select type</option>
                             <option value="Admin">Admin</option>
@@ -435,7 +440,7 @@ function Customers(props) {
                           <Form.Select
                             onChange={(e) => setCustCity(e.target.value)}
                             value={CustCity}
-                            disabled={ActionType=='view'}
+                            disabled={ActionType == "view"}
                           >
                             <option>Select City</option>
                             {allCity?.results?.map((cityData) => {
@@ -456,7 +461,7 @@ function Customers(props) {
                           <Form.Select
                             onChange={(e) => setCustZone(e.target.value)}
                             value={CustZone}
-                            disabled={ActionType=='view'}
+                            disabled={ActionType == "view"}
                           >
                             <option value="">Select Zone</option>
                             {allZone?.results?.map((zoneData) => {
@@ -475,14 +480,14 @@ function Customers(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                           Username<span className="require-star">*</span>{" "}
+                            Username<span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control
                             type="name"
                             placeholder="Costas Costas"
                             onChange={(e) => setCustUserName(e.target.value)}
                             value={CustUserName}
-                            readOnly={ActionType=='view'}
+                            readOnly={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -494,7 +499,7 @@ function Customers(props) {
                             placeholder="address 23"
                             onChange={(e) => setCustAddress(e.target.value)}
                             value={CustAddress}
-                            readOnly={ActionType=='view'}
+                            readOnly={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -509,7 +514,7 @@ function Customers(props) {
                             placeholder="+34 553 343 4343"
                             onChange={(e) => setCustMobile(e.target.value)}
                             value={CustMobile}
-                            readOnly={ActionType=='view'}
+                            readOnly={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -523,38 +528,45 @@ function Customers(props) {
                             placeholder="Email@email.com"
                             onChange={(e) => setCustEmail(e.target.value)}
                             value={CustEmail}
-                            readOnly={ActionType=='view'}
+                            readOnly={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
-                      {ActionType == 'add' ? <>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Password<span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="password"
-                            onChange={(e) => setCustPassword(e.target.value)}
-                            value={CustPassword}
-                          />
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Confirm Password
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="password"
-                            onChange={(e) =>
-                              setCustConfirmPassword(e.target.value)
-                            }
-                            value={CustConfirmPassword}
-                          />
-                        </Form.Group>
-                      </Col></> : ''}
+                      {ActionType == "add" ? (
+                        <>
+                          <Col lg={6}>
+                            <Form.Group className="mb-3" controlId="">
+                              <Form.Label>
+                                Password<span className="require-star">*</span>{" "}
+                              </Form.Label>
+                              <Form.Control
+                                type="password"
+                                onChange={(e) =>
+                                  setCustPassword(e.target.value)
+                                }
+                                value={CustPassword}
+                              />
+                            </Form.Group>
+                          </Col>
+                          <Col lg={6}>
+                            <Form.Group className="mb-3" controlId="">
+                              <Form.Label>
+                                Confirm Password
+                                <span className="require-star">*</span>{" "}
+                              </Form.Label>
+                              <Form.Control
+                                type="password"
+                                onChange={(e) =>
+                                  setCustConfirmPassword(e.target.value)
+                                }
+                                value={CustConfirmPassword}
+                              />
+                            </Form.Group>
+                          </Col>
+                        </>
+                      ) : (
+                        ""
+                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -569,35 +581,52 @@ function Customers(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                  {ActionType == 'add' ? <Button
-                      className="btn-outline"
-                      variant=""
-                      onClick={() => handleSaveCustomer("save&add")}
-                    >
-                      Save & Add Another
-                    </Button> : ''}
-                    {ActionType == 'edit' || ActionType == 'view' ? 
-                    <Button className="btn-outline" variant="" onClick={() => handleDeleteCustomer(EditId)}>
-                      Delete
-                    </Button> : ''}
-                    {ActionType == 'add' || ActionType == 'edit' ? <Button
-                      className="btn-fill"
-                      variant=""
-                      onClick={() => {
-                        if(ActionType == 'add')
-                        {
-                          handleSaveCustomer("save")
-                        }  
-                        if(ActionType == 'edit')
-                        {
-                          handleUpdateCustomer()
-                        }  
-                      }}
-                    >
-                      Save
-                    </Button> : <Button className="btn-fill" variant="" onClick={() => editCustomerOpen('edit', EditId)}>
-                      Edit
-                    </Button>}
+                    {ActionType == "add" ? (
+                      <Button
+                        className="btn-outline"
+                        variant=""
+                        onClick={() => handleSaveCustomer("save&add")}
+                      >
+                        Save & Add Another
+                      </Button>
+                    ) : (
+                      ""
+                    )}
+                    {ActionType == "edit" || ActionType == "view" ? (
+                      <Button
+                        className="btn-outline"
+                        variant=""
+                        onClick={() => handleDeleteCustomer(EditId)}
+                      >
+                        Delete
+                      </Button>
+                    ) : (
+                      ""
+                    )}
+                    {ActionType == "add" || ActionType == "edit" ? (
+                      <Button
+                        className="btn-fill"
+                        variant=""
+                        onClick={() => {
+                          if (ActionType == "add") {
+                            handleSaveCustomer("save");
+                          }
+                          if (ActionType == "edit") {
+                            handleUpdateCustomer();
+                          }
+                        }}
+                      >
+                        Save
+                      </Button>
+                    ) : (
+                      <Button
+                        className="btn-fill"
+                        variant=""
+                        onClick={() => editCustomerOpen("edit", EditId)}
+                      >
+                        Edit
+                      </Button>
+                    )}
                   </div>
                 </Modal.Footer>
               </Modal>
@@ -717,7 +746,9 @@ function Customers(props) {
                     onHide={editCustomerOpenClose}
                   >
                     <Modal.Header closeButton>
-                      <Modal.Title>{ActionType == 'edit' ? 'Edit' : 'View'} Customer</Modal.Title>
+                      <Modal.Title>
+                        {ActionType == "edit" ? "Edit" : "View"} Customer
+                      </Modal.Title>
                     </Modal.Header>
                     <Modal.Body>
                       <Form>
@@ -759,9 +790,7 @@ function Customers(props) {
                           </p>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                City{" "}
-                              </Form.Label>
+                              <Form.Label>City </Form.Label>
                               <Form.Select>
                                 <option>Select City</option>
                               </Form.Select>
@@ -917,7 +946,7 @@ function Customers(props) {
                               </td>
                               <td>
                                 {/* Jhone | 23, street London +30 5678 445 454 */}
-                                {data.address}{" "}{data.mobile}
+                                {data.address} {data.mobile}
                               </td>
                               <td>{data.created_by.username}</td>
                               <td>
@@ -934,10 +963,19 @@ function Customers(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    <Dropdown.Item href="#" onClick={() => editCustomerOpen('view', data.id)}>View</Dropdown.Item>
                                     <Dropdown.Item
                                       href="#"
-                                      onClick={() => editCustomerOpen('edit', data.id)}
+                                      onClick={() =>
+                                        editCustomerOpen("view", data.id)
+                                      }
+                                    >
+                                      View
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() =>
+                                        editCustomerOpen("edit", data.id)
+                                      }
                                     >
                                       Edit
                                     </Dropdown.Item>

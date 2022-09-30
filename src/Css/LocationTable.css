@@ -300,6 +300,17 @@ a.dropdown-item {
     color: #7239EA;
 }
 
+.header-logout .dropdown-menu{
+    height: auto !important;
+    padding-top: 10px !important
+}
+
+.header-logout .dropdown-menu a{
+    font-size: 14px !important;
+    padding: 0px 32px !important;
+    margin-bottom: 0px !important;
+}
+
 .delete-location {
     font-weight: 500;
     font-size: 22px;

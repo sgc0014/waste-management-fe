@@ -1,16 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-import { Button, Nav, Form } from "react-bootstrap";
+import { Button, Nav, Form, Dropdown } from "react-bootstrap";
 import infoIcon from "../../assets/images/info.svg";
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
 import navigationBar from "../../../src/assets/images/global-navigation-bar.svg";
-
+import { logout } from "../../Redux/Action/userAction.js";
+import { useDispatch, useSelector } from "react-redux";
 import { useHistory, useLocation, useNavigate } from "react-router-dom";
 
 const Header = () => {
   const history = useHistory();
+  const dispatch = useDispatch();
+  const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
   let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
   let placesType =
     searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
@@ -29,6 +32,16 @@ const Header = () => {
   if (window.location.pathname === "/zonegroups") {
     placesType = "Zone Group";
   }
+
+  const handleLogout = () => {
+    dispatch(logout());
+  };
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      history.push("/");
+    }
+  }, [isLoggedIn]);
 
   return (
     <>
@@ -81,10 +94,10 @@ const Header = () => {
             ""
           )}
         </div>
-        
+
         <div className="header-right-items d-flex align-items-end">
-        {window.location.pathname == "/dashboard" ?
-        <div className="dashboard-header-right me-2">
+          {window.location.pathname == "/dashboard" ? (
+            <div className="dashboard-header-right me-2">
               <p>Show data for</p>
               <div className="dashboard-right">
                 <div className="select-time">
@@ -112,7 +125,10 @@ const Header = () => {
                   </Nav.Link>
                 </div> */}
               </div>
-            </div> : ''}
+            </div>
+          ) : (
+            ""
+          )}
           <div className="right-icons">
             <Nav.Link>
               <img src={chart} atl="" />
@@ -120,9 +136,20 @@ const Header = () => {
             <Nav.Link>
               <img src={bellIcon} atl="" />
             </Nav.Link>
-            <Nav.Link className="add">
+            {/* <Nav.Link className="add">
               <img src={addIcon} atl="" />
-            </Nav.Link>
+            </Nav.Link> */}
+            <Dropdown className="header-logout add">
+              <Dropdown.Toggle variant="" id="dropdown-basic">
+                <img src={addIcon} atl="" />
+              </Dropdown.Toggle>
+
+              <Dropdown.Menu>
+                <Dropdown.Item onClick={handleLogout}>
+                  <span>LOGOUT</span>
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>
           </div>
         </div>
       </div>

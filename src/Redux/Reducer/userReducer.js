@@ -7,6 +7,8 @@ import {
   GET_SINGLE_CUSTOMER,
   GET_UPDATED_SELECTED_CUSTOMER_RESPONSE,
   LOGIN,
+  LOGOUT,
+  LOGIN_FAIL,
 } from "../Action/types.js";
 
 const initialState = {
@@ -17,18 +19,25 @@ const initialState = {
   successAddCustomer: {},
   SingleCustomer: {},
   successUpdatedCustomer: {},
-  loginformSubmitted: {},
+  isLoggedIn: {},
   AuthData: {},
+  LoginError: {},
 };
 
 const userReducer = (state = initialState, action) => {
   switch (action.type) {
     case LOGIN:
-      // console.log("login", action.payload.user);
       return {
         ...state,
         AuthData: action.payload,
-        loginformSubmitted: false, // after update user formsubmition reset
+        isLoggedIn: true, // after update user formsubmition reset
+      };
+      break;
+    case LOGIN_FAIL:
+      return {
+        ...state,
+        LoginError: action.payload,
+        isLoggedIn: false, // after update user formsubmition reset
       };
       break;
     case GET_ALL_CUSTOMERS:
@@ -73,6 +82,12 @@ const userReducer = (state = initialState, action) => {
         successUpdatedCustomer: action.payload,
       };
       break;
+    case LOGOUT:
+      return {
+        ...state,
+        isLoggedIn: false,
+        AuthData: {},
+      };
     default:
       return state;
   }

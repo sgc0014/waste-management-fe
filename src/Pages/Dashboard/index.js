@@ -11,6 +11,7 @@ import {
   Badge,
   Dropdown,
 } from "react-bootstrap";
+
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
@@ -732,6 +733,7 @@ function Dashboard(props) {
                           </Dropdown.Item>
                         </Dropdown.Menu>
                       </Dropdown>
+
                       <button className="map-filter-btn">
                         <img src={mapFilter} alt="" />
                       </button>
@@ -784,25 +786,165 @@ function Dashboard(props) {
               </div>
             </Col>
             <Col lg={6}>
-              <div className="d-flex mt-3">
-                <div className="bin me-3 mb-3 ">
-                  <img src={capacity} alt="" />
+              <div className="d-flex my-3">
+                <div className="bin me-3">
+                  <div className="color-box d-flex align-items-center justify-content-between">
+                    <h5>Bin Color</h5>
+                    <Dropdown>
+                      <Dropdown.Toggle variant="" id="dropdown-basic">
+                        <button className="map-filter-btn">
+                          <img src={mapFilter} alt="" />
+                        </button>
+                      </Dropdown.Toggle>
+
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
+                        <hr></hr>
+                        <h6 className="ms-3">Color</h6>
+                        <Form.Select>
+                          <option>Select Color</option>
+                          <option value="1">Red</option>
+                          <option value="2">Green</option>
+                          <option value="3">Blue</option>
+                        </Form.Select>
+                        <div className="text-end mt-5">
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
+                        </div>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                  <div className="color-img">
+                    <img src={capacity} alt="" />
+                  </div>
                 </div>
                 <div className="bin">
-                  <img src={position} alt="" />
+                  <div className="color-box d-flex align-items-center justify-content-between">
+                    <h5>Bin Color</h5>
+                    <Dropdown>
+                      <Dropdown.Toggle variant="" id="dropdown-basic">
+                        <button className="map-filter-btn">
+                          <img src={mapFilter} alt="" />
+                        </button>
+                      </Dropdown.Toggle>
+
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
+                        <hr></hr>
+                        <h6 className="ms-3">Color</h6>
+                        <Form.Select>
+                          <option>Select Color</option>
+                          <option value="1">Red</option>
+                          <option value="2">Green</option>
+                          <option value="3">Blue</option>
+                        </Form.Select>
+                        <div className="text-end mt-5">
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
+                        </div>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                  <div className="color-img">
+                    <img src={capacity} alt="" />
+                  </div>
                 </div>
               </div>
               <div className="d-flex">
-                <div className="bin me-3 mb-3">
-                  <img src={capacity} alt="" />
+                <div className="bin me-3">
+                  <div className="color-box d-flex align-items-center justify-content-between">
+                    <h5>Bin Color</h5>
+                    <Dropdown>
+                      <Dropdown.Toggle variant="" id="dropdown-basic">
+                        <button className="map-filter-btn">
+                          <img src={mapFilter} alt="" />
+                        </button>
+                      </Dropdown.Toggle>
+
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
+                        <hr></hr>
+                        <h6 className="ms-3">Color</h6>
+                        <Form.Select>
+                          <option>Select Color</option>
+                          <option value="1">Red</option>
+                          <option value="2">Green</option>
+                          <option value="3">Blue</option>
+                        </Form.Select>
+                        <div className="text-end mt-5">
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
+                        </div>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                  <div className="color-img">
+                    <img src={capacity} alt="" />
+                  </div>
                 </div>
                 <div className="bin">
-                  <img src={position} alt="" />
+                  <div className="color-box d-flex align-items-center justify-content-between">
+                    <h5>Bin Color</h5>
+                    <Dropdown>
+                      <Dropdown.Toggle variant="" id="dropdown-basic">
+                        <button className="map-filter-btn">
+                          <img src={mapFilter} alt="" />
+                        </button>
+                      </Dropdown.Toggle>
+
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
+                        <hr></hr>
+                        <h6 className="ms-3">Color</h6>
+                        <Form.Select>
+                          <option>Select Color</option>
+                          <option value="1">Red</option>
+                          <option value="2">Green</option>
+                          <option value="3">Blue</option>
+                        </Form.Select>
+                        <div className="text-end mt-5">
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
+                        </div>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                  <div className="color-img">
+                    <img src={capacity} alt="" />
+                  </div>
                 </div>
               </div>
             </Col>
           </Row>
-          <div className="PowerBiContainer">
+          {/* <div className="PowerBiContainer">
             <PowerBIEmbed
               className="PowerBiContainer"
               embedConfig={{
@@ -849,7 +991,7 @@ function Dashboard(props) {
                 window.report = embeddedReport;
               }}
             />
-          </div>
+          </div> */}
           {/* dashboard-search */}
           <div className="dashboard-header my-3 d-none">
             <div className="overview-box">
