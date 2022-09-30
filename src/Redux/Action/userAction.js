@@ -26,12 +26,20 @@ export const getAllCustomersResponse = (allCustomers) => {
 export const AddCustomer = (data) => (dispatch) =>
   axios
     .post("/user/addCustomer/", data)
-    .then((response) => dispatch(getAddCustomerResponse(response)));
+    .then((response) => dispatch(getAddCustomerResponse(response)))
+    .catch((e) => dispatch(getAddCustomerErrorResponse(e.response)));
 
 export const getAddCustomerResponse = (AddedCustomer) => {
   return {
     type: GET_SUCCESS_ADDED_CUSTOMER,
     payload: { status: AddedCustomer.status, data: AddedCustomer.data },
+  };
+};
+
+export const getAddCustomerErrorResponse = (AddedCustomer) => {
+  return {
+    type: GET_SUCCESS_ADDED_CUSTOMER,
+    payload: { status: AddedCustomer.status, data: AddedCustomer.data?.detail },
   };
 };
 
