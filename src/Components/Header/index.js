@@ -129,7 +129,7 @@ const Header = () => {
           ) : (
             ""
           )}
-          <div className="right-icons">
+          <div className="right-icons align-items-center">
             <Nav.Link>
               <img src={chart} atl="" />
             </Nav.Link>

@@ -231,7 +231,7 @@ const Users = (props) => {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                                Location Type Name{" "}
+                                First Name{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <Form.Control
@@ -244,21 +244,14 @@ const Users = (props) => {
                           <Col lg={6}>
                             <Form.Group className=" " controlId="">
                               <Form.Label>
-                                Location Type Attribute{" "}
+                                Last Name{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Form.Select aria-label="Default select example">
-                                <option>Select Attribute </option>
-                                <option value="STARTING POINT">
-                                  Starting point
-                                </option>
-                                <option value="ENDING POINT">
-                                  Ending point
-                                </option>
-                                <option value="DUMPING STATION">
-                                  Dumping station
-                                </option>
-                              </Form.Select>
+                              <Form.Control
+                                type="text"
+                                name="nameLocationType"
+                                placeholder="Name Here"
+                              />
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
@@ -270,7 +263,7 @@ const Users = (props) => {
                               <Form.Control
                                 type="text"
                                 name="nameLocationType"
-                                placeholder="Name Here"
+                                placeholder="Email Here"
                               />
                             </Form.Group>
                           </Col>
@@ -468,7 +461,7 @@ const Users = (props) => {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                                Location Type Name{" "}
+                              First Name{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <Form.Control
@@ -479,25 +472,19 @@ const Users = (props) => {
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
-                            <Form.Group className=" " controlId="">
+                            <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                                Location Type Attribute{" "}
+                              Last Name {" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Form.Select aria-label="Default select example">
-                                <option>Select Attribute </option>
-                                <option value="STARTING POINT">
-                                  Starting point
-                                </option>
-                                <option value="ENDING POINT">
-                                  Ending point
-                                </option>
-                                <option value="DUMPING STATION">
-                                  Dumping station
-                                </option>
-                              </Form.Select>
+                              <Form.Control
+                                type="text"
+                                name="nameLocationType"
+                                placeholder="Name Here"
+                              />
                             </Form.Group>
                           </Col>
+                     
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
@@ -506,7 +493,7 @@ const Users = (props) => {
                               <Form.Control
                                 type="text"
                                 name="nameLocationType"
-                                placeholder="Name Here"
+                                placeholder="Email Here"
                               />
                             </Form.Group>
                           </Col>
@@ -733,14 +720,16 @@ const Users = (props) => {
                         <td>{data.lastlogin}</td>
                         <td>{data.joinedDate}</td>
                         <td>
+                        <Nav.Link href="/contracts"> 
+                        {/* <MdOutlineWork /> */} </Nav.Link>
                           <Dropdown className="action-dropdown">
                             <Dropdown.Toggle variant="" id="dropdown-basic">
                               Action
                             </Dropdown.Toggle>
                             <Dropdown.Menu>
                               <Dropdown.Item
-                                href="#"
-                                onClick={userViewHandleShow}
+                                href="/userdetails/1"
+                                // onClick={userViewHandleShow}
                               >
                                 View
                               </Dropdown.Item>
@@ -991,7 +980,7 @@ const Users = (props) => {
                                 </Modal.Footer>
                               </Modal>
                               <Dropdown.Item
-                                href="#"
+                                href=""
                                 onClick={editUserHandleShow}
                               >
                                 Edit

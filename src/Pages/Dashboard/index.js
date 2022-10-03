@@ -10,8 +10,10 @@ import {
   Table,
   Badge,
   Dropdown,
+  SplitButton,
 } from "react-bootstrap";
 
+import type from 'react-bootstrap/Form';
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
@@ -19,11 +21,12 @@ import mapFilter from "../../assets/images/map-filter.svg";
 import avtimer from "../../assets/images/avtimer.svg";
 import mapImage from "../../assets/images/map-img.png";
 import widgets from "../../assets/images/widgets.svg";
-import colorimg from "../../assets/images/color-img.png";
-import position from "../../assets/images/position-img.png";
-import capacity from "../../assets/images/capacity-img.png";
-import bookmarks from "../../assets/images/bookmarks.svg";
-import bookmarkadd from "../../assets/images/bookmarkadd.svg";
+import insert from "../../assets/images/insert_charts.png";
+import colorimg from "../../assets/images/color-img.png"
+import position from "../../assets/images/position-img.png"
+import capacity from "../../assets/images/capacity-img.png"
+import bookmarks from "../../assets/images/bookmarks.svg"
+import bookmarkadd from "../../assets/images/bookmarkadd.svg"
 import workingChart from "../../assets/images/working-hours.png";
 import upArrow from "../../assets/images/up-arrow.svg";
 import moreView from "../../assets/images/more_vert.svg";
@@ -616,20 +619,69 @@ function Dashboard(props) {
                   <Dropdown.Toggle variant="" id="dropdown-basic">
                     <img src={bookmarks} atl="" />
                   </Dropdown.Toggle>
-
-                  <Dropdown.Menu>
-                    <Dropdown.Item href="#/action-1">
-                      <h3>Favorite Dashboard</h3>
-                    </Dropdown.Item>
-                    <Dropdown.Item href="#/action-2">
-                      <img src={bookmarkadd} atl="" className="me-2" />
-                      Add to Favorite Dashboard
-                    </Dropdown.Item>
+                  <Dropdown.Menu >
+                    <Dropdown.Item href="#/action-1"><h3>Favorite Dashboard</h3></Dropdown.Item>
+                    <div className="my-dropdown sub-dropdown d-flex align-items-center">
+                      <img src={insert} alt="" className="me-3" />
+                      {/* Show Favorite Dashboards */} 
+                      {['.'].map((direction) => (
+                        <SplitButton
+                          key={direction}
+                          id={`dropdown-button-drop-${direction}`}
+                          drop={direction}
+                          variant={bookmarks}
+                          title={`My Dashboard ${direction}`}
+                        >
+                          <Dropdown.Item className="under">
+                            <Dropdown.Item eventKey="1">
+                              Clear Default</Dropdown.Item>
+                            <Dropdown.Item eventKey="2">
+                              Rename</Dropdown.Item>
+                            <Dropdown.Item eventKey="3">
+                              Delete</Dropdown.Item>
+                          </Dropdown.Item>
+                        </SplitButton>
+                      ))}
+                    </div>
                     <Dropdown.Item href="#/action-3">
                       <img src={bookmarks} atl="" className="me-2" />
-                      Show Favorite Dashboards
+                      Add to Favorite Dashboard
                       <span></span>
                     </Dropdown.Item>
+
+                    <Dropdown.Item href="#/action-3">
+                      <img src={bookmarkadd} atl="" className="me-2" />
+                      <input placeholder="My Dashboard"></input>
+                      <Button variant="primary" className="favorite-btn">Save</Button>{' '}
+
+
+                    </Dropdown.Item>
+                
+                    <div className="sub-dropdown d-flex align-item-center">
+                      <img src={bookmarks} alt="" className="me-3" />
+                      {/* Show Favorite Dashboards */}
+                      {['.'].map((direction) => (
+                        <SplitButton
+                          key={direction}
+                          id={`dropdown-button-drop-${direction}`}
+                          drop={direction}
+                          variant={bookmarks}
+                          title={`Show Favorite Dashboards ${direction}`}
+                        >
+                          <Dropdown.Item className="under">
+                            <Dropdown.Item eventKey="1">
+                              <img src={bookmarks} alt="" className="me-3" />
+                              Dashboard 1</Dropdown.Item>
+                            <Dropdown.Item eventKey="2">
+                              <img src={bookmarks} alt="" className="me-3" />
+                              Dashboard 2</Dropdown.Item>
+                            <Dropdown.Item eventKey="3">
+                              <img src={bookmarks} alt="" className="me-3" />
+                              Dashboard 3</Dropdown.Item>
+                          </Dropdown.Item>
+                        </SplitButton>
+                      ))}
+                    </div>
                   </Dropdown.Menu>
                 </Dropdown>
               </div>

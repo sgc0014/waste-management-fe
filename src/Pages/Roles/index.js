@@ -90,7 +90,24 @@ const Roles = (props) => {
               <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
-                    <h3>Account Admin</h3>
+                    <h3>Reporter</h3>
+                    <Button className="btn view-header-btn ms-3">
+                      Edit Role
+                    </Button>
+                  </div>
+                  <p>Total users with this role: 5</p>
+                  <ul>
+                    <li>All Admin Controls</li>
+                    <li>View Financial Summaries only</li>
+                    <li>View & Edit User List</li>
+                    <li>View & Edit User List</li>
+                  </ul>
+                </div>
+              </Col>
+              <Col lg={5}>
+                <div className="role-cards">
+                  <div className="role-name-edit">
+                    <h3>Service & Support</h3>
                     <Button className="btn view-header-btn ms-3">
                       Edit Role
                     </Button>
