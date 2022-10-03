@@ -152,14 +152,15 @@ function Cities(props) {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                                Zone Name{" "}
+                                City Name{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <Form.Control
                                 type="name"
-                                placeholder="Name Here"
-                                // onChange={(e) => setZoneTypesName(e.target.value)}
+                                placeholder="Search City"
+                              // onChange={(e) => setZoneTypesName(e.target.value)}
                               />
+                            <img src={mapImage} alt="" className="mt-4" />
                             </Form.Group>
                           </Col>
 
@@ -187,9 +188,9 @@ function Cities(props) {
                         <Button
                           className="btn-fill"
                           variant=""
-                          // onClick={createZoneTypes}
+                        // onClick={createZoneTypes}
                         >
-                          Save
+                          Create new city
                         </Button>
                       </div>
                     </Modal.Footer>
