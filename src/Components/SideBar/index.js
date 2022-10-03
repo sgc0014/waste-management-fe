@@ -257,7 +257,7 @@ const SideBar = () => {
                                     Customers
                                   </Nav.Link>
                                 </Nav>
-                                {/* <Nav className="">
+                                <Nav className="">
                                   <Nav.Link
                                     onClick={() =>
                                       history.push("/customertypes")
@@ -268,7 +268,7 @@ const SideBar = () => {
                                   >
                                     Customers Type
                                   </Nav.Link>
-                                </Nav> */}
+                                </Nav>
                               </Accordion.Body>
                             </Accordion.Item>
                             <Accordion.Item eventKey="2">

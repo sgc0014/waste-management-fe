@@ -252,11 +252,53 @@ button.widgets-btn {
 }
 
 .favorite .dropdown-menu {
-    min-height: 250px;
+    min-height: 300px;
     height: 100%;
+    min-width: 255px;
+    width: 100%;
 }
 
+.my-dropdown .dropdown-toggle::after {
+    background-image: url(../assets/images/more_dot.png) !important;
+    transform: translateY(-20%);
+    right: -70px;
+}
 
+.sub-dropdown .dropdown-menu {
+    min-width: 170px;
+    width: 100%;
+    min-height: 160px;
+    transform: translate(218px, 15px) !important;
+}
+
+.sub-dropdown .dropdown-toggle::after {
+    background-image: url(../assets/images/chevron_right.svg);
+}
+
+.sub-dropdown img {
+    margin-right: 0 !important;
+    margin-left: 15px;
+}
+
+.sub-dropdown .btn {
+    font-size: 12px;
+    color: #7E8299;
+    padding-right: 10px !important;
+}
+
+.under img {
+    margin-left: 0px !important;
+    margin-right: 10px !important;
+}
+
+a.under.dropdown-item {
+    padding: 0;
+}
+
+.my-dropdown {
+    border-bottom: 1px solid #EFF2F5;
+    margin-bottom: 12px;
+}
 
 
 .favorite {
@@ -264,8 +306,23 @@ button.widgets-btn {
     width: 100%;
 }
 
+.favorite input {
+    background: #ffff;
+    border: 1px solid #E9E9ED;
+    padding: 5px 10px;
+    border-radius: 4px;
+    outline: none;
+    color: #7E8299;
+    width: 95%;
+}
+
+.favorite input::placeholder {
+    font-size: 12px;
+}
+
 .favorite a.dropdown-item {
     border-bottom: 1px solid #EFF2F5;
+    padding-bottom: 10px;
 }
 
 .favorite a.dropdown-item:last-child {
@@ -289,6 +346,16 @@ button.widgets-btn {
 .favorite {
     /* min-height: 210px; */
     height: 100%;
+}
+
+.favorite-btn {
+    background-color: #009EF7 !important;
+    padding: 3px 14px;
+    border-radius: 4px !important;
+    display: inherit;
+    margin-left: auto;
+    margin-top: 5px;
+    text-align: center !important;
 }
 
 .average-time {
@@ -344,7 +411,8 @@ button.widgets-btn {
 .favorite.dropdown button {
     border: none !important;
 }
-.favorite.dropdown button{
+
+.favorite.dropdown button {
     /* padding: 12px 15px; */
     /* background-color: #E4E6EF !important; */
 }
@@ -884,6 +952,7 @@ button.btn-outline-green {
     color: #7E8299;
 
 }
+
 
 @media (max-width: 1366px) {}
 
