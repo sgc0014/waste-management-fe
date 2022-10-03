@@ -252,7 +252,7 @@ button.widgets-btn {
 }
 
 .favorite .dropdown-menu {
-    min-height: 265px;
+    min-height: 300px;
     height: 100%;
     min-width: 255px;
     width: 100%;
@@ -295,7 +295,10 @@ a.under.dropdown-item {
     padding: 0;
 }
 
-
+.my-dropdown {
+    border-bottom: 1px solid #EFF2F5;
+    margin-bottom: 12px;
+}
 
 
 .favorite {
@@ -310,6 +313,7 @@ a.under.dropdown-item {
     border-radius: 4px;
     outline: none;
     color: #7E8299;
+    width: 95%;
 }
 
 .favorite input::placeholder {
@@ -318,6 +322,7 @@ a.under.dropdown-item {
 
 .favorite a.dropdown-item {
     border-bottom: 1px solid #EFF2F5;
+    padding-bottom: 10px;
 }
 
 .favorite a.dropdown-item:last-child {

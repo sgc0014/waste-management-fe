@@ -620,6 +620,11 @@ function Dashboard(props) {
                     <img src={bookmarks} atl="" />
                   </Dropdown.Toggle>
                   <Dropdown.Menu >
+                  <Dropdown.Item href="#/action-3">
+                      <img src={bookmarkadd} atl="" className="me-2" />
+                      <input placeholder="My Dashboard"></input>
+                      <Button variant="primary" className="favorite-btn">Save</Button>{' '}
+                    </Dropdown.Item>
                     <Dropdown.Item href="#/action-1"><h3>Favorite Dashboard</h3></Dropdown.Item>
                     <div className="my-dropdown sub-dropdown d-flex align-items-center">
                       <img src={insert} alt="" className="me-3" />
@@ -644,18 +649,12 @@ function Dashboard(props) {
                       ))}
                     </div>
                     <Dropdown.Item href="#/action-3">
-                      <img src={bookmarks} atl="" className="me-2" />
+                      <img src={bookmarkadd} atl="" className="me-2" />
                       Add to Favorite Dashboard
                       <span></span>
                     </Dropdown.Item>
 
-                    <Dropdown.Item href="#/action-3">
-                      <img src={bookmarkadd} atl="" className="me-2" />
-                      <input placeholder="My Dashboard"></input>
-                      <Button variant="primary" className="favorite-btn">Save</Button>{' '}
-
-
-                    </Dropdown.Item>
+                 
                 
                     <div className="sub-dropdown d-flex align-item-center">
                       <img src={bookmarks} alt="" className="me-3" />
