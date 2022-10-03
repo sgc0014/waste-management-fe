@@ -205,6 +205,8 @@ function Location(props) {
       } else {
         setbuttonVisible(false);
       }
+    } else {
+      setbuttonVisible(false);
     }
   }, [CheckboxList]);
 
@@ -404,7 +406,7 @@ function Location(props) {
         {
           name: nameEdit,
           description: descriptionEdit,
-          address: Address,
+          address: addressEdit,
           latitude: coords.lat,
           longitude: coords.lng,
           geofence_radius: geofenceRadiusEdit,
@@ -588,6 +590,7 @@ function Location(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
+    setbuttonVisible(false);
   };
   /* end checkbox */
 
@@ -633,8 +636,10 @@ function Location(props) {
 
   useEffect(() => {
     if (successSelectedDeleteLocation === 204) {
+      toast.success("Location deleted successfully");
       dispatch(getLocationDetail());
       handleMultipleDeleteModalClose();
+      clearAllCheckbox();
     }
   }, [successSelectedDeleteLocation]);
 
@@ -1343,7 +1348,7 @@ function Location(props) {
                         <th>customer(s)</th>
                         <th>DESCRIPTION (OPTIONAL)</th>
                         <th>CREATED BY</th>
-                        {/* <th>CREATED AT</th> */}
+                        <th>CREATED AT</th>
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -1408,11 +1413,11 @@ function Location(props) {
                                 <p>{data.description}</p>
                               </td>
                               <td>{data.created_by.username}</td>
-                              {/* <td>
+                              <td>
                                 {moment(data.createdAt).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
-                              </td> */}
+                              </td>
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle

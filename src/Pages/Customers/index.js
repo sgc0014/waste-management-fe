@@ -140,6 +140,7 @@ function Customers(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
+    setbuttonVisible(false);
   };
 
   useEffect(() => {
@@ -159,6 +160,8 @@ function Customers(props) {
       } else {
         setbuttonVisible(false);
       }
+    } else {
+      setbuttonVisible(false);
     }
   }, [CheckboxList]);
   /* end checkbox */

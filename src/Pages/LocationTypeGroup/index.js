@@ -172,7 +172,8 @@ function LocationTypeGroup(props) {
 
   const editLocationTypeGroup = () => {
     let tempLocation = [];
-    locationTypeGroupLocation && locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
+    locationTypeGroupLocation &&
+      locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
     let requiredCheck = false;
     if (locationTypeGroupEditNameM === "") {
       toast.error("Please Enter Name");
@@ -182,8 +183,7 @@ function LocationTypeGroup(props) {
       toast.error("Please Select Location.");
       requiredCheck = true;
     }
-    if(requiredCheck)
-    {
+    if (requiredCheck) {
       return false;
     }
     const updateData = {
@@ -249,6 +249,7 @@ function LocationTypeGroup(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
+    setbuttonVisible(false);
   };
 
   useEffect(() => {
@@ -285,6 +286,8 @@ function LocationTypeGroup(props) {
       } else {
         setbuttonVisible(false);
       }
+    } else {
+      setbuttonVisible(false);
     }
   }, [CheckboxList]);
 
@@ -342,9 +345,7 @@ function LocationTypeGroup(props) {
 
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description{" "}
-                          </Form.Label>
+                          <Form.Label>Description </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
@@ -363,7 +364,10 @@ function LocationTypeGroup(props) {
                           className="mb-3 zone-type-created add-location-field"
                           controlId=""
                         >
-                          <Form.Label>Add Location(s)<span className="require-star">*</span>{" "}</Form.Label>
+                          <Form.Label>
+                            Add Location(s)
+                            <span className="require-star">*</span>{" "}
+                          </Form.Label>
                           <Multiselect
                             options={location}
                             displayValue="name"
@@ -486,9 +490,7 @@ function LocationTypeGroup(props) {
 
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description{" "}
-                          </Form.Label>
+                          <Form.Label>Description </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
