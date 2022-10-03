@@ -21,30 +21,31 @@ import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
-import locationIcon from '../../assets/images/location-icon.svg'
-import removeIcon from '../../assets/images/remove-icon.svg'
-import mapImage from '../../assets/images/zone-demo-map.png'
+import locationIcon from "../../assets/images/location-icon.svg";
+import removeIcon from "../../assets/images/remove-icon.svg";
+import mapImage from "../../assets/images/zone-demo-map.png";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
 
-
 import "../../Css/Cities.css";
 
 function Cities(props) {
   const { show, handleClose, handleShow } = props;
 
-  const [addCiteyshow, setShow] = useState(false);
+  const [addCiteyshow, setaddCiteyshow] = useState(false);
+  const [addCityContactshow, setaddCityContactshow] = useState(false);
 
-  const addCityHandleClose = () => setShow(false);
-  const addCityHandleShow = () => setShow(true);
+  const addCityHandleClose = () => setaddCiteyshow(false);
+  const addCityHandleShow = () => setaddCiteyshow(true);
+  const addCityContactHandleClose = () => setaddCityContactshow(false);
+  const addCityContactHandleShow = () => setaddCityContactshow(true);
 
   return (
     <>
       <div className="dashboard-view">
-
         <Container fluid>
           <Row>
             <Col lg={12}>
@@ -57,7 +58,9 @@ function Cities(props) {
                 onHide={handleClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>Add  Customer(s) to <span>London</span></Modal.Title>
+                  <Modal.Title>
+                    Add Customer(s) to <span>London</span>
+                  </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <div className="dashboard-table-box">
@@ -68,7 +71,8 @@ function Cities(props) {
                             <th>
                               <Form.Check
                                 className="table-check-box"
-                                aria-label="option 1" />
+                                aria-label="option 1"
+                              />
                             </th>
                             <th>CUSTOMER Name</th>
                             <th>Type</th>
@@ -76,7 +80,6 @@ function Cities(props) {
                             <th>ZONE</th>
                             <th>CONTACT INFORMATION</th>
                             <th>CREATED BY</th>
-
                           </tr>
                         </thead>
                         <tbody>
@@ -84,17 +87,18 @@ function Cities(props) {
                             <td>
                               <Form.Check
                                 className="table-check-box"
-                                aria-label="option 1" />
+                                aria-label="option 1"
+                              />
                             </td>
                             <td>London 41</td>
                             <td>Sub-Contractor</td>
                             <td>London</td>
-                            <td><span class="table-badge">Zone A</span></td>
+                            <td>
+                              <span class="table-badge">Zone A</span>
+                            </td>
                             <td>Jhone | 23, street London +30 5678 445 454</td>
                             <td>Supervisor</td>
-
                           </tr>
-
                         </tbody>
                       </Table>
                     </div>
@@ -131,11 +135,13 @@ function Cities(props) {
             <Col lg={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
-                  <Button className="zone-btn" onClick={handleShow}>+ Add City</Button>
+                  <Button className="zone-btn" onClick={addCityHandleShow}>
+                    + Add City
+                  </Button>
                   <Modal
                     className="new-wastemgmt-model"
-                    show={show}
-                    onHide={handleClose}
+                    show={addCiteyshow}
+                    onHide={addCityHandleClose}
                   >
                     <Modal.Header closeButton>
                       <Modal.Title>Add New City</Modal.Title>
@@ -143,30 +149,26 @@ function Cities(props) {
                     <Modal.Body>
                       <Form>
                         <Row>
-
-
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                                Zone Name <span className="require-star">*</span>{" "}
+                                Zone Name{" "}
+                                <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <Form.Control
                                 type="name"
                                 placeholder="Name Here"
-                              // onChange={(e) => setZoneTypesName(e.target.value)}
+                                // onChange={(e) => setZoneTypesName(e.target.value)}
                               />
                             </Form.Group>
                           </Col>
-
 
                           <Row>
                             <Col lg={8}>
                               <div className="new-zone-map">
                                 {/* <MapboxMap onChange={handleCoordinates} /> */}
-
                               </div>
                             </Col>
-
                           </Row>
                         </Row>
                       </Form>
@@ -185,7 +187,7 @@ function Cities(props) {
                         <Button
                           className="btn-fill"
                           variant=""
-                        // onClick={createZoneTypes}
+                          // onClick={createZoneTypes}
                         >
                           Save
                         </Button>
@@ -197,22 +199,20 @@ function Cities(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="filter-icon"><HiFilter /></Button>
+                    <Button variant="" className="filter-icon">
+                      <HiFilter />
+                    </Button>
                   </div>
-
                 </div>
                 <div className="zone-list">
                   <ul className="zone-list-data">
                     <li>
                       <div className="left-items">
-
                         <p>CITY Name</p>
                       </div>
-
                     </li>
                     <li>
                       <div className="left-items">
-
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -226,7 +226,6 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-
                         <p>London</p>
                       </div>
                       <div className="right-items">
@@ -240,7 +239,6 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-
                         <p>Paris</p>
                       </div>
                       <div className="right-items">
@@ -254,7 +252,6 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -268,7 +265,6 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -282,7 +278,6 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -296,7 +291,6 @@ function Cities(props) {
                     </li>
                     <li>
                       <div className="left-items">
-
                         <p>City A</p>
                       </div>
                       <div className="right-items">
@@ -338,10 +332,17 @@ function Cities(props) {
                         <div className="city-location">
                           <div className="city-location-left">
                             <h3>London</h3>
-                            <p><img src={locationIcon} alt="" /> London, UK</p>
+                            <p>
+                              <img src={locationIcon} alt="" /> London, UK
+                            </p>
                           </div>
                           <div className="city-location-right">
-                            <Button className="city-location-btn-delete" variant="">Edit</Button>
+                            <Button
+                              className="city-location-btn-delete"
+                              variant=""
+                            >
+                              Edit
+                            </Button>
                           </div>
                         </div>
                         <div className="city-data-box">
@@ -361,26 +362,39 @@ function Cities(props) {
                       </div>
                     </div>
                     <div className="city-details-tabs">
-                      <Tab.Container id="left-tabs-example" defaultActiveKey="first">
+                      <Tab.Container
+                        id="left-tabs-example"
+                        defaultActiveKey="first"
+                      >
                         <Row>
                           <Col sm={12}>
-                            <Nav variant="pills" className="city-details-tabs-list" >
+                            <Nav
+                              variant="pills"
+                              className="city-details-tabs-list"
+                            >
                               <Nav.Item>
-                                <Nav.Link eventKey="overview">Overview</Nav.Link>
+                                <Nav.Link eventKey="overview">
+                                  Overview
+                                </Nav.Link>
                               </Nav.Item>
                               <Nav.Item>
-                                <Nav.Link eventKey="contacts">Contacts</Nav.Link>
+                                <Nav.Link eventKey="contacts">
+                                  Contacts
+                                </Nav.Link>
                               </Nav.Item>
                               <Nav.Item>
-                                <Nav.Link eventKey="customers">Customers</Nav.Link>
+                                <Nav.Link eventKey="customers">
+                                  Customers
+                                </Nav.Link>
                               </Nav.Item>
                               <Nav.Item>
-                                <Nav.Link eventKey="vehicles">Vehicles</Nav.Link>
+                                <Nav.Link eventKey="vehicles">
+                                  Vehicles
+                                </Nav.Link>
                               </Nav.Item>
                             </Nav>
                           </Col>
                         </Row>
-
 
                         <Row>
                           <Col sm={12}>
@@ -390,48 +404,72 @@ function Cities(props) {
                                   <Col lg={6}>
                                     <h3 className="tab-title">Show on Map</h3>
                                   </Col>
-                                  <Col lg={6} className="justify-content-end d-flex">
-                                    <Button variant="light" className="city-location-btn-Show btn">Show</Button>
-                                    <Button variant="light" className="city-location-btn-clear btn">Clear Map</Button>
+                                  <Col
+                                    lg={6}
+                                    className="justify-content-end d-flex"
+                                  >
+                                    <Button
+                                      variant="light"
+                                      className="city-location-btn-Show btn"
+                                    >
+                                      Show
+                                    </Button>
+                                    <Button
+                                      variant="light"
+                                      className="city-location-btn-clear btn"
+                                    >
+                                      Clear Map
+                                    </Button>
                                   </Col>
                                 </Row>
                                 <Row className="mt-3">
                                   <Col lg={4}>
                                     <ul className="show-location-list">
-                                      <li><span className="blue"></span> <h5>Locations (5)</h5>
+                                      <li>
+                                        <span className="blue"></span>{" "}
+                                        <h5>Locations (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""
                                           id="custom-switch"
-
                                         />
                                       </li>
-                                      <li><span className="purple"></span> <h5>Locations (5)</h5>
+                                      <li>
+                                        <span className="purple"></span>{" "}
+                                        <h5>Locations (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""
                                           id="custom-switch"
-
-                                        /></li>
-                                      <li><span className="grey"></span> <h5>Locations (5)</h5>
+                                        />
+                                      </li>
+                                      <li>
+                                        <span className="grey"></span>{" "}
+                                        <h5>Locations (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""
                                           id="custom-switch"
-
-                                        /></li>
-                                      <li><span className="light-orange"></span> <h5>Locations (5)</h5>
+                                        />
+                                      </li>
+                                      <li>
+                                        <span className="light-orange"></span>{" "}
+                                        <h5>Locations (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""
                                           id="custom-switch"
-
-                                        /></li>
+                                        />
+                                      </li>
                                     </ul>
                                   </Col>
                                   <Col lg={8}>
                                     <div className="city-map-box">
-                                      <img src="https://iili.io/rU6GQj.png" className="img-fluid" alt="" />
+                                      <img
+                                        src="https://iili.io/rU6GQj.png"
+                                        className="img-fluid"
+                                        alt=""
+                                      />
                                     </div>
                                   </Col>
                                 </Row>
@@ -441,33 +479,76 @@ function Cities(props) {
                                   <Col lg={12}>
                                     <div className="add-contact">
                                       <p>City Contacts</p>
-                                      <Button className="btn-add-contact btn" variant="" onClick={addCityHandleShow}>
+                                      <Button
+                                        className="btn-add-contact btn"
+                                        variant=""
+                                        onClick={addCityContactHandleShow}
+                                      >
                                         + Add Contact
                                       </Button>
 
-                                      <Modal show={addCiteyshow} onHide={addCityHandleClose}>
+                                      <Modal
+                                        show={addCityContactshow}
+                                        onHide={addCityContactHandleClose}
+                                      >
                                         <Modal.Header closeButton>
-                                          <Modal.Title>Add New City Contact</Modal.Title>
+                                          <Modal.Title>
+                                            Add New City Contact
+                                          </Modal.Title>
                                         </Modal.Header>
                                         <Modal.Body>
                                           <div className=".new-wastemgmt-model">
                                             <Row>
                                               <Col lg={12}>
-                                                <Form.Group className="mb-3" controlId="formBasicEmail">
-                                                  <Form.Label>Name <span className="require-star">*</span> </Form.Label>
-                                                  <Form.Control type="Text" placeholder="Name Here" />
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    Name{" "}
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="Name Here"
+                                                  />
                                                 </Form.Group>
                                               </Col>
                                               <Col lg={12}>
-                                                <Form.Group className="mb-3" controlId="formBasicEmail">
-                                                  <Form.Label> Email<span className="require-star">*</span> </Form.Label>
-                                                  <Form.Control type="Text" placeholder="Email Here" />
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    {" "}
+                                                    Email
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="Email Here"
+                                                  />
                                                 </Form.Group>
                                               </Col>
                                               <Col lg={12}>
-                                                <Form.Group className="mb-3" controlId="formBasicEmail">
-                                                  <Form.Label>Phone<span className="require-star">*</span> </Form.Label>
-                                                  <Form.Control type="Text" placeholder="Phone Here" />
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    Phone
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="Phone Here"
+                                                  />
                                                 </Form.Group>
                                               </Col>
                                             </Row>
@@ -478,26 +559,26 @@ function Cities(props) {
                                             <Button
                                               className="btn-null"
                                               variant=""
-                                              onClick={addCityHandleClose}
+                                              onClick={
+                                                addCityContactHandleClose
+                                              }
                                             >
                                               Close
                                             </Button>
                                           </div>
                                           <div className="model-footer-right">
-
                                             <Button
                                               className="btn-fill"
                                               variant=""
-                                              onClick={addCityHandleClose}
+                                              onClick={
+                                                addCityContactHandleClose
+                                              }
                                             >
                                               Save
                                             </Button>
                                           </div>
-
-
                                         </Modal.Footer>
                                       </Modal>
-
                                     </div>
                                   </Col>
                                   <Col lg={6}>
@@ -508,8 +589,12 @@ function Cities(props) {
                                       <div className="contact-profile-details">
                                         <h3>Max Smith</h3>
                                         <p>info@email.com</p>
-                                        <p className="contact-email-id">info@email.cpm</p>
-                                        <Button className="btn-remove"><img src={removeIcon} alt="" /> Remove</Button>
+                                        <p className="contact-email-id">
+                                          info@email.cpm
+                                        </p>
+                                        <Button className="btn-remove">
+                                          <img src={removeIcon} alt="" /> Remove
+                                        </Button>
                                       </div>
                                     </div>
                                   </Col>
@@ -531,25 +616,26 @@ function Cities(props) {
                                             controlId="formBasicEmail"
                                           >
                                             <BiSearch />
-                                            <Form.Control type="search" placeholder="Search" />
+                                            <Form.Control
+                                              type="search"
+                                              placeholder="Search"
+                                            />
                                           </Form.Group>
                                           <Button
                                             variant=""
                                             className="btn btn-filter"
-
                                           >
                                             <HiFilter /> Filter
                                           </Button>
-
                                         </div>
                                         <div className="table-top-right">
-
                                           <Button
                                             variant=""
                                             className="btn btn-fill"
                                             onClick={handleShow}
                                           >
-                                            <img src={addIconColor} alt="" /> Add Customer
+                                            <img src={addIconColor} alt="" />{" "}
+                                            Add Customer
                                           </Button>
                                         </div>
                                       </div>
@@ -581,22 +667,30 @@ function Cities(props) {
                                               </td>
                                               <td>London 41</td>
                                               <td>Sub-Contractor</td>
-                                              <td><span className="table-badge">Zone A</span></td>
+                                              <td>
+                                                <span className="table-badge">
+                                                  Zone A
+                                                </span>
+                                              </td>
                                               <td>Supervisor</td>
                                               <td>
                                                 <Dropdown className="action-dropdown">
-                                                  <Dropdown.Toggle variant="" id="dropdown-basic">
+                                                  <Dropdown.Toggle
+                                                    variant=""
+                                                    id="dropdown-basic"
+                                                  >
                                                     Action
                                                   </Dropdown.Toggle>
                                                   <Dropdown.Menu>
-                                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                                    <Dropdown.Item href="#">
+                                                      View
+                                                    </Dropdown.Item>
                                                     <Dropdown.Item href="#">
                                                       Edit
                                                     </Dropdown.Item>
-                                                    <Dropdown.Item href="#" >
+                                                    <Dropdown.Item href="#">
                                                       Delete
                                                     </Dropdown.Item>
-                                              
                                                   </Dropdown.Menu>
                                                 </Dropdown>
                                               </td>
@@ -624,25 +718,26 @@ function Cities(props) {
                                             controlId="formBasicEmail"
                                           >
                                             <BiSearch />
-                                            <Form.Control type="search" placeholder="Search" />
+                                            <Form.Control
+                                              type="search"
+                                              placeholder="Search"
+                                            />
                                           </Form.Group>
                                           <Button
                                             variant=""
                                             className="btn btn-filter"
-
                                           >
                                             <HiFilter /> Filter
                                           </Button>
-
                                         </div>
                                         <div className="table-top-right">
-
                                           <Button
                                             variant=""
                                             className="btn btn-fill"
                                             onClick={handleShow}
                                           >
-                                            <img src={addIconColor} alt="" /> Add Vehicles
+                                            <img src={addIconColor} alt="" />{" "}
+                                            Add Vehicles
                                           </Button>
                                         </div>
                                       </div>
@@ -672,21 +767,34 @@ function Cities(props) {
                                                   aria-label="option 1"
                                                 />
                                               </td>
-                                              <td><p className="name-key">34-565756</p></td>
+                                              <td>
+                                                <p className="name-key">
+                                                  34-565756
+                                                </p>
+                                              </td>
                                               <td>Sub-Contractor</td>
-                                              <td><span className="table-badge">Zone A</span></td>
+                                              <td>
+                                                <span className="table-badge">
+                                                  Zone A
+                                                </span>
+                                              </td>
                                               <td>Supervisor</td>
                                               <td>
                                                 <Dropdown className="action-dropdown">
-                                                  <Dropdown.Toggle variant="" id="dropdown-basic">
+                                                  <Dropdown.Toggle
+                                                    variant=""
+                                                    id="dropdown-basic"
+                                                  >
                                                     Action
                                                   </Dropdown.Toggle>
                                                   <Dropdown.Menu>
-                                                    <Dropdown.Item href="#">View</Dropdown.Item>
+                                                    <Dropdown.Item href="#">
+                                                      View
+                                                    </Dropdown.Item>
                                                     <Dropdown.Item href="#">
                                                       Edit
                                                     </Dropdown.Item>
-                                                    <Dropdown.Item href="#" >
+                                                    <Dropdown.Item href="#">
                                                       Delete
                                                     </Dropdown.Item>
                                                   </Dropdown.Menu>
@@ -711,18 +819,12 @@ function Cities(props) {
             </Col>
           </Row>
         </Container>
-      </div >
+      </div>
     </>
   );
 }
 
 export default Cities;
-
-
-
-
-
-
 
 // import React from "react";
 // import {
