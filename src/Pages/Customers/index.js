@@ -935,7 +935,7 @@ function Customers(props) {
                                 {data.first_name} {data.last_name}
                               </td>
                               <td>{data?.role}</td>
-                              <td>{data.city}</td>
+                              <td>{data?.city?.name}</td>
                               <td>
                                 {data.zones.length > 0 ? (
                                   <span class="table-badge">
@@ -953,7 +953,7 @@ function Customers(props) {
                               </td>
                               <td>{data.created_by.username}</td>
                               <td>
-                                {moment(data.createdAt).format(
+                                {moment(data.created_at).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
                               </td>
