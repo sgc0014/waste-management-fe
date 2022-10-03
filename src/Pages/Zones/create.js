@@ -357,6 +357,7 @@ const AddZone = (props) => {
 
   const handleEditMode = () => {
     setMapEditMode(true);
+    setUpdatedZone(false);
   };
 
   const handleUpdateZone = () => {
