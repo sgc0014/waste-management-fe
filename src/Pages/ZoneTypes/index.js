@@ -156,6 +156,7 @@ function Zones(props) {
         handleDeleteModalClose();
         handleEditClose();
         dispatch(getZoneTypesList());
+        clearAllCheckbox();
       });
   }
   // ==============================End Delete Zone Type================================
