@@ -191,7 +191,7 @@ function Customertypes(props) {
                     <Button
                       variant=""
                       className="btn btn-fill"
-                      onClick={handleShow}
+                      // onClick={handleShow}
                     >
                       <img src={addIconColor} alt="" /> Add Customer
                     </Button>
