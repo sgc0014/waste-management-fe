@@ -254,6 +254,45 @@ button.widgets-btn {
 .favorite .dropdown-menu {
     min-height: 250px;
     height: 100%;
+    min-width: 255px;
+    width: 100%;
+}
+
+.my-dropdown .dropdown-toggle::after {
+    background-image: url(../assets/images/more_dot.png) !important;
+    transform: translateY(-20%);
+    right: -70px;
+}
+
+.sub-dropdown .dropdown-menu {
+    min-width: 170px;
+    width: 100%;
+    min-height: 160px;
+    transform: translate(218px, 15px) !important;
+}
+
+.sub-dropdown .dropdown-toggle::after {
+    background-image: url(../assets/images/chevron_right.svg);
+}
+
+.sub-dropdown img {
+    margin-right: 0 !important;
+    margin-left: 15px;
+}
+
+.sub-dropdown .btn {
+    font-size: 12px;
+    color: #7E8299;
+    padding-right: 10px !important;
+}
+
+.under img {
+    margin-left: 0px !important;
+    margin-right: 10px !important;
+}
+
+a.under.dropdown-item {
+    padding: 0;
 }
 
 
@@ -344,7 +383,8 @@ button.widgets-btn {
 .favorite.dropdown button {
     border: none !important;
 }
-.favorite.dropdown button{
+
+.favorite.dropdown button {
     /* padding: 12px 15px; */
     /* background-color: #E4E6EF !important; */
 }
@@ -884,6 +924,7 @@ button.btn-outline-green {
     color: #7E8299;
 
 }
+
 
 @media (max-width: 1366px) {}
 

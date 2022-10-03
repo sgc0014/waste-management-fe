@@ -10,8 +10,8 @@ import {
   Table,
   Badge,
   Dropdown,
+  SplitButton,
 } from "react-bootstrap";
-
 
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
@@ -20,6 +20,8 @@ import mapFilter from "../../assets/images/map-filter.svg";
 import avtimer from "../../assets/images/avtimer.svg";
 import mapImage from "../../assets/images/map-img.png";
 import widgets from "../../assets/images/widgets.svg";
+import insert from "../../assets/images/insert_charts.png";
+
 import colorimg from "../../assets/images/color-img.png"
 import position from "../../assets/images/position-img.png"
 import capacity from "../../assets/images/capacity-img.png"
@@ -595,19 +597,107 @@ function Dashboard(props) {
 
                   <Dropdown.Menu >
                     <Dropdown.Item href="#/action-1"><h3>Favorite Dashboard</h3></Dropdown.Item>
-                    <Dropdown.Item href="#/action-2">
-                      <img src={bookmarkadd} atl="" className="me-2" />
-                      Add to Favorite Dashboard
-                    </Dropdown.Item>
+                    <div className="my-dropdown sub-dropdown d-flex align-items-center">
+                      <img src={insert} alt="" className="me-3" />
+                      {/* Show Favorite Dashboards */}
+                      {['.'].map((direction) => (
+                        <SplitButton
+                          key={direction}
+                          id={`dropdown-button-drop-${direction}`}
+                          drop={direction}
+                          variant={bookmarks}
+                          title={`My Dashboard ${direction}`}
+                        >
+                          <Dropdown.Item className="under">
+                            <Dropdown.Item eventKey="1">
+                              Clear Default</Dropdown.Item>
+                            <Dropdown.Item eventKey="2">
+                              Rename</Dropdown.Item>
+                            <Dropdown.Item eventKey="3">
+                              Delete</Dropdown.Item>
+                          </Dropdown.Item>
+                        </SplitButton>
+                      ))}
+                    </div>
                     <Dropdown.Item href="#/action-3">
                       <img src={bookmarks} atl="" className="me-2" />
                       Show Favorite Dashboards
                       <span></span>
                     </Dropdown.Item>
+
+                    <Dropdown.Item href="#/action-3">
+                      <img src={bookmarkadd} atl="" className="me-2" />
+                      <input placeholder="My Dashboard"></input>
+                      
+                    </Dropdown.Item>
+                    <div className="sub-dropdown d-flex align-item-center">
+                      <img src={bookmarks} alt="" className="me-3" />
+                      {/* Show Favorite Dashboards */}
+                      {['.'].map((direction) => (
+                        <SplitButton
+                          key={direction}
+                          id={`dropdown-button-drop-${direction}`}
+                          drop={direction}
+                          variant={bookmarks}
+                          title={`Show Favorite Dashboards ${direction}`}
+                        >
+                          <Dropdown.Item className="under">
+                            <Dropdown.Item eventKey="1">
+                              <img src={bookmarks} alt="" className="me-3" />
+                              Dashboard 1</Dropdown.Item>
+                            <Dropdown.Item eventKey="2">
+                              <img src={bookmarks} alt="" className="me-3" />
+                              Dashboard 2</Dropdown.Item>
+                            <Dropdown.Item eventKey="3">
+                              <img src={bookmarks} alt="" className="me-3" />
+                              Dashboard 3</Dropdown.Item>
+                          </Dropdown.Item>
+                        </SplitButton>
+                      ))}
+                    </div>
                   </Dropdown.Menu>
                 </Dropdown>
-            
-
+                {/* <MDBContainer className="d-flex justify-content-center mt-5 basic">
+                  <MDBDropdown>
+                    <MDBDropdownToggle>Dropdown button</MDBDropdownToggle>
+                    <MDBDropdownMenu>
+                      <MDBDropdownItem>
+                        <MDBDropdownLink href="#">Action</MDBDropdownLink>
+                      </MDBDropdownItem>
+                      <MDBDropdownItem>
+                        <MDBDropdownLink href="#">Another action</MDBDropdownLink>
+                      </MDBDropdownItem>
+                      <MDBDropdownItem>
+                        <MDBDropdownLink href="#">Submenu &raquo;</MDBDropdownLink>
+                        <ul className="dropdown-menu dropdown-submenu">
+                          <MDBDropdownItem>
+                            <MDBDropdownLink href="#">Submenu item 1</MDBDropdownLink>
+                          </MDBDropdownItem>
+                          <MDBDropdownItem>
+                            <MDBDropdownLink href="#">Submenu item 2</MDBDropdownLink>
+                          </MDBDropdownItem>
+                          <MDBDropdownItem>
+                            <MDBDropdownLink href="#">Submenu item 3 &raquo;</MDBDropdownLink>
+                            <ul className="dropdown-menu dropdown-submenu">
+                              <MDBDropdownItem>
+                                <MDBDropdownLink href="#">Multi level 1</MDBDropdownLink>
+                              </MDBDropdownItem>
+                              <MDBDropdownItem>
+                                <MDBDropdownLink href="#">Multi level 2</MDBDropdownLink>
+                              </MDBDropdownItem>
+                            </ul>
+                          </MDBDropdownItem>
+                          <MDBDropdownItem>
+                            <MDBDropdownLink href="#">Submenu item 4</MDBDropdownLink>
+                          </MDBDropdownItem>
+                          <MDBDropdownItem>
+                            <MDBDropdownLink href="#">Submenu item 5</MDBDropdownLink>
+                          </MDBDropdownItem>
+                        </ul>
+                      </MDBDropdownItem>
+                    </MDBDropdownMenu>
+                  </MDBDropdown>
+                </MDBContainer> */}
               </div>
             </div>
           </div>
@@ -717,7 +807,7 @@ function Dashboard(props) {
                           </Dropdown.Item>
                         </Dropdown.Menu>
                       </Dropdown>
-                     
+
                       <button className="map-filter-btn">
                         <img src={mapFilter} alt="" />
                       </button>
