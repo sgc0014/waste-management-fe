@@ -230,7 +230,7 @@ const Users = (props) => {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                                Location Type Name{" "}
+                                First Name{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <Form.Control
@@ -243,21 +243,14 @@ const Users = (props) => {
                           <Col lg={6}>
                             <Form.Group className=" " controlId="">
                               <Form.Label>
-                                Location Type Attribute{" "}
+                                Last Name{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Form.Select aria-label="Default select example">
-                                <option>Select Attribute </option>
-                                <option value="STARTING POINT">
-                                  Starting point
-                                </option>
-                                <option value="ENDING POINT">
-                                  Ending point
-                                </option>
-                                <option value="DUMPING STATION">
-                                  Dumping station
-                                </option>
-                              </Form.Select>
+                              <Form.Control
+                                type="text"
+                                name="nameLocationType"
+                                placeholder="Name Here"
+                              />
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
@@ -269,7 +262,7 @@ const Users = (props) => {
                               <Form.Control
                                 type="text"
                                 name="nameLocationType"
-                                placeholder="Name Here"
+                                placeholder="Email Here"
                               />
                             </Form.Group>
                           </Col>
@@ -467,7 +460,7 @@ const Users = (props) => {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                                Location Type Name{" "}
+                              First Name{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <Form.Control
@@ -478,25 +471,19 @@ const Users = (props) => {
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
-                            <Form.Group className=" " controlId="">
+                            <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                                Location Type Attribute{" "}
+                              Last Name {" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Form.Select aria-label="Default select example">
-                                <option>Select Attribute </option>
-                                <option value="STARTING POINT">
-                                  Starting point
-                                </option>
-                                <option value="ENDING POINT">
-                                  Ending point
-                                </option>
-                                <option value="DUMPING STATION">
-                                  Dumping station
-                                </option>
-                              </Form.Select>
+                              <Form.Control
+                                type="text"
+                                name="nameLocationType"
+                                placeholder="Name Here"
+                              />
                             </Form.Group>
                           </Col>
+                     
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
@@ -505,7 +492,7 @@ const Users = (props) => {
                               <Form.Control
                                 type="text"
                                 name="nameLocationType"
-                                placeholder="Name Here"
+                                placeholder="Email Here"
                               />
                             </Form.Group>
                           </Col>

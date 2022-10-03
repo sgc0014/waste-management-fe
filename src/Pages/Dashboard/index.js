@@ -12,7 +12,7 @@ import {
   Dropdown,
   SplitButton,
 } from "react-bootstrap";
-
+import type from 'react-bootstrap/Form';
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
@@ -608,6 +608,8 @@ function Dashboard(props) {
                           variant={bookmarks}
                           title={`My Dashboard ${direction}`}
                         >
+
+
                           <Dropdown.Item className="under">
                             <Dropdown.Item eventKey="1">
                               Clear Default</Dropdown.Item>
@@ -621,15 +623,18 @@ function Dashboard(props) {
                     </div>
                     <Dropdown.Item href="#/action-3">
                       <img src={bookmarks} atl="" className="me-2" />
-                      Show Favorite Dashboards
+                      Add to Favorite Dashboard
                       <span></span>
                     </Dropdown.Item>
 
                     <Dropdown.Item href="#/action-3">
                       <img src={bookmarkadd} atl="" className="me-2" />
                       <input placeholder="My Dashboard"></input>
-                      
+                      <Button variant="primary" className="favorite-btn">Save</Button>{' '}
+
+
                     </Dropdown.Item>
+                
                     <div className="sub-dropdown d-flex align-item-center">
                       <img src={bookmarks} alt="" className="me-3" />
                       {/* Show Favorite Dashboards */}
