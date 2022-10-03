@@ -668,14 +668,25 @@ const AddZone = (props) => {
                   {currentTableData?.map((data) => {
                     return (
                       <>
-                        <li>
+                        <li
+                          onClick={() => {
+                            handleEditZone(data.id);
+                            // setMapEditMode(false);
+                          }}
+                          style={{ cursor: "pointer" }}
+                        >
                           <div className="left-items">
                             {/* <Form.Check aria-label="option 1" /> */}
                             <p>{data.name}</p>
                             <p>5 Vehicles</p>
                           </div>
                           <div className="right-items">
-                            <Nav.Link onClick={() => handleEditZone(data.id)}>
+                            <Nav.Link
+                              onClick={() => {
+                                handleEditZone(data.id);
+                                setMapEditMode(true);
+                              }}
+                            >
                               <AiOutlineSetting />
                             </Nav.Link>
                             <Nav.Link
