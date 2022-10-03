@@ -134,27 +134,19 @@ function ZoneGroup(props) {
 
   //Start Location Type Group
   useEffect(() => {
+    setAccessToken(localStorage.getItem("token"));
     axios
-      .post(baseURL, {
-        email: "admin@gmail.com",
-        password: "admin@123",
+      .get(`${alllocationTypeGroupUrl}`, {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${Token}`,
+        },
       })
       .then((response) => {
-        Token = response.data.token.access;
-        setAccessToken(Token);
-        axios
-          .get(`${alllocationTypeGroupUrl}`, {
-            headers: {
-              Accept: "application/json",
-              Authorization: `Bearer ${Token}`,
-            },
-          })
-          .then((response) => {
-            setLocationTypeGroupData([...response.data.results]);
-            console.log("All Location", response.data);
-          });
-        // getLocation();
+        setLocationTypeGroupData([...response.data.results]);
+        console.log("All Location", response.data);
       });
+    // getLocation();
   }, [locationTypeGroup]);
   //End Location Type Group
 
@@ -199,7 +191,8 @@ function ZoneGroup(props) {
   const handleUpdateZoneGroup = () => {
     let requiredCheck = false;
     let tempZoneGroup = [];
-    EditZoneGroupedList && EditZoneGroupedList?.map((data) => tempZoneGroup.push(data.id));
+    EditZoneGroupedList &&
+      EditZoneGroupedList?.map((data) => tempZoneGroup.push(data.id));
     if (EditZoneGroupName === "") {
       toast.error("Please add zone group name");
       requiredCheck = true;
@@ -208,8 +201,7 @@ function ZoneGroup(props) {
       toast.error("Please select zone");
       requiredCheck = true;
     }
-    if(requiredCheck)
-    {
+    if (requiredCheck) {
       return false;
     }
     const insertData = {
@@ -328,7 +320,7 @@ function ZoneGroup(props) {
 
   const handleRemoveEditGroupedLocation = (id) => {
     setEditZoneGroupedList((EditZoneGroupedList) =>
-    EditZoneGroupedList.filter((locationGroupLoc) => {
+      EditZoneGroupedList.filter((locationGroupLoc) => {
         return locationGroupLoc.id !== id;
       })
     );
@@ -338,7 +330,8 @@ function ZoneGroup(props) {
     setZoneGroupBtnType(buttontype);
     let requiredCheck = false;
     let tempZoneGroup = [];
-    locationTypeGroupLocation && locationTypeGroupLocation?.map((data) => tempZoneGroup.push(data.id));
+    locationTypeGroupLocation &&
+      locationTypeGroupLocation?.map((data) => tempZoneGroup.push(data.id));
     if (zoneGroupName === "") {
       toast.error("Please add zone group name");
       requiredCheck = true;
@@ -347,8 +340,7 @@ function ZoneGroup(props) {
       toast.error("Please select zone");
       requiredCheck = true;
     }
-    if(requiredCheck)
-    {
+    if (requiredCheck) {
       return false;
     }
     const insertData = {
@@ -415,9 +407,7 @@ function ZoneGroup(props) {
 
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description {" "}
-                          </Form.Label>
+                          <Form.Label>Description </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
@@ -436,7 +426,9 @@ function ZoneGroup(props) {
                           className="mb-3 zone-type-created add-location-field"
                           controlId=""
                         >
-                          <Form.Label>Add Zone(s)<span className="require-star">*</span></Form.Label>
+                          <Form.Label>
+                            Add Zone(s)<span className="require-star">*</span>
+                          </Form.Label>
                           <Multiselect
                             options={zoneGorups}
                             displayValue="name"
@@ -444,9 +436,9 @@ function ZoneGroup(props) {
                             onSelect={(data) =>
                               setLocationTypeGroupLocation(data)
                             }
-                            onRemove={(data) =>
-                              setLocationTypeGroupLocation(data)
-                            }
+                            // onRemove={(data) =>
+                            //   setLocationTypeGroupLocation(data)
+                            // }
                           />
 
                           {/* <Form.Control
@@ -559,9 +551,7 @@ function ZoneGroup(props) {
 
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description {" "}
-                          </Form.Label>
+                          <Form.Label>Description </Form.Label>
                           <FloatingLabel controlId="floatingTextarea2">
                             <Form.Control
                               as="textarea"
@@ -582,7 +572,9 @@ function ZoneGroup(props) {
                             className="mb-3 zone-type-created add-location-field"
                             controlId=""
                           >
-                            <Form.Label>Add Zone(s)<span className="require-star">*</span></Form.Label>
+                            <Form.Label>
+                              Add Zone(s)<span className="require-star">*</span>
+                            </Form.Label>
                             <Multiselect
                               options={zoneGorups}
                               displayValue="name"
@@ -619,7 +611,9 @@ function ZoneGroup(props) {
                                       href="#"
                                       className="location-list-close-icon"
                                       onClick={() =>
-                                        handleRemoveEditGroupedLocation(locadata.id)
+                                        handleRemoveEditGroupedLocation(
+                                          locadata.id
+                                        )
                                       }
                                     >
                                       <img src={closeIcon} alt="remove" />

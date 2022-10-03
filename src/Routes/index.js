@@ -1,5 +1,5 @@
 import React from "react";
-import { Switch, BrowserRouter, Route } from "react-router-dom";
+import { Switch, BrowserRouter, Route, Redirect } from "react-router-dom";
 import Homescreen from "../Components/HomeScreen";
 import Zones from "../Pages/Zones";
 import Location from "../Pages/Location";
@@ -23,13 +23,22 @@ import Users from "../Pages/Users";
 import UserDetails from "../Pages/Users/profile";
 import Roles from "../Pages/Roles";
 import Dashboard from "../Pages/Dashboard";
+import { useDispatch, useSelector } from "react-redux";
 
 export default function Routes() {
+  const isLoggedIn = localStorage.getItem("token");
+  // console.log("isLoggedIn ==> ", isLoggedIn);
   return (
     <div className="App">
       <Switch>
-        <Route path="/userdetail/:id" component={UserDetails} />
-        <Route path="/users" component={Users} />
+        <Route
+          path="/userdetail/:id"
+          render={() => (isLoggedIn ? <UserDetails /> : <Redirect to="/" />)}
+        />
+        <Route
+          path="/users"
+          render={() => (isLoggedIn ? <Users /> : <Redirect to="/" />)}
+        />
         <Route path="/roles" component={Roles} />
         <Route path="/location" component={Location} />
         <Route path="/locationtypes" component={LocationTypes} />
@@ -47,9 +56,9 @@ export default function Routes() {
         <Route path="/bins" component={Bins} />
         <Route path="/cities" component={Cities} />
         <Route path="/objects" component={Objects} />
-        <Route path="/login" component={Login} />
-        <Route path="/register" component={Register} />
         <Route path="/dashboard" component={Dashboard} />
+        <Route path="/register" component={Register} />
+        <Route path="/login" component={Login} />
         <Route path="/" exact component={Login} />
       </Switch>
     </div>

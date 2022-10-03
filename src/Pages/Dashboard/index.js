@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Col,
   Row,
@@ -12,6 +12,7 @@ import {
   Dropdown,
   SplitButton,
 } from "react-bootstrap";
+
 import type from 'react-bootstrap/Form';
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
@@ -21,7 +22,6 @@ import avtimer from "../../assets/images/avtimer.svg";
 import mapImage from "../../assets/images/map-img.png";
 import widgets from "../../assets/images/widgets.svg";
 import insert from "../../assets/images/insert_charts.png";
-
 import colorimg from "../../assets/images/color-img.png"
 import position from "../../assets/images/position-img.png"
 import capacity from "../../assets/images/capacity-img.png"
@@ -58,9 +58,9 @@ import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import ImportCSV from "../../assets/images/Import-CSV.svg";
-// import { PowerBIEmbed } from "powerbi-client-react";
-// import { models } from "powerbi-client";
-
+import { PowerBIEmbed } from "powerbi-client-react";
+import { models } from "powerbi-client";
+import axios from "axios";
 import "../../Css/Dashboard.css";
 import { colors } from "@material-ui/core";
 
@@ -78,7 +78,32 @@ function Dashboard(props) {
 
   const [showText, setShowText] = useState(false);
   const schedule = () => setShowText(!false);
-  console.log(schedule);
+
+  // const getPowerBIToken = () => {
+  //   axios
+  //     .post(
+  //       "https://login.windows.net/common/oauth2/token",
+  //       `grant_type=password
+  //         &username=powerbi@ProjAIX.onmicrosoft.com
+  //         &password=Yaw61740
+  //         &client_id=cf5d7e7b-6677-45a5-8b59-0834497fb3df
+  //         &client_secret=WdH8Q~SnGdxyAQL1WLTuFBTZAuRIdLXCk_NfWa~r
+  //         &resource=https://analysis.windows.net/powerbi/api`,
+  //       {
+  //         headers: {
+  //           "Content-Type": "text/plain",
+  //         },
+  //       }
+  //     )
+  //     .then((response) => {
+  //       console.log("check toke response ==> ", response);
+  //     });
+  // };
+
+  // useEffect(() => {
+  //   getPowerBIToken();
+  // }, []);
+
   return (
     <>
       <div className="dashboard-view">
@@ -591,15 +616,14 @@ function Dashboard(props) {
                 </Dropdown>
 
                 <Dropdown className="favorite">
-                  <Dropdown.Toggle variant="" id="dropdown-basic" >
+                  <Dropdown.Toggle variant="" id="dropdown-basic">
                     <img src={bookmarks} atl="" />
                   </Dropdown.Toggle>
-
                   <Dropdown.Menu >
                     <Dropdown.Item href="#/action-1"><h3>Favorite Dashboard</h3></Dropdown.Item>
                     <div className="my-dropdown sub-dropdown d-flex align-items-center">
                       <img src={insert} alt="" className="me-3" />
-                      {/* Show Favorite Dashboards */}
+                      {/* Show Favorite Dashboards */} 
                       {['.'].map((direction) => (
                         <SplitButton
                           key={direction}
@@ -608,8 +632,6 @@ function Dashboard(props) {
                           variant={bookmarks}
                           title={`My Dashboard ${direction}`}
                         >
-
-
                           <Dropdown.Item className="under">
                             <Dropdown.Item eventKey="1">
                               Clear Default</Dropdown.Item>
@@ -662,47 +684,6 @@ function Dashboard(props) {
                     </div>
                   </Dropdown.Menu>
                 </Dropdown>
-                {/* <MDBContainer className="d-flex justify-content-center mt-5 basic">
-                  <MDBDropdown>
-                    <MDBDropdownToggle>Dropdown button</MDBDropdownToggle>
-                    <MDBDropdownMenu>
-                      <MDBDropdownItem>
-                        <MDBDropdownLink href="#">Action</MDBDropdownLink>
-                      </MDBDropdownItem>
-                      <MDBDropdownItem>
-                        <MDBDropdownLink href="#">Another action</MDBDropdownLink>
-                      </MDBDropdownItem>
-                      <MDBDropdownItem>
-                        <MDBDropdownLink href="#">Submenu &raquo;</MDBDropdownLink>
-                        <ul className="dropdown-menu dropdown-submenu">
-                          <MDBDropdownItem>
-                            <MDBDropdownLink href="#">Submenu item 1</MDBDropdownLink>
-                          </MDBDropdownItem>
-                          <MDBDropdownItem>
-                            <MDBDropdownLink href="#">Submenu item 2</MDBDropdownLink>
-                          </MDBDropdownItem>
-                          <MDBDropdownItem>
-                            <MDBDropdownLink href="#">Submenu item 3 &raquo;</MDBDropdownLink>
-                            <ul className="dropdown-menu dropdown-submenu">
-                              <MDBDropdownItem>
-                                <MDBDropdownLink href="#">Multi level 1</MDBDropdownLink>
-                              </MDBDropdownItem>
-                              <MDBDropdownItem>
-                                <MDBDropdownLink href="#">Multi level 2</MDBDropdownLink>
-                              </MDBDropdownItem>
-                            </ul>
-                          </MDBDropdownItem>
-                          <MDBDropdownItem>
-                            <MDBDropdownLink href="#">Submenu item 4</MDBDropdownLink>
-                          </MDBDropdownItem>
-                          <MDBDropdownItem>
-                            <MDBDropdownLink href="#">Submenu item 5</MDBDropdownLink>
-                          </MDBDropdownItem>
-                        </ul>
-                      </MDBDropdownItem>
-                    </MDBDropdownMenu>
-                  </MDBDropdown>
-                </MDBContainer> */}
               </div>
             </div>
           </div>
@@ -761,7 +742,6 @@ function Dashboard(props) {
           <Row className="mt-3">
             <Col lg={12}>
               <div className="map-filter-box">
-
                 <div className="map-box">
                   <div className="map-box-header">
                     <div className="d-sm-flex align-items-center">
@@ -773,12 +753,8 @@ function Dashboard(props) {
 
                         <Dropdown.Menu>
                           <Dropdown.Item href="#/action-1">City</Dropdown.Item>
-                          <Dropdown.Item href="#/action-2">
-                            City
-                          </Dropdown.Item>
-                          <Dropdown.Item href="#/action-3">
-                            City
-                          </Dropdown.Item>
+                          <Dropdown.Item href="#/action-2">City</Dropdown.Item>
+                          <Dropdown.Item href="#/action-3">City</Dropdown.Item>
                         </Dropdown.Menu>
                       </Dropdown>
                       <Dropdown>
@@ -788,22 +764,19 @@ function Dashboard(props) {
 
                         <Dropdown.Menu>
                           <Dropdown.Item href="#/action-1">Zone</Dropdown.Item>
-                          <Dropdown.Item href="#/action-2">
-                            Zone
-                          </Dropdown.Item>
-                          <Dropdown.Item href="#/action-3">
-                            Zone
-                          </Dropdown.Item>
+                          <Dropdown.Item href="#/action-2">Zone</Dropdown.Item>
+                          <Dropdown.Item href="#/action-3">Zone</Dropdown.Item>
                         </Dropdown.Menu>
                       </Dropdown>
                       <Dropdown>
-
                         <Dropdown.Toggle variant="" id="dropdown-basic">
                           <span>Location</span>
                         </Dropdown.Toggle>
 
                         <Dropdown.Menu>
-                          <Dropdown.Item href="#/action-1">Location</Dropdown.Item>
+                          <Dropdown.Item href="#/action-1">
+                            Location
+                          </Dropdown.Item>
                           <Dropdown.Item href="#/action-2">
                             Location
                           </Dropdown.Item>
@@ -849,11 +822,11 @@ function Dashboard(props) {
                   <div className="">
                     <div className="first-lift">
                       <h6>First Lift</h6>
-                      <h3>2022-09-21  21:30:56</h3>
+                      <h3>2022-09-21 21:30:56</h3>
                     </div>
                     <div className="first-lift">
                       <h6>Last Lift</h6>
-                      <h3>2022-09-21  21:30:56</h3>
+                      <h3>2022-09-21 21:30:56</h3>
                     </div>
                   </div>
                   <div className="first-lift average-time">
@@ -876,23 +849,27 @@ function Dashboard(props) {
                         </button>
                       </Dropdown.Toggle>
 
-                      <Dropdown.Menu >
-                        <Dropdown.Item href="#/action-1"><h6>Filter Options</h6></Dropdown.Item>
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
                         <hr></hr>
                         <h6 className="ms-3">Color</h6>
-                        <Form.Select >
+                        <Form.Select>
                           <option>Select Color</option>
                           <option value="1">Red</option>
                           <option value="2">Green</option>
                           <option value="3">Blue</option>
                         </Form.Select>
                         <div className="text-end mt-5">
-                          <Button variant="primary reset-btn me-2">Reset</Button>{' '}
-                          <Button variant="primary apply-btn me-2">Apply</Button>{' '}
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
                         </div>
-                        <Dropdown.Item href="#/action-2">
-
-                        </Dropdown.Item>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
                       </Dropdown.Menu>
                     </Dropdown>
                   </div>
@@ -910,23 +887,27 @@ function Dashboard(props) {
                         </button>
                       </Dropdown.Toggle>
 
-                      <Dropdown.Menu >
-                        <Dropdown.Item href="#/action-1"><h6>Filter Options</h6></Dropdown.Item>
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
                         <hr></hr>
                         <h6 className="ms-3">Color</h6>
-                        <Form.Select >
+                        <Form.Select>
                           <option>Select Color</option>
                           <option value="1">Red</option>
                           <option value="2">Green</option>
                           <option value="3">Blue</option>
                         </Form.Select>
                         <div className="text-end mt-5">
-                          <Button variant="primary reset-btn me-2">Reset</Button>{' '}
-                          <Button variant="primary apply-btn me-2">Apply</Button>{' '}
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
                         </div>
-                        <Dropdown.Item href="#/action-2">
-
-                        </Dropdown.Item>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
                       </Dropdown.Menu>
                     </Dropdown>
                   </div>
@@ -946,23 +927,27 @@ function Dashboard(props) {
                         </button>
                       </Dropdown.Toggle>
 
-                      <Dropdown.Menu >
-                        <Dropdown.Item href="#/action-1"><h6>Filter Options</h6></Dropdown.Item>
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
                         <hr></hr>
                         <h6 className="ms-3">Color</h6>
-                        <Form.Select >
+                        <Form.Select>
                           <option>Select Color</option>
                           <option value="1">Red</option>
                           <option value="2">Green</option>
                           <option value="3">Blue</option>
                         </Form.Select>
                         <div className="text-end mt-5">
-                          <Button variant="primary reset-btn me-2">Reset</Button>{' '}
-                          <Button variant="primary apply-btn me-2">Apply</Button>{' '}
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
                         </div>
-                        <Dropdown.Item href="#/action-2">
-
-                        </Dropdown.Item>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
                       </Dropdown.Menu>
                     </Dropdown>
                   </div>
@@ -980,23 +965,27 @@ function Dashboard(props) {
                         </button>
                       </Dropdown.Toggle>
 
-                      <Dropdown.Menu >
-                        <Dropdown.Item href="#/action-1"><h6>Filter Options</h6></Dropdown.Item>
+                      <Dropdown.Menu>
+                        <Dropdown.Item href="#/action-1">
+                          <h6>Filter Options</h6>
+                        </Dropdown.Item>
                         <hr></hr>
                         <h6 className="ms-3">Color</h6>
-                        <Form.Select >
+                        <Form.Select>
                           <option>Select Color</option>
                           <option value="1">Red</option>
                           <option value="2">Green</option>
                           <option value="3">Blue</option>
                         </Form.Select>
                         <div className="text-end mt-5">
-                          <Button variant="primary reset-btn me-2">Reset</Button>{' '}
-                          <Button variant="primary apply-btn me-2">Apply</Button>{' '}
+                          <Button variant="primary reset-btn me-2">
+                            Reset
+                          </Button>{" "}
+                          <Button variant="primary apply-btn me-2">
+                            Apply
+                          </Button>{" "}
                         </div>
-                        <Dropdown.Item href="#/action-2">
-
-                        </Dropdown.Item>
+                        <Dropdown.Item href="#/action-2"></Dropdown.Item>
                       </Dropdown.Menu>
                     </Dropdown>
                   </div>
@@ -1006,7 +995,6 @@ function Dashboard(props) {
                 </div>
               </div>
             </Col>
-
           </Row>
           {/* <div className="PowerBiContainer">
             <PowerBIEmbed
@@ -1015,9 +1003,9 @@ function Dashboard(props) {
                 type: "report", // Supported types: report, dashboard, tile, visual and qna
                 id: "c833e41e-633d-4050-8bc6-f9209178548f",
                 embedUrl:
-                  "https://app.powerbi.com/reportEmbed?reportId=c833e41e-633d-4050-8bc6-f9209178548f&config=eyJjbHVzdGVyVXJsIjoiaHR0cHM6Ly9XQUJJLVVTLUNFTlRSQUwtQi1QUklNQVJZLXJlZGlyZWN0LmFuYWx5c2lzLndpbmRvd3MubmV0IiwiZW1iZWRGZWF0dXJlcyI6eyJtb2Rlcm5FbWJlZCI6dHJ1ZSwidXNhZ2VNZXRyaWNzVk5leHQiOnRydWUsInNraXBRdWVyeURhdGFTYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFQYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFFeHBvcnRUbyI6dHJ1ZX19",
+                  "https://app.powerbi.com/reportEmbed?reportId=bf32a6c6-e386-4548-ba89-895170a4644f&config=eyJjbHVzdGVyVXJsIjoiaHR0cHM6Ly9XQUJJLVVTLUNFTlRSQUwtQi1QUklNQVJZLXJlZGlyZWN0LmFuYWx5c2lzLndpbmRvd3MubmV0IiwiZW1iZWRGZWF0dXJlcyI6eyJtb2Rlcm5FbWJlZCI6dHJ1ZSwidXNhZ2VNZXRyaWNzVk5leHQiOnRydWUsInNraXBRdWVyeURhdGFTYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFQYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFFeHBvcnRUbyI6dHJ1ZX19",
                 accessToken:
-                  "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSIsImtpZCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSJ9.eyJhdWQiOiJodHRwczovL2FuYWx5c2lzLndpbmRvd3MubmV0L3Bvd2VyYmkvYXBpIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkLyIsImlhdCI6MTY2MzkxMzEyNywibmJmIjoxNjYzOTEzMTI3LCJleHAiOjE2NjM5MTgxMjksImFjY3QiOjAsImFjciI6IjEiLCJhaW8iOiJBVlFBcS84VEFBQUFBbUwvZCtkL1hIa0Jwd0tOTDJUWjcvcDZTUitKN0NlVG1LSTh2ZXNzNDNRenh6N0tjdXZGUEF2bTR2aVNNVm9kMmFSQW9xemlpNTVCdi9mM3JuYit3RXlLUjN2RUpMZURyOVNVSmdTOXFORT0iLCJhbXIiOlsicHdkIiwibWZhIl0sImFwcGlkIjoiMThmYmNhMTYtMjIyNC00NWY2LTg1YjAtZjdiZjJiMzliM2YzIiwiYXBwaWRhY3IiOiIwIiwiZ2l2ZW5fbmFtZSI6IlBvd2VyQkkiLCJpcGFkZHIiOiIxNjMuNTMuMTc3LjYzIiwibmFtZSI6IlBvd2VyQkkiLCJvaWQiOiI5NTNhNjgzZS1kMmNkLTRjZDYtYjM3OC00Y2QzNmVmZGYxMTMiLCJwdWlkIjoiMTAwMzIwMDIyNUM4NkZDQiIsInJoIjoiMC5BVmtBaHlmb1RSRVU0a0dFNVZ1QWZJU1puUWtBQUFBQUFBQUF3QUFBQUFBQUFBQ2RBTzguIiwic2NwIjoiQXBwLlJlYWQuQWxsIENhcGFjaXR5LlJlYWQuQWxsIENhcGFjaXR5LlJlYWRXcml0ZS5BbGwgQ29udGVudC5DcmVhdGUgRGFzaGJvYXJkLlJlYWQuQWxsIERhc2hib2FyZC5SZWFkV3JpdGUuQWxsIERhdGFmbG93LlJlYWQuQWxsIERhdGFmbG93LlJlYWRXcml0ZS5BbGwgRGF0YXNldC5SZWFkLkFsbCBEYXRhc2V0LlJlYWRXcml0ZS5BbGwgR2F0ZXdheS5SZWFkLkFsbCBHYXRld2F5LlJlYWRXcml0ZS5BbGwgUGlwZWxpbmUuRGVwbG95IFBpcGVsaW5lLlJlYWQuQWxsIFBpcGVsaW5lLlJlYWRXcml0ZS5BbGwgUmVwb3J0LlJlYWQuQWxsIFJlcG9ydC5SZWFkV3JpdGUuQWxsIFN0b3JhZ2VBY2NvdW50LlJlYWQuQWxsIFN0b3JhZ2VBY2NvdW50LlJlYWRXcml0ZS5BbGwgVGVuYW50LlJlYWQuQWxsIFRlbmFudC5SZWFkV3JpdGUuQWxsIFVzZXJTdGF0ZS5SZWFkV3JpdGUuQWxsIFdvcmtzcGFjZS5SZWFkLkFsbCBXb3Jrc3BhY2UuUmVhZFdyaXRlLkFsbCIsInNpZ25pbl9zdGF0ZSI6WyJrbXNpIl0sInN1YiI6IlE3WnlHc1hOLWF0YWZRdWExNWhxMGp6Y1dnbnREU1djTkFSRF9iYVBENDgiLCJ0aWQiOiI0ZGU4Mjc4Ny0xNDExLTQxZTItODRlNS01YjgwN2M4NDk5OWQiLCJ1bmlxdWVfbmFtZSI6InBvd2VyYmlAUHJvakFJWC5vbm1pY3Jvc29mdC5jb20iLCJ1cG4iOiJwb3dlcmJpQFByb2pBSVgub25taWNyb3NvZnQuY29tIiwidXRpIjoiMEhUQkFRUFhFa0NCanJIUkxMMGtBQSIsInZlciI6IjEuMCIsIndpZHMiOlsiYTllYTg5OTYtMTIyZi00Yzc0LTk1MjAtOGVkY2QxOTI4MjZjIiwiMTE2NDg1OTctOTI2Yy00Y2YzLTljMzYtYmNlYmIwYmE4ZGNjIiwiYjc5ZmJmNGQtM2VmOS00Njg5LTgxNDMtNzZiMTk0ZTg1NTA5Il19.hQNX69u7HmhutKEWLcJnoFCv9sHFeuj0o3ibJcLYD4l9uA9x8m9B28Z4xon84h4qsncWhb-pSmPbx13XnjgiSEeSHVGUqfPE7hsdup4KJaGPTEOH3tsWjMKyOIS9nrp6oeDQCulw3TlIu3rksExCz-B0puqD_NrWGg40EIeXBFk7vGs66gCA7kXapeJJ_aNXhST-D7eFtPG8-PdSPWM1w4SswkGRFlIoH2ATpyOYDSTMaNyEUlZU9iI7qwNSgjVePVxviKy2uoRd610t42Ud_lwpBN6oGSNhc0NoHZOHHrukjytwtfj8sJL65l3MmCc0UDmELXE0VQgPu2iFg0lMXQ",
+                  "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSIsImtpZCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSJ9.eyJhdWQiOiJodHRwczovL2FuYWx5c2lzLndpbmRvd3MubmV0L3Bvd2VyYmkvYXBpIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkLyIsImlhdCI6MTY2NDU0NzExNywibmJmIjoxNjY0NTQ3MTE3LCJleHAiOjE2NjQ1NTE3NzIsImFjY3QiOjAsImFjciI6IjEiLCJhaW8iOiJBVFFBeS84VEFBQUFCZlRYM2ZDenpaMGZkcFFzK0NMaXpPWDVqVlEwUFRBaXhybUg1c2QxR3dUbVFzNEgvRE1VbU53SnpZclFrclRZIiwiYW1yIjpbInB3ZCJdLCJhcHBpZCI6ImNmNWQ3ZTdiLTY2NzctNDVhNS04YjU5LTA4MzQ0OTdmYjNkZiIsImFwcGlkYWNyIjoiMSIsImdpdmVuX25hbWUiOiJQb3dlckJJIiwiaXBhZGRyIjoiMTYzLjUzLjE3Ny42MyIsIm5hbWUiOiJQb3dlckJJIiwib2lkIjoiOTUzYTY4M2UtZDJjZC00Y2Q2LWIzNzgtNGNkMzZlZmRmMTEzIiwicHVpZCI6IjEwMDMyMDAyMjVDODZGQ0IiLCJyaCI6IjAuQVZrQWh5Zm9UUkVVNGtHRTVWdUFmSVNablFrQUFBQUFBQUFBd0FBQUFBQUFBQUNkQU84LiIsInNjcCI6IkFwcC5SZWFkLkFsbCBDYXBhY2l0eS5SZWFkLkFsbCBDYXBhY2l0eS5SZWFkV3JpdGUuQWxsIENvbnRlbnQuQ3JlYXRlIERhc2hib2FyZC5SZWFkLkFsbCBEYXNoYm9hcmQuUmVhZFdyaXRlLkFsbCBEYXRhZmxvdy5SZWFkLkFsbCBEYXRhZmxvdy5SZWFkV3JpdGUuQWxsIERhdGFzZXQuUmVhZC5BbGwgRGF0YXNldC5SZWFkV3JpdGUuQWxsIEdhdGV3YXkuUmVhZC5BbGwgR2F0ZXdheS5SZWFkV3JpdGUuQWxsIFBpcGVsaW5lLkRlcGxveSBQaXBlbGluZS5SZWFkLkFsbCBQaXBlbGluZS5SZWFkV3JpdGUuQWxsIFJlcG9ydC5SZWFkLkFsbCBSZXBvcnQuUmVhZFdyaXRlLkFsbCBTdG9yYWdlQWNjb3VudC5SZWFkLkFsbCBTdG9yYWdlQWNjb3VudC5SZWFkV3JpdGUuQWxsIFRlbmFudC5SZWFkLkFsbCBUZW5hbnQuUmVhZFdyaXRlLkFsbCBVc2VyU3RhdGUuUmVhZFdyaXRlLkFsbCBXb3Jrc3BhY2UuUmVhZC5BbGwgV29ya3NwYWNlLlJlYWRXcml0ZS5BbGwiLCJzdWIiOiJRN1p5R3NYTi1hdGFmUXVhMTVocTBqemNXZ250RFNXY05BUkRfYmFQRDQ4IiwidGlkIjoiNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkIiwidW5pcXVlX25hbWUiOiJwb3dlcmJpQFByb2pBSVgub25taWNyb3NvZnQuY29tIiwidXBuIjoicG93ZXJiaUBQcm9qQUlYLm9ubWljcm9zb2Z0LmNvbSIsInV0aSI6ImxpWDRaSXFVNzBHUUJ1cXI4TVdXQUEiLCJ2ZXIiOiIxLjAiLCJ3aWRzIjpbImE5ZWE4OTk2LTEyMmYtNGM3NC05NTIwLThlZGNkMTkyODI2YyIsImYyOGExZjUwLWY2ZTctNDU3MS04MThiLTZhMTJmMmFmNmI2YyIsIjYyZTkwMzk0LTY5ZjUtNDIzNy05MTkwLTAxMjE3NzE0NWUxMCIsIjExNjQ4NTk3LTkyNmMtNGNmMy05YzM2LWJjZWJiMGJhOGRjYyIsImI3OWZiZjRkLTNlZjktNDY4OS04MTQzLTc2YjE5NGU4NTUwOSJdfQ.GL2D4ethGqP9A6huC14KRRUEMLevWUoPOtyn7oICWLWznTokto4tivY5priPzfAoVUi4Oi_r5gMwvW9hYwUr__siYpiOg_fqFZGu7QlybapxiHZ8muiZhqylXxQDtnTF92CbhFsjgKp1JL0Jz7vfyOE6SQ51KSlOa58rPPuwPihoZBfMwRtZWjnqqGu--4vOmBX_9UIB-hXbb7haiPY6LTVbSP_GDxO3UofQVWDaot9AqbNdEW_z5Y-tFB1T6M9NwiSYKakZWo5l1GNsoqEBNGWAtwTpEK3nTD28ZeeOt7PLe6wvz1ShEWFPL5PrAOQ3P6B_EO3WdckYQONmT9nRYQ",
                 tokenType: models.TokenType.Aad,
                 settings: {
                   panes: {

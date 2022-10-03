@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, Profiler } from "react";
 import {
   Col,
   Row,
@@ -719,6 +719,9 @@ const Users = (props) => {
                         <td>{data.lastlogin}</td>
                         <td>{data.joinedDate}</td>
                         <td>
+                        <Nav.Link href="/contracts"> 
+                        {/* <MdOutlineWork /> */} 
+                        </Nav.Link>
                           <Dropdown className="action-dropdown">
                             <Dropdown.Toggle variant="" id="dropdown-basic">
                               Action
@@ -726,7 +729,7 @@ const Users = (props) => {
                             <Dropdown.Menu>
                               <Dropdown.Item
                                 href="#"
-                                onClick={userViewHandleShow}
+                                onClick={Profiler.js}
                               >
                                 View
                               </Dropdown.Item>
