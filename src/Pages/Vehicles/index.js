@@ -45,6 +45,9 @@ function Vehicles(props) {
   const [SelectedVehicle, setSelectedVehicle] = useState([]);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [VehicleName, setVehicleName] = useState("");
+  const [LicensePlate, setLicensePlate] = useState("");
+  const [VehicleIdentiNumber, setVehicleIdentiNumber] = useState("");
 
   const viewVehicleHandleClose = () => setViewShow(false);
   const viewVehicleHandleShow = () => setViewShow(true);
@@ -153,7 +156,12 @@ function Vehicles(props) {
                           <Form.Label>
                             Vehicle Name<span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control
+                            type="name"
+                            placeholder=""
+                            value={VehicleName}
+                            onChange={(e) => setVehicleName(e.target.value)}
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -172,7 +180,12 @@ function Vehicles(props) {
                             License Plate{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control
+                            type="name"
+                            placeholder=""
+                            value={LicensePlate}
+                            onChange={(e) => setLicensePlate(e.target.value)}
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -181,7 +194,14 @@ function Vehicles(props) {
                             Vehicle Identification Number (VIN)
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control
+                            type="name"
+                            placeholder=""
+                            value={VehicleIdentiNumber}
+                            onChange={(e) =>
+                              setVehicleIdentiNumber(e.target.value)
+                            }
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
