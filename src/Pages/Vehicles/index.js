@@ -551,6 +551,13 @@ function Vehicles(props) {
                                     >
                                       Save
                                     </Button>
+                                    <Button
+                                      className="btn save-dark ms-2"
+                                      variant=""
+                                    >
+                                      edit
+                                    </Button>
+                                
                                     <Form.Group
                                       className="working-schedule-name"
                                       controlId=""

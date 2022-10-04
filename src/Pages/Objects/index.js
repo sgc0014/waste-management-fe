@@ -245,7 +245,7 @@ function Objects(props) {
                               <Dropdown.Item href="#" onClick={objectViewHandleShow}>View</Dropdown.Item>
                               <Modal
                                 className="new-wastemgmt-model view-object-model"
-                                show={objectViewShow} 
+                                show={objectViewShow}
                                 onHide={objectViewHandleClose}
                               >
                                 <Modal.Header closeButton>
@@ -298,9 +298,9 @@ function Objects(props) {
                                             Link to Vehicle(s) <span className="require-star">*</span>{" "}
                                           </Form.Label>
                                           <div className="view-object-input-box">
-                                              <ul>
-                                                <li><span>45-34557</span></li>
-                                              </ul>
+                                            <ul>
+                                              <li><span>45-34557</span></li>
+                                            </ul>
                                           </div>
                                         </Form.Group>
                                       </Col>
@@ -310,10 +310,10 @@ function Objects(props) {
                                             Assign to Customer(s) <span className="require-star">*</span>{" "}
                                           </Form.Label>
                                           <div className="view-object-input-box">
-                                              <ul>
-                                                <li><span>Customer 2</span></li>
-                                                <li><span>Customer 2</span></li>
-                                              </ul>
+                                            <ul>
+                                              <li><span>Customer 2</span></li>
+                                              <li><span>Customer 2</span></li>
+                                            </ul>
                                           </div>
                                         </Form.Group>
                                       </Col>
@@ -321,21 +321,21 @@ function Objects(props) {
                                         <Form.Group className="mb-3" controlId="">
                                           <Form.Label>Link to Location(s)</Form.Label>
                                           <div className="view-object-input-box">
-                                              <ul>
-                                                <li><span>Location 1</span></li>
-                                                <li><span>Location 2</span></li>
-                                                <li><span>Location 3</span></li>
-                                              </ul>
+                                            <ul>
+                                              <li><span>Location 1</span></li>
+                                              <li><span>Location 2</span></li>
+                                              <li><span>Location 3</span></li>
+                                            </ul>
                                           </div>
                                         </Form.Group>
                                       </Col>
                                       <Row>
-                                      <Col lg={6}>
-                                        <Form.Group className="mb-3" controlId="">
-                                          <Form.Label>Created by</Form.Label>
-                                          <Form.Control className="custom-input" type="name" placeholder="Type Value" />
-                                        </Form.Group>
-                                      </Col>
+                                        <Col lg={6}>
+                                          <Form.Group className="mb-3" controlId="">
+                                            <Form.Label>Created by</Form.Label>
+                                            <Form.Control className="custom-input" type="name" placeholder="Type Value" />
+                                          </Form.Group>
+                                        </Col>
                                       </Row>
                                     </Row>
                                   </Form>
@@ -352,7 +352,7 @@ function Objects(props) {
                                   </div>
                                   <div className="model-footer-right">
                                     <Button className="btn-outline" variant="">
-                                    Delete
+                                      Delete
                                     </Button>
                                     <Button
                                       className="btn-fill"
@@ -367,7 +367,7 @@ function Objects(props) {
                               <Dropdown.Item href="#" onClick={objectEditHandleShow}>Edit</Dropdown.Item>
                               <Modal
                                 className="new-wastemgmt-model view-object-model"
-                                show={objectEditShow} 
+                                show={objectEditShow}
                                 onHide={objectEditHandleClose}
                               >
                                 <Modal.Header closeButton>
@@ -420,9 +420,9 @@ function Objects(props) {
                                             Link to Vehicle(s) <span className="require-star">*</span>{" "}
                                           </Form.Label>
                                           <div className="view-object-input-box">
-                                              <ul>
-                                                <li><span>45-34557 <img src={closeIcon} alt=""/> </span></li>
-                                              </ul>
+                                            <ul>
+                                              <li><span>45-34557 <img src={closeIcon} alt="" /> </span></li>
+                                            </ul>
                                           </div>
                                         </Form.Group>
                                       </Col>
@@ -432,10 +432,10 @@ function Objects(props) {
                                             Assign to Customer(s) <span className="require-star">*</span>{" "}
                                           </Form.Label>
                                           <div className="view-object-input-box">
-                                              <ul>
-                                                <li><span>Customer 2 <img src={closeIcon} alt=""/></span></li>
-                                                <li><span>Customer 2 <img src={closeIcon} alt=""/></span></li>
-                                              </ul>
+                                            <ul>
+                                              <li><span>Customer 2 <img src={closeIcon} alt="" /></span></li>
+                                              <li><span>Customer 2 <img src={closeIcon} alt="" /></span></li>
+                                            </ul>
                                           </div>
                                         </Form.Group>
                                       </Col>
@@ -443,21 +443,21 @@ function Objects(props) {
                                         <Form.Group className="mb-3" controlId="">
                                           <Form.Label>Link to Location(s)</Form.Label>
                                           <div className="view-object-input-box">
-                                              <ul>
-                                                <li><span>Location 1 <img src={closeIcon} alt=""/></span></li>
-                                                <li><span>Location 2 <img src={closeIcon} alt=""/></span></li>
-                                                <li><span>Location 3 <img src={closeIcon} alt=""/></span></li>
-                                              </ul>
+                                            <ul>
+                                              <li><span>Location 1 <img src={closeIcon} alt="" /></span></li>
+                                              <li><span>Location 2 <img src={closeIcon} alt="" /></span></li>
+                                              <li><span>Location 3 <img src={closeIcon} alt="" /></span></li>
+                                            </ul>
                                           </div>
                                         </Form.Group>
                                       </Col>
                                       <Row>
-                                      <Col lg={6}>
-                                        <Form.Group className="mb-3" controlId="">
-                                          <Form.Label>Created by</Form.Label>
-                                          <Form.Control className="custom-input" type="name" placeholder="Type Value" />
-                                        </Form.Group>
-                                      </Col>
+                                        <Col lg={6}>
+                                          <Form.Group className="mb-3" controlId="">
+                                            <Form.Label>Created by</Form.Label>
+                                            <Form.Control className="custom-input" type="name" placeholder="Type Value" />
+                                          </Form.Group>
+                                        </Col>
                                       </Row>
                                     </Row>
                                   </Form>
@@ -474,7 +474,7 @@ function Objects(props) {
                                   </div>
                                   <div className="model-footer-right">
                                     <Button className="btn-outline" variant="">
-                                    Delete
+                                      Delete
                                     </Button>
                                     <Button
                                       className="btn-fill"
@@ -544,7 +544,7 @@ function Objects(props) {
                             </Dropdown.Toggle>
                             <Dropdown.Menu >
                               <Dropdown.Item href="#" onClick={objectViewHandleShow}>View</Dropdown.Item>
-                              <Dropdown.Item href="#"  onClick={objectEditHandleShow}>Edit</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={objectEditHandleShow}>Edit</Dropdown.Item>
                               <Dropdown.Item href="#" onClick={deleteModelHandleShow}>Delete</Dropdown.Item>
                             </Dropdown.Menu>
                           </Dropdown>
