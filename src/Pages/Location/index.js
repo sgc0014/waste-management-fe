@@ -52,7 +52,7 @@ const data = [
   { Country: "France", id: 3 },
 ];
 
-function Location(props) {
+function Location(props) {  
   const dispatch = useDispatch();
   const { show, handleClose, handleShow } = props;
   const {

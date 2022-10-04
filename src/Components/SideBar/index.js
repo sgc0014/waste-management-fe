@@ -312,9 +312,9 @@ const SideBar = () => {
                               </Accordion.Header>
                               <Accordion.Body>
                                 <Nav className="">
-                                  <Nav.Link>Assets</Nav.Link>
-                                  <Nav.Link>Assets Types</Nav.Link>
-                                  <Nav.Link>Asset Properties</Nav.Link>
+                                  <Nav.Link>Objects</Nav.Link>
+                                  <Nav.Link>Objects Properties</Nav.Link>
+                                  <Nav.Link>Objects Types</Nav.Link>
                                 </Nav>
                               </Accordion.Body>
                             </Accordion.Item>
