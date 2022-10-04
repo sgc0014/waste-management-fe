@@ -494,7 +494,7 @@ function Drivers(props) {
                                           <Form.Label>
                                             Created by
                                           </Form.Label>
-                                          <Form.Control type="name" placeholder=""/>
+                                          <Form.Control type="name" placeholder="" />
                                         </Form.Group>
                                       </Col>
 
@@ -513,7 +513,7 @@ function Drivers(props) {
                                   </div>
                                   <div className="model-footer-right">
                                     <Button className="btn-outline" variant="">
-                                    Delete
+                                      Delete
                                     </Button>
                                     <Button
                                       className="btn-fill"
@@ -598,8 +598,11 @@ function Drivers(props) {
                                         </Col>
                                         <Col lg={6}>
                                           <Form.Group className="mb-3 zone-type-created" controlId="">
-                                            <Form.Label>Grouped Locations</Form.Label>
-                                            <div className="grouped-locations-box">
+                                            <Form.Label>Assigned Vehicles</Form.Label>
+                                            <div className="assigne-text grouped-locations-box p-4 pt-3">
+                                              <p>Vehicle 1</p>
+                                              <p>Vehicle 2</p>
+                                              <p>Vehicle 3</p>
                                             </div>
                                           </Form.Group>
                                         </Col>
@@ -619,7 +622,7 @@ function Drivers(props) {
                                   </div>
                                   <div className="model-footer-right">
                                     <Button className="btn-outline" variant="">
-                                    Delete
+                                      Delete
                                     </Button>
                                     <Button
                                       className="btn-fill"

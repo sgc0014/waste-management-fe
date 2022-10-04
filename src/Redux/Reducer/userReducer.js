@@ -9,6 +9,7 @@ import {
   LOGIN,
   LOGOUT,
   LOGIN_FAIL,
+  GET_ALL_CUSTOMER_USERS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -22,6 +23,7 @@ const initialState = {
   isLoggedIn: {},
   AuthData: {},
   LoginError: {},
+  allCustomerUsers: {},
 };
 
 const userReducer = (state = initialState, action) => {
@@ -44,6 +46,12 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         allCustomer: action.payload,
+      };
+      break;
+    case GET_ALL_CUSTOMER_USERS:
+      return {
+        ...state,
+        allCustomerUsers: action.payload,
       };
       break;
     case GET_DELETE_CUSTOMER_RESPONSE:

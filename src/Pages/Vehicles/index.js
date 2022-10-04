@@ -16,6 +16,7 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
+import addLocation from "../../assets/images/add_location.svg";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -217,7 +218,10 @@ function Vehicles(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Assign to Customer</Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control
+                            type="name"
+                            placeholder="Select Customer"
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -680,8 +684,8 @@ function Vehicles(props) {
                         </th>
                         <th>Name</th>
                         <th>Type</th>
+                        <th>WORKING shift</th>
                         <th>Customer</th>
-                        <th>Working Activity</th>
                         <th>Driver</th>
                         <th>CREATED BY</th>
                         <th>Action</th>
@@ -708,8 +712,8 @@ function Vehicles(props) {
                               <td>{data.vehicle_type}</td>
                               <td>
                                 <div className="customer-detail">
-                                  <p>London 41</p>
-                                  <p>Sub-contractor</p>
+                                  <p>{data?.customer?.first_name}</p>
+                                  <p>{data?.customer?.role}</p>
                                 </div>
                               </td>
                               <td>

@@ -296,6 +296,8 @@ p.contact-email-id {
     background-color: #fff;
     border-radius: 11.05px;
     padding: 36px 17px;
+    min-height: 455px;
+    height: 100%;
 }
 
 .tab-title {
@@ -335,6 +337,7 @@ ul.show-location-list li h5 {
 ul.show-location-list li {
     display: flex;
     justify-content: space-between;
+    margin-bottom: 15px;
 }
 
 ul.show-location-list li span {
@@ -368,8 +371,9 @@ ul.show-location-list li span.light-orange {
     height: auto;
     width: auto;
 }
-.new-wastemgmt-model.add-customer-model .modal-body .form-check-input[type=checkbox]:checked{
-    background-color: #009EF7!important;
+
+.new-wastemgmt-model.add-customer-model .modal-body .form-check-input[type=checkbox]:checked {
+    background-color: #009EF7 !important;
 }
 
 .new-wastemgmt-model.add-customer-model .dashboard-table-box {
@@ -399,14 +403,16 @@ ul.show-location-list li span.light-orange {
 
 @media (max-width: 1199px) {}
 
-@media (max-width: 991px) {}
+@media (max-width: 991px) {
+    .city-map-box {
+        text-align: center;
+    }
+}
 
 @media (max-width: 767px) {}
 
 @media (max-width: 575px) {
-    .city-image{
-
-    }
+    .city-image {}
 }
 
 @media (max-width: 479px) {}

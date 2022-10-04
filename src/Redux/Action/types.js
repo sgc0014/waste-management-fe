@@ -44,3 +44,4 @@ export const GET_UPDATED_SELECTED_CUSTOMER_RESPONSE =
 export const LOGIN = "LOGIN";
 export const LOGOUT = "LOGOUT";
 export const LOGIN_FAIL = "LOGIN_FAIL";
+export const GET_ALL_CUSTOMER_USERS = "GET_ALL_CUSTOMER_USERS";

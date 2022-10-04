@@ -21,6 +21,7 @@ import Header from "../../Components/Header";
 import "../../Css/Customers.css";
 import {
   getAllCustomers,
+  getAllCustomerUsers,
   deleteSingleCustomer,
   setInitialVal,
   deleteSelectedCustomers,
@@ -41,7 +42,7 @@ function Customers(props) {
   const dispatch = useDispatch();
   const { allZone } = useSelector((state) => state.zoneReducer);
   const {
-    allCustomer,
+    allCustomerUsers,
     successDeleteCustomer,
     successDeleteSelectedCustomer,
     successAddCustomer,
@@ -116,8 +117,8 @@ function Customers(props) {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allCustomer?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allCustomer?.results]);
+    return allCustomerUsers?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, allCustomerUsers?.results]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -195,7 +196,7 @@ function Customers(props) {
 
   useEffect(() => {
     if (successDeleteSelectedCustomer === 204) {
-      dispatch(getAllCustomers());
+      dispatch(getAllCustomerUsers());
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -206,7 +207,7 @@ function Customers(props) {
     if (successDeleteCustomer === 204) {
       toast.success("Customer deleted successfully");
       deleteModalHandleClose();
-      dispatch(getAllCustomers());
+      dispatch(getAllCustomerUsers());
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
@@ -214,7 +215,7 @@ function Customers(props) {
   }, [successDeleteCustomer]);
 
   useEffect(() => {
-    dispatch(getAllCustomers());
+    dispatch(getAllCustomerUsers());
   }, []);
 
   const handleSaveCustomer = (buttonType) => {
@@ -264,7 +265,7 @@ function Customers(props) {
       city: CustCity,
       address: CustAddress,
       mobile: CustMobile,
-      role: CustType,
+      role: "Admin",
       zones: CustZone != "" ? [CustZone] : [],
     };
     dispatch(AddCustomer(customerData));
@@ -288,7 +289,7 @@ function Customers(props) {
   useEffect(() => {
     if (successAddCustomer?.status === 201) {
       toast.success("Customer create successfully");
-      dispatch(getAllCustomers());
+      dispatch(getAllCustomerUsers());
       dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType == "save") {
@@ -346,7 +347,7 @@ function Customers(props) {
       city: CustCity,
       address: CustAddress,
       mobile: CustMobile,
-      role: CustType,
+      role: "Admin",
       zones: CustZone != "" ? [CustZone] : [],
     };
     dispatch(updateSelectedCustomer(EditId, customerData));
@@ -355,7 +356,7 @@ function Customers(props) {
   useEffect(() => {
     if (successUpdatedCustomer === 200) {
       toast.success("Customer updated successfully");
-      dispatch(getAllCustomers());
+      dispatch(getAllCustomerUsers());
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
@@ -414,8 +415,8 @@ function Customers(props) {
                             value={CustType}
                             disabled={ActionType == "view"}
                           >
-                            {/* <option value="">Select type</option>
-                            <option value="Admin">Admin</option>
+                            <option value="">Select type</option>
+                            {/* <option value="Admin">Admin</option>
                             <option value="Operator">Operator</option>
                             <option value="Zone Level Admin">
                               Zone Level Admin
@@ -1007,7 +1008,7 @@ function Customers(props) {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={allCustomer?.results?.length}
+                        totalCount={allCustomerUsers?.results?.length}
                         pageSize={PageSize}
                         onPageChange={(page) => setCurrentPage(page)}
                       />

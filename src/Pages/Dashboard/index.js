@@ -61,7 +61,7 @@ import ImportCSV from "../../assets/images/Import-CSV.svg";
 import { PowerBIEmbed } from "powerbi-client-react";
 import { models } from "powerbi-client";
 import axios from "axios";
-import "../../Css/Dashboard.css";
+import "../../Css/Dashboard.css"
 import { colors } from "@material-ui/core";
 
 function Dashboard(props) {
@@ -135,7 +135,7 @@ function Dashboard(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Type <span className="require-star">*</span>{" "}
+                            Type <span className="require-star" pl>*</span>{" "}
                           </Form.Label>
                           <Form.Select>
                             <option>Default select</option>
@@ -148,7 +148,7 @@ function Dashboard(props) {
                             License Plate{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control type="name" placeholder="4545-4564-5646" />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -617,18 +617,22 @@ function Dashboard(props) {
 
                 <Dropdown className="favorite">
                   <Dropdown.Toggle variant="" id="dropdown-basic">
-                    <img src={bookmarks} atl="" />
+                    <img src={bookmarks} alt="" />
                   </Dropdown.Toggle>
                   <Dropdown.Menu >
-                  <Dropdown.Item href="#/action-3">
-                      <img src={bookmarkadd} atl="" className="me-2" />
-                      <input placeholder="My Dashboard"></input>
-                      <Button variant="primary" className="favorite-btn">Save</Button>{' '}
-                    </Dropdown.Item>
+
                     <Dropdown.Item href="#/action-1"><h3>Favorite Dashboard</h3></Dropdown.Item>
+                    <Dropdown.Item href="#/action-3">
+                      <img src={bookmarkadd} alt="" className="me-2" />
+                      <input placeholder="My Dashboard"></input>
+                      <div className="d-flex align-items-center">
+                        <input type="radio" value="view" name="view" /><span className="pe-3">Make Default View</span>
+                        <Button variant="primary" className="favorite-btn">Save</Button>{' '}
+                      </div>
+                    </Dropdown.Item>
                     <div className="my-dropdown sub-dropdown d-flex align-items-center">
                       <img src={insert} alt="" className="me-3" />
-                      {/* Show Favorite Dashboards */} 
+                      {/* Show Favorite Dashboards */}
                       {['.'].map((direction) => (
                         <SplitButton
                           key={direction}
@@ -648,14 +652,16 @@ function Dashboard(props) {
                         </SplitButton>
                       ))}
                     </div>
+
                     <Dropdown.Item href="#/action-3">
-                      <img src={bookmarkadd} atl="" className="me-2" />
+                      <img src={bookmarkadd} alt="" className="me-2" />
                       Add to Favorite Dashboard
                       <span></span>
                     </Dropdown.Item>
 
-                 
-                
+
+
+
                     <div className="sub-dropdown d-flex align-item-center">
                       <img src={bookmarks} alt="" className="me-3" />
                       {/* Show Favorite Dashboards */}

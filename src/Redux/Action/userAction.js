@@ -10,6 +10,7 @@ import {
   LOGIN,
   LOGIN_FAIL,
   LOGOUT,
+  GET_ALL_CUSTOMER_USERS,
 } from "./types.js";
 
 // Get all customers
@@ -22,10 +23,20 @@ export const getAllCustomersResponse = (allCustomers) => {
   return { type: GET_ALL_CUSTOMERS, payload: allCustomers };
 };
 
+// Get all customers
+export const getAllCustomerUsers = () => (dispatch) =>
+  axios
+    .get("/user/listCustomerUsers/")
+    .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
+
+export const getAllCustomerUsersResponse = (allCustomerUsers) => {
+  return { type: GET_ALL_CUSTOMER_USERS, payload: allCustomerUsers };
+};
+
 // Add customer
 export const AddCustomer = (data) => (dispatch) =>
   axios
-    .post("/user/addCustomer/", data)
+    .post("/user/addCustomerUser/", data)
     .then((response) => dispatch(getAddCustomerResponse(response)))
     .catch((e) => dispatch(getAddCustomerErrorResponse(e.response)));
 
@@ -56,7 +67,7 @@ export const getAllCustomerTypesResponse = (allCustomerTypes) => {
 // Get single customers
 export const getSingleCustomer = (id) => (dispatch) =>
   axios
-    .get(`/user/operateSingleCustomer/${id}/`)
+    .get(`/user/operateSingleCustomerUser/${id}/`)
     .then((response) => dispatch(getSingleCustomersResponse(response.data)));
 
 export const getSingleCustomersResponse = (SingleCustomers) => {
@@ -66,7 +77,7 @@ export const getSingleCustomersResponse = (SingleCustomers) => {
 // Delete single customer
 export const deleteSingleCustomer = (id) => (dispatch) =>
   axios
-    .delete(`/user/operateSingleCustomer/${id}/`)
+    .delete(`/user/operateSingleCustomerUser/${id}/`)
     .then((response) => dispatch(getDeleteCustomerResponse(response.status)));
 
 export const getDeleteCustomerResponse = (SingleCustomer) => {
@@ -76,7 +87,7 @@ export const getDeleteCustomerResponse = (SingleCustomer) => {
 // Delete all customer
 export const deleteSelectedCustomers = (id) => (dispatch) =>
   axios
-    .delete(`/user/deleteSelectedCustomer/${id}/`)
+    .delete(`/user/deleteSelectedCustomerUser/${id}/`)
     .then((response) => dispatch(getDeletedCustomerResponse(response.status)));
 
 export const getDeletedCustomerResponse = (SingleCustomer) => {
@@ -89,7 +100,7 @@ export const getDeletedCustomerResponse = (SingleCustomer) => {
 // Update Single customer
 export const updateSelectedCustomer = (id, data) => (dispatch) =>
   axios
-    .put(`/user/operateSingleCustomer/${id}/`, data)
+    .put(`/user/operateSingleCustomerUser/${id}/`, data)
     .then((response) => dispatch(getUpdatedCustomerResponse(response.status)));
 
 export const getUpdatedCustomerResponse = (SingleCustomer) => {
