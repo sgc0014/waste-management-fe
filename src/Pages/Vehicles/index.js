@@ -16,6 +16,7 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
+import addLocation from "../../assets/images/add_location.svg";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -150,7 +151,7 @@ function Vehicles(props) {
                           <Form.Label>
                             Vehicle Name<span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control type="name" placeholder="Name Here" />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -169,16 +170,16 @@ function Vehicles(props) {
                             License Plate{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control type="name" placeholder="4545-4564-5646" />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Vehicle Identification Number (VIN)
-                            <span className="require-star">*</span>{" "}
+                            <span className="require-star" >*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control type="name" placeholder="4564564565464 456456"/>
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -194,7 +195,7 @@ function Vehicles(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Assign to Customer</Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control type="name" placeholder="Select Customer" />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -657,579 +658,536 @@ function Vehicles(props) {
                         </th>
                         <th>Name</th>
                         <th>Type</th>
+                        <th>WORKING shift</th>
                         <th>Customer</th>
-                        <th>Working Activity</th>
                         <th>Driver</th>
                         <th>CREATED BY</th>
                         <th>Action</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.map((data, index) => {
-                        return (
-                          <>
-                            <tr>
-                              <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
-                              </td>
-                              <td>
-                                <p className="name-key">{data.vehicle_name}</p>
-                              </td>
-                              <td>{data.vehicle_type}</td>
-                              <td>
-                                <div className="customer-detail">
-                                  <p>London 41</p>
-                                  <p>Sub-contractor</p>
-                                </div>
-                              </td>
-                              <td>
-                                <div className="tableBadge">
-                                  <Badge
-                                    className="tableBadge-schedule"
-                                    bg=""
-                                    onClick={schedule}
-                                  >
-                                    See Schedule
-                                  </Badge>
-                                  {showText ? (
-                                    <div className="schedule-box">
-                                      <ul>
-                                        <li>
-                                          Sat to Sun : <span>09:00-09:00</span>{" "}
-                                        </li>
-                                        <li>
-                                          Wed : <span>09:00-12:00</span>{" "}
-                                        </li>
-                                        <li>
-                                          Thur : <span>09:00-12:00</span>
-                                          <span>13:00-16:00</span>
-                                        </li>
-                                      </ul>
-                                    </div>
-                                  ) : null}
-                                </div>
-                              </td>
-                              <td>
-                                <span className="driver-name">
-                                  Andrew Thjomaski
-                                </span>{" "}
-                              </td>
-                              <td>Supervisor</td>
-                              <td>
-                                <Dropdown className="action-dropdown">
-                                  <Dropdown.Toggle
-                                    variant=""
-                                    id="dropdown-basic"
-                                  >
-                                    Action
-                                  </Dropdown.Toggle>
-                                  <Dropdown.Menu>
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={viewVehicleHandleShow}
-                                    >
-                                      View
-                                    </Dropdown.Item>
+                      <tr>
+                        <td>
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                          />
+                        </td>
+                        <td>
+                          <p className="name-key">Vehicle 1</p>
+                        </td>
+                        <td>
+                          <p className="m-0">Cybertruck</p>
+                        </td>
+                        <td>
+                          <div className="tableBadge">
+                            <Badge className="tableBadge-vehicles" bg="" onClick={schedule}>
+                              See Schedule
+                            </Badge>
+                            {showText ? <div className="schedule-box shift-box">
+                              <ul>
+                                <li>Sat to Sun :<br/>
+                                  09:00-09:00  </li>
+                                <li>Wed : 09:00-12:00 </li>
+                                <li>Thur : 09:00-12:00
+                                  13:00-16:00</li>
+                              </ul>
+                            </div> : null}
+                          </div>
+                        </td>
+                        <td>
+                          <div className="customer-detail">
+                            <p>London 41</p>
+                            <p>Sub-contractor</p>
+                          </div>
+                        </td>
+                        <td>
+                          <span className="driver-name">Panos Karafskl</span>{" "}
+                        </td>
+                        <td>Supervisor</td>
+                        <td>
+                          <Dropdown className="action-dropdown">
+                            <Dropdown.Toggle variant="" id="dropdown-basic">
+                              Action
+                            </Dropdown.Toggle>
+                            <Dropdown.Menu >
+                              <Dropdown.Item href="#" onClick={viewVehicleHandleShow}>View</Dropdown.Item>
 
-                                    <Modal
-                                      className="new-wastemgmt-model view-vehicle-model"
-                                      show={viewVehicleShow}
-                                      onHide={viewVehicleHandleClose}
-                                    >
-                                      <Modal.Header closeButton>
-                                        <Modal.Title>View Vehicle</Modal.Title>
-                                      </Modal.Header>
-                                      <Modal.Body>
-                                        <Form>
-                                          <Row>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Vehicle Name
-                                                  <span className="require-star">
-                                                    *
-                                                  </span>{" "}
-                                                </Form.Label>
-                                                <Form.Control
-                                                  className="custom-input"
-                                                  type="name"
-                                                  placeholder=""
-                                                />
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Type{" "}
-                                                  <span className="require-star">
-                                                    *
-                                                  </span>{" "}
-                                                </Form.Label>
-                                                <Form.Select className="custom-select">
-                                                  <option>
-                                                    Default select
-                                                  </option>
-                                                </Form.Select>
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  License Plate{" "}
-                                                  <span className="require-star">
-                                                    *
-                                                  </span>{" "}
-                                                </Form.Label>
-                                                <Form.Control
-                                                  className="custom-input"
-                                                  type="name"
-                                                  placeholder=""
-                                                />
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Vehicle Identification Number
-                                                  (VIN)
-                                                  <span className="require-star">
-                                                    *
-                                                  </span>{" "}
-                                                </Form.Label>
-                                                <Form.Control
-                                                  className="custom-input"
-                                                  type="name"
-                                                  placeholder=""
-                                                />
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Link City{" "}
-                                                  <span className="require-star">
-                                                    *
-                                                  </span>{" "}
-                                                </Form.Label>
-                                                <Form.Select className="custom-select">
-                                                  <option>
-                                                    Default select
-                                                  </option>
-                                                </Form.Select>
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Assign to Customer
-                                                </Form.Label>
-                                                <Form.Control
-                                                  className="custom-input"
-                                                  type="name"
-                                                  placeholder=""
-                                                />
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>Status</Form.Label>
-                                                <Form.Select className="custom-select">
-                                                  <option>
-                                                    Default select
-                                                  </option>
-                                                </Form.Select>
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-3"
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Link Object
-                                                  <span className="require-star">
-                                                    *
-                                                  </span>{" "}
-                                                </Form.Label>
-                                                <Form.Select className="custom-select">
-                                                  <option>
-                                                    Default select
-                                                  </option>
-                                                </Form.Select>
-                                              </Form.Group>
-                                            </Col>
-                                            <div className="custom-input-box">
-                                              <Row>
-                                                <Col lg={6}>
-                                                  <Form.Group
-                                                    className="mb-3"
-                                                    controlId=""
-                                                  >
-                                                    <Form.Label>
-                                                      Link Location Type
-                                                    </Form.Label>
-                                                    <Form.Select className="custom-select">
-                                                      <option>
-                                                        Default select
-                                                      </option>
-                                                    </Form.Select>
-                                                  </Form.Group>
-                                                </Col>
-                                                <Col lg={6}>
-                                                  <Form.Group
-                                                    className="mb-3"
-                                                    controlId=""
-                                                  >
-                                                    <Form.Label>
-                                                      Link Location
-                                                    </Form.Label>
-                                                    <Form.Select className="custom-select">
-                                                      <option>
-                                                        Default select
-                                                      </option>
-                                                    </Form.Select>
-                                                  </Form.Group>
-                                                </Col>
-                                                <Col lg={6}>
-                                                  <Form.Group
-                                                    className="mb-3"
-                                                    controlId=""
-                                                  >
-                                                    <Form.Label>
-                                                      Link Zone
-                                                    </Form.Label>
-                                                    <Form.Select className="custom-select">
-                                                      <option>
-                                                        Default select
-                                                      </option>
-                                                    </Form.Select>
-                                                  </Form.Group>
-                                                </Col>
-                                              </Row>
-                                            </div>
-                                            <p class="model-fields-title">
-                                              Driver Information
-                                            </p>
-                                            <Col lg={6}>
-                                              <Form.Group
-                                                className="mb-5 "
-                                                controlId=""
-                                              >
-                                                <Form.Label>
-                                                  Select Driver
-                                                  <span className="require-star">
-                                                    *
-                                                  </span>{" "}
-                                                </Form.Label>
-                                                <Form.Select className="custom-select">
-                                                  <option>
-                                                    Default select
-                                                  </option>
-                                                </Form.Select>
-                                              </Form.Group>
-                                            </Col>
-                                            <Row className="mt-5 mb-3">
-                                              <Col lg={6}>
-                                                <div className="working-schedule-text mt-3">
-                                                  <p>
-                                                    Schedule - Working Days/
-                                                    Hours
-                                                  </p>
+                              <Modal
+                                className="new-wastemgmt-model new-vehicle"
+                                show={viewVehicleShow}
+                                onHide={viewVehicleHandleClose}>
+                                <Modal.Header closeButton>
+                                  <Modal.Title>View Vehicle</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  <Form>
+                                    <Row>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Vehicle Name<span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Name Here" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                          Type<span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Powertruck" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                          Licence Plate<span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="4545-4564-5646" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                          Vehicle Identification Number (VIN)<span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="4564564565464 456456  " />
+                                        </Form.Group>
+                                      </Col>                                
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Link City <span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Select>
+                                            <option>Select City</option>
+                                          </Form.Select>
+                                        </Form.Group>
+                                      </Col>
+
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Assign to Customer
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Status <span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Select>
+                                            <option>Select Status</option>
+                                          </Form.Select>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Link Object<span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Multi Select Objects" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Link Location Type <span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Select>
+                                            <option>Select Location Type</option>
+                                          </Form.Select>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Link Location<span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Control type="name" placeholder="Select Location" />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Link Zone <span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Select>
+                                            <option>Select Zone</option>
+                                          </Form.Select>
+                                        </Form.Group>
+                                      </Col>
+
+                                      <p class="model-fields-title mt-4">Driver Information</p>
+                                      <Col lg={6}>
+                                        <Form.Group className="mb-3" controlId="">
+                                          <Form.Label>
+                                            Select Driver
+                                            <span className="require-star">*</span>{" "}
+                                          </Form.Label>
+                                          <Form.Select className="custom-select">
+                                            <option>Default select</option>
+                                          </Form.Select>
+                                          <Form.Text className="text-muted">
+                                            <Nav.Link>
+                                              <MdOutlineAdd /> add new diver
+                                            </Nav.Link>{" "}
+                                          </Form.Text>
+                                        </Form.Group>
+                                      </Col>
+                                      <Row className="mb-3">
+                                        <Col lg={6}>
+                                          <div className="working-schedule-text mt-3">
+                                            <p>Schedule - Working Days/ Hours</p>
+                                          </div>
+                                        </Col>
+                                        <Col lg={6}>
+                                          <Form.Group className="mb-3" controlId="">
+                                            <Form.Select className="custom-select">
+                                              <option>Default select</option>
+                                            </Form.Select>
+                                          </Form.Group>
+                                        </Col>
+                                      </Row>
+                                      <Row>
+                                        <Col lg={12}>
+                                          <div className="schedule-sheet">
+                                            <Row>
+                                              <Col lg={3}>
+                                                <h5 className="schedule-sheet-title">
+                                                  Working Day
+                                                </h5>
+                                              </Col>
+                                              <Col lg={9}>
+                                                <h5 className="schedule-sheet-title">
+                                                  Working Hours
+                                                </h5>
+                                              </Col>
+                                            </Row>
+                                            <Row className="align-items-center my-3">
+                                              <Col lg={3}>
+                                                <div className="working-days-list">
+                                                  <Form.Check
+                                                    aria-label="option 1"
+                                                    label="Sunday"
+                                                  />
                                                 </div>
                                               </Col>
-                                              <Col lg={6}>
-                                                <Form.Group
-                                                  className="mb-3"
-                                                  controlId=""
-                                                >
-                                                  <Form.Select className="custom-select">
-                                                    <option>
-                                                      Default select
-                                                    </option>
-                                                  </Form.Select>
-                                                </Form.Group>
+                                              <Col lg={9}>
+                                                <div className="working-time-slot">
+                                                  <Form.Group controlId="">
+                                                    <Form.Label>From</Form.Label>
+
+                                                    <Form.Control type="time" placeholder="" />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>To</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+
+                                                  <Nav.Link className="working-days-split-link">
+                                                    Split Services <FiChevronRight />{" "}
+                                                  </Nav.Link>
+                                                </div>
+                                              </Col>
+                                            </Row>
+                                            <Row className="align-items-center my-3">
+                                              <Col lg={3}>
+                                                <div className="working-days-list">
+                                                  <Form.Check
+                                                    aria-label="option 1"
+                                                    label="Monday"
+                                                  />
+                                                </div>
+                                              </Col>
+                                              <Col lg={9}>
+                                                <div className="working-time-slot">
+                                                  <Form.Group controlId="">
+                                                    <Form.Label>from</Form.Label>
+
+                                                    <Form.Control type="time" placeholder="" />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>to</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>and</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>to</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+                                                  <Nav.Link className="working-days-split-link">
+                                                    <MdChevronLeft /> continuous service{" "}
+                                                  </Nav.Link>
+                                                </div>
+                                              </Col>
+                                            </Row>
+                                            <Row className="align-items-center my-3">
+                                              <Col lg={3}>
+                                                <div className="working-days-list">
+                                                  <Form.Check
+                                                    aria-label="option 1"
+                                                    label="Tuesday"
+                                                  />
+                                                </div>
+                                              </Col>
+                                              <Col lg={9}>
+                                                <div className="working-time-slot">
+                                                  <Form.Group controlId="">
+                                                    <Form.Label>From</Form.Label>
+
+                                                    <Form.Control type="time" placeholder="" />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>To</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+
+                                                  <Nav.Link className="working-days-split-link">
+                                                    Split Services <FiChevronRight />{" "}
+                                                  </Nav.Link>
+                                                </div>
+                                              </Col>
+                                            </Row>
+                                            <Row className="align-items-center my-3">
+                                              <Col lg={3}>
+                                                <div className="working-days-list">
+                                                  <Form.Check
+                                                    aria-label="option 1"
+                                                    label="Wednesday"
+                                                  />
+                                                </div>
+                                              </Col>
+                                              <Col lg={9}>
+                                                <div className="working-time-slot">
+                                                  <Form.Group controlId="">
+                                                    <Form.Label>From</Form.Label>
+
+                                                    <Form.Control type="time" placeholder="" />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>To</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+
+                                                  <Nav.Link className="working-days-split-link">
+                                                    Split Services <FiChevronRight />{" "}
+                                                  </Nav.Link>
+                                                </div>
+                                              </Col>
+                                            </Row>
+                                            <Row className="align-items-center my-3">
+                                              <Col lg={3}>
+                                                <div className="working-days-list">
+                                                  <Form.Check
+                                                    aria-label="option 1"
+                                                    label="Sunday"
+                                                  />
+                                                </div>
+                                              </Col>
+                                              <Col lg={9}>
+                                                <div className="working-time-slot">
+                                                  <Form.Group controlId="">
+                                                    <Form.Label>From</Form.Label>
+
+                                                    <Form.Control type="time" placeholder="" />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>To</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+
+                                                  <Nav.Link className="working-days-split-link">
+                                                    Split Services <FiChevronRight />{" "}
+                                                  </Nav.Link>
+                                                </div>
+                                              </Col>
+                                            </Row>
+                                            <Row className="align-items-center my-3">
+                                              <Col lg={3}>
+                                                <div className="working-days-list">
+                                                  <Form.Check
+                                                    aria-label="option 1"
+                                                    label="Thursday"
+                                                  />
+                                                </div>
+                                              </Col>
+                                              <Col lg={9}>
+                                                <div className="working-time-slot">
+                                                  <Form.Group controlId="">
+                                                    <Form.Label>From</Form.Label>
+
+                                                    <Form.Control type="time" placeholder="" />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>To</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+
+                                                  <Nav.Link className="working-days-split-link">
+                                                    Split Services <FiChevronRight />{" "}
+                                                  </Nav.Link>
+                                                </div>
+                                              </Col>
+                                            </Row>
+                                            <Row className="align-items-center my-3 active-day">
+                                              <Col lg={3}>
+                                                <div className="working-days-list">
+                                                  <Form.Check
+                                                    aria-label="option 1"
+                                                    label="Friday"
+                                                  />
+                                                </div>
+                                              </Col>
+                                              <Col lg={9}>
+                                                <div className="working-time-slot">
+                                                  <Form.Group controlId="">
+                                                    <Form.Label>From</Form.Label>
+
+                                                    <Form.Control type="time" placeholder="" />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>To</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+
+                                                  <Nav.Link className="working-days-split-link">
+                                                    Continuous Service  <FiChevronRight />{" "}
+                                                  </Nav.Link>
+                                                </div>
+                                              </Col>
+                                            </Row>
+                                            <Row className="align-items-center my-3">
+                                              <Col lg={3}>
+                                                <div className="working-days-list">
+                                                  <Form.Check
+                                                    aria-label="option 1"
+                                                    label="Saturday"
+                                                  />
+                                                </div>
+                                              </Col>
+                                              <Col lg={9}>
+                                                <div className="working-time-slot">
+                                                  <Form.Group controlId="">
+                                                    <Form.Label>From</Form.Label>
+
+                                                    <Form.Control type="time" placeholder="" />
+                                                  </Form.Group>
+                                                  <Form.Group>
+                                                    <Form.Label>To</Form.Label>
+
+                                                    <Form.Control type="time" placeholder=" " />
+                                                  </Form.Group>
+
+                                                  <Nav.Link className="working-days-split-link">
+                                                    Split Services <FiChevronRight />{" "}
+                                                  </Nav.Link>
+                                                </div>
+                                              </Col>
+                                            </Row>
+                                            <Row className="align-items-center my-3">
+                                              <Col lg={3}>
+                                                <div className="working-days-list">
+                                                  <Form.Check
+                                                    aria-label="option 1"
+                                                    label="Select All"
+                                                  />
+                                                </div>
                                               </Col>
                                             </Row>
                                             <Row>
                                               <Col lg={12}>
-                                                <div className="schedule-sheet">
-                                                  <Row>
-                                                    <Col lg={3}>
-                                                      <h5 className="schedule-sheet-title">
-                                                        Working Day
-                                                      </h5>
-                                                    </Col>
-                                                    <Col lg={9}>
-                                                      <h5 className="schedule-sheet-title">
-                                                        Working Hours
-                                                      </h5>
-                                                    </Col>
-                                                  </Row>
-
-                                                  <Row className="align-items-center my-3">
-                                                    <Col lg={3}>
-                                                      <div className="working-days-list">
-                                                        <Form.Check
-                                                          checked
-                                                          aria-label="option 1"
-                                                          label="Wednesday"
-                                                        />
-                                                      </div>
-                                                    </Col>
-                                                    <Col lg={9}>
-                                                      <div className="working-time-slot">
-                                                        <Form.Group controlId="">
-                                                          <Form.Label>
-                                                            From
-                                                          </Form.Label>
-
-                                                          <Form.Control
-                                                            type="time"
-                                                            placeholder=""
-                                                          />
-                                                        </Form.Group>
-                                                        <Form.Group>
-                                                          <Form.Label>
-                                                            To
-                                                          </Form.Label>
-
-                                                          <Form.Control
-                                                            type="time"
-                                                            placeholder=" "
-                                                          />
-                                                        </Form.Group>
-
-                                                        <Nav.Link className="working-days-split-link">
-                                                          Split Services{" "}
-                                                          <FiChevronRight />{" "}
-                                                        </Nav.Link>
-                                                      </div>
-                                                    </Col>
-                                                  </Row>
-                                                  <Row className="align-items-center my-3">
-                                                    <Col lg={3}>
-                                                      <div className="working-days-list">
-                                                        <Form.Check
-                                                          checked
-                                                          aria-label="option 1"
-                                                          label="Sunday"
-                                                        />
-                                                      </div>
-                                                    </Col>
-                                                    <Col lg={9}>
-                                                      <div className="working-time-slot">
-                                                        <Form.Group controlId="">
-                                                          <Form.Label>
-                                                            From
-                                                          </Form.Label>
-
-                                                          <Form.Control
-                                                            type="time"
-                                                            placeholder=""
-                                                          />
-                                                        </Form.Group>
-                                                        <Form.Group>
-                                                          <Form.Label>
-                                                            To
-                                                          </Form.Label>
-
-                                                          <Form.Control
-                                                            type="time"
-                                                            placeholder=" "
-                                                          />
-                                                        </Form.Group>
-
-                                                        <Nav.Link className="working-days-split-link">
-                                                          Split Services{" "}
-                                                          <FiChevronRight />{" "}
-                                                        </Nav.Link>
-                                                      </div>
-                                                    </Col>
-                                                  </Row>
-
-                                                  <Row className="align-items-center my-3">
-                                                    <Col lg={3}>
-                                                      <div className="working-days-list">
-                                                        <Form.Check
-                                                          checked
-                                                          aria-label="option 1"
-                                                          label="Saturday"
-                                                        />
-                                                      </div>
-                                                    </Col>
-                                                    <Col lg={9}>
-                                                      <div className="working-time-slot">
-                                                        <Form.Group controlId="">
-                                                          <Form.Label>
-                                                            From
-                                                          </Form.Label>
-
-                                                          <Form.Control
-                                                            type="time"
-                                                            placeholder=""
-                                                          />
-                                                        </Form.Group>
-                                                        <Form.Group>
-                                                          <Form.Label>
-                                                            To
-                                                          </Form.Label>
-
-                                                          <Form.Control
-                                                            type="time"
-                                                            placeholder=" "
-                                                          />
-                                                        </Form.Group>
-
-                                                        <Nav.Link className="working-days-split-link">
-                                                          Split Services{" "}
-                                                          <FiChevronRight />{" "}
-                                                        </Nav.Link>
-                                                      </div>
-                                                    </Col>
-                                                  </Row>
-
-                                                  <Row>
-                                                    <Col lg={12}>
-                                                      <div className="working-schedule-selected">
-                                                        <h6>Your Selection:</h6>
-                                                        <p>
-                                                          Sat to Sun: 09:00 -
-                                                          17:00
-                                                        </p>
-                                                        <p>
-                                                          Mon: 09:00-12:00 and
-                                                          15:00 - 17:00
-                                                        </p>
-                                                        <div className="working-schedule-bottom">
-                                                          <Button
-                                                            className="btn save-dark"
-                                                            variant=""
-                                                            disabled
-                                                          >
-                                                            Save
-                                                          </Button>
-                                                          <Form.Group
-                                                            className="working-schedule-name"
-                                                            controlId=""
-                                                          >
-                                                            <Form.Control
-                                                              className="custom-input"
-                                                              type="text"
-                                                              placeholder="Name here"
-                                                            />
-                                                          </Form.Group>
-                                                        </div>
-                                                      </div>
-                                                    </Col>
-                                                  </Row>
+                                                <div className="working-schedule-selected">
+                                                  <h6>Your Selection:</h6>
+                                                  <p>Sat to Sun: 09:00 - 17:00</p>
+                                                  <p>Mon: 09:00-12:00 and 15:00 - 17:00</p>
+                                                  <div className="working-schedule-bottom">
+                                                    <Button className="btn save-dark" variant="">
+                                                      Save
+                                                    </Button>
+                                                    <Form.Group className="working-schedule-name" controlId="">
+                                                      <Form.Control className="custom-input" type="text" placeholder="Name here" />
+                                                    </Form.Group>
+                                                  </div>
                                                 </div>
                                               </Col>
                                             </Row>
-                                          </Row>
-                                        </Form>
-                                      </Modal.Body>
-                                      <Modal.Footer>
-                                        <div className="model-footer-left">
-                                          <Button
-                                            className="btn-null"
-                                            variant=""
-                                            onClick={viewVehicleHandleClose}
-                                          >
-                                            Cancel
-                                          </Button>
-                                        </div>
-                                        <div className="model-footer-right">
-                                          <Button
-                                            className="btn-outline"
-                                            variant=""
-                                          >
-                                            Delete
-                                          </Button>
-                                          <Button
-                                            className="btn-fill"
-                                            variant=""
-                                            onClick={viewVehicleHandleClose}
-                                          >
-                                            Edit
-                                          </Button>
-                                        </div>
-                                      </Modal.Footer>
-                                    </Modal>
-
-                                    <Dropdown.Item href="#">Edit</Dropdown.Item>
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={deleteModalhandleShow}
+                                          </div>
+                                        </Col>
+                                      </Row>
+                                    </Row>
+                                  </Form>
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <div className="model-footer-left">
+                                    <Button
+                                      className="btn-null"
+                                      variant=""
+                                      onClick={viewVehicleHandleClose}
                                     >
-                                      Delete
-                                    </Dropdown.Item>
-                                    <Modal
-                                      className="delete-location"
-                                      show={showDeleteModal}
-                                      onHide={deleteModalHandleClose}
+                                      Cancel
+                                    </Button>
+                                  </div>
+                                  <div className="model-footer-right">
+                                    <Button className="btn-outline" variant="">
+                                    Delete
+                                    </Button>
+                                    <Button
+                                      className="btn-fill py-2"
+                                      variant=""
+                                      onClick={viewVehicleHandleClose}
                                     >
-                                      <Modal.Header closeButton>
-                                        <Modal.Title>
-                                          Delete Customer Type
-                                        </Modal.Title>
-                                      </Modal.Header>
-                                      <Modal.Body>
-                                        Are you sure you want to delete this
-                                        Location?
-                                      </Modal.Body>
-                                      <Modal.Footer>
-                                        <Button
-                                          variant=""
-                                          className="btn-null"
-                                          onClick={deleteModalHandleClose}
-                                        >
-                                          Cancel
-                                        </Button>
+                                     Edit
+                                    </Button>
+                                  </div>
+                                </Modal.Footer>
+                              </Modal>
 
-                                        <Button
-                                          variant=""
-                                          className="delete"
-                                          onClick={deleteModalHandleClose}
-                                        >
-                                          Delete
-                                        </Button>
-                                      </Modal.Footer>
-                                    </Modal>
-                                  </Dropdown.Menu>
-                                </Dropdown>
-                              </td>
-                            </tr>
-                          </>
-                        );
-                      })}
+                              <Dropdown.Item href="#" >Edit</Dropdown.Item>
+                              <Dropdown.Item href="#" onClick={deleteModalhandleShow}>Delete</Dropdown.Item>
+                              <Modal
+                                className="delete-location"
+                                show={showDeleteModal}
+                                onHide={deleteModalHandleClose} >
+                                <Modal.Header closeButton>
+                                  <Modal.Title>Delete Customer Type</Modal.Title>
+                                </Modal.Header>
+                                <Modal.Body>
+                                  Are you sure you want to delete this Location?
+                                </Modal.Body>
+                                <Modal.Footer>
+                                  <Button
+                                    variant=""
+                                    className="btn-null"
+                                    onClick={deleteModalHandleClose}
+                                  >
+                                    Cancel
+                                  </Button>
+
+                                  <Button variant="" className="delete" onClick={deleteModalHandleClose}>
+                                    Delete
+                                  </Button>
+                                </Modal.Footer>
+                              </Modal>
+                            </Dropdown.Menu>
+                          </Dropdown>
+                        </td>
+                      </tr>
                     </tbody>
                   </Table>
                   <Row>

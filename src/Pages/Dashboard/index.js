@@ -61,7 +61,7 @@ import ImportCSV from "../../assets/images/Import-CSV.svg";
 import { PowerBIEmbed } from "powerbi-client-react";
 import { models } from "powerbi-client";
 import axios from "axios";
-import "../../Css/Dashboard.css";
+import "../../Css/Dashboard.css"
 import { colors } from "@material-ui/core";
 
 function Dashboard(props) {
@@ -135,7 +135,7 @@ function Dashboard(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Type <span className="require-star">*</span>{" "}
+                            Type <span className="require-star" pl>*</span>{" "}
                           </Form.Label>
                           <Form.Select>
                             <option>Default select</option>
@@ -148,7 +148,7 @@ function Dashboard(props) {
                             License Plate{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="" />
+                          <Form.Control type="name" placeholder="4545-4564-5646" />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
