@@ -622,7 +622,7 @@ function VehicleGroups(props) {
                                 show={viewVehicleShow}
                                 onHide={viewVehicleHandleClose}>
                                 <Modal.Header closeButton>
-                                  <Modal.Title>Add New Vehicle Group</Modal.Title>
+                                  <Modal.Title>View Vehicle Group</Modal.Title>
                                 </Modal.Header>
                                 <Modal.Body>
                                   <Form>

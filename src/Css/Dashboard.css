@@ -258,6 +258,14 @@ button.widgets-btn {
     width: 100%;
 }
 
+.map-box-header .btn-check:checked+.btn,
+.btn.active,
+.btn.show,
+.btn:first-child:active,
+:not(.btn-check)+.btn:active {
+    border-color: transparent;
+}
+
 .my-dropdown .dropdown-toggle::after {
     background-image: url(../assets/images/more_dot.png) !important;
     transform: translateY(-20%);
@@ -313,7 +321,7 @@ a.under.dropdown-item {
     border-radius: 4px;
     outline: none;
     color: #7E8299;
-    width: 95%;
+    width: 90%;
 }
 
 .favorite input::placeholder {
@@ -350,12 +358,13 @@ a.under.dropdown-item {
 
 .favorite-btn {
     background-color: #009EF7 !important;
-    padding: 3px 14px;
+    padding: 3px 15px;
     border-radius: 4px !important;
     display: inherit;
     margin-left: auto;
     margin-top: 5px;
     text-align: center !important;
+    padding-right: 15px !important;
 }
 
 .average-time {

@@ -42,7 +42,8 @@
 .customer-detail p:nth-child(2) {
   color: #cfcfcf;
 }
-.tableBadge{
+
+.tableBadge {
   position: relative;
 }
 
@@ -54,11 +55,11 @@
   text-align: center;
 }
 
- 
+
 
 .tableBadge-schedule {
   color: #7239EA;
-  background-color:#E6DCFC;
+  background-color: #E6DCFC;
   border-radius: 5.525px;
 }
 
@@ -161,7 +162,7 @@ a.working-days-split-link {
   margin: 0;
   margin-left: 15px;
 }
- 
+
 
 .working-schedule-selected h6 {
   margin-bottom: 15px;
@@ -178,28 +179,29 @@ select.custom-select.form-select {
   font-weight: 400;
   font-size: 11px;
   line-height: 17px;
-/* identical to box height, or 151% */
+  /* identical to box height, or 151% */
   letter-spacing: 1.3px;
   text-transform: uppercase;
   color: #A1A5B7;
 }
+
 .working-schedule-bottom {
   display: flex;
   align-items: center;
   margin-top: 26px;
-  
+
 }
-.new-wastemgmt-model .modal-body .working-schedule-name .custom-input{
+
+.new-wastemgmt-model .modal-body .working-schedule-name .custom-input {
   margin-left: 42px;
   border-radius: 0;
   border: none !important;
   border-bottom: 1px solid #EFF2F5 !important;
 }
-.invite-new-user-model .modal-dialog{
+
+.invite-new-user-model .modal-dialog {
   min-width: 608px;
 }
-
-
 
 .schedule-box {
   background: #FFFFFF;
@@ -208,6 +210,8 @@ select.custom-select.form-select {
   padding: 14px;
   position: absolute;
   height: 141px;
+  min-width: 150px;
+  width: 100%;
   overflow-y: scroll;
   z-index: 1;
 }
@@ -225,30 +229,30 @@ select.custom-select.form-select {
   color: #3F4254;
   margin-bottom: 10px;
 }
+
 /* width */
 .schedule-box::-webkit-scrollbar {
   width: 5px;
 
-  
+
 }
 
 /* Track */
 .schedule-box::-webkit-scrollbar-track {
   border-radius: 10px;
 }
- 
+
 /* Handle */
 .schedule-box::-webkit-scrollbar-thumb {
-  background: #B5B5C3; 
+  background: #B5B5C3;
   border-radius: 10px;
 
 }
 
 /* Handle on hover */
 .schedule-box::-webkit-scrollbar-thumb:hover {
-  background: #B5B5C3; 
-  
-}
-.view-vehicle-model input{
+  background: #B5B5C3;
 
 }
+
+.view-vehicle-model input {}

@@ -9,6 +9,12 @@ import {
   LOGIN,
   LOGOUT,
   LOGIN_FAIL,
+  GET_ALL_CUSTOMER_USERS,
+  GET_SUCCESS_ADD_CUSTOMER_TYPE,
+  GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE,
+  GET_DELETE_CUSTOMER_TYPE_RESPONSE,
+  GET_SINGLE_CUSTOMER_TYPE,
+  GET_UPDATED_SINGLE_CUSTOMER_TYPE,
 } from "../Action/types.js";
 
 const initialState = {
@@ -22,6 +28,12 @@ const initialState = {
   isLoggedIn: {},
   AuthData: {},
   LoginError: {},
+  allCustomerUsers: {},
+  successAddCustomerType: {},
+  successDeleteSelectedCustomerType: {},
+  successDeleteCustomerType: {},
+  SingleCustomerType: {},
+  successUpdatedCustomerType: {},
 };
 
 const userReducer = (state = initialState, action) => {
@@ -44,6 +56,12 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         allCustomer: action.payload,
+      };
+      break;
+    case GET_ALL_CUSTOMER_USERS:
+      return {
+        ...state,
+        allCustomerUsers: action.payload,
       };
       break;
     case GET_DELETE_CUSTOMER_RESPONSE:
@@ -88,6 +106,36 @@ const userReducer = (state = initialState, action) => {
         isLoggedIn: false,
         AuthData: {},
       };
+    case GET_SUCCESS_ADD_CUSTOMER_TYPE:
+      return {
+        ...state,
+        successAddCustomerType: action.payload,
+      };
+      break;
+    case GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE:
+      return {
+        ...state,
+        successDeleteSelectedCustomerType: action.payload,
+      };
+      break;
+    case GET_DELETE_CUSTOMER_TYPE_RESPONSE:
+      return {
+        ...state,
+        successDeleteCustomerType: action.payload,
+      };
+      break;
+    case GET_SINGLE_CUSTOMER_TYPE:
+      return {
+        ...state,
+        SingleCustomerType: action.payload,
+      };
+      break;
+    case GET_UPDATED_SINGLE_CUSTOMER_TYPE:
+      return {
+        ...state,
+        successUpdatedCustomerType: action.payload,
+      };
+      break;
     default:
       return state;
   }

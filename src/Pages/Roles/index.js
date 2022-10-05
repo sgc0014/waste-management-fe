@@ -34,90 +34,90 @@ const Roles = (props) => {
               <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
-                    <h3>Account Admin</h3>
+                    <h3>Administrator</h3>
                     <Button className="btn view-header-btn ms-3" onClick={roleHandleShow}>
                       Edit Role
                     </Button>
                   </div>
                   <p>Total users with this role: 5</p>
                   <ul>
-                    <li>All Admin Controls</li>
-                    <li>View Financial Summaries only</li>
-                    <li>View & Edit User List</li>
-                    <li>View & Edit User List</li>
+                    <li>Add Edit Delete Location & Location Group</li>
+                    <li>Add Edit Delete Zone & Zone Group</li>
+                    <li>Add Edit Delete Vehicles </li>
+                    <li>Add Edit Delete Drivers </li>
+                    <li>Edit Cities</li>
+
                   </ul>
                 </div>
               </Col>
               <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
-                    <h3>Administrator</h3>
+                    <h3>Operator & Customer Level</h3>
                     <Button className="btn view-header-btn ms-3">
                       Edit Role
                     </Button>
                   </div>
-                  <p>Total users with this role: 5</p>
+                  <p>Total users with this role: 4</p>
                   <ul>
-                    <li>All Admin Controls</li>
-                    <li>View Financial Summaries only</li>
-                    <li>View & Edit User List</li>
-                    <li>View & Edit User List</li>
+                    <li>Add Edit Location & Location Group</li>
+                    <li>Add Edit  Zone & Zone Group</li>
+                    <li>Add Edit Vehicles</li>
+                    <li>Add Edit Drivers</li>
+                    
                   </ul>
                 </div>
               </Col>
-              <Col lg={2}>
+              {/* <Col lg={2}>
                 <div className="new_add_role">
                   <button type="button" name="Add Zone Group " class="btn btn-fill btn"> Add New Role</button>
                 </div>
-              </Col>
+              </Col> */}
               <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
-                    <h3>Operator</h3>
+                    <h3>Zone Zone Group & Admin-Zone Level</h3>
                     <Button className="btn view-header-btn ms-3">
                       Edit Role
                     </Button>
                   </div>
-                  <p>Total users with this role: 5</p>
+                  <p>Total users with this role: 4</p>
                   <ul>
-                    <li>All Admin Controls</li>
-                    <li>View Financial Summaries only</li>
-                    <li>View & Edit User List</li>
-                    <li>View & Edit User List</li>
+                    <li>Add Edit Location & Location Group</li>
+                    <li>Add Edit  Zone & Zone Group</li>
+                    <li>Add Edit Vehicles</li>
+                    <li>Add Edit Drivers</li>                 
                   </ul>
                 </div>
               </Col>
               <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
-                    <h3>Reporter</h3>
+                    <h3>Service & Support Customer Level Zone Level</h3>
                     <Button className="btn view-header-btn ms-3">
                       Edit Role
                     </Button>
                   </div>
-                  <p>Total users with this role: 5</p>
+                  <p>Total users with this role: 4</p>
                   <ul>
-                    <li>All Admin Controls</li>
-                    <li>View Financial Summaries only</li>
-                    <li>View & Edit User List</li>
-                    <li>View & Edit User List</li>
+                    <li>View Location & Location Group</li>
+                    <li>View   Zone & Zone Group</li>
+                    <li>View  Vehicles</li>
+                    <li>View  Drivers</li>        
                   </ul>
                 </div>
               </Col>
               <Col lg={5}>
                 <div className="role-cards">
                   <div className="role-name-edit">
-                    <h3>Service & Support</h3>
+                    <h3>Reporter & Customer Level Zone Level</h3>
                     <Button className="btn view-header-btn ms-3">
                       Edit Role
                     </Button>
                   </div>
-                  <p>Total users with this role: 5</p>
+                  <p>Total users with this role: 1</p>
                   <ul>
-                    <li>All Admin Controls</li>
-                    <li>View Financial Summaries only</li>
-                    <li>View & Edit User List</li>
-                    <li>View & Edit User List</li>
+                    <li>Dashboard & Reports</li>                    
                   </ul>
                 </div>
               </Col>
@@ -258,11 +258,11 @@ const Roles = (props) => {
                     </div>
                     <Form.Group className="mb-3" controlId="formBasicEmail">
                       <Form.Label>Assign to Customer</Form.Label>
-                      <Multiselect/>
+                      <Multiselect />
                     </Form.Group>
                     <Form.Group className="mb-3" controlId="formBasicEmail">
                       <Form.Label>Assign to Contract</Form.Label>
-                      <Multiselect/>
+                      <Multiselect />
                     </Form.Group>
                   </Form>
                 </Modal.Body>

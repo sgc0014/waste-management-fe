@@ -160,7 +160,7 @@ function Cities(props) {
                                 placeholder="Search City"
                               // onChange={(e) => setZoneTypesName(e.target.value)}
                               />
-                            <img src={mapImage} alt="" className="mt-4" />
+                              <img src={mapImage} alt="" className="mt-4" />
                             </Form.Group>
                           </Col>
 
@@ -466,10 +466,7 @@ function Cities(props) {
                                   </Col>
                                   <Col lg={8}>
                                     <div className="city-map-box">
-                                      <img
-                                        src="https://iili.io/rU6GQj.png"
-                                        className="img-fluid"
-                                        alt=""
+                                      <img src={mapImage} alt="" className="img-fluid"
                                       />
                                     </div>
                                   </Col>
