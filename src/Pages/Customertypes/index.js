@@ -87,6 +87,7 @@ function Customertypes(props) {
     handleShow();
     setActionId(id);
     setActionType(type);
+    setCustomerTypeFrom("");
   };
 
   const handleAddCustomerType = () => {
