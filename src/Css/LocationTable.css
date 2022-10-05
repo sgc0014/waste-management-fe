@@ -19,6 +19,11 @@
     flex-wrap: wrap;
 }
 
+.Toastify__toast-body > div:last-child {
+    flex: 1 1;
+    text-align: start;
+}
+
 .table-top-right {
     display: flex;
     align-items: center;
