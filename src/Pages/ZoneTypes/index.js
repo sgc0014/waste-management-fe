@@ -152,9 +152,11 @@ function Zones(props) {
       .then((response) => {
         // setLocationType(response.data);
         setZoneTypes(response.data);
-        toast.error("Zone Type Deleted Successfully.");
+        toast.success("Zone Type Deleted Successfully.");
         handleDeleteModalClose();
         handleEditClose();
+        dispatch(getZoneTypesList());
+        clearAllCheckbox();
       });
   }
   // ==============================End Delete Zone Type================================
@@ -235,6 +237,7 @@ function Zones(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
+    setbuttonVisible(false);
   };
 
   useEffect(() => {
@@ -254,6 +257,8 @@ function Zones(props) {
       } else {
         setbuttonVisible(false);
       }
+    } else {
+      setbuttonVisible(false);
     }
   }, [CheckboxList]);
   /* end checkbox */

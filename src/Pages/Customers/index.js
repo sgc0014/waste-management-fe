@@ -140,6 +140,7 @@ function Customers(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
+    setbuttonVisible(false);
   };
 
   useEffect(() => {
@@ -159,6 +160,8 @@ function Customers(props) {
       } else {
         setbuttonVisible(false);
       }
+    } else {
+      setbuttonVisible(false);
     }
   }, [CheckboxList]);
   /* end checkbox */
@@ -411,7 +414,7 @@ function Customers(props) {
                             value={CustType}
                             disabled={ActionType == "view"}
                           >
-                            <option value="">Select type</option>
+                            {/* <option value="">Select type</option>
                             <option value="Admin">Admin</option>
                             <option value="Operator">Operator</option>
                             <option value="Zone Level Admin">
@@ -420,8 +423,8 @@ function Customers(props) {
                             <option value="Service & Support">
                               Service & Support
                             </option>
-                            <option value="Reporter">Reporter</option>
-                            {/* {allCustomerType?.results?.map((cusData) => {
+                            <option value="Reporter">Reporter</option> */}
+                            {allCustomerType?.results?.map((cusData) => {
                               return (
                                 <>
                                   <option value={cusData.id}>
@@ -429,11 +432,11 @@ function Customers(props) {
                                   </option>
                                 </>
                               );
-                            })} */}
+                            })}
                           </Form.Select>
-                          {/* <Form.Text className="text-muted my-2 d-block">
+                          <Form.Text className="text-muted my-2 d-block">
                             <Nav.Link>+ Create New Type</Nav.Link>
-                          </Form.Text> */}
+                          </Form.Text>
                         </Form.Group>
                       </Col>
                       <p className="model-fields-title">LOCATION INFORMATION</p>
@@ -724,13 +727,13 @@ function Customers(props) {
                       </div>
                     ) : (
                       <>
-                        {/* <Button
+                        <Button
                           variant=""
                           className="btn btn-opacity"
-                          onClick={handleShow}
+                          // onClick={handleShow}
                         >
                           <img src={addIconColor} alt="" /> Add Customer Type
-                        </Button> */}
+                        </Button>
                         <Button
                           variant=""
                           className="btn btn-fill"

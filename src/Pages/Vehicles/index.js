@@ -86,6 +86,7 @@ function Vehicles(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
+    setbuttonVisible(false);
   };
 
   useEffect(() => {
@@ -105,6 +106,8 @@ function Vehicles(props) {
       } else {
         setbuttonVisible(false);
       }
+    } else {
+      setbuttonVisible(false);
     }
   }, [CheckboxList]);
   /* end checkbox */

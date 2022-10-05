@@ -281,6 +281,7 @@ function LocationTypes(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
+    setbuttonVisible(false);
   };
   /* end checkbox */
 
@@ -334,6 +335,8 @@ function LocationTypes(props) {
       } else {
         setbuttonVisible(false);
       }
+    } else {
+      setbuttonVisible(false);
     }
   }, [CheckboxList]);
 

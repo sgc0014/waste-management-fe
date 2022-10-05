@@ -90,6 +90,7 @@ const Users = (props) => {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
+    setbuttonVisible(false);
   };
   /* end checkbox */
 

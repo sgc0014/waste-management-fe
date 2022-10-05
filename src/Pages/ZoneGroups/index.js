@@ -267,6 +267,7 @@ function ZoneGroup(props) {
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
+    setbuttonVisible(false);
   };
 
   useEffect(() => {
@@ -286,6 +287,8 @@ function ZoneGroup(props) {
       } else {
         setbuttonVisible(false);
       }
+    } else {
+      setbuttonVisible(false);
     }
   }, [CheckboxList]);
 
