@@ -11,6 +11,7 @@ import {
   LOGIN_FAIL,
   LOGOUT,
   GET_ALL_CUSTOMER_USERS,
+  GET_SUCCESS_ADD_CUSTOMER_TYPE,
 } from "./types.js";
 
 // Get all customers
@@ -26,7 +27,7 @@ export const getAllCustomersResponse = (allCustomers) => {
 // Get all customers
 export const getAllCustomerUsers = () => (dispatch) =>
   axios
-    .get("/user/listCustomerUsers/")
+    .get("/user/listCustomers/")
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
 
 export const getAllCustomerUsersResponse = (allCustomerUsers) => {
@@ -36,7 +37,7 @@ export const getAllCustomerUsersResponse = (allCustomerUsers) => {
 // Add customer
 export const AddCustomer = (data) => (dispatch) =>
   axios
-    .post("/user/addCustomerUser/", data)
+    .post("/user/addCustomer/", data)
     .then((response) => dispatch(getAddCustomerResponse(response)))
     .catch((e) => dispatch(getAddCustomerErrorResponse(e.response)));
 
@@ -64,10 +65,20 @@ export const getAllCustomerTypesResponse = (allCustomerTypes) => {
   return { type: GET_ALL_CUSTOMER_TYPES, payload: allCustomerTypes };
 };
 
+// Save customer types
+export const AddCustomerType = (data) => (dispatch) =>
+  axios
+    .post("/user/AddCustomerType/", data)
+    .then((response) => dispatch(getAddCustomerTypesResponse(response.status)));
+
+export const getAddCustomerTypesResponse = (allCustomerTypes) => {
+  return { type: GET_SUCCESS_ADD_CUSTOMER_TYPE, payload: allCustomerTypes };
+};
+
 // Get single customers
 export const getSingleCustomer = (id) => (dispatch) =>
   axios
-    .get(`/user/operateSingleCustomerUser/${id}/`)
+    .get(`/user/operateSingleCustomer/${id}/`)
     .then((response) => dispatch(getSingleCustomersResponse(response.data)));
 
 export const getSingleCustomersResponse = (SingleCustomers) => {
@@ -77,7 +88,7 @@ export const getSingleCustomersResponse = (SingleCustomers) => {
 // Delete single customer
 export const deleteSingleCustomer = (id) => (dispatch) =>
   axios
-    .delete(`/user/operateSingleCustomerUser/${id}/`)
+    .delete(`/user/operateSingleCustomer/${id}/`)
     .then((response) => dispatch(getDeleteCustomerResponse(response.status)));
 
 export const getDeleteCustomerResponse = (SingleCustomer) => {
@@ -87,7 +98,7 @@ export const getDeleteCustomerResponse = (SingleCustomer) => {
 // Delete all customer
 export const deleteSelectedCustomers = (id) => (dispatch) =>
   axios
-    .delete(`/user/deleteSelectedCustomerUser/${id}/`)
+    .delete(`/user/deleteSelectedCustomer/${id}/`)
     .then((response) => dispatch(getDeletedCustomerResponse(response.status)));
 
 export const getDeletedCustomerResponse = (SingleCustomer) => {
@@ -100,7 +111,7 @@ export const getDeletedCustomerResponse = (SingleCustomer) => {
 // Update Single customer
 export const updateSelectedCustomer = (id, data) => (dispatch) =>
   axios
-    .put(`/user/operateSingleCustomerUser/${id}/`, data)
+    .put(`/user/operateSingleCustomer/${id}/`, data)
     .then((response) => dispatch(getUpdatedCustomerResponse(response.status)));
 
 export const getUpdatedCustomerResponse = (SingleCustomer) => {
@@ -150,6 +161,7 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_DELETE_SELECTED_CUSTOMER_RESPONSE, payload: {} }),
     dispatch({ type: GET_SUCCESS_ADDED_CUSTOMER, payload: {} }),
     dispatch({ type: GET_UPDATED_SELECTED_CUSTOMER_RESPONSE, payload: {} }),
-    dispatch({ type: LOGIN_FAIL, payload: {} }),
+    dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_TYPE, payload: {} }),
+    // dispatch({ type: LOGIN_FAIL, payload: {} }),
   ]);
 };

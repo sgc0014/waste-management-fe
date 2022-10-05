@@ -10,6 +10,7 @@ import {
   LOGOUT,
   LOGIN_FAIL,
   GET_ALL_CUSTOMER_USERS,
+  GET_SUCCESS_ADD_CUSTOMER_TYPE,
 } from "../Action/types.js";
 
 const initialState = {
@@ -24,6 +25,7 @@ const initialState = {
   AuthData: {},
   LoginError: {},
   allCustomerUsers: {},
+  successAddCustomerType: {},
 };
 
 const userReducer = (state = initialState, action) => {
@@ -96,6 +98,12 @@ const userReducer = (state = initialState, action) => {
         isLoggedIn: false,
         AuthData: {},
       };
+    case GET_SUCCESS_ADD_CUSTOMER_TYPE:
+      return {
+        ...state,
+        successAddCustomerType: action.payload,
+      };
+      break;
     default:
       return state;
   }

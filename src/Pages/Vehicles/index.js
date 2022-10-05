@@ -29,6 +29,12 @@ import { MdChevronLeft } from "react-icons/md";
 import ImportCSV from "../../assets/images/Import-CSV.svg";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import CustomPagination from "../../CustomPagination";
+import { getAllCities } from "../../Redux/Action/cityAction.js";
+import {
+  getLocationTypesList,
+  getLocationDetail,
+  getLocationGroupsList,
+} from "../../Redux/Action/locationAction.js";
 import "../../Css/Vehicles.css";
 
 let PageSize = 10;
@@ -36,6 +42,10 @@ let PageSize = 10;
 function Vehicles(props) {
   const dispatch = useDispatch();
   const { show, handleClose, handleShow } = props;
+  const { allLocation, allLocationGroup, allLocationType } = useSelector(
+    (state) => state.locationReducer
+  );
+  const { allCity } = useSelector((state) => state.cityReducer);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [viewVehicleShow, setViewShow] = useState(false);
@@ -60,6 +70,11 @@ function Vehicles(props) {
   const schedule = (id) => {
     setShowText(!false);
     setScheduleDataId(id);
+  };
+
+  const handleAddVehicle = () => {
+    handleShow();
+    dispatch(getAllCities());
   };
 
   useEffect(() => {
@@ -215,7 +230,16 @@ function Vehicles(props) {
                             Link City <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select>
-                            <option>Default select</option>
+                            <option>Select City</option>
+                            {allCity?.results?.map((cityData) => {
+                              return (
+                                <>
+                                  <option value={cityData.id}>
+                                    {cityData.name}
+                                  </option>
+                                </>
+                              );
+                            })}
                           </Form.Select>
                         </Form.Group>
                       </Col>
@@ -673,7 +697,7 @@ function Vehicles(props) {
                         <Button
                           variant=""
                           className="btn btn-fill"
-                          onClick={handleShow}
+                          onClick={handleAddVehicle}
                         >
                           <MdOutlineAdd /> Add Vehicle
                         </Button>

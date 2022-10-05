@@ -94,14 +94,14 @@ function Customers(props) {
 
   useEffect(() => {
     if (SingleCustomer?.id) {
-      setCustType(SingleCustomer.role);
-      setCustName(SingleCustomer.first_name);
+      setCustType(SingleCustomer.customer_type.id);
+      setCustName(SingleCustomer.customer_name);
       setCustCity(SingleCustomer.city);
       setCustZone(SingleCustomer.zones);
       setCustAddress(SingleCustomer.address);
       setCustMobile(SingleCustomer.mobile);
       setCustEmail(SingleCustomer.email);
-      setCustUserName(SingleCustomer.username);
+      setCustUserName(SingleCustomer.name);
     }
   }, [SingleCustomer]);
 
@@ -241,50 +241,21 @@ function Customers(props) {
       toast.error("Please enter customer email");
       requiredCheck = true;
     }
-    if (CustPassword === "") {
-      toast.error("Please enter password");
-      requiredCheck = true;
-    }
-    if (CustConfirmPassword === "") {
-      toast.error("Please enter confirm password");
-      requiredCheck = true;
-    }
-    if (CustConfirmPassword != CustPassword) {
-      toast.error("Password and confirm password should be same");
-      requiredCheck = true;
-    }
     if (requiredCheck) {
       return false;
     }
     const customerData = {
       email: CustEmail,
-      username: CustUserName,
-      first_name: CustName,
-      password: CustPassword,
-      password2: CustConfirmPassword,
+      name: CustUserName,
+      customer_name: CustName,
       city: CustCity,
       address: CustAddress,
       mobile: CustMobile,
-      role: "Admin",
+      customer_type: CustType,
       zones: CustZone != "" ? [CustZone] : [],
     };
     dispatch(AddCustomer(customerData));
   };
-
-  // const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-  // useEffect(() => {
-  //   axios
-  //     .post(baseURL, {
-  //       email: "abc@gmail.com",
-  //       password: "Admin@123",
-  //       // email: "admin@gmail.com",
-  //       // password: "admin@123",
-  //     })
-  //     .then((response) => {
-  //       const Token = response.data.token.access;
-  //       localStorage.setItem("token", Token);
-  //     });
-  // }, []);
 
   useEffect(() => {
     if (successAddCustomer?.status === 201) {
@@ -307,6 +278,7 @@ function Customers(props) {
         setCustZone("");
       }
     } else if (successAddCustomer?.status === 409) {
+      console.log("error msg ==> ", successAddCustomer.data);
       toast.error(successAddCustomer.data);
       dispatch(setInitialVal());
     } else if (successAddCustomer?.status === 403) {
@@ -326,7 +298,7 @@ function Customers(props) {
       requiredCheck = true;
     }
     if (CustUserName === "") {
-      toast.error("Please enter username");
+      toast.error("Please enter name");
       requiredCheck = true;
     }
     if (CustMobile === "") {
@@ -342,12 +314,12 @@ function Customers(props) {
     }
     const customerData = {
       email: CustEmail,
-      username: CustUserName,
-      first_name: CustName,
+      name: CustUserName,
+      customer_name: CustName,
       city: CustCity,
       address: CustAddress,
       mobile: CustMobile,
-      role: "Admin",
+      customer_type: CustType,
       zones: CustZone != "" ? [CustZone] : [],
     };
     dispatch(updateSelectedCustomer(EditId, customerData));
@@ -435,9 +407,13 @@ function Customers(props) {
                               );
                             })}
                           </Form.Select>
-                          <Form.Text className="text-muted my-2 d-block">
-                            <Nav.Link>+ Create New Type</Nav.Link>
-                          </Form.Text>
+                          {ActionType == "add" || ActionType == "edit" ? (
+                            <Form.Text className="text-muted my-2 d-block">
+                              <Nav.Link>+ Create New Type</Nav.Link>
+                            </Form.Text>
+                          ) : (
+                            ""
+                          )}
                         </Form.Group>
                       </Col>
                       <p className="model-fields-title">LOCATION INFORMATION</p>
@@ -487,7 +463,7 @@ function Customers(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Username<span className="require-star">*</span>{" "}
+                            Name<span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control
                             type="name"
@@ -539,41 +515,6 @@ function Customers(props) {
                           />
                         </Form.Group>
                       </Col>
-                      {ActionType == "add" ? (
-                        <>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Password<span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Control
-                                type="password"
-                                onChange={(e) =>
-                                  setCustPassword(e.target.value)
-                                }
-                                value={CustPassword}
-                              />
-                            </Form.Group>
-                          </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Confirm Password
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Control
-                                type="password"
-                                onChange={(e) =>
-                                  setCustConfirmPassword(e.target.value)
-                                }
-                                value={CustConfirmPassword}
-                              />
-                            </Form.Group>
-                          </Col>
-                        </>
-                      ) : (
-                        ""
-                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -747,159 +688,6 @@ function Customers(props) {
                   </div>
                 </div>
                 <div className="dashboard-table customers-list-table">
-                  <Modal
-                    className="new-wastemgmt-model"
-                    show={modalIsOpen}
-                    onHide={editCustomerOpenClose}
-                  >
-                    <Modal.Header closeButton>
-                      <Modal.Title>
-                        {ActionType == "edit" ? "Edit" : "View"} Customer
-                      </Modal.Title>
-                    </Modal.Header>
-                    <Modal.Body>
-                      <Form>
-                        <Row>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Customers Name
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Control
-                                type="name"
-                                placeholder="Name Here"
-                              />
-                            </Form.Group>
-                          </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Customer Type
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Select>
-                                <option>Select Customer Type</option>
-                                <option value="Admin">Admin</option>
-                                <option value="Operator">Operator</option>
-                                <option value="Zone Level Admin">
-                                  Zone Level Admin
-                                </option>
-                                <option value="Service & Support">
-                                  Service & Support
-                                </option>
-                                <option value="Reporter">Reporter</option>
-                              </Form.Select>
-                            </Form.Group>
-                          </Col>
-                          <p className="model-fields-title">
-                            LOCATION INFORMATION
-                          </p>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>City </Form.Label>
-                              <Form.Select>
-                                <option>Select City</option>
-                              </Form.Select>
-                            </Form.Group>
-                          </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Zone<span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Select>
-                                <option>Select Zone</option>
-                              </Form.Select>
-                            </Form.Group>
-                          </Col>
-                          <p className="model-fields-title">
-                            Contact information
-                          </p>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Name<span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Control
-                                type="name"
-                                placeholder="Costas Costas"
-                              />
-                            </Form.Group>
-                          </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Address</Form.Label>
-                              <Form.Control
-                                type="name"
-                                placeholder="address 23"
-                              />
-                            </Form.Group>
-                          </Col>
-                          <p className="model-fields-title">
-                            Location information
-                          </p>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Mobile<span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Control
-                                type="name"
-                                placeholder="+34 553 343 4343"
-                              />
-                            </Form.Group>
-                          </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Email<span className="require-star">*</span>
-                              </Form.Label>
-                              <Form.Control
-                                type="name"
-                                placeholder="Email@email.com"
-                              />
-                            </Form.Group>
-                          </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Created by</Form.Label>
-                              <Form.Control
-                                className="custom-input"
-                                type="name"
-                                placeholder="Admin 23-08-2022"
-                              />
-                            </Form.Group>
-                          </Col>
-                        </Row>
-                      </Form>
-                    </Modal.Body>
-                    <Modal.Footer>
-                      <div className="model-footer-left">
-                        <Button
-                          className="btn-null"
-                          variant=""
-                          onClick={editCustomerOpenClose}
-                        >
-                          Cancel
-                        </Button>
-                      </div>
-                      <div className="model-footer-right">
-                        <Button className="btn-outline" variant="">
-                          Delete
-                        </Button>
-
-                        <Button
-                          className="btn-fill"
-                          variant=""
-                          onClick={editCustomerOpenClose}
-                        >
-                          Save
-                        </Button>
-                      </div>
-                    </Modal.Footer>
-                  </Modal>
-
                   <Table>
                     <thead>
                       <tr>
@@ -935,10 +723,8 @@ function Customers(props) {
                                   checked={CheckboxList[data.id]}
                                 />
                               </td>
-                              <td>
-                                {data.first_name} {data.last_name}
-                              </td>
-                              <td>{data?.role}</td>
+                              <td>{data.customer_name}</td>
+                              <td>{data?.customer_type?.name}</td>
                               <td>{data?.city?.name}</td>
                               <td>
                                 {data.zones.length > 0 ? (
@@ -953,11 +739,11 @@ function Customers(props) {
                               </td>
                               <td>
                                 {/* Jhone | 23, street London +30 5678 445 454 */}
-                                {data.address} {data.mobile}
+                                {data.name} | {data.address} {data.mobile}
                               </td>
-                              <td>{data.created_by.username}</td>
+                              <td>{data.created_by.email}</td>
                               <td>
-                                {moment(data.created_at).format(
+                                {moment(data.createdAt).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
                               </td>
