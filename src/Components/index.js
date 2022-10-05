@@ -5,6 +5,7 @@ import CustomizedButton from "./CustomizedButton";
 import AddLocation from "./AddLocation";
 import AddType from "./AddType";
 import AddGroup from "./AddGroup";
+import CustomerType from "./CustomerType";
 
 export {
   Header,
@@ -14,4 +15,5 @@ export {
   AddLocation,
   AddType,
   AddGroup,
+  CustomerType,
 };
