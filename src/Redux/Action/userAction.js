@@ -12,6 +12,10 @@ import {
   LOGOUT,
   GET_ALL_CUSTOMER_USERS,
   GET_SUCCESS_ADD_CUSTOMER_TYPE,
+  GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE,
+  GET_DELETE_CUSTOMER_TYPE_RESPONSE,
+  GET_SINGLE_CUSTOMER_TYPE,
+  GET_UPDATED_SINGLE_CUSTOMER_TYPE,
 } from "./types.js";
 
 // Get all customers
@@ -121,6 +125,58 @@ export const getUpdatedCustomerResponse = (SingleCustomer) => {
   };
 };
 
+// Get single customer type
+export const getSingleCustomerType = (id) => (dispatch) =>
+  axios
+    .get(`/user/accessSingleCustomerType/${id}/`)
+    .then((response) => dispatch(getSingleCustomerTypeResponse(response.data)));
+
+export const getSingleCustomerTypeResponse = (SingleCustomers) => {
+  return { type: GET_SINGLE_CUSTOMER_TYPE, payload: SingleCustomers };
+};
+
+// Update single customer type
+export const updateSingleCustomerType = (id, data) => (dispatch) =>
+  axios
+    .put(`/user/accessSingleCustomerType/${id}/`, data)
+    .then((response) =>
+      dispatch(getupdatedCustomerTypeResponse(response.status))
+    );
+
+export const getupdatedCustomerTypeResponse = (SingleCustomers) => {
+  return { type: GET_UPDATED_SINGLE_CUSTOMER_TYPE, payload: SingleCustomers };
+};
+
+// Delete selected customer types
+export const deleteSelectedCustomerTypes = (id) => (dispatch) =>
+  axios
+    .delete(`/user/deleteSelectedCustomerType/${id}/`)
+    .then((response) =>
+      dispatch(getSelectedDeletedCustomerTypeResponse(response.status))
+    );
+
+export const getSelectedDeletedCustomerTypeResponse = (DeletedCustomerType) => {
+  return {
+    type: GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE,
+    payload: DeletedCustomerType,
+  };
+};
+
+// Delete Single customer types
+export const deleteCustomerTypes = (id) => (dispatch) =>
+  axios
+    .delete(`/user/accessSingleCustomerType/${id}/`)
+    .then((response) =>
+      dispatch(getDeletedCustomerTypeResponse(response.status))
+    );
+
+export const getDeletedCustomerTypeResponse = (DeletedCustomerType) => {
+  return {
+    type: GET_DELETE_CUSTOMER_TYPE_RESPONSE,
+    payload: DeletedCustomerType,
+  };
+};
+
 // login action
 export const login = (data) => (dispatch) =>
   axios
@@ -162,6 +218,9 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_ADDED_CUSTOMER, payload: {} }),
     dispatch({ type: GET_UPDATED_SELECTED_CUSTOMER_RESPONSE, payload: {} }),
     dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_TYPE, payload: {} }),
+    dispatch({ type: GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE, payload: {} }),
+    dispatch({ type: GET_DELETE_CUSTOMER_TYPE_RESPONSE, payload: {} }),
+    dispatch({ type: GET_UPDATED_SINGLE_CUSTOMER_TYPE, payload: {} }),
     // dispatch({ type: LOGIN_FAIL, payload: {} }),
   ]);
 };

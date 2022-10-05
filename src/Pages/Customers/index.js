@@ -196,6 +196,7 @@ function Customers(props) {
 
   useEffect(() => {
     if (successDeleteSelectedCustomer === 204) {
+      toast.success("Customer deleted successfully");
       dispatch(getAllCustomerUsers());
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());

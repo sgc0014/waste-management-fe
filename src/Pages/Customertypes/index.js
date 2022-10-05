@@ -16,6 +16,10 @@ import {
   getAllCustomerTypes,
   AddCustomerType,
   setInitialVal,
+  deleteSelectedCustomerTypes,
+  deleteCustomerTypes,
+  getSingleCustomerType,
+  updateSingleCustomerType,
 } from "../../Redux/Action/userAction.js";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -31,9 +35,14 @@ let PageSize = 10;
 function Customertypes(props) {
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
-  const { allCustomerType, successAddCustomerType } = useSelector(
-    (state) => state.userReducer
-  );
+  const {
+    allCustomerType,
+    successAddCustomerType,
+    successDeleteSelectedCustomerType,
+    successDeleteCustomerType,
+    SingleCustomerType,
+    successUpdatedCustomerType,
+  } = useSelector((state) => state.userReducer);
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -48,6 +57,7 @@ function Customertypes(props) {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedCustomer, setSelectedCustomer] = useState([]);
+  const [TypeCreatedBy, setTypeCreatedBy] = useState("");
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
@@ -56,19 +66,31 @@ function Customertypes(props) {
     setShowMultipleDeleteModal(false);
 
   const actionCustomerOpen = (id, type) => {
-    // setModalIsOpen(true);
+    setCustomerTypeName("");
+    setCustomerTypeDesc("");
     handleShow();
     setActionId(id);
     setActionType(type);
+    dispatch(getSingleCustomerType(id));
   };
+
+  useEffect(() => {
+    if (SingleCustomerType?.id) {
+      setCustomerTypeName(SingleCustomerType.name);
+      setCustomerTypeDesc(
+        SingleCustomerType.description != null
+          ? SingleCustomerType.description
+          : ""
+      );
+      setTypeCreatedBy(SingleCustomerType.created_by.email);
+    }
+  }, [SingleCustomerType]);
 
   const handleAddCustomer = () => {
+    setCustomerTypeName("");
+    setCustomerTypeDesc("");
     setActionType("add");
     handleShow();
-  };
-
-  const editCustomerOpenClose = () => {
-    setModalIsOpen(false);
   };
 
   useEffect(() => {
@@ -161,9 +183,68 @@ function Customertypes(props) {
   /* multiple delete start */
   const handleMultipleCustomerDelete = () => {
     const Ids = SelectedCustomer.join(",");
-    // dispatch(deleteSelectedCustomersTypes(Ids));
+    dispatch(deleteSelectedCustomerTypes(Ids));
   };
+
+  useEffect(() => {
+    if (successDeleteSelectedCustomerType === 204) {
+      toast.success("Customer type deleted successfully");
+      dispatch(getAllCustomerTypes());
+      handleMultipleDeleteModalClose();
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+    }
+  }, [successDeleteSelectedCustomerType]);
   /* multiple delete end */
+
+  const handleDeleteCustomerType = (id) => {
+    deleteModalhandleShow();
+    setActionId(id);
+  };
+
+  const deleteCustomerType = () => {
+    dispatch(deleteCustomerTypes(ActionId));
+  };
+
+  useEffect(() => {
+    if (successDeleteCustomerType === 204) {
+      toast.success("Customer type deleted successfully");
+      dispatch(getAllCustomerTypes());
+      deleteModalHandleClose();
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      handleClose();
+    }
+  }, [successDeleteCustomerType]);
+
+  /* update custome type start */
+  const handleEditSave = (type) => {
+    setAddButtonType(type);
+    let requiredCheck = false;
+    if (CustomerTypeName === "") {
+      toast.error("Please enter customer type name");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
+    const customerData = {
+      name: CustomerTypeName,
+      description: CustomerTypeDesc,
+    };
+    dispatch(updateSingleCustomerType(ActionId, customerData));
+  };
+
+  useEffect(() => {
+    if (successUpdatedCustomerType === 200) {
+      toast.success("Customer type updated successfully");
+      dispatch(getAllCustomerTypes());
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      handleClose();
+    }
+  }, [successUpdatedCustomerType]);
+  /* update custome type end */
 
   return (
     <>
@@ -205,6 +286,7 @@ function Customertypes(props) {
                             onChange={(e) =>
                               setCustomerTypeName(e.target.value)
                             }
+                            readOnly={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -220,6 +302,7 @@ function Customertypes(props) {
                             onChange={(e) =>
                               setCustomerTypeDesc(e.target.value)
                             }
+                            readOnly={ActionType == "view"}
                           />
                         </FloatingLabel>
                       </Col>
@@ -231,6 +314,8 @@ function Customertypes(props) {
                               className="custom-input"
                               type="name"
                               placeholder="Admin 23-08-2022"
+                              readOnly={ActionType == "view"}
+                              value={TypeCreatedBy}
                             />
                           </Form.Group>
                         </Col>
@@ -252,7 +337,11 @@ function Customertypes(props) {
                   </div>
                   <div className="model-footer-right">
                     {ActionType == "view" || ActionType == "edit" ? (
-                      <Button className="btn-outline" variant="">
+                      <Button
+                        className="btn-outline"
+                        variant=""
+                        onClick={() => handleDeleteCustomerType(ActionId)}
+                      >
                         Delete
                       </Button>
                     ) : (
@@ -273,7 +362,11 @@ function Customertypes(props) {
                       <Button
                         className="btn-fill"
                         variant=""
-                        onClick={() => handleAddSave("save")}
+                        onClick={() =>
+                          ActionType == "add"
+                            ? handleAddSave("save")
+                            : handleEditSave()
+                        }
                       >
                         Save
                       </Button>
@@ -462,7 +555,9 @@ function Customertypes(props) {
                                   </Dropdown.Item>
                                   <Dropdown.Item
                                     href="#"
-                                    onClick={deleteModalhandleShow}
+                                    onClick={() =>
+                                      handleDeleteCustomerType(data.id)
+                                    }
                                   >
                                     Delete
                                   </Dropdown.Item>
@@ -499,7 +594,9 @@ function Customertypes(props) {
         <Modal.Header closeButton>
           <Modal.Title>Delete Customer Type</Modal.Title>
         </Modal.Header>
-        <Modal.Body>Are you sure you want to delete this Location?</Modal.Body>
+        <Modal.Body>
+          Are you sure you want to delete this customer type?
+        </Modal.Body>
         <Modal.Footer>
           <Button
             variant=""
@@ -509,11 +606,7 @@ function Customertypes(props) {
             Cancel
           </Button>
 
-          <Button
-            variant=""
-            className="delete"
-            onClick={deleteModalHandleClose}
-          >
+          <Button variant="" className="delete" onClick={deleteCustomerType}>
             Delete
           </Button>
         </Modal.Footer>
@@ -527,7 +620,7 @@ function Customertypes(props) {
           <Modal.Title>Delete Location</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          Are you sure you want to delete all selected Location?
+          Are you sure you want to delete all selected customer types?
         </Modal.Body>
         <Modal.Footer>
           <Button
