@@ -11,7 +11,6 @@ import {
   Dropdown,
 } from "react-bootstrap";
 
-import FloatingLabel from "react-bootstrap/FloatingLabel";
 import {
   getAllCustomerTypes,
   AddCustomerType,
@@ -20,6 +19,8 @@ import {
   deleteCustomerTypes,
   getSingleCustomerType,
   updateSingleCustomerType,
+  AddCustomer,
+  getAllCustomerUsers,
 } from "../../Redux/Action/userAction.js";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -30,6 +31,9 @@ import Header from "../../Components/Header";
 import CustomPagination from "../../CustomPagination";
 import "../../Css/Customertypes.css";
 import { ToastContainer, toast } from "react-toastify";
+import { CustomerType } from "../../Components";
+import { getZoneList } from "../../Redux/Action/zoneAction.js";
+import { getAllCities } from "../../Redux/Action/cityAction.js";
 
 let PageSize = 10;
 function Customertypes(props) {
@@ -42,54 +46,58 @@ function Customertypes(props) {
     successDeleteCustomerType,
     SingleCustomerType,
     successUpdatedCustomerType,
+    successAddCustomer,
   } = useSelector((state) => state.userReducer);
+  const { allCity } = useSelector((state) => state.cityReducer);
+  const { allZone } = useSelector((state) => state.zoneReducer);
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
-  const [CustomerTypeName, setCustomerTypeName] = useState("");
-  const [CustomerTypeDesc, setCustomerTypeDesc] = useState("");
   const [ActionType, setActionType] = useState("");
   const [ActionId, setActionId] = useState("");
-  const [AddButtonType, setAddButtonType] = useState("");
   const [CheckboxList, setCheckboxList] = useState([]);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedCustomer, setSelectedCustomer] = useState([]);
-  const [TypeCreatedBy, setTypeCreatedBy] = useState("");
+  const [CustType, setCustType] = useState("");
+  const [CustName, setCustName] = useState("");
+  const [CustCity, setCustCity] = useState("");
+  const [CustAddress, setCustAddress] = useState("");
+  const [CustMobile, setCustMobile] = useState("");
+  const [CustEmail, setCustEmail] = useState("");
+  const [CustUserName, setCustUserName] = useState("");
+  const [CustomerTypeFrom, setCustomerTypeFrom] = useState("");
+  const [ButtonType, setButtonType] = useState("");
+  const [showCustomerType, setshowCustomerType] = useState(false);
+  const [CustZone, setCustZone] = useState([]);
+  const [showAddCustomer, setshowAddCustomer] = useState(false);
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
+  const handleshowAddCustomerClose = () => {
+    setshowAddCustomer(false);
+  };
 
   const actionCustomerOpen = (id, type) => {
-    setCustomerTypeName("");
-    setCustomerTypeDesc("");
     handleShow();
     setActionId(id);
     setActionType(type);
-    dispatch(getSingleCustomerType(id));
   };
 
-  useEffect(() => {
-    if (SingleCustomerType?.id) {
-      setCustomerTypeName(SingleCustomerType.name);
-      setCustomerTypeDesc(
-        SingleCustomerType.description != null
-          ? SingleCustomerType.description
-          : ""
-      );
-      setTypeCreatedBy(SingleCustomerType.created_by.email);
-    }
-  }, [SingleCustomerType]);
-
-  const handleAddCustomer = () => {
-    setCustomerTypeName("");
-    setCustomerTypeDesc("");
+  const handleAddCustomerType = () => {
     setActionType("add");
+    setCustomerTypeFrom("");
+    handleShow();
+  };
+
+  const handleAddNewCustomerType = () => {
+    setCustomerTypeFrom("add");
+    setshowAddCustomer(false);
     handleShow();
   };
 
@@ -102,36 +110,6 @@ function Customertypes(props) {
     const lastPageIndex = firstPageIndex + PageSize;
     return allCustomerType?.results?.slice(firstPageIndex, lastPageIndex);
   }, [currentPage, allCustomerType?.results]);
-
-  const handleAddSave = (type) => {
-    setAddButtonType(type);
-    let requiredCheck = false;
-    if (CustomerTypeName === "") {
-      toast.error("Please enter customer type name");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
-    const customerData = {
-      name: CustomerTypeName,
-      description: CustomerTypeDesc,
-    };
-    dispatch(AddCustomerType(customerData));
-  };
-
-  useEffect(() => {
-    if (successAddCustomerType === 201) {
-      toast.success("Customer type create successfully");
-      dispatch(getAllCustomerTypes());
-      dispatch(setInitialVal());
-      if (AddButtonType == "save") {
-        handleClose();
-      }
-      setCustomerTypeName("");
-      setCustomerTypeDesc("");
-    }
-  }, [successAddCustomerType]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -217,23 +195,13 @@ function Customertypes(props) {
     }
   }, [successDeleteCustomerType]);
 
-  /* update custome type start */
-  const handleEditSave = (type) => {
-    setAddButtonType(type);
-    let requiredCheck = false;
-    if (CustomerTypeName === "") {
-      toast.error("Please enter customer type name");
-      requiredCheck = true;
+  useEffect(() => {
+    if (successAddCustomerType === 201) {
+      toast.success("Customer type create successfully");
+      dispatch(getAllCustomerTypes());
+      dispatch(setInitialVal());
     }
-    if (requiredCheck) {
-      return false;
-    }
-    const customerData = {
-      name: CustomerTypeName,
-      description: CustomerTypeDesc,
-    };
-    dispatch(updateSingleCustomerType(ActionId, customerData));
-  };
+  }, [successAddCustomerType]);
 
   useEffect(() => {
     if (successUpdatedCustomerType === 200) {
@@ -244,7 +212,96 @@ function Customertypes(props) {
       handleClose();
     }
   }, [successUpdatedCustomerType]);
-  /* update custome type end */
+
+  const handleSaveCustomer = (buttonType) => {
+    setButtonType(buttonType);
+    let requiredCheck = false;
+    if (CustName === "") {
+      toast.error("Please enter customer name");
+      requiredCheck = true;
+    }
+    if (CustType === "") {
+      toast.error("Please select customer type");
+      requiredCheck = true;
+    }
+    if (CustUserName === "") {
+      toast.error("Please enter username");
+      requiredCheck = true;
+    }
+    if (CustMobile === "") {
+      toast.error("Please enter customer mobile");
+      requiredCheck = true;
+    }
+    if (CustEmail === "") {
+      toast.error("Please enter customer email");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
+    const customerData = {
+      email: CustEmail,
+      name: CustUserName,
+      customer_name: CustName,
+      city: CustCity,
+      address: CustAddress,
+      mobile: CustMobile,
+      customer_type: CustType,
+      zones: CustZone != "" ? [CustZone] : [],
+    };
+    dispatch(AddCustomer(customerData));
+  };
+
+  useEffect(() => {
+    if (successAddCustomer?.status === 201) {
+      toast.success("Customer created successfully");
+      dispatch(getAllCustomerUsers());
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      if (ButtonType == "save") {
+        setshowAddCustomer(false);
+      } else {
+        setCustEmail("");
+        setCustUserName("");
+        setCustName("");
+        setCustCity("");
+        setCustAddress("");
+        setCustMobile("");
+        setCustType("");
+        setCustZone("");
+      }
+    } else if (successAddCustomer?.status === 409) {
+      console.log("error msg ==> ", successAddCustomer.data);
+      toast.error(successAddCustomer.data);
+      dispatch(setInitialVal());
+    } else if (successAddCustomer?.status === 403) {
+      toast.error(successAddCustomer.data);
+      // dispatch(setInitialVal());
+    }
+  }, [successAddCustomer]);
+
+  const handleAddCustomer = () => {
+    setActionType("add");
+    setshowAddCustomer(true);
+    dispatch(getAllCustomerTypes());
+    dispatch(getZoneList());
+    dispatch(getAllCities());
+    setCustEmail("");
+    setCustUserName("");
+    setCustName("");
+    setCustCity("");
+    setCustAddress("");
+    setCustMobile("");
+    setCustType("");
+    setCustZone("");
+  };
+
+  const handleCustomerTypeClose = () => {
+    handleClose();
+    if (CustomerTypeFrom == "add") {
+      setshowAddCustomer(true);
+    }
+  };
 
   return (
     <>
@@ -255,138 +312,17 @@ function Customertypes(props) {
               <Header />
             </Col>
             <Col lg={12}>
-              <Modal
-                className="new-wastemgmt-model"
-                show={show}
-                onHide={handleClose}
-              >
-                <Modal.Header closeButton>
-                  <Modal.Title>
-                    {ActionType == "edit"
-                      ? "Edit"
-                      : ActionType == "add"
-                      ? "Add New"
-                      : "View"}{" "}
-                    Customer Type
-                  </Modal.Title>
-                </Modal.Header>
-                <Modal.Body>
-                  <Form>
-                    <Row>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Customer Type Name
-                            <span className="require-star">*</span>
-                          </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder="Name Here"
-                            value={CustomerTypeName}
-                            onChange={(e) =>
-                              setCustomerTypeName(e.target.value)
-                            }
-                            readOnly={ActionType == "view"}
-                          />
-                        </Form.Group>
-                      </Col>
-
-                      <Col lg={12}>
-                        <Form.Label>Description</Form.Label>
-                        <FloatingLabel controlId="floatingTextarea2">
-                          <Form.Control
-                            as="textarea"
-                            placeholder="Short Description Here (50 words)"
-                            style={{ height: "150px" }}
-                            value={CustomerTypeDesc}
-                            onChange={(e) =>
-                              setCustomerTypeDesc(e.target.value)
-                            }
-                            readOnly={ActionType == "view"}
-                          />
-                        </FloatingLabel>
-                      </Col>
-                      {ActionType == "view" ? (
-                        <Col lg={6}>
-                          <Form.Group className="mb-3" controlId="">
-                            <Form.Label>Created by</Form.Label>
-                            <Form.Control
-                              className="custom-input"
-                              type="name"
-                              placeholder="Admin 23-08-2022"
-                              readOnly={ActionType == "view"}
-                              value={TypeCreatedBy}
-                            />
-                          </Form.Group>
-                        </Col>
-                      ) : (
-                        ""
-                      )}
-                    </Row>
-                  </Form>
-                </Modal.Body>
-                <Modal.Footer>
-                  <div className="model-footer-left">
-                    <Button
-                      className="btn-null"
-                      variant=""
-                      onClick={handleClose}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                  <div className="model-footer-right">
-                    {ActionType == "view" || ActionType == "edit" ? (
-                      <Button
-                        className="btn-outline"
-                        variant=""
-                        onClick={() => handleDeleteCustomerType(ActionId)}
-                      >
-                        Delete
-                      </Button>
-                    ) : (
-                      ""
-                    )}
-                    {ActionType == "add" ? (
-                      <Button
-                        className="btn-outline"
-                        variant=""
-                        onClick={() => handleAddSave("save&add")}
-                      >
-                        Save & Add Another
-                      </Button>
-                    ) : (
-                      ""
-                    )}
-                    {ActionType == "add" || ActionType == "edit" ? (
-                      <Button
-                        className="btn-fill"
-                        variant=""
-                        onClick={() =>
-                          ActionType == "add"
-                            ? handleAddSave("save")
-                            : handleEditSave()
-                        }
-                      >
-                        Save
-                      </Button>
-                    ) : (
-                      ""
-                    )}
-                    {ActionType == "view" ? (
-                      <Button
-                        className="btn-fill"
-                        variant=""
-                        onClick={() => actionCustomerOpen(ActionId, "edit")}
-                      >
-                        Edit
-                      </Button>
-                    ) : (
-                      ""
-                    )}
-                  </div>
-                </Modal.Footer>
-              </Modal>
+              {show ? (
+                <CustomerType
+                  show={show}
+                  handleClose={handleCustomerTypeClose}
+                  ActionId={ActionId}
+                  ActionType={ActionType}
+                  handleDeleteCustomerType={handleDeleteCustomerType}
+                />
+              ) : (
+                ""
+              )}
             </Col>
           </Row>
 
@@ -481,14 +417,14 @@ function Customertypes(props) {
                         <Button
                           variant=""
                           className="btn btn-fill"
-                          // onClick={handleShow}
+                          onClick={handleAddCustomer}
                         >
                           <img src={addIconColor} alt="" /> Add Customer
                         </Button>
                         <Button
                           variant=""
                           className="btn btn-opacity"
-                          onClick={handleAddCustomer}
+                          onClick={handleAddCustomerType}
                         >
                           <img src={addIconColor} alt="" /> Add Customer Type
                         </Button>
@@ -638,6 +574,190 @@ function Customertypes(props) {
           >
             Delete
           </Button>
+        </Modal.Footer>
+      </Modal>
+      <Modal
+        className="new-wastemgmt-model"
+        show={showAddCustomer}
+        onHide={handleshowAddCustomerClose}
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Add New Customer</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form>
+            <Row>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>
+                    Customers Name
+                    <span className="require-star">*</span>{" "}
+                  </Form.Label>
+                  <Form.Control
+                    type="name"
+                    placeholder="Name Here"
+                    onChange={(e) => setCustName(e.target.value)}
+                    value={CustName}
+                    readOnly={ActionType == "view"}
+                  />
+                </Form.Group>
+              </Col>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>
+                    Customer Type<span className="require-star">*</span>{" "}
+                  </Form.Label>
+                  <Form.Select
+                    onChange={(e) => setCustType(e.target.value)}
+                    value={CustType}
+                    disabled={ActionType == "view"}
+                  >
+                    <option value="">Select type</option>
+                    {allCustomerType?.results?.map((cusData) => {
+                      return (
+                        <>
+                          <option value={cusData.id}>{cusData.name}</option>
+                        </>
+                      );
+                    })}
+                  </Form.Select>
+                  {ActionType == "add" || ActionType == "edit" ? (
+                    <Form.Text className="text-muted my-2 d-block">
+                      <Nav.Link onClick={() => handleAddNewCustomerType()}>
+                        + Create New Type
+                      </Nav.Link>
+                    </Form.Text>
+                  ) : (
+                    ""
+                  )}
+                </Form.Group>
+              </Col>
+              <p className="model-fields-title">LOCATION INFORMATION</p>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>City </Form.Label>
+                  <Form.Select
+                    onChange={(e) => setCustCity(e.target.value)}
+                    value={CustCity}
+                    disabled={ActionType == "view"}
+                  >
+                    <option>Select City</option>
+                    {allCity?.results?.map((cityData) => {
+                      return (
+                        <>
+                          <option value={cityData.id}>{cityData.name}</option>
+                        </>
+                      );
+                    })}
+                  </Form.Select>
+                </Form.Group>
+              </Col>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>Zone </Form.Label>
+                  <Form.Select
+                    onChange={(e) => setCustZone(e.target.value)}
+                    value={CustZone}
+                    disabled={ActionType == "view"}
+                  >
+                    <option value="">Select Zone</option>
+                    {allZone?.results?.map((zoneData) => {
+                      return (
+                        <>
+                          <option value={zoneData.id}>{zoneData.name}</option>
+                        </>
+                      );
+                    })}
+                  </Form.Select>
+                </Form.Group>
+              </Col>
+              <p className="model-fields-title">Contact information</p>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>
+                    Name<span className="require-star">*</span>{" "}
+                  </Form.Label>
+                  <Form.Control
+                    type="name"
+                    placeholder="Costas Costas"
+                    onChange={(e) => setCustUserName(e.target.value)}
+                    value={CustUserName}
+                    readOnly={ActionType == "view"}
+                  />
+                </Form.Group>
+              </Col>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>Address</Form.Label>
+                  <Form.Control
+                    type="name"
+                    placeholder="address 23"
+                    onChange={(e) => setCustAddress(e.target.value)}
+                    value={CustAddress}
+                    readOnly={ActionType == "view"}
+                  />
+                </Form.Group>
+              </Col>
+              <p className="model-fields-title">Location information</p>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>
+                    Mobile<span className="require-star">*</span>{" "}
+                  </Form.Label>
+                  <Form.Control
+                    type="name"
+                    placeholder="+34 553 343 4343"
+                    onChange={(e) => setCustMobile(e.target.value)}
+                    value={CustMobile}
+                    readOnly={ActionType == "view"}
+                  />
+                </Form.Group>
+              </Col>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>
+                    Email<span className="require-star">*</span>{" "}
+                  </Form.Label>
+                  <Form.Control
+                    type="name"
+                    placeholder="Email@email.com"
+                    onChange={(e) => setCustEmail(e.target.value)}
+                    value={CustEmail}
+                    readOnly={ActionType == "view"}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+          </Form>
+        </Modal.Body>
+        <Modal.Footer>
+          <div className="model-footer-left">
+            <Button
+              className="btn-null"
+              variant=""
+              onClick={handleshowAddCustomerClose}
+            >
+              Cancel
+            </Button>
+          </div>
+          <div className="model-footer-right">
+            <Button
+              className="btn-outline"
+              variant=""
+              onClick={() => handleSaveCustomer("save&add")}
+            >
+              Save & Add Another
+            </Button>
+            <Button
+              className="btn-fill"
+              variant=""
+              onClick={() => {
+                handleSaveCustomer("save");
+              }}
+            >
+              Save
+            </Button>
+          </div>
         </Modal.Footer>
       </Modal>
       <ToastContainer />

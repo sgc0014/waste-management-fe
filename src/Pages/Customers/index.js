@@ -19,6 +19,7 @@ import { MdOutlineAdd } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
 import "../../Css/Customers.css";
+import { CustomerType } from "../../Components";
 import {
   getAllCustomers,
   getAllCustomerUsers,
@@ -49,6 +50,7 @@ function Customers(props) {
     allCustomerType,
     SingleCustomer,
     successUpdatedCustomer,
+    successAddCustomerType,
   } = useSelector((state) => state.userReducer);
   const { allCity } = useSelector((state) => state.cityReducer);
 
@@ -70,17 +72,23 @@ function Customers(props) {
   const [CustEmail, setCustEmail] = useState("");
   const [CustUserName, setCustUserName] = useState("");
   const [ButtonType, setButtonType] = useState("");
-  const [CustPassword, setCustPassword] = useState("");
-  const [CustConfirmPassword, setCustConfirmPassword] = useState("");
   const [CustZone, setCustZone] = useState([]);
   const [ActionType, setActionType] = useState("");
   const [EditId, setEditId] = useState("");
+  const [showCustomerType, setshowCustomerType] = useState(false);
+  const [CustomerTypeFrom, setCustomerTypeFrom] = useState("");
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
+  const handleCustomerTypeClose = () => {
+    if (CustomerTypeFrom == "add") {
+      handleShow();
+    }
+    setshowCustomerType(false);
+  };
 
   const editCustomerOpen = (type, id) => {
     setEditId(id);
@@ -185,8 +193,6 @@ function Customers(props) {
     setCustEmail("");
     setCustUserName("");
     setCustName("");
-    setCustPassword("");
-    setCustConfirmPassword("");
     setCustCity("");
     setCustAddress("");
     setCustMobile("");
@@ -270,8 +276,6 @@ function Customers(props) {
         setCustEmail("");
         setCustUserName("");
         setCustName("");
-        setCustPassword("");
-        setCustConfirmPassword("");
         setCustCity("");
         setCustAddress("");
         setCustMobile("");
@@ -335,6 +339,20 @@ function Customers(props) {
       handleClose();
     }
   }, [successUpdatedCustomer]);
+
+  useEffect(() => {
+    if (successAddCustomerType === 201) {
+      toast.success("Customer type created successfully");
+      dispatch(getAllCustomerTypes());
+      dispatch(setInitialVal());
+    }
+  }, [successAddCustomerType]);
+
+  const handleAddNewCustomerType = () => {
+    setCustomerTypeFrom("add");
+    setshowCustomerType(true);
+    handleClose();
+  };
 
   return (
     <>
@@ -410,7 +428,11 @@ function Customers(props) {
                           </Form.Select>
                           {ActionType == "add" || ActionType == "edit" ? (
                             <Form.Text className="text-muted my-2 d-block">
-                              <Nav.Link>+ Create New Type</Nav.Link>
+                              <Nav.Link
+                                onClick={() => handleAddNewCustomerType()}
+                              >
+                                + Create New Type
+                              </Nav.Link>
                             </Form.Text>
                           ) : (
                             ""
@@ -673,7 +695,10 @@ function Customers(props) {
                         <Button
                           variant=""
                           className="btn btn-opacity"
-                          // onClick={handleShow}
+                          onClick={() => {
+                            setCustomerTypeFrom("");
+                            setshowCustomerType(true);
+                          }}
                         >
                           <img src={addIconColor} alt="" /> Add Customer Type
                         </Button>
@@ -859,7 +884,15 @@ function Customers(props) {
           </Button>
         </Modal.Footer>
       </Modal>
-
+      {showCustomerType ? (
+        <CustomerType
+          show={showCustomerType}
+          handleClose={handleCustomerTypeClose}
+          ActionType="add"
+        />
+      ) : (
+        ""
+      )}
       <ToastContainer />
     </>
   );
