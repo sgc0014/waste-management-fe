@@ -44,8 +44,9 @@ form#loginform .login-check-box input {
 .Login-page{
     width: 369px;
     padding-left: 14px;
-    margin-left: 500px;
-    margin-top: 86px;
+    /* margin-left: 500px; */
+    margin-top: 85px !important;
+    margin: 0 auto;
 }
 
 .col-pagelogin{
