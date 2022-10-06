@@ -104,8 +104,16 @@ function Customers(props) {
     if (SingleCustomer?.id) {
       setCustType(SingleCustomer?.customer_type?.id);
       setCustName(SingleCustomer.customer_name);
-      setCustCity(SingleCustomer.city);
-      setCustZone(SingleCustomer.zones);
+      if (SingleCustomer?.city != null) {
+        setCustCity(SingleCustomer?.city?.id);
+      } else {
+        setCustCity("");
+      }
+      if (SingleCustomer?.zones.length > 0) {
+        setCustZone(SingleCustomer?.zones[0]?.id);
+      } else {
+        setCustZone("");
+      }
       setCustAddress(SingleCustomer.address);
       setCustMobile(SingleCustomer.mobile);
       setCustEmail(SingleCustomer.email);
