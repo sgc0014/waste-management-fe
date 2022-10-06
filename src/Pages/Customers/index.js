@@ -102,7 +102,7 @@ function Customers(props) {
 
   useEffect(() => {
     if (SingleCustomer?.id) {
-      setCustType(SingleCustomer.customer_type.id);
+      setCustType(SingleCustomer?.customer_type?.id);
       setCustName(SingleCustomer.customer_name);
       setCustCity(SingleCustomer.city);
       setCustZone(SingleCustomer.zones);
