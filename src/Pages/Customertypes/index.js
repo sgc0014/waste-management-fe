@@ -320,6 +320,9 @@ function Customertypes(props) {
                   ActionId={ActionId}
                   ActionType={ActionType}
                   handleDeleteCustomerType={handleDeleteCustomerType}
+                  actionCustomerOpen={() =>
+                    actionCustomerOpen(ActionId, "edit")
+                  }
                 />
               ) : (
                 ""
