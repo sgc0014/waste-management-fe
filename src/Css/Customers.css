@@ -2,7 +2,8 @@
     margin-top: 30px;
     background-color: #fff;
     padding: 30px;
-    border-radius: 20px
+    border-radius: 20px;
+    overflow-x: scroll;
   }
  
 .dashboard-table.customers-list-table .table tbody tr td:nth-child(2){
