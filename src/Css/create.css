@@ -56,6 +56,7 @@ ul.zone-list-data li:hover {
 
 .left-items {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   width: 60%;
@@ -78,6 +79,7 @@ ul.zone-list-data li:hover .right-items {
   margin: 0;
   font-size: 14px;
   color: #3f4254;
+  word-break: break-all;
 }
 
 .zone-list-data li:first-child .left-items p {
