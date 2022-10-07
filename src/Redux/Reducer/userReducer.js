@@ -15,6 +15,7 @@ import {
   GET_DELETE_CUSTOMER_TYPE_RESPONSE,
   GET_SINGLE_CUSTOMER_TYPE,
   GET_UPDATED_SINGLE_CUSTOMER_TYPE,
+  GET_POWERBI_DATA,
 } from "../Action/types.js";
 
 const initialState = {
@@ -34,6 +35,7 @@ const initialState = {
   successDeleteCustomerType: {},
   SingleCustomerType: {},
   successUpdatedCustomerType: {},
+  PowerBIToken: {},
 };
 
 const userReducer = (state = initialState, action) => {
@@ -134,6 +136,12 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         successUpdatedCustomerType: action.payload,
+      };
+      break;
+    case GET_POWERBI_DATA:
+      return {
+        ...state,
+        PowerBIToken: action.payload,
       };
       break;
     default:

@@ -13,7 +13,7 @@ import {
   SplitButton,
 } from "react-bootstrap";
 
-import type from 'react-bootstrap/Form';
+import type from "react-bootstrap/Form";
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
@@ -22,16 +22,15 @@ import avtimer from "../../assets/images/avtimer.svg";
 import mapImage from "../../assets/images/map-img.png";
 import widgets from "../../assets/images/widgets.svg";
 import insert from "../../assets/images/insert_charts.png";
-import colorimg from "../../assets/images/color-img.png"
-import position from "../../assets/images/position-img.png"
-import capacity from "../../assets/images/capacity-img.png"
-import bookmarks from "../../assets/images/bookmarks.svg"
-import bookmarkadd from "../../assets/images/bookmarkadd.svg"
+import colorimg from "../../assets/images/color-img.png";
+import position from "../../assets/images/position-img.png";
+import capacity from "../../assets/images/capacity-img.png";
+import bookmarks from "../../assets/images/bookmarks.svg";
+import bookmarkadd from "../../assets/images/bookmarkadd.svg";
 import workingChart from "../../assets/images/working-hours.png";
 import upArrow from "../../assets/images/up-arrow.svg";
 import moreView from "../../assets/images/more_vert.svg";
 import searchIcon from "../../assets/images/search_icon.svg";
-
 import taskNav from "../../assets/images/dashboard-task-nav.svg";
 import taskGroup from "../../assets/images/task-groups.svg";
 import taskCar from "../../assets/images/task-car.svg";
@@ -45,9 +44,7 @@ import settingIcon from "../../assets/images/settings.svg";
 
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
-
 import Header from "../../Components/Header";
-
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -61,48 +58,49 @@ import ImportCSV from "../../assets/images/Import-CSV.svg";
 import { PowerBIEmbed } from "powerbi-client-react";
 import { models } from "powerbi-client";
 import axios from "axios";
-import "../../Css/Dashboard.css"
+import "../../Css/Dashboard.css";
 import { colors } from "@material-ui/core";
+import { getPowerAPIToken } from "../../Redux/Action/userAction.js";
+import { useDispatch, useSelector } from "react-redux";
+
+const ReportId = "1b0c79ae-35f2-474a-81bb-150bd23b4971";
 
 function Dashboard(props) {
+  const dispatch = useDispatch();
   const { show, handleClose, handleShow } = props;
-  const [showDeleteModal, deleteModaSetShow] = useState(false);
+  const { PowerBIToken } = useSelector((state) => state.userReducer);
 
+  const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [viewVehicleShow, setViewShow] = useState(false);
+  const [showText, setShowText] = useState(false);
+  const [EmbedUrl, setEmbedUrl] = useState("");
 
   const viewVehicleHandleClose = () => setViewShow(false);
   const viewVehicleHandleShow = () => setViewShow(true);
-
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
-
-  const [showText, setShowText] = useState(false);
   const schedule = () => setShowText(!false);
 
-  // const getPowerBIToken = () => {
-  //   axios
-  //     .post(
-  //       "https://login.windows.net/common/oauth2/token",
-  //       `grant_type=password
-  //         &username=powerbi@ProjAIX.onmicrosoft.com
-  //         &password=Yaw61740
-  //         &client_id=cf5d7e7b-6677-45a5-8b59-0834497fb3df
-  //         &client_secret=WdH8Q~SnGdxyAQL1WLTuFBTZAuRIdLXCk_NfWa~r
-  //         &resource=https://analysis.windows.net/powerbi/api`,
-  //       {
-  //         headers: {
-  //           "Content-Type": "text/plain",
-  //         },
-  //       }
-  //     )
-  //     .then((response) => {
-  //       console.log("check toke response ==> ", response);
-  //     });
-  // };
+  const getEmbedUrl = (token) => {
+    axios
+      .get(`https://api.powerbi.com/v1.0/myorg/reports/${ReportId}/`, {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      .then((response) => {
+        setEmbedUrl(response.data.embedUrl);
+      });
+  };
 
-  // useEffect(() => {
-  //   getPowerBIToken();
-  // }, []);
+  useEffect(() => {
+    dispatch(getPowerAPIToken());
+  }, []);
+
+  useEffect(() => {
+    getEmbedUrl(PowerBIToken?.data?.access_token);
+  }, [PowerBIToken]);
 
   return (
     <>
@@ -135,7 +133,10 @@ function Dashboard(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Type <span className="require-star" pl>*</span>{" "}
+                            Type{" "}
+                            <span className="require-star" pl>
+                              *
+                            </span>{" "}
                           </Form.Label>
                           <Form.Select>
                             <option>Default select</option>
@@ -148,7 +149,10 @@ function Dashboard(props) {
                             License Plate{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="4545-4564-5646" />
+                          <Form.Control
+                            type="name"
+                            placeholder="4545-4564-5646"
+                          />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -576,11 +580,9 @@ function Dashboard(props) {
             </Col>
           </Row>
 
-          <div className="dashboard-header">
+          {/* <div className="dashboard-header">
             <div className="overview-box">
-              <div className="overview-box-title">
-                {/* <h3>Overview</h3> */}
-              </div>
+              <div className="overview-box-title"></div>
               <div className="left-dropdown">
                 <Dropdown>
                   <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -619,21 +621,24 @@ function Dashboard(props) {
                   <Dropdown.Toggle variant="" id="dropdown-basic">
                     <img src={bookmarks} alt="" />
                   </Dropdown.Toggle>
-                  <Dropdown.Menu >
-
-                    <Dropdown.Item href="#/action-1"><h3>Favorite Dashboard</h3></Dropdown.Item>
+                  <Dropdown.Menu>
+                    <Dropdown.Item href="#/action-1">
+                      <h3>Favorite Dashboard</h3>
+                    </Dropdown.Item>
                     <Dropdown.Item href="#/action-3">
                       <img src={bookmarkadd} alt="" className="me-2" />
                       <input placeholder="My Dashboard"></input>
                       <div className="d-flex align-items-center">
-                        <input type="radio" value="view" name="view" /><span className="pe-3">Make Default View</span>
-                        <Button variant="primary" className="favorite-btn">Save</Button>{' '}
+                        <input type="radio" value="view" name="view" />
+                        <span className="pe-3">Make Default View</span>
+                        <Button variant="primary" className="favorite-btn">
+                          Save
+                        </Button>{" "}
                       </div>
                     </Dropdown.Item>
                     <div className="my-dropdown sub-dropdown d-flex align-items-center">
                       <img src={insert} alt="" className="me-3" />
-                      {/* Show Favorite Dashboards */}
-                      {['.'].map((direction) => (
+                      {["."].map((direction) => (
                         <SplitButton
                           key={direction}
                           id={`dropdown-button-drop-${direction}`}
@@ -643,11 +648,10 @@ function Dashboard(props) {
                         >
                           <Dropdown.Item className="under">
                             <Dropdown.Item eventKey="1">
-                              Clear Default</Dropdown.Item>
-                            <Dropdown.Item eventKey="2">
-                              Rename</Dropdown.Item>
-                            <Dropdown.Item eventKey="3">
-                              Delete</Dropdown.Item>
+                              Clear Default
+                            </Dropdown.Item>
+                            <Dropdown.Item eventKey="2">Rename</Dropdown.Item>
+                            <Dropdown.Item eventKey="3">Delete</Dropdown.Item>
                           </Dropdown.Item>
                         </SplitButton>
                       ))}
@@ -659,13 +663,9 @@ function Dashboard(props) {
                       <span></span>
                     </Dropdown.Item>
 
-
-
-
                     <div className="sub-dropdown d-flex align-item-center">
                       <img src={bookmarks} alt="" className="me-3" />
-                      {/* Show Favorite Dashboards */}
-                      {['.'].map((direction) => (
+                      {["."].map((direction) => (
                         <SplitButton
                           key={direction}
                           id={`dropdown-button-drop-${direction}`}
@@ -676,13 +676,16 @@ function Dashboard(props) {
                           <Dropdown.Item className="under">
                             <Dropdown.Item eventKey="1">
                               <img src={bookmarks} alt="" className="me-3" />
-                              Dashboard 1</Dropdown.Item>
+                              Dashboard 1
+                            </Dropdown.Item>
                             <Dropdown.Item eventKey="2">
                               <img src={bookmarks} alt="" className="me-3" />
-                              Dashboard 2</Dropdown.Item>
+                              Dashboard 2
+                            </Dropdown.Item>
                             <Dropdown.Item eventKey="3">
                               <img src={bookmarks} alt="" className="me-3" />
-                              Dashboard 3</Dropdown.Item>
+                              Dashboard 3
+                            </Dropdown.Item>
                           </Dropdown.Item>
                         </SplitButton>
                       ))}
@@ -691,7 +694,7 @@ function Dashboard(props) {
                 </Dropdown>
               </div>
             </div>
-          </div>
+          </div> */}
           {/* 
           <div className="right-sidebar">
             <div className="sidebar-top">
@@ -744,7 +747,7 @@ function Dashboard(props) {
               </div>
             </div>
               </div> */}
-          <Row className="mt-3">
+          {/* <Row className="mt-3">
             <Col lg={12}>
               <div className="map-filter-box">
                 <div className="map-box">
@@ -1000,17 +1003,16 @@ function Dashboard(props) {
                 </div>
               </div>
             </Col>
-          </Row>
-          {/* <div className="PowerBiContainer">
+          </Row> */}
+          <div className="PowerBiContainer">
             <PowerBIEmbed
               className="PowerBiContainer"
               embedConfig={{
                 type: "report", // Supported types: report, dashboard, tile, visual and qna
                 id: "c833e41e-633d-4050-8bc6-f9209178548f",
-                embedUrl:
-                  "https://app.powerbi.com/reportEmbed?reportId=bf32a6c6-e386-4548-ba89-895170a4644f&config=eyJjbHVzdGVyVXJsIjoiaHR0cHM6Ly9XQUJJLVVTLUNFTlRSQUwtQi1QUklNQVJZLXJlZGlyZWN0LmFuYWx5c2lzLndpbmRvd3MubmV0IiwiZW1iZWRGZWF0dXJlcyI6eyJtb2Rlcm5FbWJlZCI6dHJ1ZSwidXNhZ2VNZXRyaWNzVk5leHQiOnRydWUsInNraXBRdWVyeURhdGFTYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFQYWFTRW1iZWQiOnRydWUsInNraXBRdWVyeURhdGFFeHBvcnRUbyI6dHJ1ZX19",
-                accessToken:
-                  "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSIsImtpZCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSJ9.eyJhdWQiOiJodHRwczovL2FuYWx5c2lzLndpbmRvd3MubmV0L3Bvd2VyYmkvYXBpIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkLyIsImlhdCI6MTY2NDU0NzExNywibmJmIjoxNjY0NTQ3MTE3LCJleHAiOjE2NjQ1NTE3NzIsImFjY3QiOjAsImFjciI6IjEiLCJhaW8iOiJBVFFBeS84VEFBQUFCZlRYM2ZDenpaMGZkcFFzK0NMaXpPWDVqVlEwUFRBaXhybUg1c2QxR3dUbVFzNEgvRE1VbU53SnpZclFrclRZIiwiYW1yIjpbInB3ZCJdLCJhcHBpZCI6ImNmNWQ3ZTdiLTY2NzctNDVhNS04YjU5LTA4MzQ0OTdmYjNkZiIsImFwcGlkYWNyIjoiMSIsImdpdmVuX25hbWUiOiJQb3dlckJJIiwiaXBhZGRyIjoiMTYzLjUzLjE3Ny42MyIsIm5hbWUiOiJQb3dlckJJIiwib2lkIjoiOTUzYTY4M2UtZDJjZC00Y2Q2LWIzNzgtNGNkMzZlZmRmMTEzIiwicHVpZCI6IjEwMDMyMDAyMjVDODZGQ0IiLCJyaCI6IjAuQVZrQWh5Zm9UUkVVNGtHRTVWdUFmSVNablFrQUFBQUFBQUFBd0FBQUFBQUFBQUNkQU84LiIsInNjcCI6IkFwcC5SZWFkLkFsbCBDYXBhY2l0eS5SZWFkLkFsbCBDYXBhY2l0eS5SZWFkV3JpdGUuQWxsIENvbnRlbnQuQ3JlYXRlIERhc2hib2FyZC5SZWFkLkFsbCBEYXNoYm9hcmQuUmVhZFdyaXRlLkFsbCBEYXRhZmxvdy5SZWFkLkFsbCBEYXRhZmxvdy5SZWFkV3JpdGUuQWxsIERhdGFzZXQuUmVhZC5BbGwgRGF0YXNldC5SZWFkV3JpdGUuQWxsIEdhdGV3YXkuUmVhZC5BbGwgR2F0ZXdheS5SZWFkV3JpdGUuQWxsIFBpcGVsaW5lLkRlcGxveSBQaXBlbGluZS5SZWFkLkFsbCBQaXBlbGluZS5SZWFkV3JpdGUuQWxsIFJlcG9ydC5SZWFkLkFsbCBSZXBvcnQuUmVhZFdyaXRlLkFsbCBTdG9yYWdlQWNjb3VudC5SZWFkLkFsbCBTdG9yYWdlQWNjb3VudC5SZWFkV3JpdGUuQWxsIFRlbmFudC5SZWFkLkFsbCBUZW5hbnQuUmVhZFdyaXRlLkFsbCBVc2VyU3RhdGUuUmVhZFdyaXRlLkFsbCBXb3Jrc3BhY2UuUmVhZC5BbGwgV29ya3NwYWNlLlJlYWRXcml0ZS5BbGwiLCJzdWIiOiJRN1p5R3NYTi1hdGFmUXVhMTVocTBqemNXZ250RFNXY05BUkRfYmFQRDQ4IiwidGlkIjoiNGRlODI3ODctMTQxMS00MWUyLTg0ZTUtNWI4MDdjODQ5OTlkIiwidW5pcXVlX25hbWUiOiJwb3dlcmJpQFByb2pBSVgub25taWNyb3NvZnQuY29tIiwidXBuIjoicG93ZXJiaUBQcm9qQUlYLm9ubWljcm9zb2Z0LmNvbSIsInV0aSI6ImxpWDRaSXFVNzBHUUJ1cXI4TVdXQUEiLCJ2ZXIiOiIxLjAiLCJ3aWRzIjpbImE5ZWE4OTk2LTEyMmYtNGM3NC05NTIwLThlZGNkMTkyODI2YyIsImYyOGExZjUwLWY2ZTctNDU3MS04MThiLTZhMTJmMmFmNmI2YyIsIjYyZTkwMzk0LTY5ZjUtNDIzNy05MTkwLTAxMjE3NzE0NWUxMCIsIjExNjQ4NTk3LTkyNmMtNGNmMy05YzM2LWJjZWJiMGJhOGRjYyIsImI3OWZiZjRkLTNlZjktNDY4OS04MTQzLTc2YjE5NGU4NTUwOSJdfQ.GL2D4ethGqP9A6huC14KRRUEMLevWUoPOtyn7oICWLWznTokto4tivY5priPzfAoVUi4Oi_r5gMwvW9hYwUr__siYpiOg_fqFZGu7QlybapxiHZ8muiZhqylXxQDtnTF92CbhFsjgKp1JL0Jz7vfyOE6SQ51KSlOa58rPPuwPihoZBfMwRtZWjnqqGu--4vOmBX_9UIB-hXbb7haiPY6LTVbSP_GDxO3UofQVWDaot9AqbNdEW_z5Y-tFB1T6M9NwiSYKakZWo5l1GNsoqEBNGWAtwTpEK3nTD28ZeeOt7PLe6wvz1ShEWFPL5PrAOQ3P6B_EO3WdckYQONmT9nRYQ",
+                // id: "4de82787-1411-41e2-84e5-5b807c84999d",
+                embedUrl: EmbedUrl,
+                accessToken: PowerBIToken?.data?.access_token,
                 tokenType: models.TokenType.Aad,
                 settings: {
                   panes: {
@@ -1048,7 +1050,7 @@ function Dashboard(props) {
                 window.report = embeddedReport;
               }}
             />
-          </div> */}
+          </div>
           {/* dashboard-search */}
           <div className="dashboard-header my-3 d-none">
             <div className="overview-box">

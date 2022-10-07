@@ -16,6 +16,7 @@ import {
   GET_DELETE_CUSTOMER_TYPE_RESPONSE,
   GET_SINGLE_CUSTOMER_TYPE,
   GET_UPDATED_SINGLE_CUSTOMER_TYPE,
+  GET_POWERBI_DATA,
 } from "./types.js";
 
 // Get all customers
@@ -174,6 +175,19 @@ export const getDeletedCustomerTypeResponse = (DeletedCustomerType) => {
   return {
     type: GET_DELETE_CUSTOMER_TYPE_RESPONSE,
     payload: DeletedCustomerType,
+  };
+};
+
+// login action
+export const getPowerAPIToken = () => (dispatch) =>
+  axios
+    .get(`/user/PowerBIToken/`)
+    .then((response) => dispatch(getPowerAPITokenResponse(response)));
+
+export const getPowerAPITokenResponse = (PowerBIData) => {
+  return {
+    type: GET_POWERBI_DATA,
+    payload: PowerBIData,
   };
 };
 
