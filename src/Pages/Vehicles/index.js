@@ -75,6 +75,8 @@ function Vehicles(props) {
   const handleAddVehicle = () => {
     handleShow();
     dispatch(getAllCities());
+    dispatch(getLocationTypesList());
+    dispatch(getLocationDetail());
   };
 
   useEffect(() => {
@@ -246,17 +248,28 @@ function Vehicles(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Assign to Customer</Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder="Select Customer"
-                          />
+                          <Form.Select>
+                            <option>Select Customer</option>
+                            {allCity?.results?.map((cityData) => {
+                              return (
+                                <>
+                                  <option value={cityData.id}>
+                                    {cityData.name}
+                                  </option>
+                                </>
+                              );
+                            })}
+                          </Form.Select>
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Status</Form.Label>
                           <Form.Select>
-                            <option>Default select</option>
+                            <option value="">Select status</option>
+                            <option value="Online">Online</option>
+                            <option value="Offline">Offline</option>
+                            <option value="Working">Working</option>
                           </Form.Select>
                         </Form.Group>
                       </Col>
@@ -277,7 +290,18 @@ function Vehicles(props) {
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location Type</Form.Label>
                               <Form.Select>
-                                <option>Default select</option>
+                                <option value="">Select Location Type</option>
+                                {allLocationType?.results?.map(
+                                  (locationData) => {
+                                    return (
+                                      <>
+                                        <option value={locationData.id}>
+                                          {locationData.name}
+                                        </option>
+                                      </>
+                                    );
+                                  }
+                                )}
                               </Form.Select>
                             </Form.Group>
                           </Col>
@@ -285,7 +309,16 @@ function Vehicles(props) {
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location</Form.Label>
                               <Form.Select>
-                                <option>Default select</option>
+                                <option value="">Select location</option>
+                                {allLocation?.results?.map((locationData) => {
+                                  return (
+                                    <>
+                                      <option value={locationData.id}>
+                                        {locationData.name}
+                                      </option>
+                                    </>
+                                  );
+                                })}
                               </Form.Select>
                             </Form.Group>
                           </Col>
@@ -293,7 +326,7 @@ function Vehicles(props) {
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Zone</Form.Label>
                               <Form.Select>
-                                <option>Default select</option>
+                                <option value="">Select zone</option>
                               </Form.Select>
                             </Form.Group>
                           </Col>
