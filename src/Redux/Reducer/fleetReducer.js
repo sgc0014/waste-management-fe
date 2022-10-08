@@ -1,7 +1,8 @@
-import { GET_ALL_VEHICLES } from "../Action/types.js";
+import { GET_ALL_VEHICLES, GET_ALL_VEHICLE_TYPES } from "../Action/types.js";
 
 const initialState = {
   allVehicle: {},
+  allVehicleType: {},
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -10,6 +11,12 @@ const fleetReducer = (state = initialState, action) => {
       return {
         ...state,
         allVehicle: action.payload,
+      };
+      break;
+    case GET_ALL_VEHICLE_TYPES:
+      return {
+        ...state,
+        allVehicleType: action.payload,
       };
       break;
     default:

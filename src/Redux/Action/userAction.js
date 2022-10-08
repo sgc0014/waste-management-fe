@@ -29,10 +29,10 @@ export const getAllCustomersResponse = (allCustomers) => {
   return { type: GET_ALL_CUSTOMERS, payload: allCustomers };
 };
 
-// Get all customers
+// Get all customer Users
 export const getAllCustomerUsers = () => (dispatch) =>
   axios
-    .get("/user/listCustomers/")
+    .get("/user/listCustomerUsers/")
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
 
 export const getAllCustomerUsersResponse = (allCustomerUsers) => {

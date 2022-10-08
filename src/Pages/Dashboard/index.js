@@ -81,30 +81,9 @@ function Dashboard(props) {
   const deleteModalhandleShow = () => deleteModaSetShow(true);
   const schedule = () => setShowText(!false);
 
-  const getEmbedUrl = (token) => {
-    axios
-      .get(`https://api.powerbi.com/v1.0/myorg/reports/${ReportId}/`, {
-        headers: {
-          Accept: "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-      })
-      .then((response) => {
-        console.log("embed url ==> ", response.data);
-        // setEmbedUrl(response.data.embedUrl);
-        setEmbedUrl(
-          "https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&autoAuth=true&ctid=4de82787-1411-41e2-84e5-5b807c84999d"
-        );
-      });
-  };
-
   useEffect(() => {
     dispatch(getPowerAPIToken());
   }, []);
-
-  useEffect(() => {
-    getEmbedUrl(PowerBIToken?.data?.access_token);
-  }, [PowerBIToken]);
 
   return (
     <>
