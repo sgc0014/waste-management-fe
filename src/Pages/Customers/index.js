@@ -36,6 +36,7 @@ import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
 import { ToastContainer, toast } from "react-toastify";
+import { Multiselect } from "multiselect-react-dropdown";
 
 let PageSize = 10;
 function Customers(props) {
@@ -77,6 +78,7 @@ function Customers(props) {
   const [EditId, setEditId] = useState("");
   const [showCustomerType, setshowCustomerType] = useState(false);
   const [CustomerTypeFrom, setCustomerTypeFrom] = useState("");
+  const [CitiesOptions, setCitiesOptions] = useState([]);
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
@@ -259,6 +261,10 @@ function Customers(props) {
     if (requiredCheck) {
       return false;
     }
+    // let tempCities = [];
+    let tempZones = [];
+    // CustCity && CustCity?.map((data) => tempCities.push(data.id));
+    CustZone && CustZone?.map((data) => tempZones.push(data.id));
     const customerData = {
       email: CustEmail,
       name: CustUserName,
@@ -267,7 +273,7 @@ function Customers(props) {
       address: CustAddress,
       mobile: CustMobile,
       customer_type: CustType,
-      zones: CustZone != "" ? [CustZone] : [],
+      zones: tempZones,
     };
     dispatch(AddCustomer(customerData));
   };
@@ -325,6 +331,10 @@ function Customers(props) {
     if (requiredCheck) {
       return false;
     }
+    // let tempCities = [];
+    let tempZones = [];
+    // CustCity && CustCity?.map((data) => tempCities.push(data.id));
+    CustZone && CustZone?.map((data) => tempZones.push(data.id));
     const customerData = {
       email: CustEmail,
       name: CustUserName,
@@ -333,7 +343,7 @@ function Customers(props) {
       address: CustAddress,
       mobile: CustMobile,
       customer_type: CustType,
-      zones: CustZone != "" ? [CustZone] : [],
+      zones: tempZones,
     };
     dispatch(updateSelectedCustomer(EditId, customerData));
   };
@@ -451,6 +461,14 @@ function Customers(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>City </Form.Label>
+                          {/* <Multiselect
+                            options={allCity?.results}
+                            displayValue="name"
+                            selectedValues={CustCity}
+                            onSelect={(data) => setCustCity(data)}
+                            onRemove={(data) => setCustCity(data)}
+                            disabled={ActionType == "view"}
+                          /> */}
                           <Form.Select
                             onChange={(e) => setCustCity(e.target.value)}
                             value={CustCity}
@@ -472,22 +490,14 @@ function Customers(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Zone </Form.Label>
-                          <Form.Select
-                            onChange={(e) => setCustZone(e.target.value)}
-                            value={CustZone}
+                          <Multiselect
+                            options={allZone?.results}
+                            displayValue="name"
+                            selectedValues={CustZone}
+                            onSelect={(data) => setCustZone(data)}
+                            onRemove={(data) => setCustZone(data)}
                             disabled={ActionType == "view"}
-                          >
-                            <option value="">Select Zone</option>
-                            {allZone?.results?.map((zoneData) => {
-                              return (
-                                <>
-                                  <option value={zoneData.id}>
-                                    {zoneData.name}
-                                  </option>
-                                </>
-                              );
-                            })}
-                          </Form.Select>
+                          />
                         </Form.Group>
                       </Col>
                       <p className="model-fields-title">Contact information</p>

@@ -27,7 +27,10 @@ import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import ImportCSV from "../../assets/images/Import-CSV.svg";
-import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import {
+  getAllVehicles,
+  getAllVehicleTypes,
+} from "../../Redux/Action/fleetAction.js";
 import CustomPagination from "../../CustomPagination";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
 import {
@@ -46,7 +49,9 @@ function Vehicles(props) {
     (state) => state.locationReducer
   );
   const { allCity } = useSelector((state) => state.cityReducer);
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { allVehicle, allVehicleType } = useSelector(
+    (state) => state.fleetReducer
+  );
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [viewVehicleShow, setViewShow] = useState(false);
   const [showText, setShowText] = useState(false);
@@ -77,6 +82,7 @@ function Vehicles(props) {
     dispatch(getAllCities());
     dispatch(getLocationTypesList());
     dispatch(getLocationDetail());
+    dispatch(getAllVehicleTypes());
   };
 
   useEffect(() => {
@@ -192,7 +198,17 @@ function Vehicles(props) {
                             Type <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Select>
-                            <option>Default select</option>
+                            <option>Select Type</option>
+                            {allVehicleType.length > 0 &&
+                              allVehicleType?.map((cityData) => {
+                                return (
+                                  <>
+                                    <option value={cityData.id}>
+                                      {cityData.name}
+                                    </option>
+                                  </>
+                                );
+                              })}
                           </Form.Select>
                         </Form.Group>
                       </Col>

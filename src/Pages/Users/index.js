@@ -22,13 +22,20 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import addInviteUser from "../../assets/images/add-Invite-User.svg";
 import { HiFilter } from "react-icons/hi";
 import Header from "../../Components/Header";
+import { useDispatch, useSelector } from "react-redux";
 import "../../Css/UserList.css";
 import { DataTable } from "../../Components";
+import {
+  getAllCustomerUsers,
+  setInitialVal,
+} from "../../Redux/Action/userAction.js";
 
 let PageSize = 10;
 
 const Users = (props) => {
   const { show, handleClose, handleShow } = props;
+  const dispatch = useDispatch();
+  const { allCustomerUsers } = useSelector((state) => state.userReducer);
   const [InviteUserShow, setShow] = useState(false);
   const [addUserShow, setAddShow] = useState(false);
   const [userView, userSetShow] = useState(false);
@@ -50,6 +57,12 @@ const Users = (props) => {
   const addUserHandleShow = () => setAddShow(true);
   const userViewHandleClose = () => userSetShow(false);
   const userViewHandleShow = () => userSetShow(true);
+
+  useEffect(() => {
+    dispatch(getAllCustomerUsers());
+  }, []);
+
+  console.log("customer users list ===> ", allCustomerUsers);
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -120,8 +133,8 @@ const Users = (props) => {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allUsers?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allUsers?.results]);
+    return allCustomerUsers?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, allCustomerUsers?.results]);
 
   return (
     <div className="dashboard-view">
@@ -461,7 +474,7 @@ const Users = (props) => {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                              First Name{" "}
+                                First Name{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <Form.Control
@@ -474,7 +487,7 @@ const Users = (props) => {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
-                              Last Name {" "}
+                                Last Name{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <Form.Control
@@ -484,7 +497,7 @@ const Users = (props) => {
                               />
                             </Form.Group>
                           </Col>
-                     
+
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
@@ -700,7 +713,7 @@ const Users = (props) => {
                     </tr>
                   </thead>
                   <tbody>
-                    {currentTableData.map((data) => (
+                    {currentTableData?.map((data) => (
                       <tr>
                         <td>
                           <Form.Check
@@ -720,8 +733,9 @@ const Users = (props) => {
                         <td>{data.lastlogin}</td>
                         <td>{data.joinedDate}</td>
                         <td>
-                        <Nav.Link href="/contracts"> 
-                        {/* <MdOutlineWork /> */} </Nav.Link>
+                          <Nav.Link href="/contracts">
+                            {/* <MdOutlineWork /> */}{" "}
+                          </Nav.Link>
                           <Dropdown className="action-dropdown">
                             <Dropdown.Toggle variant="" id="dropdown-basic">
                               Action
