@@ -90,7 +90,11 @@ function Dashboard(props) {
         },
       })
       .then((response) => {
-        setEmbedUrl(response.data.embedUrl);
+        console.log("embed url ==> ", response.data);
+        // setEmbedUrl(response.data.embedUrl);
+        setEmbedUrl(
+          "https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&autoAuth=true&ctid=4de82787-1411-41e2-84e5-5b807c84999d"
+        );
       });
   };
 
@@ -1005,13 +1009,22 @@ function Dashboard(props) {
             </Col>
           </Row> */}
           <div className="PowerBiContainer">
-            <PowerBIEmbed
+            <iframe
+              title="waste-management"
+              width="1140"
+              height="600"
+              src="https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&autoAuth=true&pageName=ReportSection23e78651ef2b2f1a9db5&navContentPaneEnabled=false&ctid=4de82787-1411-41e2-84e5-5b807c84999d"
+              frameborder="0"
+              allowFullScreen="true"
+            ></iframe>
+            {/* <PowerBIEmbed
               className="PowerBiContainer"
               embedConfig={{
                 type: "report", // Supported types: report, dashboard, tile, visual and qna
                 id: "c833e41e-633d-4050-8bc6-f9209178548f",
                 // id: "4de82787-1411-41e2-84e5-5b807c84999d",
-                embedUrl: EmbedUrl,
+                embedUrl:
+                  "https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&autoAuth=true&ctid=4de82787-1411-41e2-84e5-5b807c84999d",
                 accessToken: PowerBIToken?.data?.access_token,
                 tokenType: models.TokenType.Aad,
                 settings: {
@@ -1049,7 +1062,7 @@ function Dashboard(props) {
               getEmbeddedComponent={(embeddedReport) => {
                 window.report = embeddedReport;
               }}
-            />
+            /> */}
           </div>
           {/* dashboard-search */}
           <div className="dashboard-header my-3 d-none">
