@@ -96,7 +96,7 @@ const AddGroup = (props) => {
     <>
       <Modal className="new-wastemgmt-model" show={show} onHide={handleClose}>
         <Modal.Header closeButton>
-          <Modal.Title>Add New Location Type Group</Modal.Title>
+          <Modal.Title>Add New Location  Group</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>

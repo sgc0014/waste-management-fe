@@ -393,7 +393,7 @@ function LocationTypes(props) {
                             }
                             value={locationTypeAttribute}
                           >
-                            <option>Select Attribute </option>
+                            <option>select attribute </option>
                             <option value="STARTING POINT">
                               STARTING POINT
                             </option>
