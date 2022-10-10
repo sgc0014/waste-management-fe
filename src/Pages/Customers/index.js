@@ -31,7 +31,7 @@ import {
   getSingleCustomer,
   updateSelectedCustomer,
 } from "../../Redux/Action/userAction.js";
-import { getZoneList } from "../../Redux/Action/zoneAction.js";
+import { getZoneList, getZoneGroupList } from "../../Redux/Action/zoneAction.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
@@ -42,8 +42,9 @@ let PageSize = 10;
 function Customers(props) {
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { allZone, allZoneGroups } = useSelector((state) => state.zoneReducer);
   const {
+    allCustomer,
     allCustomerUsers,
     successDeleteCustomer,
     successDeleteSelectedCustomer,
@@ -67,13 +68,14 @@ function Customers(props) {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [CustType, setCustType] = useState("");
   const [CustName, setCustName] = useState("");
-  const [CustCity, setCustCity] = useState("");
+  const [CustCity, setCustCity] = useState([]);
   const [CustAddress, setCustAddress] = useState("");
   const [CustMobile, setCustMobile] = useState("");
   const [CustEmail, setCustEmail] = useState("");
   const [CustUserName, setCustUserName] = useState("");
   const [ButtonType, setButtonType] = useState("");
   const [CustZone, setCustZone] = useState([]);
+  const [CustZoneGroup, setCustZoneGroup] = useState([]);
   const [ActionType, setActionType] = useState("");
   const [EditId, setEditId] = useState("");
   const [showCustomerType, setshowCustomerType] = useState(false);
@@ -98,6 +100,7 @@ function Customers(props) {
     handleShow();
     dispatch(getAllCustomerTypes());
     dispatch(getZoneList());
+    dispatch(getZoneGroupList());
     dispatch(getAllCities());
     dispatch(getSingleCustomer(id));
   };
@@ -106,16 +109,51 @@ function Customers(props) {
     if (SingleCustomer?.id) {
       setCustType(SingleCustomer?.customer_type?.id);
       setCustName(SingleCustomer.customer_name);
-      if (SingleCustomer?.city != null) {
-        setCustCity(SingleCustomer?.city?.id);
-      } else {
-        setCustCity("");
-      }
-      if (SingleCustomer?.zones.length > 0) {
-        setCustZone(SingleCustomer?.zones[0]?.id);
-      } else {
-        setCustZone("");
-      }
+      let tempCities = [];
+      let tempZones = [];
+      let tempZoneGroups = [];
+      if(SingleCustomer?.city?.length > 0){
+        SingleCustomer?.city &&
+          SingleCustomer?.city.map((custdata) => {
+            allCity?.results?.map((data) => {
+              if (data.id == custdata.id) {
+                tempCities.push({
+                  id: data.id,
+                  name: data.name,
+                });
+              }
+            });
+          });
+        }    
+          setCustCity(tempCities);
+      if(SingleCustomer?.zones?.length > 0){    
+        SingleCustomer?.zones &&
+          SingleCustomer?.zones.map((custdata) => {
+            allZone?.results?.map((data) => {
+              if (data.id == custdata.id) {
+                tempZones.push({
+                  id: data.id,
+                  name: data.name,
+                });
+              }
+            });
+          });
+        }    
+          setCustZone(tempZones);  
+      if(SingleCustomer?.zone_group?.length > 0){    
+        SingleCustomer?.zone_group &&
+          SingleCustomer?.zone_group.map((custdata) => {
+            allZoneGroups?.results?.map((data) => {
+              if (data.id == custdata.id) {
+                tempZoneGroups.push({
+                  id: data.id,
+                  name: data.name,
+                });
+              }
+            });
+          });
+        }    
+      setCustZoneGroup(tempZoneGroups);      
       setCustAddress(SingleCustomer.address);
       setCustMobile(SingleCustomer.mobile);
       setCustEmail(SingleCustomer.email);
@@ -135,8 +173,8 @@ function Customers(props) {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allCustomerUsers?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allCustomerUsers?.results]);
+    return allCustomer?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, allCustomer?.results]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -199,15 +237,17 @@ function Customers(props) {
     handleShow();
     dispatch(getAllCustomerTypes());
     dispatch(getZoneList());
+    dispatch(getZoneGroupList());
     dispatch(getAllCities());
     setCustEmail("");
     setCustUserName("");
     setCustName("");
-    setCustCity("");
+    setCustCity([]);
     setCustAddress("");
     setCustMobile("");
     setCustType("");
-    setCustZone("");
+    setCustZone([]);
+    setCustZoneGroup([]);
   };
 
   useEffect(() => {
@@ -261,19 +301,22 @@ function Customers(props) {
     if (requiredCheck) {
       return false;
     }
-    // let tempCities = [];
+    let tempCities = [];
     let tempZones = [];
-    // CustCity && CustCity?.map((data) => tempCities.push(data.id));
+    let tempZoneGroups = [];
+    CustCity && CustCity?.map((data) => tempCities.push(data.id));
     CustZone && CustZone?.map((data) => tempZones.push(data.id));
+    CustZoneGroup && CustZoneGroup?.map((data) => tempZoneGroups.push(data.id));
     const customerData = {
       email: CustEmail,
       name: CustUserName,
       customer_name: CustName,
-      city: CustCity,
+      city: tempCities,
       address: CustAddress,
       mobile: CustMobile,
       customer_type: CustType,
       zones: tempZones,
+      zone_group: tempZoneGroups
     };
     dispatch(AddCustomer(customerData));
   };
@@ -290,11 +333,12 @@ function Customers(props) {
         setCustEmail("");
         setCustUserName("");
         setCustName("");
-        setCustCity("");
+        setCustCity([]);
         setCustAddress("");
         setCustMobile("");
         setCustType("");
-        setCustZone("");
+        setCustZone([]);
+        setCustZoneGroup([]);
       }
     } else if (successAddCustomer?.status === 409) {
       console.log("error msg ==> ", successAddCustomer.data);
@@ -331,19 +375,22 @@ function Customers(props) {
     if (requiredCheck) {
       return false;
     }
-    // let tempCities = [];
+    let tempCities = [];
     let tempZones = [];
-    // CustCity && CustCity?.map((data) => tempCities.push(data.id));
+    let tempZoneGroups = [];
+    CustCity && CustCity?.map((data) => tempCities.push(data.id));
     CustZone && CustZone?.map((data) => tempZones.push(data.id));
+    CustZoneGroup && CustZoneGroup?.map((data) => tempZoneGroups.push(data.id));
     const customerData = {
       email: CustEmail,
       name: CustUserName,
       customer_name: CustName,
-      city: CustCity,
+      city: tempCities,
       address: CustAddress,
       mobile: CustMobile,
       customer_type: CustType,
       zones: tempZones,
+      zone_group: tempZoneGroups
     };
     dispatch(updateSelectedCustomer(EditId, customerData));
   };
@@ -461,15 +508,16 @@ function Customers(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>City </Form.Label>
-                          {/* <Multiselect
+                          <Multiselect
                             options={allCity?.results}
                             displayValue="name"
                             selectedValues={CustCity}
                             onSelect={(data) => setCustCity(data)}
                             onRemove={(data) => setCustCity(data)}
-                            disabled={ActionType == "view"}
-                          /> */}
-                          <Form.Select
+                            // disablePreSelectedValues={ActionType == "view"}
+                            disable={ActionType == "view"}
+                          />
+                          {/* <Form.Select
                             onChange={(e) => setCustCity(e.target.value)}
                             value={CustCity}
                             disabled={ActionType == "view"}
@@ -484,7 +532,7 @@ function Customers(props) {
                                 </>
                               );
                             })}
-                          </Form.Select>
+                          </Form.Select> */}
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -496,7 +544,22 @@ function Customers(props) {
                             selectedValues={CustZone}
                             onSelect={(data) => setCustZone(data)}
                             onRemove={(data) => setCustZone(data)}
-                            disabled={ActionType == "view"}
+                            // disablePreSelectedValues={ActionType == "view"}
+                            disable={ActionType == "view"}
+                          />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>Zone Group</Form.Label>
+                          <Multiselect
+                            options={allZoneGroups.results}
+                            displayValue="name"
+                            selectedValues={CustZoneGroup}
+                            onSelect={(data) => setCustZoneGroup(data)}
+                            onRemove={(data) => setCustZoneGroup(data)}
+                            // disablePreSelectedValues={ActionType == "view"}
+                            disable={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -746,6 +809,7 @@ function Customers(props) {
                         <th>Type</th>
                         <th>City</th>
                         <th>ZONE</th>
+                        <th>ZONE GROUP</th>
                         <th>CONTACT INFORMATION</th>
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -769,12 +833,42 @@ function Customers(props) {
                               </td>
                               <td>{data.customer_name}</td>
                               <td>{data?.customer_type?.name}</td>
-                              <td>{data?.city?.name}</td>
+                              <td>
+                                {data.city.length > 0 ? (
+                                  <span class="table-badge">
+                                    {data?.city?.map((singleZone) => (
+                                      <>
+                                        {singleZone.name}
+                                        <br />
+                                      </>
+                                    ))}
+                                  </span>
+                                ) : (
+                                  ""
+                                )}
+                              </td>
                               <td>
                                 {data.zones.length > 0 ? (
                                   <span class="table-badge">
                                     {data?.zones?.map((singleZone) => (
-                                      <>{singleZone.name}</>
+                                      <>
+                                        {singleZone.name}
+                                        <br />
+                                      </>
+                                    ))}
+                                  </span>
+                                ) : (
+                                  ""
+                                )}
+                              </td>
+                              <td>
+                                {data.zone_group.length > 0 ? (
+                                  <span class="table-badge">
+                                    {data?.zone_group?.map((singleZone) => (
+                                      <>
+                                        {singleZone.name}
+                                        <br />
+                                      </>
                                     ))}
                                   </span>
                                 ) : (
@@ -838,7 +932,7 @@ function Customers(props) {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={allCustomerUsers?.results?.length}
+                        totalCount={allCustomer?.results?.length}
                         pageSize={PageSize}
                         onPageChange={(page) => setCurrentPage(page)}
                       />

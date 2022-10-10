@@ -29,6 +29,7 @@ import closeIcon from "../../assets/images/close.svg";
 import serviceIcon from "../../assets/images/service.svg";
 
 
+
 import "../../Css/Contracts.css";
 
 function Contracts(props) {
@@ -472,6 +473,19 @@ function Contracts(props) {
                               </Form.Group>
                               <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
                                 <Form.Label column sm={4}>
+                                  Weight <span className="require-star">*</span>
+                                </Form.Label>
+                                <Col sm={8}>
+                                  <Form.Select aria-label="Default select example">
+                                    <option>Kilograms (Kg)</option>
+                                    <option value="1">One</option>
+                                    <option value="2">Two</option>
+                                    <option value="3">Three</option>
+                                  </Form.Select>
+                                </Col>
+                              </Form.Group>
+                              <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                <Form.Label column sm={4}>
                                   Volume <span className="require-star">*</span>
                                 </Form.Label>
                                 <Col sm={8}>
@@ -583,143 +597,31 @@ function Contracts(props) {
                                 </Col>
                               </Row>
                               <Col lg={12}>
-                              <div className="tab-bottom-btn">
+                                <div className="tab-bottom-btn">
 
-                                <Button className="btn-null btn" variant="">
-                                  Cancel
-                                </Button>
-                                <Button className="btn-fill btn" variant="">
-                                  Continue {">"}
-                                </Button>
-                              </div>
-                            </Col>
+                                  <Button className="btn-null btn" variant="">
+                                    Cancel
+                                  </Button>
+                                  <Button className="btn-fill btn" variant="">
+                                    Continue {">"}
+                                  </Button>
+                                </div>
+                              </Col>
                             </Form>
                           </Col>
-                           
+
                         </Row>
                       </div>
                     </Tab>
                     <Tab
                       eventKey="fleetManagement"
-                      title="Review"
-                    >
-                      <div className="tab-view">
+                      title="Review">
+                      <Row className="justify-content-center">
+                        <Col lg={9}>
+                          <div class="account-info"><h3>Contract Details</h3><p>If you need more info, please check out <a href="#">Help Page</a> </p></div>
+                        </Col>
+                      </Row>
 
-                        <div className="top-bar">
-                          <ul>
-                            <li className="active">
-                              <Nav.Link>Location</Nav.Link>
-                            </li>
-                            <li>
-                              <Nav.Link>Zones</Nav.Link>
-                            </li>
-                            <li>
-                              <Nav.Link>Cites</Nav.Link>
-                            </li>
-                          </ul>
-                        </div>
-                        <div className="tab-table">
-                          <div className="dashboard-table-box">
-                            <div className="table-top">
-                              <div className="table-top-left">
-                                <Form.Group
-                                  className="search-box"
-                                  controlId="formBasicEmail"
-                                >
-                                  <BiSearch />
-                                  <Form.Control
-                                    type="search"
-                                    placeholder="Search"
-                                  />
-                                </Form.Group>
-                              </div>
-                              <div className="table-top-right">
-                                <Button
-                                  variant=""
-                                  className="btn btn-opacity"
-                                >
-                                  <HiFilter /> Filter
-                                </Button>
-                                <Button variant="" className="btn btn-opacity">
-                                  <MdOutlineAdd /> Add Group Type
-                                </Button>
-                                <Button variant="" className="btn btn-opacity">
-                                  <MdOutlineAdd /> Add Type
-                                </Button>
-                                <Button variant="" className="btn btn-fill">
-                                  <MdOutlineAdd /> Add Location 
-                                </Button>
-                              </div>
-                            </div>
-                            <div className="dashboard-table location-table">
-                              <Table>
-                                <thead>
-                                  <tr>
-                                    <th>
-                                      {" "}
-                                      <Form.Check
-                                        className="table-check-box"
-                                        aria-label="option 1"
-                                      />
-                                    </th>
-                                    <th>Name</th>
-                                    <th>Address</th>
-                                    <th>Type</th>
-                                    <th>Description(optional)</th>
-                                    <th>Action</th>
-                                  </tr>
-                                </thead>
-                                <tbody>
-                                  <tr>
-                                    <td>
-                                      <Form.Check
-                                        className="table-check-box"
-                                        aria-label="option 1"
-                                      />
-                                    </td>
-                                    <td>Area A</td>
-                                    <td>
-                                      Address name 45 Israel, Tel Aviv
-                                    </td>
-                                    <td>Depot</td>
-                                    <td>
-                                      A description of the area can go here
-                                      and of the trucks that work there.
-                                    </td>
-                                    <td>
-                                      <Form.Select aria-label="Default select example">
-                                        <option value="1">Action</option>
-                                      </Form.Select>
-                                    </td>
-                                  </tr>
-                                  <tr>
-                                    <td>
-                                      <Form.Check
-                                        className="table-check-box"
-                                        aria-label="option 1"
-                                      />
-                                    </td>
-                                    <td>Area A</td>
-                                    <td>
-                                      Address name 45 Israel, Tel Aviv
-                                    </td>
-                                    <td>Depot</td>
-                                    <td>
-                                      A description of the area can go here
-                                      and of the trucks that work there.
-                                    </td>
-                                    <td>
-                                      <Form.Select aria-label="Default select example">
-                                        <option value="1">Action</option>
-                                      </Form.Select>
-                                    </td>
-                                  </tr>
-                                </tbody>
-                              </Table>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
                     </Tab>
 
                   </Tabs>

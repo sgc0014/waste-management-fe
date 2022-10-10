@@ -310,7 +310,7 @@ function Drivers(props) {
                               </Col>
                               <Col lg={6}>
                                 <Form.Group className="mb-3 zone-type-created" controlId="">
-                                  <Form.Label>Grouped Locations</Form.Label>
+                                  <Form.Label>Grouped Vehicles</Form.Label>
                                   <div className="grouped-locations-box">
 
 

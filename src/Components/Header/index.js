@@ -17,20 +17,48 @@ const Header = () => {
   let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
   let placesType =
     searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
+  let FirstheaderButton = {};
+  let SecondheaderButton = {};
   if (window.location.pathname === "/zones") {
     placesType = "zones";
+    FirstheaderButton = { title: "Zones", url: "/zones" };
+    SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
+  }
+  if (window.location.pathname === "/location") {
+    placesType = "Location";
+    FirstheaderButton = { title: "Location", url: "/location" };
+    SecondheaderButton = { title: "Location Groups", url: "/locationtypegroup" };
   }
   if (window.location.pathname === "/locationtypes") {
     placesType = "Location Type";
+    FirstheaderButton = { title: "Location", url: "/location" };
+    SecondheaderButton = { title: "Location Groups", url: "/locationtypegroup" };
   }
   if (window.location.pathname === "/locationtypegroup") {
     placesType = "Location Group";
+    FirstheaderButton = { title: "Location", url: "/location" };
+    SecondheaderButton = { title: "Location Groups", url: "/locationtypegroup" };
   }
   if (window.location.pathname === "/zonetypes") {
     placesType = "Zone Type";
+    FirstheaderButton = { title: "Zones", url: "/zones" };
+    SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
   }
   if (window.location.pathname === "/zonegroups") {
     placesType = "Zone Group";
+    FirstheaderButton = { title: "Zones", url: "/zones" };
+    SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
+  }
+  if (window.location.pathname === "/customers") {
+    FirstheaderButton = { title: "Customers", url: "/customers" };
+    SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
+  }
+  if (window.location.pathname === "/customertypes") {
+    FirstheaderButton = { title: "Customers", url: "/customers" };
+    SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
+  }
+  if (window.location.pathname === "/cities") {
+    FirstheaderButton = { title: "cities", url: "/cities" };
   }
 
   const handleLogout = () => {
@@ -79,16 +107,16 @@ const Header = () => {
           </div>
           {window.location.pathname != "/dashboard" &&
           window.location.pathname != "/users" &&
-          window.location.pathname != "/roles" ? (
+          window.location.pathname != "/roles" && FirstheaderButton?.title ? (
             <div className="view-zones">
-              <Nav.Link onClick={() => history.push("/location")}>
-                <Button className="btn view-header-btn">View Location</Button>
+              <Nav.Link onClick={() => history.push(FirstheaderButton?.url)}>
+                <Button className="btn view-header-btn">View {FirstheaderButton?.title}</Button>
               </Nav.Link>
-              <Nav.Link onClick={() => history.push("/locationtypegroup")}>
+              {SecondheaderButton?.title ? <Nav.Link onClick={() => history.push(SecondheaderButton?.url)}>
                 <Button className="btn view-header-btn">
-                  View Location Groups
+                  View {SecondheaderButton?.title}
                 </Button>
-              </Nav.Link>
+              </Nav.Link> : ''}
             </div>
           ) : (
             ""
