@@ -7,6 +7,35 @@
   pointer-events: none;
 }
 
+.sidebar-view {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE 10+ */
+}
+
+.sidebar-view::-webkit-scrollbar-track {
+  -webkit-box-shadow: none !important;
+  background-color: transparent;
+}
+
+.sidebar-view::-webkit-scrollbar:hover {
+  opacity: 1;
+  display: block;
+}
+
+.sidebar-view::-webkit-scrollbar {
+
+  width: 3px !important;
+  background-color: transparent;
+  display: none;
+}
+
+.sidebar-view::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
+
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
@@ -20,11 +49,13 @@
 .header-logout .dropdown-toggle::after {
   background-image: none !important;
 }
-.header-logout button{
+
+.header-logout button {
   border: none;
   padding: 0;
 }
-.header-logout .dropdown-menu{
+
+.header-logout .dropdown-menu {
   margin-top: 10px;
 }
 
@@ -206,6 +237,21 @@ a.nav-link.active img {
   width: 325px;
   overflow-y: scroll;
 }
+
+.sidebar-view::-webkit-scrollbar {
+  /* width: 4px; */
+}
+
+/* Track */
+.sidebar-view::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+.sidebar-view::-webkit-scrollbar-thumb {
+  background: #888;
+}
+
 
 .dashboard-details-wrp {
   flex: 1 1 100%;
