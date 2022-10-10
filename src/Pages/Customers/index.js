@@ -213,7 +213,7 @@ function Customers(props) {
   useEffect(() => {
     if (successDeleteSelectedCustomer === 204) {
       toast.success("Customer deleted successfully");
-      dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomers());
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -224,7 +224,7 @@ function Customers(props) {
     if (successDeleteCustomer === 204) {
       toast.success("Customer deleted successfully");
       deleteModalHandleClose();
-      dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomers());
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
@@ -232,7 +232,7 @@ function Customers(props) {
   }, [successDeleteCustomer]);
 
   useEffect(() => {
-    dispatch(getAllCustomerUsers());
+    dispatch(getAllCustomers());
   }, []);
 
   const handleSaveCustomer = (buttonType) => {
@@ -281,7 +281,7 @@ function Customers(props) {
   useEffect(() => {
     if (successAddCustomer?.status === 201) {
       toast.success("Customer create successfully");
-      dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomers());
       dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType == "save") {
@@ -351,7 +351,7 @@ function Customers(props) {
   useEffect(() => {
     if (successUpdatedCustomer === 200) {
       toast.success("Customer updated successfully");
-      dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomers());
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
