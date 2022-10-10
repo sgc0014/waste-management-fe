@@ -204,6 +204,7 @@ a.nav-link.active img {
   position: relative;
   height: 100%;
   width: 325px;
+  overflow-y: scroll;
 }
 
 .dashboard-details-wrp {
