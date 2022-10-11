@@ -31,7 +31,7 @@ import {
   getAllVehicles,
   getAllVehicleTypes,
   AddVehicle,
-  setInitialVal
+  setInitialVal,
 } from "../../Redux/Action/fleetAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import CustomPagination from "../../CustomPagination";
@@ -41,9 +41,7 @@ import {
   getLocationDetail,
   getLocationGroupsList,
 } from "../../Redux/Action/locationAction.js";
-import {
-  getAllCustomers,
-} from "../../Redux/Action/userAction.js";
+import { getAllCustomerUsers } from "../../Redux/Action/userAction.js";
 import { getZoneList } from "../../Redux/Action/zoneAction.js";
 import "../../Css/Vehicles.css";
 
@@ -56,9 +54,7 @@ function Vehicles(props) {
     (state) => state.locationReducer
   );
   const { allZone } = useSelector((state) => state.zoneReducer);
-  const {
-    allCustomer,
-  } = useSelector((state) => state.userReducer);
+  const { allCustomerUsers } = useSelector((state) => state.userReducer);
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allVehicle, allVehicleType, successAddedVehicle } = useSelector(
     (state) => state.fleetReducer
@@ -104,7 +100,7 @@ function Vehicles(props) {
     dispatch(getLocationTypesList());
     dispatch(getLocationDetail());
     dispatch(getAllVehicleTypes());
-    dispatch(getAllCustomers());
+    dispatch(getAllCustomerUsers());
     dispatch(getZoneList());
   };
 
@@ -147,18 +143,18 @@ function Vehicles(props) {
       return false;
     }
     const vehicleData = {
-      "vehicle_name": VehicleName,
-      "licence_plate": LicensePlate,
-      "vehicle_identification_number": VehicleIdentiNumber,
-      "status": VehicleStatus,
-      "schedule_name": "",
-      "schedule": {},
-      "vehicle_type": VehicleType,
-      "link_city": VehicleCity,
-      "customer": VehicleCustomer,
-      "link_location_type": VehicleLocationType,
-      "link_location": VehicleLocation,
-      "link_object": VehicleObject
+      vehicle_name: VehicleName,
+      licence_plate: LicensePlate,
+      vehicle_identification_number: VehicleIdentiNumber,
+      status: VehicleStatus,
+      schedule_name: "",
+      schedule: {},
+      vehicle_type: VehicleType,
+      link_city: VehicleCity,
+      customer: VehicleCustomer,
+      link_location_type: VehicleLocationType,
+      link_location: VehicleLocation,
+      link_object: VehicleObject,
     };
     dispatch(AddVehicle(vehicleData));
   };
@@ -303,8 +299,10 @@ function Vehicles(props) {
                           <Form.Label>
                             Type <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Select value={VehicleType}
-                            onChange={(e) => setVehicleType(e.target.value)}>
+                          <Form.Select
+                            value={VehicleType}
+                            onChange={(e) => setVehicleType(e.target.value)}
+                          >
                             <option>Select Type</option>
                             {allVehicleType.length > 0 &&
                               allVehicleType?.map((cityData) => {
@@ -351,10 +349,11 @@ function Vehicles(props) {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Link City 
-                          </Form.Label>
-                          <Form.Select onChange={(e) => setVehicleCity(e.target.value)} value={VehicleCity}>
+                          <Form.Label>Link City</Form.Label>
+                          <Form.Select
+                            onChange={(e) => setVehicleCity(e.target.value)}
+                            value={VehicleCity}
+                          >
                             <option>Select City</option>
                             {allCity?.results?.map((cityData) => {
                               return (
@@ -370,14 +369,20 @@ function Vehicles(props) {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Assign to Customer <span className="require-star">*</span>{" "}</Form.Label>
-                          <Form.Select onChange={(e) => setVehicleCustomer(e.target.value)} value={VehicleCustomer}>
+                          <Form.Label>
+                            Assign to Customer{" "}
+                            <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Select
+                            onChange={(e) => setVehicleCustomer(e.target.value)}
+                            value={VehicleCustomer}
+                          >
                             <option value="">Select Customer</option>
-                            {allCustomer?.results?.map((cityData) => {
+                            {allCustomerUsers?.results?.map((cityData) => {
                               return (
                                 <>
                                   <option value={cityData.id}>
-                                    {cityData.customer_name}
+                                    {cityData.first_name} {cityData.last_name}
                                   </option>
                                 </>
                               );
@@ -388,7 +393,10 @@ function Vehicles(props) {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Status</Form.Label>
-                          <Form.Select onChange={(e) => setVehicleStatus(e.target.value)} value={VehicleStatus}>
+                          <Form.Select
+                            onChange={(e) => setVehicleStatus(e.target.value)}
+                            value={VehicleStatus}
+                          >
                             <option value="">Select status</option>
                             <option value="Online">Online</option>
                             <option value="Offline">Offline</option>
@@ -398,10 +406,11 @@ function Vehicles(props) {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Link Object
-                          </Form.Label>
-                          <Form.Select onChange={(e) => setVehicleObject(e.target.value)} value={VehicleObject}>
+                          <Form.Label>Link Object</Form.Label>
+                          <Form.Select
+                            onChange={(e) => setVehicleObject(e.target.value)}
+                            value={VehicleObject}
+                          >
                             <option value="">Default select</option>
                           </Form.Select>
                         </Form.Group>
@@ -410,8 +419,16 @@ function Vehicles(props) {
                         <Row>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Link Location Type <span className="require-star">*</span>{" "}</Form.Label>
-                              <Form.Select onChange={(e) => setVehicleLocationType(e.target.value)} value={VehicleLocationType}>
+                              <Form.Label>
+                                Link Location Type{" "}
+                                <span className="require-star">*</span>{" "}
+                              </Form.Label>
+                              <Form.Select
+                                onChange={(e) =>
+                                  setVehicleLocationType(e.target.value)
+                                }
+                                value={VehicleLocationType}
+                              >
                                 <option value="">Select Location Type</option>
                                 {allLocationType?.results?.map(
                                   (locationData) => {
@@ -429,8 +446,16 @@ function Vehicles(props) {
                           </Col>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Link Location <span className="require-star">*</span>{" "}</Form.Label>
-                              <Form.Select onChange={(e) => setVehicleLocation(e.target.value)} value={VehicleLocation}>
+                              <Form.Label>
+                                Link Location{" "}
+                                <span className="require-star">*</span>{" "}
+                              </Form.Label>
+                              <Form.Select
+                                onChange={(e) =>
+                                  setVehicleLocation(e.target.value)
+                                }
+                                value={VehicleLocation}
+                              >
                                 <option value="">Select location</option>
                                 {allLocation?.results?.map((locationData) => {
                                   return (
@@ -447,7 +472,10 @@ function Vehicles(props) {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Zone</Form.Label>
-                              <Form.Select onChange={(e) => setVehicleZone(e.target.value)} value={VehicleZone}>
+                              <Form.Select
+                                onChange={(e) => setVehicleZone(e.target.value)}
+                                value={VehicleZone}
+                              >
                                 <option value="">Select zone</option>
                                 {allZone?.results?.map((locationData) => {
                                   return (
@@ -470,7 +498,11 @@ function Vehicles(props) {
                             Select Driver
                             {/* <span className="require-star">*</span>{" "} */}
                           </Form.Label>
-                          <Form.Select className="custom-select" onChange={(e) => setVehicleDriver(e.target.value)} value={VehicleDriver}>
+                          <Form.Select
+                            className="custom-select"
+                            onChange={(e) => setVehicleDriver(e.target.value)}
+                            value={VehicleDriver}
+                          >
                             <option value="">Default select</option>
                           </Form.Select>
                           <Form.Text className="text-muted">
@@ -807,7 +839,11 @@ function Vehicles(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button className="btn-outline" variant="" onClick={() => handleSaveVehicle("save&add")}>
+                    <Button
+                      className="btn-outline"
+                      variant=""
+                      onClick={() => handleSaveVehicle("save&add")}
+                    >
                       Save & Add Another
                     </Button>
                     <Button

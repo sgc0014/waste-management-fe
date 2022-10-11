@@ -31,7 +31,10 @@ import {
   getSingleCustomer,
   updateSelectedCustomer,
 } from "../../Redux/Action/userAction.js";
-import { getZoneList, getZoneGroupList } from "../../Redux/Action/zoneAction.js";
+import {
+  getZoneList,
+  getZoneGroupList,
+} from "../../Redux/Action/zoneAction.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
@@ -112,7 +115,7 @@ function Customers(props) {
       let tempCities = [];
       let tempZones = [];
       let tempZoneGroups = [];
-      if(SingleCustomer?.city?.length > 0){
+      if (SingleCustomer?.city?.length > 0) {
         SingleCustomer?.city &&
           SingleCustomer?.city.map((custdata) => {
             allCity?.results?.map((data) => {
@@ -124,9 +127,9 @@ function Customers(props) {
               }
             });
           });
-        }    
-          setCustCity(tempCities);
-      if(SingleCustomer?.zones?.length > 0){    
+      }
+      setCustCity(tempCities);
+      if (SingleCustomer?.zones?.length > 0) {
         SingleCustomer?.zones &&
           SingleCustomer?.zones.map((custdata) => {
             allZone?.results?.map((data) => {
@@ -138,9 +141,9 @@ function Customers(props) {
               }
             });
           });
-        }    
-          setCustZone(tempZones);  
-      if(SingleCustomer?.zone_group?.length > 0){    
+      }
+      setCustZone(tempZones);
+      if (SingleCustomer?.zone_group?.length > 0) {
         SingleCustomer?.zone_group &&
           SingleCustomer?.zone_group.map((custdata) => {
             allZoneGroups?.results?.map((data) => {
@@ -152,8 +155,8 @@ function Customers(props) {
               }
             });
           });
-        }    
-      setCustZoneGroup(tempZoneGroups);      
+      }
+      setCustZoneGroup(tempZoneGroups);
       setCustAddress(SingleCustomer.address);
       setCustMobile(SingleCustomer.mobile);
       setCustEmail(SingleCustomer.email);
@@ -316,7 +319,7 @@ function Customers(props) {
       mobile: CustMobile,
       customer_type: CustType,
       zones: tempZones,
-      zone_group: tempZoneGroups
+      zone_group: tempZoneGroups,
     };
     dispatch(AddCustomer(customerData));
   };
@@ -390,7 +393,7 @@ function Customers(props) {
       mobile: CustMobile,
       customer_type: CustType,
       zones: tempZones,
-      zone_group: tempZoneGroups
+      zone_group: tempZoneGroups,
     };
     dispatch(updateSelectedCustomer(EditId, customerData));
   };
