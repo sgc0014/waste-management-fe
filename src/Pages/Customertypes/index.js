@@ -32,8 +32,12 @@ import CustomPagination from "../../CustomPagination";
 import "../../Css/Customertypes.css";
 import { ToastContainer, toast } from "react-toastify";
 import { CustomerType } from "../../Components";
-import { getZoneList } from "../../Redux/Action/zoneAction.js";
+import {
+  getZoneList,
+  getZoneGroupList,
+} from "../../Redux/Action/zoneAction.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
+import { Multiselect } from "multiselect-react-dropdown";
 
 let PageSize = 10;
 function Customertypes(props) {
@@ -49,7 +53,7 @@ function Customertypes(props) {
     successAddCustomer,
   } = useSelector((state) => state.userReducer);
   const { allCity } = useSelector((state) => state.cityReducer);
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { allZone, allZoneGroups } = useSelector((state) => state.zoneReducer);
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -73,6 +77,7 @@ function Customertypes(props) {
   const [showCustomerType, setshowCustomerType] = useState(false);
   const [CustZone, setCustZone] = useState([]);
   const [showAddCustomer, setshowAddCustomer] = useState(false);
+  const [CustZoneGroup, setCustZoneGroup] = useState([]);
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
@@ -240,15 +245,22 @@ function Customertypes(props) {
     if (requiredCheck) {
       return false;
     }
+    let tempCities = [];
+    let tempZones = [];
+    let tempZoneGroups = [];
+    CustCity && CustCity?.map((data) => tempCities.push(data.id));
+    CustZone && CustZone?.map((data) => tempZones.push(data.id));
+    CustZoneGroup && CustZoneGroup?.map((data) => tempZoneGroups.push(data.id));
     const customerData = {
       email: CustEmail,
       name: CustUserName,
       customer_name: CustName,
-      city: CustCity,
+      city: tempCities,
       address: CustAddress,
       mobile: CustMobile,
       customer_type: CustType,
-      zones: CustZone != "" ? [CustZone] : [],
+      zones: tempZones,
+      zone_group: tempZoneGroups,
     };
     dispatch(AddCustomer(customerData));
   };
@@ -286,6 +298,7 @@ function Customertypes(props) {
     setshowAddCustomer(true);
     dispatch(getAllCustomerTypes());
     dispatch(getZoneList());
+    dispatch(getZoneGroupList());
     dispatch(getAllCities());
     setCustEmail("");
     setCustUserName("");
@@ -640,39 +653,43 @@ function Customertypes(props) {
               <Col lg={6}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>City </Form.Label>
-                  <Form.Select
-                    onChange={(e) => setCustCity(e.target.value)}
-                    value={CustCity}
-                    disabled={ActionType == "view"}
-                  >
-                    <option>Select City</option>
-                    {allCity?.results?.map((cityData) => {
-                      return (
-                        <>
-                          <option value={cityData.id}>{cityData.name}</option>
-                        </>
-                      );
-                    })}
-                  </Form.Select>
+                  <Multiselect
+                    options={allCity?.results}
+                    displayValue="name"
+                    selectedValues={CustCity}
+                    onSelect={(data) => setCustCity(data)}
+                    onRemove={(data) => setCustCity(data)}
+                    // disablePreSelectedValues={ActionType == "view"}
+                    disable={ActionType == "view"}
+                  />
                 </Form.Group>
               </Col>
               <Col lg={6}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>Zone </Form.Label>
-                  <Form.Select
-                    onChange={(e) => setCustZone(e.target.value)}
-                    value={CustZone}
-                    disabled={ActionType == "view"}
-                  >
-                    <option value="">Select Zone</option>
-                    {allZone?.results?.map((zoneData) => {
-                      return (
-                        <>
-                          <option value={zoneData.id}>{zoneData.name}</option>
-                        </>
-                      );
-                    })}
-                  </Form.Select>
+                  <Multiselect
+                    options={allZone?.results}
+                    displayValue="name"
+                    selectedValues={CustZone}
+                    onSelect={(data) => setCustZone(data)}
+                    onRemove={(data) => setCustZone(data)}
+                    // disablePreSelectedValues={ActionType == "view"}
+                    disable={ActionType == "view"}
+                  />
+                </Form.Group>
+              </Col>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>Zone Group</Form.Label>
+                  <Multiselect
+                    options={allZoneGroups.results}
+                    displayValue="name"
+                    selectedValues={CustZoneGroup}
+                    onSelect={(data) => setCustZoneGroup(data)}
+                    onRemove={(data) => setCustZoneGroup(data)}
+                    // disablePreSelectedValues={ActionType == "view"}
+                    disable={ActionType == "view"}
+                  />
                 </Form.Group>
               </Col>
               <p className="model-fields-title">Contact information</p>
