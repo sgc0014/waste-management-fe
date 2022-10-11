@@ -72,7 +72,7 @@ function Login() {
         <Container>
           <Row className="justify-content-center">
             <Col lg={4} className="col-pagelogin">
-              <img src={Logo} />
+              <img src={Logo} style={{ width: "50%" }} />
               <h1 className="page-title">Login</h1>
               <Form id="loginform" onSubmit={loginSubmit}>
                 <Form.Group as={Col} controlId="" className="mb-3">

@@ -29,19 +29,99 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
+import { getAllCities, addCity } from "../../Redux/Action/cityAction.js";
+import { useDispatch, useSelector } from "react-redux";
+import { ToastContainer, toast } from "react-toastify";
+import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
 
 import "../../Css/Cities.css";
 
 function Cities(props) {
   const { show, handleClose, handleShow } = props;
-
+  const dispatch = useDispatch();
+  const { allCity, successAddedCities } = useSelector(
+    (state) => state.cityReducer
+  );
   const [addCiteyshow, setaddCiteyshow] = useState(false);
   const [addCityContactshow, setaddCityContactshow] = useState(false);
+  const [CityName, setCityName] = useState("");
+  const [AutocompleteList, setAutocompleteList] = useState([]);
+  const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const addCityHandleShow = () => setaddCiteyshow(true);
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const addCityContactHandleShow = () => setaddCityContactshow(true);
+
+  const addMarkerToMap = (center, title) => {
+    setCityName(title);
+    setAutocompleteList([]);
+
+    let updatedValue = {};
+    updatedValue = { center: center };
+    setPolygonCoordinates((coords) => ({
+      ...PolygonCoordinates,
+      ...updatedValue,
+    }));
+  };
+
+  const handleSaveCity = () => {
+    let requiredCheck = false;
+    if (CityName === "") {
+      toast.error("Please enter city name");
+      requiredCheck = true;
+    }
+    // if (CustEmail === "") {
+    //   toast.error("Please enter customer email");
+    //   requiredCheck = true;
+    // }
+    if (requiredCheck) {
+      return false;
+    }
+    const cityData = {
+      name: CityName,
+      city_coordinates: PolygonCoordinates,
+    };
+    dispatch(addCity(cityData));
+  };
+
+  // useEffect(() => {
+  //   if (successAddedCities === 201) {
+  //     toast.success("Customer create successfully");
+  //     dispatch(getAllCustomers());
+  //     dispatch(setInitialVal());
+  //     handleClose();
+  //   }
+  // }, [successAddedCities]);
+
+  const handleCityName = (event) => {
+    const cityVal = event.target.value;
+    setCityName(cityVal);
+    if (cityVal != "") {
+      fetch(
+        `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
+      )
+        .then((res) => res.json())
+        .then((json) => {
+          var innerHTML = [];
+          var innerHTMLEdit = [];
+          if (json.length != 0) {
+            let dropData = json.map((item) => {
+              if ((item.geojson != undefined) & (item.geojson != ""))
+                innerHTML.push({
+                  coordinates: item.geojson.coordinates,
+                  title: item.display_name,
+                });
+              innerHTMLEdit.push({
+                coordinates: item.geojson.coordinates,
+                title: item.display_name,
+              });
+            });
+          }
+          setAutocompleteList(innerHTML);
+        });
+    }
+  };
 
   return (
     <>
@@ -158,15 +238,47 @@ function Cities(props) {
                               <Form.Control
                                 type="name"
                                 placeholder="Search City"
-                              // onChange={(e) => setZoneTypesName(e.target.value)}
+                                onChange={(e) => handleCityName(e)}
+                                value={CityName}
                               />
-                              <img src={mapImage} alt="" className="mt-4" />
+                              {AutocompleteList.length > 0 ? (
+                                <div class="dropdowndiv">
+                                  <ul className="dropdowndivul">
+                                    {AutocompleteList.map((todo) => {
+                                      return (
+                                        <li
+                                          onClick={() =>
+                                            addMarkerToMap(
+                                              // todo.lat,
+                                              // todo.lng,
+                                              todo.coordinates,
+                                              `${todo.title}`
+                                            )
+                                          }
+                                        >
+                                          {todo.title}
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              ) : (
+                                ""
+                              )}
+                              {/* <img src={mapImage} alt="" className="mt-4" /> */}
                             </Form.Group>
                           </Col>
 
                           <Row>
                             <Col lg={8}>
                               <div className="new-zone-map">
+                                <EditPolygonGoogleMap
+                                  // onClick={}
+                                  // onChange={}
+                                  editMode={false}
+                                  coordinates={PolygonCoordinates}
+                                  edit
+                                />
                                 {/* <MapboxMap onChange={handleCoordinates} /> */}
                               </div>
                             </Col>
@@ -188,7 +300,7 @@ function Cities(props) {
                         <Button
                           className="btn-fill"
                           variant=""
-                        // onClick={createZoneTypes}
+                          onClick={handleSaveCity}
                         >
                           Create new city
                         </Button>
@@ -324,7 +436,7 @@ function Cities(props) {
             <Col lg={8}>
               <Row>
                 <Col lg={12}>
-                  {/* <div className="city-details-box">
+                  <div className="city-details-box">
                     <div className="city-details-wrp">
                       <div className="city-image">
                         <img src={mapImage} className="img-fluid" alt="" />
@@ -333,9 +445,9 @@ function Cities(props) {
                         <div className="city-location">
                           <div className="city-location-left">
                             <h3>London</h3>
-                            <p>
+                            {/* <p>
                               <img src={locationIcon} alt="" /> London, UK
-                            </p>
+                            </p> */}
                           </div>
                           <div className="city-location-right">
                             <Button
@@ -371,10 +483,11 @@ function Cities(props) {
                           <Col sm={12}>
                             <Nav
                               variant="pills"
+                              activeKey="overview"
                               className="city-details-tabs-list"
                             >
                               <Nav.Item>
-                                <Nav.Link eventKey="overview">
+                                <Nav.Link eventKey="overview" active>
                                   Overview
                                 </Nav.Link>
                               </Nav.Item>
@@ -466,7 +579,10 @@ function Cities(props) {
                                   </Col>
                                   <Col lg={8}>
                                     <div className="city-map-box">
-                                      <img src={mapImage} alt="" className="img-fluid"
+                                      <img
+                                        src={mapImage}
+                                        alt=""
+                                        className="img-fluid"
                                       />
                                     </div>
                                   </Col>
@@ -811,7 +927,7 @@ function Cities(props) {
                         </Row>
                       </Tab.Container>
                     </div>
-                  </div> */}
+                  </div>
                 </Col>
               </Row>
             </Col>

@@ -21,7 +21,7 @@ var drawnPolygon = [];
 
 const EditPolygonGoogleMap = (props) => {
   const google = window.google;
-
+  console.log("edit polygon data ====> ");
   const clearSelection = () => {
     if (selectedShape) {
       if (selectedShape.type !== "marker") {
