@@ -1,45 +1,83 @@
-.dashboard-table-box{
+.dashboard-table-box {
     margin-top: 30px;
     background-color: #fff;
     padding: 30px;
     border-radius: 20px;
     overflow-x: scroll;
-  }
- 
-.dashboard-table.customers-list-table .table tbody tr td:nth-child(2){
+}
+
+
+
+.dashboard-table-box::-webkit-scrollbar:hover {
+    opacity: 1;
+    transition: all 0.5s ease;
+    display: block;
+}
+
+/* width */
+.dashboard-table-box::-webkit-scrollbar {
+    height: 3px;
+}
+
+/* Track */
+.dashboard-table-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Handle */
+.dashboard-table-box::-webkit-scrollbar-thumb {
+    background: transparent;
+}
+
+/* Handle on hover */
+.dashboard-table-box::-webkit-scrollbar-thumb:hover {
+    background: transparent;
+}
+
+.dashboard-table-box:hover::-webkit-scrollbar-thumb {
+    background-color: #888;
+}
+
+
+
+.dashboard-table.customers-list-table .table tbody tr td:nth-child(2) {
     color: #3F4254;
 }
-.dashboard-table.customers-list-table .table thead tr th:first-child{
+
+.dashboard-table.customers-list-table .table thead tr th:first-child {
     width: 5%;
 }
-.dashboard-table.customers-list-table .table thead tr th:nth-child(2){
+
+.dashboard-table.customers-list-table .table thead tr th:nth-child(2) {
     width: 10%;
 }
 
-.dashboard-table.customers-list-table .table thead tr th:nth-child(3){
+.dashboard-table.customers-list-table .table thead tr th:nth-child(3) {
     width: 15%;
 }
 
-.dashboard-table.customers-list-table .table thead tr th:nth-child(4){
+.dashboard-table.customers-list-table .table thead tr th:nth-child(4) {
     width: 10%;
 }
 
-.dashboard-table.customers-list-table .table thead tr th:nth-child(5){
+.dashboard-table.customers-list-table .table thead tr th:nth-child(5) {
     width: 15%;
 }
 
-.dashboard-table.customers-list-table .table thead tr th:nth-child(6){
+.dashboard-table.customers-list-table .table thead tr th:nth-child(6) {
     width: 25%;
 }
 
-.dashboard-table.customers-list-table .table thead tr th:nth-child(7){
+.dashboard-table.customers-list-table .table thead tr th:nth-child(7) {
     width: 10%;
 }
-.dashboard-table.customers-list-table .table thead tr th:nth-child(7){
+
+.dashboard-table.customers-list-table .table thead tr th:nth-child(7) {
     width: 10%;
 }
+
 input.custom-input.form-control {
     background: #FFFFFF;
     border: 1px solid #E9E9ED;
     border-radius: 6.175px;
-  }
+}

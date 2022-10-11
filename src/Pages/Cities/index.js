@@ -324,7 +324,7 @@ function Cities(props) {
             <Col lg={8}>
               <Row>
                 <Col lg={12}>
-                  {/* <div className="city-details-box">
+                  { <div className="city-details-box">
                     <div className="city-details-wrp">
                       <div className="city-image">
                         <img src={mapImage} className="img-fluid" alt="" />
@@ -811,7 +811,8 @@ function Cities(props) {
                         </Row>
                       </Tab.Container>
                     </div>
-                  </div> */}
+                  </div>
+                  }
                 </Col>
               </Row>
             </Col>

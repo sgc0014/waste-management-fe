@@ -404,7 +404,7 @@ function Drivers(props) {
                                 onHide={viewDriverHandleClose}
                               >
                                 <Modal.Header closeButton>
-                                  <Modal.Title>View Driver</Modal.Title>
+                                  <Modal.Title>Driver Details</Modal.Title>
                                 </Modal.Header>
                                 <Modal.Body>
                                   <Form>

@@ -700,7 +700,7 @@ function Vehicles(props) {
                       variant=""
                       onClick={handleClose}
                     >
-                      Save Place
+                      Save
                     </Button>
                   </div>
                 </Modal.Footer>
