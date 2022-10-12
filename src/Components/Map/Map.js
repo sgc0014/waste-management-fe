@@ -6,11 +6,12 @@ import {
   withScriptjs,
   Marker,
   Circle,
+  Polygon,
 } from "react-google-maps";
 
 const Map = (props) => {
-  const { place, zoom, center } = props;
-
+  const { place, zoom, center, polygonCoordinates } = props;
+  console.log("map placess ==> ", place, center, polygonCoordinates);
   return (
     <GoogleMap defaultZoom={zoom} defaultCenter={center} center={center}>
       <Fragment key={place.id}>
@@ -20,18 +21,36 @@ const Map = (props) => {
             lng: parseFloat(place.longitude),
           }}
         />
-        <Circle
-          defaultCenter={{
-            lat: parseFloat(place.latitude),
-            lng: parseFloat(place.longitude),
-          }}
-          center={{
-            lat: parseFloat(place.latitude),
-            lng: parseFloat(place.longitude),
-          }}
-          radius={place.circle.radius}
-          options={place.circle.options}
-        />
+        {props.type == "location" ? (
+          <Circle
+            defaultCenter={{
+              lat: parseFloat(place.latitude),
+              lng: parseFloat(place.longitude),
+            }}
+            center={{
+              lat: parseFloat(place.latitude),
+              lng: parseFloat(place.longitude),
+            }}
+            radius={place.circle.radius}
+            options={place.circle.options}
+          />
+        ) : (
+          ""
+        )}
+        {polygonCoordinates && props.type == "city" ? (
+          <Polygon
+            key="0"
+            paths={polygonCoordinates.center[0]}
+            options={{
+              strokeWeight: 1,
+              fillColor: "red",
+              fillOpacity: 1,
+              strokeColor: "black",
+            }}
+          />
+        ) : (
+          ""
+        )}
       </Fragment>
     </GoogleMap>
   );

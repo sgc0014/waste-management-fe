@@ -20,3 +20,9 @@ export const addCity = (data) => (dispatch) =>
 export const getAddedCitiesResponse = (addedCities) => {
   return { type: GET_ADDED_CITIES_RESPONSE, payload: addedCities };
 };
+
+export const setInitialVal = () => (dispatch) => {
+  return Promise.all([
+    dispatch({ type: GET_ADDED_CITIES_RESPONSE, payload: {} }),
+  ]);
+};

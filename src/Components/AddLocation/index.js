@@ -245,7 +245,7 @@ const AddLocation = (props) => {
                       require
                       // defaultValue={Name}
                       value={Name}
-                      onChange={(e) => setName(e.target.value) }
+                      onChange={(e) => setName(e.target.value)}
                     />
                   </Form.Group>
                 </Col>
@@ -349,12 +349,12 @@ const AddLocation = (props) => {
                 {/* <Col lg={12}>
                     <LocationMap />
                 </Col> */}
-               
 
                 <Col lg={12}>
                   {/* Here  Map Component */}
                   {/* <div className="map-control"> */}
                   <GoogleCustomMap
+                    type="location"
                     coords={coords}
                     address={Address}
                     geofenceRadius={geofenceRadius}

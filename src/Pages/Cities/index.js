@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   Col,
   Row,
@@ -29,12 +29,19 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
-import { getAllCities, addCity } from "../../Redux/Action/cityAction.js";
+import CustomPagination from "../../CustomPagination";
+import {
+  getAllCities,
+  addCity,
+  setInitialVal,
+} from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
 import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
-
+import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import "../../Css/Cities.css";
+let PageSize = 10;
 
 function Cities(props) {
   const { show, handleClose, handleShow } = props;
@@ -47,22 +54,27 @@ function Cities(props) {
   const [CityName, setCityName] = useState("");
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
+  const [selectedOption, setselectedOption] = useState({});
+  const [currentPage, setCurrentPage] = useState(1);
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const addCityHandleShow = () => setaddCiteyshow(true);
   const addCityContactHandleClose = () => setaddCityContactshow(false);
-  const addCityContactHandleShow = () => setaddCityContactshow(true);
+  const addCityContactHandleShow = () => {
+    setaddCityContactshow(true);
+    setCityName("");
+    setPolygonCoordinates([]);
+  };
 
-  const addMarkerToMap = (center, title) => {
-    setCityName(title);
+  const addMarkerToMap = (data) => {
+    setCityName(data.display_name);
     setAutocompleteList([]);
+    // setCityCoords(coords);
+    setselectedOption(data);
+  };
 
-    let updatedValue = {};
-    updatedValue = { center: center };
-    setPolygonCoordinates((coords) => ({
-      ...PolygonCoordinates,
-      ...updatedValue,
-    }));
+  const handleCordinateVal = (coords) => {
+    setPolygonCoordinates(coords);
   };
 
   const handleSaveCity = () => {
@@ -71,10 +83,10 @@ function Cities(props) {
       toast.error("Please enter city name");
       requiredCheck = true;
     }
-    // if (CustEmail === "") {
-    //   toast.error("Please enter customer email");
-    //   requiredCheck = true;
-    // }
+    if (PolygonCoordinates.length == 0) {
+      toast.error("Please enter valid city name");
+      requiredCheck = true;
+    }
     if (requiredCheck) {
       return false;
     }
@@ -85,14 +97,24 @@ function Cities(props) {
     dispatch(addCity(cityData));
   };
 
-  // useEffect(() => {
-  //   if (successAddedCities === 201) {
-  //     toast.success("Customer create successfully");
-  //     dispatch(getAllCustomers());
-  //     dispatch(setInitialVal());
-  //     handleClose();
-  //   }
-  // }, [successAddedCities]);
+  useEffect(() => {
+    if (successAddedCities === 201) {
+      toast.success("City created successfully");
+      dispatch(getAllCities());
+      dispatch(setInitialVal());
+      addCityHandleClose();
+    }
+  }, [successAddedCities]);
+
+  useEffect(() => {
+    dispatch(getAllCities());
+  }, []);
+
+  const currentTableData = useMemo(() => {
+    const firstPageIndex = (currentPage - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    return allCity?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, allCity?.results]);
 
   const handleCityName = (event) => {
     const cityVal = event.target.value;
@@ -103,22 +125,14 @@ function Cities(props) {
       )
         .then((res) => res.json())
         .then((json) => {
-          var innerHTML = [];
-          var innerHTMLEdit = [];
-          if (json.length != 0) {
-            let dropData = json.map((item) => {
-              if ((item.geojson != undefined) & (item.geojson != ""))
-                innerHTML.push({
-                  coordinates: item.geojson.coordinates,
-                  title: item.display_name,
-                });
-              innerHTMLEdit.push({
-                coordinates: item.geojson.coordinates,
-                title: item.display_name,
-              });
-            });
-          }
-          setAutocompleteList(innerHTML);
+          let filterGeoJsonType = json.filter(function (data) {
+            return (
+              data.geojson.type === "MultiPolygon" ||
+              data.geojson.type === "Polygon"
+            );
+          });
+          console.log("check option values ==> ", filterGeoJsonType);
+          setAutocompleteList(filterGeoJsonType);
         });
     }
   };
@@ -227,64 +241,57 @@ function Cities(props) {
                       <Modal.Title>Add New City</Modal.Title>
                     </Modal.Header>
                     <Modal.Body>
-                      <Form>
-                        <Row>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                City Name{" "}
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Control
-                                type="name"
-                                placeholder="Search City"
-                                onChange={(e) => handleCityName(e)}
-                                value={CityName}
-                              />
-                              {AutocompleteList.length > 0 ? (
-                                <div class="dropdowndiv">
-                                  <ul className="dropdowndivul">
-                                    {AutocompleteList.map((todo) => {
-                                      return (
-                                        <li
-                                          onClick={() =>
-                                            addMarkerToMap(
-                                              // todo.lat,
-                                              // todo.lng,
-                                              todo.coordinates,
-                                              `${todo.title}`
-                                            )
-                                          }
-                                        >
-                                          {todo.title}
-                                        </li>
-                                      );
-                                    })}
-                                  </ul>
-                                </div>
-                              ) : (
-                                ""
-                              )}
-                              {/* <img src={mapImage} alt="" className="mt-4" /> */}
-                            </Form.Group>
-                          </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            City Name <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control
+                            type="name"
+                            placeholder="Search City"
+                            onChange={(e) => handleCityName(e)}
+                            value={CityName}
+                          />
+                          {AutocompleteList.length > 0 ? (
+                            <div class="dropdowndiv">
+                              <ul className="dropdowndivul">
+                                {AutocompleteList.map((todo) => {
+                                  return (
+                                    <li onClick={() => addMarkerToMap(todo)}>
+                                      {todo.display_name}
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </div>
+                          ) : (
+                            ""
+                          )}
+                          {/* <img src={mapImage} alt="" className="mt-4" /> */}
+                        </Form.Group>
+                      </Col>
 
-                          <Row>
-                            <Col lg={8}>
-                              <div className="new-zone-map">
-                                <EditPolygonGoogleMap
+                      <Row>
+                        <Col lg={12}>
+                          <div
+                            className="new-zone-map"
+                            style={{ height: "500px" }}
+                          >
+                            {/* <EditPolygonGoogleMap
                                   // onClick={}
                                   // onChange={}
                                   editMode={false}
                                   coordinates={PolygonCoordinates}
                                   edit
-                                />
-                                {/* <MapboxMap onChange={handleCoordinates} /> */}
-                              </div>
-                            </Col>
-                          </Row>
-                        </Row>
-                      </Form>
+                                /> */}
+                            <GoogleCityPolygonMap
+                              option={selectedOption}
+                              handleCordinateVal={handleCordinateVal}
+                            />
+                            {/* <MapboxMap onChange={handleCoordinates} /> */}
+                          </div>
+                        </Col>
+                      </Row>
                     </Modal.Body>
                     <Modal.Footer className="modelfooter">
                       <div className="model-footer-left"></div>
@@ -293,7 +300,7 @@ function Cities(props) {
                         <Button
                           className="btn-null"
                           variant=""
-                          onClick={handleClose}
+                          onClick={addCityHandleClose}
                         >
                           Cancel
                         </Button>
@@ -324,97 +331,25 @@ function Cities(props) {
                         <p>CITY Name</p>
                       </div>
                     </li>
-                    <li>
-                      <div className="left-items">
-                        <p>City A</p>
-                      </div>
-                      <div className="right-items">
-                        <Nav.Link>
-                          <AiOutlineSetting />
-                        </Nav.Link>
-                        <Nav.Link>
-                          <RiDeleteBin6Line />
-                        </Nav.Link>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="left-items">
-                        <p>London</p>
-                      </div>
-                      <div className="right-items">
-                        <Nav.Link>
-                          <AiOutlineSetting />
-                        </Nav.Link>
-                        <Nav.Link>
-                          <RiDeleteBin6Line />
-                        </Nav.Link>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="left-items">
-                        <p>Paris</p>
-                      </div>
-                      <div className="right-items">
-                        <Nav.Link>
-                          <AiOutlineSetting />
-                        </Nav.Link>
-                        <Nav.Link>
-                          <RiDeleteBin6Line />
-                        </Nav.Link>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="left-items">
-                        <p>City A</p>
-                      </div>
-                      <div className="right-items">
-                        <Nav.Link>
-                          <AiOutlineSetting />
-                        </Nav.Link>
-                        <Nav.Link>
-                          <RiDeleteBin6Line />
-                        </Nav.Link>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="left-items">
-                        <p>City A</p>
-                      </div>
-                      <div className="right-items">
-                        <Nav.Link>
-                          <AiOutlineSetting />
-                        </Nav.Link>
-                        <Nav.Link>
-                          <RiDeleteBin6Line />
-                        </Nav.Link>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="left-items">
-                        <p>City A</p>
-                      </div>
-                      <div className="right-items">
-                        <Nav.Link>
-                          <AiOutlineSetting />
-                        </Nav.Link>
-                        <Nav.Link>
-                          <RiDeleteBin6Line />
-                        </Nav.Link>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="left-items">
-                        <p>City A</p>
-                      </div>
-                      <div className="right-items">
-                        <Nav.Link>
-                          <AiOutlineSetting />
-                        </Nav.Link>
-                        <Nav.Link>
-                          <RiDeleteBin6Line />
-                        </Nav.Link>
-                      </div>
-                    </li>
+                    {currentTableData?.map((data, index) => {
+                      return (
+                        <>
+                          <li>
+                            <div className="left-items">
+                              <p>{data.name}</p>
+                            </div>
+                            <div className="right-items">
+                              <Nav.Link>
+                                <AiOutlineSetting />
+                              </Nav.Link>
+                              <Nav.Link>
+                                <RiDeleteBin6Line />
+                              </Nav.Link>
+                            </div>
+                          </li>
+                        </>
+                      );
+                    })}
                   </ul>
                 </div>
                 <div className="zone-pagination">
@@ -422,13 +357,13 @@ function Cities(props) {
                     <p className="total-zone"></p>
                   </div>
                   <div className="pagination-right">
-                    <Pagination>
-                      <Pagination.Item>Previous</Pagination.Item>
-                      <Pagination.Item>{1}</Pagination.Item>
-                      <Pagination.Item active>{2}</Pagination.Item>
-                      <Pagination.Item>{3}</Pagination.Item>
-                      <Pagination.Item>Next</Pagination.Item>
-                    </Pagination>
+                    <CustomPagination
+                      className="pagination-bar"
+                      currentPage={currentPage}
+                      totalCount={allCity?.results?.length}
+                      pageSize={PageSize}
+                      onPageChange={(page) => setCurrentPage(page)}
+                    />
                   </div>
                 </div>
               </div>
@@ -933,6 +868,7 @@ function Cities(props) {
             </Col>
           </Row>
         </Container>
+        <ToastContainer />
       </div>
     </>
   );
