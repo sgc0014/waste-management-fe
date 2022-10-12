@@ -1,7 +1,6 @@
 import React, { Component, useState, useEffect } from "react";
 import { render } from "react-dom";
 import Map from "./Map";
-import { AsyncTypeahead } from "react-bootstrap-typeahead";
 
 let map;
 let bounds = new window.google.maps.LatLngBounds();
