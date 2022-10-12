@@ -48,7 +48,7 @@ const Zones = (props) => {
               </div>
 
               <div className="dashboard-table zone-table">
-                <Table responsive> 
+                <Table responsive>
                   <thead>
                     <tr>
                       {/* <th>

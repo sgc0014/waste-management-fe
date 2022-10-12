@@ -816,6 +816,7 @@ function Location(props) {
                         <div className="map-view">
                           <div className="map-control">
                             <GoogleCustomMap
+                              type="location"
                               coords={coords}
                               address={Address}
                               geofenceRadius={geofenceRadius}
@@ -1083,6 +1084,7 @@ function Location(props) {
                         {/* Here  Map Component */}
                         <div className="map-control">
                           <GoogleCustomMap
+                            type="location"
                             coords={coords}
                             address={addressEdit}
                             geofenceRadius={geofenceRadiusEdit}

@@ -228,7 +228,6 @@ const PolygonGoogleMap = (props) => {
     // more details for that place.
     searchBox.addListener("places_changed", function () {
       var places = searchBox.getPlaces();
-
       if (places.length == 0) {
         return;
       }
@@ -242,6 +241,7 @@ const PolygonGoogleMap = (props) => {
       // For each place, get the icon, name and location.
       var bounds = new googleM.maps.LatLngBounds();
       places.forEach(function (place) {
+        console.log("check map single place val ===> ", place);
         if (!place.geometry) {
           console.log("Returned place contains no geometry");
           return;
@@ -262,7 +262,6 @@ const PolygonGoogleMap = (props) => {
             position: place.geometry.location,
           })
         );
-        console.log("check use of markers ===> ", markers);
         if (place.geometry.viewport) {
           // Only geocodes have viewport.
           bounds.union(place.geometry.viewport);

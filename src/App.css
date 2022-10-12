@@ -14,21 +14,26 @@
   /* IE 10+ */
 }
 
-.sidebar-view::-webkit-scrollbar-track {
-  -webkit-box-shadow: none !important;
-  background-color: transparent;
-}
+
 
 .sidebar-view::-webkit-scrollbar:hover {
   opacity: 1;
+  transition: all 0.5s ease;
   display: block;
 }
 
 .sidebar-view::-webkit-scrollbar {
-
   width: 3px !important;
   background-color: transparent;
   display: none;
+  transition: all 0.5s ease;
+  
+}
+
+.sidebar-view:hover::-webkit-scrollbar {
+  width: 3px !important;
+  background-color: transparent;
+  display: block;
 }
 
 .sidebar-view::-webkit-scrollbar-thumb {
@@ -206,7 +211,7 @@ a.nav-link {
 
 .navbar-nav a.nav-link img {
   width: 26px;
-  filter: grayscale(1);
+  /* filter: grayscale(1); */
 }
 
 a.nav-link.active img {
