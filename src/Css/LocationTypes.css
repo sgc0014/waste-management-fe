@@ -54,6 +54,7 @@
     line-height: 21px;
     color: #7E8299;
     border-radius: 0;
+    white-space: normal;
 }
 .hide-option-preview .search-wrapper span {
     display: none;

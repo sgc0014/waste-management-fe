@@ -4,6 +4,7 @@ import zoneReducer from "./zoneReducer.js";
 import fleetReducer from "./fleetReducer.js";
 import userReducer from "./userReducer.js";
 import cityReducer from "./cityReducer.js";
+import objectReducer from "./objectReducer.js";
 
 export default combineReducers({
   locationReducer,
@@ -11,4 +12,5 @@ export default combineReducers({
   fleetReducer,
   userReducer,
   cityReducer,
+  objectReducer,
 });
