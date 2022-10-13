@@ -41,7 +41,10 @@ import {
   getLocationDetail,
   getLocationGroupsList,
 } from "../../Redux/Action/locationAction.js";
-import { getAllCustomerUsers } from "../../Redux/Action/userAction.js";
+import {
+  getAllCustomerUsers,
+  getAllCustomers,
+} from "../../Redux/Action/userAction.js";
 import { getZoneList } from "../../Redux/Action/zoneAction.js";
 import "../../Css/Vehicles.css";
 
@@ -54,7 +57,9 @@ function Vehicles(props) {
     (state) => state.locationReducer
   );
   const { allZone } = useSelector((state) => state.zoneReducer);
-  const { allCustomerUsers } = useSelector((state) => state.userReducer);
+  const { allCustomerUsers, allCustomer } = useSelector(
+    (state) => state.userReducer
+  );
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allVehicle, allVehicleType, successAddedVehicle } = useSelector(
     (state) => state.fleetReducer
@@ -100,7 +105,7 @@ function Vehicles(props) {
     dispatch(getLocationTypesList());
     dispatch(getLocationDetail());
     dispatch(getAllVehicleTypes());
-    dispatch(getAllCustomerUsers());
+    dispatch(getAllCustomers());
     dispatch(getZoneList());
   };
 
@@ -378,11 +383,11 @@ function Vehicles(props) {
                             value={VehicleCustomer}
                           >
                             <option value="">Select Customer</option>
-                            {allCustomerUsers?.results?.map((cityData) => {
+                            {allCustomer?.results?.map((cityData) => {
                               return (
                                 <>
                                   <option value={cityData.id}>
-                                    {cityData.first_name} {cityData.last_name}
+                                    {cityData.customer_name}
                                   </option>
                                 </>
                               );
