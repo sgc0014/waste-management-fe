@@ -45,7 +45,10 @@ import {
   getAllCustomerUsers,
   getAllCustomers,
 } from "../../Redux/Action/userAction.js";
-import { getZoneList } from "../../Redux/Action/zoneAction.js";
+import {
+  getZoneList,
+  getZoneGroupList,
+} from "../../Redux/Action/zoneAction.js";
 import "../../Css/Vehicles.css";
 
 let PageSize = 10;
@@ -56,7 +59,7 @@ function Vehicles(props) {
   const { allLocation, allLocationGroup, allLocationType } = useSelector(
     (state) => state.locationReducer
   );
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { allZone, allZoneGroups } = useSelector((state) => state.zoneReducer);
   const { allCustomerUsers, allCustomer } = useSelector(
     (state) => state.userReducer
   );
@@ -87,6 +90,7 @@ function Vehicles(props) {
   const [VehicleDriver, setVehicleDriver] = useState("");
   const [ButtonType, setButtonType] = useState("");
   const [VehicleType, setVehicleType] = useState("");
+  const [VehicleZoneGroup, setVehicleZoneGroup] = useState([]);
 
   const viewVehicleHandleClose = () => setViewShow(false);
   const viewVehicleHandleShow = () => setViewShow(true);
@@ -107,6 +111,7 @@ function Vehicles(props) {
     dispatch(getAllVehicleTypes());
     dispatch(getAllCustomers());
     dispatch(getZoneList());
+    dispatch(getZoneGroupList());
   };
 
   useEffect(() => {
@@ -483,6 +488,28 @@ function Vehicles(props) {
                               >
                                 <option value="">Select zone</option>
                                 {allZone?.results?.map((locationData) => {
+                                  return (
+                                    <>
+                                      <option value={locationData.id}>
+                                        {locationData.name}
+                                      </option>
+                                    </>
+                                  );
+                                })}
+                              </Form.Select>
+                            </Form.Group>
+                          </Col>
+                          <Col lg={6}>
+                            <Form.Group className="mb-3" controlId="">
+                              <Form.Label>Link Zone Group</Form.Label>
+                              <Form.Select
+                                onChange={(e) =>
+                                  setVehicleZoneGroup(e.target.value)
+                                }
+                                value={VehicleZoneGroup}
+                              >
+                                <option value="">Select zone group</option>
+                                {allZoneGroups?.results?.map((locationData) => {
                                   return (
                                     <>
                                       <option value={locationData.id}>
