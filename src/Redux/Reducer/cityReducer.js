@@ -1,8 +1,13 @@
-import { GET_ALL_CITIES, GET_ADDED_CITIES_RESPONSE } from "../Action/types.js";
+import {
+  GET_ALL_CITIES,
+  GET_ADDED_CITIES_RESPONSE,
+  GET_DELETED_CITY_RESPONSE,
+} from "../Action/types.js";
 
 const initialState = {
   allCity: {},
   successAddedCities: {},
+  successDeletedCity: {},
 };
 
 const cityReducer = (state = initialState, action) => {
@@ -17,6 +22,12 @@ const cityReducer = (state = initialState, action) => {
       return {
         ...state,
         successAddedCities: action.payload,
+      };
+      break;
+    case GET_DELETED_CITY_RESPONSE:
+      return {
+        ...state,
+        successDeletedCity: action.payload,
       };
       break;
     default:

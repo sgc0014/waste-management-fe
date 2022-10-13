@@ -34,6 +34,7 @@ import {
   getAllCities,
   addCity,
   setInitialVal,
+  deleteCity,
 } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
@@ -46,7 +47,7 @@ let PageSize = 10;
 function Cities(props) {
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
-  const { allCity, successAddedCities } = useSelector(
+  const { allCity, successAddedCities, successDeletedCity } = useSelector(
     (state) => state.cityReducer
   );
   const [addCiteyshow, setaddCiteyshow] = useState(false);
@@ -56,10 +57,13 @@ function Cities(props) {
   const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
   const [selectedOption, setselectedOption] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
+  const [ActionId, setActionId] = useState("");
+  const [showDeleteModal, setshowDeleteModal] = useState(false);
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const addCityHandleShow = () => setaddCiteyshow(true);
   const addCityContactHandleClose = () => setaddCityContactshow(false);
+  const deleteModalHandleClose = () => setshowDeleteModal(false);
   const addCityContactHandleShow = () => {
     setaddCityContactshow(true);
     setCityName("");
@@ -136,6 +140,25 @@ function Cities(props) {
         });
     }
   };
+
+  const handleDeleteCity = (id) => {
+    setActionId(id);
+    setshowDeleteModal(true);
+  };
+
+  const DeleteCity = () => {
+    dispatch(deleteCity(ActionId));
+  };
+
+  useEffect(() => {
+    if (successDeletedCity === 204) {
+      toast.success("City deleted successfully");
+      dispatch(getAllCities());
+      deleteModalHandleClose();
+      dispatch(setInitialVal());
+      // clearAllCheckbox();
+    }
+  }, [successDeletedCity]);
 
   return (
     <>
@@ -342,7 +365,9 @@ function Cities(props) {
                               <Nav.Link>
                                 <AiOutlineSetting />
                               </Nav.Link>
-                              <Nav.Link>
+                              <Nav.Link
+                                onClick={() => handleDeleteCity(data.id)}
+                              >
                                 <RiDeleteBin6Line />
                               </Nav.Link>
                             </div>
@@ -868,6 +893,58 @@ function Cities(props) {
             </Col>
           </Row>
         </Container>
+        <Modal
+          className="delete-location"
+          show={showDeleteModal}
+          onHide={deleteModalHandleClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete City</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>Are you sure you want to delete this City?</Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="btn-null"
+              onClick={deleteModalHandleClose}
+            >
+              Cancel
+            </Button>
+            <Button variant="" className="delete" onClick={DeleteCity}>
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
+
+        {/* <Modal
+          className="delete-location"
+          show={ShowMultipleDeleteModal}
+          onHide={handleMultipleDeleteModalClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete City</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Are you sure you want to delete all selected Cities?
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="btn-null"
+              onClick={handleMultipleDeleteModalClose}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              variant=""
+              className="delete"
+              onClick={handleMultipleCustomerDelete}
+            >
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal> */}
         <ToastContainer />
       </div>
     </>
