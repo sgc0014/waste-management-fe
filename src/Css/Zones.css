@@ -36,7 +36,8 @@
 }
 
 .vehicles-added-zone {
-    border: 1px solid #E9E9ED;
+    /* border: 1px solid #E9E9ED; */
+    background-color: #F5F8FA;
     border-radius: 6.175px;
     min-height: 208px;
 }

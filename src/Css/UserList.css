@@ -205,7 +205,7 @@
 .border-none {
     border: none;
 }
- 
+
 
 .btn.delete_profile_button {
     padding-top: 30px;
@@ -221,12 +221,13 @@
     padding: 11px 9px;
     border: none;
 }
-button.delete_profile_button.btn:hover{
+
+button.delete_profile_button.btn:hover {
     background-color: rgb(181 181 195 / 60%);
     color: #fff;
 }
 
- 
+
 
 .text-right {
     text-align: right;
@@ -297,24 +298,28 @@ button.delete_profile_button.btn:hover{
     font-size: 10px;
     line-height: 11px;
     text-align: center;
-    
+
     border-radius: 5.525px;
     padding: 4px 4px;
     margin-left: 22px;
 }
-.e-details p .blue-span{
+
+.e-details p .blue-span {
     color: #7239EA;
     background-color: #F8F5FF;
 }
-.pending-status{
+
+.pending-status {
     background-color: #FFF8DD;
     color: #FFC700;
 }
-.approved-status{
+
+.approved-status {
     color: #50CD89;
     background-color: #E8FFF3;
 }
-.declined-status{
+
+.declined-status {
     color: #F1416C;
     background-color: #FFF5F8;
 }
@@ -386,7 +391,7 @@ button.delete_profile_button.btn:hover{
     color: #fff;
 }
 
-.filter-box{
+.filter-box {
     position: relative;
 }
 
@@ -411,9 +416,11 @@ button.delete_profile_button.btn:hover{
     color: #181C32;
     margin: 0;
 }
-.filter-body{
+
+.filter-body {
     padding: 33px 25px;
 }
-.filter-footer{
+
+.filter-footer {
     padding: 12px 13px;
 }

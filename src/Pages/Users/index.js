@@ -469,7 +469,7 @@ const Users = (props) => {
                       <Modal.Title>Add New User</Modal.Title>
                     </Modal.Header>
                     <Modal.Body>
-                      <Form>
+                      <Form className="model-user-fild">
                         <Row>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
