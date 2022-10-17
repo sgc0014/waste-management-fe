@@ -12,7 +12,7 @@ import addLocation from "../../assets/images/add_location.svg";
 import closeIcon from "../../assets/images/close.svg";
 import "../../Css/Drivers.css";
 import { useDispatch, useSelector } from "react-redux";
-import { saveDriver, getDrivers, setInitialVal } from "../../Redux/Action/driverAction";
+import { saveDriver, getDrivers, setInitialVal, getSingleDriver } from "../../Redux/Action/driverAction";
 import {
   getAllVehicles,
 } from "../../Redux/Action/fleetAction.js";
@@ -34,15 +34,12 @@ function Drivers(props) {
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
 
-  const [editDriverShow, editDriverSetShow] = useState(false);
+  const [EditDriverModalShow, setEditDriverModalShow] = useState(false);
+  const [ViewDriverModalShow, setViewDriverModalShow] = useState(false);
+  const [DeleteDriverModalShow, setDeleteDriverModalShow] = useState(false);
 
-  const editDriverHandleClose = () => editDriverSetShow(false);
-  const editDriverHandleShow = () => editDriverSetShow(true);
+  const [DriverID, setDriverID] = useState("")
 
-  const [viewDriverShow, viewDriverSetShow] = useState(false);
-
-  const viewDriverHandleClose = () => viewDriverSetShow(false);
-  const viewDriverHandleShow = () => viewDriverSetShow(true);
   const [buttonType, setbuttonType] = useState("")
   const [DriverVehicle, setDriverVehicle] = useState([]);
   const [Vehicles, setVehicles] = useState([]);
@@ -51,12 +48,32 @@ function Drivers(props) {
   );
   const { allDrivers, AddedDriver } = useSelector((state) => state.driverReducer);
   console.log("allDrivers", allDrivers)
-
   useEffect(() => {
     dispatch(getDrivers())
     dispatch(getAllVehicles())
   }, [])
 
+  const EditViewGroup = (type, editId) => {
+    if (type == "edit") {
+      setEditDriverModalShow(true)
+      setViewDriverModalShow(false)
+      setDeleteDriverModalShow(false)
+    }
+    if (type == "view") {
+      setEditDriverModalShow(true)
+      setViewDriverModalShow(false)
+      setDeleteDriverModalShow(false)
+    }
+    if (type == "delete") {
+      setDeleteDriverModalShow(true)
+      seteditDriverShow(false)
+      setviewDriverShow(false)
+    }
+
+    setDriverID(editId);
+    dispatch(getSingleDriver(editId));
+    dispatch(getDrivers());
+  };
   useEffect(() => {
     let temp = [];
     allVehicle?.results?.map((data) => {
@@ -86,6 +103,10 @@ function Drivers(props) {
       toast.error("Please Enter Phone!");
       requiredCheck = true;
     }
+    // if (DriverData.work_status === "") {
+    //   toast.error("Please Select Work Statu!");
+    //   requiredCheck = true;
+    // }
     if (requiredCheck) {
       return false;
     }
@@ -99,17 +120,17 @@ function Drivers(props) {
     //   toast.error("Please Select Assign Vehicle!");
     //   requiredCheck = true;
     // }
-    // if (GroupVehicle === []) {
+    // if (GroupVehicle === []) {work_status: "Off Work",
     //   toast.error("Please Select Group Vehicle!");
     //   requiredCheck = true;
     // }
     dispatch(saveDriver(DriverData))
-    addDriverHandleClose()
+
+    // addDriverHandleClose()
   }
 
 
   useEffect(() => {
-    console.log("successAddDriver", AddedDriver)
     if (AddedDriver === 201) {
       toast.success("Driver Added Sucessfully.");
       if (buttonType === "saveandadd") {
@@ -117,7 +138,7 @@ function Drivers(props) {
           email: "", first_name: "", last_name: "", phone: "", work_status: "Off Work", vehicle: []
         })
       } else {
-        handleClose();
+        addDriverHandleClose();
       }
       dispatch(getDrivers());
       dispatch(setInitialVal());
@@ -304,11 +325,7 @@ function Drivers(props) {
                       <MdOutlineAdd /> Add Driver
                     </Button>
 
-                    <Modal
-                      className="new-wastemgmt-model"
-                      show={addDriverShow}
-                      onHide={addDriverHandleClose}
-                    >
+                    <Modal className="new-wastemgmt-model" show={addDriverShow} onHide={addDriverHandleClose}                    >
                       <Modal.Header closeButton>
                         <Modal.Title>Add New Driver</Modal.Title>
                       </Modal.Header>
@@ -351,7 +368,7 @@ function Drivers(props) {
                               <Form.Group className="mb-3" controlId="">
                                 <Form.Label>Work Status</Form.Label>
                                 <Form.Select>
-                                  <option disabled>Select Work Status</option>
+                                  <option selected disabled hidden>Select Work Status</option> { }
                                   <option value="On Duty">On Duty</option>
                                   <option value="Off Work">Off Work</option>
                                 </Form.Select>
@@ -473,22 +490,9 @@ function Drivers(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    <Dropdown.Item href="#" onClick={viewDriverHandleShow}>View</Dropdown.Item>
-
-
-
-
-                                    <Dropdown.Item
-                                      onClick={editDriverHandleShow}
-                                      href="#">
-                                      Edit </Dropdown.Item>
-
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={deleteModalhandleShow}
-                                    >
-                                      Delete
-                                    </Dropdown.Item>
+                                    <Dropdown.Item href="#" onClick={() => { EditViewGroup("view", data.id) }}>View</Dropdown.Item>
+                                    <Dropdown.Item href="#" onClick={() => { EditViewGroup("edit", data.id) }}>Edit</Dropdown.Item>
+                                    <Dropdown.Item href="#" onClick={() => { EditViewGroup("delete", data.id) }}>Delete</Dropdown.Item>
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -634,6 +638,7 @@ function Drivers(props) {
             </div>
           </Modal.Footer>
         </Modal>
+
         <Modal
           className="new-wastemgmt-model"
           show={editDriverShow}
