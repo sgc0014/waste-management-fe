@@ -5,6 +5,7 @@ import fleetReducer from "./fleetReducer.js";
 import userReducer from "./userReducer.js";
 import cityReducer from "./cityReducer.js";
 import objectReducer from "./objectReducer.js";
+import driverReducer from "./driverReducer"
 
 export default combineReducers({
   locationReducer,
@@ -13,4 +14,5 @@ export default combineReducers({
   userReducer,
   cityReducer,
   objectReducer,
+  driverReducer
 });

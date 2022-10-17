@@ -421,8 +421,8 @@ function Vehicles(props) {
                             selectedValues={VehicleCity}
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
-                            // disablePreSelectedValues={ActionType == "view"}
-                            // disable={ActionType == "view"}
+                          // disablePreSelectedValues={ActionType == "view"}
+                          // disable={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -438,8 +438,8 @@ function Vehicles(props) {
                             selectedValues={VehicleCustomer}
                             onSelect={(data) => setVehicleCustomer(data)}
                             onRemove={(data) => setVehicleCustomer(data)}
-                            // disablePreSelectedValues={ActionType == "view"}
-                            // disable={ActionType == "view"}
+                          // disablePreSelectedValues={ActionType == "view"}
+                          // disable={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -540,8 +540,8 @@ function Vehicles(props) {
                                 selectedValues={VehicleZone}
                                 onSelect={(data) => setVehicleZone(data)}
                                 onRemove={(data) => setVehicleZone(data)}
-                                // disablePreSelectedValues={ActionType == "view"}
-                                // disable={ActionType == "view"}
+                              // disablePreSelectedValues={ActionType == "view"}
+                              // disable={ActionType == "view"}
                               />
                             </Form.Group>
                           </Col>
@@ -554,8 +554,8 @@ function Vehicles(props) {
                                 selectedValues={VehicleZoneGroup}
                                 onSelect={(data) => setVehicleZoneGroup(data)}
                                 onRemove={(data) => setVehicleZoneGroup(data)}
-                                // disablePreSelectedValues={ActionType == "view"}
-                                // disable={ActionType == "view"}
+                              // disablePreSelectedValues={ActionType == "view"}
+                              // disable={ActionType == "view"}
                               />
                             </Form.Group>
                           </Col>
