@@ -1,33 +1,34 @@
-import { ADD_DRIVER, GET_ALL_DRIVER, SUCCESS_ADD_DRIVER_DETAIL } from "../Action/types.js";
+import { ADD_DRIVER, GET_ALL_DRIVER, UPDATE_DRIVER, GET_SINGLE_DRIVER, DELETE_DRIVER } from "../Action/types.js";
 
 const initialState = {
     AddedDriver: {},
     allDrivers: {},
+    singleDriver: {},
+    deletedDriver: {},
+    updatedDriver: {}
 };
 
 const driverReducer = (state = initialState, action) => {
-    console.log(state)
     switch (action.type) {
         case ADD_DRIVER:
-            return {
-                ...state,
-                AddedDriver: action.payload,
-            };
-            break;
-        case GET_ALL_DRIVER:
-            return {
-                ...state,
-                allDrivers: action.payload,
-            };
+            return { ...state, AddedDriver: action.payload, };
             break;
 
-        // case SUCCESS_ADD_DRIVER_DETAIL:
-        //     console.log("#### action.payload", action.payload)
-        //     return {
-        //         ...state,
-        //         successAddDriver: action.payload,
-        //     };
-        //     break;
+        case GET_ALL_DRIVER:
+            return { ...state, allDrivers: action.payload, };
+            break;
+
+        case GET_SINGLE_DRIVER:
+            return { ...state, singleDriver: action.payload }
+            break;
+
+        case DELETE_DRIVER:
+            return { ...state, deletedDriver: action.payload }
+            break;
+
+        case UPDATE_DRIVER:
+            return { ...state, updatedDriver: action.payload }
+            break;
         default:
             return state;
     }
