@@ -19,11 +19,11 @@
   margin-bottom: 45px;
 }
 
-.new-wastemgmt-model .modal-body .zone-type-created input {
+/* .new-wastemgmt-model .modal-body .zone-type-created input {
   border: 1px solid #e9e9ed;
   background-color: #fff;
   cursor: pointer;
-}
+} */
 
 .search-box input::placeholder {
   font-weight: 400;
@@ -35,8 +35,7 @@
 .grouped-locations-box {
   width: 100%;
   height: 128px;
-  background: #FFFFFF;
-  border: 1px solid #E9E9ED;
+  background: #F5F8FA;
   border-radius: 6.175px;
   overflow-y: scroll;
   overflow-x: hidden;
