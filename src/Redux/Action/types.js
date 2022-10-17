@@ -65,7 +65,7 @@ export const GET_ALL_OBJECTS = "GET_ALL_OBJECTS";
 //Drivers
 export const ADD_DRIVER = "ADD_DRIVER"
 export const SUCCESS_ADD_DRIVER = "SUCCESS_ADD_DRIVER"
-export const EDIT_DRIVER = "EDIT_DRIVER"
+export const UPDATE_DRIVER = "UPDATE_DRIVER"
 export const DELETE_DRIVER = "DELETE_DRIVER"
 export const GET_ALL_DRIVER = "GET_ALL_DRIVER"
 export const GET_SINGLE_DRIVER = "GET_SINGLE_DRIVER"

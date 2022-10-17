@@ -1,13 +1,13 @@
 import axios from "../../axiosConfig.js";
 
-import { ADD_DRIVER, EDIT_DRIVER, DELETE_DRIVER, GET_ALL_DRIVER, GET_SINGLE_DRIVER } from "../Action/types"
+import { ADD_DRIVER, UPDATE_DRIVER, DELETE_DRIVER, GET_ALL_DRIVER, GET_SINGLE_DRIVER } from "../Action/types"
 
 
 //ADD NEW DRIVER
 export const saveDriver = (data) => (dispatch) =>
     axios
         .post("/fleet/AddDriver/", data)
-        .then((response) => { return console.log("response", response), dispatch(getSavedDriver(response.status)) });
+        .then((response) => { return dispatch(getSavedDriver(response.status)) });
 
 export const getSavedDriver = (AddedDriver) => {
     return { type: ADD_DRIVER, payload: AddedDriver };
@@ -22,26 +22,13 @@ export const getDrivers = () => (dispatch) =>
         .then((response) => dispatch(getAllDrivers(response.data)));
 
 export const getAllDrivers = (allDrivers) => {
-    console.log("#### getAllDrivers", allDrivers)
     return { type: GET_ALL_DRIVER, payload: allDrivers };
 };
 
 // GET SINGLE DRIVER
 
-export const getSingleLocationGroup = (id) => (dispatch) =>
-    axios
-        .get("/location/accessSingleLocationGroup/" + id + "/")
-        .then((response) => dispatch(getSingleLocationGroupDetail(response.data)));
-
-export const getSingleLocationGroupDetail = (SingleLocationGroup) => {
-    return {
-        type: GET_SINGLE_LOCATION_GROUP_DETAIL,
-        payload: SingleLocationGroup,
-    };
-};
-
 export const getSingleDriver = (id) => (dispatch) => {
-    axios.get("/fleet/accessSingleDriver/" + id + "/").then((response) => dispatch(getSingleDriverDetails(response.data)));
+    axios.get("/fleet/accessSingleDriver/" + id).then((response) => dispatch(getSingleDriverDetails(response.data)));
 }
 
 export const getSingleDriverDetails = (singleDriverDetails) => {
@@ -49,11 +36,33 @@ export const getSingleDriverDetails = (singleDriverDetails) => {
 }
 
 
+// Delete Driver by id
+export const deleteSingleDriver = (id) => (dispatch) =>
+    axios
+        .delete(`fleet/accessSingleDriver/${id}`)
+        .then((response) => dispatch(getDeletedSingleDriver(response.status)));
+
+export const getDeletedSingleDriver = (deletedDriver) => {
+    return { type: DELETE_DRIVER, payload: deletedDriver };
+};
+
+//Update Driver by id
+
+export const updateSingleDriver = (id, data) => (dispatch) =>
+    axios
+        .put(`fleet/accessSingleDriver/${id}`, data)
+        .then((response) => dispatch(updateSingleDriverData(response.status)));
+
+export const updateSingleDriverData = (updatedDriver) => {
+    return { type: UPDATE_DRIVER, payload: updatedDriver };
+};
+
 //Initial Values
 export const setInitialVal = () => (dispatch) => {
     return Promise.all([
         dispatch({ type: ADD_DRIVER, payload: {} }),
         dispatch({ type: GET_ALL_DRIVER, payload: {} }),
+        dispatch({ type: GET_SINGLE_DRIVER, payload: {} }),
     ]);
 };
 
