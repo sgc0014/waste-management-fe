@@ -1,5 +1,10 @@
 import axios from "../../axiosConfig.js";
-import { GET_ALL_VEHICLES, GET_ALL_VEHICLE_TYPES,GET_SUCCESS_ADDED_VEHICLE } from "./types.js";
+import {
+  GET_ALL_VEHICLES,
+  GET_ALL_VEHICLE_TYPES,
+  GET_SUCCESS_ADDED_VEHICLE,
+  GET_ALL_VEHICLE_GROUPS,
+} from "./types.js";
 
 // Get all vehicles
 export const getAllVehicles = () => (dispatch) =>
@@ -9,6 +14,16 @@ export const getAllVehicles = () => (dispatch) =>
 
 export const getAllVehiclesResponse = (allVehicles) => {
   return { type: GET_ALL_VEHICLES, payload: allVehicles };
+};
+
+// Get all vehicle groups
+export const getAllVehicleGroups = () => (dispatch) =>
+  axios
+    .get("/fleet/allVehicleGroup/")
+    .then((response) => dispatch(getAllVehicleGroupsResponse(response.data)));
+
+export const getAllVehicleGroupsResponse = (allVehicleGroups) => {
+  return { type: GET_ALL_VEHICLE_GROUPS, payload: allVehicleGroups };
 };
 
 // Get all vehicle types

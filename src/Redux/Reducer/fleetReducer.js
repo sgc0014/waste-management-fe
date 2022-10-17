@@ -1,9 +1,15 @@
-import { GET_ALL_VEHICLES, GET_ALL_VEHICLE_TYPES, GET_SUCCESS_ADDED_VEHICLE } from "../Action/types.js";
+import {
+  GET_ALL_VEHICLES,
+  GET_ALL_VEHICLE_TYPES,
+  GET_SUCCESS_ADDED_VEHICLE,
+  GET_ALL_VEHICLE_GROUPS,
+} from "../Action/types.js";
 
 const initialState = {
   allVehicle: {},
   allVehicleType: {},
-  successAddedVehicle: {}
+  successAddedVehicle: {},
+  allVehicleGroup: {},
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -25,7 +31,13 @@ const fleetReducer = (state = initialState, action) => {
         ...state,
         successAddedVehicle: action.payload,
       };
-      break;  
+      break;
+    case GET_ALL_VEHICLE_GROUPS:
+      return {
+        ...state,
+        allVehicleGroup: action.payload,
+      };
+      break;
     default:
       return state;
   }
