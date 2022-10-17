@@ -1,5 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { Col, Row, Form, Container, Button, Nav, Modal, Table, Badge, Dropdown, } from "react-bootstrap";
+import React, { useEffect, useState, useMemo } from "react";
+import {
+  Col,
+  Row,
+  Form,
+  Container,
+  Button,
+  Nav,
+  Modal,
+  Table,
+  Badge,
+  Dropdown,
+} from "react-bootstrap";
 import { toast, ToastContainer } from "react-toastify";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
@@ -10,13 +21,24 @@ import Header from "../../Components/Header";
 import { Multiselect } from "multiselect-react-dropdown";
 import addLocation from "../../assets/images/add_location.svg";
 import closeIcon from "../../assets/images/close.svg";
+import CustomPagination from "../../CustomPagination";
 import "../../Css/Drivers.css";
 import { useDispatch, useSelector } from "react-redux";
-import { saveDriver, getDrivers, setInitialVal, getSingleDriver, deleteSingleDriver, updateSingleDriver } from "../../Redux/Action/driverAction";
+import {
+  saveDriver,
+  getDrivers,
+  setInitialVal,
+  getSingleDriver,
+  deleteSingleDriver,
+  updateSingleDriver,
+  deleteMultipleDriver,
+} from "../../Redux/Action/driverAction";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 
+let PageSize = 10;
+
 function Drivers(props) {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   const { show, handleClose, handleShow } = props;
   const [viewAction, setviewAction] = useState(false);
   const [editAction, seteditAction] = useState(false);
@@ -27,33 +49,42 @@ function Drivers(props) {
 
   const addDriverHandleClose = () => addDriverSetShow(false);
   const addDriverHandleShow = () => addDriverSetShow(true);
-
+  const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
-
+  const [CheckboxList, setCheckboxList] = useState([]);
+  const [buttonVisible, setbuttonVisible] = useState(false);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [EditDriverModalShow, setEditDriverModalShow] = useState(false);
   const [ViewDriverModalShow, setViewDriverModalShow] = useState(false);
   const [DeleteDriverModalShow, setDeleteDriverModalShow] = useState(false);
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
+  const [DriverID, setDriverID] = useState("");
 
-  const [DriverID, setDriverID] = useState("")
-
-  const [buttonType, setbuttonType] = useState("")
+  const [buttonType, setbuttonType] = useState("");
   const [DriverVehicle, setDriverVehicle] = useState([]);
   const [Vehicles, setVehicles] = useState([]);
-  const { allVehicle } = useSelector(
-    (state) => state.fleetReducer
-  );
-  const { allDrivers, AddedDriver, singleDriver, deletedDriver, updatedDriver } = useSelector((state) => state.driverReducer);
+  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const {
+    allDrivers,
+    AddedDriver,
+    singleDriver,
+    deletedDriver,
+    updatedDriver,
+    SuccessDeleteDriver,
+  } = useSelector((state) => state.driverReducer);
 
   useEffect(() => {
-    dispatch(getDrivers())
-    dispatch(getAllVehicles())
-  }, [])
+    dispatch(getDrivers());
+    dispatch(getAllVehicles());
+  }, []);
   // start update driver
   const editDriver = (id, DriverData) => {
-    console.log("######DriverData", DriverData)
     let requiredCheck = false;
     if (DriverData.first_name == "") {
       toast.error("Please Enter First Name!");
@@ -71,48 +102,58 @@ function Drivers(props) {
       toast.error("Please Enter Phone!");
       requiredCheck = true;
     }
-    setEditDriverModalShow(false)
-    setViewDriverModalShow(false)
-    dispatch(updateSingleDriver(id, DriverData))
-  }
+    let tempVehicle = [];
+    DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
+    DriverData.vehicle = tempVehicle;
+    setEditDriverModalShow(false);
+    setViewDriverModalShow(false);
+    dispatch(updateSingleDriver(id, DriverData));
+  };
+
   useEffect(() => {
-    console.log('#######updatedDriver', updatedDriver)
     if (updatedDriver === 200) {
       toast.success("Driver Updated Successfully");
-      dispatch(getDrivers())
       setEditDriverModalShow(false);
-      setDeleteDriverModalShow(false)
-      setViewDriverModalShow(false)
-      setDriverID("")
+      setDeleteDriverModalShow(false);
+      setViewDriverModalShow(false);
+      setDriverID("");
       dispatch(setInitialVal());
       setDriverData({
-        email: "", first_name: "", last_name: "", phone: "", work_status: "Off Work", vehicle: []
-      })
+        email: "",
+        first_name: "",
+        last_name: "",
+        phone: "",
+        work_status: "Off Work",
+        vehicle: [],
+      });
+      dispatch(getDrivers());
     }
-    console.log("updatedDriver", updatedDriver)
   }, [updatedDriver]);
   // end update driver
 
-
   //delete driver
   const deleteDriver = (id) => {
-    setDeleteDriverModalShow(false);
-    dispatch(deleteSingleDriver(id))
-  }
+    dispatch(deleteSingleDriver(id));
+  };
 
   useEffect(() => {
     if (deletedDriver === 204) {
       toast.success("Driver Deleted Successfully");
-      dispatch(getDrivers())
+      dispatch(getDrivers());
       setEditDriverModalShow(false);
-      setDeleteDriverModalShow(false)
-      setViewDriverModalShow(false)
-      setDriverID("")
+      setDeleteDriverModalShow(false);
+      setViewDriverModalShow(false);
+      setEditDriverModalShow(false);
+      setDriverID("");
       dispatch(setInitialVal());
-      dispatch(getDrivers())
       setDriverData({
-        email: "", first_name: "", last_name: "", phone: "", work_status: "Off Work", vehicle: []
-      })
+        email: "",
+        first_name: "",
+        last_name: "",
+        phone: "",
+        work_status: "Off Work",
+        vehicle: [],
+      });
     }
   }, [deletedDriver]);
 
@@ -122,28 +163,27 @@ function Drivers(props) {
     seteditAction(false);
     setviewAction(false);
     if (type == "edit") {
-      setEditDriverModalShow(true)
-      setViewDriverModalShow(false)
-      setDeleteDriverModalShow(false)
-      seteditAction(true)
-      setviewAction(false)
+      setEditDriverModalShow(true);
+      setViewDriverModalShow(false);
+      setDeleteDriverModalShow(false);
+      seteditAction(true);
+      setviewAction(false);
     }
     if (type == "view") {
-      setEditDriverModalShow(false)
-      setViewDriverModalShow(true)
-      setDeleteDriverModalShow(false)
-      seteditAction(false)
-      setviewAction(true)
+      setEditDriverModalShow(false);
+      setViewDriverModalShow(true);
+      setDeleteDriverModalShow(false);
+      seteditAction(false);
+      setviewAction(true);
     }
     if (type == "delete") {
-      setDeleteDriverModalShow(true)
-      setEditDriverModalShow(false)
-      setViewDriverModalShow(false)
+      setDeleteDriverModalShow(true);
+      setEditDriverModalShow(false);
+      setViewDriverModalShow(false);
     }
 
     setDriverID(driver_id);
     dispatch(getSingleDriver(driver_id));
-    dispatch(getDrivers());
   };
 
   useEffect(() => {
@@ -168,18 +208,34 @@ function Drivers(props) {
             if (data.id == vehicledata.id) {
               temp.push({
                 id: data?.id,
-                name: data?.name,
+                name: data?.vehicle_name,
               });
             }
           });
         });
       DriverData.vehicle = temp;
-      setDriverData({ ...DriverData })
+      setDriverVehicle(temp);
+      setDriverData({ ...DriverData });
     }
   }, [singleDriver]);
 
+  const handleRemoveGroupedLocation = (id) => {
+    setDriverVehicle((locationTypeGroupLocation) =>
+      locationTypeGroupLocation.filter((locationGroupLoc) => {
+        return locationGroupLoc.id !== id;
+      })
+    );
+  };
+
   //Input Form Fields
-  const [DriverData, setDriverData] = useState({ email: "", first_name: "", last_name: "", phone: "", work_status: "Off Work", vehicle: [] })
+  const [DriverData, setDriverData] = useState({
+    email: "",
+    first_name: "",
+    last_name: "",
+    phone: "",
+    work_status: "Off Work",
+    vehicle: [],
+  });
 
   const createDriver = (ButtonType) => {
     let requiredCheck = false;
@@ -206,10 +262,9 @@ function Drivers(props) {
     if (requiredCheck) {
       return false;
     }
-    setbuttonType(ButtonType)
+    setbuttonType(ButtonType);
     let tempVehicle = [];
-    DriverVehicle &&
-      DriverVehicle?.map((data) => tempVehicle.push(data.id));
+    DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
 
     DriverData.vehicle = tempVehicle;
     // if (AssignVehicle === []) {
@@ -220,17 +275,15 @@ function Drivers(props) {
     //   toast.error("Please Select Group Vehicle!");
     //   requiredCheck = true;
     // }
-    dispatch(saveDriver(DriverData))
+    dispatch(saveDriver(DriverData));
 
     // addDriverHandleClose()
-  }
-
+  };
 
   useEffect(() => {
     if (AddedDriver === 201) {
       toast.success("Driver Added Sucessfully.");
       if (buttonType === "saveandadd") {
-
       } else {
         addDriverHandleClose();
       }
@@ -247,6 +300,28 @@ function Drivers(props) {
     }
   }, [AddedDriver]);
 
+  useEffect(() => {
+    if (CheckboxList) {
+      let checkeduserList = 0;
+      let selectedLocation = [];
+      Object.keys(CheckboxList).map((key, i) => {
+        if (CheckboxList[key]) {
+          selectedLocation.push(key);
+          checkeduserList++;
+        }
+      });
+      if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedLocationGroup(selectedLocation);
+        setbuttonVisible(true);
+      } else {
+        setbuttonVisible(false);
+      }
+    } else {
+      setbuttonVisible(false);
+    }
+  }, [CheckboxList]);
+
   const handleRemoveGroupedVehicle = (id) => {
     setDriverVehicle((locationTypeGroupLocation) =>
       locationTypeGroupLocation.filter((locationGroupLoc) => {
@@ -255,6 +330,54 @@ function Drivers(props) {
     );
   };
   // End Add Driver function
+
+  /* start checkbox */
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    DriverGroupTableData?.map((data) => {
+      if (CheckboxList.length > 0) {
+        newDatas = CheckboxList?.map((Checkbox) => {
+          return { ...Checkbox, [data.id]: e.target.checked };
+        });
+      } else {
+        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      }
+    });
+    setCheckboxList(newDatas);
+  };
+
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+
+  const clearAllCheckbox = () => {
+    setCheckboxList([]);
+    setbuttonVisible(false);
+  };
+
+  /* end checkbox */
+
+  const DriverGroupTableData = useMemo(() => {
+    const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    return allDrivers?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [CurrentPageLocationTypes, allDrivers]);
+
+  const handleMultipleDriverDelete = () => {
+    const Ids = SelectedLocationGroup.join(",");
+    dispatch(deleteMultipleDriver(Ids));
+  };
+
+  useEffect(() => {
+    if (SuccessDeleteDriver === 204) {
+      dispatch(getDrivers());
+      setShowMultipleDeleteModal(false);
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      toast.success("Drivers Deleted Successfully");
+    }
+  }, [SuccessDeleteDriver]);
+
   return (
     <>
       <div className="dashboard-view">
@@ -263,89 +386,6 @@ function Drivers(props) {
             <Col lg={12}>
               <Header />
             </Col>
-            <Col lg={12}>
-              <Modal className="new-wastemgmt-model" show={show} onHide={handleClose} >
-                <Modal.Header closeButton>
-                  <Modal.Title>New Location</Modal.Title>
-                </Modal.Header>
-                <Modal.Body>
-                  <Form>
-                    <Row>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Name <span className="require-star">*</span>
-                          </Form.Label>
-                          <Form.Control type="firstname" placeholder="" />
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Address <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control type="name" placeholder="" />
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Description <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <FloatingLabel controlId="floatingTextarea2">
-                            <Form.Control as="textarea" placeholder="Leave a comment here" style={{ height: "150px" }} />
-                          </FloatingLabel>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Label>
-                          Type <span className="require-star">*</span>{" "}
-                        </Form.Label>
-                        <Form.Select>
-                          <option>Default select</option>
-                        </Form.Select>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Label>
-                          Geofence radius{" "}
-                          <span className="require-star">*</span>{" "}
-                        </Form.Label>
-                        <Form.Select>
-                          <option>500 meters</option>
-                          <option>600 meters</option>
-                          <option>700 meters</option>
-                        </Form.Select>
-                        <Form.Text className="text-muted">
-                          <Nav.Link>Manual set Radius</Nav.Link>
-                        </Form.Text>
-                      </Col>
-                      <Col lg={6}>
-                        <p className="model-text-details">
-                          The geofence radius is used to determine the location
-                          entries that are associated to this place.
-                        </p>
-                      </Col>
-                      <Col lg={12}>map</Col>
-                    </Row>
-                  </Form>
-                </Modal.Body>
-                <Modal.Footer>
-                  <div className="model-footer-left">
-                    <Button className="btn-null" variant="" onClick={handleClose} >
-                      Cancel
-                    </Button>
-                  </div>
-                  <div className="model-footer-right">
-                    <Button className="btn-outline" variant="">
-                      Save & Add Another
-                    </Button>
-                    <Button className="btn-fill" variant="" onClick={handleClose} >
-                      Save Place
-                    </Button>
-                  </div>
-                </Modal.Footer>
-              </Modal>
-            </Col>
           </Row>
 
           <Row className="mt-3">
@@ -353,29 +393,38 @@ function Drivers(props) {
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
-                    <Form.Group className="search-box" controlId="formBasicEmail" >
+                    <Form.Group
+                      className="search-box"
+                      controlId="formBasicEmail"
+                    >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search Location Types" />
+                      <Form.Control
+                        type="search"
+                        placeholder="Search Location Types"
+                      />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter" onClick={() => setshowFilterModal(true)}>
+                    <Button
+                      variant=""
+                      className="btn btn-filter"
+                      onClick={() => setshowFilterModal(true)}
+                    >
                       <HiFilter /> Filter
                     </Button>
 
-                    <Modal show={showFilterModal}
+                    <Modal
+                      show={showFilterModal}
                       className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}>
+                      onHide={handleFilterModalClose}
+                    >
                       <Modal.Header closeButton>
                         <Modal.Title>Filter Options</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
                           <Row>
-
                             <Col lg={12}>
                               <Form.Group className=" " controlId="">
-                                <Form.Label>
-                                  Location Type
-                                </Form.Label>
+                                <Form.Label>Location Type</Form.Label>
                                 <Form.Select aria-label="Default select example">
                                   <option>Select Type</option>
                                   <option value="1">One</option>
@@ -386,20 +435,16 @@ function Drivers(props) {
                             </Col>
 
                             <Col lg={12} className="my-3">
-                              <Form.Label>
-                                Created By
-                              </Form.Label>
+                              <Form.Label>Created By</Form.Label>
                               <Form.Select>
                                 <option>Select</option>
                                 <option>1</option>
                               </Form.Select>
                             </Col>
-
                           </Row>
                         </Form>
                       </Modal.Body>
                       <Modal.Footer>
-
                         <div className="model-footer-right">
                           <Button
                             className="btn-null"
@@ -418,21 +463,47 @@ function Drivers(props) {
                         </div>
                       </Modal.Footer>
                     </Modal>
-
-
                   </div>
                   <div className="table-top-right">
+                    {buttonVisible ? (
+                      <div className="delete-items">
+                        <a href="#">
+                          <span>{CheckboxListCount}</span> Selected
+                        </a>
+                        <Button
+                          className="btn-delete"
+                          variant=""
+                          onClick={() => setShowMultipleDeleteModal(true)}
+                        >
+                          Delete Selected
+                        </Button>
+                      </div>
+                    ) : (
+                      <Button
+                        variant=""
+                        className="btn btn-fill"
+                        onClick={() => {
+                          addDriverHandleShow();
+                          setDriverData({
+                            email: "",
+                            first_name: "",
+                            last_name: "",
+                            phone: "",
+                            work_status: "Off Work",
+                            vehicle: [],
+                          });
+                          dispatch(getAllVehicles());
+                        }}
+                      >
+                        <MdOutlineAdd /> Add Driver
+                      </Button>
+                    )}
 
-                    <Button variant="" className="btn btn-fill"
-                      onClick={() => {
-                        addDriverHandleShow(); setDriverData({
-                          email: "", first_name: "", last_name: "", phone: "", work_status: "Off Work", vehicle: []
-                        }); dispatch(getAllVehicles())
-                      }}>
-                      <MdOutlineAdd /> Add Driver
-                    </Button>
-
-                    <Modal className="new-wastemgmt-model" show={addDriverShow} onHide={addDriverHandleClose}                    >
+                    <Modal
+                      className="new-wastemgmt-model"
+                      show={addDriverShow}
+                      onHide={addDriverHandleClose}
+                    >
                       <Modal.Header closeButton>
                         <Modal.Title>Add New Driver</Modal.Title>
                       </Modal.Header>
@@ -441,44 +512,83 @@ function Drivers(props) {
                           <Row>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
-                                <Form.Label>
-                                  First Name
-                                </Form.Label>
-                                <Form.Control type="name" placeholder="First Name Here" value={DriverData.first_name} onChange={(e) => setDriverData({ ...DriverData, first_name: e.target.value })} />
+                                <Form.Label>First Name</Form.Label>
+                                <Form.Control
+                                  type="name"
+                                  placeholder="First Name Here"
+                                  value={DriverData.first_name}
+                                  onChange={(e) =>
+                                    setDriverData({
+                                      ...DriverData,
+                                      first_name: e.target.value,
+                                    })
+                                  }
+                                />
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
-                                <Form.Label>
-                                  Last Name
-                                </Form.Label>
-                                <Form.Control type="name" placeholder="Last Name Here" value={DriverData.last_name} onChange={(e) => setDriverData({ ...DriverData, last_name: e.target.value })} />
+                                <Form.Label>Last Name</Form.Label>
+                                <Form.Control
+                                  type="name"
+                                  placeholder="Last Name Here"
+                                  value={DriverData.last_name}
+                                  onChange={(e) =>
+                                    setDriverData({
+                                      ...DriverData,
+                                      last_name: e.target.value,
+                                    })
+                                  }
+                                />
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
-                                <Form.Label>
-                                  Email
-                                </Form.Label>
-                                <Form.Control type="name" placeholder="Email  Here" value={DriverData.email} onChange={(e) => setDriverData({ ...DriverData, email: e.target.value })} />
+                                <Form.Label>Email</Form.Label>
+                                <Form.Control
+                                  type="name"
+                                  placeholder="Email  Here"
+                                  value={DriverData.email}
+                                  onChange={(e) =>
+                                    setDriverData({
+                                      ...DriverData,
+                                      email: e.target.value,
+                                    })
+                                  }
+                                />
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
-                                <Form.Label>
-                                  Phone
-                                </Form.Label>
-                                <Form.Control type="name" placeholder="Phone Here" value={DriverData.phone} onChange={(e) => setDriverData({ ...DriverData, phone: e.target.value })} />
+                                <Form.Label>Phone</Form.Label>
+                                <Form.Control
+                                  type="name"
+                                  placeholder="Phone Here"
+                                  value={DriverData.phone}
+                                  onChange={(e) =>
+                                    setDriverData({
+                                      ...DriverData,
+                                      phone: e.target.value,
+                                    })
+                                  }
+                                />
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
                                 <Form.Label>Work Status</Form.Label>
                                 <Form.Select
-                                  onChange={(e) => setDriverData({ ...DriverData, work_status: e.target.value })}
+                                  onChange={(e) =>
+                                    setDriverData({
+                                      ...DriverData,
+                                      work_status: e.target.value,
+                                    })
+                                  }
                                   value={DriverData?.work_status}
                                 >
-                                  <option disabled value="">Select status</option>
+                                  <option disabled value="">
+                                    Select status
+                                  </option>
                                   <option value="Off Work">Off Work</option>
                                   <option value="On Duty">On Duty</option>
                                 </Form.Select>
@@ -487,21 +597,31 @@ function Drivers(props) {
                             <Row>
                               <Col lg={6}>
                                 <Form.Group className="" controlId="">
-                                  <Form.Label>
-                                    Assign Vehicle(s)
-                                  </Form.Label>
+                                  <Form.Label>Assign Vehicle(s)</Form.Label>
                                   <div className="custom-search">
-                                    <Multiselect options={Vehicles}
+                                    <Multiselect
+                                      options={Vehicles}
                                       displayValue="name"
                                       selectedValues={DriverVehicle}
-                                      onSelect={(data) => setDriverVehicle(data)}
-                                      onRemove={(data) => setDriverVehicle(data)} />
-                                    <button className="add-location-btn"> <img src={addLocation} /></button>
+                                      onSelect={(data) =>
+                                        setDriverVehicle(data)
+                                      }
+                                      onRemove={(data) =>
+                                        setDriverVehicle(data)
+                                      }
+                                    />
+                                    <button className="add-location-btn">
+                                      {" "}
+                                      <img src={addLocation} />
+                                    </button>
                                   </div>
                                 </Form.Group>
                               </Col>
                               <Col lg={6}>
-                                <Form.Group className="mb-3 zone-type-created" controlId="">
+                                <Form.Group
+                                  className="mb-3 zone-type-created"
+                                  controlId=""
+                                >
                                   <Form.Label>Grouped Vehicles</Form.Label>
                                   <div className="grouped-locations-box">
                                     {DriverVehicle.length > 0 &&
@@ -512,7 +632,9 @@ function Drivers(props) {
                                             href="#"
                                             className="location-list-close-icon"
                                             onClick={() =>
-                                              handleRemoveGroupedVehicle(locadata.id)
+                                              handleRemoveGroupedVehicle(
+                                                locadata.id
+                                              )
                                             }
                                           >
                                             <img src={closeIcon} alt="remove" />
@@ -523,7 +645,6 @@ function Drivers(props) {
                                 </Form.Group>
                               </Col>
                             </Row>
-
                           </Row>
                         </Form>
                       </Modal.Body>
@@ -538,24 +659,36 @@ function Drivers(props) {
                           </Button>
                         </div>
                         <div className="model-footer-right">
-                          <Button className="btn-outline" variant="" onClick={() => createDriver("saveandadd")}>
+                          <Button
+                            className="btn-outline"
+                            variant=""
+                            onClick={() => createDriver("saveandadd")}
+                          >
                             Save & Add Another
                           </Button>
                           <Button
-                            className="btn-fill" variant="" onClick={() => createDriver("save")}>
+                            className="btn-fill"
+                            variant=""
+                            onClick={() => createDriver("save")}
+                          >
                             Create
                           </Button>
                         </div>
                       </Modal.Footer>
                     </Modal>
-
                   </div>
                 </div>
                 <div className="dashboard-table driver-list-table">
                   <Table>
                     <thead>
                       <tr>
-                        <th><Form.Check className="table-check-box" aria-label="option 1" />  </th>
+                        <th>
+                          <Form.Check
+                            className="table-check-box"
+                            aria-label="option 1"
+                            onChange={(e) => handleAllChange(e)}
+                          />{" "}
+                        </th>
                         <th>Driver Name</th>
                         <th>Email</th>
                         <th>Phone</th>
@@ -565,7 +698,7 @@ function Drivers(props) {
                       </tr>
                     </thead>
                     <tbody>
-                      {allDrivers?.results?.map((data) => {
+                      {DriverGroupTableData?.map((data) => {
                         return (
                           <>
                             <tr>
@@ -573,15 +706,29 @@ function Drivers(props) {
                                 <Form.Check
                                   className="table-check-box"
                                   aria-label="option 1"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, data.id)
+                                  }
+                                  checked={CheckboxList[data.id]}
                                 />
                               </td>
                               <td>
-                                <p className="driver-name">{data?.first_name}</p>
+                                <p className="driver-name">
+                                  {data?.first_name}
+                                </p>
                               </td>
                               <td>{data?.email}</td>
                               <td>{data?.phone}</td>
                               <td>
-                                <span className={data?.work_status === "Off Work" ? "work-status-badge work-off" : "work-status-badge work-on"}>{data?.work_status}</span>
+                                <span
+                                  className={
+                                    data?.work_status === "Off Work"
+                                      ? "work-status-badge work-off"
+                                      : "work-status-badge work-on"
+                                  }
+                                >
+                                  {data?.work_status}
+                                </span>
                               </td>
                               <td>{data?.created_by.username}</td>
                               <td>
@@ -593,18 +740,49 @@ function Drivers(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    <Dropdown.Item onClick={() => { EditViewGroup("view", data.id) }}>View</Dropdown.Item>
-                                    <Dropdown.Item onClick={() => { EditViewGroup("edit", data.id) }}>Edit</Dropdown.Item>
-                                    <Dropdown.Item onClick={() => { EditViewGroup("delete", data.id) }}>Delete</Dropdown.Item>
+                                    <Dropdown.Item
+                                      onClick={() => {
+                                        EditViewGroup("view", data.id);
+                                      }}
+                                    >
+                                      View
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      onClick={() => {
+                                        EditViewGroup("edit", data.id);
+                                      }}
+                                    >
+                                      Edit
+                                    </Dropdown.Item>
+                                    <Dropdown.Item
+                                      onClick={() => {
+                                        EditViewGroup("delete", data.id);
+                                      }}
+                                    >
+                                      Delete
+                                    </Dropdown.Item>
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
                             </tr>
                           </>
-                        )
+                        );
                       })}
                     </tbody>
                   </Table>
+                  <Row>
+                    <Col lg={12}>
+                      <CustomPagination
+                        className="pagination-bar"
+                        currentPage={CurrentPageLocationTypes}
+                        totalCount={allDrivers?.results?.length}
+                        pageSize={PageSize}
+                        onPageChange={(page) =>
+                          setCurrentPageLocationTypes(page)
+                        }
+                      />
+                    </Col>
+                  </Row>
                 </div>
               </div>
             </Col>
@@ -612,70 +790,94 @@ function Drivers(props) {
         </Container>
         <ToastContainer />
         {/* View Modal */}
-        <Modal className="new-wastemgmt-model model-outline"
+        <Modal
+          className="new-wastemgmt-model model-outline"
           show={viewAction ? ViewDriverModalShow : EditDriverModalShow}
-          onHide={() => { setEditDriverModalShow(false); setViewDriverModalShow(false) }}
+          onHide={() => {
+            setEditDriverModalShow(false);
+            setViewDriverModalShow(false);
+          }}
         >
           <Modal.Header closeButton>
-            <Modal.Title>{viewAction && !editAction ? "Driver Details" : "Edit Details"}</Modal.Title>
+            <Modal.Title>
+              {viewAction && !editAction ? "Driver Details" : "Edit Details"}
+            </Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <Form>
               <Row>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>
-                      First Name
-                    </Form.Label>
-                    <Form.Control type="name"
+                    <Form.Label>First Name</Form.Label>
+                    <Form.Control
+                      type="name"
                       placeholder="First Name Here"
                       value={DriverData?.first_name}
                       readOnly={viewAction}
                       defaultValue={DriverData?.first_name}
-                      onChange={(e) => { DriverData.first_name = e.target.value; setDriverData({ ...DriverData }) }}
+                      onChange={(e) => {
+                        DriverData.first_name = e.target.value;
+                        setDriverData({ ...DriverData });
+                      }}
                     />
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>
-                      Last Name
-                    </Form.Label>
-                    <Form.Control type="name"
+                    <Form.Label>Last Name</Form.Label>
+                    <Form.Control
+                      type="name"
                       placeholder="Last Name Here"
                       value={DriverData?.last_name}
                       readOnly={viewAction}
                       defaultValue={DriverData?.last_name}
-                      onChange={(e) => { DriverData.last_name = e.target.value; setDriverData({ ...DriverData }) }} />
+                      onChange={(e) => {
+                        DriverData.last_name = e.target.value;
+                        setDriverData({ ...DriverData });
+                      }}
+                    />
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>
-                      Email
-                    </Form.Label>
-                    <Form.Control type="name" placeholder="Email  Here" value={DriverData?.email}
+                    <Form.Label>Email</Form.Label>
+                    <Form.Control
+                      type="name"
+                      placeholder="Email  Here"
+                      value={DriverData?.email}
                       readOnly={viewAction}
                       defaultValue={DriverData?.email}
-                      onChange={(e) => { DriverData.email = e.target.value; setDriverData({ ...DriverData }) }} />
+                      onChange={(e) => {
+                        DriverData.email = e.target.value;
+                        setDriverData({ ...DriverData });
+                      }}
+                    />
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>
-                      Phone
-                    </Form.Label>
-                    <Form.Control type="name" placeholder="Phone Here" value={DriverData?.phone}
+                    <Form.Label>Phone</Form.Label>
+                    <Form.Control
+                      type="name"
+                      placeholder="Phone Here"
+                      value={DriverData?.phone}
                       readOnly={viewAction}
                       defaultValue={DriverData?.phone}
-                      onChange={(e) => { DriverData.phone = e.target.value; setDriverData({ ...DriverData }) }} />
+                      onChange={(e) => {
+                        DriverData.phone = e.target.value;
+                        setDriverData({ ...DriverData });
+                      }}
+                    />
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>Work Status</Form.Label>
                     <Form.Select
-                      onChange={(e) => { DriverData.work_status = e.target.value; setDriverData({ ...DriverData }) }}
+                      onChange={(e) => {
+                        DriverData.work_status = e.target.value;
+                        setDriverData({ ...DriverData });
+                      }}
                       value={DriverData?.work_status}
                     >
                       <option value="">Select status</option>
@@ -685,22 +887,34 @@ function Drivers(props) {
                   </Form.Group>
                 </Col>
                 <Row>
-                  <Col lg={6}>
-                    <Form.Group className="" controlId="">
-                      <Form.Label>
-                        Assign Vehicle(s)
-                      </Form.Label>
-                      <div className="custom-search">
-                        <Multiselect options={Vehicles}
-                          displayValue="name"
-                          selectedValues={DriverVehicle}
-                          onSelect={(data) => setDriverVehicle(data)}
-                          onRemove={(data) => setDriverVehicle(data)} />
-                        <button className="add-location-btn"> <img src={addLocation} />{console.log(DriverVehicle, "DriverVehicle", DriverVehicle.vehicle)}</button>
-                      </div>
-                    </Form.Group>
-                  </Col>
-                  <Col lg={6}>
+                  {!viewAction && editAction ? (
+                    <Col lg={6}>
+                      <Form.Group className="" controlId="">
+                        <Form.Label>Assign Vehicle(s)</Form.Label>
+                        <div className="custom-search">
+                          <Multiselect
+                            options={Vehicles}
+                            displayValue="name"
+                            selectedValues={DriverVehicle}
+                            onSelect={(data) => setDriverVehicle(data)}
+                            onRemove={(data) => setDriverVehicle(data)}
+                          />
+                          <button className="add-location-btn">
+                            {" "}
+                            <img src={addLocation} />
+                            {console.log(
+                              DriverVehicle,
+                              "DriverVehicle",
+                              DriverVehicle.vehicle
+                            )}
+                          </button>
+                        </div>
+                      </Form.Group>
+                    </Col>
+                  ) : (
+                    ""
+                  )}
+                  <Col lg={viewAction && !editAction ? 12 : 6}>
                     <Form.Group className="mb-3 zone-type-created" controlId="">
                       <Form.Label>Grouped Vehicles</Form.Label>
                       <div className="grouped-locations-box">
@@ -708,58 +922,162 @@ function Drivers(props) {
                           DriverVehicle.map((drive) => (
                             <div className="grouped-locations-list">
                               <h3>{drive.name}</h3>
-                              {/* <Tooltip title={locadata.address}>
-                                <div className="grouped-address-cite">
-                                  <span>{locadata.address}</span>
-                                </div>
-                              </Tooltip> */}
-
-                              {/* <a href="#" className="location-list-close-icon">
-                                    <img src={LocationClose} alt="" />
-                                  </a> */}
+                              <a
+                                href="#"
+                                className="location-list-close-icon"
+                                onClick={() =>
+                                  handleRemoveGroupedLocation(drive.id)
+                                }
+                              >
+                                <img src={closeIcon} alt="" />
+                              </a>
                             </div>
                           ))}
                       </div>
                     </Form.Group>
                   </Col>
                 </Row>
-                <Col lg={6}>
-                  <Form.Group className="mt-3" controlId="">
-                    <Form.Label>
-                      Created by
-                    </Form.Label>
-                    <Form.Control type="name" placeholder="" value={singleDriver?.created_by?.username}
-                      defaultValue={singleDriver?.created_by?.username}
-                      readOnly={true} />
-                  </Form.Group>
-                </Col>
-
+                {viewAction && !editAction ? (
+                  <Col lg={6}>
+                    <Form.Group className="mt-3" controlId="">
+                      <Form.Label>Created by</Form.Label>
+                      <Form.Control
+                        type="name"
+                        placeholder=""
+                        value={singleDriver?.created_by?.username}
+                        defaultValue={singleDriver?.created_by?.username}
+                        readOnly={true}
+                      />
+                    </Form.Group>
+                  </Col>
+                ) : (
+                  ""
+                )}
               </Row>
             </Form>
           </Modal.Body>
           <Modal.Footer>
             <div className="model-footer-left">
-              <Button className="btn-null" variant="" onClick={() => { viewAction && !editAction ? setViewDriverModalShow(false) : setEditDriverModalShow(false) }}> Cancel </Button>
+              <Button
+                className="btn-null"
+                variant=""
+                onClick={() => {
+                  viewAction && !editAction
+                    ? setViewDriverModalShow(false)
+                    : setEditDriverModalShow(false);
+                }}
+              >
+                {" "}
+                Cancel{" "}
+              </Button>
             </div>
             <div className="model-footer-right">
-              <Button className="btn-outline" variant="" onClick={() => { setDeleteDriverModalShow(true), setViewDriverModalShow(false) }}>  Delete  </Button>
-              <Button className="btn-fill" variant="" onClick={() => { setviewAction(false); editAction ? editDriver(DriverID, DriverData) : null }} > Edit </Button>
+              <Button
+                className="btn-outline"
+                variant=""
+                onClick={() => {
+                  setDeleteDriverModalShow(true);
+                  // setViewDriverModalShow(false);
+                }}
+              >
+                {" "}
+                Delete{" "}
+              </Button>
+              {viewAction && !editAction ? (
+                <Button
+                  className="btn-fill"
+                  variant=""
+                  onClick={() => {
+                    setviewAction(false);
+                    EditViewGroup("edit", DriverID);
+                  }}
+                >
+                  {" "}
+                  Edit{" "}
+                </Button>
+              ) : (
+                ""
+              )}
+              {!viewAction && editAction ? (
+                <Button
+                  className="btn-fill"
+                  variant=""
+                  onClick={() => {
+                    editDriver(DriverID, DriverData);
+                  }}
+                >
+                  {" "}
+                  Save{" "}
+                </Button>
+              ) : (
+                ""
+              )}
             </div>
           </Modal.Footer>
-        </Modal >
+        </Modal>
 
         {/* delete modal */}
-        <Modal className="delete-location" show={DeleteDriverModalShow} onHide={() => setDeleteDriverModalShow(false)}>
+        <Modal
+          className="delete-location"
+          show={DeleteDriverModalShow}
+          onHide={() => setDeleteDriverModalShow(false)}
+        >
           <Modal.Header closeButton>
             <Modal.Title>Delete Driver Details</Modal.Title>
           </Modal.Header>
-          <Modal.Body> Are you sure you want to delete this Driver?  </Modal.Body>
+          <Modal.Body>
+            {" "}
+            Are you sure you want to delete this Driver?{" "}
+          </Modal.Body>
           <Modal.Footer>
-            <Button variant="" className="btn-null" onClick={() => setDeleteDriverModalShow(false)}>  Cancel</Button>
-            <Button variant="" className="delete" onClick={() => deleteDriver(DriverID)}>Delete</Button>
+            <Button
+              variant=""
+              className="btn-null"
+              onClick={() => setDeleteDriverModalShow(false)}
+            >
+              {" "}
+              Cancel
+            </Button>
+            <Button
+              variant=""
+              className="delete"
+              onClick={() => deleteDriver(DriverID)}
+            >
+              Delete
+            </Button>
           </Modal.Footer>
         </Modal>
-      </div >
+
+        <Modal
+          className="delete-location"
+          show={ShowMultipleDeleteModal}
+          onHide={handleMultipleDeleteModalClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete Location</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Are you sure you want to delete all selected Location groups?
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="btn-null"
+              onClick={handleMultipleDeleteModalClose}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              variant=""
+              className="delete"
+              onClick={handleMultipleDriverDelete}
+            >
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
+      </div>
     </>
   );
 }
