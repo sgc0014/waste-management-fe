@@ -94,14 +94,44 @@ function Vehicles(props) {
   const [ButtonType, setButtonType] = useState("");
   const [VehicleType, setVehicleType] = useState("");
   const [VehicleZoneGroup, setVehicleZoneGroup] = useState([]);
+  const [CheckboxWorkingHoursList, setCheckboxWorkingHoursList] = useState([]);
+  const [CheckedAll, setCheckedAll] = useState(false);
   const [AddVehicleWorkingHours, setAddVehicleWorkingHours] = useState({
-    Sunday: { split: false },
-    Monday: { split: false },
-    Tuesday: { split: false },
-    Wednesday: { split: false },
-    Thursday: { split: false },
-    Friday: { split: false },
-    Saturday: { split: false },
+    Sunday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Monday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Tuesday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Wednesday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Thursday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Friday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Saturday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
   });
 
   const viewVehicleHandleClose = () => setViewShow(false);
@@ -280,6 +310,21 @@ function Vehicles(props) {
   }, [CheckboxList]);
   /* end checkbox */
 
+  /* start working hours checkbox */
+  const handleWorkingHoursChange = (e, type) => {
+    if (type == "all") {
+      setCheckedAll(e.target.checked);
+      Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
+        AddVehicleWorkingHours[key].checked = e.target.checked;
+      });
+    } else {
+      setCheckedAll(false);
+      AddVehicleWorkingHours[type].checked = e.target.checked;
+    }
+    setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
+  };
+  /* end working hours checkbox */
+
   /* start checkbox functionality */
   const handleMultipleZoneGroupDelete = () => {
     const Ids = SelectedVehicle.join(",");
@@ -404,8 +449,8 @@ function Vehicles(props) {
                             selectedValues={VehicleCity}
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
-                          // disablePreSelectedValues={ActionType == "view"}
-                          // disable={ActionType == "view"}
+                            // disablePreSelectedValues={ActionType == "view"}
+                            // disable={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -421,8 +466,8 @@ function Vehicles(props) {
                             selectedValues={VehicleCustomer}
                             onSelect={(data) => setVehicleCustomer(data)}
                             onRemove={(data) => setVehicleCustomer(data)}
-                          // disablePreSelectedValues={ActionType == "view"}
-                          // disable={ActionType == "view"}
+                            // disablePreSelectedValues={ActionType == "view"}
+                            // disable={ActionType == "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -523,8 +568,8 @@ function Vehicles(props) {
                                 selectedValues={VehicleZone}
                                 onSelect={(data) => setVehicleZone(data)}
                                 onRemove={(data) => setVehicleZone(data)}
-                              // disablePreSelectedValues={ActionType == "view"}
-                              // disable={ActionType == "view"}
+                                // disablePreSelectedValues={ActionType == "view"}
+                                // disable={ActionType == "view"}
                               />
                             </Form.Group>
                           </Col>
@@ -537,19 +582,18 @@ function Vehicles(props) {
                                 selectedValues={VehicleZoneGroup}
                                 onSelect={(data) => setVehicleZoneGroup(data)}
                                 onRemove={(data) => setVehicleZoneGroup(data)}
-                              // disablePreSelectedValues={ActionType == "view"}
-                              // disable={ActionType == "view"}
+                                // disablePreSelectedValues={ActionType == "view"}
+                                // disable={ActionType == "view"}
                               />
                             </Form.Group>
                           </Col>
                         </Row>
                       </div>
-                      <p class="model-fields-title">Driver Information</p>
+                      {/* <p class="model-fields-title">Driver Information</p>
                       <Col lg={6}>
                         <Form.Group className="my-4" controlId="">
                           <Form.Label>
                             Select Driver
-                            {/* <span className="require-star">*</span>{" "} */}
                           </Form.Label>
                           <Form.Select
                             className="custom-select"
@@ -564,7 +608,7 @@ function Vehicles(props) {
                             </Nav.Link>{" "}
                           </Form.Text>
                         </Form.Group>
-                      </Col>
+                      </Col> */}
                       <Row className="mb-3">
                         <Col lg={6}>
                           <div className="working-schedule-text mt-3">
@@ -598,477 +642,102 @@ function Vehicles(props) {
                                 </h5>
                               </Col>
                             </Row>
-                            <Row className="align-items-center my-3">
-                              <Col lg={3}>
-                                <div className="working-days-list">
-                                  <Form.Check
-                                    aria-label="option 1"
-                                    label="Sunday"
-                                  />
-                                </div>
-                              </Col>
-                              <Col lg={9}>
-                                <div className="working-time-slot">
-                                  <Form.Group controlId="">
-                                    <Form.Label>From</Form.Label>
-                                    <Form.Control type="time" placeholder="" />
-                                  </Form.Group>
-                                  <Form.Group>
-                                    <Form.Label>To</Form.Label>
-                                    <Form.Control type="time" placeholder=" " />
-                                  </Form.Group>
-                                  {AddVehicleWorkingHours.Sunday.split ? (
-                                    <>
-                                      <Form.Group controlId="">
-                                        <Form.Label>From</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=""
-                                        />
-                                      </Form.Group>
-                                      <Form.Group>
-                                        <Form.Label>To</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=" "
-                                        />
-                                      </Form.Group>
-                                    </>
-                                  ) : (
-                                    ""
-                                  )}
-                                  {AddVehicleWorkingHours.Sunday.split ? (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Sunday",
-                                          "continuous"
-                                        )
-                                      }
-                                    >
-                                      <MdChevronLeft /> continuous service{" "}
-                                    </Nav.Link>
-                                  ) : (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService("Sunday", "split")
-                                      }
-                                    >
-                                      Split Services <FiChevronRight />{" "}
-                                    </Nav.Link>
-                                  )}
-                                </div>
-                              </Col>
-                            </Row>
-                            <Row className="align-items-center my-3">
-                              <Col lg={3}>
-                                <div className="working-days-list">
-                                  <Form.Check
-                                    aria-label="option 1"
-                                    label="Monday"
-                                  />
-                                </div>
-                              </Col>
-                              <Col lg={9}>
-                                <div className="working-time-slot">
-                                  <Form.Group controlId="">
-                                    <Form.Label>from</Form.Label>
-                                    <Form.Control type="time" placeholder="" />
-                                  </Form.Group>
-                                  <Form.Group>
-                                    <Form.Label>to</Form.Label>
-                                    <Form.Control type="time" placeholder=" " />
-                                  </Form.Group>
-                                  {AddVehicleWorkingHours.Monday.split ? (
-                                    <>
-                                      <Form.Group controlId="">
-                                        <Form.Label>From</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=""
-                                        />
-                                      </Form.Group>
-                                      <Form.Group>
-                                        <Form.Label>To</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=" "
-                                        />
-                                      </Form.Group>
-                                    </>
-                                  ) : (
-                                    ""
-                                  )}
-                                  {AddVehicleWorkingHours.Monday.split ? (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Monday",
-                                          "continuous"
-                                        )
-                                      }
-                                    >
-                                      <MdChevronLeft /> continuous service{" "}
-                                    </Nav.Link>
-                                  ) : (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService("Monday", "split")
-                                      }
-                                    >
-                                      Split Services <FiChevronRight />{" "}
-                                    </Nav.Link>
-                                  )}
-                                </div>
-                              </Col>
-                            </Row>
-                            <Row className="align-items-center my-3">
-                              <Col lg={3}>
-                                <div className="working-days-list">
-                                  <Form.Check
-                                    aria-label="option 1"
-                                    label="Tuesday"
-                                  />
-                                </div>
-                              </Col>
-                              <Col lg={9}>
-                                <div className="working-time-slot">
-                                  <Form.Group controlId="">
-                                    <Form.Label>From</Form.Label>
-
-                                    <Form.Control type="time" placeholder="" />
-                                  </Form.Group>
-                                  <Form.Group>
-                                    <Form.Label>To</Form.Label>
-
-                                    <Form.Control type="time" placeholder=" " />
-                                  </Form.Group>
-                                  {AddVehicleWorkingHours.Tuesday.split ? (
-                                    <>
-                                      <Form.Group controlId="">
-                                        <Form.Label>From</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=""
-                                        />
-                                      </Form.Group>
-                                      <Form.Group>
-                                        <Form.Label>To</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=" "
-                                        />
-                                      </Form.Group>
-                                    </>
-                                  ) : (
-                                    ""
-                                  )}
-                                  {AddVehicleWorkingHours.Tuesday.split ? (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Tuesday",
-                                          "continuous"
-                                        )
-                                      }
-                                    >
-                                      <MdChevronLeft /> continuous service{" "}
-                                    </Nav.Link>
-                                  ) : (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService("Tuesday", "split")
-                                      }
-                                    >
-                                      Split Services <FiChevronRight />{" "}
-                                    </Nav.Link>
-                                  )}
-                                </div>
-                              </Col>
-                            </Row>
-                            <Row className="align-items-center my-3">
-                              <Col lg={3}>
-                                <div className="working-days-list">
-                                  <Form.Check
-                                    aria-label="option 1"
-                                    label="Wednesday"
-                                  />
-                                </div>
-                              </Col>
-                              <Col lg={9}>
-                                <div className="working-time-slot">
-                                  <Form.Group controlId="">
-                                    <Form.Label>From</Form.Label>
-                                    <Form.Control type="time" placeholder="" />
-                                  </Form.Group>
-                                  <Form.Group>
-                                    <Form.Label>To</Form.Label>
-                                    <Form.Control type="time" placeholder=" " />
-                                  </Form.Group>
-                                  {AddVehicleWorkingHours.Wednesday.split ? (
-                                    <>
-                                      <Form.Group controlId="">
-                                        <Form.Label>From</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=""
-                                        />
-                                      </Form.Group>
-                                      <Form.Group>
-                                        <Form.Label>To</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=" "
-                                        />
-                                      </Form.Group>
-                                    </>
-                                  ) : (
-                                    ""
-                                  )}
-                                  {AddVehicleWorkingHours.Wednesday.split ? (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Wednesday",
-                                          "continuous"
-                                        )
-                                      }
-                                    >
-                                      <MdChevronLeft /> continuous service{" "}
-                                    </Nav.Link>
-                                  ) : (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Wednesday",
-                                          "split"
-                                        )
-                                      }
-                                    >
-                                      Split Services <FiChevronRight />{" "}
-                                    </Nav.Link>
-                                  )}
-                                </div>
-                              </Col>
-                            </Row>
-                            <Row className="align-items-center my-3">
-                              <Col lg={3}>
-                                <div className="working-days-list">
-                                  <Form.Check
-                                    aria-label="option 1"
-                                    label="Thursday"
-                                  />
-                                </div>
-                              </Col>
-                              <Col lg={9}>
-                                <div className="working-time-slot">
-                                  <Form.Group controlId="">
-                                    <Form.Label>From</Form.Label>
-
-                                    <Form.Control type="time" placeholder="" />
-                                  </Form.Group>
-                                  <Form.Group>
-                                    <Form.Label>To</Form.Label>
-
-                                    <Form.Control type="time" placeholder=" " />
-                                  </Form.Group>
-                                  {AddVehicleWorkingHours.Thursday.split ? (
-                                    <>
-                                      <Form.Group controlId="">
-                                        <Form.Label>From</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=""
-                                        />
-                                      </Form.Group>
-                                      <Form.Group>
-                                        <Form.Label>To</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=" "
-                                        />
-                                      </Form.Group>
-                                    </>
-                                  ) : (
-                                    ""
-                                  )}
-                                  {AddVehicleWorkingHours.Thursday.split ? (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Thursday",
-                                          "continuous"
-                                        )
-                                      }
-                                    >
-                                      <MdChevronLeft /> continuous service{" "}
-                                    </Nav.Link>
-                                  ) : (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Thursday",
-                                          "split"
-                                        )
-                                      }
-                                    >
-                                      Split Services <FiChevronRight />{" "}
-                                    </Nav.Link>
-                                  )}
-                                </div>
-                              </Col>
-                            </Row>
-                            <Row className="align-items-center my-3">
-                              <Col lg={3}>
-                                <div className="working-days-list">
-                                  <Form.Check
-                                    aria-label="option 1"
-                                    label="Friday"
-                                  />
-                                </div>
-                              </Col>
-                              <Col lg={9}>
-                                <div className="working-time-slot">
-                                  <Form.Group controlId="">
-                                    <Form.Label>From</Form.Label>
-
-                                    <Form.Control type="time" placeholder="" />
-                                  </Form.Group>
-                                  <Form.Group>
-                                    <Form.Label>To</Form.Label>
-
-                                    <Form.Control type="time" placeholder=" " />
-                                  </Form.Group>
-                                  {AddVehicleWorkingHours.Friday.split ? (
-                                    <>
-                                      <Form.Group controlId="">
-                                        <Form.Label>From</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=""
-                                        />
-                                      </Form.Group>
-                                      <Form.Group>
-                                        <Form.Label>To</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=" "
-                                        />
-                                      </Form.Group>
-                                    </>
-                                  ) : (
-                                    ""
-                                  )}
-                                  {AddVehicleWorkingHours.Friday.split ? (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Friday",
-                                          "continuous"
-                                        )
-                                      }
-                                    >
-                                      <MdChevronLeft /> continuous service{" "}
-                                    </Nav.Link>
-                                  ) : (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService("Friday", "split")
-                                      }
-                                    >
-                                      Split Services <FiChevronRight />{" "}
-                                    </Nav.Link>
-                                  )}
-                                </div>
-                              </Col>
-                            </Row>
-                            <Row className="align-items-center my-3">
-                              <Col lg={3}>
-                                <div className="working-days-list">
-                                  <Form.Check
-                                    aria-label="option 1"
-                                    label="Saturday"
-                                  />
-                                </div>
-                              </Col>
-                              <Col lg={9}>
-                                <div className="working-time-slot">
-                                  <Form.Group controlId="">
-                                    <Form.Label>From</Form.Label>
-
-                                    <Form.Control type="time" placeholder="" />
-                                  </Form.Group>
-                                  <Form.Group>
-                                    <Form.Label>To</Form.Label>
-
-                                    <Form.Control type="time" placeholder=" " />
-                                  </Form.Group>
-                                  {AddVehicleWorkingHours.Saturday.split ? (
-                                    <>
-                                      <Form.Group controlId="">
-                                        <Form.Label>From</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=""
-                                        />
-                                      </Form.Group>
-                                      <Form.Group>
-                                        <Form.Label>To</Form.Label>
-                                        <Form.Control
-                                          type="time"
-                                          placeholder=" "
-                                        />
-                                      </Form.Group>
-                                    </>
-                                  ) : (
-                                    ""
-                                  )}
-                                  {AddVehicleWorkingHours.Saturday.split ? (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Saturday",
-                                          "continuous"
-                                        )
-                                      }
-                                    >
-                                      <MdChevronLeft /> continuous service{" "}
-                                    </Nav.Link>
-                                  ) : (
-                                    <Nav.Link
-                                      className="working-days-split-link"
-                                      onClick={() =>
-                                        handleWorkingService(
-                                          "Saturday",
-                                          "split"
-                                        )
-                                      }
-                                    >
-                                      Split Services <FiChevronRight />{" "}
-                                    </Nav.Link>
-                                  )}
-                                </div>
-                              </Col>
-                            </Row>
+                            {Object.entries(AddVehicleWorkingHours).map(
+                              ([key, val]) => {
+                                return (
+                                  <>
+                                    <Row className="align-items-center my-3">
+                                      <Col lg={3}>
+                                        <div className="working-days-list">
+                                          <Form.Check
+                                            aria-label="option 1"
+                                            label={key}
+                                            onChange={(e) =>
+                                              handleWorkingHoursChange(e, key)
+                                            }
+                                            checked={val.checked}
+                                          />
+                                        </div>
+                                      </Col>
+                                      <Col lg={9}>
+                                        <div className="working-time-slot">
+                                          <Form.Group controlId="">
+                                            <Form.Label>From</Form.Label>
+                                            <Form.Control
+                                              type="time"
+                                              placeholder=""
+                                            />
+                                          </Form.Group>
+                                          <Form.Group>
+                                            <Form.Label>To</Form.Label>
+                                            <Form.Control
+                                              type="time"
+                                              placeholder=" "
+                                            />
+                                          </Form.Group>
+                                          {val.split ? (
+                                            <>
+                                              <Form.Group controlId="">
+                                                <Form.Label>From</Form.Label>
+                                                <Form.Control
+                                                  type="time"
+                                                  placeholder=""
+                                                />
+                                              </Form.Group>
+                                              <Form.Group>
+                                                <Form.Label>To</Form.Label>
+                                                <Form.Control
+                                                  type="time"
+                                                  placeholder=" "
+                                                />
+                                              </Form.Group>
+                                            </>
+                                          ) : (
+                                            ""
+                                          )}
+                                          {val.split ? (
+                                            <Nav.Link
+                                              className="working-days-split-link"
+                                              onClick={() =>
+                                                handleWorkingService(
+                                                  key,
+                                                  "continuous"
+                                                )
+                                              }
+                                            >
+                                              <MdChevronLeft /> continuous
+                                              service{" "}
+                                            </Nav.Link>
+                                          ) : (
+                                            <Nav.Link
+                                              className="working-days-split-link"
+                                              onClick={() =>
+                                                handleWorkingService(
+                                                  key,
+                                                  "split"
+                                                )
+                                              }
+                                            >
+                                              Split Services <FiChevronRight />{" "}
+                                            </Nav.Link>
+                                          )}
+                                        </div>
+                                      </Col>
+                                    </Row>
+                                  </>
+                                );
+                              }
+                            )}
                             <Row className="align-items-center my-3">
                               <Col lg={3}>
                                 <div className="working-days-list">
                                   <Form.Check
                                     aria-label="option 1"
                                     label="Select All"
+                                    onChange={(e) =>
+                                      handleWorkingHoursChange(e, "all")
+                                    }
+                                    checked={CheckedAll}
                                   />
                                 </div>
                               </Col>
@@ -1231,12 +900,6 @@ function Vehicles(props) {
                               </td>
                               <td>{data.vehicle_type}</td>
                               <td>
-                                <div className="customer-detail">
-                                  <p>{data?.customer?.first_name}</p>
-                                  <p>{data?.customer?.role}</p>
-                                </div>
-                              </td>
-                              <td>
                                 <div className="tableBadge">
                                   <Badge
                                     className="tableBadge-schedule"
@@ -1261,6 +924,12 @@ function Vehicles(props) {
                                       </ul>
                                     </div>
                                   ) : null}
+                                </div>
+                              </td>
+                              <td>
+                                <div className="customer-detail">
+                                  <p>{data?.customer?.first_name}</p>
+                                  <p>{data?.customer?.role}</p>
                                 </div>
                               </td>
                               {/* <td>

@@ -60,8 +60,7 @@
     display: none;
 }
 .search-wrapper input.searchBox {
-    background-color: #fff;
-    border: 1px solid #ced4da;
+    background-color: #F5F8FA;
     padding: 0.375rem 0.75rem;
     font-size: 1rem;
     font-weight: 400;

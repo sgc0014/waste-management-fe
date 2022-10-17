@@ -56,8 +56,8 @@ span.work-status-badge.work-on{
 .add-location-btn:focus:not(:focus-visible) img{
     filter: inherit;
 }
-.new-wastemgmt-model.model-outline input, .new-wastemgmt-model.model-outline .form-select{
+/* .new-wastemgmt-model.model-outline input, .new-wastemgmt-model.model-outline .form-select{
     border: 1px solid #E9E9ED;
     background-color: transparent;
-}
+} */
   
