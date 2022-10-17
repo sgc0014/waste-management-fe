@@ -94,14 +94,15 @@ function Vehicles(props) {
   const [ButtonType, setButtonType] = useState("");
   const [VehicleType, setVehicleType] = useState("");
   const [VehicleZoneGroup, setVehicleZoneGroup] = useState([]);
+  const [CheckboxWorkingHoursList, setCheckboxWorkingHoursList] = useState([]);
   const [AddVehicleWorkingHours, setAddVehicleWorkingHours] = useState({
-    Sunday: { split: false },
-    Monday: { split: false },
-    Tuesday: { split: false },
-    Wednesday: { split: false },
-    Thursday: { split: false },
-    Friday: { split: false },
-    Saturday: { split: false },
+    Sunday: { split: false, Checked: false },
+    Monday: { split: false, Checked: false },
+    Tuesday: { split: false, Checked: false },
+    Wednesday: { split: false, Checked: false },
+    Thursday: { split: false, Checked: false },
+    Friday: { split: false, Checked: false },
+    Saturday: { split: false, Checked: false },
   });
 
   const viewVehicleHandleClose = () => setViewShow(false);
@@ -279,6 +280,22 @@ function Vehicles(props) {
     }
   }, [CheckboxList]);
   /* end checkbox */
+
+  /* start working hours checkbox */
+  const handleWorkingHoursAllChange = (e) => {
+    let newDatas = [];
+    AddVehicleWorkingHours?.map((data) => {
+      if (CheckboxWorkingHoursList.length > 0) {
+        newDatas = CheckboxWorkingHoursList?.map((Checkbox) => {
+          return { ...Checkbox, [data.id]: e.target.checked };
+        });
+      } else {
+        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      }
+    });
+    setCheckboxWorkingHoursList(newDatas);
+  };
+  /* end working hours checkbox */
 
   /* start checkbox functionality */
   const handleMultipleZoneGroupDelete = () => {
@@ -1069,6 +1086,9 @@ function Vehicles(props) {
                                   <Form.Check
                                     aria-label="option 1"
                                     label="Select All"
+                                    onChange={(e) =>
+                                      handleWorkingHoursAllChange(e)
+                                    }
                                   />
                                 </div>
                               </Col>
