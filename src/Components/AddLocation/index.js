@@ -19,8 +19,8 @@ import { getAllCustomers } from "../../Redux/Action/userAction.js";
 const AddLocation = (props) => {
   var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-  const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
+  const baseURL = `https://api.genio.co.il/api/user/login/`;
+  const locationUrl = `https://api.genio.co.il/api/location/addLocation/`;
 
   const { show, handleClose, handleAddType } = props;
   const { allLocationType, successAddLocation } = useSelector(
