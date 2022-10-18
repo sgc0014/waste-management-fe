@@ -110,7 +110,7 @@ function Register() {
           <Row className="justify-content-center">
             <Col lg={6}>
               <div className="text-center">
-                <img src={Logo} />
+                <img src={Logo} style={{ width: "50%" }} />
                 <h1 className="page-title">Sign Up</h1>
               </div>
               <Form>
