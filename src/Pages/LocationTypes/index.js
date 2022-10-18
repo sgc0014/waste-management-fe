@@ -48,9 +48,9 @@ function LocationTypes(props) {
   } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   let SERVER_URL = "http://132.145.149.69:8000";
-  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-  const baseLocationTypeurl = `http://132.145.149.69:8000/api/location/addLocationType/`;
-  const allLocationTypesUrl = `http://132.145.149.69:8000/api/location/allLocationTypes/`;
+  const baseURL = `https://api.genio.co.il/api/user/login/`;
+  const baseLocationTypeurl = `https://api.genio.co.il/api/location/addLocationType/`;
+  const allLocationTypesUrl = `https://api.genio.co.il/api/location/allLocationTypes/`;
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
     useState(false);
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
@@ -194,7 +194,7 @@ function LocationTypes(props) {
     setLocationTypeEditId(editId);
     axios
       .get(
-        `http://132.145.149.69:8000/api/location/accessSingleLocationType/${editId}/`,
+        `https://api.genio.co.il/api/location/accessSingleLocationType/${editId}/`,
 
         {
           headers: {
@@ -236,7 +236,7 @@ function LocationTypes(props) {
     }
     axios
       .put(
-        `http://132.145.149.69:8000/api/location/accessSingleLocationType/${locationTypeEditId}/`,
+        `https://api.genio.co.il/api/location/accessSingleLocationType/${locationTypeEditId}/`,
         {
           name: nameLocationTypeEdit,
           description: descriptionLocationTypeEdit,
@@ -842,76 +842,76 @@ function LocationTypes(props) {
                       {console.log("check  ===> ", currentTableData)}
                       {currentTableData
                         ? currentTableData?.map((data, index) => {
-                          return (
-                            <>
-                              <tr>
-                                <td>
-                                  <Form.Check
-                                    className="table-check-box"
-                                    aria-label="option 1"
-                                    onChange={(e) =>
-                                      handleSingleChecked(e, data.id)
-                                    }
-                                    checked={CheckboxList[data.id]}
-                                  />
-                                </td>
-                                {console.log("Data In Table : ", data)}
-                                <td>{data.name}</td>
-                                <td>{data.attribute}</td>
-                                <td>{data.description}</td>
-                                <td>{data.created_by.username}</td>
-                                <td>
-                                  {moment(data.createdAt).format(
-                                    "DD-MM-YYYY hh:mm:ss"
-                                  )}
-                                </td>
-                                <td>
-                                  <Dropdown className="action-dropdown">
-                                    <Dropdown.Toggle
-                                      variant=""
-                                      id="dropdown-basic"
-                                    >
-                                      Action
-                                    </Dropdown.Toggle>
-                                    <Dropdown.Menu>
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeEdit(
-                                            "view",
-                                            data.id
-                                          );
-                                        }}
+                            return (
+                              <>
+                                <tr>
+                                  <td>
+                                    <Form.Check
+                                      className="table-check-box"
+                                      aria-label="option 1"
+                                      onChange={(e) =>
+                                        handleSingleChecked(e, data.id)
+                                      }
+                                      checked={CheckboxList[data.id]}
+                                    />
+                                  </td>
+                                  {console.log("Data In Table : ", data)}
+                                  <td>{data.name}</td>
+                                  <td>{data.attribute}</td>
+                                  <td>{data.description}</td>
+                                  <td>{data.created_by.username}</td>
+                                  <td>
+                                    {moment(data.createdAt).format(
+                                      "DD-MM-YYYY hh:mm:ss"
+                                    )}
+                                  </td>
+                                  <td>
+                                    <Dropdown className="action-dropdown">
+                                      <Dropdown.Toggle
+                                        variant=""
+                                        id="dropdown-basic"
                                       >
-                                        View
-                                      </Dropdown.Item>
-                                      <Dropdown.Item
-                                        href="#"
-                                        // onClick={() => setshowEditModal(true)}
-                                        onClick={() => {
-                                          handleLocationTypeEdit(
-                                            "edit",
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeDelete(data.id);
-                                        }}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    </Dropdown.Menu>
-                                  </Dropdown>
-                                </td>
-                              </tr>
-                            </>
-                          );
-                        })
+                                        Action
+                                      </Dropdown.Toggle>
+                                      <Dropdown.Menu>
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeEdit(
+                                              "view",
+                                              data.id
+                                            );
+                                          }}
+                                        >
+                                          View
+                                        </Dropdown.Item>
+                                        <Dropdown.Item
+                                          href="#"
+                                          // onClick={() => setshowEditModal(true)}
+                                          onClick={() => {
+                                            handleLocationTypeEdit(
+                                              "edit",
+                                              data.id
+                                            );
+                                          }}
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeDelete(data.id);
+                                          }}
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      </Dropdown.Menu>
+                                    </Dropdown>
+                                  </td>
+                                </tr>
+                              </>
+                            );
+                          })
                         : ""}
                     </tbody>
                   </Table>

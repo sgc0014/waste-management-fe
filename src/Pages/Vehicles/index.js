@@ -98,6 +98,7 @@ function Vehicles(props) {
   const [CheckedAll, setCheckedAll] = useState(false);
   const [AnySelectedVal, setAnySelectedVal] = useState(false);
   const [ScheduleName, setScheduleName] = useState("");
+  const [CustomerOptions, setCustomerOptions] = useState([]);
   const [EditableScheduleName, setEditableScheduleName] = useState(false);
   const scheValue = {
     Sunday: {
@@ -166,6 +167,14 @@ function Vehicles(props) {
   useEffect(() => {
     dispatch(getAllVehicles());
   }, []);
+
+  useEffect(() => {
+    var tempCustomers = [];
+    allCustomer?.results?.map((custData) => {
+      tempCustomers.push({ id: custData.id, name: custData.customer_name });
+    });
+    setCustomerOptions(tempCustomers);
+  }, [allCustomer]);
 
   const handleSaveVehicle = (buttonType) => {
     setButtonType(buttonType);
@@ -521,7 +530,7 @@ function Vehicles(props) {
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Multiselect
-                            options={allCustomer?.results}
+                            options={CustomerOptions}
                             displayValue="name"
                             selectedValues={VehicleCustomer}
                             onSelect={(data) => setVehicleCustomer(data)}
@@ -682,7 +691,12 @@ function Vehicles(props) {
                             controlId=""
                           >
                             <Form.Select className="custom-select">
-                              <option>Default select</option>
+                              <option>Select schedule</option>
+                              {allVehicle?.results?.map((singleVehicle) => (
+                                <option value={singleVehicle.id}>
+                                  {singleVehicle.vehicle_name}
+                                </option>
+                              ))}
                             </Form.Select>
                           </Form.Group>
                         </Col>
@@ -1013,7 +1027,7 @@ function Vehicles(props) {
                         </th>
                         <th>Name</th>
                         <th>Type</th>
-                        <th>WORKING shift</th>
+                        <th>Working Shift</th>
                         <th>Customer</th>
                         {/* <th>Driver</th> */}
                         <th>CREATED BY</th>
@@ -1061,10 +1075,17 @@ function Vehicles(props) {
                                                     {key} :{" "}
                                                     {val.working_hours.map(
                                                       (hours) => (
-                                                        <span>
-                                                          {hours.from}-
-                                                          {hours.to}
-                                                        </span>
+                                                        <>
+                                                          <span>
+                                                            {hours.from}-
+                                                            {hours.to}
+                                                          </span>
+                                                          {val.split ? (
+                                                            <br />
+                                                          ) : (
+                                                            ""
+                                                          )}
+                                                        </>
                                                       )
                                                     )}
                                                   </li>
@@ -1332,7 +1353,7 @@ function Vehicles(props) {
                       </Col>
                     </Row>
                   </div>
-                  <p class="model-fields-title">Driver Information</p>
+                  {/* <p class="model-fields-title">Driver Information</p>
                   <Col lg={6}>
                     <Form.Group className="mb-5 " controlId="">
                       <Form.Label>
@@ -1343,7 +1364,7 @@ function Vehicles(props) {
                         <option>Default select</option>
                       </Form.Select>
                     </Form.Group>
-                  </Col>
+                  </Col> */}
                   <Row className="mt-5 mb-3">
                     <Col lg={6}>
                       <div className="working-schedule-text mt-3">

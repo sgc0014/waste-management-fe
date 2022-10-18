@@ -42,7 +42,7 @@ import {
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
-const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
+const locationUrl = `https://api.genio.co.il/api/location/addLocation/`;
 let id = 10;
 
 let PageSize = 10;
@@ -157,7 +157,7 @@ function Location(props) {
 
   var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+  const baseURL = `https://api.genio.co.il/api/user/login/`;
 
   let config = {
     headers: {
@@ -167,7 +167,7 @@ function Location(props) {
   };
 
   // ======================Start Add Location Type Handle==================================
-  const baseLocationTypeurl = `http://132.145.149.69:8000/api/location/addLocationType/`;
+  const baseLocationTypeurl = `https://api.genio.co.il/api/location/addLocationType/`;
 
   const locationtypeData = {
     name: nameLocationType,
@@ -179,7 +179,7 @@ function Location(props) {
 
   // ===========================Start Location Type Group====================================
   let tempLocation = [];
-  const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocationGroup/`;
+  const locationTypeGroupUrl = `https://api.genio.co.il/api/location/addLocationGroup/`;
 
   // ===========================End Location Type Group====================================
   useEffect(() => {
@@ -322,15 +322,12 @@ function Location(props) {
     setEditId(id);
     setshowEditModal(true);
     axios
-      .get(
-        `http://132.145.149.69:8000/api/location/accessSingleLocation/${id}/`,
-        {
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${getAccessToken}`,
-          },
-        }
-      )
+      .get(`https://api.genio.co.il/api/location/accessSingleLocation/${id}/`, {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${getAccessToken}`,
+        },
+      })
       .then((response) => {
         // setPost(response.data);
         dispatch(getAllCustomers());
@@ -402,7 +399,7 @@ function Location(props) {
       EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
     axios
       .put(
-        `http://132.145.149.69:8000/api/location/accessSingleLocation/${editId}/`,
+        `https://api.genio.co.il/api/location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
