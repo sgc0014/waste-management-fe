@@ -53,7 +53,10 @@ function Login() {
 
   useEffect(() => {
     if (isLoggedIn) {
-      history.push("dashboard");
+      const token = localStorage.getItem("token");
+      if (token && token != null) {
+        history.push("dashboard");
+      }
     }
   }, [isLoggedIn]);
 
