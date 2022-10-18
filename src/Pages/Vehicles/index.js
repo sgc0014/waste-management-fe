@@ -1090,16 +1090,12 @@ function Vehicles(props) {
                                 )}
                               </td>
                               <td>
-                                <div className="customer-detail">
-                                  <p>{data?.customer?.first_name}</p>
-                                  <p>{data?.customer?.role}</p>
-                                </div>
+                                {data.customer.map((custData) => (
+                                  <div className="customer-detail">
+                                    <p>{custData?.name}</p>
+                                  </div>
+                                ))}
                               </td>
-                              {/* <td>
-                                <span className="driver-name">
-                                  Andrew Thjomaski
-                                </span>{" "}
-                              </td> */}
                               <td>{data?.created_by?.email}</td>
                               <td>
                                 <Dropdown className="action-dropdown">
