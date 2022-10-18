@@ -1,4 +1,5 @@
 import axios from "../../axiosConfig.js";
+import axios1 from "axios";
 import {
   GET_ALL_CUSTOMERS,
   GET_DELETE_CUSTOMER_RESPONSE,
@@ -192,15 +193,26 @@ export const getPowerAPITokenResponse = (PowerBIData) => {
 };
 
 // login action
-export const login = (data) => (dispatch) =>
-  axios
-    .post(`/user/login/`, data)
+export const login = (data) => (dispatch) => {
+  axios1
+    .post(`https://api.genio.co.il/api/user/login/`, data)
     .then((response) => dispatch(getLoginResponse(response)))
     .catch((e) => dispatch(getLoginErrorResponse(e.response)));
+};
 
 export const getLoginResponse = (res) => {
   if (res.status == 200) {
     localStorage.setItem("token", res.data.token.access);
+    var role = "customer";
+    if (res.data.is_admin) {
+      role = "admin";
+    } else if (res.data.is_customer_admin) {
+      role = "customerAdmin";
+    } else if (res.data.is_service_provider) {
+      role = "serviceProvider";
+    }
+    localStorage.setItem("role", role);
+    localStorage.setItem("permissions", JSON.stringify(res.data.permissions));
     return {
       type: LOGIN,
       payload: res.data,
@@ -216,7 +228,7 @@ export const getLoginResponse = (res) => {
 export const getLoginErrorResponse = (res) => {
   return {
     type: LOGIN_FAIL,
-    payload: res.data,
+    payload: res?.data,
   };
 };
 
@@ -235,6 +247,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE, payload: {} }),
     dispatch({ type: GET_DELETE_CUSTOMER_TYPE_RESPONSE, payload: {} }),
     dispatch({ type: GET_UPDATED_SINGLE_CUSTOMER_TYPE, payload: {} }),
-    // dispatch({ type: LOGIN_FAIL, payload: {} }),
+    dispatch({ type: LOGIN_FAIL, payload: {} }),
   ]);
 };

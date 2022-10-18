@@ -24,6 +24,7 @@ import UserDetails from "../Pages/Users/profile";
 import Roles from "../Pages/Roles";
 import Dashboard from "../Pages/Dashboard";
 import { useDispatch, useSelector } from "react-redux";
+import ProtectedRoute from "./ProtectedRoute";
 
 export default function Routes() {
   const isLoggedIn = localStorage.getItem("token");
@@ -31,32 +32,29 @@ export default function Routes() {
   return (
     <div className="App">
       <Switch>
-        <Route
-          path="/userdetail/:id"
-          render={() => (isLoggedIn ? <UserDetails /> : <Redirect to="/" />)}
+        <ProtectedRoute path="/userdetail/:id" component={UserDetails} />
+        <ProtectedRoute path="/users" component={Users} />
+        <ProtectedRoute path="/roles" component={Roles} />
+        <ProtectedRoute path="/location" component={Location} />
+        <ProtectedRoute path="/locationtypes" component={LocationTypes} />
+        <ProtectedRoute
+          path="/locationtypegroup"
+          component={LocationTypeGroup}
         />
-        <Route
-          path="/users"
-          render={() => (isLoggedIn ? <Users /> : <Redirect to="/" />)}
-        />
-        <Route path="/roles" component={Roles} />
-        <Route path="/location" component={Location} />
-        <Route path="/locationtypes" component={LocationTypes} />
-        <Route path="/locationtypegroup" component={LocationTypeGroup} />
-        <Route path="/zonetypes" component={ZoneTypes} />
-        <Route path="/zonegroups" component={ZoneGroups} />
-        <Route path="/zones" component={AddZone} />
-        <Route path="/zones/add" component={AddZone} />
-        <Route path="/places" component={Places} />
-        <Route path="/customers" component={Customers} />
-        <Route path="/customertypes" component={Customertypes} />
-        <Route path="/vehicles" component={Vehicles} />
-        <Route path="/vehicleGroups" component={VehicleGroups} />
-        <Route path="/contracts" component={Contracts} />
-        <Route path="/bins" component={Bins} />
-        <Route path="/cities" component={Cities} />
-        <Route path="/objects" component={Objects} />
-        <Route path="/dashboard" component={Dashboard} />
+        <ProtectedRoute path="/zonetypes" component={ZoneTypes} />
+        <ProtectedRoute path="/zonegroups" component={ZoneGroups} />
+        <ProtectedRoute path="/zones" component={AddZone} />
+        <ProtectedRoute path="/zones/add" component={AddZone} />
+        <ProtectedRoute path="/places" component={Places} />
+        <ProtectedRoute path="/customers" component={Customers} />
+        <ProtectedRoute path="/customertypes" component={Customertypes} />
+        <ProtectedRoute path="/vehicles" component={Vehicles} />
+        <ProtectedRoute path="/vehicleGroups" component={VehicleGroups} />
+        <ProtectedRoute path="/contracts" component={Contracts} />
+        <ProtectedRoute path="/bins" component={Bins} />
+        <ProtectedRoute path="/cities" component={Cities} />
+        <ProtectedRoute path="/objects" component={Objects} />
+        <ProtectedRoute path="/dashboard" component={Dashboard} />
         <Route path="/register" component={Register} />
         <Route path="/login" component={Login} />
         <Route path="/" exact component={Login} />
