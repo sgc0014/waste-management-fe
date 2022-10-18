@@ -1332,7 +1332,7 @@ function Vehicles(props) {
                       </Col>
                     </Row>
                   </div>
-                  <p class="model-fields-title">Driver Information</p>
+                  {/* <p class="model-fields-title">Driver Information</p>
                   <Col lg={6}>
                     <Form.Group className="mb-5 " controlId="">
                       <Form.Label>
@@ -1343,7 +1343,7 @@ function Vehicles(props) {
                         <option>Default select</option>
                       </Form.Select>
                     </Form.Group>
-                  </Col>
+                  </Col> */}
                   <Row className="mt-5 mb-3">
                     <Col lg={6}>
                       <div className="working-schedule-text mt-3">
