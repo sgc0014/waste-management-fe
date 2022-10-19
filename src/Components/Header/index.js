@@ -11,7 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useHistory, useLocation, useNavigate } from "react-router-dom";
 
 const Header = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
   let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
@@ -76,14 +76,14 @@ const Header = () => {
 
   useEffect(() => {
     if (!isLoggedIn) {
-      history.push("/");
+      navigate("/");
     }
   }, [isLoggedIn]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token || token === null) {
-      history.push("/");
+      navigate("/");
     }
   }, []);
 
@@ -126,13 +126,13 @@ const Header = () => {
           window.location.pathname != "/roles" &&
           FirstheaderButton?.title ? (
             <div className="view-zones">
-              <Nav.Link onClick={() => history.push(FirstheaderButton?.url)}>
+              <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">
                   View {FirstheaderButton?.title}
                 </Button>
               </Nav.Link>
               {SecondheaderButton?.title ? (
-                <Nav.Link onClick={() => history.push(SecondheaderButton?.url)}>
+                <Nav.Link onClick={() => navigate(SecondheaderButton?.url)}>
                   <Button className="btn view-header-btn">
                     View {SecondheaderButton?.title}
                   </Button>

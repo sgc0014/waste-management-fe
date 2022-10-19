@@ -37,7 +37,7 @@ import backArrow from "../../../src/assets/images/back-arrow.svg";
 
 import { MdOutlineWork, MdDashboard } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
-import { useHistory, useLocation, useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 // sidebar-view
 import Accordion from "react-bootstrap/Accordion";
@@ -79,7 +79,7 @@ import VehicleGroups from "../../Pages/VehicleGroups";
 import Dashboard from "../../Pages/Dashboard";
 
 const SideBar = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const location = useLocation();
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
@@ -194,9 +194,7 @@ const SideBar = () => {
                                         "location"
                                       ) ? (
                                         <Nav.Link
-                                          onClick={() =>
-                                            history.push("/location")
-                                          }
+                                          onClick={() => navigate("/location")}
                                           className={
                                             path === "/location" ? "active" : ""
                                           }
@@ -212,7 +210,7 @@ const SideBar = () => {
                                       ) ? (
                                         <Nav.Link
                                           onClick={() =>
-                                            history.push("/locationtypes")
+                                            navigate("/locationtypes")
                                           }
                                           className={
                                             path === "/locationtypes"
@@ -231,7 +229,7 @@ const SideBar = () => {
                                       ) ? (
                                         <Nav.Link
                                           onClick={() =>
-                                            history.push("/locationtypegroup")
+                                            navigate("/locationtypegroup")
                                           }
                                           className={
                                             path === "/locationtypegroup"
@@ -249,7 +247,7 @@ const SideBar = () => {
                                           onClick={
                                             () =>
                                               (window.location.href = "zones")
-                                            // history.push("/zones")
+                                            // navigate("/zones")
                                           }
                                           className={
                                             path === "/zones" ? "active" : ""
@@ -265,9 +263,7 @@ const SideBar = () => {
                                         "zone_type"
                                       ) ? (
                                         <Nav.Link
-                                          onClick={() =>
-                                            history.push("/zonetypes")
-                                          }
+                                          onClick={() => navigate("/zonetypes")}
                                           className={
                                             path === "/zonetypes"
                                               ? "active"
@@ -285,7 +281,7 @@ const SideBar = () => {
                                       ) ? (
                                         <Nav.Link
                                           onClick={() =>
-                                            history.push("/zonegroups")
+                                            navigate("/zonegroups")
                                           }
                                           className={
                                             path === "/zonegroups"
@@ -308,9 +304,7 @@ const SideBar = () => {
                                       {/* <TiGroup /> */}
                                       <img src={listicon6} alt="" />
                                       <Nav.Link
-                                        onClick={() =>
-                                          history.push("/customers")
-                                        }
+                                        onClick={() => navigate("/customers")}
                                         className={
                                           path === "/customers" ? "active" : ""
                                         }
@@ -326,7 +320,7 @@ const SideBar = () => {
                                         <Nav className="">
                                           <Nav.Link
                                             onClick={() =>
-                                              history.push("/customers")
+                                              navigate("/customers")
                                             }
                                             className={
                                               path === "/customers"
@@ -347,7 +341,7 @@ const SideBar = () => {
                                         <Nav className="">
                                           <Nav.Link
                                             onClick={() =>
-                                              history.push("/customertypes")
+                                              navigate("/customertypes")
                                             }
                                             className={
                                               path === "/customertypes"
@@ -382,7 +376,7 @@ const SideBar = () => {
                                         ) ? (
                                           <Nav.Link
                                             onClick={() =>
-                                              history.push("/vehicles")
+                                              navigate("/vehicles")
                                             }
                                           >
                                             Vehicles
@@ -396,7 +390,7 @@ const SideBar = () => {
                                         ) ? (
                                           <Nav.Link
                                             onClick={() =>
-                                              history.push("/vehicleGroups")
+                                              navigate("/vehicleGroups")
                                             }
                                           >
                                             Vehicle Groups
@@ -409,9 +403,7 @@ const SideBar = () => {
                                           "driver"
                                         ) ? (
                                           <Nav.Link
-                                            onClick={() =>
-                                              history.push("/drivers")
-                                            }
+                                            onClick={() => navigate("/drivers")}
                                           >
                                             Drivers
                                           </Nav.Link>
@@ -437,7 +429,7 @@ const SideBar = () => {
                                 {CheckIsIiAccessible("menu", "object") ? (
                                   <Accordion.Item eventKey="3">
                                     <Accordion.Header
-                                      onClick={() => history.push("/objects")}
+                                      onClick={() => navigate("/objects")}
                                     >
                                       <img src={listicon8} alt="" /> Objects
                                     </Accordion.Header>
@@ -455,7 +447,7 @@ const SideBar = () => {
                                 {CheckIsIiAccessible("menu", "city") ? (
                                   <Accordion.Item eventKey="5">
                                     <Accordion.Header
-                                      onClick={() => history.push("/cities")}
+                                      onClick={() => navigate("/cities")}
                                     >
                                       <img src={listicon9} alt="" />
                                       <Nav.Link>Cities</Nav.Link>
@@ -516,7 +508,7 @@ const SideBar = () => {
                                   <Accordion.Body>
                                     <Nav className="">
                                       <Nav.Link
-                                        onClick={() => history.push("/users")}
+                                        onClick={() => navigate("/users")}
                                         className={
                                           path === "/users" ? "active" : ""
                                         }
@@ -526,7 +518,7 @@ const SideBar = () => {
                                     </Nav>
                                     <Nav className="">
                                       <Nav.Link
-                                        onClick={() => history.push("/roles")}
+                                        onClick={() => navigate("/roles")}
                                         className={
                                           path === "/roles" ? "active" : ""
                                         }
