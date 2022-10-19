@@ -1415,12 +1415,12 @@ function Vehicles(props) {
                                     >
                                       <Modal.Header closeButton>
                                         <Modal.Title>
-                                          Delete Customer Type
+                                          Delete Vehicle
                                         </Modal.Title>
                                       </Modal.Header>
                                       <Modal.Body>
                                         Are you sure you want to delete this
-                                        Location?
+                                        Vehicle?
                                       </Modal.Body>
                                       <Modal.Footer>
                                         <Button
@@ -1471,10 +1471,10 @@ function Vehicles(props) {
             onHide={handleMultipleDeleteModalClose}
           >
             <Modal.Header closeButton>
-              <Modal.Title>Delete Zone Group</Modal.Title>
+              <Modal.Title>Delete Vehicles</Modal.Title>
             </Modal.Header>
             <Modal.Body>
-              Are you sure you want to delete all selected Zone Groups?
+              Are you sure you want to delete all selected Vehicles?
             </Modal.Body>
             <Modal.Footer>
               <Button
