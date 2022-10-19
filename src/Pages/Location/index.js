@@ -637,6 +637,7 @@ function Location(props) {
       dispatch(getLocationDetail());
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
+      dispatch(setInitialVal());
     }
   }, [successSelectedDeleteLocation]);
 
