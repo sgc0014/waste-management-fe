@@ -825,7 +825,7 @@ function Customers(props) {
                           <>
                             <tr>
                               <td>
-                                <Form.Check
+                                <Form.Checkb
                                   className="table-check-box"
                                   aria-label="option 1"
                                   onChange={(e) =>

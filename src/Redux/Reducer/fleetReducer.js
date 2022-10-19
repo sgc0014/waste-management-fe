@@ -3,6 +3,8 @@ import {
   GET_ALL_VEHICLE_TYPES,
   GET_SUCCESS_ADDED_VEHICLE,
   GET_ALL_VEHICLE_GROUPS,
+  GET_SINGLE_VEHICLE,
+  GET_SUCCESS_SINGLE_VEHICLE_UPDATE,
 } from "../Action/types.js";
 
 const initialState = {
@@ -10,6 +12,8 @@ const initialState = {
   allVehicleType: {},
   successAddedVehicle: {},
   allVehicleGroup: {},
+  singleVehicle: {},
+  successUpdatedVehicle: {},
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -36,6 +40,18 @@ const fleetReducer = (state = initialState, action) => {
       return {
         ...state,
         allVehicleGroup: action.payload,
+      };
+      break;
+    case GET_SINGLE_VEHICLE:
+      return {
+        ...state,
+        singleVehicle: action.payload,
+      };
+      break;
+    case GET_SUCCESS_SINGLE_VEHICLE_UPDATE:
+      return {
+        ...state,
+        successUpdatedVehicle: action.payload,
       };
       break;
     default:
