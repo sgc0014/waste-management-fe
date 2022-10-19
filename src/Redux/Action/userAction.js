@@ -234,7 +234,7 @@ export const getLoginErrorResponse = (res) => {
 
 export const logout = () => {
   localStorage.clear();
-  return { type: LOGOUT, payload: {} };
+  return { type: LOGOUT, payload: 200 };
 };
 
 export const setInitialVal = () => (dispatch) => {
