@@ -86,9 +86,9 @@ function Vehicles(props) {
   const [VehicleCity, setVehicleCity] = useState("");
   const [VehicleCustomer, setVehicleCustomer] = useState("");
   const [VehicleStatus, setVehicleStatus] = useState("");
-  const [VehicleObject, setVehicleObject] = useState([]);
-  const [VehicleLocationType, setVehicleLocationType] = useState("");
-  const [VehicleLocation, setVehicleLocation] = useState("");
+  const [VehicleObject, setVehicleObject] = useState(null);
+  const [VehicleLocationType, setVehicleLocationType] = useState(null);
+  const [VehicleLocation, setVehicleLocation] = useState(null);
   const [VehicleZone, setVehicleZone] = useState("");
   const [VehicleDriver, setVehicleDriver] = useState("");
   const [ButtonType, setButtonType] = useState("");
@@ -195,14 +195,14 @@ function Vehicles(props) {
       toast.error("Please enter Vehicle Identification Number");
       requiredCheck = true;
     }
-    if (VehicleLocation === "") {
-      toast.error("Please select Vehicle Location");
-      requiredCheck = true;
-    }
-    if (VehicleLocationType === "") {
-      toast.error("Please select Vehicle Location type");
-      requiredCheck = true;
-    }
+    // if (VehicleLocation === "") {
+    //   toast.error("Please select Vehicle Location");
+    //   requiredCheck = true;
+    // }
+    // if (VehicleLocationType === "") {
+    //   toast.error("Please select Vehicle Location type");
+    //   requiredCheck = true;
+    // }
     if (VehicleCustomer === "") {
       toast.error("Please select customer");
       requiredCheck = true;
@@ -578,10 +578,7 @@ function Vehicles(props) {
                         <Row>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Link Location Type{" "}
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
+                              <Form.Label>Link Location Type </Form.Label>
                               <Form.Select
                                 onChange={(e) =>
                                   setVehicleLocationType(e.target.value)
@@ -605,10 +602,7 @@ function Vehicles(props) {
                           </Col>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Link Location{" "}
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
+                              <Form.Label>Link Location </Form.Label>
                               <Form.Select
                                 onChange={(e) =>
                                   setVehicleLocation(e.target.value)
@@ -1054,7 +1048,8 @@ function Vehicles(props) {
                               </td>
                               <td>{data.vehicle_type}</td>
                               <td>
-                                {Object.entries(data.schedule).length > 0 ? (
+                                {data.schedule &&
+                                Object.entries(data.schedule).length > 0 ? (
                                   <div className="tableBadge">
                                     <Badge
                                       className="tableBadge-schedule"
