@@ -14,6 +14,7 @@ import {
   Pagination,
 } from "react-bootstrap";
 import MapboxMap from "../../Components/Map/MapboxMap";
+import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import PolygonGoogleMap from "../../Components/Map/PolygonGoogleMap";
 import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
 import CustomPagination from "../../CustomPagination";
@@ -32,6 +33,7 @@ import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
+import { CheckIsItAccessible } from "../../Helper.js";
 import { Multiselect } from "multiselect-react-dropdown";
 import {
   getZoneTypesList,
@@ -62,6 +64,7 @@ const AddZone = (props) => {
     SuccessUpdateZone,
   } = useSelector((state) => state.zoneReducer);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const baseURL = `https://api.genio.co.il/api/user/login/`;
   const allZoneTypesUrl = `https://api.genio.co.il/api/zone/allZones/`;
@@ -97,6 +100,9 @@ const AddZone = (props) => {
   const [PolygonFeature, setPolygonFeature] = useState([]);
   const [EditFeature, setEditFeature] = useState([]);
   const [EditPolygonFeature, setEditPolygonFeature] = useState([]);
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [Customers, setCustomers] = useState([]);
+  const [EditCustomers, setEditCustomers] = useState([]);
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
@@ -129,6 +135,11 @@ const AddZone = (props) => {
     );
   };
 
+  const handleAddZones = () => {
+    dispatch(getZoneTypesList());
+    handleShow();
+  }
+  
   useEffect(() => {
     const accessToken =
       "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
@@ -228,8 +239,19 @@ const AddZone = (props) => {
   }, [zone]);
 
   useEffect(() => {
-    dispatch(getZoneTypesList());
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
+
+  useEffect(() => {
     dispatch(getZoneList());
+    dispatch(getAllCustomers());
   }, []);
 
   const handledeleteZone = (deleteId) => {
@@ -309,11 +331,15 @@ const AddZone = (props) => {
       polygon_latlng: PolygonFeature,
       marker_latlng: feature,
     };
+    let tempCustomers = [];
+    Customers &&
+    Customers?.map((data) => tempCustomers.push(data.id));
     const usersData = {
       polygons: cordinates_data,
       name: zoneTypesName,
       type: zoneType,
       vehicles: SelectedVehicles,
+      customer: tempCustomers
     };
     dispatch(saveZone(usersData));
   };
@@ -338,6 +364,7 @@ const AddZone = (props) => {
     setEditId(id);
     dispatch(getSingleZone(id));
     dispatch(getAllVehicles());
+    dispatch(getAllCustomers());
   };
 
   useEffect(() => {
@@ -347,6 +374,19 @@ const AddZone = (props) => {
       setEditZonePolygons(singleZone?.polygons);
       setEditPolygonFeature(singleZone?.polygons?.polygon_latlng);
       setEditFeature(singleZone?.polygons?.marker_latlng);
+      let tempCustomers = [];
+      singleZone?.customer &&
+        singleZone?.customer.map((customerdata) => {
+          allCustomer?.results?.map((data) => {
+            if (data.id == customerdata) {
+              tempCustomers.push({
+                id: data.id,
+                name: data.customer_name,
+              });
+            }
+          });
+        });
+        setEditCustomers(tempCustomers);
     }
   }, [singleZone]);
 
@@ -371,11 +411,15 @@ const AddZone = (props) => {
       polygon_latlng: EditPolygonFeature,
       marker_latlng: EditFeature,
     };
+    let tempCustomers = [];
+    EditCustomers &&
+    EditCustomers?.map((data) => tempCustomers.push(data.id));
     const usersData = {
       polygons: cordinates_data,
       name: EditZoneName,
       type: EditZoneType,
       vehicles: EditSelectedVehicle,
+      customer: tempCustomers
     };
     dispatch(updateSingleZone(EditId, usersData));
   };
@@ -425,7 +469,7 @@ const AddZone = (props) => {
 
                 {/* <Button className="zone-btn" onClick={handleShow}> + Add Zone</Button> */}
 
-                <Button className="zone-btn" onClick={handleShow}>
+                <Button className="zone-btn" onClick={handleAddZones}>
                   {" "}
                   + Add Zone
                 </Button>
@@ -617,6 +661,21 @@ const AddZone = (props) => {
                                 <img src={addLocation} className alt="" />
                               </a>
                             </Form.Group>
+                            {CheckIsItAccessible("assignCustomer", "zone") && (
+                              <Form.Group
+                                className="mb-6 zone-type-created add-location-field"
+                                controlId=""
+                              >
+                                <Form.Label>Assign Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={Customers}
+                                  onSelect={(data) => setCustomers(data)}
+                                  onRemove={(data) => setCustomers(data)}
+                                />
+                              </Form.Group>
+                            )}
                           </Col>
                           <Col lg={6}>
                             <Form.Group
@@ -633,6 +692,7 @@ const AddZone = (props) => {
                             </Form.Group>
                           </Col>
                         </Row>
+
                       </Row>
                     </Form>
                   </Modal.Body>
@@ -890,6 +950,21 @@ const AddZone = (props) => {
                         <img src={addLocation} className alt="" />
                       </a>
                     </Form.Group>
+                    {CheckIsItAccessible("assignCustomer", "zone") && (
+                      <Form.Group
+                        className="mb-6 zone-type-created add-location-field"
+                        controlId=""
+                      >
+                        <Form.Label>Assign Customer(s)</Form.Label>
+                        <Multiselect
+                          options={CustomersOptions}
+                          displayValue="name"
+                          selectedValues={EditCustomers}
+                          onSelect={(data) => setEditCustomers(data)}
+                          onRemove={(data) => setEditCustomers(data)}
+                        />
+                      </Form.Group>
+                    )}
                   </Col>
                   <Col lg={7}>
                     <Form.Group

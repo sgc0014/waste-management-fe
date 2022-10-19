@@ -22,6 +22,8 @@ import { Multiselect } from "multiselect-react-dropdown";
 import addLocation from "../../assets/images/add_location.svg";
 import closeIcon from "../../assets/images/close.svg";
 import CustomPagination from "../../CustomPagination";
+import { CheckIsItAccessible } from "../../Helper.js";
+import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import "../../Css/Drivers.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -39,10 +41,14 @@ let PageSize = 10;
 
 function Drivers(props) {
   const dispatch = useDispatch();
+  const { allCustomer } = useSelector((state) => state.userReducer);
   const { show, handleClose, handleShow } = props;
   const [viewAction, setviewAction] = useState(false);
   const [editAction, seteditAction] = useState(false);
   const [showFilterModal, setshowFilterModal] = useState(false);
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [Customers, setCustomers] = useState([]);
+  const [EditCustomers, setEditCustomers] = useState([]);
   const handleFilterModalClose = () => setshowFilterModal(false);
 
   const [addDriverShow, addDriverSetShow] = useState(false);
@@ -69,6 +75,8 @@ function Drivers(props) {
   const [buttonType, setbuttonType] = useState("");
   const [DriverVehicle, setDriverVehicle] = useState([]);
   const [Vehicles, setVehicles] = useState([]);
+  const [EditDriverCustomer, setEditDriverCustomer] = useState([]);
+  const [DriverCustomer, setDriverCustomer] = useState([]);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const {
     allDrivers,
@@ -82,6 +90,7 @@ function Drivers(props) {
   useEffect(() => {
     dispatch(getDrivers());
     dispatch(getAllVehicles());
+    dispatch(getAllCustomers());
   }, []);
   // start update driver
   const editDriver = (id, DriverData) => {
@@ -105,6 +114,10 @@ function Drivers(props) {
     let tempVehicle = [];
     DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
     DriverData.vehicle = tempVehicle;
+
+    let tempCusomer = [];
+    EditDriverCustomer && EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
+    DriverData.customer = tempCusomer;
     setEditDriverModalShow(false);
     setViewDriverModalShow(false);
     dispatch(updateSingleDriver(id, DriverData));
@@ -184,6 +197,7 @@ function Drivers(props) {
 
     setDriverID(driver_id);
     dispatch(getSingleDriver(driver_id));
+    dispatch(getAllCustomers());
   };
 
   useEffect(() => {
@@ -215,6 +229,21 @@ function Drivers(props) {
         });
       DriverData.vehicle = temp;
       setDriverVehicle(temp);
+      let tempcustomers = [];
+      singleDriver?.customer &&
+      singleDriver?.customer.map((vehicledata) => {
+          console.log("check not ggeting -=-> ", vehicledata,allCustomer?.results);
+          allCustomer?.results?.map((data) => {
+            if (data.id == vehicledata.id) {
+              tempcustomers.push({
+                id: data?.id,
+                name: data?.customer_name,
+              });
+            }
+          });
+        });
+      DriverData.customer = tempcustomers;
+      setEditDriverCustomer(tempcustomers);
       setDriverData({ ...DriverData });
     }
   }, [singleDriver]);
@@ -235,6 +264,7 @@ function Drivers(props) {
     phone: "",
     work_status: "Off Work",
     vehicle: [],
+    customer: []
   });
 
   const createDriver = (ButtonType) => {
@@ -267,6 +297,11 @@ function Drivers(props) {
     DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
 
     DriverData.vehicle = tempVehicle;
+
+    let tempCustomers = [];
+    Customers &&
+    Customers?.map((data) => tempCustomers.push(data.id));
+    DriverData.customer = tempCustomers;
     // if (AssignVehicle === []) {
     //   toast.error("Please Select Assign Vehicle!");
     //   requiredCheck = true;
@@ -293,6 +328,7 @@ function Drivers(props) {
       DriverData.phone = "";
       DriverData.work_status = "";
       DriverData.vehicle = [];
+      DriverData.customer = [];
       setDriverVehicle([]);
       setDriverData({ ...DriverData });
       dispatch(getDrivers());
@@ -377,6 +413,17 @@ function Drivers(props) {
       toast.success("Drivers Deleted Successfully");
     }
   }, [SuccessDeleteDriver]);
+
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
 
   return (
     <>
@@ -493,6 +540,7 @@ function Drivers(props) {
                             vehicle: [],
                           });
                           dispatch(getAllVehicles());
+                          dispatch(getAllCustomers());
                         }}
                       >
                         <MdOutlineAdd /> Add Driver
@@ -616,6 +664,19 @@ function Drivers(props) {
                                     </button>
                                   </div>
                                 </Form.Group>
+                                {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br/>
+                                  <Form.Group className="" controlId="">
+                                    <Form.Label>Assign Customer(s)</Form.Label>
+                                    <Multiselect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={Customers}
+                                      onSelect={(data) => setCustomers(data)}
+                                      onRemove={(data) => setCustomers(data)}
+                                      // disable={ActionType=='view'}
+                                    />
+                                  </Form.Group></>
+                                )}
                               </Col>
                               <Col lg={6}>
                                 <Form.Group
@@ -910,6 +971,19 @@ function Drivers(props) {
                           </button>
                         </div>
                       </Form.Group>
+                      {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br/>
+                                  <Form.Group className="" controlId="">
+                                    <Form.Label>Assign Customer(s)</Form.Label>
+                                    <Multiselect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={EditDriverCustomer}
+                                      onSelect={(data) => setEditDriverCustomer(data)}
+                                      onRemove={(data) => setEditDriverCustomer(data)}
+                                      disable={viewAction}
+                                    />
+                                  </Form.Group></>
+                                )}
                     </Col>
                   ) : (
                     ""
@@ -937,6 +1011,19 @@ function Drivers(props) {
                     </Form.Group>
                   </Col>
                 </Row>
+                {viewAction && CheckIsItAccessible("assignCustomer", "zone_group") && (
+                <Col lg={6}>
+                  <Form.Label>Assign Customer(s)</Form.Label>
+                  <Multiselect
+                    options={CustomersOptions}
+                    displayValue="name"
+                    selectedValues={EditDriverCustomer}
+                    onSelect={(data) => setEditDriverCustomer(data)}
+                    onRemove={(data) => setEditDriverCustomer(data)}
+                    disable={viewAction}
+                  />
+                </Col>
+                )}
                 {viewAction && !editAction ? (
                   <Col lg={6}>
                     <Form.Group className="mt-3" controlId="">
