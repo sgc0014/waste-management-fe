@@ -13,6 +13,7 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import { CustomizedButton } from "../../Components";
+import { CheckIsItAccessible } from "../../Helper.js";
 import moment from "moment";
 import closeIcon from "../../assets/images/close.svg";
 import CustomPagination from "../../CustomPagination";
@@ -681,21 +682,23 @@ function LocationTypeGroup(props) {
                           icon={addIconColor}
                           name="Add Type"
                         />
-
-                        <CustomizedButton
-                          variant=""
-                          onClick={() => setshowLocationModal(true)}
-                          icon={addIconColor}
-                          name="Add Location"
-                        />
-
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={handleShow}
-                          icon={addIconColor}
-                          name="Add Group"
-                        />
+                        {CheckIsItAccessible("add", "location") && (
+                          <CustomizedButton
+                            variant=""
+                            onClick={() => setshowLocationModal(true)}
+                            icon={addIconColor}
+                            name="Add Location"
+                          />
+                        )}
+                        {CheckIsItAccessible("add", "location_group") && (
+                          <CustomizedButton
+                            variant=""
+                            className="btn btn-fill"
+                            onClick={handleShow}
+                            icon={addIconColor}
+                            name="Add Group"
+                          />
+                        )}
                       </>
                     )}
 
