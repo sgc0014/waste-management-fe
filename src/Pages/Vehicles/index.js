@@ -96,7 +96,11 @@ function Vehicles(props) {
   const [VehicleZoneGroup, setVehicleZoneGroup] = useState([]);
   const [CheckboxWorkingHoursList, setCheckboxWorkingHoursList] = useState([]);
   const [CheckedAll, setCheckedAll] = useState(false);
-  const [AddVehicleWorkingHours, setAddVehicleWorkingHours] = useState({
+  const [AnySelectedVal, setAnySelectedVal] = useState(false);
+  const [ScheduleName, setScheduleName] = useState("");
+  const [CustomerOptions, setCustomerOptions] = useState([]);
+  const [EditableScheduleName, setEditableScheduleName] = useState(false);
+  const scheValue = {
     Sunday: {
       split: false,
       Checked: false,
@@ -132,7 +136,9 @@ function Vehicles(props) {
       Checked: false,
       working_hours: [],
     },
-  });
+  };
+  const [AddVehicleWorkingHours, setAddVehicleWorkingHours] =
+    useState(scheValue);
 
   const viewVehicleHandleClose = () => setViewShow(false);
   const viewVehicleHandleShow = () => setViewShow(true);
@@ -140,6 +146,7 @@ function Vehicles(props) {
   const deleteModalhandleShow = () => deleteModaSetShow(true);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
+
   const schedule = (id) => {
     setShowText(!false);
     setScheduleDataId(id);
@@ -160,6 +167,14 @@ function Vehicles(props) {
   useEffect(() => {
     dispatch(getAllVehicles());
   }, []);
+
+  useEffect(() => {
+    var tempCustomers = [];
+    allCustomer?.results?.map((custData) => {
+      tempCustomers.push({ id: custData.id, name: custData.customer_name });
+    });
+    setCustomerOptions(tempCustomers);
+  }, [allCustomer]);
 
   const handleSaveVehicle = (buttonType) => {
     setButtonType(buttonType);
@@ -205,13 +220,24 @@ function Vehicles(props) {
     VehicleZone && VehicleZone?.map((data) => tempZones.push(data.id));
     VehicleZoneGroup &&
       VehicleZoneGroup?.map((data) => tempZoneGroups.push(data.id));
+
+    var scheduleData = {};
+    Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
+      if (val.checked) {
+        scheduleData[key] = {
+          split: val.checked,
+          working_hours: val.working_hours,
+        };
+      }
+    });
+
     const vehicleData = {
       vehicle_name: VehicleName,
       licence_plate: LicensePlate,
       vehicle_identification_number: VehicleIdentiNumber,
       status: VehicleStatus,
-      schedule_name: "",
-      schedule: {},
+      schedule_name: ScheduleName,
+      schedule: scheduleData,
       vehicle_type: VehicleType,
       link_city: tempCities,
       customer: tempCustomers,
@@ -247,9 +273,10 @@ function Vehicles(props) {
         setVehicleIdentiNumber("");
         setLicensePlate("");
         setVehicleName("");
+        setScheduleName("");
+        setAddVehicleWorkingHours(scheValue);
       }
     } else if (successAddedVehicle?.status === 409) {
-      console.log("error msg ==> ", successAddedVehicle.data);
       toast.error(successAddedVehicle.data);
       dispatch(setInitialVal());
     } else if (successAddedVehicle?.status === 403) {
@@ -321,6 +348,15 @@ function Vehicles(props) {
       setCheckedAll(false);
       AddVehicleWorkingHours[type].checked = e.target.checked;
     }
+    let countChecked = 0;
+    Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
+      countChecked++;
+    });
+    if (countChecked > 0) {
+      setAnySelectedVal(true);
+    } else {
+      setAnySelectedVal(false);
+    }
     setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
   };
   /* end working hours checkbox */
@@ -353,6 +389,39 @@ function Vehicles(props) {
     }
   };
   /* end working hours */
+
+  /* start store time state */
+  const handleTimeVal = (day, type, key, val) => {
+    let workigHoursVal0 = { from: "", to: "" };
+    if (type == "from") {
+      if (AddVehicleWorkingHours[day].working_hours.length > 0) {
+        if (AddVehicleWorkingHours[day].working_hours[key]) {
+          AddVehicleWorkingHours[day].working_hours[key].from = val;
+        } else {
+          AddVehicleWorkingHours[day].working_hours.push(workigHoursVal0);
+          AddVehicleWorkingHours[day].working_hours[key].from = val;
+        }
+      } else {
+        workigHoursVal0.from = val;
+        AddVehicleWorkingHours[day].working_hours[key] = workigHoursVal0;
+      }
+    } else if (type == "to") {
+      if (AddVehicleWorkingHours[day].working_hours.length > 0) {
+        if (AddVehicleWorkingHours[day].working_hours[key]) {
+          AddVehicleWorkingHours[day].working_hours[key].to = val;
+        } else {
+          AddVehicleWorkingHours[day].working_hours.push(workigHoursVal0);
+          AddVehicleWorkingHours[day].working_hours[key].to = val;
+        }
+        AddVehicleWorkingHours[day].working_hours[key].to = val;
+      } else {
+        workigHoursVal0.to = val;
+        AddVehicleWorkingHours[day].working_hours[key] = workigHoursVal0;
+      }
+    }
+    setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
+  };
+  /* end store time state */
 
   return (
     <>
@@ -461,7 +530,7 @@ function Vehicles(props) {
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Multiselect
-                            options={allCustomer?.results}
+                            options={CustomerOptions}
                             displayValue="name"
                             selectedValues={VehicleCustomer}
                             onSelect={(data) => setVehicleCustomer(data)}
@@ -622,7 +691,12 @@ function Vehicles(props) {
                             controlId=""
                           >
                             <Form.Select className="custom-select">
-                              <option>Default select</option>
+                              <option>Select schedule</option>
+                              {allVehicle?.results?.map((singleVehicle) => (
+                                <option value={singleVehicle.id}>
+                                  {singleVehicle.vehicle_name}
+                                </option>
+                              ))}
                             </Form.Select>
                           </Form.Group>
                         </Col>
@@ -666,13 +740,29 @@ function Vehicles(props) {
                                             <Form.Control
                                               type="time"
                                               placeholder=""
+                                              onChange={(e) =>
+                                                handleTimeVal(
+                                                  key,
+                                                  "from",
+                                                  0,
+                                                  e.target.value
+                                                )
+                                              }
                                             />
                                           </Form.Group>
                                           <Form.Group>
                                             <Form.Label>To</Form.Label>
                                             <Form.Control
                                               type="time"
-                                              placeholder=" "
+                                              placeholder=""
+                                              onChange={(e) =>
+                                                handleTimeVal(
+                                                  key,
+                                                  "to",
+                                                  0,
+                                                  e.target.value
+                                                )
+                                              }
                                             />
                                           </Form.Group>
                                           {val.split ? (
@@ -682,6 +772,14 @@ function Vehicles(props) {
                                                 <Form.Control
                                                   type="time"
                                                   placeholder=""
+                                                  onChange={(e) =>
+                                                    handleTimeVal(
+                                                      key,
+                                                      "from",
+                                                      1,
+                                                      e.target.value
+                                                    )
+                                                  }
                                                 />
                                               </Form.Group>
                                               <Form.Group>
@@ -689,6 +787,14 @@ function Vehicles(props) {
                                                 <Form.Control
                                                   type="time"
                                                   placeholder=" "
+                                                  onChange={(e) =>
+                                                    handleTimeVal(
+                                                      key,
+                                                      "to",
+                                                      1,
+                                                      e.target.value
+                                                    )
+                                                  }
                                                 />
                                               </Form.Group>
                                             </>
@@ -742,40 +848,88 @@ function Vehicles(props) {
                                 </div>
                               </Col>
                             </Row>
-                            <Row>
-                              <Col lg={12}>
-                                <div className="working-schedule-selected">
-                                  <h6>Your Selection:</h6>
-                                  <p>Sat to Sun: 09:00 - 17:00</p>
-                                  <p>Mon: 09:00-12:00 and 15:00 - 17:00</p>
-                                  <div className="working-schedule-bottom">
-                                    <Button
-                                      className="btn save-dark"
-                                      variant=""
-                                    >
-                                      Save
-                                    </Button>
-                                    <Button
-                                      className="btn save-dark ms-2"
-                                      variant=""
-                                    >
-                                      edit
-                                    </Button>
+                            {AnySelectedVal ? (
+                              <Row>
+                                <Col lg={12}>
+                                  <div className="working-schedule-selected">
+                                    <h6>Your Selection :</h6>
+                                    {Object.entries(AddVehicleWorkingHours).map(
+                                      ([key, val]) => {
+                                        if (val.checked) {
+                                          var TimeVal = "";
+                                          if (
+                                            val.working_hours[0]?.from &&
+                                            val.working_hours[0]?.to
+                                          ) {
+                                            TimeVal +=
+                                              val.working_hours[0]?.from +
+                                              "-" +
+                                              val.working_hours[0]?.to;
+                                          }
+                                          if (
+                                            val.working_hours[1] &&
+                                            val.working_hours[1]?.from &&
+                                            val.working_hours[1]?.to
+                                          ) {
+                                            TimeVal +=
+                                              " and " +
+                                              val.working_hours[1]?.from +
+                                              "-" +
+                                              val.working_hours[1]?.to;
+                                          }
 
-                                    <Form.Group
-                                      className="working-schedule-name"
-                                      controlId=""
-                                    >
-                                      <Form.Control
-                                        className="custom-input"
-                                        type="text"
-                                        placeholder="Name here"
-                                      />
-                                    </Form.Group>
+                                          return (
+                                            <>
+                                              <p>
+                                                {key}: {TimeVal}
+                                              </p>
+                                            </>
+                                          );
+                                        }
+                                      }
+                                    )}
+                                    <div className="working-schedule-bottom">
+                                      <Button
+                                        className="btn save-dark"
+                                        variant=""
+                                        onClick={() =>
+                                          setEditableScheduleName(true)
+                                        }
+                                      >
+                                        Save
+                                      </Button>
+                                      <Button
+                                        className="btn save-dark ms-2"
+                                        variant=""
+                                        onClick={() =>
+                                          setEditableScheduleName(false)
+                                        }
+                                      >
+                                        edit
+                                      </Button>
+
+                                      <Form.Group
+                                        className="working-schedule-name"
+                                        controlId=""
+                                      >
+                                        <Form.Control
+                                          className="custom-input"
+                                          type="text"
+                                          placeholder="Name here"
+                                          value={ScheduleName}
+                                          onChange={(e) =>
+                                            setScheduleName(e.target.value)
+                                          }
+                                          readOnly={EditableScheduleName}
+                                        />
+                                      </Form.Group>
+                                    </div>
                                   </div>
-                                </div>
-                              </Col>
-                            </Row>
+                                </Col>
+                              </Row>
+                            ) : (
+                              ""
+                            )}
                           </div>
                         </Col>
                       </Row>
@@ -873,7 +1027,7 @@ function Vehicles(props) {
                         </th>
                         <th>Name</th>
                         <th>Type</th>
-                        <th>WORKING shift</th>
+                        <th>Working Shift</th>
                         <th>Customer</th>
                         {/* <th>Driver</th> */}
                         <th>CREATED BY</th>
@@ -900,43 +1054,69 @@ function Vehicles(props) {
                               </td>
                               <td>{data.vehicle_type}</td>
                               <td>
-                                <div className="tableBadge">
-                                  <Badge
-                                    className="tableBadge-schedule"
-                                    bg=""
-                                    onClick={() => schedule(data.id)}
-                                  >
-                                    See Schedule
-                                  </Badge>
-                                  {showText && ScheduleDataId == data.id ? (
-                                    <div className="schedule-box">
-                                      <ul>
+                                {Object.entries(data.schedule).length > 0 ? (
+                                  <div className="tableBadge">
+                                    <Badge
+                                      className="tableBadge-schedule"
+                                      bg=""
+                                      onMouseEnter={() => schedule(data.id)}
+                                      onMouseLeave={() => setShowText(false)}
+                                    >
+                                      See Schedule
+                                    </Badge>
+                                    {showText && ScheduleDataId == data.id ? (
+                                      <div className="schedule-box">
+                                        <ul>
+                                          {data.schedule &&
+                                            Object.entries(data.schedule).map(
+                                              ([key, val]) => {
+                                                return (
+                                                  <li>
+                                                    {key} :{" "}
+                                                    {val.working_hours.map(
+                                                      (hours) => (
+                                                        <>
+                                                          <span>
+                                                            {hours.from}-
+                                                            {hours.to}
+                                                          </span>
+                                                          {val.split ? (
+                                                            <br />
+                                                          ) : (
+                                                            ""
+                                                          )}
+                                                        </>
+                                                      )
+                                                    )}
+                                                  </li>
+                                                );
+                                              }
+                                            )}
+                                          {/* //{" "}
                                         <li>
-                                          Sat to Sun : <span>09:00-09:00</span>{" "}
+                                          // Wed : <span>09:00-12:00</span> //{" "}
                                         </li>
+                                        //{" "}
                                         <li>
-                                          Wed : <span>09:00-12:00</span>{" "}
-                                        </li>
-                                        <li>
-                                          Thur : <span>09:00-12:00</span>
-                                          <span>13:00-16:00</span>
-                                        </li>
-                                      </ul>
-                                    </div>
-                                  ) : null}
-                                </div>
+                                          // Thur : <span>09:00-12:00</span>
+                                          // <span>13:00-16:00</span>
+                                          //{" "}
+                                        </li> */}
+                                        </ul>
+                                      </div>
+                                    ) : null}
+                                  </div>
+                                ) : (
+                                  ""
+                                )}
                               </td>
                               <td>
-                                <div className="customer-detail">
-                                  <p>{data?.customer?.first_name}</p>
-                                  <p>{data?.customer?.role}</p>
-                                </div>
+                                {data.customer.map((custData) => (
+                                  <div className="customer-detail">
+                                    <p>{custData?.name}</p>
+                                  </div>
+                                ))}
                               </td>
-                              {/* <td>
-                                <span className="driver-name">
-                                  Andrew Thjomaski
-                                </span>{" "}
-                              </td> */}
                               <td>{data?.created_by?.email}</td>
                               <td>
                                 <Dropdown className="action-dropdown">
@@ -1173,7 +1353,7 @@ function Vehicles(props) {
                       </Col>
                     </Row>
                   </div>
-                  <p class="model-fields-title">Driver Information</p>
+                  {/* <p class="model-fields-title">Driver Information</p>
                   <Col lg={6}>
                     <Form.Group className="mb-5 " controlId="">
                       <Form.Label>
@@ -1184,7 +1364,7 @@ function Vehicles(props) {
                         <option>Default select</option>
                       </Form.Select>
                     </Form.Group>
-                  </Col>
+                  </Col> */}
                   <Row className="mt-5 mb-3">
                     <Col lg={6}>
                       <div className="working-schedule-text mt-3">

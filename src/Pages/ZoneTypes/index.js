@@ -30,8 +30,8 @@ import CustomPagination from "../../CustomPagination";
 
 // const Zones = (props) => {
 function Zones(props) {
-  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
-  const baseZoneTypesurl = `http://132.145.149.69:8000/api/zone/addZoneType/`;
+  const baseURL = `https://api.genio.co.il/api/user/login/`;
+  const baseZoneTypesurl = `https://api.genio.co.il/api/zone/addZoneType/`;
   var Token = "";
   const dispatch = useDispatch();
   const { allZoneType, SuccessDeleteSelectedZoneType } = useSelector(
@@ -140,7 +140,7 @@ function Zones(props) {
   function deleteLocationType() {
     axios
       .delete(
-        `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${locationTypedeleteId}`,
+        `https://api.genio.co.il/api/zone/accessSingleZoneTypes/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -180,7 +180,7 @@ function Zones(props) {
 
     axios
       .get(
-        `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${id}`,
+        `https://api.genio.co.il/api/zone/accessSingleZoneTypes/${id}`,
         config
       )
       .then((response) => {
@@ -201,7 +201,7 @@ function Zones(props) {
     }
     axios
       .put(
-        `http://132.145.149.69:8000/api/zone/accessSingleZoneTypes/${editId}/`,
+        `https://api.genio.co.il/api/zone/accessSingleZoneTypes/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,

@@ -12,8 +12,7 @@ import { BiWindows } from "react-icons/bi";
 function Login() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { LoginError, } = useSelector((state) => state.userReducer);
-  const isLoggedIn = localStorage.getItem("token")
+  const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
   const [passwordError, setpasswordError] = useState("");
@@ -54,7 +53,10 @@ function Login() {
 
   useEffect(() => {
     if (isLoggedIn) {
-      navigate("/dashboard");
+      const token = localStorage.getItem("token");
+      if (token && token != null) {
+        navigate("dashboard");
+      }
     }
   }, [isLoggedIn]);
 
@@ -76,9 +78,9 @@ function Login() {
               <img src={Logo} style={{ width: "50%" }} />
               <h1 className="page-title">Login</h1>
               <Form id="loginform" onSubmit={loginSubmit}>
-                <Form.Group as={Col} className="mb-3">
+                <Form.Group as={Col} controlId="" className="mb-3">
                   <Form.Label>
-                    Email <span className="require-star">*</span>
+                    Email <span class="require-star">*</span>
                   </Form.Label>
                   <Form.Control
                     type="email"
@@ -94,9 +96,9 @@ function Login() {
                   </small>
                 </Form.Group>
 
-                <Form.Group as={Col} className="mb-3">
+                <Form.Group as={Col} controlId="" className="mb-3">
                   <Form.Label>
-                    Password <span className="require-star">*</span>
+                    Password <span class="require-star">*</span>
                   </Form.Label>
                   <Form.Control
                     type="password"

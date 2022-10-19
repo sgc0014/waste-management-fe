@@ -11,6 +11,7 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import moment from "moment";
+import { CheckIsIiAccessible } from "../../Helper.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { CustomizedButton } from "../../Components";
 import axios from "axios";
@@ -42,7 +43,7 @@ import {
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
-const locationUrl = `http://132.145.149.69:8000/api/location/addLocation/`;
+const locationUrl = `https://api.genio.co.il/api/location/addLocation/`;
 let id = 10;
 
 let PageSize = 10;
@@ -157,7 +158,7 @@ function Location(props) {
 
   var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-  const baseURL = `http://132.145.149.69:8000/api/user/login/`;
+  const baseURL = `https://api.genio.co.il/api/user/login/`;
 
   let config = {
     headers: {
@@ -167,7 +168,7 @@ function Location(props) {
   };
 
   // ======================Start Add Location Type Handle==================================
-  const baseLocationTypeurl = `http://132.145.149.69:8000/api/location/addLocationType/`;
+  const baseLocationTypeurl = `https://api.genio.co.il/api/location/addLocationType/`;
 
   const locationtypeData = {
     name: nameLocationType,
@@ -179,7 +180,7 @@ function Location(props) {
 
   // ===========================Start Location Type Group====================================
   let tempLocation = [];
-  const locationTypeGroupUrl = `http://132.145.149.69:8000/api/location/addLocationGroup/`;
+  const locationTypeGroupUrl = `https://api.genio.co.il/api/location/addLocationGroup/`;
 
   // ===========================End Location Type Group====================================
   useEffect(() => {
@@ -266,7 +267,6 @@ function Location(props) {
       toast.error("Please enter address");
       requiredCheck = true;
     }
-    console.log("check add locatgion -=> ", requiredCheck, CustomerGroups);
     if (requiredCheck) {
       return false;
     }
@@ -322,15 +322,12 @@ function Location(props) {
     setEditId(id);
     setshowEditModal(true);
     axios
-      .get(
-        `http://132.145.149.69:8000/api/location/accessSingleLocation/${id}/`,
-        {
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${getAccessToken}`,
-          },
-        }
-      )
+      .get(`https://api.genio.co.il/api/location/accessSingleLocation/${id}/`, {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${getAccessToken}`,
+        },
+      })
       .then((response) => {
         // setPost(response.data);
         dispatch(getAllCustomers());
@@ -402,7 +399,7 @@ function Location(props) {
       EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
     axios
       .put(
-        `http://132.145.149.69:8000/api/location/accessSingleLocation/${editId}/`,
+        `https://api.genio.co.il/api/location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -826,7 +823,7 @@ function Location(props) {
                       </Col>
 
                       <Col lg={6} className="my-3">
-                        <Form.Label>Add Customer(s)</Form.Label>
+                        <Form.Label>Assign Customer(s)</Form.Label>
                         <Multiselect
                           options={CustomersOptions}
                           displayValue="name"
@@ -1286,37 +1283,53 @@ function Location(props) {
                         <a href="#">
                           <span>{CheckboxListCount}</span> Selected
                         </a>
-                        <Button
-                          className="btn-delete"
-                          variant=""
-                          onClick={() => setShowMultipleDeleteModal(true)}
-                        >
-                          Delete Selected
-                        </Button>
+                        {CheckIsIiAccessible("delete", "location") ? (
+                          <Button
+                            className="btn-delete"
+                            variant=""
+                            onClick={() => setShowMultipleDeleteModal(true)}
+                          >
+                            Delete Selected
+                          </Button>
+                        ) : (
+                          ""
+                        )}
                       </div>
                     ) : (
                       <>
-                        <CustomizedButton
-                          onClick={() => openLocationGroupModal()}
-                          icon={addIconColor}
-                          name="Add Group Type"
-                        />
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-opacity"
-                          onClick={() => cancelButtonLT("addtype")}
-                          icon={addIconColor}
-                          name="Add Type"
-                          // onClick={setshowDeleteModalLT}
-                        />
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={() => handleAddLocation(true)}
-                          icon={addIconColor}
-                          name="Add Location"
-                          // onClick={setshowDeleteModalLT}
-                        />
+                        {CheckIsIiAccessible("add", "location_group") ? (
+                          <CustomizedButton
+                            onClick={() => openLocationGroupModal()}
+                            icon={addIconColor}
+                            name="Add Group Type"
+                          />
+                        ) : (
+                          ""
+                        )}
+                        {CheckIsIiAccessible("add", "location_type") ? (
+                          <CustomizedButton
+                            variant=""
+                            className="btn btn-opacity"
+                            onClick={() => cancelButtonLT("addtype")}
+                            icon={addIconColor}
+                            name="Add Type"
+                            // onClick={setshowDeleteModalLT}
+                          />
+                        ) : (
+                          ""
+                        )}
+                        {CheckIsIiAccessible("add", "location") ? (
+                          <CustomizedButton
+                            variant=""
+                            className="btn btn-fill"
+                            onClick={() => handleAddLocation(true)}
+                            icon={addIconColor}
+                            name="Add Location"
+                            // onClick={setshowDeleteModalLT}
+                          />
+                        ) : (
+                          ""
+                        )}
                       </>
                     )}
 
@@ -1429,31 +1442,46 @@ function Location(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationEdit(data.id, "View");
-                                      }}
-                                    >
-                                      View
-                                    </Dropdown.Item>
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationEdit(data.id, "Edit");
-                                      }}
-                                    >
-                                      Edit
-                                    </Dropdown.Item>
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        setDeleteIdByModel(data.id);
-                                        setshowDeleteModal(true);
-                                      }}
-                                    >
-                                      Delete
-                                    </Dropdown.Item>
+                                    {CheckIsIiAccessible("view", "location") ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleLocationEdit(data.id, "View");
+                                        }}
+                                      >
+                                        View
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
+                                    {CheckIsIiAccessible("edit", "location") ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleLocationEdit(data.id, "Edit");
+                                        }}
+                                      >
+                                        Edit
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
+                                    {CheckIsIiAccessible(
+                                      "delete",
+                                      "location"
+                                    ) ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          setDeleteIdByModel(data.id);
+                                          setshowDeleteModal(true);
+                                        }}
+                                      >
+                                        Delete
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

@@ -8,7 +8,7 @@ import addIcon from "../../../src/assets/images/add.svg";
 import navigationBar from "../../../src/assets/images/global-navigation-bar.svg";
 import { logout } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useHistory, useLocation, useNavigate } from "react-router-dom";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -27,17 +27,26 @@ const Header = () => {
   if (window.location.pathname === "/location") {
     placesType = "Location";
     FirstheaderButton = { title: "Location", url: "/location" };
-    SecondheaderButton = { title: "Location Groups", url: "/locationtypegroup" };
+    SecondheaderButton = {
+      title: "Location Groups",
+      url: "/locationtypegroup",
+    };
   }
   if (window.location.pathname === "/locationtypes") {
     placesType = "Location Type";
     FirstheaderButton = { title: "Location", url: "/location" };
-    SecondheaderButton = { title: "Location Groups", url: "/locationtypegroup" };
+    SecondheaderButton = {
+      title: "Location Groups",
+      url: "/locationtypegroup",
+    };
   }
   if (window.location.pathname === "/locationtypegroup") {
     placesType = "Location Group";
     FirstheaderButton = { title: "Location", url: "/location" };
-    SecondheaderButton = { title: "Location Groups", url: "/locationtypegroup" };
+    SecondheaderButton = {
+      title: "Location Groups",
+      url: "/locationtypegroup",
+    };
   }
   if (window.location.pathname === "/zonetypes") {
     placesType = "Zone Type";
@@ -70,6 +79,13 @@ const Header = () => {
       navigate("/");
     }
   }, [isLoggedIn]);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token || token === null) {
+      navigate("/");
+    }
+  }, []);
 
   return (
     <>
@@ -106,17 +122,24 @@ const Header = () => {
             </div>
           </div>
           {window.location.pathname != "/dashboard" &&
-            window.location.pathname != "/users" &&
-            window.location.pathname != "/roles" && FirstheaderButton?.title ? (
+          window.location.pathname != "/users" &&
+          window.location.pathname != "/roles" &&
+          FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
-                <Button className="btn view-header-btn">View {FirstheaderButton?.title}</Button>
-              </Nav.Link>
-              {SecondheaderButton?.title ? <Nav.Link onClick={() => navigate(SecondheaderButton?.url)}>
                 <Button className="btn view-header-btn">
-                  View {SecondheaderButton?.title}
+                  View {FirstheaderButton?.title}
                 </Button>
-              </Nav.Link> : ''}
+              </Nav.Link>
+              {SecondheaderButton?.title ? (
+                <Nav.Link onClick={() => navigate(SecondheaderButton?.url)}>
+                  <Button className="btn view-header-btn">
+                    View {SecondheaderButton?.title}
+                  </Button>
+                </Nav.Link>
+              ) : (
+                ""
+              )}
             </div>
           ) : (
             ""

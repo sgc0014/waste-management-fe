@@ -29,7 +29,7 @@ export default function RoutesWrapper() {
     <div className="App">
       <Routes>
         <Route element={<PrivateRoute />}>
-          <Route element={<LayoutContainer />} >
+          <Route element={<LayoutContainer />}>
             <Route path="/roles" element={<Roles />} />
             <Route path="/location" element={<Location />} />
             <Route path="/locationtypes" element={<LocationTypes />} />
@@ -67,6 +67,6 @@ export default function RoutesWrapper() {
           render={() => (isLoggedIn ? <Users /> : <Redirect to="/" />)}
         />
         */}
-    </div >
+    </div>
   );
 }
