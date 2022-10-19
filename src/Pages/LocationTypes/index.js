@@ -22,6 +22,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CustomPagination from "../../CustomPagination";
 import { CustomizedButton } from "../../Components";
+import { CheckIsItAccessible } from "../../Helper.js";
 import {
   deleteLocationType,
   getLocationTypesList,
@@ -796,24 +797,34 @@ function LocationTypes(props) {
                       </div>
                     ) : (
                       <>
-                        <CustomizedButton
-                          onClick={() => openLocationGroupModal()}
-                          icon={addIconColor}
-                          name="Add Group"
-                        />
-
-                        <CustomizedButton
-                          onClick={() => setshowLocationModal(true)}
-                          icon={addIconColor}
-                          name="Add Location"
-                        />
-
-                        <CustomizedButton
-                          onClick={handleShow}
-                          icon={addIconColor}
-                          name="Add Type"
-                          className="btn btn-fill"
-                        />
+                        {CheckIsItAccessible("add", "location_group") ? (
+                          <CustomizedButton
+                            onClick={() => openLocationGroupModal()}
+                            icon={addIconColor}
+                            name="Add Group"
+                          />
+                        ) : (
+                          ""
+                        )}
+                        {CheckIsItAccessible("add", "location") ? (
+                          <CustomizedButton
+                            onClick={() => setshowLocationModal(true)}
+                            icon={addIconColor}
+                            name="Add Location"
+                          />
+                        ) : (
+                          ""
+                        )}
+                        {CheckIsItAccessible("add", "location_type") ? (
+                          <CustomizedButton
+                            onClick={handleShow}
+                            icon={addIconColor}
+                            name="Add Type"
+                            className="btn btn-fill"
+                          />
+                        ) : (
+                          ""
+                        )}
                       </>
                     )}
                   </div>
@@ -874,37 +885,52 @@ function LocationTypes(props) {
                                         Action
                                       </Dropdown.Toggle>
                                       <Dropdown.Menu>
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationTypeEdit(
-                                              "view",
-                                              data.id
-                                            );
-                                          }}
-                                        >
-                                          View
-                                        </Dropdown.Item>
-                                        <Dropdown.Item
-                                          href="#"
-                                          // onClick={() => setshowEditModal(true)}
-                                          onClick={() => {
-                                            handleLocationTypeEdit(
-                                              "edit",
-                                              data.id
-                                            );
-                                          }}
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationTypeDelete(data.id);
-                                          }}
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
+                                        {CheckIsItAccessible(
+                                          "view",
+                                          "location_type"
+                                        ) && (
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              handleLocationTypeEdit(
+                                                "view",
+                                                data.id
+                                              );
+                                            }}
+                                          >
+                                            View
+                                          </Dropdown.Item>
+                                        )}
+                                        {CheckIsItAccessible(
+                                          "edit",
+                                          "location_type"
+                                        ) && (
+                                          <Dropdown.Item
+                                            href="#"
+                                            // onClick={() => setshowEditModal(true)}
+                                            onClick={() => {
+                                              handleLocationTypeEdit(
+                                                "edit",
+                                                data.id
+                                              );
+                                            }}
+                                          >
+                                            Edit
+                                          </Dropdown.Item>
+                                        )}
+                                        {CheckIsItAccessible(
+                                          "delete",
+                                          "location_type"
+                                        ) && (
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              handleLocationTypeDelete(data.id);
+                                            }}
+                                          >
+                                            Delete
+                                          </Dropdown.Item>
+                                        )}
                                       </Dropdown.Menu>
                                     </Dropdown>
                                   </td>

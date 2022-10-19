@@ -23,7 +23,7 @@ import {
 // Get all customers
 export const getAllCustomers = () => (dispatch) =>
   axios
-    .get("/user/listCustomers/")
+    .get("/contract/listCustomers/")
     .then((response) => dispatch(getAllCustomersResponse(response.data)));
 
 export const getAllCustomersResponse = (allCustomers) => {
@@ -33,7 +33,7 @@ export const getAllCustomersResponse = (allCustomers) => {
 // Get all customer Users
 export const getAllCustomerUsers = () => (dispatch) =>
   axios
-    .get("/user/listCustomerUsers/")
+    .get("/contract/listCustomerUsers/")
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
 
 export const getAllCustomerUsersResponse = (allCustomerUsers) => {
@@ -43,7 +43,7 @@ export const getAllCustomerUsersResponse = (allCustomerUsers) => {
 // Add customer
 export const AddCustomer = (data) => (dispatch) =>
   axios
-    .post("/user/addCustomer/", data)
+    .post("/contract/addCustomer/", data)
     .then((response) => dispatch(getAddCustomerResponse(response)))
     .catch((e) => dispatch(getAddCustomerErrorResponse(e.response)));
 
@@ -64,7 +64,7 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
 // Get all customer types
 export const getAllCustomerTypes = () => (dispatch) =>
   axios
-    .get("/user/allCustomerType/")
+    .get("/contract/allCustomerType/")
     .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));
 
 export const getAllCustomerTypesResponse = (allCustomerTypes) => {
@@ -74,7 +74,7 @@ export const getAllCustomerTypesResponse = (allCustomerTypes) => {
 // Save customer types
 export const AddCustomerType = (data) => (dispatch) =>
   axios
-    .post("/user/AddCustomerType/", data)
+    .post("/contract/AddCustomerType/", data)
     .then((response) => dispatch(getAddCustomerTypesResponse(response.status)));
 
 export const getAddCustomerTypesResponse = (allCustomerTypes) => {
@@ -84,7 +84,7 @@ export const getAddCustomerTypesResponse = (allCustomerTypes) => {
 // Get single customers
 export const getSingleCustomer = (id) => (dispatch) =>
   axios
-    .get(`/user/operateSingleCustomer/${id}/`)
+    .get(`/contract/operateSingleCustomer/${id}/`)
     .then((response) => dispatch(getSingleCustomersResponse(response.data)));
 
 export const getSingleCustomersResponse = (SingleCustomers) => {
@@ -94,7 +94,7 @@ export const getSingleCustomersResponse = (SingleCustomers) => {
 // Delete single customer
 export const deleteSingleCustomer = (id) => (dispatch) =>
   axios
-    .delete(`/user/operateSingleCustomer/${id}/`)
+    .delete(`/contract/operateSingleCustomer/${id}/`)
     .then((response) => dispatch(getDeleteCustomerResponse(response.status)));
 
 export const getDeleteCustomerResponse = (SingleCustomer) => {
@@ -104,7 +104,7 @@ export const getDeleteCustomerResponse = (SingleCustomer) => {
 // Delete all customer
 export const deleteSelectedCustomers = (id) => (dispatch) =>
   axios
-    .delete(`/user/deleteSelectedCustomer/${id}/`)
+    .delete(`/contract/deleteSelectedCustomer/${id}/`)
     .then((response) => dispatch(getDeletedCustomerResponse(response.status)));
 
 export const getDeletedCustomerResponse = (SingleCustomer) => {
@@ -117,7 +117,7 @@ export const getDeletedCustomerResponse = (SingleCustomer) => {
 // Update Single customer
 export const updateSelectedCustomer = (id, data) => (dispatch) =>
   axios
-    .put(`/user/operateSingleCustomer/${id}/`, data)
+    .put(`/contract/operateSingleCustomer/${id}/`, data)
     .then((response) => dispatch(getUpdatedCustomerResponse(response.status)));
 
 export const getUpdatedCustomerResponse = (SingleCustomer) => {
@@ -130,7 +130,7 @@ export const getUpdatedCustomerResponse = (SingleCustomer) => {
 // Get single customer type
 export const getSingleCustomerType = (id) => (dispatch) =>
   axios
-    .get(`/user/accessSingleCustomerType/${id}/`)
+    .get(`/contract/accessSingleCustomerType/${id}/`)
     .then((response) => dispatch(getSingleCustomerTypeResponse(response.data)));
 
 export const getSingleCustomerTypeResponse = (SingleCustomers) => {
@@ -140,7 +140,7 @@ export const getSingleCustomerTypeResponse = (SingleCustomers) => {
 // Update single customer type
 export const updateSingleCustomerType = (id, data) => (dispatch) =>
   axios
-    .put(`/user/accessSingleCustomerType/${id}/`, data)
+    .put(`/contract/accessSingleCustomerType/${id}/`, data)
     .then((response) =>
       dispatch(getupdatedCustomerTypeResponse(response.status))
     );
@@ -152,7 +152,7 @@ export const getupdatedCustomerTypeResponse = (SingleCustomers) => {
 // Delete selected customer types
 export const deleteSelectedCustomerTypes = (id) => (dispatch) =>
   axios
-    .delete(`/user/deleteSelectedCustomerType/${id}/`)
+    .delete(`/contract/deleteSelectedCustomerType/${id}/`)
     .then((response) =>
       dispatch(getSelectedDeletedCustomerTypeResponse(response.status))
     );
@@ -167,7 +167,7 @@ export const getSelectedDeletedCustomerTypeResponse = (DeletedCustomerType) => {
 // Delete Single customer types
 export const deleteCustomerTypes = (id) => (dispatch) =>
   axios
-    .delete(`/user/accessSingleCustomerType/${id}/`)
+    .delete(`/contract/accessSingleCustomerType/${id}/`)
     .then((response) =>
       dispatch(getDeletedCustomerTypeResponse(response.status))
     );
