@@ -3,14 +3,14 @@ import { Row, Col, Container, Form, Button, Nav } from "react-bootstrap";
 import Logo from "../../assets/images/logo.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../../Css/Login.css";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import { login, setInitialVal } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { BiWindows } from "react-icons/bi";
 
 function Login() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
   const [password, setPassword] = useState("");
@@ -55,7 +55,7 @@ function Login() {
     if (isLoggedIn) {
       const token = localStorage.getItem("token");
       if (token && token != null) {
-        history.push("dashboard");
+        navigate("dashboard");
       }
     }
   }, [isLoggedIn]);
@@ -124,7 +124,7 @@ function Login() {
                 <div className="forgot-password mt-3">
                   <p>
                     Don't have an account
-                    <Nav.Link onClick={() => history.push("/register")}>
+                    <Nav.Link onClick={() => navigate("/register")}>
                       Sign Up
                     </Nav.Link>
                   </p>
