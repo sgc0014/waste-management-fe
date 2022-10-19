@@ -1384,7 +1384,7 @@ function Location(props) {
                                 />
                               </td>
                               <td>{data.name}</td>
-                              <td>{data.type["name"]}</td>
+                              <td>{data?.type?.["name"]}</td>
                               <td>{data.address}</td>
                               <td>
                                 <div className="customer-box">
