@@ -9,15 +9,18 @@ import {
   getLocationDetail,
   saveLocationGroup,
   setInitialVal,
-  getLocationGroupsList
+  getLocationGroupsList,
 } from "../../Redux/Action/locationAction.js";
 import Tooltip from "@material-ui/core/Tooltip";
+import { CheckIsItAccessible } from "../../Helper.js";
+import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
 const AddGroup = (props) => {
   const { show, handleClose } = props;
   const { allLocation, successAddLocationGroup } = useSelector(
     (state) => state.locationReducer
   );
+  const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
 
   const [buttonType, setbuttonType] = useState("");
@@ -28,6 +31,8 @@ const AddGroup = (props) => {
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] = useState(
     []
   );
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [Customers, setCustomers] = useState([]);
 
   useEffect(() => {
     let temp = [];
@@ -36,6 +41,17 @@ const AddGroup = (props) => {
     });
     setLocation(temp);
   }, [allLocation]);
+
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
 
   useEffect(() => {
     if (successAddLocationGroup?.id) {
@@ -57,12 +73,14 @@ const AddGroup = (props) => {
 
   useEffect(() => {
     dispatch(getLocationDetail());
+    dispatch(getAllCustomers());
   }, []);
 
   const createLocationTypeGroup = (e) => {
     setbuttonType(e.target.name);
     let tempLocation = [];
-    locationTypeGroupLocation && locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
+    locationTypeGroupLocation &&
+      locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
     let requiredCheck = false;
     if (locationTypeGroupName === "") {
       toast.error("Please Enter Name");
@@ -72,14 +90,17 @@ const AddGroup = (props) => {
       toast.error("Please Select Location.");
       requiredCheck = true;
     }
-    if(requiredCheck)
-    {
+    if (requiredCheck) {
       return false;
     }
+    let tempCustomers = [];
+    Customers &&
+    Customers?.map((data) => tempCustomers.push(data.id));
     const requestData = {
       name: locationTypeGroupName,
       description: locationTypeGroupDescription,
       location: tempLocation,
+      customer: tempCustomers
     };
     dispatch(saveLocationGroup(requestData));
   };
@@ -96,7 +117,7 @@ const AddGroup = (props) => {
     <>
       <Modal className="new-wastemgmt-model" show={show} onHide={handleClose}>
         <Modal.Header closeButton>
-          <Modal.Title>Add New Location  Group</Modal.Title>
+          <Modal.Title>Add New Location Group</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>
@@ -117,9 +138,7 @@ const AddGroup = (props) => {
 
               <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
-                  <Form.Label>
-                    Description{" "}
-                  </Form.Label>
+                  <Form.Label>Description </Form.Label>
                   <FloatingLabel controlId="floatingTextarea2">
                     <Form.Control
                       as="textarea"
@@ -134,7 +153,9 @@ const AddGroup = (props) => {
                 </Form.Group>
               </Col>
               <Col lg={6} className="hide-option-preview">
-                <Form.Label>Add Location(s)<span className="require-star">*</span></Form.Label>
+                <Form.Label>
+                  Add Location(s)<span className="require-star">*</span>
+                </Form.Label>
                 <Multiselect
                   options={location}
                   displayValue="name"
@@ -173,6 +194,18 @@ const AddGroup = (props) => {
                   </div>
                 </Form.Group>
               </Col>
+              {CheckIsItAccessible("assignCustomer", "location_group") && (
+                <Col lg={6} className="my-3">
+                  <Form.Label>Assign Customer(s)</Form.Label>
+                  <Multiselect
+                    options={CustomersOptions}
+                    displayValue="name"
+                    selectedValues={Customers}
+                    onSelect={(data) => setCustomers(data)}
+                    onRemove={(data) => setCustomers(data)}
+                  />
+                </Col>
+              )}
             </Row>
           </Form>
         </Modal.Body>

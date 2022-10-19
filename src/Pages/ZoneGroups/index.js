@@ -14,6 +14,7 @@ import {
 } from "react-bootstrap";
 
 import { CustomizedButton } from "../../Components";
+import { CheckIsItAccessible } from "../../Helper.js";
 import moment from "moment";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import closeIcon from "../../assets/images/close.svg";
@@ -39,9 +40,12 @@ import {
   getSingleZoneGroup,
   deleteSingleZoneGroup,
 } from "../../Redux/Action/zoneAction.js";
+import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomPagination from "../../CustomPagination";
 import { Multiselect } from "multiselect-react-dropdown";
+
 let PageSize = 10;
+
 function ZoneGroup(props) {
   var Token = "";
   // All Urls
@@ -63,6 +67,7 @@ function ZoneGroup(props) {
     { Country: "America", id: 2 },
     { Country: "France", id: 3 },
   ];
+  const { allCustomer } = useSelector((state) => state.userReducer);
   const [zoneGroupName, setZoneGroupName] = React.useState("");
   const [zoneGorups, setZoneGroups] = useState([]);
   const [EditZoneGroupName, setEditZoneGroupName] = React.useState("");
@@ -108,10 +113,13 @@ function ZoneGroup(props) {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [addZoneShow, addZonesetShow] = useState(false);
   const [ZoneGroupBtnType, setZoneGroupBtnType] = useState("");
-  const [ActionType, setActionType] = useState("");
+  const [ActionType, setActionType] = useState(""); 
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [Customers, setCustomers] = useState([]);
+  const [EditCustomers, setEditCustomers] = useState([]);
 
   const addZoneHandleClose = () => addZonesetShow(false);
-  const addZoneHandleShow = () => addZonesetShow(true);
+  const addZoneHandleShow = () => {dispatch(getAllCustomers()); addZonesetShow(true);}
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
@@ -182,6 +190,19 @@ function ZoneGroup(props) {
       setEditZoneGroupName(SingleZoneGroup.name);
       setEditZoneGroupDesc(SingleZoneGroup.description);
       setEditZoneGroupedList(SingleZoneGroup.zones);
+      let temp = [];
+        SingleZoneGroup.customer &&
+          SingleZoneGroup.customer.map((custdata) => {
+            allCustomer?.results?.map((data) => {
+              if (data.id == custdata.id) {
+                temp.push({
+                  id: data.id,
+                  name: data.customer_name,
+                });
+              }
+            });
+          });
+      setEditCustomers(temp);
     }
   }, [SingleZoneGroup]);
   //End Location Type Group Edit
@@ -204,10 +225,14 @@ function ZoneGroup(props) {
     if (requiredCheck) {
       return false;
     }
+    let tempCustomers = [];
+    EditCustomers &&
+    EditCustomers?.map((data) => tempCustomers.push(data.id));
     const insertData = {
       name: EditZoneGroupName,
       description: EditZoneGroupDesc,
       zones: tempZoneGroup,
+      customer: tempCustomers
     };
     dispatch(updateZoneGroup(insertData, locationTypeGroupEditId));
   };
@@ -346,10 +371,14 @@ function ZoneGroup(props) {
     if (requiredCheck) {
       return false;
     }
+    let tempCustomers = [];
+    Customers &&
+      Customers?.map((data) => tempCustomers.push(data.id));
     const insertData = {
       name: zoneGroupName,
       description: zoneGroupDescription,
       zones: tempZoneGroup,
+      customer: tempCustomers
     };
     dispatch(saveZoneGroup(insertData));
   };
@@ -372,6 +401,17 @@ function ZoneGroup(props) {
       }
     }
   }, [SuccessAddZoneGroup]);
+
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
 
   return (
     <>
@@ -489,6 +529,19 @@ function ZoneGroup(props) {
                           </div>
                         </Form.Group>
                       </Col>
+                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
+                        <Col lg={6} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={Customers}
+                            onSelect={(data) => setCustomers(data)}
+                            onRemove={(data) => setCustomers(data)}
+                          />
+                        </Col>
+                      )}
+                      
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -629,6 +682,20 @@ function ZoneGroup(props) {
                           </div>
                         </Form.Group>
                       </Col>
+                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
+                        <Col lg={6} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={EditCustomers}
+                            onSelect={(data) => setEditCustomers(data)}
+                            onRemove={(data) => setEditCustomers(data)}
+                            disable={ActionType=='view'}
+                          />
+                        </Col>
+                      )}
+                      
                     </Row>
                   </Form>
                 </Modal.Body>

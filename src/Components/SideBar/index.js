@@ -316,7 +316,7 @@ const SideBar = () => {
                                       {/* <TiGroup /> */}
                                       <img src={listicon6} alt="" />
                                       <Nav.Link
-                                        onClick={() => navigate("/customers")}
+                                        // onClick={() => navigate("/customers")}
                                         className={
                                           path === "/customers" ? "active" : ""
                                         }

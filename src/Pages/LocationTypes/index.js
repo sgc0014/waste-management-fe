@@ -676,15 +676,17 @@ function LocationTypes(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button
-                      className="btn-outline"
-                      variant=""
-                      onClick={() =>
-                        handleLocationTypeDelete(locationTypeEditId)
-                      }
-                    >
-                      Delete
-                    </Button>
+                    {CheckIsItAccessible("delete", "location_type") && (
+                      <Button
+                        className="btn-outline"
+                        variant=""
+                        onClick={() =>
+                          handleLocationTypeDelete(locationTypeEditId)
+                        }
+                      >
+                        Delete
+                      </Button>
+                    )}
                     <Button
                       className="btn-fill"
                       variant=""
