@@ -11,7 +11,7 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import moment from "moment";
-import { CheckIsIiAccessible } from "../../Helper.js";
+import { CheckIsItAccessible } from "../../Helper.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { CustomizedButton } from "../../Components";
 import axios from "axios";
@@ -1283,7 +1283,7 @@ function Location(props) {
                         <a href="#">
                           <span>{CheckboxListCount}</span> Selected
                         </a>
-                        {CheckIsIiAccessible("delete", "location") ? (
+                        {CheckIsItAccessible("delete", "location") ? (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -1297,16 +1297,16 @@ function Location(props) {
                       </div>
                     ) : (
                       <>
-                        {CheckIsIiAccessible("add", "location_group") ? (
+                        {CheckIsItAccessible("add", "location_group") ? (
                           <CustomizedButton
                             onClick={() => openLocationGroupModal()}
                             icon={addIconColor}
-                            name="Add Group Type"
+                            name="Add Group"
                           />
                         ) : (
                           ""
                         )}
-                        {CheckIsIiAccessible("add", "location_type") ? (
+                        {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
                             variant=""
                             className="btn btn-opacity"
@@ -1318,7 +1318,7 @@ function Location(props) {
                         ) : (
                           ""
                         )}
-                        {CheckIsIiAccessible("add", "location") ? (
+                        {CheckIsItAccessible("add", "location") ? (
                           <CustomizedButton
                             variant=""
                             className="btn btn-fill"
@@ -1442,15 +1442,19 @@ function Location(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationEdit(data.id, "View");
-                                      }}
-                                    >
-                                      View
-                                    </Dropdown.Item>
-                                    {CheckIsIiAccessible("edit", "location") ? (
+                                    {CheckIsItAccessible("view", "location") ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleLocationEdit(data.id, "View");
+                                        }}
+                                      >
+                                        View
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
+                                    {CheckIsItAccessible("edit", "location") ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -1462,7 +1466,7 @@ function Location(props) {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsIiAccessible(
+                                    {CheckIsItAccessible(
                                       "delete",
                                       "location"
                                     ) ? (
