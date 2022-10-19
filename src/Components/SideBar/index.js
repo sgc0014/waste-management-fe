@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import "../../App.css";
-import { CheckIsIiAccessible } from "../../Helper.js";
+import { CheckIsItAccessible } from "../../Helper.js";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import {
@@ -124,32 +124,44 @@ const SideBar = () => {
                           <img src={SidebarlogoImage} alt="" />
                         </Navbar.Brand>
                         <Nav className="">
-                          <Nav.Link href="/contracts">
-                            <img src={listicon2} alt="" />
-                            {/* <MdOutlineWork /> */}
-                          </Nav.Link>
+                          {CheckIsItAccessible("menu", "contract") ? (
+                            <Nav.Link href="/contracts">
+                              <img src={listicon2} alt="" />
+                              {/* <MdOutlineWork /> */}
+                            </Nav.Link>
+                          ) : (
+                            ""
+                          )}
                           <Nav.Link href="#features">
                             <img src={listicon1} alt="" />
                             {/* <MdDashboard />{" "} */}
                           </Nav.Link>
-                          <Nav.Link href="#userRole">
-                            <img src={listicon3} alt="" />
-                            {/* <RiBarChartLine />{" "} */}
-                          </Nav.Link>
-                          <Nav.Link href="/users">
-                            <img src={listicon4} alt="" />
-                            {/* <RiBarChartLine />{" "} */}
-                          </Nav.Link>
+                          {CheckIsItAccessible("menu", "role") ? (
+                            <Nav.Link href="/roles">
+                              <img src={listicon3} alt="" />
+                              {/* <RiBarChartLine />{" "} */}
+                            </Nav.Link>
+                          ) : (
+                            ""
+                          )}
+                          {CheckIsItAccessible("menu", "user") ? (
+                            <Nav.Link href="/users">
+                              <img src={listicon4} alt="" />
+                              {/* <RiBarChartLine />{" "} */}
+                            </Nav.Link>
+                          ) : (
+                            ""
+                          )}
                         </Nav>
                       </Navbar>
                     </div>
 
                     {path !== "/contracts" &&
-                    path !== "/" &&
-                    path !== "/register" &&
-                    path !== "/users" &&
-                    path !== "/roles" &&
-                    path.indexOf("userdetail") === -1 ? (
+                      path !== "/" &&
+                      path !== "/register" &&
+                      path !== "/users" &&
+                      path !== "/roles" &&
+                      path.indexOf("userdetail") === -1 ? (
                       <div>
                         <div className="account-box">
                           <div className="user-image">
@@ -179,7 +191,7 @@ const SideBar = () => {
                                     <Nav.Link
                                       className={
                                         path === "/location" ||
-                                        path === "/zones"
+                                          path === "/zones"
                                           ? "active"
                                           : ""
                                       }
@@ -189,7 +201,7 @@ const SideBar = () => {
                                   </Accordion.Header>
                                   <Accordion.Body>
                                     <Nav className="">
-                                      {CheckIsIiAccessible(
+                                      {CheckIsItAccessible(
                                         "menu",
                                         "location"
                                       ) ? (
@@ -204,7 +216,7 @@ const SideBar = () => {
                                       ) : (
                                         ""
                                       )}
-                                      {CheckIsIiAccessible(
+                                      {CheckIsItAccessible(
                                         "menu",
                                         "location_type"
                                       ) ? (
@@ -223,7 +235,7 @@ const SideBar = () => {
                                       ) : (
                                         ""
                                       )}
-                                      {CheckIsIiAccessible(
+                                      {CheckIsItAccessible(
                                         "menu",
                                         "location_group"
                                       ) ? (
@@ -242,7 +254,7 @@ const SideBar = () => {
                                       ) : (
                                         ""
                                       )}
-                                      {CheckIsIiAccessible("menu", "zone") ? (
+                                      {CheckIsItAccessible("menu", "zone") ? (
                                         <Nav.Link
                                           onClick={
                                             () =>
@@ -258,7 +270,7 @@ const SideBar = () => {
                                       ) : (
                                         ""
                                       )}
-                                      {CheckIsIiAccessible(
+                                      {CheckIsItAccessible(
                                         "menu",
                                         "zone_type"
                                       ) ? (
@@ -275,7 +287,7 @@ const SideBar = () => {
                                       ) : (
                                         ""
                                       )}
-                                      {CheckIsIiAccessible(
+                                      {CheckIsItAccessible(
                                         "menu",
                                         "zone_group"
                                       ) ? (
@@ -297,8 +309,8 @@ const SideBar = () => {
                                     </Nav>
                                   </Accordion.Body>
                                 </Accordion.Item>
-                                {CheckIsIiAccessible("menu", "customer") ||
-                                CheckIsIiAccessible("menu", "customer_type") ? (
+                                {CheckIsItAccessible("menu", "customer") ||
+                                  CheckIsItAccessible("menu", "customer_type") ? (
                                   <Accordion.Item eventKey="1">
                                     <Accordion.Header>
                                       {/* <TiGroup /> */}
@@ -313,7 +325,7 @@ const SideBar = () => {
                                       </Nav.Link>
                                     </Accordion.Header>
                                     <Accordion.Body>
-                                      {CheckIsIiAccessible(
+                                      {CheckIsItAccessible(
                                         "menu",
                                         "customer"
                                       ) ? (
@@ -334,7 +346,7 @@ const SideBar = () => {
                                       ) : (
                                         ""
                                       )}
-                                      {CheckIsIiAccessible(
+                                      {CheckIsItAccessible(
                                         "menu",
                                         "customer_type"
                                       ) ? (
@@ -360,9 +372,9 @@ const SideBar = () => {
                                 ) : (
                                   ""
                                 )}
-                                {CheckIsIiAccessible("menu", "vehicles") ||
-                                CheckIsIiAccessible("menu", "vehicle_group") ||
-                                CheckIsIiAccessible("menu", "drivers") ? (
+                                {CheckIsItAccessible("menu", "vehicle") ||
+                                  CheckIsItAccessible("menu", "vehicle_group") ||
+                                  CheckIsItAccessible("menu", "driver") ? (
                                   <Accordion.Item eventKey="2">
                                     <Accordion.Header>
                                       <img src={listicon7} alt="" />
@@ -370,7 +382,7 @@ const SideBar = () => {
                                     </Accordion.Header>
                                     <Accordion.Body>
                                       <Nav className="">
-                                        {CheckIsIiAccessible(
+                                        {CheckIsItAccessible(
                                           "menu",
                                           "vehicles"
                                         ) ? (
@@ -384,7 +396,7 @@ const SideBar = () => {
                                         ) : (
                                           ""
                                         )}
-                                        {CheckIsIiAccessible(
+                                        {CheckIsItAccessible(
                                           "menu",
                                           "vehicle_group"
                                         ) ? (
@@ -398,7 +410,7 @@ const SideBar = () => {
                                         ) : (
                                           ""
                                         )}
-                                        {CheckIsIiAccessible(
+                                        {CheckIsItAccessible(
                                           "menu",
                                           "drivers"
                                         ) ? (
@@ -418,15 +430,20 @@ const SideBar = () => {
                                 )}
                               </Accordion>
                             </div>
-                            {CheckIsIiAccessible("menu", "object") ||
-                            CheckIsIiAccessible("menu", "city") ? (
+                            {CheckIsItAccessible("menu", "object") ||
+                              CheckIsItAccessible("menu", "city") ? (
                               <p>Objects & Fields Properties</p>
                             ) : (
                               ""
                             )}
                             <div className="subMenu-List">
                               <Accordion>
-                                {CheckIsIiAccessible("menu", "object") ? (
+                                {CheckIsItAccessible("menu", "object") ||
+                                  CheckIsItAccessible(
+                                    "menu",
+                                    "object_property"
+                                  ) ||
+                                  CheckIsItAccessible("menu", "object_type") ? (
                                   <Accordion.Item eventKey="3">
                                     <Accordion.Header
                                       onClick={() => navigate("/objects")}
@@ -435,16 +452,39 @@ const SideBar = () => {
                                     </Accordion.Header>
                                     <Accordion.Body>
                                       <Nav className="">
-                                        <Nav.Link>Objects</Nav.Link>
-                                        <Nav.Link>Objects Properties</Nav.Link>
-                                        <Nav.Link>Objects Types</Nav.Link>
+                                        {CheckIsItAccessible(
+                                          "menu",
+                                          "object"
+                                        ) ? (
+                                          <Nav.Link>Objects</Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+                                        {CheckIsItAccessible(
+                                          "menu",
+                                          "object_property"
+                                        ) ? (
+                                          <Nav.Link>
+                                            Objects Properties
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+                                        {CheckIsItAccessible(
+                                          "menu",
+                                          "object_type"
+                                        ) ? (
+                                          <Nav.Link>Objects Types</Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
                                       </Nav>
                                     </Accordion.Body>
                                   </Accordion.Item>
                                 ) : (
                                   ""
                                 )}
-                                {CheckIsIiAccessible("menu", "city") ? (
+                                {CheckIsItAccessible("menu", "city") ? (
                                   <Accordion.Item eventKey="5">
                                     <Accordion.Header
                                       onClick={() => navigate("/cities")}

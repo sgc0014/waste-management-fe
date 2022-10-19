@@ -1,4 +1,4 @@
-export function CheckIsIiAccessible(type, module) {
+export function CheckIsItAccessible(type, module) {
   var permi = localStorage.getItem("permissions");
   var permissions = JSON.parse(permi);
   console.log("permissions value ==> ", permissions);
