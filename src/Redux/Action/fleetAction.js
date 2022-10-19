@@ -4,6 +4,8 @@ import {
   GET_ALL_VEHICLE_TYPES,
   GET_SUCCESS_ADDED_VEHICLE,
   GET_ALL_VEHICLE_GROUPS,
+  GET_SINGLE_VEHICLE,
+  GET_SUCCESS_SINGLE_VEHICLE_UPDATE,
 } from "./types.js";
 
 // Get all vehicles
@@ -24,6 +26,28 @@ export const getAllVehicleGroups = () => (dispatch) =>
 
 export const getAllVehicleGroupsResponse = (allVehicleGroups) => {
   return { type: GET_ALL_VEHICLE_GROUPS, payload: allVehicleGroups };
+};
+
+// Get single vehicle
+export const getSingleVehicle = (id) => (dispatch) =>
+  axios
+    .get(`/fleet/accessSingleVehicle/${id}`)
+    .then((response) => dispatch(getSingleVehicleResponse(response.data)));
+
+export const getSingleVehicleResponse = (SingleVehicle) => {
+  return { type: GET_SINGLE_VEHICLE, payload: SingleVehicle };
+};
+
+// Update single vehicle
+export const updateVehicle = (data, id) => (dispatch) =>
+  axios
+    .put(`/fleet/accessSingleVehicle/${id}`, data)
+    .then((response) =>
+      dispatch(getSingleVehicleUpdateResponse(response.status))
+    );
+
+export const getSingleVehicleUpdateResponse = (SingleVehicle) => {
+  return { type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE, payload: SingleVehicle };
 };
 
 // Get all vehicle types
@@ -60,5 +84,6 @@ export const getAddVehicleErrorResponse = (AddedVehicle) => {
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_SUCCESS_ADDED_VEHICLE, payload: {} }),
+    dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE, payload: {} }),
   ]);
 };
