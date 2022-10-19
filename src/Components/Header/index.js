@@ -8,7 +8,7 @@ import addIcon from "../../../src/assets/images/add.svg";
 import navigationBar from "../../../src/assets/images/global-navigation-bar.svg";
 import { logout } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
-import { useHistory, useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -72,13 +72,14 @@ const Header = () => {
 
   const handleLogout = () => {
     dispatch(logout());
+    navigate("/");
   };
 
-  useEffect(() => {
-    if (!isLoggedIn) {
-      navigate("/");
-    }
-  }, [isLoggedIn]);
+  // useEffect(() => {
+  //   if (!isLoggedIn) {
+  //     navigate("/");
+  //   }
+  // }, [isLoggedIn]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
