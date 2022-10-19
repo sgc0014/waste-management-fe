@@ -1,8 +1,7 @@
 import React from "react";
-import { Switch, BrowserRouter, Route, Redirect } from "react-router-dom";
-import Homescreen from "../Components/HomeScreen";
-import Zones from "../Pages/Zones";
+import { Route } from "react-router-dom";
 import Location from "../Pages/Location";
+import Drivers from "../Pages/Drivers";
 import Places from "../Pages/Places";
 import Customers from "../Pages/Customers";
 import Customertypes from "../Pages/Customertypes";
@@ -19,19 +18,47 @@ import LocationTypeGroup from "../Pages/LocationTypeGroup";
 import ZoneTypes from "../Pages/ZoneTypes";
 import ZoneGroups from "../Pages/ZoneGroups";
 import Objects from "../Pages/Objects";
-import Users from "../Pages/Users";
-import UserDetails from "../Pages/Users/profile";
 import Roles from "../Pages/Roles";
 import Dashboard from "../Pages/Dashboard";
-import { useDispatch, useSelector } from "react-redux";
-
-export default function Routes() {
-  const isLoggedIn = localStorage.getItem("token");
-  // console.log("isLoggedIn ==> ", isLoggedIn);
+import { Routes } from "react-router-dom";
+import LayoutContainer from "../Containers/LayoutContainer";
+import { PrivateRoute } from "./PrivateRoutes";
+import { PublicRoute } from "./PublicRoutes";
+export default function RoutesWrapper() {
   return (
     <div className="App">
-      <Switch>
-        <Route
+      <Routes>
+        <Route element={<PrivateRoute />}>
+          <Route element={<LayoutContainer />} >
+            <Route path="/roles" element={<Roles />} />
+            <Route path="/location" element={<Location />} />
+            <Route path="/locationtypes" element={<LocationTypes />} />
+            <Route path="/locationtypegroup" element={<LocationTypeGroup />} />
+            <Route path="/zonetypes" element={<ZoneTypes />} />
+            <Route path="/zonegroups" element={<ZoneGroups />} />
+            <Route path="/zones" element={<AddZone />} />
+            <Route path="/zones/add" element={<AddZone />} />
+            <Route path="/places" element={<Places />} />
+            <Route path="/customers" element={<Customers />} />
+            <Route path="/customertypes" element={<Customertypes />} />
+            <Route path="/vehicles" element={<Vehicles />} />
+            <Route path="/vehicleGroups" element={<VehicleGroups />} />
+            <Route path="/contracts" element={<Contracts />} />
+            <Route path="/bins" element={<Bins />} />
+            <Route path="/cities" element={<Cities />} />
+            <Route path="/objects" element={<Objects />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/drivers" element={<Drivers />} />
+          </Route>
+        </Route>
+        <Route element={<PublicRoute />}>
+          <Route index path="/" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
+        </Route>
+      </Routes>
+
+      {/* <Route
           path="/userdetail/:id"
           render={() => (isLoggedIn ? <UserDetails /> : <Redirect to="/" />)}
         />
@@ -39,28 +66,7 @@ export default function Routes() {
           path="/users"
           render={() => (isLoggedIn ? <Users /> : <Redirect to="/" />)}
         />
-        <Route path="/roles" component={Roles} />
-        <Route path="/location" component={Location} />
-        <Route path="/locationtypes" component={LocationTypes} />
-        <Route path="/locationtypegroup" component={LocationTypeGroup} />
-        <Route path="/zonetypes" component={ZoneTypes} />
-        <Route path="/zonegroups" component={ZoneGroups} />
-        <Route path="/zones" component={AddZone} />
-        <Route path="/zones/add" component={AddZone} />
-        <Route path="/places" component={Places} />
-        <Route path="/customers" component={Customers} />
-        <Route path="/customertypes" component={Customertypes} />
-        <Route path="/vehicles" component={Vehicles} />
-        <Route path="/vehicleGroups" component={VehicleGroups} />
-        <Route path="/contracts" component={Contracts} />
-        <Route path="/bins" component={Bins} />
-        <Route path="/cities" component={Cities} />
-        <Route path="/objects" component={Objects} />
-        <Route path="/dashboard" component={Dashboard} />
-        <Route path="/register" component={Register} />
-        <Route path="/login" component={Login} />
-        <Route path="/" exact component={Login} />
-      </Switch>
-    </div>
+        */}
+    </div >
   );
 }

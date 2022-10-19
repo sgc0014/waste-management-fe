@@ -1,35 +1,6 @@
 import React, { useEffect, useState } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Badge,
-  Dropdown,
-  SplitButton,
-} from "react-bootstrap";
-
-import type from "react-bootstrap/Form";
-import bellIcon from "../../assets/images/bell.svg";
-import chart from "../../../src/assets/images/chart.svg";
-import addIcon from "../../../src/assets/images/add.svg";
+import { Col, Row, Form, Container, Button, Nav, Modal } from "react-bootstrap";
 import mapFilter from "../../assets/images/map-filter.svg";
-import avtimer from "../../assets/images/avtimer.svg";
-import mapImage from "../../assets/images/map-img.png";
-import widgets from "../../assets/images/widgets.svg";
-import insert from "../../assets/images/insert_charts.png";
-import colorimg from "../../assets/images/color-img.png";
-import position from "../../assets/images/position-img.png";
-import capacity from "../../assets/images/capacity-img.png";
-import bookmarks from "../../assets/images/bookmarks.svg";
-import bookmarkadd from "../../assets/images/bookmarkadd.svg";
-import workingChart from "../../assets/images/working-hours.png";
-import upArrow from "../../assets/images/up-arrow.svg";
-import moreView from "../../assets/images/more_vert.svg";
 import searchIcon from "../../assets/images/search_icon.svg";
 import taskNav from "../../assets/images/dashboard-task-nav.svg";
 import taskGroup from "../../assets/images/task-groups.svg";
@@ -39,27 +10,13 @@ import taskClock from "../../assets/images/task-clock.svg";
 import rightArrow from "../../assets/images/right-arrow.svg";
 import statusChart from "../../assets/images/status-chart.svg";
 import workingHoursChart from "../../assets/images/Working-hours-chart.svg";
-import chartIcon from "../../assets/images/chart-icon.svg";
-import settingIcon from "../../assets/images/settings.svg";
-
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { DataTable } from "../../Components";
 import Header from "../../Components/Header";
-import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
-import { BiSearch } from "react-icons/bi";
-import { AiOutlineSetting } from "react-icons/ai";
-import { RiDeleteBin6Line } from "react-icons/ri";
-import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
-import ImportCSV from "../../assets/images/Import-CSV.svg";
 import { PowerBIEmbed } from "powerbi-client-react";
 import { models } from "powerbi-client";
-import axios from "axios";
 import "../../Css/Dashboard.css";
-import { colors } from "@material-ui/core";
 import { getPowerAPIToken } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -90,15 +47,9 @@ function Dashboard(props) {
       <div className="dashboard-view">
         <Container fluid>
           <Row>
+            <Col lg={12}>   <Header /> </Col>
             <Col lg={12}>
-              <Header />
-            </Col>
-            <Col lg={12}>
-              <Modal
-                className="new-wastemgmt-model new-vehicle"
-                show={show}
-                onHide={handleClose}
-              >
+              <Modal className="new-wastemgmt-model new-vehicle" show={show} onHide={handleClose}  >
                 <Modal.Header closeButton>
                   <Modal.Title>Add New Vehicle</Modal.Title>
                 </Modal.Header>
@@ -107,50 +58,32 @@ function Dashboard(props) {
                     <Row>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Vehicle Name<span className="require-star">*</span>{" "}
-                          </Form.Label>
+                          <Form.Label> Vehicle Name<span className="require-star">*</span>  </Form.Label>
+                          <Form.Control type="name" placeholder="" />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>  Type    <span className="require-star" pl> * </span> </Form.Label>
+                          <Form.Select>  <option>Default select</option></Form.Select>
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>    License Plate    <span className="require-star">*</span>  </Form.Label>
+                          <Form.Control type="name" placeholder="4545-4564-5646" />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>                            Vehicle Identification Number (VIN)                            <span className="require-star">*</span>                          </Form.Label>
                           <Form.Control type="name" placeholder="" />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Type{" "}
-                            <span className="require-star" pl>
-                              *
-                            </span>{" "}
-                          </Form.Label>
-                          <Form.Select>
-                            <option>Default select</option>
-                          </Form.Select>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            License Plate{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder="4545-4564-5646"
-                          />
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Vehicle Identification Number (VIN)
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control type="name" placeholder="" />
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Link City <span className="require-star">*</span>{" "}
+                            Link City <span className="require-star">*</span>
                           </Form.Label>
                           <Form.Select>
                             <option>Default select</option>
@@ -175,7 +108,7 @@ function Dashboard(props) {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link Object
-                            <span className="require-star">*</span>{" "}
+                            <span className="require-star">*</span>
                           </Form.Label>
                           <Form.Select>
                             <option>Default select</option>
@@ -215,7 +148,7 @@ function Dashboard(props) {
                         <Form.Group className="my-4" controlId="">
                           <Form.Label>
                             Select Driver
-                            <span className="require-star">*</span>{" "}
+                            <span className="require-star">*</span>
                           </Form.Label>
                           <Form.Select className="custom-select">
                             <option>Default select</option>
@@ -223,7 +156,7 @@ function Dashboard(props) {
                           <Form.Text className="text-muted">
                             <Nav.Link>
                               <MdOutlineAdd /> add new diver
-                            </Nav.Link>{" "}
+                            </Nav.Link>
                           </Form.Text>
                         </Form.Group>
                       </Col>
@@ -283,7 +216,7 @@ function Dashboard(props) {
                                   </Form.Group>
 
                                   <Nav.Link className="working-days-split-link">
-                                    Split Services <FiChevronRight />{" "}
+                                    Split Services <FiChevronRight />
                                   </Nav.Link>
                                 </div>
                               </Col>
@@ -320,7 +253,7 @@ function Dashboard(props) {
                                     <Form.Control type="time" placeholder=" " />
                                   </Form.Group>
                                   <Nav.Link className="working-days-split-link">
-                                    <MdChevronLeft /> continuous service{" "}
+                                    <MdChevronLeft /> continuous service
                                   </Nav.Link>
                                 </div>
                               </Col>
@@ -348,7 +281,7 @@ function Dashboard(props) {
                                   </Form.Group>
 
                                   <Nav.Link className="working-days-split-link">
-                                    Split Services <FiChevronRight />{" "}
+                                    Split Services <FiChevronRight />
                                   </Nav.Link>
                                 </div>
                               </Col>
@@ -376,7 +309,7 @@ function Dashboard(props) {
                                   </Form.Group>
 
                                   <Nav.Link className="working-days-split-link">
-                                    Split Services <FiChevronRight />{" "}
+                                    Split Services <FiChevronRight />
                                   </Nav.Link>
                                 </div>
                               </Col>
@@ -404,7 +337,7 @@ function Dashboard(props) {
                                   </Form.Group>
 
                                   <Nav.Link className="working-days-split-link">
-                                    Split Services <FiChevronRight />{" "}
+                                    Split Services <FiChevronRight />
                                   </Nav.Link>
                                 </div>
                               </Col>
@@ -432,7 +365,7 @@ function Dashboard(props) {
                                   </Form.Group>
 
                                   <Nav.Link className="working-days-split-link">
-                                    Split Services <FiChevronRight />{" "}
+                                    Split Services <FiChevronRight />
                                   </Nav.Link>
                                 </div>
                               </Col>
@@ -460,7 +393,7 @@ function Dashboard(props) {
                                   </Form.Group>
 
                                   <Nav.Link className="working-days-split-link">
-                                    Split Services <FiChevronRight />{" "}
+                                    Split Services <FiChevronRight />
                                   </Nav.Link>
                                 </div>
                               </Col>
@@ -488,7 +421,7 @@ function Dashboard(props) {
                                   </Form.Group>
 
                                   <Nav.Link className="working-days-split-link">
-                                    Split Services <FiChevronRight />{" "}
+                                    Split Services <FiChevronRight />
                                   </Nav.Link>
                                 </div>
                               </Col>
@@ -616,7 +549,7 @@ function Dashboard(props) {
                         <span className="pe-3">Make Default View</span>
                         <Button variant="primary" className="favorite-btn">
                           Save
-                        </Button>{" "}
+                        </Button>
                       </div>
                     </Dropdown.Item>
                     <div className="my-dropdown sub-dropdown d-flex align-items-center">
@@ -855,10 +788,10 @@ function Dashboard(props) {
                         <div className="text-end mt-5">
                           <Button variant="primary reset-btn me-2">
                             Reset
-                          </Button>{" "}
+                          </Button>
                           <Button variant="primary apply-btn me-2">
                             Apply
-                          </Button>{" "}
+                          </Button>
                         </div>
                         <Dropdown.Item href="#/action-2"></Dropdown.Item>
                       </Dropdown.Menu>
@@ -893,10 +826,10 @@ function Dashboard(props) {
                         <div className="text-end mt-5">
                           <Button variant="primary reset-btn me-2">
                             Reset
-                          </Button>{" "}
+                          </Button>
                           <Button variant="primary apply-btn me-2">
                             Apply
-                          </Button>{" "}
+                          </Button>
                         </div>
                         <Dropdown.Item href="#/action-2"></Dropdown.Item>
                       </Dropdown.Menu>
@@ -933,10 +866,10 @@ function Dashboard(props) {
                         <div className="text-end mt-5">
                           <Button variant="primary reset-btn me-2">
                             Reset
-                          </Button>{" "}
+                          </Button>
                           <Button variant="primary apply-btn me-2">
                             Apply
-                          </Button>{" "}
+                          </Button>
                         </div>
                         <Dropdown.Item href="#/action-2"></Dropdown.Item>
                       </Dropdown.Menu>
@@ -971,10 +904,10 @@ function Dashboard(props) {
                         <div className="text-end mt-5">
                           <Button variant="primary reset-btn me-2">
                             Reset
-                          </Button>{" "}
+                          </Button>
                           <Button variant="primary apply-btn me-2">
                             Apply
-                          </Button>{" "}
+                          </Button>
                         </div>
                         <Dropdown.Item href="#/action-2"></Dropdown.Item>
                       </Dropdown.Menu>

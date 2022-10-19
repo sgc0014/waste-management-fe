@@ -1,13 +1,12 @@
 import React from "react";
-import { Header, SideBar } from "../../Components";
+import { Outlet } from "react-router-dom";
+import { SideBar } from "../../Components";
 
-const LayoutContainer = (props) => {
-  const { children } = props;
+const LayoutContainer = () => {
   return (
     <>
-      {/* <Header /> */}
       <SideBar />
-      {/* {children} */}
+      <Outlet />
     </>
   );
 };

@@ -8,10 +8,10 @@ import addIcon from "../../../src/assets/images/add.svg";
 import navigationBar from "../../../src/assets/images/global-navigation-bar.svg";
 import { logout } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
-import { useHistory, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const Header = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
   let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
@@ -67,7 +67,7 @@ const Header = () => {
 
   useEffect(() => {
     if (!isLoggedIn) {
-      history.push("/");
+      navigate("/");
     }
   }, [isLoggedIn]);
 
@@ -106,13 +106,13 @@ const Header = () => {
             </div>
           </div>
           {window.location.pathname != "/dashboard" &&
-          window.location.pathname != "/users" &&
-          window.location.pathname != "/roles" && FirstheaderButton?.title ? (
+            window.location.pathname != "/users" &&
+            window.location.pathname != "/roles" && FirstheaderButton?.title ? (
             <div className="view-zones">
-              <Nav.Link onClick={() => history.push(FirstheaderButton?.url)}>
+              <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">View {FirstheaderButton?.title}</Button>
               </Nav.Link>
-              {SecondheaderButton?.title ? <Nav.Link onClick={() => history.push(SecondheaderButton?.url)}>
+              {SecondheaderButton?.title ? <Nav.Link onClick={() => navigate(SecondheaderButton?.url)}>
                 <Button className="btn view-header-btn">
                   View {SecondheaderButton?.title}
                 </Button>

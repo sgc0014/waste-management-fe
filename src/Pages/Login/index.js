@@ -3,16 +3,17 @@ import { Row, Col, Container, Form, Button, Nav } from "react-bootstrap";
 import Logo from "../../assets/images/logo.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../../Css/Login.css";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import { login, setInitialVal } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { BiWindows } from "react-icons/bi";
 
 function Login() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
+  const { LoginError, } = useSelector((state) => state.userReducer);
+  const isLoggedIn = localStorage.getItem("token")
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
   const [passwordError, setpasswordError] = useState("");
@@ -53,7 +54,7 @@ function Login() {
 
   useEffect(() => {
     if (isLoggedIn) {
-      history.push("dashboard");
+      navigate("/dashboard");
     }
   }, [isLoggedIn]);
 
@@ -75,9 +76,9 @@ function Login() {
               <img src={Logo} style={{ width: "50%" }} />
               <h1 className="page-title">Login</h1>
               <Form id="loginform" onSubmit={loginSubmit}>
-                <Form.Group as={Col} controlId="" className="mb-3">
+                <Form.Group as={Col} className="mb-3">
                   <Form.Label>
-                    Email <span class="require-star">*</span>
+                    Email <span className="require-star">*</span>
                   </Form.Label>
                   <Form.Control
                     type="email"
@@ -93,9 +94,9 @@ function Login() {
                   </small>
                 </Form.Group>
 
-                <Form.Group as={Col} controlId="" className="mb-3">
+                <Form.Group as={Col} className="mb-3">
                   <Form.Label>
-                    Password <span class="require-star">*</span>
+                    Password <span className="require-star">*</span>
                   </Form.Label>
                   <Form.Control
                     type="password"
@@ -121,7 +122,7 @@ function Login() {
                 <div className="forgot-password mt-3">
                   <p>
                     Don't have an account
-                    <Nav.Link onClick={() => history.push("/register")}>
+                    <Nav.Link onClick={() => navigate("/register")}>
                       Sign Up
                     </Nav.Link>
                   </p>

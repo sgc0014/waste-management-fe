@@ -86,7 +86,7 @@ function Drivers(props) {
       setDriverID("")
       dispatch(setInitialVal());
       setDriverData({
-        email: "", first_name: "", last_name: "", phone: "", work_status: "Off Work", vehicle: []
+        email: "", first_name: "", last_name: "", phone: "", work_status: "", vehicle: []
       })
     }
     console.log("updatedDriver", updatedDriver)
@@ -111,7 +111,7 @@ function Drivers(props) {
       dispatch(setInitialVal());
       dispatch(getDrivers())
       setDriverData({
-        email: "", first_name: "", last_name: "", phone: "", work_status: "Off Work", vehicle: []
+        email: "", first_name: "", last_name: "", phone: "", work_status: "", vehicle: []
       })
     }
   }, [deletedDriver]);
@@ -179,7 +179,7 @@ function Drivers(props) {
   }, [singleDriver]);
 
   //Input Form Fields
-  const [DriverData, setDriverData] = useState({ email: "", first_name: "", last_name: "", phone: "", work_status: "Off Work", vehicle: [] })
+  const [DriverData, setDriverData] = useState({ email: "", first_name: "", last_name: "", phone: "", work_status: "", vehicle: [] })
 
   const createDriver = (ButtonType) => {
     let requiredCheck = false;
@@ -199,10 +199,10 @@ function Drivers(props) {
       toast.error("Please Enter Phone!");
       requiredCheck = true;
     }
-    // if (DriverData.work_status === "") {
-    //   toast.error("Please Select Work Statu!");
-    //   requiredCheck = true;
-    // }
+    if (DriverData.work_status === "") {
+      toast.error("Please Select Work Status!");
+      requiredCheck = true;
+    }
     if (requiredCheck) {
       return false;
     }
@@ -212,7 +212,7 @@ function Drivers(props) {
       DriverVehicle?.map((data) => tempVehicle.push(data.id));
 
     DriverData.vehicle = tempVehicle;
-    // if (AssignVehicle === []) {
+    // if (DriverData.vehicle === []) {
     //   toast.error("Please Select Assign Vehicle!");
     //   requiredCheck = true;
     // }
@@ -426,7 +426,7 @@ function Drivers(props) {
                     <Button variant="" className="btn btn-fill"
                       onClick={() => {
                         addDriverHandleShow(); setDriverData({
-                          email: "", first_name: "", last_name: "", phone: "", work_status: "Off Work", vehicle: []
+                          email: "", first_name: "", last_name: "", phone: "", work_status: "", vehicle: []
                         }); dispatch(getAllVehicles())
                       }}>
                       <MdOutlineAdd /> Add Driver

@@ -4,7 +4,7 @@ const axios1 = axios.create({
   baseURL: "https://api.genio.co.il/api/",
 });
 
-axios1.interceptors.request.use((config: any) => {
+axios1.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

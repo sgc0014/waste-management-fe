@@ -3,22 +3,9 @@ import React, { useEffect, useState } from "react";
 import "../../App.css";
 
 import "bootstrap/dist/css/bootstrap.min.css";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Stack,
-  Button,
-  Nav,
-  Navbar,
-  NavLink,
-  Modal,
-  Offcanvas,
-} from "react-bootstrap";
+import { Container, Button, Nav, Navbar, Offcanvas } from "react-bootstrap";
 
 // sidebarimport { useNavigate} from 'react-router-dom'
-import logoImage from "../../../src/assets/images/logo.png";
 import SidebarlogoImage from "../../../src/assets/images/Sidebarlogo.png";
 import listicon1 from "../../../src/assets/images/fin006.svg";
 import listicon2 from "../../../src/assets/images/gen025.svg";
@@ -33,52 +20,14 @@ import userImage from "../../../src/assets/images/user.png";
 import userIcon from "../../../src/assets/images/userIcon.svg";
 import chevronRight from "../../../src/assets/images/chevron_right.svg";
 import backArrow from "../../../src/assets/images/back-arrow.svg";
-
-import { MdOutlineWork, MdDashboard } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
-import { useHistory, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 // sidebar-view
 import Accordion from "react-bootstrap/Accordion";
-import { MdLocationOn } from "react-icons/md";
-import { TiGroup } from "react-icons/ti";
-import { AiFillCar } from "react-icons/ai";
-import { FaTruckMoving, FaCity } from "react-icons/fa";
-import { RiDeleteBin7Fill } from "react-icons/ri";
-import { IoNotificationsSharp } from "react-icons/io5";
-import { MdOutlineAdd } from "react-icons/md";
-import Homescreen from "../HomeScreen";
-// import Table from "./Components/Table";
 
-// model
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import Routes from "../../Routes";
-import Location from "../../Pages/Location";
-import Zones from "../../Pages/Zones";
-import AddZone from "../../Pages/Zones/create";
-import Customers from "../../Pages/Customers";
-import Customertypes from "../../Pages/Customertypes";
-import Vehicles from "../../Pages/Vehicles";
-import Drivers from "../../Pages/Drivers";
-import Places from "../../Pages/Places";
-import Contracts from "../../Pages/Contracts";
-import Bins from "../../Pages/Bins";
-import Cities from "../../Pages/Cities";
-import Login from "../../Pages/Login";
-import Register from "../../Pages/Register";
-import LocationTypes from "../../Pages/LocationTypes";
-import LocationTypeGroup from "../../Pages/LocationTypeGroup";
-import ZoneTypes from "../../Pages/ZoneTypes";
-import Objects from "../../Pages/Objects";
-import Users from "../../Pages/Users";
-import Roles from "../../Pages/Roles";
-import ZoneGroups from "../../Pages/ZoneGroups";
-import UserDetails from "../../Pages/Users/profile";
-import VehicleGroups from "../../Pages/VehicleGroups";
-import Dashboard from "../../Pages/Dashboard";
 
 const SideBar = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const location = useLocation();
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
@@ -142,11 +91,11 @@ const SideBar = () => {
                   </div>
 
                   {path !== "/contracts" &&
-                  path !== "/" &&
-                  path !== "/register" &&
-                  path !== "/users" &&
-                  path !== "/roles" &&
-                  path.indexOf("userdetail") === -1 ? (
+                    path !== "/" &&
+                    path !== "/register" &&
+                    path !== "/users" &&
+                    path !== "/roles" &&
+                    path.indexOf("userdetail") === -1 ? (
                     <div>
                       <div className="account-box">
                         <div className="user-image">
@@ -186,7 +135,7 @@ const SideBar = () => {
                                 <Accordion.Body>
                                   <Nav className="">
                                     <Nav.Link
-                                      onClick={() => history.push("/location")}
+                                      onClick={() => navigate("/location")}
                                       className={
                                         path === "/location" ? "active" : ""
                                       }
@@ -196,7 +145,7 @@ const SideBar = () => {
 
                                     <Nav.Link
                                       onClick={() =>
-                                        history.push("/locationtypes")
+                                        navigate("/locationtypes")
                                       }
                                       className={
                                         path === "/locationtypes"
@@ -209,7 +158,7 @@ const SideBar = () => {
 
                                     <Nav.Link
                                       onClick={() =>
-                                        history.push("/locationtypegroup")
+                                        navigate("/locationtypegroup")
                                       }
                                       className={
                                         path === "/locationtypegroup"
@@ -223,7 +172,7 @@ const SideBar = () => {
                                     <Nav.Link
                                       onClick={
                                         () => (window.location.href = "zones")
-                                        // history.push("/zones")
+                                        // navigate("/zones")
                                       }
                                       className={
                                         path === "/zones" ? "active" : ""
@@ -233,7 +182,7 @@ const SideBar = () => {
                                     </Nav.Link>
 
                                     <Nav.Link
-                                      onClick={() => history.push("/zonetypes")}
+                                      onClick={() => navigate("/zonetypes")}
                                       className={
                                         path === "/zonetypes" ? "active" : ""
                                       }
@@ -242,7 +191,7 @@ const SideBar = () => {
                                     </Nav.Link>
                                     <Nav.Link
                                       onClick={() =>
-                                        history.push("/zonegroups")
+                                        navigate("/zonegroups")
                                       }
                                       className={
                                         path === "/zonegroups" ? "active" : ""
@@ -258,7 +207,7 @@ const SideBar = () => {
                                   {/* <TiGroup /> */}
                                   <img src={listicon6} alt="" />
                                   <Nav.Link
-                                    onClick={() => history.push("/customers")}
+                                    onClick={() => navigate("/customers")}
                                     className={
                                       path === "/customers" ? "active" : ""
                                     }
@@ -269,7 +218,7 @@ const SideBar = () => {
                                 <Accordion.Body>
                                   <Nav className="">
                                     <Nav.Link
-                                      onClick={() => history.push("/customers")}
+                                      onClick={() => navigate("/customers")}
                                       className={
                                         path === "/customers" ? "active" : ""
                                       }
@@ -280,7 +229,7 @@ const SideBar = () => {
                                   <Nav className="">
                                     <Nav.Link
                                       onClick={() =>
-                                        history.push("/customertypes")
+                                        navigate("/customertypes")
                                       }
                                       className={
                                         path === "/customertypes"
@@ -301,19 +250,19 @@ const SideBar = () => {
                                 <Accordion.Body>
                                   <Nav className="">
                                     <Nav.Link
-                                      onClick={() => history.push("/vehicles")}
+                                      onClick={() => navigate("/vehicles")}
                                     >
                                       Vehicles
                                     </Nav.Link>
                                     <Nav.Link
                                       onClick={() =>
-                                        history.push("/vehicleGroups")
+                                        navigate("/vehicleGroups")
                                       }
                                     >
                                       Vehicle Groups
                                     </Nav.Link>
                                     <Nav.Link
-                                      onClick={() => history.push("/drivers")}
+                                      onClick={() => navigate("/drivers")}
                                     >
                                       Drivers
                                     </Nav.Link>
@@ -328,7 +277,7 @@ const SideBar = () => {
                             <Accordion>
                               <Accordion.Item eventKey="3">
                                 <Accordion.Header
-                                  onClick={() => history.push("/objects")}
+                                  onClick={() => navigate("/objects")}
                                 >
                                   <img src={listicon8} alt="" /> Objects
                                 </Accordion.Header>
@@ -343,7 +292,7 @@ const SideBar = () => {
 
                               <Accordion.Item eventKey="5">
                                 <Accordion.Header
-                                  onClick={() => history.push("/cities")}
+                                  onClick={() => navigate("/cities")}
                                 >
                                   <img src={listicon9} alt="" />
                                   <Nav.Link>Cities</Nav.Link>
@@ -401,7 +350,7 @@ const SideBar = () => {
                                 <Accordion.Body>
                                   <Nav className="">
                                     <Nav.Link
-                                      onClick={() => history.push("/users")}
+                                      onClick={() => navigate("/users")}
                                       className={
                                         path === "/users" ? "active" : ""
                                       }
@@ -411,7 +360,7 @@ const SideBar = () => {
                                   </Nav>
                                   <Nav className="">
                                     <Nav.Link
-                                      onClick={() => history.push("/roles")}
+                                      onClick={() => navigate("/roles")}
                                       className={
                                         path === "/roles" ? "active" : ""
                                       }
@@ -460,225 +409,6 @@ const SideBar = () => {
                 </div>
               </Offcanvas.Body>
             </Offcanvas>
-
-            {path === "/location" && (
-              <div className="dashboard-details-wrp">
-                <Location
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-
-            {path === "/locationtypes" && (
-              <div className="dashboard-details-wrp">
-                <LocationTypes
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/locationtypegroup" && (
-              <div className="dashboard-details-wrp">
-                <LocationTypeGroup
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/zonetypes" && (
-              <div className="dashboard-details-wrp">
-                <ZoneTypes
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-
-            {path === "/zonegroups" && (
-              <div className="dashboard-details-wrp">
-                <ZoneGroups
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {/* {path === '/zones' && (
-              <div className="dashboard-details-wrp">
-                <Zones
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}  */}
-            {path === "/zones" && (
-              <div className="dashboard-details-wrp">
-                <AddZone
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/contracts" && (
-              <div className="dashboard-details-wrp">
-                <Contracts
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-
-            {path === "/bins" && (
-              <div className="dashboard-details-wrp">
-                <Bins
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-
-            {path === "/cities" && (
-              <div className="dashboard-details-wrp">
-                <Cities
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-
-            {path === "/objects" && (
-              <div className="dashboard-details-wrp">
-                <Objects
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-
-            {path === "/customers" && (
-              <div className="dashboard-details-wrp">
-                <Customers
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-
-            {path === "/customertypes" && (
-              <div className="dashboard-details-wrp">
-                <Customertypes
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-
-            {path === "/vehicles" && (
-              <div className="dashboard-details-wrp">
-                <Vehicles
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/vehicleGroups" && (
-              <div className="dashboard-details-wrp">
-                <VehicleGroups
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/places" && (
-              <div className="dashboard-details-wrp">
-                <Places
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/drivers" && (
-              <div className="dashboard-details-wrp">
-                <Drivers
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/register" && (
-              <Register
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
-            {path === "/dashboard" && (
-              <div className="dashboard-details-wrp">
-                <Dashboard
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {/* { {path === "/register" && (
-              <Register
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )} } */}
-
-            {path === "/" && (
-              <Login
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
-
-            {path === "/users" && (
-              <Users
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
-
-            {path === "/roles" && (
-              <Roles
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
-
-            {path.indexOf("userdetail") != -1 && (
-              <UserDetails
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
-
-            {/* <Routes/> */}
           </div>
         </div>
       </Container>

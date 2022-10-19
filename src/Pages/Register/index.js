@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { Row, Col, Container, Form, Button, Nav } from "react-bootstrap";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Logo from "../../assets/images/logo.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../../Css/Login.css";
 
 function Register() {
-  const history = useHistory();
+  const navigate = useNavigate();
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
   const [passwordError, setpasswordError] = useState("");
@@ -161,14 +161,14 @@ function Register() {
                       type="submit"
                       className="btn btn-fill btn-signup"
                       variant=""
-                      onClick={() => history.push("/location")}
+                      onClick={() => navigate("/location")}
                     >
                       Sign Up
                     </Button>
                     <div className="forgot-password mt-3">
                       <p>
                         Already have an account{" "}
-                        <Nav.Link onClick={() => history.push("/")}>
+                        <Nav.Link onClick={() => navigate("/")}>
                           login here
                         </Nav.Link>
                       </p>
