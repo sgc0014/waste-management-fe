@@ -344,10 +344,10 @@ function Location(props) {
         response.data.customers &&
           response.data.customers.map((custdata) => {
             allCustomer?.results?.map((data) => {
-              if (data.user == custdata.id) {
+              if (data.id == custdata.id) {
                 temp.push({
-                  id: data.user,
-                  name: data.first_name + " " + data.last_name,
+                  id: data.id,
+                  name: data.customer_name,
                 });
               }
             });
@@ -645,8 +645,8 @@ function Location(props) {
     let temp = [];
     allCustomer?.results?.map((data) => {
       temp.push({
-        id: data.user,
-        name: data.first_name + " " + data.last_name,
+        id: data.id,
+        name: data.customer_name,
       });
     });
     setCustomersOptions(temp);
@@ -709,18 +709,20 @@ function Location(props) {
                             })}
                           </Form.Select>
                         </Form.Group>
-                        <Form.Text
-                          onClick={showEditModal}
-                          className="text-muted my-2 d-block"
-                        >
-                          <Nav.Link
-                            onClick={() => {
-                              cancelButtonLT("createnewtype", "add");
-                            }}
+                        {CheckIsItAccessible("add", "location_type") && (
+                          <Form.Text
+                            onClick={showEditModal}
+                            className="text-muted my-2 d-block"
                           >
-                            + Create New Type
-                          </Nav.Link>
-                        </Form.Text>
+                            <Nav.Link
+                              onClick={() => {
+                                cancelButtonLT("createnewtype", "add");
+                              }}
+                            >
+                              + Create New Type
+                            </Nav.Link>
+                          </Form.Text>
+                        )}
                       </Col>
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
@@ -822,17 +824,18 @@ function Location(props) {
                           </div>
                         </div>
                       </Col>
-
-                      <Col lg={6} className="my-3">
-                        <Form.Label>Assign Customer(s)</Form.Label>
-                        <Multiselect
-                          options={CustomersOptions}
-                          displayValue="name"
-                          selectedValues={CustomerGroups}
-                          onSelect={(data) => setCustomerGroups(data)}
-                          onRemove={(data) => setCustomerGroups(data)}
-                        />
-                      </Col>
+                      {CheckIsItAccessible("assignCustomer", "location") && (
+                        <Col lg={6} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={CustomerGroups}
+                            onSelect={(data) => setCustomerGroups(data)}
+                            onRemove={(data) => setCustomerGroups(data)}
+                          />
+                        </Col>
+                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -1121,33 +1124,35 @@ function Location(props) {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Customer(s)</Form.Label>
-                          {viewAction ? (
-                            <div className="model-customer-box">
-                              <ul>
-                                {CustomersEdit.length > 0 &&
-                                  CustomersEdit?.map((row) => (
-                                    <li>
-                                      <span class="customer-list mb-1">
-                                        {row.name}
-                                      </span>
-                                    </li>
-                                  ))}
-                              </ul>
-                            </div>
-                          ) : (
-                            <Multiselect
-                              options={CustomersOptions}
-                              displayValue="name"
-                              selectedValues={EditCustomerGroups}
-                              onSelect={(data) => setEditCustomerGroups(data)}
-                              onRemove={(data) => setEditCustomerGroups(data)}
-                            />
-                          )}
-                        </Form.Group>
-                      </Col>
+                      {CheckIsItAccessible("assignCustomer", "location") && (
+                        <Col lg={6}>
+                          <Form.Group className="mb-3" controlId="">
+                            <Form.Label>Customer(s)</Form.Label>
+                            {viewAction ? (
+                              <div className="model-customer-box">
+                                <ul>
+                                  {CustomersEdit.length > 0 &&
+                                    CustomersEdit?.map((row) => (
+                                      <li>
+                                        <span class="customer-list mb-1">
+                                          {row.name}
+                                        </span>
+                                      </li>
+                                    ))}
+                                </ul>
+                              </div>
+                            ) : (
+                              <Multiselect
+                                options={CustomersOptions}
+                                displayValue="name"
+                                selectedValues={EditCustomerGroups}
+                                onSelect={(data) => setEditCustomerGroups(data)}
+                                onRemove={(data) => setEditCustomerGroups(data)}
+                              />
+                            )}
+                          </Form.Group>
+                        </Col>
+                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -1314,7 +1319,7 @@ function Location(props) {
                             onClick={() => cancelButtonLT("addtype")}
                             icon={addIconColor}
                             name="Add Type"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1326,7 +1331,7 @@ function Location(props) {
                             onClick={() => handleAddLocation(true)}
                             icon={addIconColor}
                             name="Add Location"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1404,7 +1409,7 @@ function Location(props) {
                                     })}
                                   </span>
                                   {showPopup === index &&
-                                  data.customers.length > 4 ? (
+                                    data.customers.length > 4 ? (
                                     <div>
                                       <ul className="customer-list-box">
                                         {data.customers.map((cust) => {

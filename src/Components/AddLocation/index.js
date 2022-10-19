@@ -5,6 +5,7 @@ import locationicon from "../../assets/images/locationicon.svg";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import { toast } from "react-toastify";
 import axios from "axios";
+import { CheckIsItAccessible } from "../../Helper.js";
 import { useDispatch, useSelector } from "react-redux";
 import { Multiselect } from "multiselect-react-dropdown";
 import {
@@ -51,26 +52,26 @@ const AddLocation = (props) => {
   };
 
   useEffect(() => {
-    axios
-      .post(baseURL, {
-        email: "admin@gmail.com",
-        password: "admin@123",
-      })
-      .then((response) => {
-        Token = response.data.token.access;
-        localStorage.setItem("token", Token);
-        setAccessToken(Token);
-        dispatch(getLocationDetail());
-        getLocation();
-      });
+    // axios
+    //   .post(baseURL, {
+    //     email: "admin@gmail.com",
+    //     password: "admin@123",
+    //   })
+    //   .then((response) => {
+    //     Token = response.data.token.access;
+    //     localStorage.setItem("token", Token);
+    //     setAccessToken(Token);
+    //   });
+    dispatch(getLocationDetail());
+    getLocation();
   }, [post]);
 
   useEffect(() => {
     let temp = [];
     allCustomer?.results?.map((data) => {
       temp.push({
-        id: data.user,
-        name: data.first_name + " " + data.last_name,
+        id: data.id,
+        name: data.customer_name,
       });
     });
     setCustomersOptions(temp);
@@ -271,14 +272,16 @@ const AddLocation = (props) => {
                       })}
                     </Form.Select>
                   </Form.Group>
-                  <Form.Text
-                    onClick={showEditModal}
-                    className="text-muted my-2 d-block"
-                  >
-                    <Nav.Link onClick={handleAddNewType}>
-                      + Create New Type
-                    </Nav.Link>
-                  </Form.Text>
+                  {CheckIsItAccessible("add", "location_type") && (
+                    <Form.Text
+                      onClick={showEditModal}
+                      className="text-muted my-2 d-block"
+                    >
+                      <Nav.Link onClick={handleAddNewType}>
+                        + Create New Type
+                      </Nav.Link>
+                    </Form.Text>
+                  )}
                 </Col>
                 <Col lg={12}>
                   <Form.Group className="mb-3" controlId="">
