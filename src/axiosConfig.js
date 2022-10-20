@@ -1,5 +1,4 @@
 import axios from "axios";
-import jwt_decode from "jwt-decode";
 
 const axios1 = axios.create({
   baseURL: "https://api.genio.co.il/api/",
@@ -7,8 +6,6 @@ const axios1 = axios.create({
 
 axios1.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
-  const decoded = jwt_decode(token);
-  console.log("decoded token ==> ", decoded);
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   } else {

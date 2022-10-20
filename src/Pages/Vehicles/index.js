@@ -1,17 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Badge,
-  Dropdown,
-} from "react-bootstrap";
-
+import { Col, Row, Form, Container, Button, Nav, Modal, Table, Badge, Dropdown } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
 import { useDispatch, useSelector } from "react-redux";
@@ -35,7 +23,7 @@ import {
   AddVehicle,
   setInitialVal,
   getSingleVehicle,
-  updateVehicle,
+  updateVehicle, deleteSingleVehicle, deleteSelectedVehicles
 } from "../../Redux/Action/fleetAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import CustomPagination from "../../CustomPagination";
@@ -75,7 +63,7 @@ function Vehicles(props) {
     allVehicleType,
     successAddedVehicle,
     singleVehicle,
-    successUpdatedVehicle,
+    successUpdatedVehicle, deletedSingleVehicle, deletedSelectedVehicles
   } = useSelector((state) => state.fleetReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [viewVehicleShow, setViewShow] = useState(false);
@@ -478,6 +466,11 @@ function Vehicles(props) {
     dispatch(getAllObjects());
   };
 
+  const handleDeleteVehicle = (id) => {
+    deleteModalhandleShow();
+    setActionId(id);
+  }
+
   useEffect(() => {
     if (singleVehicle) {
       setVehicleType(singleVehicle?.vehicle_type?.id);
@@ -545,6 +538,46 @@ function Vehicles(props) {
     }
   }, [singleVehicle]);
 
+  // START DELETE SINGLE VEHICLE
+  const deleteVehicle = (VehicleID) => {
+    deleteModalhandleShow()
+    dispatch(deleteSingleVehicle(VehicleID))
+  }
+
+  useEffect(() => {
+    if (deletedSingleVehicle?.status === 204) {
+      toast.success("Vehicle Deleted successfully!");
+      dispatch(getAllVehicles());
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      deleteModalHandleClose()
+      handleClose()
+    } else {
+      toast.error(deletedSingleVehicle?.data)
+    }
+  }, [deletedSingleVehicle]);
+
+  // END DELETE SINGLE VEHICLE
+  // START DELETE SELECTED  VEHICLE
+  const deleteSelectedVehicle = () => {
+    const Ids = SelectedVehicle.join(",");
+    dispatch(deleteSelectedVehicles(Ids));
+  };
+
+  useEffect(() => {
+    if (deletedSelectedVehicles?.status === 204) {
+      toast.success("Selected Vehicles Deleted Successfully!");
+      dispatch(getAllVehicles());
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      handleMultipleDeleteModalClose()
+      handleClose();
+    } else {
+      toast.error(deletedSelectedVehicles?.data)
+    }
+  }, [deletedSelectedVehicles]);
+
+  //END DELETE SELECTED  VEHICLE
   /* update vehicle */
   const handleUpdateVehicle = () => {
     let requiredCheck = false;
@@ -640,8 +673,8 @@ function Vehicles(props) {
                     {ActionType == "view"
                       ? "View"
                       : ActionType == "add"
-                      ? "Add New"
-                      : "Edit"}{" "}
+                        ? "Add New"
+                        : "Edit"}{" "}
                     Vehicle
                   </Modal.Title>
                 </Modal.Header>
@@ -1156,9 +1189,7 @@ function Vehicles(props) {
                       <Button
                         className="btn-outline"
                         variant=""
-                        // onClick={() =>
-                        //   handleDelete(locationTypeGroupEditId)
-                        // }
+                        onClick={() => handleDeleteVehicle(ActionId)}
                       >
                         Delete
                       </Button>
@@ -1304,7 +1335,7 @@ function Vehicles(props) {
                               <td>{data?.vehicle_type?.name}</td>
                               <td>
                                 {data.schedule &&
-                                Object.entries(data.schedule).length > 0 ? (
+                                  Object.entries(data.schedule).length > 0 ? (
                                   <div className="tableBadge">
                                     <Badge
                                       className="tableBadge-schedule"
@@ -1370,76 +1401,16 @@ function Vehicles(props) {
                               <td>{data?.created_by?.email}</td>
                               <td>
                                 <Dropdown className="action-dropdown">
-                                  <Dropdown.Toggle
-                                    variant=""
-                                    id="dropdown-basic"
-                                  >
-                                    Action
-                                  </Dropdown.Toggle>
+                                  <Dropdown.Toggle variant="" id="dropdown-basic"> Action </Dropdown.Toggle>
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible("view", "vehicle") && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleViewEditAction("view", data.id)
-                                        }
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    )}
+                                      <Dropdown.Item href="#" onClick={() => handleViewEditAction("view", data.id)} >View </Dropdown.Item>)}
                                     {CheckIsItAccessible("edit", "vehicle") && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleViewEditAction("edit", data.id)
-                                        }
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
+                                      <Dropdown.Item href="#" onClick={() => handleViewEditAction("edit", data.id)}>Edit</Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible(
-                                      "delete",
-                                      "vehicle"
-                                    ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={deleteModalhandleShow}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
+                                    {CheckIsItAccessible("delete", "vehicle") && (
+                                      <Dropdown.Item href="#" onClick={() => handleDeleteVehicle(data.id)} >Delete </Dropdown.Item>
                                     )}
-                                    <Modal
-                                      className="delete-location"
-                                      show={showDeleteModal}
-                                      onHide={deleteModalHandleClose}
-                                    >
-                                      <Modal.Header closeButton>
-                                        <Modal.Title>
-                                          Delete Vehicle
-                                        </Modal.Title>
-                                      </Modal.Header>
-                                      <Modal.Body>
-                                        Are you sure you want to delete this
-                                        Vehicle?
-                                      </Modal.Body>
-                                      <Modal.Footer>
-                                        <Button
-                                          variant=""
-                                          className="btn-null"
-                                          onClick={deleteModalHandleClose}
-                                        >
-                                          Cancel
-                                        </Button>
-
-                                        <Button
-                                          variant=""
-                                          className="delete"
-                                          onClick={deleteModalHandleClose}
-                                        >
-                                          Delete
-                                        </Button>
-                                      </Modal.Footer>
-                                    </Modal>
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1465,33 +1436,24 @@ function Vehicles(props) {
             </Col>
           </Row>
 
-          <Modal
-            className="delete-location"
-            show={ShowMultipleDeleteModal}
-            onHide={handleMultipleDeleteModalClose}
-          >
+          {/* Delete Single Vehicle Modal */}
+          <Modal className="delete-location" show={showDeleteModal} onHide={deleteModalHandleClose}>
             <Modal.Header closeButton>
-              <Modal.Title>Delete Vehicles</Modal.Title>
+              <Modal.Title>Delete Vehicle</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
-              Are you sure you want to delete all selected Vehicles?
-            </Modal.Body>
+            <Modal.Body>Are you sure you want to delete this Vehicle?</Modal.Body>
             <Modal.Footer>
-              <Button
-                variant=""
-                className="btn-null"
-                onClick={handleMultipleDeleteModalClose}
-              >
-                Cancel
-              </Button>
-
-              <Button
-                variant=""
-                className="delete"
-                onClick={handleMultipleZoneGroupDelete}
-              >
-                Delete
-              </Button>
+              <Button variant="" className="btn-null" onClick={deleteModalHandleClose}> Cancel</Button>
+              <Button variant="" className="delete" onClick={() => deleteVehicle(ActionId)}> Delete </Button>
+            </Modal.Footer>
+          </Modal>
+          {/* Delete Multiple Vehicle Modal */}
+          <Modal className="delete-location" show={ShowMultipleDeleteModal} onHide={handleMultipleDeleteModalClose}  >
+            <Modal.Header closeButton>  <Modal.Title>Delete Vehicles</Modal.Title></Modal.Header>
+            <Modal.Body> Are you sure you want to delete all selected Vehicles?</Modal.Body>
+            <Modal.Footer>
+              <Button variant="" className="btn-null" onClick={handleMultipleDeleteModalClose}>Cancel</Button>
+              <Button variant="" className="delete" onClick={deleteSelectedVehicle}>Delete </Button>
             </Modal.Footer>
           </Modal>
         </Container>
