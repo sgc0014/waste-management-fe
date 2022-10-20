@@ -407,7 +407,7 @@ function Zones(props) {
                 </div>
 
                 <div className="dashboard-table zone-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

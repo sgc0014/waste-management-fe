@@ -407,6 +407,7 @@ a.dropdown-item {
     justify-content: center;
     top: 50%;
     transform: translateY(-50%);
+    cursor: pointer;
 }
 
 .account-box {
