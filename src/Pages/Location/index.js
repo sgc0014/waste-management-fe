@@ -1319,7 +1319,7 @@ function Location(props) {
                             onClick={() => cancelButtonLT("addtype")}
                             icon={addIconColor}
                             name="Add Type"
-                          // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1331,7 +1331,7 @@ function Location(props) {
                             onClick={() => handleAddLocation(true)}
                             icon={addIconColor}
                             name="Add Location"
-                          // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1409,7 +1409,7 @@ function Location(props) {
                                     })}
                                   </span>
                                   {showPopup === index &&
-                                    data.customers.length > 4 ? (
+                                  data.customers.length > 4 ? (
                                     <div>
                                       <ul className="customer-list-box">
                                         {data.customers.map((cust) => {

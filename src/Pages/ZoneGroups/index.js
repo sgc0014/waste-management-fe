@@ -113,13 +113,13 @@ function ZoneGroup(props) {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [addZoneShow, addZonesetShow] = useState(false);
   const [ZoneGroupBtnType, setZoneGroupBtnType] = useState("");
-  const [ActionType, setActionType] = useState(""); 
+  const [ActionType, setActionType] = useState("");
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
 
   const addZoneHandleClose = () => addZonesetShow(false);
-  const addZoneHandleShow = () => {dispatch(getAllCustomers()); addZonesetShow(true);}
+  const addZoneHandleShow = () => { dispatch(getAllCustomers()); addZonesetShow(true); }
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
@@ -191,17 +191,17 @@ function ZoneGroup(props) {
       setEditZoneGroupDesc(SingleZoneGroup.description);
       setEditZoneGroupedList(SingleZoneGroup.zones);
       let temp = [];
-        SingleZoneGroup.customer &&
-          SingleZoneGroup.customer.map((custdata) => {
-            allCustomer?.results?.map((data) => {
-              if (data.id == custdata.id) {
-                temp.push({
-                  id: data.id,
-                  name: data.customer_name,
-                });
-              }
-            });
+      SingleZoneGroup.customer &&
+        SingleZoneGroup.customer.map((custdata) => {
+          allCustomer?.results?.map((data) => {
+            if (data.id == custdata.id) {
+              temp.push({
+                id: data.id,
+                name: data.customer_name,
+              });
+            }
           });
+        });
       setEditCustomers(temp);
     }
   }, [SingleZoneGroup]);
@@ -227,7 +227,7 @@ function ZoneGroup(props) {
     }
     let tempCustomers = [];
     EditCustomers &&
-    EditCustomers?.map((data) => tempCustomers.push(data.id));
+      EditCustomers?.map((data) => tempCustomers.push(data.id));
     const insertData = {
       name: EditZoneGroupName,
       description: EditZoneGroupDesc,
@@ -479,9 +479,9 @@ function ZoneGroup(props) {
                             onSelect={(data) =>
                               setLocationTypeGroupLocation(data)
                             }
-                            // onRemove={(data) =>
-                            //   setLocationTypeGroupLocation(data)
-                            // }
+                          // onRemove={(data) =>
+                          //   setLocationTypeGroupLocation(data)
+                          // }
                           />
 
                           {/* <Form.Control
@@ -541,7 +541,7 @@ function ZoneGroup(props) {
                           />
                         </Col>
                       )}
-                      
+
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -691,11 +691,11 @@ function ZoneGroup(props) {
                             selectedValues={EditCustomers}
                             onSelect={(data) => setEditCustomers(data)}
                             onRemove={(data) => setEditCustomers(data)}
-                            disable={ActionType=='view'}
+                            disable={ActionType == 'view'}
                           />
                         </Col>
                       )}
-                      
+
                     </Row>
                   </Form>
                 </Modal.Body>

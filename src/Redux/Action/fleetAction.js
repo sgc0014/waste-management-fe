@@ -6,6 +6,8 @@ import {
   GET_ALL_VEHICLE_GROUPS,
   GET_SINGLE_VEHICLE,
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE,
+  DELETE_SINGLE_VEHICLES,
+  DELETE_MULTIPLE_VEHICLES,
 } from "./types.js";
 
 // Get all vehicles
@@ -74,6 +76,26 @@ export const getAddVehicleResponse = (AddedVehicle) => {
   };
 };
 
+//delete single vehicle
+export const deleteSingleVehicle = (id) => (dispatch) =>
+  axios
+    .delete(`/fleet/accessSingleVehicle/${id}`)
+    .then((response) => dispatch(deletedSingleVehicle(response)));
+
+export const deletedSingleVehicle = (deletedVehicle) => {
+  return { type: DELETE_SINGLE_VEHICLES, payload: deletedVehicle };
+};
+
+// DELETE MULTIPLE VEHICLES
+export const deleteSelectedVehicles = (ids) => (dispatch) =>
+  axios
+    .delete(`/fleet/deleteSelectedVehicle/${ids}/`)
+    .then((response) => dispatch(deletedSelectedVehicles(response)));
+
+export const deletedSelectedVehicles = (deleteSelectedVehicles) => {
+  return { type: DELETE_MULTIPLE_VEHICLES, payload: deleteSelectedVehicles };
+};
+
 export const getAddVehicleErrorResponse = (AddedVehicle) => {
   return {
     type: GET_SUCCESS_ADDED_VEHICLE,
@@ -85,5 +107,7 @@ export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_SUCCESS_ADDED_VEHICLE, payload: {} }),
     dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE, payload: {} }),
+    dispatch({ type: DELETE_SINGLE_VEHICLES, payload: {} }),
+    dispatch({ type: DELETE_MULTIPLE_VEHICLES, payload: {} }),
   ]);
 };

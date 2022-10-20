@@ -2,7 +2,6 @@ export function CheckIsItAccessible(type, module) {
   var permi = localStorage.getItem("permissions");
   var permissions = JSON.parse(permi);
   var role = localStorage.getItem("role");
-  console.log("permissions value ==> ", permissions);
   var res = false;
   if (type == "menu" && permissions?.[module]) {
     res = true;
