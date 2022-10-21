@@ -7,6 +7,7 @@ import {
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE,
   DELETE_SINGLE_VEHICLES,
   DELETE_MULTIPLE_VEHICLES,
+  GET_ADDED_VEHICLE_GROUP_SUCCESS
 } from "../Action/types.js";
 
 const initialState = {
@@ -18,6 +19,7 @@ const initialState = {
   successUpdatedVehicle: {},
   deletedSingleVehicle: {},
   deletedSelectedVehicles: {},
+  successAddedVehicleGroup: {},
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -45,6 +47,9 @@ const fleetReducer = (state = initialState, action) => {
 
     case DELETE_MULTIPLE_VEHICLES:
       return { ...state, deletedSelectedVehicles: action.payload };
+
+    case GET_ADDED_VEHICLE_GROUP_SUCCESS:
+      return { ...state, successAddedVehicleGroup: action.payload };
 
     default:
       return state;

@@ -182,6 +182,7 @@ function Vehicles(props) {
   }, []);
 
   useEffect(() => {
+    console.log("CUSTOMER DATA ===> ", allCustomer);
     var tempCustomers = [];
     allCustomer?.results?.map((custData) => {
       tempCustomers.push({ id: custData.id, name: custData.customer_name });
@@ -363,7 +364,9 @@ function Vehicles(props) {
     }
     let countChecked = 0;
     Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
-      countChecked++;
+      if (val.checked) {
+        countChecked++;
+      }
     });
     if (countChecked > 0) {
       setAnySelectedVal(true);
@@ -1277,17 +1280,17 @@ function Vehicles(props) {
                       <>
                         {CheckIsItAccessible("add", "vehicle") && (
                           <>
-                          {CheckIsItAccessible("add", "vehicle") && (<>
-                            <Button variant="" className="btn invite-user-btn">
-                              <img src={ImportCSV} alt="" /> Import from CSV
-                            </Button>
-                            <Button
-                              variant=""
-                              className="btn btn-fill"
-                              onClick={handleAddVehicle}
-                            >
-                              <MdOutlineAdd /> Add Vehicle
-                            </Button></>)}
+                            {CheckIsItAccessible("add", "vehicle") && (<>
+                              <Button variant="" className="btn invite-user-btn">
+                                <img src={ImportCSV} alt="" /> Import from CSV
+                              </Button>
+                              <Button
+                                variant=""
+                                className="btn btn-fill"
+                                onClick={handleAddVehicle}
+                              >
+                                <MdOutlineAdd /> Add Vehicle
+                              </Button></>)}
                           </>
                         )}
                       </>
@@ -1343,7 +1346,7 @@ function Vehicles(props) {
                                       bg=""
                                       onClick={() => schedule(data.id)}
                                       // onMouseLeave={() => setShowText(false)}
-                                      style={{cursor:"pointer"}}
+                                      style={{ cursor: "pointer" }}
                                     >
                                       See Schedule
                                     </Badge>
