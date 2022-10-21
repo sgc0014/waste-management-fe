@@ -526,6 +526,7 @@ function Drivers(props) {
                         </Button>
                       </div>
                     ) : (
+                      CheckIsItAccessible("add", "driver") && (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -544,7 +545,7 @@ function Drivers(props) {
                         }}
                       >
                         <MdOutlineAdd /> Add Driver
-                      </Button>
+                      </Button>)
                     )}
 
                     <Modal
@@ -801,27 +802,30 @@ function Drivers(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
+                                  {CheckIsItAccessible("view", "driver") && (
                                     <Dropdown.Item
                                       onClick={() => {
                                         EditViewGroup("view", data.id);
                                       }}
                                     >
                                       View
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("edit", "customer_type") && (
                                     <Dropdown.Item
                                       onClick={() => {
                                         EditViewGroup("edit", data.id);
                                       }}
                                     >
                                       Edit
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("delete", "customer_type") && (
                                     <Dropdown.Item
                                       onClick={() => {
                                         EditViewGroup("delete", data.id);
                                       }}
                                     >
                                       Delete
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1059,6 +1063,7 @@ function Drivers(props) {
               </Button>
             </div>
             <div className="model-footer-right">
+            {CheckIsItAccessible("delete", "driver") && (
               <Button
                 className="btn-outline"
                 variant=""
@@ -1069,8 +1074,8 @@ function Drivers(props) {
               >
                 {" "}
                 Delete{" "}
-              </Button>
-              {viewAction && !editAction ? (
+              </Button>)}
+              {viewAction && !editAction && CheckIsItAccessible("edit", "driver") ? (
                 <Button
                   className="btn-fill"
                   variant=""

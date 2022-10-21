@@ -19,6 +19,7 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
 import "../../Css/ZoneTypes.css";
 import "react-toastify/dist/ReactToastify.css";
+import { CheckIsItAccessible } from "../../Helper.js";
 import { ToastContainer, toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -304,16 +305,18 @@ function Zones(props) {
                         <a href="#">
                           <span>{CheckboxListCount}</span> Selected
                         </a>
+                        {CheckIsItAccessible("delete", "zone_type") && (
                         <Button
                           className="btn-delete"
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
                           Delete Selected
-                        </Button>
+                        </Button>)}
                       </div>
                     ) : (
                       <>
+                      {CheckIsItAccessible("add", "zone_type") && (
                         <Nav.Link>
                           <Button
                             variant=""
@@ -322,7 +325,7 @@ function Zones(props) {
                           >
                             <img src={addIconColor} alt="" /> Add Zone Type
                           </Button>
-                        </Nav.Link>{" "}
+                        </Nav.Link>)}
                       </>
                     )}
                     <Modal
@@ -457,6 +460,7 @@ function Zones(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
+                                  {CheckIsItAccessible("view", "zone_type") && (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -464,7 +468,8 @@ function Zones(props) {
                                       }}
                                     >
                                       View
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("edit", "zone_type") && (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -472,7 +477,8 @@ function Zones(props) {
                                       }}
                                     >
                                       Edit
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("delete", "zone_type") && (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -481,7 +487,7 @@ function Zones(props) {
                                       // onClick={setshowDeleteModal}
                                     >
                                       Delete
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -622,18 +628,20 @@ function Zones(props) {
               ) : (
                 ""
               )}
+              {CheckIsItAccessible("delete", "zone_type") && (
               <Button
                 className="btn-outline"
                 variant=""
                 onClick={() => handleLocationTypeDelete(editId)}
               >
                 Delete
-              </Button>
+              </Button>)}
               {!viewAction ? (
                 <Button className="btn-fill" variant="" onClick={editZoneType}>
                   Save
                 </Button>
               ) : (
+                CheckIsItAccessible("edit", "zone_type") && 
                 <Button
                   className="btn-fill"
                   variant=""

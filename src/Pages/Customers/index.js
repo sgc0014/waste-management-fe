@@ -11,6 +11,7 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
+import { CheckIsItAccessible } from "../../Helper.js";
 import { BiSearch } from "react-icons/bi";
 import moment from "moment";
 import axios from "axios";
@@ -647,7 +648,7 @@ function Customers(props) {
                     ) : (
                       ""
                     )}
-                    {ActionType == "edit" || ActionType == "view" ? (
+                    {(ActionType == "edit" || ActionType == "view") && CheckIsItAccessible("delete", "customer") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -674,13 +675,14 @@ function Customers(props) {
                         Save
                       </Button>
                     ) : (
+                      CheckIsItAccessible("edit", "customer") && (
                       <Button
                         className="btn-fill"
                         variant=""
                         onClick={() => editCustomerOpen("edit", EditId)}
                       >
                         Edit
-                      </Button>
+                      </Button>)
                     )}
                   </div>
                 </Modal.Footer>
@@ -766,16 +768,18 @@ function Customers(props) {
                         <a href="#">
                           <span>{CheckboxListCount}</span> Selected
                         </a>
+                        {CheckIsItAccessible("delete", "customer") && (
                         <Button
                           className="btn-delete"
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
                           Delete Selected
-                        </Button>
+                        </Button>)}
                       </div>
                     ) : (
                       <>
+                      {CheckIsItAccessible("add", "customer_type") && (
                         <Button
                           variant=""
                           className="btn btn-opacity"
@@ -785,14 +789,15 @@ function Customers(props) {
                           }}
                         >
                           <img src={addIconColor} alt="" /> Add Customer Type
-                        </Button>
+                        </Button>)}
+                        {CheckIsItAccessible("add", "customer") && (
                         <Button
                           variant=""
                           className="btn btn-fill"
                           onClick={handleAddCustomer}
                         >
                           <img src={addIconColor} alt="" /> Add Customer
-                        </Button>
+                        </Button>)}
                       </>
                     )}
                   </div>
@@ -897,6 +902,7 @@ function Customers(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
+                                  {CheckIsItAccessible("view", "customer") && (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -904,7 +910,8 @@ function Customers(props) {
                                       }
                                     >
                                       View
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("edit", "customer") && (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -912,7 +919,8 @@ function Customers(props) {
                                       }
                                     >
                                       Edit
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("delete", "customer") && (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -920,7 +928,7 @@ function Customers(props) {
                                       }
                                     >
                                       Delete
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

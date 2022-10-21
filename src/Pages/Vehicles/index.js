@@ -145,7 +145,7 @@ function Vehicles(props) {
     setShowMultipleDeleteModal(false);
 
   const schedule = (id) => {
-    setShowText(!false);
+    setShowText(!showText);
     setScheduleDataId(id);
   };
 
@@ -1185,7 +1185,7 @@ function Vehicles(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    {ActionType == "edit" || ActionType == "view" ? (
+                    {(ActionType == "edit" || ActionType == "view") && CheckIsItAccessible("delete", "vehicle") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1207,7 +1207,7 @@ function Vehicles(props) {
                     ) : (
                       ""
                     )}
-                    {ActionType == "add" || ActionType == "edit" ? (
+                    {(ActionType == "add" || ActionType == "edit") ? (
                       <Button
                         className="btn-fill"
                         variant=""
@@ -1224,7 +1224,7 @@ function Vehicles(props) {
                     ) : (
                       ""
                     )}
-                    {ActionType == "view" && (
+                    {ActionType == "view" && CheckIsItAccessible("edit", "vehicle") && (
                       <Button
                         className="btn-fill"
                         variant=""
@@ -1277,6 +1277,7 @@ function Vehicles(props) {
                       <>
                         {CheckIsItAccessible("add", "vehicle") && (
                           <>
+                          {CheckIsItAccessible("add", "vehicle") && (<>
                             <Button variant="" className="btn invite-user-btn">
                               <img src={ImportCSV} alt="" /> Import from CSV
                             </Button>
@@ -1286,7 +1287,7 @@ function Vehicles(props) {
                               onClick={handleAddVehicle}
                             >
                               <MdOutlineAdd /> Add Vehicle
-                            </Button>
+                            </Button></>)}
                           </>
                         )}
                       </>
@@ -1340,8 +1341,9 @@ function Vehicles(props) {
                                     <Badge
                                       className="tableBadge-schedule"
                                       bg=""
-                                      onMouseEnter={() => schedule(data.id)}
-                                      onMouseLeave={() => setShowText(false)}
+                                      onClick={() => schedule(data.id)}
+                                      // onMouseLeave={() => setShowText(false)}
+                                      style={{cursor:"pointer"}}
                                     >
                                       See Schedule
                                     </Badge>

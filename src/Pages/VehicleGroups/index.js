@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import {
   Col,
   Row,
@@ -14,9 +14,10 @@ import {
 
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
-
+import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
-
+import { CheckIsItAccessible } from "../../Helper.js";
+import closeIcon from "../../assets/images/close.svg";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
@@ -26,31 +27,68 @@ import { RiDeleteBin6Line } from "react-icons/ri";
 import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
-
+import { Multiselect } from "multiselect-react-dropdown";
 import addLocation from "../../assets/images/add_location.svg";
 import LocationClose from "../../assets/images/close.svg";
-
+import { getAllVehicleGroups, getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import { getAllCities } from "../../Redux/Action/cityAction.js";
+import CustomPagination from "../../CustomPagination";
 import "../../Css/VehicleGroups.css";
 
+let PageSize = 10;
+
 function VehicleGroups(props) {
+  const dispatch = useDispatch();
+  const { allCity } = useSelector((state) => state.cityReducer);
   const { show, handleClose, handleShow } = props;
+  const { allVehicleGroup, allVehicle } = useSelector((state) => state.fleetReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
+  const [viewVehicleShow, setViewShow] = useState(false);
+  const [CurrentPageVehicles, SetCurrentPageVehicles] = useState(1);
+  const [showText, setShowText] = useState(false);
+  const [Vehicles, setVehicles] = useState([]);
+  const [SelectedVehicle, setSelectedVehicle] = useState([]);
+  const [VehicleCity, setVehicleCity] = useState([]);
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
-
-
-
-  const [viewVehicleShow, setViewShow] = useState(false);
-
   const viewVehicleHandleClose = () => setViewShow(false);
   const viewVehicleHandleShow = () => setViewShow(true);
-
-
-
-  const [showText, setShowText] = useState(false);
   const schedule = () => setShowText(!false)
-  console.log(schedule)
+
+  useEffect(() => {
+    dispatch(getAllVehicleGroups());
+  },[]);
+
+  useEffect(() => {
+    let temp = [];
+    allVehicle?.results?.map((data) => {
+      temp.push({ id: data.id, name: data.vehicle_name });
+    });
+    setVehicles(temp);
+  }, [allVehicle]);
+
+  const handleRemoveGroupedVehicle = (id) => {
+    setSelectedVehicle((locationTypeGroupLocation) =>
+      locationTypeGroupLocation.filter((locationGroupLoc) => {
+        return locationGroupLoc.id !== id;
+      })
+    );
+  };
+  
+
+  const handleAddVehicleGroup = () => {
+    handleShow();
+    dispatch(getAllVehicles());
+    dispatch(getAllCities());
+  }
+
+  const currentTableData = useMemo(() => {
+    const firstPageIndex = (CurrentPageVehicles - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    return allVehicleGroup?.results?.slice(firstPageIndex, lastPageIndex);
+  }, [CurrentPageVehicles, allVehicleGroup?.results]);
+
   return (
     <>
       <div className="dashboard-view">
@@ -86,12 +124,18 @@ function VehicleGroups(props) {
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
                             >
-                              <Form.Label>Add Location(s)</Form.Label>
-                              <Form.Control
-                                type="text"
-                                placeholder="Search Vehicles"
-
-                              />
+                              <Form.Label>Add vehicle(s)</Form.Label>
+                              <Multiselect
+                                      options={Vehicles}
+                                      displayValue="name"
+                                      selectedValues={SelectedVehicle}
+                                      onSelect={(data) =>
+                                        setSelectedVehicle(data)
+                                      }
+                                      onRemove={(data) =>
+                                        setSelectedVehicle(data)
+                                      }
+                                    />
                               <a href="#" className="add-location-icon">
                                 <img src={addLocation} className alt="" />
                               </a>
@@ -102,9 +146,25 @@ function VehicleGroups(props) {
                               className="mb-3 zone-type-created"
                               controlId=""
                             >
-                              <Form.Label>Grouped Locations</Form.Label>
+                              <Form.Label>Grouped Vehicles</Form.Label>
                               <div className="grouped-locations-box">
-
+                              {SelectedVehicle.length > 0 &&
+                                      SelectedVehicle.map((locadata) => (
+                                        <div className="grouped-locations-list">
+                                          <h3>{locadata.name}</h3>
+                                          <a
+                                            href="#"
+                                            className="location-list-close-icon"
+                                            onClick={() =>
+                                              handleRemoveGroupedVehicle(
+                                                locadata.id
+                                              )
+                                            }
+                                          >
+                                            <img src={closeIcon} alt="remove" />
+                                          </a>
+                                        </div>
+                                      ))}
                               </div>
                             </Form.Group>
                           </Col>
@@ -115,9 +175,15 @@ function VehicleGroups(props) {
                           <Form.Label>
                             Link City <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Select>
-                            <option>Select City</option>
-                          </Form.Select>
+                          <Multiselect
+                            options={allCity?.results}
+                            displayValue="name"
+                            selectedValues={VehicleCity}
+                            onSelect={(data) => setVehicleCity(data)}
+                            onRemove={(data) => setVehicleCity(data)}
+                            // disablePreSelectedValues={ActionType == "view"}
+                            // disable={ActionType == "view"}
+                          />
                         </Form.Group>
                       </Col>
 
@@ -176,7 +242,7 @@ function VehicleGroups(props) {
                         </Form.Group>
                       </Col>
 
-                      <p class="model-fields-title mt-4">Driver Information</p>
+                      {/* <p class="model-fields-title mt-4">Driver Information</p>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -192,7 +258,7 @@ function VehicleGroups(props) {
                             </Nav.Link>{" "}
                           </Form.Text>
                         </Form.Group>
-                      </Col>
+                      </Col> */}
                       <Row className="mb-3">
                         <Col lg={6}>
                           <div className="working-schedule-text mt-3">
@@ -516,7 +582,7 @@ function VehicleGroups(props) {
                       variant=""
                       onClick={handleClose}
                     >
-                      Save Place
+                      Save
                     </Button>
                   </div>
                 </Modal.Footer>
@@ -545,7 +611,7 @@ function VehicleGroups(props) {
                     <Button
                       variant=""
                       className="btn btn-fill"
-                      onClick={handleShow}
+                      onClick={handleAddVehicleGroup}
                     >
                       <MdOutlineAdd /> Add Vehicle Group
                     </Button>
@@ -571,6 +637,9 @@ function VehicleGroups(props) {
                       </tr>
                     </thead>
                     <tbody>
+                    {currentTableData?.map((data, index) => {
+                        return (
+                          <>
                       <tr>
                         <td>
                           <Form.Check
@@ -732,7 +801,7 @@ function VehicleGroups(props) {
                                         </Form.Group>
                                       </Col>
 
-                                      <p class="model-fields-title mt-4">Driver Information</p>
+                                      {/* <p class="model-fields-title mt-4">Driver Information</p>
                                       <Col lg={6}>
                                         <Form.Group className="mb-3" controlId="">
                                           <Form.Label>
@@ -748,7 +817,7 @@ function VehicleGroups(props) {
                                             </Nav.Link>{" "}
                                           </Form.Text>
                                         </Form.Group>
-                                      </Col>
+                                      </Col> */}
                                       <Row className="mb-3">
                                         <Col lg={6}>
                                           <div className="working-schedule-text mt-3">
@@ -1098,7 +1167,7 @@ function VehicleGroups(props) {
                             </Dropdown.Menu>
                           </Dropdown>
                         </td>
-                      </tr>
+                      </tr></>)})}
                     </tbody>
                   </Table>
                 </div>

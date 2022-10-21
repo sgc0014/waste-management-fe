@@ -1169,13 +1169,14 @@ function Location(props) {
                   {editAction && (
                     <>
                       <div className="model-footer-right">
+                        {CheckIsItAccessible("delete", "location") && (
                         <Button
                           className="btn-outline"
                           variant=""
                           onClick={deleteLocationByModel}
                         >
                           Delete
-                        </Button>
+                        </Button>)}
                         <Button
                           className="btn-fill"
                           variant=""
@@ -1189,13 +1190,14 @@ function Location(props) {
                   {viewAction && (
                     <>
                       <div className="model-footer-right">
+                        {CheckIsItAccessible("delete", "location") && (
                         <Button
                           className="btn-outline"
                           variant=""
                           onClick={deleteLocationByModel}
                         >
                           Delete
-                        </Button>
+                        </Button>)}
                         <Button
                           className="btn-fill"
                           variant=""

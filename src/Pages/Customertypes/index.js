@@ -36,6 +36,7 @@ import {
   getZoneList,
   getZoneGroupList,
 } from "../../Redux/Action/zoneAction.js";
+import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { Multiselect } from "multiselect-react-dropdown";
 
@@ -421,30 +422,33 @@ function Customertypes(props) {
                         <a href="#">
                           <span>{CheckboxListCount}</span> Selected
                         </a>
+                        {CheckIsItAccessible("delete", "customer_type") && (
                         <Button
                           className="btn-delete"
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
                           Delete Selected
-                        </Button>
+                        </Button>)}
                       </div>
                     ) : (
                       <>
+                      {CheckIsItAccessible("add", "customer") && (
                         <Button
                           variant=""
                           className="btn btn-fill"
                           onClick={handleAddCustomer}
                         >
                           <img src={addIconColor} alt="" /> Add Customer
-                        </Button>
+                        </Button>)}
+                        {CheckIsItAccessible("add", "customer_type") && (
                         <Button
                           variant=""
                           className="btn btn-opacity"
                           onClick={handleAddCustomerType}
                         >
                           <img src={addIconColor} alt="" /> Add Customer Type
-                        </Button>
+                        </Button>)}
                       </>
                     )}
                   </div>
@@ -490,6 +494,7 @@ function Customertypes(props) {
                                   Action
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
+                                {CheckIsItAccessible("view", "customer_type") && (
                                   <Dropdown.Item
                                     href="#"
                                     onClick={() =>
@@ -497,7 +502,8 @@ function Customertypes(props) {
                                     }
                                   >
                                     View
-                                  </Dropdown.Item>
+                                  </Dropdown.Item>)}
+                                  {CheckIsItAccessible("edit", "customer_type") && (
                                   <Dropdown.Item
                                     href="#"
                                     onClick={() =>
@@ -505,7 +511,8 @@ function Customertypes(props) {
                                     }
                                   >
                                     Edit
-                                  </Dropdown.Item>
+                                  </Dropdown.Item>)}
+                                  {CheckIsItAccessible("delete", "customer_type") && (
                                   <Dropdown.Item
                                     href="#"
                                     onClick={() =>
@@ -513,7 +520,7 @@ function Customertypes(props) {
                                     }
                                   >
                                     Delete
-                                  </Dropdown.Item>
+                                  </Dropdown.Item>)}
                                 </Dropdown.Menu>
                               </Dropdown>
                             </td>
