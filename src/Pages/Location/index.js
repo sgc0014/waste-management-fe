@@ -1,15 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Dropdown,
-} from "react-bootstrap";
+import { Col, Row, Form, Container, Button, Nav, Modal, Table, Dropdown } from "react-bootstrap";
 import moment from "moment";
 import { CheckIsItAccessible } from "../../Helper.js";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -56,21 +46,18 @@ const data = [
 function Location(props) {
   const dispatch = useDispatch();
   const { show, handleClose, handleShow } = props;
-  const {
-    allLocation,
-    allLocationGroup,
-    successAddLocationToGroup,
-    allLocationType,
-    deleteLocationById,
-    successSelectedDeleteLocation,
-    successAddLocation,
-  } = useSelector((state) => state.locationReducer);
+  const { allLocation, allLocationGroup, successAddLocationToGroup, allLocationType, deleteLocationById, successSelectedDeleteLocation, successAddLocation } = useSelector((state) => state.locationReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
+  const handleFilterModalClose = () => setshowFilterModal(false);
+  const handleEditModalClose = () => setshowEditModal(false);
+  const handleDeleteModalClose = () => setshowDeleteModal(false);
+  const handleLocationGroupModalCloseLG = () => setshowLocationGroupModalLG(false);
+  const handleGroupModalClose = () => setshowGroupModal(false);
+  const handleMultipleDeleteModalClose = () => setShowMultipleDeleteModal(false);
   const [showGroupModal, setshowGroupModal] = useState(false);
   const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
   const [cancelValue, setCancelValue] = useState("");
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
-    useState(false);
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
   const [addType, setaddType] = useState(false);
   const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [showPopup, setshowPopup] = useState(false);
@@ -120,15 +107,34 @@ function Location(props) {
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
   const [EditCustomerGroups, setEditCustomerGroups] = useState([]);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
+  const [FilterModal, setFilterModal] = useState(false)
+  const [SearchFilter, setSearchFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const applyFilter = (event, filter = { location_type: LocationTypeFilter, created_by: CreatedByFilter }) => {
+    setFilterModal(true)
+    dispatch(getLocationDetail(filter))
+    setFilterModal(false)
+  }
+  useEffect(() => {
+    dispatch(getLocationDetail({}, SearchFilter))
+  }, [SearchFilter])
 
-  const handleFilterModalClose = () => setshowFilterModal(false);
-  const handleEditModalClose = () => setshowEditModal(false);
-  const handleDeleteModalClose = () => setshowDeleteModal(false);
-  const handleLocationGroupModalCloseLG = () =>
-    setshowLocationGroupModalLG(false);
-  const handleGroupModalClose = () => setshowGroupModal(false);
-  const handleMultipleDeleteModalClose = () =>
-    setShowMultipleDeleteModal(false);
+  useEffect(() => {
+    if (LocationTypeAndCreatedByFilter.length == 0 && Object.keys(allLocation).length != 0) {
+      setLocationTypeAndCreatedByFilter(allLocation)
+    }
+  }, [allLocation])
+
+  const resetFilter = () => {
+    setCreatedByFilter("")
+    setLocationTypeFilter("")
+    setFilterModal(false)
+    dispatch(getLocationDetail())
+  }
+
+
   const handleDeleteModalCloseLT = () => {
     setshowDeleteModalLT(false);
     if (currentFormType == "edit") {
@@ -525,6 +531,7 @@ function Location(props) {
     getLocation();
     dispatch(getLocationGroupsList());
     dispatch(getLocationTypesList());
+    dispatch(getAllCustomers())
   }, []);
 
   useEffect(() => {
@@ -674,13 +681,10 @@ function Location(props) {
                     <Row>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Name <span className="require-star">*</span>{" "}
-                          </Form.Label>
+                          <Form.Label>Name <span className="require-star">*</span></Form.Label>
                           <Form.Control
                             type="name"
                             placeholder="Name Here"
-                            // defaultValue={Name}
                             value={Name}
                             onChange={(e) => setName(e.target.value)}
                           />
@@ -688,24 +692,14 @@ function Location(props) {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
-                          <Form.Label>
-                            Location Type{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
+                          <Form.Label> Location Type <span className="require-star">*</span></Form.Label>
                           <Form.Select
                             aria-label="Default select example"
-                            // defaultValue={locationType}
                             value={locationType}
-                            onChange={(e) => setlocationType(e.target.value)}
-                          >
+                            onChange={(e) => setlocationType(e.target.value)}>
                             <option>Select Type</option>
                             {allLocationType?.results?.map((data, index) => {
-                              return (
-                                <>
-                                  <option value={data.id}>{data.name}</option>
-                                  <br />
-                                </>
-                              );
+                              return (<><option value={data.id}>{data.name}</option><br /></>);
                             })}
                           </Form.Select>
                         </Form.Group>
@@ -741,26 +735,10 @@ function Location(props) {
                       </Col>
                       <Col lg={12}>
                         <Form.Label>
-                          Address <span className="require-star">*</span>{" "}
+                          Address <span className="require-star">*</span>
                         </Form.Label>
-                        <Form.Control
-                          type="name"
-                          placeholder=""
-                          // defaultValue={Address}
-                          value={Address}
-                          onChange={(e) => autosuggest(e)}
-                        />
-                        {/* <FontAwesomeIcon icon="fad fa-location" /> */}
-
-                        <Button
-                          text="Allow access"
-                          tone=""
-                          onClick={requestLocation}
-                          className="locationicon"
-                        >
-                          <img src={locationicon} alt="" />
-                        </Button>
-
+                        <Form.Control type="name" placeholder="" value={Address} onChange={(e) => autosuggest(e)} />
+                        <Button text="Allow access" tone="" onClick={requestLocation} className="locationicon"> <img src={locationicon} alt="" /></Button>
                         <p className="location-sub-text">
                           Drag the map marker to point location. Address field
                           given above can be used to search location.
@@ -769,19 +747,7 @@ function Location(props) {
                           <div class="dropdowndiv">
                             <ul className="dropdowndivul">
                               {AutocompleteList.map((todo) => {
-                                return (
-                                  <li
-                                    onClick={() =>
-                                      addMarkerToMap(
-                                        todo.lat,
-                                        todo.lng,
-                                        `${todo.title}`
-                                      )
-                                    }
-                                  >
-                                    {todo.title}
-                                  </li>
-                                );
+                                return (<li onClick={() => addMarkerToMap(todo.lat, todo.lng, `${todo.title}`)}>{todo.title}</li>)
                               })}
                             </ul>
                           </div>
@@ -792,13 +758,7 @@ function Location(props) {
 
                       <Col lg={6} className="my-3">
                         <Form.Label>Geofence radius</Form.Label>
-                        <Form.Select
-                          // defaultValue={geofenceRadius}
-                          value={geofenceRadius}
-                          onChange={(e) =>
-                            setgeofenceRadius(parseInt(e.target.value))
-                          }
-                        >
+                        <Form.Select value={geofenceRadius} onChange={(e) => setgeofenceRadius(parseInt(e.target.value))}>
                           <option value={500}>500 meters</option>
                           <option value={1000}>1000 meters</option>
                           <option value={1500}>1500 meters</option>
@@ -815,12 +775,7 @@ function Location(props) {
                         {/* Here  Map Component */}
                         <div className="map-view">
                           <div className="map-control">
-                            <GoogleCustomMap
-                              type="location"
-                              coords={coords}
-                              address={Address}
-                              geofenceRadius={geofenceRadius}
-                            />
+                            <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} />
                           </div>
                         </div>
                       </Col>
@@ -841,54 +796,22 @@ function Location(props) {
                 </Modal.Body>
                 <Modal.Footer>
                   <div className="model-footer-left">
-                    <Button
-                      className="btn-null"
-                      variant=""
-                      onClick={handleClose}
-                    >
-                      Cancel
-                    </Button>
+                    <Button className="btn-null" variant="" onClick={handleClose}> Cancel</Button>
                   </div>
                   <div className="model-footer-right">
-                    <Button
-                      className="btn-outline"
-                      onClick={() => createLocation("save&add")}
-                      variant=""
-                    >
-                      Save & Add Another
-                    </Button>
-                    <Button
-                      className="btn-fill"
-                      variant=""
-                      onClick={() => createLocation("save")}
-                    >
-                      Save Place
-                    </Button>
+                    <Button className="btn-outline" onClick={() => createLocation("save&add")} variant="" > Save & Add Another</Button>
+                    <Button className="btn-fill" variant="" onClick={() => createLocation("save")}> Save Place</Button>
                   </div>
                 </Modal.Footer>
               </Modal>
 
-              <Modal
-                show={showEditModal}
-                className="new-wastemgmt-model"
-                onHide={handleEditModalClose}
-              >
+              <Modal show={showEditModal} className="new-wastemgmt-model" onHide={handleEditModalClose}              >
                 <Modal.Header closeButton>
-                  {editAction && (
-                    <>
-                      <Modal.Title>Edit {nameEdit}</Modal.Title>
-                    </>
-                  )}
+                  {editAction && (<Modal.Title>Edit {nameEdit}</Modal.Title>)}
                   {viewAction && (
                     <>
                       <Modal.Title>View {nameEdit}</Modal.Title>
-                      <Button
-                        variant=""
-                        className="btn-add-group"
-                        onClick={handleAddToGroup}
-                      >
-                        + Add to Group
-                      </Button>
+                      <Button variant="" className="btn-add-group" onClick={handleAddToGroup}>+ Add to Group</Button>
                     </>
                   )}
                 </Modal.Header>
@@ -905,47 +828,24 @@ function Location(props) {
                             <div className="add-group-model-body">
                               <Form.Group className="mb-3">
                                 <Form.Label>Location Groups</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  onChange={(e) =>
-                                    setLocationGroup(e.target.value)
-                                  }
-                                >
+                                <Form.Select aria-label="Default select example" onChange={(e) => setLocationGroup(e.target.value)}>
                                   <option value="">Select Group</option>
-                                  {allLocationGroup?.results?.map((data) => (
-                                    <option value={data.id}>{data.name}</option>
-                                  ))}
+                                  {allLocationGroup?.results?.map((data) => (<option value={data.id}>{data.name}</option>))}
                                 </Form.Select>
                               </Form.Group>
                             </div>
                             <div className="add-group-model-footer">
-                              <Button
-                                variant=""
-                                className="add-group-cancel"
-                                onClick={handleGroupModalClose}
-                              >
-                                Cancel
-                              </Button>
-                              <Button
-                                variant=""
-                                className="add-group-add"
-                                onClick={handleSaveLocationGroup}
-                              >
-                                Add
-                              </Button>
+                              <Button variant="" className="add-group-cancel" onClick={handleGroupModalClose}>Cancel</Button>
+                              <Button variant="" className="add-group-add" onClick={handleSaveLocationGroup}>Add</Button>
                             </div>
                           </div>
                         </div>
                       ) : (
                         ""
                       )}
-                      {/* --- */}
-
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Name <span className="require-star">*</span>{" "}
-                          </Form.Label>
+                          <Form.Label>   Name <span className="require-star">*</span> </Form.Label>
                           <Form.Control
                             type="name"
                             placeholder="Name Here"
@@ -958,57 +858,22 @@ function Location(props) {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className=" " controlId="">
-                          <Form.Label>
-                            Location Type
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          {viewAction ? (
-                            <Form.Control
-                              type="name"
-                              placeholder="Location type"
-                              value={locationTypeEditName}
-                              readOnly={viewAction}
-                            />
-                          ) : (
-                            <Form.Select
-                              aria-label="Default select example"
-                              defaultValue={locationTypeEdit}
-                              value={locationTypeEdit}
-                              onChange={(e) =>
-                                setLocationTypeEdit(e.target.value)
-                              }
-                            >
-                              <option>Select Type</option>
-                              {allLocationType?.results?.map(
-                                (locationtypedata, index) => {
-                                  return (
-                                    <>
-                                      <option
-                                        value={locationtypedata.id}
-                                        selected={
-                                          locationTypeEdit ==
-                                          locationtypedata.id
-                                        }
-                                      >
-                                        {locationtypedata.name}
-                                      </option>
-                                      <br />
-                                    </>
-                                  );
-                                }
-                              )}
-                            </Form.Select>
-                          )}
+                          <Form.Label>Location Type <span className="require-star">*</span></Form.Label>
+                          {viewAction ?
+                            (<Form.Control type="name" placeholder="Location type" value={locationTypeEditName} readOnly={viewAction} />) : (
+                              <Form.Select aria-label="Default select example" defaultValue={locationTypeEdit} value={locationTypeEdit} onChange={(e) => setLocationTypeEdit(e.target.value)}                            >
+                                <option>Select Type</option>
+                                {allLocationType?.results?.map(
+                                  (locationtypedata, index) => {
+                                    return (<option value={locationtypedata.id} selected={locationTypeEdit == locationtypedata.id}>{locationtypedata.name} </option>);
+                                  }
+                                )}
+                              </Form.Select>
+                            )}
                         </Form.Group>
                         {!viewAction ? (
                           <Form.Text className="text-muted my-2 d-block">
-                            <Nav.Link
-                              onClick={() => {
-                                cancelButtonLT("createnewtype", "edit");
-                              }}
-                            >
-                              + Create New Type
-                            </Nav.Link>
+                            <Nav.Link onClick={() => { cancelButtonLT("createnewtype", "edit") }}> + Create New Type </Nav.Link>
                           </Form.Text>
                         ) : (
                           ""
@@ -1035,7 +900,7 @@ function Location(props) {
                       <Col lg={12}>
                         <div className="add-location mb-4">
                           <Form.Label>
-                            Address <span className="require-star">*</span>{" "}
+                            Address <span className="require-star">*</span>
                           </Form.Label>
                           <Form.Control
                             type="name"
@@ -1170,20 +1035,8 @@ function Location(props) {
                     <>
                       <div className="model-footer-right">
                         {CheckIsItAccessible("delete", "location") && (
-                        <Button
-                          className="btn-outline"
-                          variant=""
-                          onClick={deleteLocationByModel}
-                        >
-                          Delete
-                        </Button>)}
-                        <Button
-                          className="btn-fill"
-                          variant=""
-                          onClick={editLocation}
-                        >
-                          Save
-                        </Button>
+                          <Button className="btn-outline" variant="" onClick={deleteLocationByModel}>  Delete</Button>)}
+                        <Button className="btn-fill" variant="" onClick={editLocation}>  Save</Button>
                       </div>
                     </>
                   )}
@@ -1191,20 +1044,8 @@ function Location(props) {
                     <>
                       <div className="model-footer-right">
                         {CheckIsItAccessible("delete", "location") && (
-                        <Button
-                          className="btn-outline"
-                          variant=""
-                          onClick={deleteLocationByModel}
-                        >
-                          Delete
-                        </Button>)}
-                        <Button
-                          className="btn-fill"
-                          variant=""
-                          onClick={() => handleLocationEdit(editId, "Edit")}
-                        >
-                          Edit
-                        </Button>
+                          <Button className="btn-outline" variant="" onClick={deleteLocationByModel}>  Delete</Button>)}
+                        <Button className="btn-fill" variant="" onClick={() => handleLocationEdit(editId, "Edit")}>Edit</Button>
                       </div>
                     </>
                   )}
@@ -1218,72 +1059,12 @@ function Location(props) {
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
-                    <Form.Group
-                      className="search-box"
-                      controlId="formBasicEmail"
-                    >
-                      <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                    <Form.Group className="search-box" controlId="formBasicEmail">
+                      <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                     </Form.Group>
-                    <Button
-                      variant=""
-                      className="btn btn-filter"
-                      onClick={() => setshowFilterModal(true)}
-                    >
+                    <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(true)}>
                       <HiFilter /> Filter
                     </Button>
-                    <Modal
-                      show={showFilterModal}
-                      className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}
-                    >
-                      <Modal.Header closeButton>
-                        <Modal.Title>Filter Options</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>
-                        <Form>
-                          <Row>
-                            <Col lg={12}>
-                              <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  <option value="1">One</option>
-                                  <option value="2">Two</option>
-                                  <option value="3">Three</option>
-                                </Form.Select>
-                              </Form.Group>
-                            </Col>
-
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
-                              <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
-                              </Form.Select>
-                            </Col>
-                          </Row>
-                        </Form>
-                      </Modal.Body>
-                      <Modal.Footer>
-                        <div className="model-footer-right">
-                          <Button
-                            className="btn-null"
-                            variant=""
-                            onClick={handleFilterModalClose}
-                          >
-                            Reset
-                          </Button>
-                          <Button
-                            className="btn-fill"
-                            variant=""
-                            onClick={handleClose}
-                          >
-                            Apply
-                          </Button>
-                        </div>
-                      </Modal.Footer>
-                    </Modal>
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -1321,7 +1102,7 @@ function Location(props) {
                             onClick={() => cancelButtonLT("addtype")}
                             icon={addIconColor}
                             name="Add Type"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1333,7 +1114,7 @@ function Location(props) {
                             onClick={() => handleAddLocation(true)}
                             icon={addIconColor}
                             name="Add Location"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1358,7 +1139,6 @@ function Location(props) {
                     <thead>
                       <tr>
                         <th>
-                          {" "}
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
@@ -1410,8 +1190,7 @@ function Location(props) {
                                       }
                                     })}
                                   </span>
-                                  {showPopup === index &&
-                                  data.customers.length > 4 ? (
+                                  {showPopup === index && data.customers.length > 4 ? (
                                     <div>
                                       <ul className="customer-list-box">
                                         {data.customers.map((cust) => {
@@ -1436,60 +1215,14 @@ function Location(props) {
                                 <p>{data.description}</p>
                               </td>
                               <td>{data.created_by.username}</td>
-                              <td>
-                                {moment(data.createdAt).format(
-                                  "DD-MM-YYYY hh:mm:ss"
-                                )}
-                              </td>
+                              <td>{moment(data.createdAt).format("DD-MM-YYYY hh:mm:ss")}</td>
                               <td>
                                 <Dropdown className="action-dropdown">
-                                  <Dropdown.Toggle
-                                    variant=""
-                                    id="dropdown-basic"
-                                  >
-                                    Action
-                                  </Dropdown.Toggle>
+                                  <Dropdown.Toggle variant="" id="dropdown-basic" >   Action </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible("view", "location") ? (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationEdit(data.id, "View");
-                                        }}
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    ) : (
-                                      ""
-                                    )}
-                                    {CheckIsItAccessible("edit", "location") ? (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationEdit(data.id, "Edit");
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    ) : (
-                                      ""
-                                    )}
-                                    {CheckIsItAccessible(
-                                      "delete",
-                                      "location"
-                                    ) ? (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          setDeleteIdByModel(data.id);
-                                          setshowDeleteModal(true);
-                                        }}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    ) : (
-                                      ""
-                                    )}
+                                    {CheckIsItAccessible("view", "location") ? (<Dropdown.Item href="#" onClick={() => { handleLocationEdit(data.id, "View"); }}>  View</Dropdown.Item>) : ("")}
+                                    {CheckIsItAccessible("edit", "location") ? (<Dropdown.Item href="#" onClick={() => { handleLocationEdit(data.id, "Edit") }}>Edit </Dropdown.Item>) : ("")}
+                                    {CheckIsItAccessible("delete", "location") ? (<Dropdown.Item href="#" onClick={() => { setDeleteIdByModel(data.id); setshowDeleteModal(true); }}>  Delete</Dropdown.Item>) : ("")}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1517,11 +1250,7 @@ function Location(props) {
           <Row>
             <Col lg={12}>
               <div className="footer">
-                <div className="footer-left">
-                  <p>
-                    Created by <a href="">Projaix</a>{" "}
-                  </p>
-                </div>
+                <div className="footer-left"><p>Created by <a href="">Projaix</a></p></div>
                 <div className="footer-right">
                   <Nav.Link>About</Nav.Link>
                   <Nav.Link>Support</Nav.Link>
@@ -1533,83 +1262,68 @@ function Location(props) {
         </Container>
       </div>
 
-      <div className="table-models">
-        <Modal
-          className="delete-location"
-          show={showDeleteModal}
-          onHide={handleDeleteModalClose}
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>Delete Location</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            Are you sure you want to delete this Location?
-          </Modal.Body>
-          <Modal.Footer>
-            <Button
-              variant=""
-              className="btn-null"
-              onClick={handleDeleteModalClose}
-            >
-              Cancel
-            </Button>
-
-            <Button variant="" className="delete" onClick={deleteLocation}>
-              Delete
-            </Button>
-          </Modal.Footer>
-        </Modal>
-        <Modal
-          className="delete-location"
-          show={ShowMultipleDeleteModal}
-          onHide={handleMultipleDeleteModalClose}
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>Delete Location</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            Are you sure you want to delete all selected Location?
-          </Modal.Body>
-          <Modal.Footer>
-            <Button
-              variant=""
-              className="btn-null"
-              onClick={handleMultipleDeleteModalClose}
-            >
-              Cancel
-            </Button>
-
-            <Button
-              variant=""
-              className="delete"
-              onClick={handleMultipleLocationDelete}
-            >
-              Delete
-            </Button>
-          </Modal.Footer>
-        </Modal>
-      </div>
       <Col lg={12}>
-        {showDeleteModalLT ? (
-          <AddType
-            show={showDeleteModalLT}
-            handleClose={handleDeleteModalCloseLT}
-            handleAddLocation={handleClose}
-          />
-        ) : (
-          ""
-        )}
+        {showDeleteModalLT ?
+          (<AddType show={showDeleteModalLT} handleClose={handleDeleteModalCloseLT} handleAddLocation={handleClose} />)
+          : ("")}
       </Col>
       <Col lg={12}>
-        {showLocationGroupModalLG ? (
-          <AddGroup
-            show={showLocationGroupModalLG}
-            handleClose={handleLocationGroupModalCloseLG}
-          />
-        ) : (
-          ""
-        )}
+        {showLocationGroupModalLG ? (<AddGroup show={showLocationGroupModalLG} handleClose={handleLocationGroupModalCloseLG} />) : (
+          "")}
       </Col>
+
+      {/* START FILTER MODAL */}
+      <Modal show={FilterModal} className="new-wastemgmt-model filter" onHide={() => setFilterModal(false)}>
+        <Modal.Header closeButton>   <Modal.Title>Filter Options</Modal.Title> </Modal.Header>
+        <Modal.Body>
+          <Form>
+            <Row>
+              <Col lg={12}>
+                <Form.Label>Location Type</Form.Label>
+                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                  <option value="">Select Type</option>
+                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                </Form.Select>
+              </Col>
+              <Col lg={12} className="my-3">
+                <Form.Label>Created By</Form.Label>
+                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                  <option value="">Select Created By</option>
+                  {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                </Form.Select>
+              </Col>
+            </Row>
+          </Form>
+        </Modal.Body>
+        <Modal.Footer>
+          <div className="model-footer-right">
+            <Button className="btn-null" variant="" onClick={resetFilter}>  Reset</Button>
+            <Button className="btn-fill" variant="" onClick={applyFilter}>  Apply</Button>
+          </div>
+        </Modal.Footer>
+      </Modal>
+      {/* END FILTER MODAL */}
+
+      {/* START DELETE MODAL */}
+      <Modal className="delete-location" show={showDeleteModal} onHide={handleDeleteModalClose}        >
+        <Modal.Header closeButton><Modal.Title>Delete Location</Modal.Title>  </Modal.Header>
+        <Modal.Body>Are you sure you want to delete this Location?  </Modal.Body>
+        <Modal.Footer>
+          <Button variant="" className="btn-null" onClick={handleDeleteModalClose} >   Cancel </Button>
+          <Button variant="" className="delete" onClick={deleteLocation}>  Delete  </Button>
+        </Modal.Footer>
+      </Modal>
+      {/* END DELETE MODAL */}
+      {/* START EDIT MODAL */}
+      <Modal className="delete-location" show={ShowMultipleDeleteModal} onHide={handleMultipleDeleteModalClose}        >
+        <Modal.Header closeButton>  <Modal.Title>Delete Location</Modal.Title></Modal.Header>
+        <Modal.Body>  Are you sure you want to delete all selected Location?</Modal.Body>
+        <Modal.Footer>
+          <Button variant="" className="btn-null" onClick={handleMultipleDeleteModalClose} >   Cancel</Button>
+          <Button variant="" className="delete" onClick={handleMultipleLocationDelete} >   Delete</Button>
+        </Modal.Footer>
+      </Modal>
+      {/* END EDIT MODAL */}
       <ToastContainer />
     </>
   );

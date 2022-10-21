@@ -8,6 +8,7 @@ import {
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE,
   DELETE_SINGLE_VEHICLES,
   DELETE_MULTIPLE_VEHICLES,
+  GET_ADDED_VEHICLE_GROUP_SUCCESS
 } from "./types.js";
 
 // Get all vehicles
@@ -28,6 +29,20 @@ export const getAllVehicleGroups = () => (dispatch) =>
 
 export const getAllVehicleGroupsResponse = (allVehicleGroups) => {
   return { type: GET_ALL_VEHICLE_GROUPS, payload: allVehicleGroups };
+};
+
+// Get all vehicle groups
+export const AddVehicleGroup = (data) => (dispatch) =>
+  axios
+    .post("/fleet/addVehicleGroup/", data)
+    .then((response) => dispatch(getAddVehicleResponse(response)))
+    .catch((e) => dispatch(getAddVehicleErrorResponse(e.response)));
+
+export const getAddedVehicleGroupsResponse = (AddedVehicle) => {
+  return {
+    type: GET_ADDED_VEHICLE_GROUP_SUCCESS,
+    payload: { status: AddedVehicle.status, data: AddedVehicle.data },
+  };
 };
 
 // Get single vehicle
@@ -109,5 +124,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE, payload: {} }),
     dispatch({ type: DELETE_SINGLE_VEHICLES, payload: {} }),
     dispatch({ type: DELETE_MULTIPLE_VEHICLES, payload: {} }),
+    dispatch({ type: GET_ADDED_VEHICLE_GROUP_SUCCESS, payload: {} }),
   ]);
 };

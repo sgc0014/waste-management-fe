@@ -17,10 +17,27 @@ import {
   SUCCESS_ADD_LOCATION_DETAIL,
 } from "./types.js";
 
-export const getLocationDetail = () => (dispatch) =>
+//=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
+export const getLocationDetail = (filter = {}, search = "") => (dispatch) => {
+  var baseurl = "/location/allLocations/";
+  if (search != "") {
+    baseurl += '?q=' + search;
+  }
+  else if (filter != {}) {
+    if (filter.location_type) {
+      baseurl += '?location_type=' + filter.location_type;
+    }
+    if (filter.location_type && filter.created_by) {
+      baseurl += '&created_by=' + filter.created_by;
+    }
+    if (!filter.location_type && filter.created_by) {
+      baseurl += '?created_by=' + filter.created_by;
+    }
+  }
   axios
-    .get("/location/allLocations/")
+    .get(baseurl)
     .then((response) => dispatch(getAllLocation(response.data)));
+}
 
 export const getAllLocation = (allLocation) => {
   return { type: GET_ALL_LOCATION_DETAIL, payload: allLocation };
@@ -87,10 +104,10 @@ export const saveLocationToGroup = (data) => (dispatch) =>
   axios
     .post(
       "/location/addLocationToGroup/" +
-        data.locationId +
-        "/" +
-        data.groupId +
-        "/"
+      data.locationId +
+      "/" +
+      data.groupId +
+      "/"
     )
     .then((response) => dispatch(getSavedLocationToGroup(response.data)));
 
