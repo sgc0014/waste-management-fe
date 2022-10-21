@@ -468,11 +468,11 @@ const AddZone = (props) => {
                 </Form.Group>
 
                 {/* <Button className="zone-btn" onClick={handleShow}> + Add Zone</Button> */}
-
+                {CheckIsItAccessible("add", "zone") && (
                 <Button className="zone-btn" onClick={handleAddZones}>
                   {" "}
                   + Add Zone
-                </Button>
+                </Button>)}
 
                 <Modal
                   className="new-wastemgmt-model"
@@ -733,8 +733,10 @@ const AddZone = (props) => {
                           <div
                             className="left-items"
                             onClick={() => {
-                              handleEditZone(data.id);
-                              setMapEditMode(false);
+                              if(CheckIsItAccessible("view", "zone")){
+                                handleEditZone(data.id);
+                                setMapEditMode(false);
+                              }
                             }}
                             style={{ cursor: "pointer" }}
                           >
@@ -743,6 +745,7 @@ const AddZone = (props) => {
                             <p>5 Vehicles</p>
                           </div>
                           <div className="right-items">
+                            {CheckIsItAccessible("edit", "zone") && (
                             <Nav.Link
                               onClick={() => {
                                 handleEditZone(data.id);
@@ -750,14 +753,15 @@ const AddZone = (props) => {
                               }}
                             >
                               <AiOutlineSetting />
-                            </Nav.Link>
+                            </Nav.Link>)}
+                            {CheckIsItAccessible("delete", "zone") && (
                             <Nav.Link
                               onClick={() => {
                                 handledeleteZone(data.id);
                               }}
                             >
                               <RiDeleteBin6Line />
-                            </Nav.Link>
+                            </Nav.Link>)}
                           </div>
                         </li>
                       </>
@@ -812,13 +816,14 @@ const AddZone = (props) => {
                     </Form.Select>
                   </div>
                   <div className="zone-map-right">
+                  {CheckIsItAccessible("edit", "zone") && (
                     <Button
                       variant=""
                       className="btn-null"
                       onClick={handleEditMode}
                     >
                       Edit Mode
-                    </Button>
+                    </Button>)}
                     <div className="zone-map-save-cancel">
                       {UpdatedZone ? (
                         <Button variant="" className="zone-btn-saved">
@@ -833,13 +838,14 @@ const AddZone = (props) => {
                           >
                             Cancel
                           </Button>
+                          {CheckIsItAccessible("edit", "zone") && (
                           <Button
                             variant=""
                             className="zone-btn-save"
                             onClick={saveModelHandleShow}
                           >
                             Save
-                          </Button>
+                          </Button>)}
                         </>
                       )}
                       <Modal show={ModelShow} onHide={saveModelHandleClose}>

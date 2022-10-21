@@ -21,6 +21,7 @@ import {
   getSingleCustomerType,
   updateSingleCustomerType,
 } from "../../Redux/Action/userAction.js";
+import { CheckIsItAccessible } from "../../Helper.js";
 import { ToastContainer, toast } from "react-toastify";
 
 const CustomerType = (props) => {
@@ -180,13 +181,14 @@ const CustomerType = (props) => {
           </div>
           <div className="model-footer-right">
             {props.ActionType == "view" || props.ActionType == "edit" ? (
+              CheckIsItAccessible("delete", "customer_type") && (
               <Button
                 className="btn-outline"
                 variant=""
                 onClick={() => props.handleDeleteCustomerType(ActionId)}
               >
                 Delete
-              </Button>
+              </Button>)
             ) : (
               ""
             )}
@@ -216,7 +218,7 @@ const CustomerType = (props) => {
             ) : (
               ""
             )}
-            {props.ActionType == "view" ? (
+            {props.ActionType == "view" && CheckIsItAccessible("edit", "customer_type") ? (
               <Button
                 className="btn-fill"
                 variant=""

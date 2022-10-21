@@ -617,6 +617,7 @@ function LocationTypeGroup(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
+                    {CheckIsItAccessible("delete", "location_group") && (
                     <Button
                       className="btn-outline"
                       variant=""
@@ -625,7 +626,7 @@ function LocationTypeGroup(props) {
                       }
                     >
                       Delete
-                    </Button>
+                    </Button>)}
                     <Button
                       className="btn-fill"
                       variant=""

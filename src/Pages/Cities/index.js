@@ -19,6 +19,7 @@ import { MdOutlineAdd } from "react-icons/md";
 import { BiSearch } from "react-icons/bi";
 import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
+import { CheckIsItAccessible } from "../../Helper.js";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import locationIcon from "../../assets/images/location-icon.svg";
@@ -252,9 +253,10 @@ function Cities(props) {
             <Col lg={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
+                {CheckIsItAccessible("add", "city") && (
                   <Button className="zone-btn" onClick={addCityHandleShow}>
                     + Add City
-                  </Button>
+                  </Button>)}
                   <Modal
                     className="new-wastemgmt-model"
                     show={addCiteyshow}
@@ -362,14 +364,16 @@ function Cities(props) {
                               <p>{data.name}</p>
                             </div>
                             <div className="right-items">
+                            {CheckIsItAccessible("edit", "city") && (
                               <Nav.Link>
                                 <AiOutlineSetting />
-                              </Nav.Link>
+                              </Nav.Link>)}
+                              {CheckIsItAccessible("delete", "city") && (
                               <Nav.Link
                                 onClick={() => handleDeleteCity(data.id)}
                               >
                                 <RiDeleteBin6Line />
-                              </Nav.Link>
+                              </Nav.Link>)}
                             </div>
                           </li>
                         </>

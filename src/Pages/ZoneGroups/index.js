@@ -826,16 +826,18 @@ function ZoneGroup(props) {
                         <a href="#">
                           <span>{CheckboxListCount}</span> Selected
                         </a>
+                        {CheckIsItAccessible("delete", "zone_group") && (
                         <Button
                           className="btn-delete"
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
                           Delete Selected
-                        </Button>
+                        </Button>)}
                       </div>
                     ) : (
                       <>
+                      {CheckIsItAccessible("add", "zone_group") && (
                         <Button
                           variant=""
                           className="btn btn-fill"
@@ -843,7 +845,7 @@ function ZoneGroup(props) {
                           name="Add Zone Group "
                         >
                           <img src={addIconColor} alt="" /> Add Zone Group
-                        </Button>
+                        </Button>)}
                       </>
                     )}
                   </div>
@@ -916,6 +918,7 @@ function ZoneGroup(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
+                                  {CheckIsItAccessible("view", "zone_group") && (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -923,7 +926,8 @@ function ZoneGroup(props) {
                                       }}
                                     >
                                       View
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("edit", "zone_group") && (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -931,7 +935,8 @@ function ZoneGroup(props) {
                                       }}
                                     >
                                       Edit
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("delete", "zone_group") && (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -939,7 +944,7 @@ function ZoneGroup(props) {
                                       }}
                                     >
                                       Delete
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
