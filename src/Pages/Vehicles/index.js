@@ -97,7 +97,45 @@ function Vehicles(props) {
   const [EditableScheduleName, setEditableScheduleName] = useState(false);
   const [ActionId, setActionId] = useState("");
   const [ActionType, setActionType] = useState("");
+  const [SelectedSchedule, setSelectedSchedule] = useState("");
   const scheValue = {
+    Sunday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Monday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Tuesday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Wednesday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Thursday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Friday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Saturday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+  };
+  const DefaultscheValue = {
     Sunday: {
       split: false,
       Checked: false,
@@ -288,7 +326,7 @@ function Vehicles(props) {
         setLicensePlate("");
         setVehicleName("");
         setScheduleName("");
-        setAddVehicleWorkingHours(scheValue);
+        setAddVehicleWorkingHours(DefaultscheValue);
       }
     } else if (successAddedVehicle?.status === 409) {
       toast.error(successAddedVehicle.data);
@@ -678,6 +716,38 @@ function Vehicles(props) {
     }
   }, [successUpdatedVehicle]);
 
+  const handleSelectedSchedule = (e) => {
+    var scheduleVal = e.target.value;
+    setSelectedSchedule(e.target.value);
+    allVehicle?.results?.map((VehicleVal) => {
+      if(VehicleVal.id == scheduleVal)
+      {
+        AddVehicleWorkingHours && Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
+          VehicleVal.schedule && Object.entries(VehicleVal.schedule).map(([key1, val1]) => {
+            if(key == key1){
+              AddVehicleWorkingHours[key].Checked = true;
+              AddVehicleWorkingHours[key].split = val1.split;
+              AddVehicleWorkingHours[key].working_hours = val1.working_hours;
+            }  
+          });  
+        });
+        let countChecked = 0;
+        Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
+          if (val.Checked) {
+            countChecked++;
+          }
+        });
+        if (countChecked > 0) {
+          setAnySelectedVal(true);
+        } else {
+          setAnySelectedVal(false);
+        }
+        setAddVehicleWorkingHours({...AddVehicleWorkingHours});
+        setScheduleName(VehicleVal.schedule_name);
+      }
+    });
+  }
+
   return (
     <>
       <div className="dashboard-view">
@@ -938,12 +1008,14 @@ function Vehicles(props) {
                             <Form.Select
                               className="custom-select"
                               disabled={ActionType == "view"}
+                              value={SelectedSchedule}
+                              onChange={(e) => handleSelectedSchedule(e)}
                             >
                               <option>Select schedule</option>
-                              {allVehicle?.results?.map((singleVehicle) => (
+                              {allVehicle?.results?.map((singleVehicle) => (singleVehicle.schedule_name!="" && (
                                 <option value={singleVehicle.id}>
-                                  {singleVehicle.vehicle_name}
-                                </option>
+                                  {singleVehicle.schedule_name}
+                                </option>)
                               ))}
                             </Form.Select>
                           </Form.Group>

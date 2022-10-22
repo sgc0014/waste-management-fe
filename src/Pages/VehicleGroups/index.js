@@ -91,7 +91,45 @@ function VehicleGroups(props) {
   const [CheckboxList, setCheckboxList] = useState([]);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [SelectedSchedule, setSelectedSchedule] = useState("");
   const scheValue = {
+    Sunday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Monday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Tuesday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Wednesday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Thursday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Friday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+    Saturday: {
+      split: false,
+      Checked: false,
+      working_hours: [],
+    },
+  };
+  const DefaultscheValue = {
     Sunday: {
       split: false,
       Checked: false,
@@ -226,7 +264,7 @@ function VehicleGroups(props) {
     setVehicleCustomer([]);
     setVehicleCity("");
     setScheduleName("");
-    setAddVehicleWorkingHours(scheValue);
+    setAddVehicleWorkingHours(DefaultscheValue);
     setSelectedVehicle([]);
   }
 
@@ -315,7 +353,7 @@ function VehicleGroups(props) {
         // setScheduleDataId("");
         // setVehicleIdentiNumber("");
         setScheduleName("");
-        setAddVehicleWorkingHours(scheValue);
+        setAddVehicleWorkingHours(DefaultscheValue);
         setSelectedVehicle([]);
       }
     } else if (successAddedVehicleGroup?.status === 409) {
@@ -630,6 +668,38 @@ function VehicleGroups(props) {
 
   //END DELETE SELECTED  VEHICLE
 
+  const handleSelectedSchedule = (e) => {
+    var scheduleVal = e.target.value;
+    setSelectedSchedule(e.target.value);
+    allVehicleGroup?.results?.map((VehicleVal) => {
+      if(VehicleVal.id == scheduleVal)
+      {
+        AddVehicleWorkingHours && Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
+          VehicleVal.schedule && Object.entries(VehicleVal.schedule).map(([key1, val1]) => {
+            if(key == key1){
+              AddVehicleWorkingHours[key].Checked = true;
+              AddVehicleWorkingHours[key].split = val1.split;
+              AddVehicleWorkingHours[key].working_hours = val1.working_hours;
+            }  
+          });  
+        });
+        let countChecked = 0;
+        Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
+          if (val.Checked) {
+            countChecked++;
+          }
+        });
+        if (countChecked > 0) {
+          setAnySelectedVal(true);
+        } else {
+          setAnySelectedVal(false);
+        }
+        setAddVehicleWorkingHours({...AddVehicleWorkingHours});
+        setScheduleName(VehicleVal.schedule_name);
+      }
+    });
+  }
+
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageVehicles - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
@@ -912,13 +982,17 @@ function VehicleGroups(props) {
                         </Col>
                         <Col lg={6}>
                           <Form.Group className="mb-3" controlId="">
-                            <Form.Select className="custom-select">
-                              <option>Default select</option>
-                              {allVehicle?.results?.map((singleVehicle) => (
-                                (singleVehicle.schedule_name != "" ?
-                                  <option value={singleVehicle.id}>
-                                    {singleVehicle.schedule_name}
-                                  </option> : '')
+                          <Form.Select
+                              className="custom-select"
+                              disabled={ActionType == "view"}
+                              value={SelectedSchedule}
+                              onChange={(e) => handleSelectedSchedule(e)}
+                            >
+                              <option>Select schedule</option>
+                              {allVehicleGroup?.results?.map((singleVehicle) => (singleVehicle.schedule_name!="" && (
+                                <option value={singleVehicle.id}>
+                                  {singleVehicle.schedule_name}
+                                </option>)
                               ))}
                             </Form.Select>
                           </Form.Group>

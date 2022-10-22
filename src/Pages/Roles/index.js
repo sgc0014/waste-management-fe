@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Multiselect } from "multiselect-react-dropdown";
 import {
   Col,
@@ -12,16 +12,24 @@ import {
   Pagination,
   Modal,
 } from "react-bootstrap";
-
+import { useDispatch, useSelector } from "react-redux";
+import {
+  getAllRoles,
+} from "../../Redux/Action/userAction.js";
 import Header from "../../Components/Header";
 import "../../Css/Roles.css";
 
 
 const Roles = (props) => {
   const [show, setShow] = useState(false);
-
+  const dispatch = useDispatch();
+  const { allRoles } = useSelector((state) => state.userReducer);
   const roleHandleClose = () => setShow(false);
   const roleHandleShow = () => setShow(true);
+  useEffect(() => {
+    dispatch(getAllRoles());
+  },[]);
+
   return (
     <div className="dashboard-view">
       <Container fluid>
