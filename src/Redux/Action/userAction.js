@@ -18,6 +18,7 @@ import {
   GET_SINGLE_CUSTOMER_TYPE,
   GET_UPDATED_SINGLE_CUSTOMER_TYPE,
   GET_POWERBI_DATA,
+  GET_ALL_ROLES
 } from "./types.js";
 
 // Get all customers
@@ -235,6 +236,16 @@ export const getLoginErrorResponse = (res) => {
 export const logout = () => {
   localStorage.clear();
   return { type: LOGOUT, payload: 200 };
+};
+
+// Get all roles
+export const getAllRoles = () => (dispatch) =>
+  axios
+    .get("/contract/role/")
+    .then((response) => dispatch(getAllRolesResponse(response.data)));
+
+export const getAllRolesResponse = (allCustomers) => {
+  return { type: GET_ALL_ROLES, payload: allCustomers };
 };
 
 export const setInitialVal = () => (dispatch) => {

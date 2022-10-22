@@ -16,6 +16,7 @@ import {
   GET_SINGLE_CUSTOMER_TYPE,
   GET_UPDATED_SINGLE_CUSTOMER_TYPE,
   GET_POWERBI_DATA,
+  GET_ALL_ROLES
 } from "../Action/types.js";
 
 const initialState = {
@@ -36,6 +37,7 @@ const initialState = {
   SingleCustomerType: {},
   successUpdatedCustomerType: {},
   PowerBIToken: {},
+  allRoles: {},
 };
 
 const userReducer = (state = initialState, action) => {
@@ -144,6 +146,12 @@ const userReducer = (state = initialState, action) => {
         PowerBIToken: action.payload,
       };
       break;
+    case GET_ALL_ROLES:
+    return {
+      ...state,
+      allRoles: action.payload,
+    };
+    break;
     default:
       return state;
   }
