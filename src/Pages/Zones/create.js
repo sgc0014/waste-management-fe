@@ -29,6 +29,7 @@ import activityZone from "../../assets/images/zone-polygon.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import zoneMap from "../../assets/images/zone-demo-map.png";
+import closeIcon from "../../assets/images/close.svg";
 import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
@@ -44,7 +45,7 @@ import {
   getSingleZone,
   updateSingleZone,
 } from "../../Redux/Action/zoneAction.js";
-import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import { getAllVehicles, getAllVehicleGroups } from "../../Redux/Action/fleetAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
   AddressAutofill,
@@ -63,7 +64,7 @@ const AddZone = (props) => {
     singleZone,
     SuccessUpdateZone,
   } = useSelector((state) => state.zoneReducer);
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { allVehicle,allVehicleGroup } = useSelector((state) => state.fleetReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const baseURL = `https://api.genio.co.il/api/user/login/`;
@@ -103,6 +104,9 @@ const AddZone = (props) => {
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
+  const [VehicleGroupOptions, setVehicleGroupOptions] = useState([]);
+  const [SelectedVehicleGroups, setSelectedVehicleGroups] = useState([]);
+  const [editSelectedVehicleGroups, seteditSelectedVehicleGroups] = useState([]);
 
   const saveModelHandleClose = () => setShow(false);
   const saveModelHandleShow = () => setShow(true);
@@ -137,6 +141,7 @@ const AddZone = (props) => {
 
   const handleAddZones = () => {
     dispatch(getZoneTypesList());
+    dispatch(getAllVehicleGroups());
     handleShow();
   }
   
@@ -249,9 +254,27 @@ const AddZone = (props) => {
     setCustomersOptions(temp);
   }, [allCustomer]);
 
+  const handleRemoveGroupedVehicles = (id) => {
+    setSelectedVehicles((locationTypeGroupLocation) =>
+      locationTypeGroupLocation.filter((locationGroupLoc) => {
+        return locationGroupLoc.id !== id;
+      })
+    );
+  };
+
+  const handleRemoveEditGroupedVehicles = (id) => {
+    setEditSelectedVehicle((locationTypeGroupLocation) =>
+      locationTypeGroupLocation.filter((locationGroupLoc) => {
+        return locationGroupLoc.id !== id;
+      })
+    );
+  };
+
   useEffect(() => {
     dispatch(getZoneList());
     dispatch(getAllCustomers());
+    dispatch(getAllVehicles());
+    dispatch(getAllVehicleGroups());
   }, []);
 
   const handledeleteZone = (deleteId) => {
@@ -333,13 +356,21 @@ const AddZone = (props) => {
     };
     let tempCustomers = [];
     Customers &&
-    Customers?.map((data) => tempCustomers.push(data.id));
+      Customers?.map((data) => tempCustomers.push(data.id));
+    let tempVehicles = [];
+    SelectedVehicles &&
+      SelectedVehicles?.map((data) => tempVehicles.push(data.id));
+    let tempVehicleGroups = [];
+    SelectedVehicleGroups &&
+      SelectedVehicleGroups?.map((data) => tempVehicleGroups.push(data.id));
+    
     const usersData = {
       polygons: cordinates_data,
       name: zoneTypesName,
       type: zoneType,
-      vehicles: SelectedVehicles,
-      customer: tempCustomers
+      vehicles: tempVehicles,
+      customer: tempCustomers,
+      vehiclesGroups: tempVehicleGroups
     };
     dispatch(saveZone(usersData));
   };
@@ -365,6 +396,7 @@ const AddZone = (props) => {
     dispatch(getSingleZone(id));
     dispatch(getAllVehicles());
     dispatch(getAllCustomers());
+    dispatch(getAllVehicleGroups());
   };
 
   useEffect(() => {
@@ -387,6 +419,32 @@ const AddZone = (props) => {
           });
         });
         setEditCustomers(tempCustomers);
+      let tempVehicles = [];
+      singleZone?.vehicles &&
+        singleZone?.vehicles.map((customerdata) => {
+          allVehicle?.results?.map((data) => {
+            if (data.id == customerdata) {
+              tempVehicles.push({
+                id: data.id,
+                name: data.vehicle_name,
+              });
+            }
+          });
+        });
+      setEditSelectedVehicle(tempVehicles);  
+      let tempVehicleGroups = [];
+      singleZone?.vehiclesGroups &&
+        singleZone?.vehiclesGroups.map((customerdata) => {
+          allVehicleGroup?.results?.map((data) => {
+            if (data.id == customerdata) {
+              tempVehicleGroups.push({
+                id: data.id,
+                name: data.vehicle_group_name,
+              });
+            }
+          });
+        });
+        seteditSelectedVehicleGroups(tempVehicleGroups);  
     }
   }, [singleZone]);
 
@@ -414,12 +472,20 @@ const AddZone = (props) => {
     let tempCustomers = [];
     EditCustomers &&
     EditCustomers?.map((data) => tempCustomers.push(data.id));
+    let tempVehicles = [];
+    EditSelectedVehicle &&
+      EditSelectedVehicle?.map((data) => tempVehicles.push(data.id));
+    let tempVehicleGroups = [];
+    editSelectedVehicleGroups &&
+    editSelectedVehicleGroups?.map((data) => tempVehicleGroups.push(data.id));
+    
     const usersData = {
       polygons: cordinates_data,
       name: EditZoneName,
       type: EditZoneType,
-      vehicles: EditSelectedVehicle,
-      customer: tempCustomers
+      vehicles: tempVehicles,
+      customer: tempCustomers,
+      vehiclesGroups: tempVehicleGroups
     };
     dispatch(updateSingleZone(EditId, usersData));
   };
@@ -448,6 +514,14 @@ const AddZone = (props) => {
     });
     setMultipleVehicle(temp);
   }, [allVehicle]);
+
+  useEffect(() => {
+    let temp = [];
+    allVehicleGroup?.results?.map((data) => {
+      temp.push({ id: data.id, name: data.vehicle_group_name });
+    });
+    setVehicleGroupOptions(temp);
+  }, [allVehicleGroup]);
 
   // ===============================End Zone Add================================
   return (
@@ -653,9 +727,12 @@ const AddZone = (props) => {
                               controlId=""
                             >
                               <Form.Label>Add Vehicle Group(s)</Form.Label>
-                              <Form.Control
-                                type="text"
-                                placeholder="Search Vehicles"
+                              <Multiselect
+                                options={VehicleGroupOptions}
+                                displayValue="name"
+                                selectedValues={SelectedVehicleGroups}
+                                onSelect={(data) => setSelectedVehicleGroups(data)}
+                                onRemove={(data) => setSelectedVehicleGroups(data)}
                               />
                               <a href="#" className="add-location-icon">
                                 <img src={addLocation} className alt="" />
@@ -685,8 +762,31 @@ const AddZone = (props) => {
                               <Form.Label>
                                 Vehicles added to this zone
                               </Form.Label>
-                              <div className="vehicles-added-zone"></div>
-                              <a href="#" className="clear-list">
+                              <div className="vehicles-added-zone">
+                              {SelectedVehicles?.length > 0 &&
+                              SelectedVehicles.map((locadata) => (
+                                <div className="grouped-locations-list">
+                                  <h3>{locadata.name}</h3>
+                                  {/* <Tooltip title={locadata.address}>
+                                    <div className="grouped-address-cite">
+                                      <span>
+                                        {locadata.address.substr(0, 13)}
+                                      </span>
+                                    </div>
+                                  </Tooltip> */}
+                                  <a
+                                    href="#"
+                                    className="location-list-close-icon"
+                                    onClick={() =>
+                                      handleRemoveGroupedVehicles(locadata.id)
+                                    }
+                                  >
+                                    <img src={closeIcon} alt="remove" />
+                                  </a>
+                                </div>
+                              ))}
+                              </div>
+                              <a href="#" className="clear-list" onClick={() => setSelectedVehicles([])}>
                                 Clear List
                               </a>
                             </Form.Group>
@@ -948,10 +1048,13 @@ const AddZone = (props) => {
                       controlId=""
                     >
                       <Form.Label>Add Vehicle Group(s)</Form.Label>
-                      <Form.Control
-                        type="text"
-                        placeholder="Search Vehicle groups"
-                      />
+                      <Multiselect
+                                options={VehicleGroupOptions}
+                                displayValue="name"
+                                selectedValues={editSelectedVehicleGroups}
+                                onSelect={(data) => seteditSelectedVehicleGroups(data)}
+                                onRemove={(data) => seteditSelectedVehicleGroups(data)}
+                              />
                       <a href="#" className="add-location-icon">
                         <img src={addLocation} className alt="" />
                       </a>
@@ -978,10 +1081,32 @@ const AddZone = (props) => {
                       controlId=""
                     >
                       <Form.Label>Vehicles added to this zone</Form.Label>
-                      <div className="vehicles-added-zone"></div>
-                      <a href="#" className="clear-list">
-                        Clear List
-                      </a>
+                      <div className="vehicles-added-zone">{EditSelectedVehicle?.length > 0 &&
+                              EditSelectedVehicle.map((locadata) => (
+                                <div className="grouped-locations-list">
+                                  <h3>{locadata.name}</h3>
+                                  {/* <Tooltip title={locadata.address}>
+                                    <div className="grouped-address-cite">
+                                      <span>
+                                        {locadata.address.substr(0, 13)}
+                                      </span>
+                                    </div>
+                                  </Tooltip> */}
+                                  <a
+                                    href="#"
+                                    className="location-list-close-icon"
+                                    onClick={() =>
+                                      handleRemoveEditGroupedVehicles(locadata.id)
+                                    }
+                                  >
+                                    <img src={closeIcon} alt="remove" />
+                                  </a>
+                                </div>
+                              ))}
+                              </div>
+                              <a href="#" className="clear-list" onClick={() => setEditSelectedVehicle([])}>
+                                Clear List
+                              </a>
                     </Form.Group>
                   </Col>
                 </Row>
