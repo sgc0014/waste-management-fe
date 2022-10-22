@@ -7,7 +7,11 @@ import {
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE,
   DELETE_SINGLE_VEHICLES,
   DELETE_MULTIPLE_VEHICLES,
-  GET_ADDED_VEHICLE_GROUP_SUCCESS
+  GET_ADDED_VEHICLE_GROUP_SUCCESS,
+  GET_SINGLE_VEHICLE_GROUP,
+  GET_SUCCESS_SINGLE_VEHICLE_GROUP,
+  DELETE_SINGLE_VEHICLE_GROUPS,
+  DELETE_MULTIPLE_VEHICLE_GROUPS
 } from "../Action/types.js";
 
 const initialState = {
@@ -20,6 +24,10 @@ const initialState = {
   deletedSingleVehicle: {},
   deletedSelectedVehicles: {},
   successAddedVehicleGroup: {},
+  singleVehicleGroup: {},
+  successUpdatedVehicleGroup: {},
+  deletedSingleVehicleGroup: {},
+  deletedSelectedVehicleGroup: {},
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -50,6 +58,18 @@ const fleetReducer = (state = initialState, action) => {
 
     case GET_ADDED_VEHICLE_GROUP_SUCCESS:
       return { ...state, successAddedVehicleGroup: action.payload };
+    
+    case GET_SINGLE_VEHICLE_GROUP:
+      return { ...state, singleVehicleGroup: action.payload };
+    
+    case GET_SUCCESS_SINGLE_VEHICLE_GROUP:
+      return { ...state, successUpdatedVehicleGroup: action.payload };  
+
+    case DELETE_SINGLE_VEHICLE_GROUPS:
+      return { ...state, deletedSingleVehicleGroup: action.payload };  
+
+    case DELETE_MULTIPLE_VEHICLE_GROUPS:
+      return { ...state, deletedSelectedVehicleGroup: action.payload };  
 
     default:
       return state;

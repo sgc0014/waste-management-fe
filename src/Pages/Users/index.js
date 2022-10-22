@@ -16,6 +16,7 @@ import { MdOutlineAdd } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
+import CustomPagination from "../../CustomPagination";
 import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import addIconColor from "../../assets/images/add-iconColor.svg";
@@ -23,6 +24,7 @@ import addInviteUser from "../../assets/images/add-Invite-User.svg";
 import { HiFilter } from "react-icons/hi";
 import Header from "../../Components/Header";
 import { useDispatch, useSelector } from "react-redux";
+import moment from "moment";
 import "../../Css/UserList.css";
 import { DataTable } from "../../Components";
 import {
@@ -46,6 +48,7 @@ const Users = (props) => {
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [editUserShow, editUserSetShow] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
+  const [CurrentPageZone, setCurrentPageZone] = useState(1);
 
   const editUserHandleClose = () => editUserSetShow(false);
   const editUserHandleShow = () => editUserSetShow(true);
@@ -731,7 +734,7 @@ const Users = (props) => {
                           <span className="active-status">{data.status}</span>
                         </td>
                         <td>{data.lastlogin}</td>
-                        <td>{data.joinedDate}</td>
+                        <td>{moment(data.created_at).format("DD-MM-YYYY hh:mm:ss")}</td>
                         <td>
                           <Nav.Link href="/contracts">
                             {/* <MdOutlineWork /> */}{" "}
@@ -1289,13 +1292,13 @@ const Users = (props) => {
                 </Table>
                 <Row>
                   <Col lg={12}>
-                    <Pagination>
-                      <Pagination.Item>Previous</Pagination.Item>
-                      <Pagination.Item>{1}</Pagination.Item>
-                      <Pagination.Item active>{2}</Pagination.Item>
-                      <Pagination.Item>{3}</Pagination.Item>
-                      <Pagination.Item>Next</Pagination.Item>
-                    </Pagination>
+                  <CustomPagination
+                    className="pagination-bar"
+                    currentPage={CurrentPageZone}
+                    totalCount={allCustomerUsers?.results?.length}
+                    pageSize={PageSize}
+                    onPageChange={(page) => setCurrentPageZone(page)}
+                  />
                   </Col>
                 </Row>
               </div>

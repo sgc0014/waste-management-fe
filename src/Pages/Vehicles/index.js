@@ -237,9 +237,9 @@ function Vehicles(props) {
 
     var scheduleData = {};
     Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
-      if (val.checked) {
+      if (val.Checked) {
         scheduleData[key] = {
-          split: val.checked,
+          split: val.split,
           working_hours: val.working_hours,
         };
       }
@@ -356,15 +356,15 @@ function Vehicles(props) {
     if (type == "all") {
       setCheckedAll(e.target.checked);
       Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
-        AddVehicleWorkingHours[key].checked = e.target.checked;
+        AddVehicleWorkingHours[key].Checked = e.target.checked;
       });
     } else {
       setCheckedAll(false);
-      AddVehicleWorkingHours[type].checked = e.target.checked;
+      AddVehicleWorkingHours[type].Checked = e.target.checked;
     }
     let countChecked = 0;
     Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
-      if (val.checked) {
+      if (val.Checked) {
         countChecked++;
       }
     });
@@ -505,7 +505,7 @@ function Vehicles(props) {
       setVehicleZoneGroup(tempzonegroup);
       setVehicleLocation(singleVehicle?.link_location?.id);
       setVehicleLocationType(singleVehicle?.link_location_type?.id);
-      setVehicleObject(singleVehicle?.link_object);
+      setVehicleObject(singleVehicle?.link_object?.id);
       setVehicleStatus(singleVehicle.status);
       let tempcustomer = [];
       singleVehicle?.customer &&
@@ -537,7 +537,28 @@ function Vehicles(props) {
       setLicensePlate(singleVehicle.licence_plate);
       setVehicleName(singleVehicle.vehicle_name);
       setScheduleName(singleVehicle.schedule_name);
-      // setAddVehicleWorkingHours(scheValue);
+      var scheduleData = {...AddVehicleWorkingHours};
+      AddVehicleWorkingHours && Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
+        singleVehicle.schedule && Object.entries(singleVehicle.schedule).map(([key1, val1]) => {
+          if(key == key1){
+            AddVehicleWorkingHours[key].Checked = true;
+            AddVehicleWorkingHours[key].split = val1.split;
+            AddVehicleWorkingHours[key].working_hours = val1.working_hours;
+          }  
+        });  
+      });
+      let countChecked = 0;
+      Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
+        if (val.Checked) {
+          countChecked++;
+        }
+      });
+      if (countChecked > 0) {
+        setAnySelectedVal(true);
+      } else {
+        setAnySelectedVal(false);
+      }
+      setAddVehicleWorkingHours({...AddVehicleWorkingHours});
     }
   }, [singleVehicle]);
 
@@ -620,9 +641,9 @@ function Vehicles(props) {
 
     var scheduleData = {};
     Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
-      if (val.checked) {
+      if (val.Checked) {
         scheduleData[key] = {
-          split: val.checked,
+          split: val.split,
           working_hours: val.working_hours,
         };
       }
@@ -768,6 +789,7 @@ function Vehicles(props) {
                           />
                         </Form.Group>
                       </Col>
+                      {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -784,7 +806,7 @@ function Vehicles(props) {
                             disable={ActionType == "view"}
                           />
                         </Form.Group>
-                      </Col>
+                      </Col></>)}
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Status</Form.Label>
@@ -955,8 +977,8 @@ function Vehicles(props) {
                                             onChange={(e) =>
                                               handleWorkingHoursChange(e, key)
                                             }
-                                            checked={val.checked}
-                                            disabled={ActionType == "view"}
+                                            checked={val.Checked}
+                                          disabled={ActionType == "view"}
                                           />
                                         </div>
                                       </Col>
@@ -975,6 +997,7 @@ function Vehicles(props) {
                                                   e.target.value
                                                 )
                                               }
+                                              value={val?.working_hours?.[0]?.from}
                                               readOnly={ActionType == "view"}
                                             />
                                           </Form.Group>
@@ -991,6 +1014,7 @@ function Vehicles(props) {
                                                   e.target.value
                                                 )
                                               }
+                                              value={val?.working_hours?.[0]?.to}
                                               readOnly={ActionType == "view"}
                                             />
                                           </Form.Group>
@@ -1009,6 +1033,7 @@ function Vehicles(props) {
                                                       e.target.value
                                                     )
                                                   }
+                                                  value={val?.working_hours?.[1]?.from}
                                                   readOnly={
                                                     ActionType == "view"
                                                   }
@@ -1027,6 +1052,7 @@ function Vehicles(props) {
                                                       e.target.value
                                                     )
                                                   }
+                                                  value={val?.working_hours?.[1]?.to}
                                                   readOnly={
                                                     ActionType == "view"
                                                   }
@@ -1036,37 +1062,37 @@ function Vehicles(props) {
                                           ) : (
                                             ""
                                           )}
-                                          {ActionType == "add" ? (
-                                            val.split ? (
-                                              <Nav.Link
-                                                className="working-days-split-link"
-                                                onClick={() =>
-                                                  handleWorkingService(
-                                                    key,
-                                                    "continuous"
-                                                  )
-                                                }
-                                              >
-                                                <MdChevronLeft /> continuous
-                                                service{" "}
-                                              </Nav.Link>
-                                            ) : (
-                                              <Nav.Link
-                                                className="working-days-split-link"
-                                                onClick={() =>
-                                                  handleWorkingService(
-                                                    key,
-                                                    "split"
-                                                  )
-                                                }
-                                              >
-                                                Split Services{" "}
-                                                <FiChevronRight />{" "}
-                                              </Nav.Link>
-                                            )
+                                          {/* {ActionType == "add" ? ( */}
+                                          {ActionType != "view" ? (val.split ? (
+                                            <Nav.Link
+                                              className="working-days-split-link"
+                                              onClick={() =>
+                                                handleWorkingService(
+                                                  key,
+                                                  "continuous"
+                                                )
+                                              }
+                                            >
+                                              <MdChevronLeft /> continuous
+                                              service{" "}
+                                            </Nav.Link>
                                           ) : (
+                                            <Nav.Link
+                                              className="working-days-split-link"
+                                              onClick={() =>
+                                                handleWorkingService(
+                                                  key,
+                                                  "split"
+                                                )
+                                              }
+                                            >
+                                              Split Services{" "}
+                                              <FiChevronRight />{" "}
+                                            </Nav.Link>
+                                          )) : ''}
+                                          {/* ) : (
                                             ""
-                                          )}
+                                          ) */}
                                         </div>
                                       </Col>
                                     </Row>
@@ -1096,7 +1122,7 @@ function Vehicles(props) {
                                     <h6>Your Selection :</h6>
                                     {Object.entries(AddVehicleWorkingHours).map(
                                       ([key, val]) => {
-                                        if (val.checked) {
+                                        if (val.Checked) {
                                           var TimeVal = "";
                                           if (
                                             val.working_hours[0]?.from &&
@@ -1136,6 +1162,7 @@ function Vehicles(props) {
                                         onClick={() =>
                                           setEditableScheduleName(true)
                                         }
+                                        disabled={ActionType == 'view'}
                                       >
                                         Save
                                       </Button>
@@ -1145,6 +1172,7 @@ function Vehicles(props) {
                                         onClick={() =>
                                           setEditableScheduleName(false)
                                         }
+                                        disabled={ActionType == 'view'}
                                       >
                                         edit
                                       </Button>
@@ -1161,7 +1189,7 @@ function Vehicles(props) {
                                           onChange={(e) =>
                                             setScheduleName(e.target.value)
                                           }
-                                          readOnly={EditableScheduleName}
+                                          readOnly={EditableScheduleName || ActionType == 'view'}
                                         />
                                       </Form.Group>
                                     </div>
