@@ -20,7 +20,9 @@ import {
   GET_POWERBI_DATA,
   GET_ALL_ROLES,
   GET_SUCCESS_ADD_CUSTOMER_USER,
-  GET_SUCCESS_INVITED_CUSTOMER_USER
+  GET_SUCCESS_INVITED_CUSTOMER_USER,
+  GET_SINGLE_ROLE,
+  SUCCESS_SINGLE_ROLE_UPDATE
 } from "./types.js";
 
 // Get all customers
@@ -250,6 +252,26 @@ export const getAllRolesResponse = (allCustomers) => {
   return { type: GET_ALL_ROLES, payload: allCustomers };
 };
 
+// Get single role
+export const getSingleRole = (id) => (dispatch) =>
+  axios
+    .get(`/contract/operateRole/${id}`)
+    .then((response) => dispatch(getSingleRoleResponse(response.data)));
+
+export const getSingleRoleResponse = (singleCustomers) => {
+  return { type: GET_SINGLE_ROLE, payload: singleCustomers };
+};
+
+// Update single role
+export const updateSingleRole = (id, data) => (dispatch) =>
+  axios
+    .put(`/contract/operateRole/${id}/`, data)
+    .then((response) => dispatch(getSingleRoleUpdatedResponse(response.status)));
+
+export const getSingleRoleUpdatedResponse = (singleCustomers) => {
+  return { type: SUCCESS_SINGLE_ROLE_UPDATE, payload: singleCustomers };
+};
+
 // Add customer user
 export const AddCustomerUser = (data) => (dispatch) =>
   axios
@@ -283,5 +305,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: LOGIN_FAIL, payload: {} }),
     dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: {} }),
+    dispatch({ type: SUCCESS_SINGLE_ROLE_UPDATE, payload: {} })
   ]);
 };
