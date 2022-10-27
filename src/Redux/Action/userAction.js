@@ -241,7 +241,7 @@ export const logout = () => {
 // Get all roles
 export const getAllRoles = () => (dispatch) =>
   axios
-    .get("/contract/role/")
+    .get("/contract/allRoles/")
     .then((response) => dispatch(getAllRolesResponse(response.data)));
 
 export const getAllRolesResponse = (allCustomers) => {

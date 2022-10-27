@@ -575,15 +575,15 @@ function Vehicles(props) {
       setLicensePlate(singleVehicle.licence_plate);
       setVehicleName(singleVehicle.vehicle_name);
       setScheduleName(singleVehicle.schedule_name);
-      var scheduleData = {...AddVehicleWorkingHours};
+      var scheduleData = { ...AddVehicleWorkingHours };
       AddVehicleWorkingHours && Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
         singleVehicle.schedule && Object.entries(singleVehicle.schedule).map(([key1, val1]) => {
-          if(key == key1){
+          if (key == key1) {
             AddVehicleWorkingHours[key].Checked = true;
             AddVehicleWorkingHours[key].split = val1.split;
             AddVehicleWorkingHours[key].working_hours = val1.working_hours;
-          }  
-        });  
+          }
+        });
       });
       let countChecked = 0;
       Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
@@ -596,7 +596,7 @@ function Vehicles(props) {
       } else {
         setAnySelectedVal(false);
       }
-      setAddVehicleWorkingHours({...AddVehicleWorkingHours});
+      setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
     }
   }, [singleVehicle]);
 
@@ -720,16 +720,15 @@ function Vehicles(props) {
     var scheduleVal = e.target.value;
     setSelectedSchedule(e.target.value);
     allVehicle?.results?.map((VehicleVal) => {
-      if(VehicleVal.id == scheduleVal)
-      {
+      if (VehicleVal.id == scheduleVal) {
         AddVehicleWorkingHours && Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
           VehicleVal.schedule && Object.entries(VehicleVal.schedule).map(([key1, val1]) => {
-            if(key == key1){
+            if (key == key1) {
               AddVehicleWorkingHours[key].Checked = true;
               AddVehicleWorkingHours[key].split = val1.split;
               AddVehicleWorkingHours[key].working_hours = val1.working_hours;
-            }  
-          });  
+            }
+          });
         });
         let countChecked = 0;
         Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
@@ -742,7 +741,7 @@ function Vehicles(props) {
         } else {
           setAnySelectedVal(false);
         }
-        setAddVehicleWorkingHours({...AddVehicleWorkingHours});
+        setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
         setScheduleName(VehicleVal.schedule_name);
       }
     });
@@ -860,23 +859,23 @@ function Vehicles(props) {
                         </Form.Group>
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Assign to Customer{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Multiselect
-                            options={CustomerOptions}
-                            displayValue="name"
-                            selectedValues={VehicleCustomer}
-                            onSelect={(data) => setVehicleCustomer(data)}
-                            onRemove={(data) => setVehicleCustomer(data)}
-                            // disablePreSelectedValues={ActionType == "view"}
-                            disable={ActionType == "view"}
-                          />
-                        </Form.Group>
-                      </Col></>)}
+                        <Col lg={6}>
+                          <Form.Group className="mb-3" controlId="">
+                            <Form.Label>
+                              Assign to Customer{" "}
+                              <span className="require-star">*</span>{" "}
+                            </Form.Label>
+                            <Multiselect
+                              options={CustomerOptions}
+                              displayValue="name"
+                              selectedValues={VehicleCustomer}
+                              onSelect={(data) => setVehicleCustomer(data)}
+                              onRemove={(data) => setVehicleCustomer(data)}
+                              // disablePreSelectedValues={ActionType == "view"}
+                              disable={ActionType == "view"}
+                            />
+                          </Form.Group>
+                        </Col></>)}
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Status</Form.Label>
@@ -1012,7 +1011,7 @@ function Vehicles(props) {
                               onChange={(e) => handleSelectedSchedule(e)}
                             >
                               <option>Select schedule</option>
-                              {allVehicle?.results?.map((singleVehicle) => (singleVehicle.schedule_name!="" && (
+                              {allVehicle?.results?.map((singleVehicle) => (singleVehicle.schedule_name != "" && (
                                 <option value={singleVehicle.id}>
                                   {singleVehicle.schedule_name}
                                 </option>)
@@ -1050,7 +1049,7 @@ function Vehicles(props) {
                                               handleWorkingHoursChange(e, key)
                                             }
                                             checked={val.Checked}
-                                          disabled={ActionType == "view"}
+                                            disabled={ActionType == "view"}
                                           />
                                         </div>
                                       </Col>
