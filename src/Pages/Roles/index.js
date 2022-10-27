@@ -15,22 +15,43 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import {
   getAllRoles,
+  getAllCustomers,
+  getSingleRole,
+  updateSingleRole,
+  setInitialVal
 } from "../../Redux/Action/userAction.js";
 import {
-  getAllCustomers,
-} from "../../Redux/Action/userAction.js";
+  getAllContracts
+} from "../../Redux/Action/contractAction.js";
 import Header from "../../Components/Header";
 import "../../Css/Roles.css";
+import { ToastContainer, toast } from "react-toastify";
 
 const Roles = (props) => {
   const dispatch = useDispatch();
-  const { allRoles } = useSelector((state) => state.userReducer);
-  const { allCustomer } = useSelector((state) => state.userReducer);
-
+  const { allRoles, singleRole, allCustomer, successUpdateRole } = useSelector((state) => state.userReducer);
+  const { allContracts } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [RoleId, setRoleId] = useState("");
   const [CustomerOptions, setCustomerOptions] = useState([]);
+  const [ContractOptions, setContractOptions] = useState([]);
   const [AssignCustomer, setAssignCustomer] = useState([]);
+  const [RoleName, setRoleName] = useState("");
+  const [RolePermissions, setRolePermissions] = useState({});
+  const [Contract, setContract] = useState([]);
+  const [AllRolesData, setAllRolesData] = useState({
+    location: "Location",
+    location_type: "Location Type",
+    location_group: "Location Group",
+    zone: "Zone",
+    zone_type: "Zone Type",
+    zone_group: "Zone Group",
+    vehicle: "Vehicles",
+    vehicle_type: "Vehicle Type",
+    vehicle_group: "Vehicle Group",
+    driver: "Drivers",
+    city: "Cities",
+  });
 
   const roleHandleClose = () => setShow(false);
   const roleHandleShow = () => setShow(true);
@@ -47,6 +68,14 @@ const Roles = (props) => {
     setCustomerOptions(tempCustomers);
   }, [allCustomer]);
 
+  useEffect(() => {
+    var tempCustomers1 = [];
+    allContracts?.results?.map((custData) => {
+      tempCustomers1.push({ id: custData.id, name: custData.contract_name });
+    });
+    setContractOptions(tempCustomers1);
+  }, [allContracts]);
+
   const isEmpty = (obj) => {
     var returnVal = false;
     for (var prop in obj) {
@@ -60,7 +89,103 @@ const Roles = (props) => {
     roleHandleShow();
     setRoleId(id);
     dispatch(getAllCustomers());
+    dispatch(getSingleRole(id));
+    dispatch(getAllContracts());
   }
+
+  const handleSelectAll = (checkedVal) => {
+    // Object.entries(RolePermissions).map(([key, val]) => {
+    //   if(!RolePermissions?.[key])
+    //   {
+    //     RolePermissions[key] = {};
+    //   }
+    //   RolePermissions[key].add = checkedVal;
+    //   RolePermissions[key].view = checkedVal;
+    //   RolePermissions[key].edit = checkedVal;
+    //   RolePermissions[key].delete = checkedVal;
+    // });  
+    // setRolePermissions({...RolePermissions});
+  }
+
+  useEffect(() => {
+    if(singleRole)
+    {
+      setRoleName(singleRole.name);
+      setRolePermissions(singleRole.role_permissions);
+      let tempCustomers = [];
+      singleRole?.customer &&
+        singleRole?.customer.map((customerdata) => {
+          allCustomer?.results?.map((data) => {
+            if (data.id == customerdata.id) {
+              tempCustomers.push({
+                id: data.id,
+                name: data.customer_name,
+              });
+            }
+          });
+        });
+        setAssignCustomer(tempCustomers);
+        let tempContracts = [];
+      singleRole?.contract &&
+        singleRole?.contract.map((customerdata) => {
+        allContracts?.results?.map((data) => {
+            if (data.id == customerdata.id) {
+              tempContracts.push({
+                id: data.id,
+                name: data.contract_name,
+              });
+            }
+          });
+        });
+        setContract(tempCustomers);
+    }
+  },[singleRole]);
+
+  const handleRolePermissionUpdate = (module, permission, val) => {
+    if(RolePermissions[module])
+    {
+      RolePermissions[module][permission] = val;
+    }
+    else{
+      RolePermissions[module] = {};
+      RolePermissions[module][permission] = val;
+    }
+    setRolePermissions({...RolePermissions});
+  }
+
+  const handleUpdateSingleRole = () => {
+    var requiredCheck = false;
+    if (RoleName === "") {
+      toast.error("Please Enter Role Name");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
+    let tempCustomers = [];
+    AssignCustomer &&
+      AssignCustomer?.map((data) => tempCustomers.push(data.id));
+    let tempContract = [];
+    Contract &&
+      Contract?.map((data) => tempContract.push(data.id));
+    const createData = {
+      name: RoleName,
+      role_permissions: RolePermissions,
+      customer: tempCustomers,
+      contract: tempContract
+    };
+    dispatch(updateSingleRole(RoleId, createData));
+  }
+
+  useEffect(() => {
+    if(successUpdateRole == 200)
+    {
+      dispatch(getAllRoles());
+      roleHandleClose();
+      dispatch(setInitialVal());
+      toast.success("Role Updated Successfully.");
+    }
+  },[successUpdateRole]);
 
   return (
     <div className="dashboard-view">
@@ -118,7 +243,7 @@ const Roles = (props) => {
           <Form>
             <Form.Group className="mb-3" controlId="">
               <Form.Label>Role Name <span class="require-star">*</span></Form.Label>
-              <Form.Control type="text" placeholder="Role Name" />
+              <Form.Control type="text" placeholder="Role Name" value={RoleName} onChange={(e) => setRoleName(e.target.value)} />
             </Form.Group>
             <div className="role_modal_detail mb-3">
               <h6 className="model-title">Role Permissions</h6>
@@ -131,116 +256,51 @@ const Roles = (props) => {
                         <Form.Check
                           type="checkbox"
                           label="Select All"
+                          onChange={(e) => handleSelectAll(e.target.checked)}
                         />
                       </td>
                       <td></td>
                       <td></td>
                     </tr>
-                    <tr>
-                      <td>User Management</td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Read"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Write"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Create"
-                        />
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Content Management</td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Read"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Write"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Create"
-                        />
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Clients Management</td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Read"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Write"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Create"
-                        />
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Database Management</td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Read"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Write"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Create"
-                        />
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Assets Management</td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Read"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Write"
-                        />
-                      </td>
-                      <td>
-                        <Form.Check
-                          type="checkbox"
-                          label="Create"
-                        />
-                      </td>
-                    </tr>
+                    {Object.entries(AllRolesData).map(([key, val]) => {
+                      return (
+                        <tr>
+                          <td>{val} Management</td>
+                          <td>
+                            <Form.Check
+                              type="checkbox"
+                              label="Read"
+                              checked={RolePermissions?.[key]?.view}
+                              onChange={(e) => handleRolePermissionUpdate(key, 'view', e.target.checked)}
+                            />
+                          </td>
+                          <td>
+                            <Form.Check
+                              type="checkbox"
+                              label="Write"
+                              checked={RolePermissions?.[key]?.edit}
+                              onChange={(e) => handleRolePermissionUpdate(key, 'edit', e.target.checked)}
+                            />
+                          </td>
+                          <td>
+                            <Form.Check
+                              type="checkbox"
+                              label="Create"
+                              checked={RolePermissions?.[key]?.add}
+                              onChange={(e) => handleRolePermissionUpdate(key, 'add', e.target.checked)}
+                            />
+                          </td>
+                          <td>
+                            <Form.Check
+                              type="checkbox"
+                              label="Delete"
+                              checked={RolePermissions?.[key]?.delete}
+                              onChange={(e) => handleRolePermissionUpdate(key, 'delete', e.target.checked)}
+                            />
+                          </td>
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 </Table>
               </div>
@@ -257,7 +317,13 @@ const Roles = (props) => {
             </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicEmail">
               <Form.Label>Assign to Contract</Form.Label>
-              <Multiselect />
+              <Multiselect
+                options={ContractOptions}
+                displayValue="name"
+                selectedValues={Contract}
+                onSelect={(data) => setContract(data)}
+                onRemove={(data) => setContract(data)}
+              />
             </Form.Group>
           </Form>
         </Modal.Body>
@@ -273,12 +339,14 @@ const Roles = (props) => {
               name="save"
               className="btn-fill"
               variant=""
+              onClick={handleUpdateSingleRole}
             >
               Save
             </Button>
           </div>
         </Modal.Footer>
       </Modal>
+      <ToastContainer />
     </div>
   );
 };

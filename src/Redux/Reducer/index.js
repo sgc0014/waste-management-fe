@@ -6,6 +6,7 @@ import userReducer from "./userReducer.js";
 import cityReducer from "./cityReducer.js";
 import objectReducer from "./objectReducer.js";
 import driverReducer from "./driverReducer"
+import contractReducer from "./contractReducer"
 
 export default combineReducers({
   locationReducer,
@@ -14,5 +15,6 @@ export default combineReducers({
   userReducer,
   cityReducer,
   objectReducer,
-  driverReducer
+  driverReducer,
+  contractReducer
 });
