@@ -18,7 +18,9 @@ import {
   GET_SINGLE_CUSTOMER_TYPE,
   GET_UPDATED_SINGLE_CUSTOMER_TYPE,
   GET_POWERBI_DATA,
-  GET_ALL_ROLES
+  GET_ALL_ROLES,
+  GET_SUCCESS_ADD_CUSTOMER_USER,
+  GET_SUCCESS_INVITED_CUSTOMER_USER
 } from "./types.js";
 
 // Get all customers
@@ -248,6 +250,26 @@ export const getAllRolesResponse = (allCustomers) => {
   return { type: GET_ALL_ROLES, payload: allCustomers };
 };
 
+// Add customer user
+export const AddCustomerUser = (data) => (dispatch) =>
+  axios
+    .post("/contract/addCustomerUser/", data)
+    .then((response) => dispatch(getAddCustomerAddedResponse(response.status)));
+
+export const getAddCustomerAddedResponse = (allCustomerUser) => {
+  return { type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: allCustomerUser };
+};
+
+// Invite customer user
+export const InviteCustomerUser = (data) => (dispatch) =>
+  axios
+    .post("/contract/addUserInvitation/", data)
+    .then((response) => dispatch(getInvitedCustomerResponse(response.status)));
+
+export const getInvitedCustomerResponse = (allCustomerUser) => {
+  return { type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: allCustomerUser };
+};
+
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_DELETE_CUSTOMER_RESPONSE, payload: {} }),
@@ -259,5 +281,7 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_DELETE_CUSTOMER_TYPE_RESPONSE, payload: {} }),
     dispatch({ type: GET_UPDATED_SINGLE_CUSTOMER_TYPE, payload: {} }),
     dispatch({ type: LOGIN_FAIL, payload: {} }),
+    dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} }),
+    dispatch({ type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: {} }),
   ]);
 };
