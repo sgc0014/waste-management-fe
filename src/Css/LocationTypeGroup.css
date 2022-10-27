@@ -34,11 +34,13 @@
 
 .grouped-locations-box {
   width: 100%;
-  height: 128px;
+  min-height: 128px;
+  height: 100%;
   background: #F5F8FA;
   border-radius: 6.175px;
   overflow-y: scroll;
   overflow-x: hidden;
+  padding: 25px;
 }
 .assigne-text p{
   color: #3292EB;
@@ -94,6 +96,11 @@ a.location-list-close-icon img {
   line-height: 21px;
   color: #3292eb;
   margin: 0;
+  margin-left: 15px;
+}
+.grouped-locations-list p{
+  color: #7E8299;
+  margin-bottom: 0;
 }
 
 .grouped-address-cite p {
@@ -129,6 +136,7 @@ a.location-list-close-icon img {
   padding: 10px;
   align-items: center;
   border-bottom: 1px solid #eff2f5;
+  padding-bottom: 20px;
 }
 
 .location-group-view-model .grouped-locations-box {

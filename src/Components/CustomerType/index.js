@@ -11,6 +11,7 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
+import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getAllCustomerTypes,
@@ -75,7 +76,9 @@ const CustomerType = (props) => {
           ? SingleCustomerType.description
           : ""
       );
-      setTypeCreatedBy(SingleCustomerType.created_by.email);
+      setTypeCreatedBy(SingleCustomerType.created_by.username + ' ' + moment(SingleCustomerType.createdAt).format(
+        "DD-MM-YYYY"
+      ));
     }
   }, [SingleCustomerType]);
 
@@ -117,8 +120,8 @@ const CustomerType = (props) => {
             {props.ActionType == "edit"
               ? "Edit"
               : props.ActionType == "add"
-              ? "Add New"
-              : "View"}{" "}
+                ? "Add New"
+                : "View"}{" "}
             Customer Type
           </Modal.Title>
         </Modal.Header>
@@ -143,7 +146,7 @@ const CustomerType = (props) => {
 
               <Col lg={12}>
                 <Form.Label>Description</Form.Label>
-                <FloatingLabel controlId="floatingTextarea2">
+                <FloatingLabel controlId="floatingTextarea2" className="mb-3">
                   <Form.Control
                     as="textarea"
                     placeholder="Short Description Here (50 words)"
@@ -154,7 +157,7 @@ const CustomerType = (props) => {
                   />
                 </FloatingLabel>
               </Col>
-              {props.ActionType == "view" ? (
+              {props.ActionType == "view" || props.ActionType == "edit" ? (
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>Created by</Form.Label>
@@ -162,7 +165,7 @@ const CustomerType = (props) => {
                       className="custom-input"
                       type="name"
                       placeholder="Admin 23-08-2022"
-                      readOnly={props.ActionType == "view"}
+                      readOnly
                       value={TypeCreatedBy}
                     />
                   </Form.Group>
@@ -182,13 +185,13 @@ const CustomerType = (props) => {
           <div className="model-footer-right">
             {props.ActionType == "view" || props.ActionType == "edit" ? (
               CheckIsItAccessible("delete", "customer_type") && (
-              <Button
-                className="btn-outline"
-                variant=""
-                onClick={() => props.handleDeleteCustomerType(ActionId)}
-              >
-                Delete
-              </Button>)
+                <Button
+                  className="btn-outline"
+                  variant=""
+                  onClick={() => props.handleDeleteCustomerType(ActionId)}
+                >
+                  Delete
+                </Button>)
             ) : (
               ""
             )}

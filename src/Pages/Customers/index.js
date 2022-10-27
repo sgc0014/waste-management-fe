@@ -85,6 +85,8 @@ function Customers(props) {
   const [showCustomerType, setshowCustomerType] = useState(false);
   const [CustomerTypeFrom, setCustomerTypeFrom] = useState("");
   const [CitiesOptions, setCitiesOptions] = useState([]);
+  const [TypeCreatedBy, setTypeCreatedBy] = useState("");
+  const [AddButtonType, setAddButtonType] = useState("");
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
@@ -162,8 +164,13 @@ function Customers(props) {
       setCustMobile(SingleCustomer.mobile);
       setCustEmail(SingleCustomer.email);
       setCustUserName(SingleCustomer.name);
+      var createdByVal = SingleCustomer?.created_by?.username + ' ' + moment(SingleCustomer.createdAt).format(
+        "DD-MM-YYYY"
+      );
+      setTypeCreatedBy(createdByVal);
     }
   }, [SingleCustomer]);
+
 
   const editCustomerOpenClose = () => {
     setModalIsOpen(false);
@@ -179,6 +186,7 @@ function Customers(props) {
     const lastPageIndex = firstPageIndex + PageSize;
     return allCustomer?.results?.slice(firstPageIndex, lastPageIndex);
   }, [currentPage, allCustomer?.results]);
+
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -442,8 +450,8 @@ function Customers(props) {
                     {ActionType == "add"
                       ? "Add New"
                       : ActionType == "edit"
-                      ? "Edit"
-                      : "View"}{" "}
+                        ? "Edit"
+                        : "View"}{" "}
                     Customer
                   </Modal.Title>
                 </Modal.Header>
@@ -623,6 +631,19 @@ function Customers(props) {
                           />
                         </Form.Group>
                       </Col>
+                      {ActionType == "view" || ActionType == "edit" ?
+                        <Col lg={6}>
+                          <Form.Group className="mb-3" controlId="">
+                            <Form.Label>Created by</Form.Label>
+                            <Form.Control
+                              className="custom-input"
+                              type="name"
+                              placeholder="Admin 23-08-2022"
+                              readOnly
+                              value={TypeCreatedBy}
+                            />
+                          </Form.Group>
+                        </Col> : ''}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -676,13 +697,13 @@ function Customers(props) {
                       </Button>
                     ) : (
                       CheckIsItAccessible("edit", "customer") && (
-                      <Button
-                        className="btn-fill"
-                        variant=""
-                        onClick={() => editCustomerOpen("edit", EditId)}
-                      >
-                        Edit
-                      </Button>)
+                        <Button
+                          className="btn-fill"
+                          variant=""
+                          onClick={() => editCustomerOpen("edit", EditId)}
+                        >
+                          Edit
+                        </Button>)
                     )}
                   </div>
                 </Modal.Footer>
@@ -769,35 +790,35 @@ function Customers(props) {
                           <span>{CheckboxListCount}</span> Selected
                         </a>
                         {CheckIsItAccessible("delete", "customer") && (
-                        <Button
-                          className="btn-delete"
-                          variant=""
-                          onClick={() => setShowMultipleDeleteModal(true)}
-                        >
-                          Delete Selected
-                        </Button>)}
+                          <Button
+                            className="btn-delete"
+                            variant=""
+                            onClick={() => setShowMultipleDeleteModal(true)}
+                          >
+                            Delete Selected
+                          </Button>)}
                       </div>
                     ) : (
                       <>
-                      {CheckIsItAccessible("add", "customer_type") && (
-                        <Button
-                          variant=""
-                          className="btn btn-opacity"
-                          onClick={() => {
-                            setCustomerTypeFrom("");
-                            setshowCustomerType(true);
-                          }}
-                        >
-                          <img src={addIconColor} alt="" /> Add Customer Type
-                        </Button>)}
+                        {CheckIsItAccessible("add", "customer_type") && (
+                          <Button
+                            variant=""
+                            className="btn btn-opacity"
+                            onClick={() => {
+                              setCustomerTypeFrom("");
+                              setshowCustomerType(true);
+                            }}
+                          >
+                            <img src={addIconColor} alt="" /> Add Customer Type
+                          </Button>)}
                         {CheckIsItAccessible("add", "customer") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={handleAddCustomer}
-                        >
-                          <img src={addIconColor} alt="" /> Add Customer
-                        </Button>)}
+                          <Button
+                            variant=""
+                            className="btn btn-fill"
+                            onClick={handleAddCustomer}
+                          >
+                            <img src={addIconColor} alt="" /> Add Customer
+                          </Button>)}
                       </>
                     )}
                   </div>
@@ -902,33 +923,33 @@ function Customers(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                  {CheckIsItAccessible("view", "customer") && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() =>
-                                        editCustomerOpen("view", data.id)
-                                      }
-                                    >
-                                      View
-                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("view", "customer") && (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          editCustomerOpen("view", data.id)
+                                        }
+                                      >
+                                        View
+                                      </Dropdown.Item>)}
                                     {CheckIsItAccessible("edit", "customer") && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() =>
-                                        editCustomerOpen("edit", data.id)
-                                      }
-                                    >
-                                      Edit
-                                    </Dropdown.Item>)}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          editCustomerOpen("edit", data.id)
+                                        }
+                                      >
+                                        Edit
+                                      </Dropdown.Item>)}
                                     {CheckIsItAccessible("delete", "customer") && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() =>
-                                        handleDeleteCustomer(data.id)
-                                      }
-                                    >
-                                      Delete
-                                    </Dropdown.Item>)}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleDeleteCustomer(data.id)
+                                        }
+                                      >
+                                        Delete
+                                      </Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

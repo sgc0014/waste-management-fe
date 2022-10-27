@@ -16,7 +16,9 @@ import {
   GET_SINGLE_CUSTOMER_TYPE,
   GET_UPDATED_SINGLE_CUSTOMER_TYPE,
   GET_POWERBI_DATA,
-  GET_ALL_ROLES
+  GET_ALL_ROLES,
+  GET_SUCCESS_ADD_CUSTOMER_USER,
+  GET_SUCCESS_INVITED_CUSTOMER_USER
 } from "../Action/types.js";
 
 const initialState = {
@@ -38,6 +40,8 @@ const initialState = {
   successUpdatedCustomerType: {},
   PowerBIToken: {},
   allRoles: {},
+  successAddCustomerUser: {},
+  successInviteCustomerUser: {},
 };
 
 const userReducer = (state = initialState, action) => {
@@ -147,11 +151,23 @@ const userReducer = (state = initialState, action) => {
       };
       break;
     case GET_ALL_ROLES:
-    return {
-      ...state,
-      allRoles: action.payload,
-    };
-    break;
+      return {
+        ...state,
+        allRoles: action.payload,
+      };
+      break;
+    case GET_SUCCESS_ADD_CUSTOMER_USER:
+      return {
+        ...state,
+        successAddCustomerUser: action.payload,
+      };
+      break;
+    case GET_SUCCESS_INVITED_CUSTOMER_USER:
+      return {
+        ...state,
+        successInviteCustomerUser: action.payload,
+      };
+      break;
     default:
       return state;
   }

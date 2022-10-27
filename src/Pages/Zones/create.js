@@ -31,6 +31,7 @@ import locationicon from "../../assets/images/locationicon.svg";
 import zoneMap from "../../assets/images/zone-demo-map.png";
 import closeIcon from "../../assets/images/close.svg";
 import addLocation from "../../assets/images/add_location.svg";
+import directionscar from"../../assets/images/directions_car.svg";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
@@ -766,6 +767,7 @@ const AddZone = (props) => {
                               {SelectedVehicles?.length > 0 &&
                               SelectedVehicles.map((locadata) => (
                                 <div className="grouped-locations-list">
+                                  <img src={directionscar} alt=""/>
                                   <h3>{locadata.name}</h3>
                                   {/* <Tooltip title={locadata.address}>
                                     <div className="grouped-address-cite">
@@ -774,6 +776,7 @@ const AddZone = (props) => {
                                       </span>
                                     </div>
                                   </Tooltip> */}
+                                  <div className="ms-auto">
                                   <a
                                     href="#"
                                     className="location-list-close-icon"
@@ -784,6 +787,7 @@ const AddZone = (props) => {
                                     <img src={closeIcon} alt="remove" />
                                   </a>
                                 </div>
+                              </div>
                               ))}
                               </div>
                               <a href="#" className="clear-list" onClick={() => setSelectedVehicles([])}>
@@ -1084,6 +1088,7 @@ const AddZone = (props) => {
                       <div className="vehicles-added-zone">{EditSelectedVehicle?.length > 0 &&
                               EditSelectedVehicle.map((locadata) => (
                                 <div className="grouped-locations-list">
+                                  <img src={directionscar} alt=""/>
                                   <h3>{locadata.name}</h3>
                                   {/* <Tooltip title={locadata.address}>
                                     <div className="grouped-address-cite">
@@ -1092,6 +1097,7 @@ const AddZone = (props) => {
                                       </span>
                                     </div>
                                   </Tooltip> */}
+                                  <div className="ms-auto">
                                   <a
                                     href="#"
                                     className="location-list-close-icon"
@@ -1099,9 +1105,11 @@ const AddZone = (props) => {
                                       handleRemoveEditGroupedVehicles(locadata.id)
                                     }
                                   >
+                                    
                                     <img src={closeIcon} alt="remove" />
                                   </a>
                                 </div>
+                              </div>
                               ))}
                               </div>
                               <a href="#" className="clear-list" onClick={() => setEditSelectedVehicle([])}>

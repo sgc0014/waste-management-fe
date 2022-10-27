@@ -67,7 +67,7 @@ export const getSingleVehicleGroupsResponse = (singleVehicleGroup) => {
 };
 
 // Update single vehicle group
-export const updateSingleVehicleGroup = (data,id) => (dispatch) =>
+export const updateSingleVehicleGroup = (data, id) => (dispatch) =>
   axios
     .put(`/fleet/accessSingleVehicleGroup/${id}`, data)
     .then((response) => dispatch(getSingleUpdatedVehicleResponse(response.status)));
@@ -141,7 +141,7 @@ export const getAddVehicleErrorResponse = (AddedVehicle) => {
     type: GET_SUCCESS_ADDED_VEHICLE,
     payload: { status: AddedVehicle.status, data: AddedVehicle.data?.detail },
   };
-};    
+};
 
 export const getAddVehicleResponse = (AddedVehicle) => {
   return {

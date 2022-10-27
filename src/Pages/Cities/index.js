@@ -406,14 +406,20 @@ function Cities(props) {
                         <img src={mapImage} className="img-fluid" alt="" />
                       </div>
                       <div className="city-details-text">
-                        <div className="city-location">
+                        <div className="city-location align-items-center">
                           <div className="city-location-left">
                             <h3>London</h3>
                             {/* <p>
                               <img src={locationIcon} alt="" /> London, UK
                             </p> */}
                           </div>
-                          <div className="city-location-right">
+                          <div className="city-location-right mb-2">
+                          <Button
+                              className="city-location-btn-delete me-3"
+                              variant=""
+                            >
+                              View
+                            </Button>
                             <Button
                               className="city-location-btn-delete"
                               variant=""
