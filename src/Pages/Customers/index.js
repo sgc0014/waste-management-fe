@@ -85,6 +85,8 @@ function Customers(props) {
   const [showCustomerType, setshowCustomerType] = useState(false);
   const [CustomerTypeFrom, setCustomerTypeFrom] = useState("");
   const [CitiesOptions, setCitiesOptions] = useState([]);
+  const [TypeCreatedBy, setTypeCreatedBy] = useState("");
+  const [AddButtonType, setAddButtonType] = useState("");
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
@@ -164,6 +166,7 @@ function Customers(props) {
       setCustUserName(SingleCustomer.name);
     }
   }, [SingleCustomer]);
+  
 
   const editCustomerOpenClose = () => {
     setModalIsOpen(false);
@@ -180,6 +183,7 @@ function Customers(props) {
     return allCustomer?.results?.slice(firstPageIndex, lastPageIndex);
   }, [currentPage, allCustomer?.results]);
 
+  
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
@@ -623,6 +627,18 @@ function Customers(props) {
                           />
                         </Form.Group>
                       </Col>
+                      <Col lg={6}>
+                  <Form.Group className="mb-3" controlId="">
+                    <Form.Label>Created by</Form.Label>
+                    <Form.Control
+                      className="custom-input"
+                      type="name"
+                      placeholder="Admin 23-08-2022"
+                      readOnly={props.ActionType == "view"}
+                      value={TypeCreatedBy}
+                    />
+                  </Form.Group>
+                </Col>
                     </Row>
                   </Form>
                 </Modal.Body>

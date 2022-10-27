@@ -706,6 +706,7 @@ function Drivers(props) {
                                   </div>
                                 </Form.Group>
                               </Col>
+                              
                             </Row>
                           </Row>
                         </Form>
@@ -865,7 +866,7 @@ function Drivers(props) {
         >
           <Modal.Header closeButton>
             <Modal.Title>
-              {viewAction && !editAction ? "Driver Details" : "Edit Details"}
+              {viewAction && !editAction ? "View  Driver" : "Edit Details"}
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
@@ -994,12 +995,13 @@ function Drivers(props) {
                   )}
                   <Col lg={viewAction && !editAction ? 12 : 6}>
                     <Form.Group className="mb-3 zone-type-created" controlId="">
-                      <Form.Label>Grouped Vehicles</Form.Label>
+                      <Form.Label>Assigned Vehicles</Form.Label>
                       <div className="grouped-locations-box">
                         {DriverVehicle.length > 0 &&
                           DriverVehicle.map((drive) => (
                             <div className="grouped-locations-list">
-                              <h3>{drive.name}</h3>
+                              <h3>Vehicle 1</h3>
+                              <p>Vehicle Type</p>
                               <a
                                 href="#"
                                 className="location-list-close-icon"
@@ -1009,13 +1011,45 @@ function Drivers(props) {
                               >
                                 <img src={closeIcon} alt="" />
                               </a>
-                            </div>
+                            </div>                                                      
+                          ))}
+                          {DriverVehicle.length > 0 &&
+                          DriverVehicle.map((drive) => (
+                            <div className="grouped-locations-list">
+                              <h3>Vehicle 2</h3>
+                              <p>Vehicle Type</p>
+                              <a
+                                href="#"
+                                className="location-list-close-icon"
+                                onClick={() =>
+                                  handleRemoveGroupedLocation(drive.id)
+                                }
+                              >
+                                <img src={closeIcon} alt="" />
+                              </a>
+                            </div>                                                      
+                          ))}
+                          {DriverVehicle.length > 0 &&
+                          DriverVehicle.map((drive) => (
+                            <div className="grouped-locations-list">
+                              <h3>Vehicle 3</h3>
+                              <p>Vehicle Type</p>
+                              <a
+                                href="#"
+                                className="location-list-close-icon"
+                                onClick={() =>
+                                  handleRemoveGroupedLocation(drive.id)
+                                }
+                              >
+                                <img src={closeIcon} alt="" />
+                              </a>
+                            </div>                                                      
                           ))}
                       </div>
                     </Form.Group>
                   </Col>
                 </Row>
-                {viewAction && CheckIsItAccessible("assignCustomer", "zone_group") && (
+                {/* {viewAction && CheckIsItAccessible("assignCustomer", "zone_group") && (
                 <Col lg={6}>
                   <Form.Label>Assign Customer(s)</Form.Label>
                   <Multiselect
@@ -1027,8 +1061,8 @@ function Drivers(props) {
                     disable={viewAction}
                   />
                 </Col>
-                )}
-                {viewAction && !editAction ? (
+                )} */}
+                {/* {viewAction && !editAction ? (
                   <Col lg={6}>
                     <Form.Group className="mt-3" controlId="">
                       <Form.Label>Created by</Form.Label>
@@ -1036,14 +1070,24 @@ function Drivers(props) {
                         type="name"
                         placeholder=""
                         value={singleDriver?.created_by?.username}
-                        defaultValue={singleDriver?.created_by?.username}
-                        readOnly={true}
+                        defaultValue={singleDriver?.created_by?.username}              
                       />
                     </Form.Group>
                   </Col>
                 ) : (
                   ""
-                )}
+                )} */}
+                      <Col lg={6}>
+                  <Form.Group className="mb-3" controlId="">
+                    <Form.Label>Created by</Form.Label>
+                    <Form.Control
+                      className="custom-input"
+                      type="name"
+                      placeholder="Admin 23-08-2022"
+                      readOnly={props.ActionType == "view"}
+                    />
+                  </Form.Group>
+                  </Col>
               </Row>
             </Form>
           </Modal.Body>

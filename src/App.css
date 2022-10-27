@@ -130,6 +130,7 @@ select.form-select:focus {
 .search-wrapper {
   border: none;
   padding: 0;
+  border: 0px !important;
 }
 
 /* sidebar-1 */

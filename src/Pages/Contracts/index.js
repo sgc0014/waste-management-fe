@@ -128,10 +128,10 @@ function Contracts(props) {
                               <Row>
                                 <Col lg={12}>
                                   <Form.Group
-                                    className="mb-4 align-items-center"
+                                    className="mb-3 align-items-center"
                                     controlId="">
-                                    <Form.Label column sm="4">
-                                      Contract Name
+                                    <Form.Label column sm="5">
+                                      Add Customer Type
                                       <span className="require-star">*</span>
                                     </Form.Label>
                                     <Form.Control
@@ -140,6 +140,20 @@ function Contracts(props) {
                                     {/* <span className="error-msg">
                                     This field is require
                                   </span> */}
+                                  </Form.Group>
+                                </Col>
+                                <Col lg={12}>
+                                  <Form.Group className="mb-3">
+                                  <Form.Label column sm="5" >
+                                  Contract Type
+                                      <span className="require-star">*</span>
+                                    </Form.Label>
+                                    <Form.Select aria-label="Default select example">
+                                      <option>Service Provider</option>
+                                      <option value="1">One</option>
+                                      <option value="2">Two</option>
+                                      <option value="3">Three</option>
+                                    </Form.Select>
                                   </Form.Group>
                                 </Col>
                                 <Col lg={6}>

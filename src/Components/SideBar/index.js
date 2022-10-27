@@ -155,6 +155,7 @@ const SideBar = () => {
                         </Nav>
                       </Navbar>
                     </div>
+                    
 
                     {path !== "/contracts" &&
                     path !== "/" &&

@@ -143,7 +143,7 @@ const CustomerType = (props) => {
 
               <Col lg={12}>
                 <Form.Label>Description</Form.Label>
-                <FloatingLabel controlId="floatingTextarea2">
+                <FloatingLabel controlId="floatingTextarea2" className="mb-3">
                   <Form.Control
                     as="textarea"
                     placeholder="Short Description Here (50 words)"
@@ -153,6 +153,18 @@ const CustomerType = (props) => {
                     readOnly={props.ActionType == "view"}
                   />
                 </FloatingLabel>
+              </Col>
+              <Col lg={6}>
+              <Form.Group className="mb-3" controlId="">
+                    <Form.Label>Created by</Form.Label>
+                    <Form.Control
+                      className="custom-input"
+                      type="name"
+                      placeholder="Admin 23-08-2022"
+                      readOnly={props.ActionType == "view"}
+                      value={TypeCreatedBy}
+                    />
+                  </Form.Group>
               </Col>
               {props.ActionType == "view" ? (
                 <Col lg={6}>
