@@ -11,7 +11,7 @@ pipeline {
         stage('BuildingImage') {
       steps{
         script {
-          dockerImage = docker.build registry + ":wmf-DE-$BUILD_NUMBER"
+          dockerImage = docker.build registry + ":wmf-DE-$BUILD_NUMBER-prod"
         
         
             }
@@ -45,9 +45,9 @@ pipeline {
             }catch (Exception e) {
                 echo "container is not working"
             }
-                    sh "ssh -o StrictHostKeyChecking=no ubuntu@129.213.109.119 sudo docker pull ${registry}:wmf-DE-${BUILD_NUMBER}"
-                    sh "ssh -o StrictHostKeyChecking=no ubuntu@129.213.109.119 sudo docker run --name waste_mgmt_fe_container -p 3000:3000 -d ${registry}:wmf-DE-${BUILD_NUMBER}"
-                    sh "echo D-$BUILD_NUMBER > build.txt"
+                    sh "ssh -o StrictHostKeyChecking=no ubuntu@129.213.109.119 sudo docker pull ${registry}:wmf-DE-${BUILD_NUMBER}-prod"
+                    sh "ssh -o StrictHostKeyChecking=no ubuntu@129.213.109.119 sudo docker run --name waste_mgmt_fe_container -p 3000:3000 -d ${registry}:wmf-DE-${BUILD_NUMBER}-prod"
+                    sh "echo D-$BUILD_NUMBER-prod > build.txt"
                     
         }
             }
