@@ -63,7 +63,7 @@ span.tableBadge-vehicles.badge {
     height: inherit;
 }
 .new-wastemgmt-model .modal-dialog{
-    min-width: 750px !important;
+    max-width: 750px !important;
 }
 
 .inherit-schedule label {

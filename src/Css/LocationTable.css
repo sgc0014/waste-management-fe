@@ -184,7 +184,7 @@ ul.pagination li a {
 }
 
 .new-wastemgmt-model .modal-dialog {
-    min-width: 608px !important;
+    max-width: 608px !important;
 }
 
 .new-wastemgmt-model .btn-fill {
