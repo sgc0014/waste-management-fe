@@ -858,33 +858,9 @@ function ZoneGroup(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible("view", "zone_group") && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleZoneGroupEdit("view", data.id);
-                                        }}
-                                      >
-                                        View
-                                      </Dropdown.Item>)}
-                                    {CheckIsItAccessible("edit", "zone_group") && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleZoneGroupEdit("edit", data.id);
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>)}
-                                    {CheckIsItAccessible("delete", "zone_group") && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupDelete(data.id);
-                                        }}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>)}
+                                    {CheckIsItAccessible("view", "zone_group") && (<Dropdown.Item href="#" onClick={() => { handleZoneGroupEdit("view", data.id); }}>View</Dropdown.Item>)}
+                                    {CheckIsItAccessible("edit", "zone_group") && (<Dropdown.Item href="#" onClick={() => { handleZoneGroupEdit("edit", data.id) }}>Edit</Dropdown.Item>)}
+                                    {CheckIsItAccessible("delete", "zone_group") && (<Dropdown.Item href="#" onClick={() => { handleLocationTypeGroupDelete(data.id) }}>Delete</Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

@@ -24,6 +24,7 @@ import closeIcon from "../../assets/images/close.svg";
 import CustomPagination from "../../CustomPagination";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import moment from "moment";
 import "../../Css/Drivers.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -77,6 +78,7 @@ function Drivers(props) {
   const [Vehicles, setVehicles] = useState([]);
   const [EditDriverCustomer, setEditDriverCustomer] = useState([]);
   const [DriverCustomer, setDriverCustomer] = useState([]);
+  const [CreatedByVal, setCreatedByVal] = useState("");
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const {
     allDrivers,
@@ -215,6 +217,10 @@ function Drivers(props) {
       DriverData.email = singleDriver.email;
       DriverData.phone = singleDriver.phone;
       DriverData.work_status = singleDriver.work_status;
+      var createdByVal = singleDriver?.created_by?.username + ' ' + moment(singleDriver?.createdAt).format(
+        "DD-MM-YYYY"
+      );
+      setCreatedByVal(createdByVal);
       let temp = [];
       singleDriver?.vehicle &&
         singleDriver?.vehicle.map((vehicledata) => {
@@ -1007,7 +1013,8 @@ function Drivers(props) {
                       className="custom-input"
                       type="name"
                       placeholder="Admin 23-08-2022"
-                      readOnly={props.ActionType == "view"}
+                      readOnly
+                      value={CreatedByVal}
                     />
                   </Form.Group>
                 </Col>
@@ -1031,46 +1038,10 @@ function Drivers(props) {
             </div>
             <div className="model-footer-right">
               {CheckIsItAccessible("delete", "driver") && (
-                <Button
-                  className="btn-outline"
-                  variant=""
-                  onClick={() => {
-                    setDeleteDriverModalShow(true);
-                    // setViewDriverModalShow(false);
-                  }}
-                >
-                  {" "}
-                  Delete{" "}
-                </Button>)}
-              {viewAction && !editAction && CheckIsItAccessible("edit", "driver") ? (
-                <Button
-                  className="btn-fill"
-                  variant=""
-                  onClick={() => {
-                    setviewAction(false);
-                    EditViewGroup("edit", DriverID);
-                  }}
-                >
-                  {" "}
-                  Edit{" "}
-                </Button>
-              ) : (
-                ""
-              )}
-              {!viewAction && editAction ? (
-                <Button
-                  className="btn-fill"
-                  variant=""
-                  onClick={() => {
-                    editDriver(DriverID, DriverData);
-                  }}
-                >
-                  {" "}
-                  Save{" "}
-                </Button>
-              ) : (
-                ""
-              )}
+                <Button className="btn-outline" variant="" onClick={() => { setDeleteDriverModalShow(true) }}>Delete</Button>)}
+              {viewAction && !editAction && CheckIsItAccessible("edit", "driver") ?
+                (<Button className="btn-fill" variant="" onClick={() => { setviewAction(false); EditViewGroup("edit", DriverID); setEditDriverCustomer([]); setCustomersOptions([]); }} > Edit</Button>) : ("")}
+              {!viewAction && editAction ? (<Button className="btn-fill" variant="" onClick={() => { editDriver(DriverID, DriverData); }}>  Save</Button>) : ("")}
             </div>
           </Modal.Footer>
         </Modal>
@@ -1113,10 +1084,10 @@ function Drivers(props) {
           onHide={handleMultipleDeleteModalClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Delete Location</Modal.Title>
+            <Modal.Title>Delete Drivers</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            Are you sure you want to delete all selected Location groups?
+            Are you sure you want to delete all selected Drivers?
           </Modal.Body>
           <Modal.Footer>
             <Button

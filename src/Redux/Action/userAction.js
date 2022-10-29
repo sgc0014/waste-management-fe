@@ -22,7 +22,11 @@ import {
   GET_SUCCESS_ADD_CUSTOMER_USER,
   GET_SUCCESS_INVITED_CUSTOMER_USER,
   GET_SINGLE_ROLE,
-  SUCCESS_SINGLE_ROLE_UPDATE
+  SUCCESS_SINGLE_ROLE_UPDATE,
+  GET_SINGLE_USER,
+  GET_SUCCESS_UPDATE_SINGLE_USER,
+  GET_SUCCESS_DELETE_SINGLE_USER,
+  GET_SUCCESS_DELETE_SELECTED_USER
 } from "./types.js";
 
 // Get all customers
@@ -63,6 +67,58 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
   return {
     type: GET_SUCCESS_ADDED_CUSTOMER,
     payload: { status: AddedCustomer.status, data: AddedCustomer.data?.detail },
+  };
+};
+
+// Get single user
+export const getSingleUser = (id) => (dispatch) =>
+  axios
+    .get(`/contract/operateSingleCustomerUser/${id}`)
+    .then((response) => dispatch(getSingleUserResponse(response.data)));
+
+export const getSingleUserResponse = (AddedCustomer) => {
+  return {
+    type: GET_SINGLE_USER,
+    payload: AddedCustomer,
+  };
+};
+
+// Update single user
+export const updateSingleUser = (id, data) => (dispatch) =>
+  axios
+    .put(`/contract/operateSingleCustomerUser/${id}/`, data)
+    .then((response) => dispatch(getSingleUserUpdateResponse(response.status)));
+
+export const getSingleUserUpdateResponse = (AddedCustomer) => {
+  return {
+    type: GET_SUCCESS_UPDATE_SINGLE_USER,
+    payload: AddedCustomer,
+  };
+};
+
+// Delete single user
+export const deleteSingleUser = (id) => (dispatch) =>
+  axios
+    .delete(`/contract/operateSingleCustomerUser/${id}/`)
+    .then((response) => dispatch(getSingleUserDeleteResponse(response.status)));
+
+export const getSingleUserDeleteResponse = (AddedCustomer) => {
+  return {
+    type: GET_SUCCESS_DELETE_SINGLE_USER,
+    payload: AddedCustomer,
+  };
+};
+
+// Delete selected user
+export const deleteSelectedUsers = (ids) => (dispatch) =>
+  axios
+    .delete(`/contract/deleteSelectedCustomerUser/${ids}/`)
+    .then((response) => dispatch(getSelectedUserDeleteResponse(response.status)));
+
+export const getSelectedUserDeleteResponse = (AddedCustomer) => {
+  return {
+    type: GET_SUCCESS_DELETE_SELECTED_USER,
+    payload: AddedCustomer,
   };
 };
 
@@ -305,6 +361,9 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: LOGIN_FAIL, payload: {} }),
     dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: {} }),
-    dispatch({ type: SUCCESS_SINGLE_ROLE_UPDATE, payload: {} })
+    dispatch({ type: SUCCESS_SINGLE_ROLE_UPDATE, payload: {} }),
+    dispatch({ type: GET_SUCCESS_UPDATE_SINGLE_USER, payload: {} }),
+    dispatch({ type: GET_SUCCESS_DELETE_SINGLE_USER, payload: {} }),
+    dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} })
   ]);
 };

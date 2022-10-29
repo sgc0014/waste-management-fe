@@ -14,9 +14,20 @@ const Header = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
-  let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
-  let placesType =
-    searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
+  let windowsFullPath = window.location.pathname;
+  String.prototype.count = function (s1) {
+    return (this.length - this.replace(new RegExp(s1, "g"), '').length) / s1.length;
+  }
+  const countSlashes = windowsFullPath.count('/');
+  if (countSlashes > 1) {
+    const delimiter = '/';
+    windowsFullPath = windowsFullPath.trim();
+    const sepratedStr = windowsFullPath.split(delimiter);
+    windowsFullPath = '/' + sepratedStr[1];
+  }
+
+  let searchPath = windowsFullPath.replace(/[\/\\]/g, "");
+  let placesType = searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
   let FirstheaderButton = {};
   let SecondheaderButton = {};
   if (window.location.pathname === "/zones") {
@@ -123,9 +134,9 @@ const Header = () => {
             </div>
           </div>
           {window.location.pathname != "/dashboard" &&
-          window.location.pathname != "/users" &&
-          window.location.pathname != "/roles" &&
-          FirstheaderButton?.title ? (
+            window.location.pathname != "/users" &&
+            window.location.pathname != "/roles" &&
+            FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">

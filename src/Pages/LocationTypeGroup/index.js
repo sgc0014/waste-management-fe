@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import axios from "axios";
 import {
   Col,
@@ -51,6 +51,8 @@ function LocationTypeGroup(props) {
     { Country: "America", id: 2 },
     { Country: "France", id: 3 },
   ];
+
+  const customerRef = React.useRef(null);
 
   const {
     suceessDeleteLocationGroup,
@@ -163,6 +165,7 @@ function LocationTypeGroup(props) {
     setLocationTypeGroupEditId(editId);
     dispatch(getSingleLocationGroup(editId));
     dispatch(getLocationDetail());
+    dispatch(getAllCustomers());
   };
 
   useEffect(() => {
@@ -180,7 +183,7 @@ function LocationTypeGroup(props) {
             }
           });
         });
-      setLocationTypeGroupLocation(temp);
+      setLocationTypeGroupLocation([...temp]);
       let tempCustomers = [];
       singleLocationGroup?.customer &&
         singleLocationGroup?.customer.map((customerdata) => {
@@ -193,12 +196,15 @@ function LocationTypeGroup(props) {
             }
           });
         });
-      setCustomers(tempCustomers);
+      setCustomers([...tempCustomers]);
+      if (tempCustomers.length == 0) {
+        customerRef?.current?.resetSelectedValues();
+      }
       setLocationTypeGroupEditNameM(singleLocationGroup.name);
       setLocationTypeGroupEditDescM(singleLocationGroup.description);
       setCreatedByEdit(singleLocationGroup?.created_by?.username);
     }
-  }, [singleLocationGroup, allLocation]);
+  }, [singleLocationGroup, allLocation, customerRef]);
 
   const editLocationTypeGroup = () => {
     let tempLocation = [];
@@ -218,7 +224,7 @@ function LocationTypeGroup(props) {
     }
     let tempCustomers = [];
     Customers &&
-    Customers?.map((data) => tempCustomers.push(data.id));
+      Customers?.map((data) => tempCustomers.push(data.id));
     const updateData = {
       name: locationTypeGroupEditNameM,
       description: locationTypeGroupEditDescM,
@@ -422,6 +428,7 @@ function LocationTypeGroup(props) {
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}
+                            ref={customerRef}
                             displayValue="name"
                             selectedValues={Customers}
                             onSelect={(data) => setCustomers(data)}
@@ -587,15 +594,15 @@ function LocationTypeGroup(props) {
                   </div>
                   <div className="model-footer-right">
                     {CheckIsItAccessible("delete", "location_group") && (
-                    <Button
-                      className="btn-outline"
-                      variant=""
-                      onClick={() =>
-                        handleLocationTypeGroupDelete(locationTypeGroupEditId)
-                      }
-                    >
-                      Delete
-                    </Button>)}
+                      <Button
+                        className="btn-outline"
+                        variant=""
+                        onClick={() =>
+                          handleLocationTypeGroupDelete(locationTypeGroupEditId)
+                        }
+                      >
+                        Delete
+                      </Button>)}
                     <Button
                       className="btn-fill"
                       variant=""
@@ -827,53 +834,9 @@ function LocationTypeGroup(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible(
-                                      "view",
-                                      "location_group"
-                                    ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupEdit(
-                                            "view",
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    )}
-                                    {CheckIsItAccessible(
-                                      "edit",
-                                      "location_group"
-                                    ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupEdit(
-                                            "edit",
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    )}
-                                    {CheckIsItAccessible(
-                                      "delete",
-                                      "location_group"
-                                    ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupDelete(
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    )}
+                                    {CheckIsItAccessible("view", "location_group") && (<Dropdown.Item href="#" onClick={() => { handleLocationTypeGroupEdit("view", data.id) }} > View</Dropdown.Item>)}
+                                    {CheckIsItAccessible("edit", "location_group") && (<Dropdown.Item href="#" onClick={() => { handleLocationTypeGroupEdit("edit", data.id); setCustomers([]); setCustomersOptions([]); }}>Edit</Dropdown.Item>)}
+                                    {CheckIsItAccessible("delete", "location_group") && (<Dropdown.Item href="#" onClick={() => { handleLocationTypeGroupDelete(data.id); }}>  Delete </Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

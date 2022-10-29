@@ -20,7 +20,11 @@ import {
   GET_SUCCESS_ADD_CUSTOMER_USER,
   GET_SUCCESS_INVITED_CUSTOMER_USER,
   GET_SINGLE_ROLE,
-  SUCCESS_SINGLE_ROLE_UPDATE
+  SUCCESS_SINGLE_ROLE_UPDATE,
+  GET_SINGLE_USER,
+  GET_SUCCESS_UPDATE_SINGLE_USER,
+  GET_SUCCESS_DELETE_SINGLE_USER,
+  GET_SUCCESS_DELETE_SELECTED_USER
 } from "../Action/types.js";
 
 const initialState = {
@@ -45,7 +49,11 @@ const initialState = {
   successAddCustomerUser: {},
   successInviteCustomerUser: {},
   singleRole: {},
-  successUpdateRole: {}
+  successUpdateRole: {},
+  singleUser: {},
+  successUpdateUser: {},
+  successDeleteUser: {},
+  successDeleteSelectedUser: {}
 };
 
 const userReducer = (state = initialState, action) => {
@@ -183,7 +191,31 @@ const userReducer = (state = initialState, action) => {
         ...state,
         successUpdateRole: action.payload,
       };
-      break;    
+      break; 
+    case GET_SINGLE_USER:
+      return {
+        ...state,
+        singleUser: action.payload,
+      };
+      break;
+    case GET_SUCCESS_UPDATE_SINGLE_USER:
+      return {
+        ...state,
+        successUpdateUser: action.payload,
+      };
+      break; 
+    case GET_SUCCESS_DELETE_SINGLE_USER:
+      return {
+        ...state,
+        successDeleteUser: action.payload,
+      };
+      break;  
+    case GET_SUCCESS_DELETE_SELECTED_USER:
+      return {
+        ...state,
+        successDeleteSelectedUser: action.payload,
+      };
+      break;            
     default:
       return state;
   }

@@ -1223,7 +1223,7 @@ function Location(props) {
                                   <Dropdown.Toggle variant="" id="dropdown-basic" >   Action </Dropdown.Toggle>
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible("view", "location") ? (<Dropdown.Item href="#" onClick={() => { handleLocationEdit(data.id, "View"); }}>  View</Dropdown.Item>) : ("")}
-                                    {CheckIsItAccessible("edit", "location") ? (<Dropdown.Item href="#" onClick={() => { handleLocationEdit(data.id, "Edit") }}>Edit </Dropdown.Item>) : ("")}
+                                    {CheckIsItAccessible("edit", "location") ? (<Dropdown.Item href="#" onClick={() => { handleLocationEdit(data.id, "Edit"); setEditCustomerGroups([]); setCustomersOptions([]); }}>Edit </Dropdown.Item>) : ("")}
                                     {CheckIsItAccessible("delete", "location") ? (<Dropdown.Item href="#" onClick={() => { setDeleteIdByModel(data.id); setshowDeleteModal(true); }}>  Delete</Dropdown.Item>) : ("")}
                                   </Dropdown.Menu>
                                 </Dropdown>
