@@ -170,6 +170,7 @@
 .profile_img_details {
     display: flex;
     align-items: center;
+    padding-top: 30px;
 }
 
 .profile_heading {
