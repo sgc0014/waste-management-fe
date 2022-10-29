@@ -55,10 +55,10 @@
     color: #7E8299;
     border-radius: 0;
     white-space: normal;
-    display: none;
+    /* display: none; */
 }
 .hide-option-preview .search-wrapper span {
-    display: none;
+    /* display: none; */
 }
 .search-wrapper input.searchBox {
     background-color: #F5F8FA;

@@ -399,7 +399,7 @@ function LocationTypeGroup(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      <Col lg={6} className="hide-option-preview">
+                      <Col lg={12} className="hide-option-preview">
                         <Form.Group
                           className="mb-3 zone-type-created add-location-field"
                           controlId=""
@@ -422,40 +422,9 @@ function LocationTypeGroup(props) {
                         </Form.Group>
                       </Col>
 
-                      <Col lg={6}>
-                        <Form.Group
-                          className="mb-3 zone-type-created"
-                          controlId=""
-                        >
-                          <Form.Label>Grouped Locations</Form.Label>
-                          <div className="grouped-locations-box">
-                            {locationTypeGroupLocation.length > 0 &&
-                              locationTypeGroupLocation.map((locadata) => (
-                                <div className="grouped-locations-list">
-                                  <h3>{locadata.name}</h3>
-                                  <Tooltip title={locadata.address}>
-                                    <div className="grouped-address-cite">
-                                      <span>
-                                        {locadata.address.substr(0, 13)}
-                                      </span>
-                                    </div>
-                                  </Tooltip>
-                                  <a
-                                    href="#"
-                                    className="location-list-close-icon"
-                                    onClick={() =>
-                                      handleRemoveGroupedLocation(locadata.id)
-                                    }
-                                  >
-                                    <img src={closeIcon} alt="remove" />
-                                  </a>
-                                </div>
-                              ))}
-                          </div>
-                        </Form.Group>
-                      </Col>
+            
                       {CheckIsItAccessible("assignCustomer", "location_group") && (
-                        <Col lg={6}>
+                        <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}

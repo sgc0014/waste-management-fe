@@ -704,9 +704,9 @@ const AddZone = (props) => {
 
                         <Row>
                           <h6 className="add-vehicles-label">
-                            Add Vehicles to Zone
+                            Add Vehicles to Zone  
                           </h6>
-                          <Col lg={6}>
+                          <Col lg={12}>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
@@ -756,10 +756,11 @@ const AddZone = (props) => {
                                   onSelect={(data) => setCustomers(data)}
                                   onRemove={(data) => setCustomers(data)}
                                 />
+                                   <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                               </Form.Group>
                             )}
                           </Col>
-                          <Col lg={6}>
+                          {/* <Col lg={6}>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
@@ -773,13 +774,13 @@ const AddZone = (props) => {
                                 <div className="grouped-locations-list">
                                   <img src={directionscar} alt=""/>
                                   <h3>{locadata.name}</h3>
-                                  {/* <Tooltip title={locadata.address}>
+                                  <Tooltip title={locadata.address}>
                                     <div className="grouped-address-cite">
                                       <span>
                                         {locadata.address.substr(0, 13)}
                                       </span>
                                     </div>
-                                  </Tooltip> */}
+                                  </Tooltip>
                                   <div className="">
                                   <a
                                     href="#"
@@ -798,7 +799,7 @@ const AddZone = (props) => {
                                 Clear List
                               </a>
                             </Form.Group>
-                          </Col>
+                          </Col> */}
                         </Row>
 
                       </Row>
@@ -1034,7 +1035,7 @@ const AddZone = (props) => {
                 </div>
                 <Row>
                   <h6 className="add-vehicles-label">Add Vehicles to Zone</h6>
-                  <Col lg={5}>
+                  <Col lg={12}>
                     <Form.Group
                       className="mb-3 zone-type-created add-location-field"
                       controlId=""
@@ -1084,10 +1085,13 @@ const AddZone = (props) => {
                           onSelect={(data) => setEditCustomers(data)}
                           onRemove={(data) => setEditCustomers(data)}
                         />
+                         <div className="position-relative">
+                   <a href="#" className="add-location-icon"> 
+                   <img src={addLocation} className alt="" /> </a></div>
                       </Form.Group>
                     )}
                   </Col>
-                  <Col lg={7}>
+                  {/* <Col lg={7}>
                     <Form.Group
                       className="mb-3 zone-type-created add-location-field"
                       controlId=""
@@ -1098,13 +1102,13 @@ const AddZone = (props) => {
                                 <div className="grouped-locations-list">
                                   <img src={directionscar} alt=""/>
                                   <h3>{locadata.name}</h3>
-                                  {/* <Tooltip title={locadata.address}>
+                                  <Tooltip title={locadata.address}>
                                     <div className="grouped-address-cite">
                                       <span>
                                         {locadata.address.substr(0, 13)}
                                       </span>
                                     </div>
-                                  </Tooltip> */}
+                                  </Tooltip>
                                   <div className="">
                                   <a
                                     href="#"
@@ -1124,7 +1128,7 @@ const AddZone = (props) => {
                                 Clear List
                               </a>
                     </Form.Group>
-                  </Col>
+                  </Col> */}
                 </Row>
               </div>
             ) : (

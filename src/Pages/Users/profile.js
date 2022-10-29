@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Col,
   Row,
@@ -12,6 +12,7 @@ import {
   Modal,
   Tab,
 } from "react-bootstrap";
+import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
@@ -26,18 +27,43 @@ import { HiFilter } from 'react-icons/hi';
 import Header from "../../Components/Header";
 import "../../Css/UserList.css";
 import { DataTable } from "../../Components";
+import {
+  getSingleUser,
+  getAllRoles,
+} from "../../Redux/Action/userAction.js";
 
 const UserDetails = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { id } = useParams();
-  console.log("console id ==> ", id);
+  const { singleUser, allRoles } = useSelector((state) => state.userReducer);
+  const dispatch = useDispatch();
+  const currentUrl = window.location.pathname;
+  var userId = currentUrl.substring(currentUrl.lastIndexOf('/') + 1);
+
   const [InviteUserShow, setShow] = useState(false);
+  const [FirstName, setFirstName] = useState("");
+  const [LastName, setLastName] = useState("");
+  const [Email, setEmail] = useState("");
+  const [Role, setRole] = useState("");
 
   const InviteUserHandleClose = () => setShow(false);
   const InviteUserHandleShow = () => setShow(true);
 
+  useEffect(() => {
+    dispatch(getSingleUser(userId));
+    dispatch(getAllRoles());
+  }, []);
+
+  useEffect(() => {
+    if (singleUser) {
+      setFirstName(singleUser.first_name);
+      setLastName(singleUser.last_name);
+      setEmail(singleUser.email);
+      setRole(singleUser?.role?.id);
+    }
+  }, [singleUser]);
+
   return (
-    <div className="dashboard-view w-100">
+    <div className="dashboard-view">
       <Container fluid>
         <Row>
           <Col lg={12}>
@@ -49,21 +75,26 @@ const UserDetails = (props) => {
                 <div className="city-details-wrp profile_page_wrp">
                   <div className="profile_img_details">
                     <div className="city-image profile_img">
-                      <p>E</p>
+                      <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p>
                     </div>
                     <div className="city-location-left profile_heading">
-                      <h3>Emma Smith</h3>
-                      <p>Administrator </p>
+                      <h3>{singleUser.first_name} {singleUser.last_name}</h3>
+                      <p>{singleUser?.role?.name} </p>
+                    </div>
+                    <div className="city-details-text profile-details-text ">
+                      <div className="city-location profile_location">
+                        <div className="city-location-right">
+                          <Button className="city-location-btn-delete" variant="">User List</Button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <div className="city-details-text profile-details-text ">
                     <div className="city-location profile_location">
-
                       <div className="city-location-right">
                         <Button className="city-location-btn-delete" variant="">Edit</Button>
                       </div>
                     </div>
-
                   </div>
                 </div>
                 <div className="city-details-tabs">
@@ -104,19 +135,19 @@ const UserDetails = (props) => {
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>First Name</Form.Label>
-                                              <Form.Control className="" type="name" placeholder="Name" />
+                                              <Form.Control className="" type="name" placeholder="Name" value={FirstName} onChange={(e) => setFirstName(e.target.value)} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Last Name</Form.Label>
-                                              <Form.Control className="" type="name" placeholder="Name" />
+                                              <Form.Control className="" type="name" placeholder="Name" value={LastName} onChange={(e) => setLastName(e.target.value)} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Email</Form.Label>
-                                              <Form.Control className="" type="email" placeholder="emma@gmail.com" />
+                                              <Form.Control className="" type="email" placeholder="emma@gmail.com" value={Email} onChange={(e) => setEmail(e.target.value)} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
@@ -134,76 +165,31 @@ const UserDetails = (props) => {
                                           </Col>
                                           <Col lg={12}>
                                             <div className="administrator">
-                                              <div className="new-user-role-list">
-                                                <div className="new-user-role-check">
-                                                  <Form.Check
-                                                    inline
-                                                    type="checkbox"
-                                                    id="accountAdmin" />
-                                                </div>
-                                                <div className="new-user-role-title">
-                                                  <Form.Group>
-                                                    <Form.Label htmlFor="accountAdmin">Administrator</Form.Label>
-                                                    <p>Best for business owners and company administrators</p>
-                                                  </Form.Group>
-                                                </div>
-                                              </div>
-                                              <div className="new-user-role-list">
-                                                <div className="new-user-role-check">
-                                                  <Form.Check
-                                                    inline
-                                                    type="checkbox"
-                                                    id="accountAdmin" />
-                                                </div>
-                                                <div className="new-user-role-title">
-                                                  <Form.Group>
-                                                    <Form.Label htmlFor="accountAdmin">Administrator</Form.Label>
-                                                    <p>Best for business owners and company administrators</p>
-                                                  </Form.Group>
-                                                </div>
-                                              </div>
-                                              <div className="new-user-role-list">
-                                                <div className="new-user-role-check">
-                                                  <Form.Check
-                                                    inline
-                                                    type="checkbox"
-                                                    id="accountAdmin" />
-                                                </div>
-                                                <div className="new-user-role-title">
-                                                  <Form.Group>
-                                                    <Form.Label htmlFor="accountAdmin">Operator</Form.Label>
-                                                    <p>Best for business owners and company administrators</p>
-                                                  </Form.Group>
-                                                </div>
-                                              </div>
-                                              <div className="new-user-role-list">
-                                                <div className="new-user-role-check">
-                                                  <Form.Check
-                                                    inline
-                                                    type="checkbox"
-                                                    id="accountAdmin" />
-                                                </div>
-                                                <div className="new-user-role-title">
-                                                  <Form.Group>
-                                                    <Form.Label htmlFor="accountAdmin">Reporter</Form.Label>
-                                                    <p>Best for business owners and company administrators</p>
-                                                  </Form.Group>
-                                                </div>
-                                              </div>
-                                              <div className="new-user-role-list border-none">
-                                                <div className="new-user-role-check">
-                                                  <Form.Check
-                                                    inline
-                                                    type="checkbox"
-                                                    id="accountAdmin" />
-                                                </div>
-                                                <div className="new-user-role-title">
-                                                  <Form.Group>
-                                                    <Form.Label htmlFor="accountAdmin">Service & Support (Help desk)</Form.Label>
-                                                    <p>Best for business owners and company administrators</p>
-                                                  </Form.Group>
-                                                </div>
-                                              </div>
+                                              {allRoles?.results?.map((data) => {
+                                                return (
+                                                  <div className="new-user-role-list">
+                                                    <div className="new-user-role-check">
+                                                      <Form.Check
+                                                        inline
+                                                        type="checkbox"
+                                                        id="accountAdmin"
+                                                        checked={Role == data.id}
+                                                        onChange={() => setRole(data.id)}
+                                                      />
+                                                    </div>
+                                                    <div className="new-user-role-title">
+                                                      <Form.Group>
+                                                        <Form.Label htmlFor="accountAdmin">
+                                                          {data.name}
+                                                        </Form.Label>
+                                                        <p>
+                                                          Best for business owners and company
+                                                          administrators
+                                                        </p>
+                                                      </Form.Group>
+                                                    </div>
+                                                  </div>);
+                                              })}
                                               <div className="profile_page_button">
                                                 <button type="button" class="zone-btn-save btn">Save</button>
                                                 <button type="button" class="delete_profile_button btn">Delete</button>

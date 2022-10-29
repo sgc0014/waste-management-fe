@@ -18,6 +18,7 @@ import axios from "axios";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import addLocation from "../../assets/images/add_location.svg";
 import Header from "../../Components/Header";
 import "../../Css/Customers.css";
 import { CustomerType } from "../../Components";
@@ -517,7 +518,7 @@ function Customers(props) {
                         </Form.Group>
                       </Col>
                       <p className="model-fields-title">LOCATION INFORMATION</p>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>City </Form.Label>
                           <Multiselect
@@ -529,6 +530,7 @@ function Customers(props) {
                             // disablePreSelectedValues={ActionType == "view"}
                             disable={ActionType == "view"}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           {/* <Form.Select
                             onChange={(e) => setCustCity(e.target.value)}
                             value={CustCity}
@@ -547,7 +549,7 @@ function Customers(props) {
                           </Form.Select> */}
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Zone </Form.Label>
                           <Multiselect
@@ -559,6 +561,7 @@ function Customers(props) {
                             // disablePreSelectedValues={ActionType == "view"}
                             disable={ActionType == "view"}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
                    

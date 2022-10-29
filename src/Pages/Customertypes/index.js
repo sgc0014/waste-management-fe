@@ -26,6 +26,7 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import addLocation from "../../assets/images/add_location.svg";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import CustomPagination from "../../CustomPagination";
@@ -657,7 +658,7 @@ function Customertypes(props) {
                 </Form.Group>
               </Col>
               <p className="model-fields-title">LOCATION INFORMATION</p>
-              <Col lg={6}>
+              <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>City </Form.Label>
                   <Multiselect
@@ -669,9 +670,10 @@ function Customertypes(props) {
                     // disablePreSelectedValues={ActionType == "view"}
                     disable={ActionType == "view"}
                   />
+                     <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                 </Form.Group>
               </Col>
-              <Col lg={6}>
+              <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>Zone </Form.Label>
                   <Multiselect
@@ -683,6 +685,7 @@ function Customertypes(props) {
                     // disablePreSelectedValues={ActionType == "view"}
                     disable={ActionType == "view"}
                   />
+                  <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                 </Form.Group>
               </Col>  
             
