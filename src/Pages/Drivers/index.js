@@ -24,6 +24,7 @@ import closeIcon from "../../assets/images/close.svg";
 import CustomPagination from "../../CustomPagination";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import moment from "moment";
 import "../../Css/Drivers.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -77,6 +78,7 @@ function Drivers(props) {
   const [Vehicles, setVehicles] = useState([]);
   const [EditDriverCustomer, setEditDriverCustomer] = useState([]);
   const [DriverCustomer, setDriverCustomer] = useState([]);
+  const [CreatedByVal, setCreatedByVal] = useState("");
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const {
     allDrivers,
@@ -215,6 +217,10 @@ function Drivers(props) {
       DriverData.email = singleDriver.email;
       DriverData.phone = singleDriver.phone;
       DriverData.work_status = singleDriver.work_status;
+      var createdByVal = singleDriver?.created_by?.username + ' ' + moment(singleDriver?.createdAt).format(
+        "DD-MM-YYYY"
+      );
+      setCreatedByVal(createdByVal);
       let temp = [];
       singleDriver?.vehicle &&
         singleDriver?.vehicle.map((vehicledata) => {
@@ -1077,17 +1083,18 @@ function Drivers(props) {
                 ) : (
                   ""
                 )} */}
-                      <Col lg={6}>
+                <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>Created by</Form.Label>
                     <Form.Control
                       className="custom-input"
                       type="name"
                       placeholder="Admin 23-08-2022"
-                      readOnly={props.ActionType == "view"}
+                      readOnly
+                      value={CreatedByVal}
                     />
                   </Form.Group>
-                  </Col>
+                </Col>
               </Row>
             </Form>
           </Modal.Body>

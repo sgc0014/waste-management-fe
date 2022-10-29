@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo, useRef } from "react";
 import {
   Col,
   Row,
@@ -53,6 +53,7 @@ let PageSize = 10;
 
 function VehicleGroups(props) {
   const dispatch = useDispatch();
+  const customerRef = React.useRef(null);
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector(
     (state) => state.userReducer
@@ -443,7 +444,7 @@ function VehicleGroups(props) {
     allCustomer?.results?.map((custData) => {
       tempCustomers.push({ id: custData.id, name: custData.customer_name });
     });
-    setCustomerOptions(tempCustomers);
+    setCustomerOptions([...tempCustomers]);
   }, [allCustomer]);
 
   useEffect(() => {
@@ -451,7 +452,7 @@ function VehicleGroups(props) {
     allObject?.results?.map((custData) => {
       tempObjects.push({ id: custData.id, name: custData.name });
     });
-    setObjectOptions(tempObjects);
+    setObjectOptions([...tempObjects]);
   }, [allObject]);
 
   /* start working hours checkbox */
@@ -514,7 +515,7 @@ function VehicleGroups(props) {
             }
           });
         });
-      setSelectedVehicle(tempVehicles);
+      setSelectedVehicle([...tempVehicles]);
       setVehicleGroupName(singleVehicleGroup?.vehicle_group_name);
       let tempzone = [];
       singleVehicleGroup?.link_zone &&
@@ -528,7 +529,7 @@ function VehicleGroups(props) {
             }
           });
         });
-      setVehicleZone(tempzone);
+      setVehicleZone([...tempzone]);
       let tempobject = [];
       singleVehicleGroup?.link_object &&
         singleVehicleGroup?.link_object.map((objectdata) => {
@@ -541,7 +542,7 @@ function VehicleGroups(props) {
             }
           });
         });
-      setVehicleObject(tempobject);
+      setVehicleObject([...tempobject]);
       setVehicleLocation(singleVehicleGroup?.link_location?.id);
       setVehicleLocationType(singleVehicleGroup?.link_location_type?.id);
       setVehicleStatus(singleVehicleGroup.status);
@@ -557,7 +558,11 @@ function VehicleGroups(props) {
             }
           });
         });
-      setVehicleCustomer(tempcustomer);
+        setVehicleCustomer([...tempcustomer]);
+      if(tempcustomer.length==0)
+      {
+        customerRef?.current?.resetSelectedValues();
+      }
       setScheduleName(singleVehicleGroup.schedule_name);
       var scheduleData = { ...AddVehicleWorkingHours };
       AddVehicleWorkingHours && Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
@@ -582,7 +587,9 @@ function VehicleGroups(props) {
       }
       setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
     }
-  }, [singleVehicleGroup]);
+  }, [singleVehicleGroup, allCustomer, allVehicle, allObject, customerRef]);
+
+  console.log("vehicle customer details ==> ", VehicleCustomer, CustomerOptions);
 
   /* start single delete */
   const handleSingleDelete = () => {
@@ -833,6 +840,7 @@ function VehicleGroups(props) {
                             <Multiselect
                               options={CustomerOptions}
                               displayValue="name"
+                              ref={customerRef}
                               selectedValues={VehicleCustomer}
                               onSelect={(data) => setVehicleCustomer(data)}
                               onRemove={(data) => setVehicleCustomer(data)}

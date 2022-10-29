@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import axios from "axios";
 import {
   Col,
@@ -51,6 +51,8 @@ function LocationTypeGroup(props) {
     { Country: "America", id: 2 },
     { Country: "France", id: 3 },
   ];
+
+  const customerRef = React.useRef(null);
 
   const {
     suceessDeleteLocationGroup,
@@ -163,6 +165,7 @@ function LocationTypeGroup(props) {
     setLocationTypeGroupEditId(editId);
     dispatch(getSingleLocationGroup(editId));
     dispatch(getLocationDetail());
+    dispatch(getAllCustomers());
   };
 
   useEffect(() => {
@@ -180,7 +183,7 @@ function LocationTypeGroup(props) {
             }
           });
         });
-      setLocationTypeGroupLocation(temp);
+      setLocationTypeGroupLocation([...temp]);
       let tempCustomers = [];
       singleLocationGroup?.customer &&
         singleLocationGroup?.customer.map((customerdata) => {
@@ -193,12 +196,16 @@ function LocationTypeGroup(props) {
             }
           });
         });
-      setCustomers(tempCustomers);
+      setCustomers([...tempCustomers]);
+      if(tempCustomers.length==0)
+      {
+        customerRef?.current?.resetSelectedValues();
+      }
       setLocationTypeGroupEditNameM(singleLocationGroup.name);
       setLocationTypeGroupEditDescM(singleLocationGroup.description);
       setCreatedByEdit(singleLocationGroup?.created_by?.username);
     }
-  }, [singleLocationGroup, allLocation]);
+  }, [singleLocationGroup, allLocation, customerRef]);
 
   const editLocationTypeGroup = () => {
     let tempLocation = [];
@@ -453,6 +460,7 @@ function LocationTypeGroup(props) {
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}
+                            ref={customerRef}
                             displayValue="name"
                             selectedValues={Customers}
                             onSelect={(data) => setCustomers(data)}
