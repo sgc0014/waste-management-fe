@@ -644,7 +644,7 @@ function Drivers(props) {
                               </Form.Group>
                             </Col>
                             <Row>
-                              <Col lg={6}>
+                              <Col lg={12}>
                                 <Form.Group className="" controlId="">
                                   <Form.Label>Assign Vehicle(s)</Form.Label>
                                   <div className="custom-search">
@@ -659,10 +659,11 @@ function Drivers(props) {
                                         setDriverVehicle(data)
                                       }
                                     />
-                                    <button className="add-location-btn">
-                                      {" "}
-                                      <img src={addLocation} />
-                                    </button>
+                                    <div className="position-relative">
+                                      <a href="#" className="add-location-icon">
+                                        <img src={addLocation} className alt="" />
+                                      </a>
+                                    </div>
                                   </div>
                                 </Form.Group>
                                 {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br />
@@ -676,37 +677,15 @@ function Drivers(props) {
                                       onRemove={(data) => setCustomers(data)}
                                     // disable={ActionType=='view'}
                                     />
+                                    <div className="position-relative">
+                                      <a href="#" className="add-location-icon">
+                                        <img src={addLocation} className alt="" />
+                                      </a>
+                                    </div>
+
                                   </Form.Group></>
                                 )}
                               </Col>
-                              <Col lg={6}>
-                                <Form.Group
-                                  className="mb-3 zone-type-created"
-                                  controlId=""
-                                >
-                                  <Form.Label>Grouped Vehicles</Form.Label>
-                                  <div className="grouped-locations-box">
-                                    {DriverVehicle.length > 0 &&
-                                      DriverVehicle.map((locadata) => (
-                                        <div className="grouped-locations-list">
-                                          <h3>{locadata.name}</h3>
-                                          <a
-                                            href="#"
-                                            className="location-list-close-icon"
-                                            onClick={() =>
-                                              handleRemoveGroupedVehicle(
-                                                locadata.id
-                                              )
-                                            }
-                                          >
-                                            <img src={closeIcon} alt="remove" />
-                                          </a>
-                                        </div>
-                                      ))}
-                                  </div>
-                                </Form.Group>
-                              </Col>
-
                             </Row>
                           </Row>
                         </Form>
@@ -954,7 +933,7 @@ function Drivers(props) {
                 </Col>
                 <Row>
                   {!viewAction && editAction ? (
-                    <Col lg={6}>
+                    <Col lg={12}>
                       <Form.Group className="" controlId="">
                         <Form.Label>Assign Vehicle(s)</Form.Label>
                         <div className="custom-search">
@@ -966,15 +945,9 @@ function Drivers(props) {
                             onRemove={(data) => setDriverVehicle(data)}
                           />
                           <div className="position-relative">
-                            <button className="add-location-btn">
-                              {" "}
-                              <img src={addLocation} />
-                              {console.log(
-                                DriverVehicle,
-                                "DriverVehicle",
-                                DriverVehicle.vehicle
-                              )}
-                            </button>
+                            <a href="#" className="add-location-icon">
+                              <img src={addLocation} className alt="" />
+                            </a>
                           </div>
                         </div>
                       </Form.Group>
@@ -989,67 +962,15 @@ function Drivers(props) {
                             onRemove={(data) => setEditDriverCustomer(data)}
                             disable={viewAction}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+
                         </Form.Group></>
                       )}
                     </Col>
                   ) : (
                     ""
                   )}
-                  <Col lg={viewAction && !editAction ? 12 : 6}>
-                    <Form.Group className="mb-3 zone-type-created" controlId="">
-                      <Form.Label>Assigned Vehicles</Form.Label>
-                      <div className="grouped-locations-box">
-                        {DriverVehicle.length > 0 &&
-                          DriverVehicle.map((drive) => (
-                            <div className="grouped-locations-list">
-                              <h3>Vehicle 1</h3>
-                              <p>Vehicle Type</p>
-                              <a
-                                href="#"
-                                className="location-list-close-icon"
-                                onClick={() =>
-                                  handleRemoveGroupedLocation(drive.id)
-                                }
-                              >
-                                <img src={closeIcon} alt="" />
-                              </a>
-                            </div>
-                          ))}
-                        {DriverVehicle.length > 0 &&
-                          DriverVehicle.map((drive) => (
-                            <div className="grouped-locations-list">
-                              <h3>Vehicle 2</h3>
-                              <p>Vehicle Type</p>
-                              <a
-                                href="#"
-                                className="location-list-close-icon"
-                                onClick={() =>
-                                  handleRemoveGroupedLocation(drive.id)
-                                }
-                              >
-                                <img src={closeIcon} alt="" />
-                              </a>
-                            </div>
-                          ))}
-                        {DriverVehicle.length > 0 &&
-                          DriverVehicle.map((drive) => (
-                            <div className="grouped-locations-list">
-                              <h3>Vehicle 3</h3>
-                              <p>Vehicle Type</p>
-                              <a
-                                href="#"
-                                className="location-list-close-icon"
-                                onClick={() =>
-                                  handleRemoveGroupedLocation(drive.id)
-                                }
-                              >
-                                <img src={closeIcon} alt="" />
-                              </a>
-                            </div>
-                          ))}
-                      </div>
-                    </Form.Group>
-                  </Col>
+                
                 </Row>
                 {/* {viewAction && CheckIsItAccessible("assignCustomer", "zone_group") && (
                 <Col lg={6}>

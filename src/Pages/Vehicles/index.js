@@ -844,7 +844,7 @@ function Vehicles(props) {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link City</Form.Label>
                           <Multiselect
@@ -854,12 +854,13 @@ function Vehicles(props) {
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
                             // disablePreSelectedValues={ActionType == "view"}
-                            disable={ActionType == "view"}
+                            disable={ActionType == "view"}                         
                           />
+                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
-                        <Col lg={6}>
+                        <Col lg={12}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>
                               Assign to Customer{" "}
@@ -874,6 +875,7 @@ function Vehicles(props) {
                               // disablePreSelectedValues={ActionType == "view"}
                               disable={ActionType == "view"}
                             />
+                               <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           </Form.Group>
                         </Col></>)}
                       <Col lg={6}>
@@ -962,7 +964,7 @@ function Vehicles(props) {
                               </Form.Select>
                             </Form.Group>
                           </Col>
-                          <Col lg={6}>
+                          <Col lg={12}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Zone</Form.Label>
                               <Multiselect
@@ -974,6 +976,7 @@ function Vehicles(props) {
                                 // disablePreSelectedValues={ActionType == "view"}
                                 disable={ActionType == "view"}
                               />
+                                 <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                             </Form.Group>
                           </Col>
                  

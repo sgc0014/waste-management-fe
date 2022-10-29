@@ -35,7 +35,7 @@ const UserDetails = (props) => {
   const InviteUserHandleShow = () => setShow(true);
   console.log("Places");
   return (
-    <div className="dashboard-view w-100">
+    <div className="dashboard-view">
       <Container fluid>
         <Row>
             
@@ -59,7 +59,7 @@ const UserDetails = (props) => {
                         <div className="city-location profile_location">
                           
                           <div className="city-location-right">
-                            <Button className="city-location-btn-delete" variant="">Edit</Button>
+                            <Button className="city-location-btn-delete" variant="">User List</Button>
                           </div>
                         </div>
                         

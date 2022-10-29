@@ -736,7 +736,7 @@ function VehicleGroups(props) {
                       <div className="">
                         <Row>
                           {ActionType != 'view' && (
-                            <Col lg={6}>
+                            <Col lg={12}>
                               <Form.Group
                                 className="mb-3 zone-type-created add-location-field"
                                 controlId=""
@@ -757,11 +757,11 @@ function VehicleGroups(props) {
                                 <div className="position-relative">
                                   <a href="#" className="add-location-icon">
                                     <img src={addLocation} className alt="" />
-                                  </a> 
-                                  </div>
+                                  </a>
+                                </div>
                               </Form.Group>
                             </Col>)}
-                          <Col lg={ActionType != 'view' ? 6 : 12}>
+                          {/* <Col lg={ActionType != 'view' ? 6 : 12}>
                             <Form.Group
                               className="mb-3 zone-type-created"
                               controlId=""
@@ -787,7 +787,7 @@ function VehicleGroups(props) {
                                   ))}
                               </div>
                             </Form.Group>
-                          </Col>
+                          </Col> */}
                         </Row>
                       </div>
                       <Col lg={6}>
@@ -825,24 +825,8 @@ function VehicleGroups(props) {
                             )}
                           </Form.Select>
                         </Form.Group>
+                       
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
-                        <Col lg={6}>
-                          <Form.Group className="mb-3" controlId="">
-                            <Form.Label>
-                              Assign to Customer <span className="require-star">*</span>{" "}
-                            </Form.Label>
-                            <Multiselect
-                              options={CustomerOptions}
-                              displayValue="name"
-                              selectedValues={VehicleCustomer}
-                              onSelect={(data) => setVehicleCustomer(data)}
-                              onRemove={(data) => setVehicleCustomer(data)}
-                              // disablePreSelectedValues={ActionType == "view"}
-                              disable={ActionType == "view"}
-                            />
-                          </Form.Group>
-                        </Col></>)}
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -858,7 +842,26 @@ function VehicleGroups(props) {
                           </Form.Select>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
+                        <Col lg={12}>
+                          <Form.Group className="mb-3" controlId="">
+                            <Form.Label>
+                              Assign to Customer <span className="require-star">*</span>{" "}
+                            </Form.Label>
+                            <Multiselect
+                              options={CustomerOptions}
+                              displayValue="name"
+                              selectedValues={VehicleCustomer}
+                              onSelect={(data) => setVehicleCustomer(data)}
+                              onRemove={(data) => setVehicleCustomer(data)}
+                              // disablePreSelectedValues={ActionType == "view"}
+                              disable={ActionType == "view"}
+                            />
+                            <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          </Form.Group>
+                        </Col></>)}
+                    
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link Object
@@ -871,6 +874,7 @@ function VehicleGroups(props) {
                             onRemove={(data) => setVehicleObject(data)}
                             disable={ActionType == 'view'}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
@@ -941,7 +945,7 @@ function VehicleGroups(props) {
                           </Form.Select>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link Zone
@@ -955,6 +959,7 @@ function VehicleGroups(props) {
                             // disablePreSelectedValues={ActionType == "view"}
                             disable={ActionType == "view"}
                           />
+                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
 
