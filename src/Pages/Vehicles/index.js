@@ -976,20 +976,7 @@ function Vehicles(props) {
                               />
                             </Form.Group>
                           </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Link Zone Group</Form.Label>
-                              <Multiselect
-                                options={allZoneGroups?.results}
-                                displayValue="name"
-                                selectedValues={VehicleZoneGroup}
-                                onSelect={(data) => setVehicleZoneGroup(data)}
-                                onRemove={(data) => setVehicleZoneGroup(data)}
-                                // disablePreSelectedValues={ActionType == "view"}
-                                disable={ActionType == "view"}
-                              />
-                            </Form.Group>
-                          </Col>
+                 
                         </Row>
                       </div>
                       <Row className="mb-3">

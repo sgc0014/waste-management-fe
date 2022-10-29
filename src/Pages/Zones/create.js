@@ -719,9 +719,11 @@ const AddZone = (props) => {
                                 onSelect={(data) => setSelectedVehicles(data)}
                                 onRemove={(data) => setSelectedVehicles(data)}
                               />
+                              <div className="position-relative">
                               <a href="#" className="add-location-icon">
                                 <img src={addLocation} className alt="" />
                               </a>
+                              </div>
                             </Form.Group>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
@@ -735,9 +737,11 @@ const AddZone = (props) => {
                                 onSelect={(data) => setSelectedVehicleGroups(data)}
                                 onRemove={(data) => setSelectedVehicleGroups(data)}
                               />
+                              <div className="position-relative">
                               <a href="#" className="add-location-icon">
                                 <img src={addLocation} className alt="" />
                               </a>
+                              </div>
                             </Form.Group>
                             {CheckIsItAccessible("assignCustomer", "zone") && (
                               <Form.Group
@@ -763,7 +767,7 @@ const AddZone = (props) => {
                               <Form.Label>
                                 Vehicles added to this zone
                               </Form.Label>
-                              <div className="vehicles-added-zone">
+                              <div className="vehicles-added-zone grouped-locations-box">
                               {SelectedVehicles?.length > 0 &&
                               SelectedVehicles.map((locadata) => (
                                 <div className="grouped-locations-list">
@@ -776,7 +780,7 @@ const AddZone = (props) => {
                                       </span>
                                     </div>
                                   </Tooltip> */}
-                                  <div className="ms-auto">
+                                  <div className="">
                                   <a
                                     href="#"
                                     className="location-list-close-icon"
@@ -1043,9 +1047,11 @@ const AddZone = (props) => {
                         onSelect={(data) => setEditSelectedVehicle(data)}
                         onRemove={(data) => setEditSelectedVehicle(data)}
                       />
+                      <div className="position-relative">
                       <a href="#" className="add-location-icon">
                         <img src={addLocation} className alt="" />
                       </a>
+                      </div>
                     </Form.Group>
                     <Form.Group
                       className="mb-3 zone-type-created add-location-field"
@@ -1059,9 +1065,11 @@ const AddZone = (props) => {
                                 onSelect={(data) => seteditSelectedVehicleGroups(data)}
                                 onRemove={(data) => seteditSelectedVehicleGroups(data)}
                               />
+                              <div className="position-relative">
                       <a href="#" className="add-location-icon">
                         <img src={addLocation} className alt="" />
                       </a>
+                      </div>
                     </Form.Group>
                     {CheckIsItAccessible("assignCustomer", "zone") && (
                       <Form.Group
@@ -1085,7 +1093,7 @@ const AddZone = (props) => {
                       controlId=""
                     >
                       <Form.Label>Vehicles added to this zone</Form.Label>
-                      <div className="vehicles-added-zone">{EditSelectedVehicle?.length > 0 &&
+                      <div className="vehicles-added-zone grouped-locations-box">{EditSelectedVehicle?.length > 0 &&
                               EditSelectedVehicle.map((locadata) => (
                                 <div className="grouped-locations-list">
                                   <img src={directionscar} alt=""/>
@@ -1097,7 +1105,7 @@ const AddZone = (props) => {
                                       </span>
                                     </div>
                                   </Tooltip> */}
-                                  <div className="ms-auto">
+                                  <div className="">
                                   <a
                                     href="#"
                                     className="location-list-close-icon"
