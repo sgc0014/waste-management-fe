@@ -74,7 +74,11 @@
 }
 
 .update-role .modal-dialog {
-    min-width: 608px;
+    /* min-width: 608px; */
+}
+.update-role .modal-dialog{
+    max-width: 608px ;
+    /* margin: 0 auto; */
 }
 
 .update-role .model-title {
@@ -113,11 +117,10 @@
 }
 
 .role_modal_detail {
-    max-height: 72vh;
-    overflow: auto;
+    /* max-height: 72vh; */
+    /* overflow: scroll; */
 }
 
 .update-role .modal-body {
-    max-height: inherit !important;
-    overflow: hidden !important;
+    overflow: scroll !important;
 }

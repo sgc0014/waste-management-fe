@@ -33,6 +33,7 @@ span.tableBadge-vehicles.badge {
     text-align: center;
     color: #7239EA;
     background-color: rgb(230 220 252 / 30%);
+    cursor: pointer;
 }
 
 .light-bg {
@@ -49,6 +50,7 @@ span.tableBadge-vehicles.badge {
     background-color: rgb(233 233 237 / 30%);
     padding: 10px;
 }
+
 .working-time-slot input[type="time"]::-webkit-calendar-picker-indicator {
     background: none;
     background-image: url(../assets/images/input-arrow.png);
@@ -58,12 +60,13 @@ span.tableBadge-vehicles.badge {
     background-position: right;
 }
 
- 
+
 .new-wastemgmt-model .modal-body .inherit-schedule input {
     height: inherit;
 }
-.new-wastemgmt-model .modal-dialog{
-    min-width: 750px !important;
+
+.new-wastemgmt-model .modal-dialog {
+    max-width: 750px !important;
 }
 
 .inherit-schedule label {
@@ -73,11 +76,13 @@ span.tableBadge-vehicles.badge {
     line-height: 21px;
     color: #3F4254;
 }
+
 .light-bg .zone-type-created.add-location-field input {
     background-color: #fff;
     box-shadow: 0px 1px 4px #00000038;
 }
-.light-bg .grouped-locations-box{
+
+.light-bg .grouped-locations-box {
     background-color: #fff;
     border: 1px solid #E9E9ED;
 }

@@ -5,7 +5,7 @@
 /* model-css */
 
 .new-wastemgmt-model .modal-dialog {
-    min-width: 675px;
+    max-width: 675px;
 }
 
 .new-wastemgmt-model .modal-title {

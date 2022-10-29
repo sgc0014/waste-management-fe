@@ -3,40 +3,41 @@
     background-color: #fff;
     padding: 30px;
     border-radius: 20px;
-    overflow-x: scroll;
+    /* overflow-x: scroll; */
 }
 
 
 
-.dashboard-table-box::-webkit-scrollbar:hover {
+/* .dashboard-table-box::-webkit-scrollbar:hover {
     opacity: 1;
     transition: all 0.5s ease;
     display: block;
-}
+} */
 
 /* width */
-.dashboard-table-box::-webkit-scrollbar {
+/* .dashboard-table-box::-webkit-scrollbar {
     height: 3px;
-}
+    width: 3px;
+} */
 
 /* Track */
-.dashboard-table-box::-webkit-scrollbar-track {
+/* .dashboard-table-box::-webkit-scrollbar-track {
     background: transparent;
-}
+} */
 
 /* Handle */
-.dashboard-table-box::-webkit-scrollbar-thumb {
+/* .dashboard-table-box::-webkit-scrollbar-thumb {
     background: transparent;
-}
+} */
 
 /* Handle on hover */
-.dashboard-table-box::-webkit-scrollbar-thumb:hover {
+/* .dashboard-table-box::-webkit-scrollbar-thumb:hover {
     background: transparent;
-}
+} */
 
-.dashboard-table-box:hover::-webkit-scrollbar-thumb {
+/* .dashboard-table-box:hover::-webkit-scrollbar-thumb {
     background-color: #888;
-}
+} */
 
 
 

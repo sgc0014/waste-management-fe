@@ -684,21 +684,8 @@ function Customertypes(props) {
                     disable={ActionType == "view"}
                   />
                 </Form.Group>
-              </Col>
-              <Col lg={6}>
-                <Form.Group className="mb-3" controlId="">
-                  <Form.Label>Zone Group</Form.Label>
-                  <Multiselect
-                    options={allZoneGroups.results}
-                    displayValue="name"
-                    selectedValues={CustZoneGroup}
-                    onSelect={(data) => setCustZoneGroup(data)}
-                    onRemove={(data) => setCustZoneGroup(data)}
-                    // disablePreSelectedValues={ActionType == "view"}
-                    disable={ActionType == "view"}
-                  />
-                </Form.Group>
-              </Col>
+              </Col>  
+            
               <p className="model-fields-title">Contact information</p>
               <Col lg={6}>
                 <Form.Group className="mb-3" controlId="">
