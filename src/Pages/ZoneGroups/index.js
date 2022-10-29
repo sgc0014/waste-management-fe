@@ -464,7 +464,7 @@ function ZoneGroup(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      <Col lg={6} className="hide-option-preview">
+                      <Col lg={12} className="hide-option-preview">
                         <Form.Group
                           className="mb-3 zone-type-created add-location-field"
                           controlId=""
@@ -491,48 +491,17 @@ function ZoneGroup(props) {
                               setLocationTypeGroupLocation(e.target.value)
                             }
                           /> */}
-                           <div className="position-relative">
-                          <a href="#" className="add-location-icon">
-                            <img src={addLocation} className alt="" />
-                          </a>
+                          <div className="position-relative">
+                            <a href="#" className="add-location-icon">
+                              <img src={addLocation} className alt="" />
+                            </a>
                           </div>
                         </Form.Group>
                       </Col>
 
-                      <Col lg={6}>
-                        <Form.Group
-                          className="mb-3 zone-type-created"
-                          controlId=""
-                        >
-                          <Form.Label>Grouped Zones</Form.Label>
-                          <div className="grouped-locations-box">
-                            {locationTypeGroupLocation?.length > 0 &&
-                              locationTypeGroupLocation.map((locadata) => (
-                                <div className="grouped-locations-list">
-                                  <h3>{locadata.name}</h3>
-                                  {/* <Tooltip title={locadata.address}>
-                                    <div className="grouped-address-cite">
-                                      <span>
-                                        {locadata.address.substr(0, 13)}
-                                      </span>
-                                    </div>
-                                  </Tooltip> */}
-                                  <a
-                                    href="#"
-                                    className="location-list-close-icon"
-                                    onClick={() =>
-                                      handleRemoveGroupedLocation(locadata.id)
-                                    }
-                                  >
-                                    <img src={closeIcon} alt="remove" />
-                                  </a>
-                                </div>
-                              ))}
-                          </div>
-                        </Form.Group>
-                      </Col>
+
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
-                        <Col lg={6} className="my-3">
+                        <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}
@@ -541,6 +510,7 @@ function ZoneGroup(props) {
                             onSelect={(data) => setCustomers(data)}
                             onRemove={(data) => setCustomers(data)}
                           />
+                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Col>
                       )}
 
@@ -624,8 +594,11 @@ function ZoneGroup(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
+                      
+
+
                       {ActionType == "edit" ? (
-                        <Col lg={6} className="hide-option-preview">
+                        <Col lg={12} className="hide-option-preview">
                           <Form.Group
                             className="mb-3 zone-type-created add-location-field"
                             controlId=""
@@ -640,52 +613,16 @@ function ZoneGroup(props) {
                               onSelect={(data) => setEditZoneGroupedList(data)}
                               onRemove={(data) => setEditZoneGroupedList(data)}
                             />
+                            <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           </Form.Group>
                         </Col>
                       ) : (
                         ""
                       )}
 
-                      <Col lg={ActionType == "edit" ? 6 : 12}>
-                        <Form.Group
-                          className="mb-3 zone-type-created"
-                          controlId=""
-                        >
-                          <Form.Label>Grouped Zones</Form.Label>
-                          <div className="grouped-locations-box">
-                            {EditZoneGroupedList?.length > 0 &&
-                              EditZoneGroupedList.map((locadata) => (
-                                <div className="grouped-locations-list">
-                                  <h3>{locadata.name}</h3>
-                                  {/* <Tooltip title={locadata.address}>
-                                  <div className="grouped-address-cite">
-                                    <span>
-                                      {locadata.address.substr(0, 13)}
-                                    </span>
-                                  </div>
-                                </Tooltip> */}
-                                  {ActionType == "edit" ? (
-                                    <a
-                                      href="#"
-                                      className="location-list-close-icon"
-                                      onClick={() =>
-                                        handleRemoveEditGroupedLocation(
-                                          locadata.id
-                                        )
-                                      }
-                                    >
-                                      <img src={closeIcon} alt="remove" />
-                                    </a>
-                                  ) : (
-                                    ""
-                                  )}
-                                </div>
-                              ))}
-                          </div>
-                        </Form.Group>
-                      </Col>
+
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
-                        <Col lg={6} className="my-3">
+                        <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}
@@ -695,6 +632,7 @@ function ZoneGroup(props) {
                             onRemove={(data) => setEditCustomers(data)}
                             disable={ActionType == 'view'}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Col>
                       )}
 

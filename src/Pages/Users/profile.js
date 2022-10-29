@@ -63,7 +63,7 @@ const UserDetails = (props) => {
   }, [singleUser]);
 
   return (
-    <div className="dashboard-view w-100">
+    <div className="dashboard-view">
       <Container fluid>
         <Row>
           <Col lg={12}>
@@ -80,6 +80,13 @@ const UserDetails = (props) => {
                     <div className="city-location-left profile_heading">
                       <h3>{singleUser.first_name} {singleUser.last_name}</h3>
                       <p>{singleUser?.role?.name} </p>
+                    </div>
+                    <div className="city-details-text profile-details-text ">
+                      <div className="city-location profile_location">
+                        <div className="city-location-right">
+                          <Button className="city-location-btn-delete" variant="">User List</Button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <div className="city-details-text profile-details-text ">

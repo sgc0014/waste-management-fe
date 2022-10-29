@@ -16,6 +16,7 @@ import autoLocation from "../../assets/images/autoLocation.svg";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import locationicon from "../../assets/images/locationicon.svg";
+import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/LocationTable.css";
 import CustomPagination from "../../CustomPagination";
 import { Multiselect } from "multiselect-react-dropdown";
@@ -780,7 +781,7 @@ function Location(props) {
                         </div>
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "location") && (
-                        <Col lg={6} className="my-3">
+                        <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}
@@ -789,6 +790,7 @@ function Location(props) {
                             onSelect={(data) => setCustomerGroups(data)}
                             onRemove={(data) => setCustomerGroups(data)}
                           />
+                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Col>
                       )}
                     </Row>
