@@ -237,8 +237,8 @@ function Drivers(props) {
       setDriverVehicle(temp);
       let tempcustomers = [];
       singleDriver?.customer &&
-      singleDriver?.customer.map((vehicledata) => {
-          console.log("check not ggeting -=-> ", vehicledata,allCustomer?.results);
+        singleDriver?.customer.map((vehicledata) => {
+          console.log("check not ggeting -=-> ", vehicledata, allCustomer?.results);
           allCustomer?.results?.map((data) => {
             if (data.id == vehicledata.id) {
               tempcustomers.push({
@@ -306,7 +306,7 @@ function Drivers(props) {
 
     let tempCustomers = [];
     Customers &&
-    Customers?.map((data) => tempCustomers.push(data.id));
+      Customers?.map((data) => tempCustomers.push(data.id));
     DriverData.customer = tempCustomers;
     // if (AssignVehicle === []) {
     //   toast.error("Please Select Assign Vehicle!");
@@ -533,25 +533,25 @@ function Drivers(props) {
                       </div>
                     ) : (
                       CheckIsItAccessible("add", "driver") && (
-                      <Button
-                        variant=""
-                        className="btn btn-fill"
-                        onClick={() => {
-                          addDriverHandleShow();
-                          setDriverData({
-                            email: "",
-                            first_name: "",
-                            last_name: "",
-                            phone: "",
-                            work_status: "Off Work",
-                            vehicle: [],
-                          });
-                          dispatch(getAllVehicles());
-                          dispatch(getAllCustomers());
-                        }}
-                      >
-                        <MdOutlineAdd /> Add Driver
-                      </Button>)
+                        <Button
+                          variant=""
+                          className="btn btn-fill"
+                          onClick={() => {
+                            addDriverHandleShow();
+                            setDriverData({
+                              email: "",
+                              first_name: "",
+                              last_name: "",
+                              phone: "",
+                              work_status: "Off Work",
+                              vehicle: [],
+                            });
+                            dispatch(getAllVehicles());
+                            dispatch(getAllCustomers());
+                          }}
+                        >
+                          <MdOutlineAdd /> Add Driver
+                        </Button>)
                     )}
 
                     <Modal
@@ -671,7 +671,7 @@ function Drivers(props) {
                                     </button>
                                   </div>
                                 </Form.Group>
-                                {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br/>
+                                {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br />
                                   <Form.Group className="" controlId="">
                                     <Form.Label>Assign Customer(s)</Form.Label>
                                     <Multiselect
@@ -680,7 +680,7 @@ function Drivers(props) {
                                       selectedValues={Customers}
                                       onSelect={(data) => setCustomers(data)}
                                       onRemove={(data) => setCustomers(data)}
-                                      // disable={ActionType=='view'}
+                                    // disable={ActionType=='view'}
                                     />
                                   </Form.Group></>
                                 )}
@@ -712,7 +712,7 @@ function Drivers(props) {
                                   </div>
                                 </Form.Group>
                               </Col>
-                              
+
                             </Row>
                           </Row>
                         </Form>
@@ -809,30 +809,30 @@ function Drivers(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                  {CheckIsItAccessible("view", "driver") && (
-                                    <Dropdown.Item
-                                      onClick={() => {
-                                        EditViewGroup("view", data.id);
-                                      }}
-                                    >
-                                      View
-                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("view", "driver") && (
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup("view", data.id);
+                                        }}
+                                      >
+                                        View
+                                      </Dropdown.Item>)}
                                     {CheckIsItAccessible("edit", "customer_type") && (
-                                    <Dropdown.Item
-                                      onClick={() => {
-                                        EditViewGroup("edit", data.id);
-                                      }}
-                                    >
-                                      Edit
-                                    </Dropdown.Item>)}
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup("edit", data.id);
+                                        }}
+                                      >
+                                        Edit
+                                      </Dropdown.Item>)}
                                     {CheckIsItAccessible("delete", "customer_type") && (
-                                    <Dropdown.Item
-                                      onClick={() => {
-                                        EditViewGroup("delete", data.id);
-                                      }}
-                                    >
-                                      Delete
-                                    </Dropdown.Item>)}
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup("delete", data.id);
+                                        }}
+                                      >
+                                        Delete
+                                      </Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -982,19 +982,19 @@ function Drivers(props) {
                           </button>
                         </div>
                       </Form.Group>
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br/>
-                                  <Form.Group className="" controlId="">
-                                    <Form.Label>Assign Customer(s)</Form.Label>
-                                    <Multiselect
-                                      options={CustomersOptions}
-                                      displayValue="name"
-                                      selectedValues={EditDriverCustomer}
-                                      onSelect={(data) => setEditDriverCustomer(data)}
-                                      onRemove={(data) => setEditDriverCustomer(data)}
-                                      disable={viewAction}
-                                    />
-                                  </Form.Group></>
-                                )}
+                      {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br />
+                        <Form.Group className="" controlId="">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={EditDriverCustomer}
+                            onSelect={(data) => setEditDriverCustomer(data)}
+                            onRemove={(data) => setEditDriverCustomer(data)}
+                            disable={viewAction}
+                          />
+                        </Form.Group></>
+                      )}
                     </Col>
                   ) : (
                     ""
@@ -1017,9 +1017,9 @@ function Drivers(props) {
                               >
                                 <img src={closeIcon} alt="" />
                               </a>
-                            </div>                                                      
+                            </div>
                           ))}
-                          {DriverVehicle.length > 0 &&
+                        {DriverVehicle.length > 0 &&
                           DriverVehicle.map((drive) => (
                             <div className="grouped-locations-list">
                               <h3>Vehicle 2</h3>
@@ -1033,9 +1033,9 @@ function Drivers(props) {
                               >
                                 <img src={closeIcon} alt="" />
                               </a>
-                            </div>                                                      
+                            </div>
                           ))}
-                          {DriverVehicle.length > 0 &&
+                        {DriverVehicle.length > 0 &&
                           DriverVehicle.map((drive) => (
                             <div className="grouped-locations-list">
                               <h3>Vehicle 3</h3>
@@ -1049,7 +1049,7 @@ function Drivers(props) {
                               >
                                 <img src={closeIcon} alt="" />
                               </a>
-                            </div>                                                      
+                            </div>
                           ))}
                       </div>
                     </Form.Group>
@@ -1084,7 +1084,7 @@ function Drivers(props) {
                   ""
                 )} */}
                 <Col lg={6}>
-                  <Form.Group className="mb-3" controlId="">
+                  <Form.Group className="my-3" controlId="">
                     <Form.Label>Created by</Form.Label>
                     <Form.Control
                       className="custom-input"
@@ -1114,47 +1114,11 @@ function Drivers(props) {
               </Button>
             </div>
             <div className="model-footer-right">
-            {CheckIsItAccessible("delete", "driver") && (
-              <Button
-                className="btn-outline"
-                variant=""
-                onClick={() => {
-                  setDeleteDriverModalShow(true);
-                  // setViewDriverModalShow(false);
-                }}
-              >
-                {" "}
-                Delete{" "}
-              </Button>)}
-              {viewAction && !editAction && CheckIsItAccessible("edit", "driver") ? (
-                <Button
-                  className="btn-fill"
-                  variant=""
-                  onClick={() => {
-                    setviewAction(false);
-                    EditViewGroup("edit", DriverID);
-                  }}
-                >
-                  {" "}
-                  Edit{" "}
-                </Button>
-              ) : (
-                ""
-              )}
-              {!viewAction && editAction ? (
-                <Button
-                  className="btn-fill"
-                  variant=""
-                  onClick={() => {
-                    editDriver(DriverID, DriverData);
-                  }}
-                >
-                  {" "}
-                  Save{" "}
-                </Button>
-              ) : (
-                ""
-              )}
+              {CheckIsItAccessible("delete", "driver") && (
+                <Button className="btn-outline" variant="" onClick={() => { setDeleteDriverModalShow(true) }}>Delete</Button>)}
+              {viewAction && !editAction && CheckIsItAccessible("edit", "driver") ?
+                (<Button className="btn-fill" variant="" onClick={() => { setviewAction(false); EditViewGroup("edit", DriverID); setEditDriverCustomer([]); setCustomersOptions([]); }} > Edit</Button>) : ("")}
+              {!viewAction && editAction ? (<Button className="btn-fill" variant="" onClick={() => { editDriver(DriverID, DriverData); }}>  Save</Button>) : ("")}
             </div>
           </Modal.Footer>
         </Modal>
@@ -1197,10 +1161,10 @@ function Drivers(props) {
           onHide={handleMultipleDeleteModalClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Delete Location</Modal.Title>
+            <Modal.Title>Delete Drivers</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            Are you sure you want to delete all selected Location groups?
+            Are you sure you want to delete all selected Drivers?
           </Modal.Body>
           <Modal.Footer>
             <Button

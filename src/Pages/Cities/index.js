@@ -253,10 +253,10 @@ function Cities(props) {
             <Col lg={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
-                {CheckIsItAccessible("add", "city") && (
-                  <Button className="zone-btn" onClick={addCityHandleShow}>
-                    + Add City
-                  </Button>)}
+                  {CheckIsItAccessible("add", "city") && (
+                    <Button className="zone-btn" onClick={addCityHandleShow}>
+                      + Add City
+                    </Button>)}
                   <Modal
                     className="new-wastemgmt-model"
                     show={addCiteyshow}
@@ -364,16 +364,16 @@ function Cities(props) {
                               <p>{data.name}</p>
                             </div>
                             <div className="right-items">
-                            {CheckIsItAccessible("edit", "city") && (
-                              <Nav.Link>
-                                <AiOutlineSetting />
-                              </Nav.Link>)}
+                              {CheckIsItAccessible("edit", "city") && (
+                                <Nav.Link>
+                                  <AiOutlineSetting />
+                                </Nav.Link>)}
                               {CheckIsItAccessible("delete", "city") && (
-                              <Nav.Link
-                                onClick={() => handleDeleteCity(data.id)}
-                              >
-                                <RiDeleteBin6Line />
-                              </Nav.Link>)}
+                                <Nav.Link
+                                  onClick={() => handleDeleteCity(data.id)}
+                                >
+                                  <RiDeleteBin6Line />
+                                </Nav.Link>)}
                             </div>
                           </li>
                         </>
@@ -414,7 +414,7 @@ function Cities(props) {
                             </p> */}
                           </div>
                           <div className="city-location-right mb-2">
-                          <Button
+                            <Button
                               className="city-location-btn-delete me-3"
                               variant=""
                             >
@@ -447,7 +447,7 @@ function Cities(props) {
                     <div className="city-details-tabs">
                       <Tab.Container
                         id="left-tabs-example"
-                        defaultActiveKey="first"
+                        defaultActiveKey="overview"
                       >
                         <Row>
                           <Col sm={12}>

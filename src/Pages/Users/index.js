@@ -239,8 +239,7 @@ const Users = (props) => {
   }
 
   useEffect(() => {
-    if(singleUser)
-    {
+    if (singleUser) {
       setFirstName(singleUser.first_name);
       setLastName(singleUser.last_name);
       setEmail(singleUser.email);
@@ -248,7 +247,7 @@ const Users = (props) => {
       setPasswordComplexity(singleUser.password_complexity);
       setChangePassword(singleUser.change_password);
     }
-  },[singleUser]);
+  }, [singleUser]);
 
   const handleUpdateUser = () => {
     let requiredCheck = false;
@@ -279,7 +278,7 @@ const Users = (props) => {
       change_password: ChangePassword,
       password_complexity: PasswordComplexity
     };
-    dispatch(updateSingleUser(ActionId,createData));
+    dispatch(updateSingleUser(ActionId, createData));
   }
 
   useEffect(() => {
@@ -305,7 +304,7 @@ const Users = (props) => {
   }, [successDeleteUser]);
 
   const handleDeleteUserModal = (id) => {
-    setActionId(id); 
+    setActionId(id);
     deleteModaSetShow(true);
   }
 
@@ -618,7 +617,7 @@ const Users = (props) => {
                     />
                   </Form.Group>
                 </Col>
-                {ActionType != 'invite' && ActionType != 'edit'  ?
+                {ActionType != 'invite' && ActionType != 'edit' ?
                   <Col lg={6}>
                     <Form.Group className="mb-3" controlId="">
                       <Form.Label>
@@ -720,8 +719,8 @@ const Users = (props) => {
             </div>
             <div className="model-footer-right">
               <button type="button" class="zone-btn-save btn" onClick={() => {
-                if(ActionType == 'add'){ handleCreateUser(); }
-                else if(ActionType == 'edit'){ handleUpdateUser(); }
+                if (ActionType == 'add') { handleCreateUser(); }
+                else if (ActionType == 'edit') { handleUpdateUser(); }
               }}>
                 {ActionType == 'invite' ? 'Invite' : (ActionType == 'edit' ? 'Update' : 'Create')}
               </button>

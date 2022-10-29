@@ -558,9 +558,8 @@ function VehicleGroups(props) {
             }
           });
         });
-        setVehicleCustomer([...tempcustomer]);
-      if(tempcustomer.length==0)
-      {
+      setVehicleCustomer([...tempcustomer]);
+      if (tempcustomer.length == 0) {
         customerRef?.current?.resetSelectedValues();
       }
       setScheduleName(singleVehicleGroup.schedule_name);
