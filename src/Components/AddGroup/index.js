@@ -5,6 +5,8 @@ import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { Multiselect } from "multiselect-react-dropdown";
 import closeIcon from "../../assets/images/close.svg";
+import addLocation from "../../assets/images/add_location.svg";
+
 import {
   getLocationDetail,
   saveLocationGroup,
@@ -14,6 +16,7 @@ import {
 import Tooltip from "@material-ui/core/Tooltip";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import AddLocation from "../AddLocation";
 
 const AddGroup = (props) => {
   const { show, handleClose } = props;
@@ -95,7 +98,7 @@ const AddGroup = (props) => {
     }
     let tempCustomers = [];
     Customers &&
-    Customers?.map((data) => tempCustomers.push(data.id));
+      Customers?.map((data) => tempCustomers.push(data.id));
     const requestData = {
       name: locationTypeGroupName,
       description: locationTypeGroupDescription,
@@ -163,6 +166,7 @@ const AddGroup = (props) => {
                   onSelect={(data) => setLocationTypeGroupLocation(data)}
                   onRemove={(data) => setLocationTypeGroupLocation(data)}
                 />
+                <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
               </Col>
               <Col lg={6}>
                 <Form.Group className="mb-3 zone-type-created" controlId="">

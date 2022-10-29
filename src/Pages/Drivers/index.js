@@ -971,15 +971,17 @@ function Drivers(props) {
                             onSelect={(data) => setDriverVehicle(data)}
                             onRemove={(data) => setDriverVehicle(data)}
                           />
-                          <button className="add-location-btn">
-                            {" "}
-                            <img src={addLocation} />
-                            {console.log(
-                              DriverVehicle,
-                              "DriverVehicle",
-                              DriverVehicle.vehicle
-                            )}
-                          </button>
+                          <div className="position-relative">
+                            <button className="add-location-btn">
+                              {" "}
+                              <img src={addLocation} />
+                              {console.log(
+                                DriverVehicle,
+                                "DriverVehicle",
+                                DriverVehicle.vehicle
+                              )}
+                            </button>
+                          </div>
                         </div>
                       </Form.Group>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br />

@@ -491,9 +491,11 @@ function ZoneGroup(props) {
                               setLocationTypeGroupLocation(e.target.value)
                             }
                           /> */}
+                           <div className="position-relative">
                           <a href="#" className="add-location-icon">
                             <img src={addLocation} className alt="" />
                           </a>
+                          </div>
                         </Form.Group>
                       </Col>
 

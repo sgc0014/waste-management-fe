@@ -55,6 +55,7 @@
     color: #7E8299;
     border-radius: 0;
     white-space: normal;
+    display: none;
 }
 .hide-option-preview .search-wrapper span {
     display: none;

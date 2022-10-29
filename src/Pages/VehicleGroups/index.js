@@ -739,7 +739,7 @@ function VehicleGroups(props) {
                           <Form.Control type="name" placeholder="Name Here" readOnly={ActionType == 'view'} value={VehicleGroupName} onChange={(e) => setVehicleGroupName(e.target.value)} />
                         </Form.Group>
                       </Col>
-                      <div className="light-bg">
+                      <div className="">
                         <Row>
                           {ActionType != 'view' && (
                             <Col lg={6}>
@@ -760,9 +760,11 @@ function VehicleGroups(props) {
                                   }
                                   disable={ActionType == 'view'}
                                 />
-                                <a href="#" className="add-location-icon">
-                                  <img src={addLocation} className alt="" />
-                                </a>
+                                <div className="position-relative">
+                                  <a href="#" className="add-location-icon">
+                                    <img src={addLocation} className alt="" />
+                                  </a> 
+                                  </div>
                               </Form.Group>
                             </Col>)}
                           <Col lg={ActionType != 'view' ? 6 : 12}>
