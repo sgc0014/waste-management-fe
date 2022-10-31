@@ -662,7 +662,7 @@ input.custom-input.form-control {
 }
 
 input.custom-input.form-control:focus {
-  background-color: #fff;
+  /* background-color: #fff; */
 }
 
 .new-wastemgmt-model .modal-body .working-days-list input {

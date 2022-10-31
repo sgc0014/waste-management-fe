@@ -168,11 +168,11 @@ const SideBar = () => {
                           <div className="user-image">
                             <img src={userImage} alt="" />
                           </div>
-                          <div className="user-account">
+                          {localStorage.getItem("role") == 'admin' ? <div className="user-account">
                             <img src={userIcon} alt="" />
-                            <h6>{localStorage.getItem("role")}</h6>
+                            <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
-                          </div>
+                          </div> : ''}
                           <div className="back-arrow">
                             <img src={backArrow} alt="" />
                           </div>

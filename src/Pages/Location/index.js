@@ -992,7 +992,7 @@ function Location(props) {
                         </Form.Group>
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "location") && (
-                        <Col lg={6}>
+                        <Col lg={12}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>Customer(s)</Form.Label>
                             {viewAction ? (
@@ -1015,8 +1015,14 @@ function Location(props) {
                                 selectedValues={EditCustomerGroups}
                                 onSelect={(data) => setEditCustomerGroups(data)}
                                 onRemove={(data) => setEditCustomerGroups(data)}
-                              />
+                              />              
+                                        
                             )}
+                               <div className="position-relative">
+                              <a href="#" className="add-location-icon">
+                                <img src={addLocation} className alt="" />
+                              </a>
+                            </div>   
                           </Form.Group>
                         </Col>
                       )}

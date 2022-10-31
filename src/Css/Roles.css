@@ -122,5 +122,5 @@
 }
 
 .update-role .modal-body {
-    overflow: scroll !important;
+    overflow-y: scroll !important;
 }
