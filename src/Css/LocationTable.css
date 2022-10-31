@@ -19,6 +19,30 @@
     flex-wrap: wrap;
 }
 
+
+ul.optionContainer li.lhyQmCtWOINviMz0WG_gr {
+    background: #009EF7;
+    opacity: 20%;
+}
+
+/* .optionContainer ._3vt7_Mh4hRCFbp__dFqBCI li:hover {
+    background: #009EF7;
+    opacity: 20%;
+} */
+
+._3vt7_Mh4hRCFbp__dFqBCI li:hover {
+    background: #009EF7;
+    opacity: 20%;
+    color: #009EF7;
+}
+
+._3vt7_Mh4hRCFbp__dFqBCI ul {
+    background: #FFFFFF;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border: none;
+
+}
+
 .Toastify__toast-body>div:last-child {
     flex: 1 1;
     text-align: start;
@@ -285,6 +309,7 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     font-weight: 400;
     font-size: 12px;
     line-height: 19px;
+    border: none;
     color: #7E8299;
     background: #FFFFFF;
     box-shadow: 0px 0px 50px rgba(82, 63, 105, 0.15);
@@ -636,7 +661,7 @@ button.btn-fill:hover img {
         height: auto;
         width: auto;
         min-width: auto;
-        font-size: 11px;
+        font-size: 14px;
         padding: 6px 12px;
     }
 

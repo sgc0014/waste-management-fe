@@ -228,6 +228,9 @@ button.delete_profile_button.btn:hover {
     color: #fff;
 }
 
+.city-location-right img {
+    cursor: pointer;
+}
 
 
 .text-right {

@@ -87,6 +87,10 @@
     color: #B5B5C3;
 }
 
+.add-vechicle-active{
+    color: #009EF7 !important;
+} 
+
 .data-box h5 {
     margin: 0;
     font-style: normal;
@@ -225,6 +229,48 @@ button.city-location-btn-clear:hover {
     padding: 10px 17px;
 }
 
+/* .new-zone-map button.gm-control-active.gm-fullscreen-control {
+    left: 0;
+    border: 3px solid black !important;
+    border-radius: 4px !important;
+} */
+/* .new-zone-map button.gm-control-active.gm-fullscreen-control::before{
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 0;
+    background-image: url(../assets/images/delete.svg);
+    background-repeat: no-repeat;
+} */
+
+.add-new-city .modal-content {
+    max-width: 398px;
+    width: 100%;
+    margin: 0 auto;
+}
+.add-new-city .form-control{
+    background-color: #F5F8FA;
+    border: none;
+}
+.add-new-city .btn-fill{
+    padding: 10px 25px !important;
+}
+button.london-btn img{
+    margin-right: 15px;
+}
+button.london-btn.btn-null.btn.btn {
+    background-color: #009EF7 !important;
+    color: #fff;
+}
+.btn-edit {
+    display: block;
+    margin: 0 auto;
+    max-width: 110px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
 button.btn-remove:hover {
     background-color: #F5F8FA;
     color: #7E8299;
@@ -332,6 +378,8 @@ ul.show-location-list li h5 {
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
+    max-width: 95px;
+    width: 100%;
 }
 
 ul.show-location-list li {

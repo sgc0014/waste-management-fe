@@ -155,24 +155,24 @@ const SideBar = () => {
                         </Nav>
                       </Navbar>
                     </div>
-                    
+
 
                     {path !== "/contracts" &&
-                    path !== "/" &&
-                    path !== "/register" &&
-                    path !== "/users" &&
-                    path !== "/roles" &&
-                    path.indexOf("userdetail") === -1 ? (
+                      path !== "/" &&
+                      path !== "/register" &&
+                      path !== "/users" &&
+                      path !== "/roles" &&
+                      path.indexOf("userdetail") === -1 ? (
                       <div>
                         <div className="account-box">
                           <div className="user-image">
                             <img src={userImage} alt="" />
                           </div>
-                          <div className="user-account">
+                          {localStorage.getItem("role") == 'admin' ? <div className="user-account">
                             <img src={userIcon} alt="" />
                             <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
-                          </div>
+                          </div> : ''}
                           <div className="back-arrow">
                             <img src={backArrow} alt="" />
                           </div>
@@ -192,7 +192,7 @@ const SideBar = () => {
                                     <Nav.Link
                                       className={
                                         path === "/location" ||
-                                        path === "/zones"
+                                          path === "/zones"
                                           ? "active"
                                           : ""
                                       }
@@ -311,7 +311,7 @@ const SideBar = () => {
                                   </Accordion.Body>
                                 </Accordion.Item>
                                 {CheckIsItAccessible("menu", "customer") ||
-                                CheckIsItAccessible("menu", "customer_type") ? (
+                                  CheckIsItAccessible("menu", "customer_type") ? (
                                   <Accordion.Item eventKey="1">
                                     <Accordion.Header>
                                       {/* <TiGroup /> */}
@@ -374,8 +374,8 @@ const SideBar = () => {
                                   ""
                                 )}
                                 {CheckIsItAccessible("menu", "vehicle") ||
-                                CheckIsItAccessible("menu", "vehicle_group") ||
-                                CheckIsItAccessible("menu", "driver") ? (
+                                  CheckIsItAccessible("menu", "vehicle_group") ||
+                                  CheckIsItAccessible("menu", "driver") ? (
                                   <Accordion.Item eventKey="2">
                                     <Accordion.Header>
                                       <img src={listicon7} alt="" />
@@ -432,7 +432,7 @@ const SideBar = () => {
                               </Accordion>
                             </div>
                             {CheckIsItAccessible("menu", "object") ||
-                            CheckIsItAccessible("menu", "city") ? (
+                              CheckIsItAccessible("menu", "city") ? (
                               <p>Objects & Fields Properties</p>
                             ) : (
                               ""
@@ -440,11 +440,11 @@ const SideBar = () => {
                             <div className="subMenu-List">
                               <Accordion>
                                 {CheckIsItAccessible("menu", "object") ||
-                                CheckIsItAccessible(
-                                  "menu",
-                                  "object_property"
-                                ) ||
-                                CheckIsItAccessible("menu", "object_type") ? (
+                                  CheckIsItAccessible(
+                                    "menu",
+                                    "object_property"
+                                  ) ||
+                                  CheckIsItAccessible("menu", "object_type") ? (
                                   <Accordion.Item eventKey="3">
                                     <Accordion.Header
                                       onClick={() => navigate("/objects")}
