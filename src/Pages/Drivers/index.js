@@ -238,7 +238,6 @@ function Drivers(props) {
       let tempcustomers = [];
       singleDriver?.customer &&
         singleDriver?.customer.map((vehicledata) => {
-          console.log("check not ggeting -=-> ", vehicledata, allCustomer?.results);
           allCustomer?.results?.map((data) => {
             if (data.id == vehicledata.id) {
               tempcustomers.push({
@@ -976,7 +975,7 @@ function Drivers(props) {
                   ) : (
                     ""
                   )}
-                
+
                 </Row>
                 {/* {viewAction && CheckIsItAccessible("assignCustomer", "zone_group") && (
                 <Col lg={6}>
