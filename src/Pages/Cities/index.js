@@ -414,12 +414,12 @@ function Cities(props) {
                             </p> */}
                           </div>
                           <div className="city-location-right mb-2">
-                            <Button
+                            {/* <Button
                               className="city-location-btn-delete me-3"
                               variant=""
                             >
                               View
-                            </Button>
+                            </Button> */}
                             <Button
                               className="city-location-btn-delete"
                               variant=""
@@ -520,7 +520,7 @@ function Cities(props) {
                                       </li>
                                       <li>
                                         <span className="purple"></span>{" "}
-                                        <h5>Locations (5)</h5>
+                                        <h5>Location Groups (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""
@@ -529,7 +529,7 @@ function Cities(props) {
                                       </li>
                                       <li>
                                         <span className="grey"></span>{" "}
-                                        <h5>Locations (5)</h5>
+                                        <h5>Zones (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""
@@ -538,7 +538,7 @@ function Cities(props) {
                                       </li>
                                       <li>
                                         <span className="light-orange"></span>{" "}
-                                        <h5>Locations (5)</h5>
+                                        <h5>Zone Groups (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""

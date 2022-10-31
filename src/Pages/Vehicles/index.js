@@ -82,8 +82,8 @@ function Vehicles(props) {
   const [VehicleCustomer, setVehicleCustomer] = useState("");
   const [VehicleStatus, setVehicleStatus] = useState("");
   const [VehicleObject, setVehicleObject] = useState(null);
-  const [VehicleLocationType, setVehicleLocationType] = useState(null);
-  const [VehicleLocation, setVehicleLocation] = useState(null);
+  const [VehicleLocationType, setVehicleLocationType] = useState([]);
+  const [VehicleLocation, setVehicleLocation] = useState([]);
   const [VehicleZone, setVehicleZone] = useState("");
   const [VehicleDriver, setVehicleDriver] = useState("");
   const [ButtonType, setButtonType] = useState("");
@@ -202,8 +202,8 @@ function Vehicles(props) {
     setVehicleDriver("");
     setVehicleZone("");
     setVehicleZoneGroup("");
-    setVehicleLocation("");
-    setVehicleLocationType("");
+    setVehicleLocation([]);
+    setVehicleLocationType([]);
     setVehicleObject("");
     setVehicleStatus("");
     setVehicleCustomer("");
@@ -315,8 +315,8 @@ function Vehicles(props) {
         setVehicleDriver("");
         setVehicleZone("");
         setVehicleZoneGroup("");
-        setVehicleLocation("");
-        setVehicleLocationType("");
+        setVehicleLocation([]);
+        setVehicleLocationType([]);
         setVehicleObject("");
         setVehicleStatus("");
         setVehicleCustomer("");
@@ -485,8 +485,8 @@ function Vehicles(props) {
     setVehicleDriver("");
     setVehicleZone("");
     setVehicleZoneGroup("");
-    setVehicleLocation("");
-    setVehicleLocationType("");
+    setVehicleLocation([]);
+    setVehicleLocationType([]);
     setVehicleObject("");
     setVehicleStatus("");
     setVehicleCustomer("");
@@ -854,9 +854,9 @@ function Vehicles(props) {
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
                             // disablePreSelectedValues={ActionType == "view"}
-                            disable={ActionType == "view"}                         
+                            disable={ActionType == "view"}
                           />
-                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
@@ -875,7 +875,7 @@ function Vehicles(props) {
                               // disablePreSelectedValues={ActionType == "view"}
                               disable={ActionType == "view"}
                             />
-                               <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                            <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           </Form.Group>
                         </Col></>)}
                       <Col lg={6}>
@@ -976,10 +976,10 @@ function Vehicles(props) {
                                 // disablePreSelectedValues={ActionType == "view"}
                                 disable={ActionType == "view"}
                               />
-                                 <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                              <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                             </Form.Group>
                           </Col>
-                 
+
                         </Row>
                       </div>
                       <Row className="mb-3">
