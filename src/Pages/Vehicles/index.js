@@ -99,81 +99,24 @@ function Vehicles(props) {
   const [ActionType, setActionType] = useState("");
   const [SelectedSchedule, setSelectedSchedule] = useState("");
   const scheValue = {
-    Sunday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Monday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Tuesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Wednesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Thursday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Friday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Saturday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
+    Sunday: { split: false, Checked: false, working_hours: [] },
+    Monday: { split: false, Checked: false, working_hours: [] },
+    Tuesday: { split: false, Checked: false, working_hours: [] },
+    Wednesday: { split: false, Checked: false, working_hours: [] },
+    Thursday: { split: false, Checked: false, working_hours: [] },
+    Friday: { split: false, Checked: false, working_hours: [] },
+    Saturday: { split: false, Checked: false, working_hours: [] },
   };
   const DefaultscheValue = {
-    Sunday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Monday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Tuesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Wednesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Thursday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Friday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Saturday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
+    Sunday: { split: false, Checked: false, working_hours: [] },
+    Monday: { split: false, Checked: false, working_hours: [] },
+    Tuesday: { split: false, Checked: false, working_hours: [] },
+    Wednesday: { split: false, Checked: false, working_hours: [] },
+    Thursday: { split: false, Checked: false, working_hours: [] },
+    Friday: { split: false, Checked: false, working_hours: [] },
+    Saturday: { split: false, Checked: false, working_hours: [] },
   };
-  const [AddVehicleWorkingHours, setAddVehicleWorkingHours] =
-    useState(scheValue);
+  const [AddVehicleWorkingHours, setAddVehicleWorkingHours] = useState(scheValue);
 
   const viewVehicleHandleClose = () => setViewShow(false);
   const viewVehicleHandleShow = () => setViewShow(true);
@@ -262,16 +205,14 @@ function Vehicles(props) {
     if (requiredCheck) {
       return false;
     }
-    let tempCities = [];
-    let tempCustomers = [];
-    let tempZones = [];
-    let tempZoneGroups = [];
+    let tempCities = [], tempCustomers = [], tempZones = [], tempZoneGroups = [], tempLinkLocation = [], tempLinkLocationType = [];
     VehicleCity && VehicleCity?.map((data) => tempCities.push(data.id));
-    VehicleCustomer &&
-      VehicleCustomer?.map((data) => tempCustomers.push(data.id));
+    VehicleCustomer && VehicleCustomer?.map((data) => tempCustomers.push(data.id));
     VehicleZone && VehicleZone?.map((data) => tempZones.push(data.id));
-    VehicleZoneGroup &&
-      VehicleZoneGroup?.map((data) => tempZoneGroups.push(data.id));
+    VehicleZoneGroup && VehicleZoneGroup?.map((data) => tempZoneGroups.push(data.id));
+    VehicleLocation && VehicleLocation?.map((data) => tempLinkLocation.push(data.id));
+    VehicleLocationType && VehicleLocationType?.map((data) => tempLinkLocationType.push(data.id));
+
 
     var scheduleData = {};
     Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
@@ -295,8 +236,8 @@ function Vehicles(props) {
       customer: tempCustomers,
       link_zone: tempZones,
       link_zonegroup: tempZoneGroups,
-      link_location_type: VehicleLocationType,
-      link_location: VehicleLocation,
+      link_location_type: tempLinkLocationType,
+      link_location: tempLinkLocation,
       link_object: VehicleObject,
     };
     dispatch(AddVehicle(vehicleData));
@@ -919,49 +860,29 @@ function Vehicles(props) {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location Type </Form.Label>
-                              <Form.Select
-                                onChange={(e) =>
-                                  setVehicleLocationType(e.target.value)
-                                }
-                                value={VehicleLocationType}
-                                disabled={ActionType == "view"}
-                              >
-                                <option value="">Select Location Type</option>
-                                {allLocationType?.results?.map(
-                                  (locationData) => {
-                                    return (
-                                      <>
-                                        <option value={locationData.id}>
-                                          {locationData.name}
-                                        </option>
-                                      </>
-                                    );
-                                  }
-                                )}
-                              </Form.Select>
+                              <Multiselect
+                                options={allLocationType?.results}
+                                displayValue="name"
+                                selectedValues={VehicleLocationType}
+                                onSelect={(data) => setVehicleLocationType(data)}
+                                onRemove={(data) => setVehicleLocationType(data)}
+                                // disablePreSelectedValues={ActionType == "view"}
+                                disable={ActionType == "view"}
+                              />
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location </Form.Label>
-                              <Form.Select
-                                onChange={(e) =>
-                                  setVehicleLocation(e.target.value)
-                                }
-                                value={VehicleLocation}
-                                disabled={ActionType == "view"}
-                              >
-                                <option value="">Select location</option>
-                                {allLocation?.results?.map((locationData) => {
-                                  return (
-                                    <>
-                                      <option value={locationData.id}>
-                                        {locationData.name}
-                                      </option>
-                                    </>
-                                  );
-                                })}
-                              </Form.Select>
+                              <Multiselect
+                                options={allLocation?.results}
+                                displayValue="name"
+                                selectedValues={VehicleLocation}
+                                onSelect={(data) => setVehicleLocation(data)}
+                                onRemove={(data) => setVehicleLocation(data)}
+                                // disablePreSelectedValues={ActionType == "view"}
+                                disable={ActionType == "view"}
+                              />
                             </Form.Group>
                           </Col>
                           <Col lg={12}>
