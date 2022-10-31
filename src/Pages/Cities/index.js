@@ -25,6 +25,9 @@ import { MdChevronLeft } from "react-icons/md";
 import locationIcon from "../../assets/images/location-icon.svg";
 import removeIcon from "../../assets/images/remove-icon.svg";
 import mapImage from "../../assets/images/zone-demo-map.png";
+import delete_icon from "../../assets/images/delete.svg";
+import settings_icon from "../../assets/images/settings.svg";
+import addicon from "../../assets/images/add-icon.svg";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
@@ -60,6 +63,8 @@ function Cities(props) {
   const [currentPage, setCurrentPage] = useState(1);
   const [ActionId, setActionId] = useState("");
   const [showDeleteModal, setshowDeleteModal] = useState(false);
+  const [showVehicleModal, setshowVehicleModal] = useState(false);
+  // const [showVehicleModal, handleCityModalEdit] = useState(false);
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const addCityHandleShow = () => setaddCiteyshow(true);
@@ -70,6 +75,7 @@ function Cities(props) {
     setCityName("");
     setPolygonCoordinates([]);
   };
+  const handleVehicleModalClose = () => setshowVehicleModal(false);
 
   const addMarkerToMap = (data) => {
     setCityName(data.display_name);
@@ -217,6 +223,56 @@ function Cities(props) {
                             <td>Jhone | 23, street London +30 5678 445 454</td>
                             <td>Supervisor</td>
                           </tr>
+                          <tr>
+                            <td>
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                              />
+                            </td>
+                            <td>Customer 2</td>
+                            <td>Contractor</td>
+                            <td>London</td>
+                            <td>
+                              <span class="table-badge">Zone A</span>
+                            </td>
+                            <td>Jhone | 23, street London +30 5678 445 454</td>
+                            <td>Supervisor</td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                                checked
+                              />
+                            </td>
+                            <td>Customer</td>
+                            <td>Contractor</td>
+                            <td>London</td>
+                            <td>
+                              <span class="table-badge">Zone A</span>
+                            </td>
+                            <td>Jhone | 23, street London +30 5678 445 454</td>
+                            <td>Supervisor</td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                                checked
+                              />
+                            </td>
+                            <td>Customer</td>
+                            <td>Contractor</td>
+                            <td>London</td>
+                            <td>
+                              <span class="table-badge">Zone A</span>
+                            </td>
+                            <td>Jhone | 23, street London +30 5678 445 454</td>
+                            <td>Supervisor</td>
+                          </tr>
                         </tbody>
                       </Table>
                     </div>
@@ -225,29 +281,205 @@ function Cities(props) {
                 <Modal.Footer>
                   <div className="model-footer-left">
                     <Button
-                      className="btn-null"
-                      variant=""
-                      onClick={handleClose}
+                      className="london-btn btn-null"
+                      variant="#fff"
                     >
-                      Cancel
+                      <img src={addicon} alt="" />
+
+                      Add Selected (2)
                     </Button>
                   </div>
+
+                </Modal.Footer>
+              </Modal>
+            </Col>
+
+            <Col lg={12}>
+              <Modal
+                className="new-wastemgmt-model add-customer-model"
+                show={showVehicleModal}
+                onHide={handleVehicleModalClose}
+              >
+                <Modal.Header closeButton>
+                  <Modal.Title>
+                    Add Vehicle (s) to <span>London</span>
+                  </Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                  <div className="dashboard-table-box">
+                    <div className="dashboard-table customers-list-table ">
+                      <Table>
+                        <thead>
+                          <tr>
+                            <th>
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                              />
+                            </th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>CUSTOMER</th>
+                            <th>WORKING shift</th>
+                            <th>DRIVER</th>
+                            <th>CREATED BY</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                              />
+                            </td>
+                            <td className="add-vechicle-active">as-dfg45</td>
+                            <td>Cybertruck</td>
+                            <td>London Sub-Contractor</td>
+                            <td>
+                              <span class="table-badge">See Schedule   </span>
+                            </td>
+                            <td>Panos Karafskl</td>
+                            <td>Supervisor</td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                              />
+                            </td>
+                            <td className="add-vechicle-active">Customer 2</td>
+                            <td>Contractor</td>
+                            <td>London</td>
+                            <td>
+                              <span class="table-badge">Zone A</span>
+                            </td>
+                            <td>Jhone | 23, street London +30 5678 445 454</td>
+                            <td>Supervisor</td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                              />
+                            </td>
+                            <td className="add-vechicle-active">Customer 2</td>
+                            <td>Contractor</td>
+                            <td>London</td>
+                            <td>
+                              <span class="table-badge">Zone A</span>
+                            </td>
+                            <td>Jhone | 23, street London +30 5678 445 454</td>
+                            <td>Supervisor</td>
+                          </tr>
+                        </tbody>
+                      </Table>
+                    </div>
+                  </div>
+                </Modal.Body>
+                <Modal.Footer>
+                  <div className="model-footer-left">
+                    <Button
+                      className="london-btn btn-null"
+                      variant="#fff"
+                    >
+                      <img src={addicon} alt="" />
+
+                      Add Selected
+                    </Button>
+                  </div>
+
+                </Modal.Footer>
+              </Modal>
+            </Col>
+          </Row>
+
+          {/* <Row>
+            <Col lg={12}>
+              <Modal
+                className="new-wastemgmt-model"
+                show={addCiteyshow}
+                onHide={addCityHandleClose}
+              >
+                <Modal.Header closeButton>
+                  <Modal.Title>Edit City</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                  <Col lg={6}>
+                    <Form.Group className="mb-3" controlId="">
+                      <Form.Label>
+                        City Name <span className="require-star">*</span>{" "}
+                      </Form.Label>
+                      <Form.Control
+                        type="name"
+                        placeholder="Search City"
+                        onChange={(e) => handleCityName(e)}
+                        value={CityName}
+                      />
+                      {AutocompleteList.length > 0 ? (
+                        <div class="dropdowndiv">
+                          <ul className="dropdowndivul">
+                            {AutocompleteList.map((todo) => {
+                              return (
+                                <li onClick={() => addMarkerToMap(todo)}>
+                                  {todo.display_name}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ) : (
+                        ""
+                      )}
+                    </Form.Group>
+                  </Col>
+                  <Row>
+                    <Col lg={12}>
+                      <div
+                        className="new-zone-map"
+                        style={{ height: "500px" }}
+                      >
+                        <EditPolygonGoogleMap
+                                  // onClick={}
+                                  // onChange={}
+                                  editMode={false}
+                                  coordinates={PolygonCoordinates}
+                                  edit
+                                />
+                        <GoogleCityPolygonMap
+                          option={selectedOption}
+                          handleCordinateVal={handleCordinateVal}
+                        />
+                        <MapboxMap onChange={handleCoordinates} />
+                      </div>
+                    </Col>
+                  </Row>
+                </Modal.Body>
+                <Modal.Footer className="modelfooter">
+                  <div className="model-footer-left"></div>
+
                   <div className="model-footer-right">
-                    <Button className="btn-outline" variant="">
-                      Save & Add Another
+                    <Button
+                      className="btn-null"
+                      variant=""
+                      onClick={addCityHandleClose}
+                    >
+                      Cancel
                     </Button>
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={handleClose}
+                      onClick={handleSaveCity}
                     >
-                      Save Place
+                      Create new city
                     </Button>
                   </div>
                 </Modal.Footer>
               </Modal>
             </Col>
-          </Row>
+          </Row> */}
 
           <Row className="mt-3">
             <Col lg={4}>
@@ -257,6 +489,7 @@ function Cities(props) {
                     <Button className="zone-btn" onClick={addCityHandleShow}>
                       + Add City
                     </Button>)}
+
                   <Modal
                     className="new-wastemgmt-model"
                     show={addCiteyshow}
@@ -295,6 +528,19 @@ function Cities(props) {
                           {/* <img src={mapImage} alt="" className="mt-4" /> */}
                         </Form.Group>
                       </Col>
+                      <Col lg={12}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Location <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control
+                            type="name"
+                            placeholder="Seach location"
+                            onChange={(e) => handleCityName(e)}
+                            value={CityName}
+                          />
+                        </Form.Group>
+                      </Col>
 
                       <Row>
                         <Col lg={12}>
@@ -303,12 +549,12 @@ function Cities(props) {
                             style={{ height: "500px" }}
                           >
                             {/* <EditPolygonGoogleMap
-                                  // onClick={}
-                                  // onChange={}
-                                  editMode={false}
-                                  coordinates={PolygonCoordinates}
-                                  edit
-                                /> */}
+              // onClick={}
+              // onChange={}
+              editMode={false}
+              coordinates={PolygonCoordinates}
+              edit
+            /> */}
                             <GoogleCityPolygonMap
                               option={selectedOption}
                               handleCordinateVal={handleCordinateVal}
@@ -339,6 +585,7 @@ function Cities(props) {
                       </div>
                     </Modal.Footer>
                   </Modal>
+
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
@@ -414,12 +661,12 @@ function Cities(props) {
                             </p> */}
                           </div>
                           <div className="city-location-right mb-2">
-                            <Button
+                            {/* <Button
                               className="city-location-btn-delete me-3"
                               variant=""
                             >
                               View
-                            </Button>
+                            </Button> */}
                             <Button
                               className="city-location-btn-delete"
                               variant=""
@@ -516,20 +763,22 @@ function Cities(props) {
                                           type="switch"
                                           className=""
                                           id="custom-switch"
+                                          checked
                                         />
                                       </li>
                                       <li>
                                         <span className="purple"></span>{" "}
-                                        <h5>Locations (5)</h5>
+                                        <h5>Location <br></br>Groups (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""
                                           id="custom-switch"
+                                          checked
                                         />
                                       </li>
                                       <li>
                                         <span className="grey"></span>{" "}
-                                        <h5>Locations (5)</h5>
+                                        <h5>Zone (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""
@@ -538,7 +787,7 @@ function Cities(props) {
                                       </li>
                                       <li>
                                         <span className="light-orange"></span>{" "}
-                                        <h5>Locations (5)</h5>
+                                        <h5>Zone <br></br>Groups (5)</h5>
                                         <Form.Check
                                           type="switch"
                                           className=""
@@ -574,6 +823,7 @@ function Cities(props) {
                                       <Modal
                                         show={addCityContactshow}
                                         onHide={addCityContactHandleClose}
+                                        className="add-new-city"
                                       >
                                         <Modal.Header closeButton>
                                           <Modal.Title>
@@ -596,7 +846,7 @@ function Cities(props) {
                                                   </Form.Label>
                                                   <Form.Control
                                                     type="Text"
-                                                    placeholder="Name Here"
+                                                    placeholder="Max Smith"
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -614,7 +864,7 @@ function Cities(props) {
                                                   </Form.Label>
                                                   <Form.Control
                                                     type="Text"
-                                                    placeholder="Email Here"
+                                                    placeholder="email@email.com"
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -631,7 +881,7 @@ function Cities(props) {
                                                   </Form.Label>
                                                   <Form.Control
                                                     type="Text"
-                                                    placeholder="Phone Here"
+                                                    placeholder="54645646                            "
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -658,6 +908,15 @@ function Cities(props) {
                                                 addCityContactHandleClose
                                               }
                                             >
+                                              Delete
+                                            </Button>
+                                            <Button
+                                              className="btn-fill"
+                                              variant=""
+                                              onClick={
+                                                addCityContactHandleClose
+                                              }
+                                            >
                                               Save
                                             </Button>
                                           </div>
@@ -674,10 +933,13 @@ function Cities(props) {
                                         <h3>Max Smith</h3>
                                         <p>info@email.com</p>
                                         <p className="contact-email-id">
-                                          info@email.cpm
+                                          +30 5669486498
                                         </p>
+                                        <Button className="btn-remove btn-edit">
+                                          <img src={settings_icon} alt="" /> Edit
+                                        </Button>
                                         <Button className="btn-remove">
-                                          <img src={removeIcon} alt="" /> Remove
+                                          <img src={delete_icon} alt="" /> Remove
                                         </Button>
                                       </div>
                                     </div>
@@ -818,7 +1080,7 @@ function Cities(props) {
                                           <Button
                                             variant=""
                                             className="btn btn-fill"
-                                            onClick={handleShow}
+                                            onClick={() => setshowVehicleModal(true)}
                                           >
                                             <img src={addIconColor} alt="" />{" "}
                                             Add Vehicles

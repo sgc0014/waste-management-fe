@@ -834,7 +834,7 @@ function VehicleGroups(props) {
                        
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
-                        <Col lg={6}>
+                        <Col lg={12}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>
                               Assign to Customer <span className="require-star">*</span>{" "}
@@ -849,6 +849,12 @@ function VehicleGroups(props) {
                               // disablePreSelectedValues={ActionType == "view"}
                               disable={ActionType == "view"}
                             />
+                             <div className="position-relative">
+                                  <a href="#" className="add-location-icon">
+                                    <img src={addLocation} className alt="" />
+                                  </a>
+                                </div>
+
                           </Form.Group>
                         </Col></>)}
                       <Col lg={6}>

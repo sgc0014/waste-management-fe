@@ -803,7 +803,7 @@ function LocationTypes(props) {
                           <CustomizedButton
                             onClick={() => openLocationGroupModal()}
                             icon={addIconColor}
-                            name="Add Group"
+                            name="Add Group Type"
                           />
                         ) : (
                           ""
@@ -821,7 +821,7 @@ function LocationTypes(props) {
                           <CustomizedButton
                             onClick={handleShow}
                             icon={addIconColor}
-                            name="Add Type"
+                            name="Add Location Type"
                             className="btn btn-fill"
                           />
                         ) : (
