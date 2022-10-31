@@ -296,7 +296,7 @@ const UserDetails = (props) => {
                                         <label class="form-label" for="">Login Sessions</label>
                                       </div>
                                     </Col>
-                                    <Col lg={6}>
+                                    <Col lg={8}>
                                       <div className="profile_events">
                                         <Table>
                                           <thead>
@@ -318,13 +318,13 @@ const UserDetails = (props) => {
                                               <td>Australia</td>
                                               <td>Safari - iOS</td>
                                               <td>207.17.48.227</td>
-                                              <td>23 seconds ago</td>
+                                              <td>3 days ago</td>
                                             </tr>
                                             <tr>
                                               <td>Australia</td>
                                               <td>Chrome - Windows</td>
-                                              <td>207.34.43.19</td>
-                                              <td>23 seconds ago</td>
+                                              <td></td>
+                                              <td>last week</td>
                                             </tr>
                                           </tbody>
                                         </Table>

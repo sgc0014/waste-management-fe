@@ -649,50 +649,48 @@ function Drivers(props) {
                                 </Form.Select>
                               </Form.Group>
                             </Col>
-                            <Row>
-                              <Col lg={12}>
-                                <Form.Group className="" controlId="">
-                                  <Form.Label>Assign Vehicle(s)</Form.Label>
-                                  <div className="custom-search">
-                                    <Multiselect
-                                      options={Vehicles}
-                                      displayValue="name"
-                                      selectedValues={DriverVehicle}
-                                      onSelect={(data) =>
-                                        setDriverVehicle(data)
-                                      }
-                                      onRemove={(data) =>
-                                        setDriverVehicle(data)
-                                      }
-                                    />
-                                    <div className="position-relative">
-                                      <a href="#" className="add-location-icon">
-                                        <img src={addLocation} className alt="" />
-                                      </a>
-                                    </div>
+                            <Col lg={12}>
+                              <Form.Group className="" controlId="">
+                                <Form.Label>Assign Vehicle(s)</Form.Label>
+                                <div className="custom-search">
+                                  <Multiselect
+                                    options={Vehicles}
+                                    displayValue="name"
+                                    selectedValues={DriverVehicle}
+                                    onSelect={(data) =>
+                                      setDriverVehicle(data)
+                                    }
+                                    onRemove={(data) =>
+                                      setDriverVehicle(data)
+                                    }
+                                  />
+                                  <div className="position-relative">
+                                    <a href="#" className="add-location-icon">
+                                      <img src={addLocation} className alt="" />
+                                    </a>
                                   </div>
-                                </Form.Group>
-                                {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br />
-                                  <Form.Group className="" controlId="">
-                                    <Form.Label>Assign Customer(s)</Form.Label>
-                                    <Multiselect
-                                      options={CustomersOptions}
-                                      displayValue="name"
-                                      selectedValues={Customers}
-                                      onSelect={(data) => setCustomers(data)}
-                                      onRemove={(data) => setCustomers(data)}
-                                    // disable={ActionType=='view'}
-                                    />
-                                    <div className="position-relative">
-                                      <a href="#" className="add-location-icon">
-                                        <img src={addLocation} className alt="" />
-                                      </a>
-                                    </div>
+                                </div>
+                              </Form.Group>
+                              {CheckIsItAccessible("assignCustomer", "zone_group") && (<><br />
+                                <Form.Group className="" controlId="">
+                                  <Form.Label>Assign Customer(s)</Form.Label>
+                                  <Multiselect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={Customers}
+                                    onSelect={(data) => setCustomers(data)}
+                                    onRemove={(data) => setCustomers(data)}
+                                  // disable={ActionType=='view'}
+                                  />
+                                  <div className="position-relative">
+                                    <a href="#" className="add-location-icon">
+                                      <img src={addLocation} className alt="" />
+                                    </a>
+                                  </div>
 
-                                  </Form.Group></>
-                                )}
-                              </Col>
-                            </Row>
+                                </Form.Group></>
+                              )}
+                            </Col>
                           </Row>
                         </Form>
                       </Modal.Body>
@@ -976,7 +974,7 @@ function Drivers(props) {
                   ) : (
                     ""
                   )}
-                
+
                 </Row>
                 {/* {viewAction && CheckIsItAccessible("assignCustomer", "zone_group") && (
                 <Col lg={6}>
