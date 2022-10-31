@@ -27,9 +27,6 @@ import alertImage from "../../assets/images/alert.png";
 import mapImage from "../../assets/images/map.png";
 import closeIcon from "../../assets/images/close.svg";
 import serviceIcon from "../../assets/images/service.svg";
-
-
-
 import "../../Css/Contracts.css";
 
 function Contracts(props) {
@@ -43,19 +40,6 @@ function Contracts(props) {
   return (
     <>
       <div className="getting-started-wrp">
-        <div className="sidebar-view myContracts">
-          <div className="sidebar-view-page-title">
-            <h6>My <br /> Contracts</h6>
-          </div>
-          <div className="sidebar-view-sub-menu">
-            <p>There are no contracts added yet.</p>
-            <p>Kickstart your CRM by adding a your first customer</p>
-            <Button className="btn btn-fill btn" variant="">
-              <span>+</span> <span>Add New Contract</span>
-            </Button>
-          </div>
-        </div>
-
         <div className="dashboard-view">
           <Container fluid>
             <Row>
@@ -144,8 +128,8 @@ function Contracts(props) {
                                 </Col>
                                 <Col lg={12}>
                                   <Form.Group className="mb-3">
-                                  <Form.Label column sm="5" >
-                                  Contract Type
+                                    <Form.Label column sm="5" >
+                                      Contract Type
                                       <span className="require-star">*</span>
                                     </Form.Label>
                                     <Form.Select aria-label="Default select example">

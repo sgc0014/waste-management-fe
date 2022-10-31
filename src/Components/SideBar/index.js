@@ -155,7 +155,19 @@ const SideBar = () => {
                         </Nav>
                       </Navbar>
                     </div>
-
+                    {path === "/contracts" ?
+                      <div className="sidebar-view myContracts">
+                        <div className="sidebar-view-page-title">
+                          <h6>My <br /> Contracts</h6>
+                        </div>
+                        <div className="sidebar-view-sub-menu">
+                          <p>There are no contracts added yet.</p>
+                          <p>Kickstart your CRM by adding a your first customer</p>
+                          <Button className="btn btn-fill btn" variant="">
+                            <span>+</span> <span>Add New Contract</span>
+                          </Button>
+                        </div>
+                      </div> : ''}
 
                     {path !== "/contracts" &&
                       path !== "/" &&
