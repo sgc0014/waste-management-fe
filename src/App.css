@@ -27,7 +27,7 @@
   background-color: transparent;
   display: none;
   transition: all 0.5s ease;
-  
+
 }
 
 .sidebar-view:hover::-webkit-scrollbar {
@@ -40,6 +40,34 @@
   background-color: transparent;
 }
 
+.user-detail {
+  max-width: 275px;
+  width: 100%;
+  background: #FFFFFF;
+  box-shadow: 0px 0px 50px rgba(82, 63, 105, 0.15);
+  border-radius: 6.175px;
+  position: absolute;
+  z-index: 9;
+  left: 20px;
+  bottom: 90px;
+}
+
+.user-detail a {
+  text-decoration: none;
+  color: #7E8299;
+}
+.user-detail-txt h5{
+  font-size: 15px;
+  color: #181C32;
+}
+.user-detail-txt p{
+  font-size: 11px;
+  color: #A1A5B7;
+  font-weight: 400;
+}
+.user-detail li {
+  margin-bottom: 22px;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
