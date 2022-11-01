@@ -16,6 +16,7 @@
     background-color: #fff;
     padding: 0 0 10px 0;
     border-radius: 0 0 11.005px 11.005px;
+    
 }
 
 .city-location-left h3 {
@@ -24,6 +25,23 @@
     font-size: 19px;
     line-height: 29px;
     color: #3F4254;
+    margin-bottom: 10px;
+}
+
+.contracts-box {
+    border: 1px solid #E4E6EF;
+    border-radius: 6.175px;
+    padding: 5px 15px;
+    padding-right: 32px;
+    margin-right: 20px;
+}
+.contracts-box h6{
+    font-size: 20px;
+    color: #181C32;
+}
+.contracts-box p{
+    font-size: 14px;
+    color: #B5B5C3;
     margin-bottom: 0;
 }
 
@@ -45,10 +63,11 @@
     border-radius: 5px;
     display: inline-block;
     /* padding: 8px 7px; */
-    position:absolute;
+    position: absolute;
     top: 10px;
     left: 5px;
 }
+
 .map-icon img:last-child {
     border-top: 2px solid gray;
 }

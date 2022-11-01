@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Buffer } from 'buffer';
 import {
   Col,
   Row,
@@ -24,6 +25,8 @@ import { RiDeleteBin6Line } from "react-icons/ri";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import addInviteUser from "../../assets/images/add-Invite-User.svg";
 import deleteicon from "../../assets/images/delete.svg";
+import userprofile from "../../assets/images/profile-svg.svg"
+
 import { HiFilter } from 'react-icons/hi';
 import Header from "../../Components/Header";
 import "../../Css/UserList.css";
@@ -38,28 +41,32 @@ import {
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
 
-const UserDetails = (props) => {
+const Profile = (props) => {
   const { show, handleClose, handleShow } = props;
   const { singleUser, allRoles, successDeleteUser, successUpdateUser } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const currentUrl = window.location.pathname;
-  var userId = currentUrl.substring(currentUrl.lastIndexOf('/') + 1);
-
+  
   const [InviteUserShow, setShow] = useState(false);
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
   const [Email, setEmail] = useState("");
   const [Role, setRole] = useState("");
-  const [ActionType, setActionType] = useState("view");
+  const [ActionType, setActionType] = useState("edit");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
-
+  const [userId, setuserId] = useState("");
+  
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const InviteUserHandleClose = () => setShow(false);
   const InviteUserHandleShow = () => setShow(true);
 
   useEffect(() => {
-    dispatch(getSingleUser(userId));
+    let base64Url = localStorage.getItem("token").split('.')[1]; // token you get
+    let base64 = base64Url.replace('-', '+').replace('_', '/');
+    let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
+    const User_Id = decodedData?.user_id;
+    setuserId(User_Id);
+    dispatch(getSingleUser(User_Id));
     dispatch(getAllRoles());
   }, []);
 
@@ -121,7 +128,6 @@ const UserDetails = (props) => {
     if (successUpdateUser == 200) {
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
-      setActionType('view');
     }
   }, [successUpdateUser]);
 
@@ -138,18 +144,24 @@ const UserDetails = (props) => {
                 <div className="city-details-wrp profile_page_wrp">
                   <div className="profile_img_details">
                     <div className="city-image profile_img">
-                      <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p>
+                      {/* <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p> */}
+                      <img src={userprofile} />
                     </div>
-                    <div className="city-location-left profile_heading">
+                    <div className="city-location-left profile_heading me-4">
                       <h3>{singleUser.first_name} {singleUser.last_name}</h3>
                       <p>{singleUser?.role?.name} </p>
                     </div>
-                  </div>
-                  <div className="city-details-text profile-details-text ">
-                    <div className="city-location profile_location">
-                      <div className="city-location-right">
-                        <Nav.Link href="/users"><Button className="city-location-btn-delete" variant="">User List</Button></Nav.Link>
-                      </div>
+                    <div className="contracts-box">
+                      <h6>3</h6>
+                      <p>Contracts</p>
+                    </div>
+                    <div className="contracts-box">
+                      <h6>75</h6>
+                      <p>Contracts</p>
+                    </div>
+                    <div className="contracts-box">
+                      <h6>300</h6>
+                      <p>Contracts</p>
                     </div>
                   </div>
                 </div>
@@ -177,7 +189,7 @@ const UserDetails = (props) => {
                             <Row>
                               <Col lg={12}>
                                 <div className="add-contact">
-                                  <p>User Details</p>
+                                  <p>Edit Details</p>
                                 </div>
                               </Col>
                               <Col lg={12}>
@@ -219,40 +231,34 @@ const UserDetails = (props) => {
                                           </Col>
                                           <Col lg={12}>
                                             <div className="administrator">
-                                              {
-                                                allRoles?.results?.map((data) => {
-                                                  return (
-                                                    <div className="new-user-role-list">
-                                                      <div className="new-user-role-check">
-                                                        <Form.Check
-                                                          inline
-                                                          type="checkbox"
-                                                          id="accountAdmin"
-                                                          checked={Role == data.id}
-                                                          onChange={() => setRole(data.id)}
-                                                          disabled={ActionType == 'view'}
-                                                        />
-                                                      </div>
-                                                      <div className="new-user-role-title">
-                                                        <Form.Group>
-                                                          <Form.Label htmlFor="accountAdmin">
-                                                            {data.name}
-                                                          </Form.Label>
-                                                          <p>
-                                                            Best for business owners and company
-                                                            administrators
-                                                          </p>
-                                                        </Form.Group>
-                                                      </div>
-                                                    </div>);
-                                                })
-                                              }
+                                              <div className="new-user-role-list">
+                                                <div className="new-user-role-check">
+                                                  <Form.Check
+                                                    inline
+                                                    type="checkbox"
+                                                    id="accountAdmin"
+                                                    checked
+                                                    disabled={ActionType == 'view'}
+                                                  />
+                                                </div>
+                                                <div className="new-user-role-title">
+                                                  <Form.Group>
+                                                    <Form.Label htmlFor="accountAdmin">
+                                                      {singleUser?.role?.name}
+                                                    </Form.Label>
+                                                    <p>
+                                                      Best for business owners and company
+                                                      administrators
+                                                    </p>
+                                                  </Form.Group>
+                                                </div>
+                                              </div>
                                               {
                                                 ActionType != 'view' &&
                                                 <div className="profile_page_button">
                                                   <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateUser()}>Save</button>
                                                   <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button>
-                                                  <Button variant="" className="btn-null" onClick={() => setActionType('view')}>
+                                                  <Button variant="" className="btn-null">
                                                     Cancel
                                                   </Button>
                                                 </div>
@@ -264,10 +270,10 @@ const UserDetails = (props) => {
                                     </Col >
                                     <Col lg={6}>
 
-                                      <div className="city-location-right text-right">
+                                      {/* <div className="city-location-right text-right">
                                         {ActionType == 'view' && <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={deleteicon} alt="" /></a>}
                                         <Button className="city-location-btn-delete ms-3" variant="" onClick={() => setActionType('edit')} disabled={ActionType == 'edit'} >Edit</Button>
-                                      </div >
+                                      </div > */}
                                     </Col >
                                   </Row >
                                 </div >
@@ -377,7 +383,7 @@ const UserDetails = (props) => {
                                       <div className="events">
                                         <div className="e_heading">
                                           <div class="security-options-heading">
-                                            <label class="form-label" for="">Login Sessions</label>
+                                            <label class="form-label" for="">Events</label>
                                           </div>
                                           <div className="downloadReport">
                                             <Button className="Download_Report_button" variant="">Download Report</Button>
@@ -493,4 +499,4 @@ const UserDetails = (props) => {
   );
 };
 
-export default UserDetails;
+export default Profile;

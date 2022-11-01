@@ -19,7 +19,8 @@ import ZoneTypes from "../Pages/ZoneTypes";
 import ZoneGroups from "../Pages/ZoneGroups";
 import Objects from "../Pages/Objects";
 import Roles from "../Pages/Roles";
-import UserDetails from "../Pages/Users/profile";
+import UserDetails from "../Pages/Users/userdetails";
+import Profile from "../Pages/Users/profile";
 import Dashboard from "../Pages/Dashboard";
 import { Routes } from "react-router-dom";
 import LayoutContainer from "../Containers/LayoutContainer";
@@ -52,6 +53,7 @@ export default function RoutesWrapper() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/drivers" element={<Drivers />} />
             <Route path="/userdetails/:id" element={<UserDetails />} component={UserDetails} />
+            <Route path="/myprofile" element={<Profile />} component={Profile} />
           </Route>
         </Route>
         <Route element={<PublicRoute />}>
