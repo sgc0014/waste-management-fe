@@ -28,6 +28,7 @@ import mapImage from "../../assets/images/zone-demo-map.png";
 import delete_icon from "../../assets/images/delete.svg";
 import settings_icon from "../../assets/images/settings.svg";
 import addicon from "../../assets/images/add-icon.svg";
+import mapicon from "../../assets/images/activity_zone.png";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
@@ -55,6 +56,7 @@ function Cities(props) {
     (state) => state.cityReducer
   );
   const [addCiteyshow, setaddCiteyshow] = useState(false);
+  const [editCityshow, seteditCityshow] = useState(false);
   const [addCityContactshow, setaddCityContactshow] = useState(false);
   const [CityName, setCityName] = useState("");
   const [AutocompleteList, setAutocompleteList] = useState([]);
@@ -64,12 +66,14 @@ function Cities(props) {
   const [ActionId, setActionId] = useState("");
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showVehicleModal, setshowVehicleModal] = useState(false);
-  // const [showVehicleModal, handleCityModalEdit] = useState(false);
+  const [editCityContactshow, seteditCityContactshow] = useState(false);
 
   const addCityHandleClose = () => setaddCiteyshow(false);
+  const editCityHandleClose = () => seteditCityshow(false);
   const addCityHandleShow = () => setaddCiteyshow(true);
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
+  const editCityContactHandleClose = () => seteditCityContactshow(false);
   const addCityContactHandleShow = () => {
     setaddCityContactshow(true);
     setCityName("");
@@ -396,12 +400,12 @@ function Cities(props) {
             </Col>
           </Row>
 
-          {/* <Row>
+          {<Row>
             <Col lg={12}>
               <Modal
                 className="new-wastemgmt-model"
-                show={addCiteyshow}
-                onHide={addCityHandleClose}
+                show={editCityshow}
+                onHide={editCityHandleClose}
               >
                 <Modal.Header closeButton>
                   <Modal.Title>Edit City</Modal.Title>
@@ -438,22 +442,27 @@ function Cities(props) {
                   <Row>
                     <Col lg={12}>
                       <div
-                        className="new-zone-map"
+                        className="new-zone-map citie-map"
                         style={{ height: "500px" }}
                       >
-                        <EditPolygonGoogleMap
-                                  // onClick={}
-                                  // onChange={}
+                        {/* <EditPolygonGoogleMap
+                                  onClick={() => seteditCityshow(true)}
+                                  onChange={}
                                   editMode={false}
                                   coordinates={PolygonCoordinates}
                                   edit
-                                />
+                                /> */}
                         <GoogleCityPolygonMap
                           option={selectedOption}
                           handleCordinateVal={handleCordinateVal}
                         />
-                        <MapboxMap onChange={handleCoordinates} />
+                        {/* <MapboxMap onChange={handleCoordinates} /> */}
+                        <div className="map-icon">
+                              <img src={mapicon} className=""/>
+                              <img src={delete_icon}/>
+                            </div>
                       </div>
+                      
                     </Col>
                   </Row>
                 </Modal.Body>
@@ -464,7 +473,7 @@ function Cities(props) {
                     <Button
                       className="btn-null"
                       variant=""
-                      onClick={addCityHandleClose}
+                      onClick={editCityHandleClose}
                     >
                       Cancel
                     </Button>
@@ -479,7 +488,7 @@ function Cities(props) {
                 </Modal.Footer>
               </Modal>
             </Col>
-          </Row> */}
+          </Row> }
 
           <Row className="mt-3">
             <Col lg={4}>
@@ -545,7 +554,7 @@ function Cities(props) {
                       <Row>
                         <Col lg={12}>
                           <div
-                            className="new-zone-map"
+                            className="new-zone-map citie-map"
                             style={{ height: "500px" }}
                           >
                             {/* <EditPolygonGoogleMap
@@ -560,6 +569,10 @@ function Cities(props) {
                               handleCordinateVal={handleCordinateVal}
                             />
                             {/* <MapboxMap onChange={handleCoordinates} /> */}
+                            <div className="map-icon">
+                              <img src={mapicon} />
+                              <img src={delete_icon}/>
+                            </div>
                           </div>
                         </Col>
                       </Row>
@@ -656,9 +669,9 @@ function Cities(props) {
                         <div className="city-location align-items-center">
                           <div className="city-location-left">
                             <h3>London</h3>
-                            {/* <p>
+                            <p>
                               <img src={locationIcon} alt="" /> London, UK
-                            </p> */}
+                            </p>
                           </div>
                           <div className="city-location-right mb-2">
                             {/* <Button
@@ -670,6 +683,7 @@ function Cities(props) {
                             <Button
                               className="city-location-btn-delete"
                               variant=""
+                              onClick={() => seteditCityshow(true)}
                             >
                               Edit
                             </Button>
@@ -846,6 +860,125 @@ function Cities(props) {
                                                   </Form.Label>
                                                   <Form.Control
                                                     type="Text"
+                                                    placeholder="Name Here"
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    {" "}
+                                                    Email
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="Email Here"
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    Phone
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="Phone Here                            "
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                            </Row>
+                                          </div>
+                                        </Modal.Body>
+                                        <Modal.Footer>
+                                          <div className="model-footer-left">
+                                            <Button
+                                              className="btn-null"
+                                              variant=""
+                                              onClick={
+                                                addCityContactHandleClose
+                                              }
+                                            >
+                                              Close
+                                            </Button>
+                                          </div>
+                                          <div className="model-footer-right">
+                                            {/* <Button
+                                              className="btn-fill"
+                                              variant=""
+                                              onClick={
+                                                addCityContactHandleClose
+                                              }
+                                            >
+                                              Delete
+                                            </Button> */}
+                                            <Button
+                                              className="btn-fill"
+                                              variant=""
+                                              onClick={
+                                                addCityContactHandleClose
+                                              }
+                                            >
+                                              Save
+                                            </Button>
+                                          </div>
+                                        </Modal.Footer>
+                                      </Modal>
+                                    </div>
+                                  </Col>
+                                  <Col lg={6}>
+                                    <div className="contact-box">
+                                      <div className="contact-profile-image">
+                                        <img alt="" />
+                                      </div>
+                                      <div className="contact-profile-details">
+                                        <h3>Max Smith</h3>
+                                        <p>info@email.com</p>
+                                        <p className="contact-email-id">
+                                          +30 5669486498
+                                        </p>
+
+                                        <Button className="btn-remove btn-edit" onClick={() => seteditCityContactshow(true)}>
+                                          <img src={settings_icon} alt="" />Edit
+                                        </Button>
+                                        <Modal
+                                        show={editCityContactshow}
+                                        onHide={editCityContactHandleClose}
+                                        className="add-new-city"
+                                      >
+                                        <Modal.Header closeButton>
+                                          <Modal.Title>
+                                          Edit  City Contact
+                                          </Modal.Title>
+                                        </Modal.Header>
+                                        <Modal.Body>
+                                          <div className=".new-wastemgmt-model">
+                                            <Row>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    Name{" "}
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
                                                     placeholder="Max Smith"
                                                   />
                                                 </Form.Group>
@@ -894,7 +1027,7 @@ function Cities(props) {
                                               className="btn-null"
                                               variant=""
                                               onClick={
-                                                addCityContactHandleClose
+                                                editCityContactHandleClose
                                               }
                                             >
                                               Close
@@ -904,9 +1037,9 @@ function Cities(props) {
                                             <Button
                                               className="btn-fill"
                                               variant=""
-                                              onClick={
-                                                addCityContactHandleClose
-                                              }
+                                              // onClick={
+                                              //   addCityContactHandleClose
+                                              // }
                                             >
                                               Delete
                                             </Button>
@@ -914,7 +1047,7 @@ function Cities(props) {
                                               className="btn-fill"
                                               variant=""
                                               onClick={
-                                                addCityContactHandleClose
+                                                editCityContactHandleClose
                                               }
                                             >
                                               Save
@@ -922,22 +1055,7 @@ function Cities(props) {
                                           </div>
                                         </Modal.Footer>
                                       </Modal>
-                                    </div>
-                                  </Col>
-                                  <Col lg={6}>
-                                    <div className="contact-box">
-                                      <div className="contact-profile-image">
-                                        <img alt="" />
-                                      </div>
-                                      <div className="contact-profile-details">
-                                        <h3>Max Smith</h3>
-                                        <p>info@email.com</p>
-                                        <p className="contact-email-id">
-                                          +30 5669486498
-                                        </p>
-                                        <Button className="btn-remove btn-edit">
-                                          <img src={settings_icon} alt="" /> Edit
-                                        </Button>
+
                                         <Button className="btn-remove">
                                           <img src={delete_icon} alt="" /> Remove
                                         </Button>
