@@ -51,7 +51,7 @@ export default function RoutesWrapper() {
             <Route path="/objects" element={<Objects />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/drivers" element={<Drivers />} />
-            <Route path="/userdetails/$1" element={<UserDetails />} />
+            <Route path="/userdetails/:id" element={<UserDetails />} component={UserDetails} />
           </Route>
         </Route>
         <Route element={<PublicRoute />}>

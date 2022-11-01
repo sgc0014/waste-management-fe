@@ -831,7 +831,7 @@ function VehicleGroups(props) {
                             )}
                           </Form.Select>
                         </Form.Group>
-                       
+
                       </Col>
                     
                       <Col lg={6}>
@@ -867,7 +867,7 @@ function VehicleGroups(props) {
                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           </Form.Group>
                         </Col></>)}
-                    
+
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -966,10 +966,10 @@ function VehicleGroups(props) {
                             // disablePreSelectedValues={ActionType == "view"}
                             disable={ActionType == "view"}
                           />
-                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
-                      
+
 
                       {/* <p class="model-fields-title mt-4">Driver Information</p>
                       <Col lg={6}>

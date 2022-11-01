@@ -27,9 +27,6 @@ import alertImage from "../../assets/images/alert.png";
 import mapImage from "../../assets/images/map.png";
 import closeIcon from "../../assets/images/close.svg";
 import serviceIcon from "../../assets/images/service.svg";
-
-
-
 import "../../Css/Contracts.css";
 
 function Contracts(props) {
@@ -131,8 +128,8 @@ function Contracts(props) {
                                 </Col>
                                 <Col lg={12}>
                                   <Form.Group className="mb-3">
-                                  <Form.Label column sm="5" >
-                                  Contract Type
+                                    <Form.Label column sm="5" >
+                                      Contract Type
                                       <span className="require-star">*</span>
                                     </Form.Label>
                                     <Form.Select aria-label="Default select example">

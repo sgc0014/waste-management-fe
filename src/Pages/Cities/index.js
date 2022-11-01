@@ -798,7 +798,7 @@ function Cities(props) {
                                           className=""
                                           id="custom-switch"
                                         />
-                                      </li>
+                                      </li >
                                       <li>
                                         <span className="light-orange"></span>{" "}
                                         <h5>Zone <br></br>Groups (5)</h5>
@@ -807,9 +807,9 @@ function Cities(props) {
                                           className=""
                                           id="custom-switch"
                                         />
-                                      </li>
-                                    </ul>
-                                  </Col>
+                                      </li >
+                                    </ul >
+                                  </Col >
                                   <Col lg={8}>
                                     <div className="city-map-box">
                                       <img
@@ -819,8 +819,8 @@ function Cities(props) {
                                       />
                                     </div>
                                   </Col>
-                                </Row>
-                              </Tab.Pane>
+                                </Row >
+                              </Tab.Pane >
                               <Tab.Pane eventKey="contacts" id="contacts">
                                 <Row>
                                   <Col lg={12}>
@@ -1272,17 +1272,17 @@ function Cities(props) {
                                   </Col>
                                 </Row>
                               </Tab.Pane>
-                            </Tab.Content>
-                          </Col>
-                        </Row>
-                      </Tab.Container>
-                    </div>
-                  </div>
-                </Col>
-              </Row>
-            </Col>
-          </Row>
-        </Container>
+                            </Tab.Content >
+                          </Col >
+                        </Row >
+                      </Tab.Container >
+                    </div >
+                  </div >
+                </Col >
+              </Row >
+            </Col >
+          </Row >
+        </Container >
         <Modal
           className="delete-location"
           show={showDeleteModal}
@@ -1336,7 +1336,7 @@ function Cities(props) {
           </Modal.Footer>
         </Modal> */}
         <ToastContainer />
-      </div>
+      </div >
     </>
   );
 }

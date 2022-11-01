@@ -173,6 +173,21 @@ const SideBar = () => {
                       </div> : ""}
 
                     {
+                    {path === "/contracts" ?
+                      <div className="sidebar-view myContracts">
+                        <div className="sidebar-view-page-title">
+                          <h6>My <br /> Contracts</h6>
+                        </div>
+                        <div className="sidebar-view-sub-menu">
+                          <p>There are no contracts added yet.</p>
+                          <p>Kickstart your CRM by adding a your first customer</p>
+                          <Button className="btn btn-fill btn" variant="">
+                            <span>+</span> <span>Add New Contract</span>
+                          </Button>
+                        </div>
+                      </div> : ''}
+
+                    {path !== "/contracts" &&
                       path !== "/" &&
                       path !== "/register" &&
                       path !== "/users" &&
@@ -183,11 +198,11 @@ const SideBar = () => {
                           <div className="user-image" onClick={() => setshowUserDetail(!showUserDetail)}>
                             <img src={userImage} alt="" />
                           </div>
-                          <div className="user-account">
+                          {localStorage.getItem("role") == 'admin' ? <div className="user-account">
                             <img src={userIcon} alt="" />
                             <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
-                          </div>
+                          </div> : ''}
                           <div className="back-arrow">
                             <img src={backArrow} alt="" />
                           </div>
