@@ -361,7 +361,7 @@ function LocationTypeGroup(props) {
                 onHide={handleEditModalClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>Edit Location Group</Modal.Title>
+                  <Modal.Title>Edit New Location Group</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
@@ -422,7 +422,7 @@ function LocationTypeGroup(props) {
                         </Form.Group>
                       </Col>
 
-            
+{/*             
                       {CheckIsItAccessible("assignCustomer", "location_group") && (
                         <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
@@ -435,7 +435,7 @@ function LocationTypeGroup(props) {
                             onRemove={(data) => setCustomers(data)}
                           />
                         </Col>
-                      )}
+                      )} */}
                       <Col lg={6}>
                         <Form.Group
                           className="mb-3 zone-type-created"
@@ -492,7 +492,7 @@ function LocationTypeGroup(props) {
                 onHide={handleViewModalClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>View Location Group</Modal.Title>
+                  <Modal.Title>View New Location Group</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
@@ -500,7 +500,7 @@ function LocationTypeGroup(props) {
                       <Col lg={6}>
                         <Form.Group className="zone-type-name" controlId="">
                           <Form.Label>
-                            Location Group Name{" "}
+                            Location Type Group Name{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control
@@ -552,7 +552,7 @@ function LocationTypeGroup(props) {
                           </div>
                         </Form.Group>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "location_group") && (
+                      {/* {CheckIsItAccessible("assignCustomer", "location_group") && (
                         <Col lg={6}>
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
@@ -564,7 +564,7 @@ function LocationTypeGroup(props) {
                             disable
                           />
                         </Col>
-                      )}
+                      )} */}
                       <Col lg={6}>
                         <Form.Group
                           className="mb-3 zone-type-created"
@@ -720,7 +720,7 @@ function LocationTypeGroup(props) {
                             variant=""
                             onClick={() => setshowAddTypeModal(true)}
                             icon={addIconColor}
-                            name="Add Type"
+                            name="Add Location Type"
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
@@ -737,7 +737,7 @@ function LocationTypeGroup(props) {
                             className="btn btn-fill"
                             onClick={handleShow}
                             icon={addIconColor}
-                            name="Add Group"
+                            name="Add Location Group"
                           />
                         )}
                       </>

@@ -118,7 +118,7 @@ const AddGroup = (props) => {
 
   return (
     <>
-      <Modal className="new-wastemgmt-model" show={show} onHide={handleClose}>
+      <Modal className="new-wastemgmt-model " show={show} onHide={handleClose}>
         <Modal.Header closeButton>
           <Modal.Title>Add New Location Group</Modal.Title>
         </Modal.Header>
@@ -155,21 +155,7 @@ const AddGroup = (props) => {
                   </FloatingLabel>
                 </Form.Group>
               </Col>
-              <Col lg={12} className="hide-option-preview">
-                <Form.Label>
-                  Add Location(s)<span className="require-star">*</span>
-                </Form.Label>
-                <Multiselect
-                  options={location}
-                  displayValue="name"
-                  selectedValues={locationTypeGroupLocation}
-                  onSelect={(data) => setLocationTypeGroupLocation(data)}
-                  onRemove={(data) => setLocationTypeGroupLocation(data)}
-                />
-                <div className="position-relative">
-                   <a href="#" className="add-location-icon"> 
-                   <img src={addLocation} className alt="" /> </a> </div>
-              </Col>
+       
               {/* <Col lg={6}>
                 <Form.Group className="mb-3 zone-type-created" controlId="">
                   <Form.Label>Grouped Locations</Form.Label>

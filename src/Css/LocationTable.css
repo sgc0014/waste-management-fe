@@ -21,18 +21,33 @@
 
 
 ul.optionContainer li.lhyQmCtWOINviMz0WG_gr {
-    background: #009EF7;
-    opacity: 20%;
+    background: rgb(0 158 247 / 20%);
+    opacity: 100%;
+    color: #009EF7;
 }
 
-/* .optionContainer ._3vt7_Mh4hRCFbp__dFqBCI li:hover {
-    background: #009EF7;
-    opacity: 20%;
+ul.optionContainer .highlight {
+    position: relative;
+}
+
+ul.optionContainer .highlight::before {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-image: url(../assets/images/true\ \(2\).png);
+    background-repeat: no-repeat;
+    right: -15px;
+    top: 30%;
+}
+
+/* ._3vt7_Mh4hRCFbp__dFqBCI li:hover {
+  
 } */
 
-._3vt7_Mh4hRCFbp__dFqBCI li:hover {
-    background: #009EF7;
-    opacity: 20%;
+._3vt7_Mh4hRCFbp__dFqBCI ul li:hover {
+    background: rgb(0 158 247 / 20%);
+    opacity: 100%;
     color: #009EF7;
 }
 
@@ -40,6 +55,7 @@ ul.optionContainer li.lhyQmCtWOINviMz0WG_gr {
     background: #FFFFFF;
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     border: none;
+    overflow-x: hidden;
 
 }
 
@@ -404,6 +420,7 @@ a.dropdown-item {
     left: 0;
     top: 50%;
     transform: translateY(-50%);
+    cursor: pointer;
 }
 
 .user-account {

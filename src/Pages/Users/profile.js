@@ -219,57 +219,61 @@ const UserDetails = (props) => {
                                           </Col>
                                           <Col lg={12}>
                                             <div className="administrator">
-                                              {allRoles?.results?.map((data) => {
-                                                return (
-                                                  <div className="new-user-role-list">
-                                                    <div className="new-user-role-check">
-                                                      <Form.Check
-                                                        inline
-                                                        type="checkbox"
-                                                        id="accountAdmin"
-                                                        checked={Role == data.id}
-                                                        onChange={() => setRole(data.id)}
-                                                        disabled={ActionType == 'view'}
-                                                      />
-                                                    </div>
-                                                    <div className="new-user-role-title">
-                                                      <Form.Group>
-                                                        <Form.Label htmlFor="accountAdmin">
-                                                          {data.name}
-                                                        </Form.Label>
-                                                        <p>
-                                                          Best for business owners and company
-                                                          administrators
-                                                        </p>
-                                                      </Form.Group>
-                                                    </div>
-                                                  </div>);
-                                              })}
-                                              {ActionType != 'view' &&
+                                              {
+                                                allRoles?.results?.map((data) => {
+                                                  return (
+                                                    <div className="new-user-role-list">
+                                                      <div className="new-user-role-check">
+                                                        <Form.Check
+                                                          inline
+                                                          type="checkbox"
+                                                          id="accountAdmin"
+                                                          checked={Role == data.id}
+                                                          onChange={() => setRole(data.id)}
+                                                          disabled={ActionType == 'view'}
+                                                        />
+                                                      </div>
+                                                      <div className="new-user-role-title">
+                                                        <Form.Group>
+                                                          <Form.Label htmlFor="accountAdmin">
+                                                            {data.name}
+                                                          </Form.Label>
+                                                          <p>
+                                                            Best for business owners and company
+                                                            administrators
+                                                          </p>
+                                                        </Form.Group>
+                                                      </div>
+                                                    </div>);
+                                                })
+                                              }
+                                              {
+                                                ActionType != 'view' &&
                                                 <div className="profile_page_button">
                                                   <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateUser()}>Save</button>
                                                   <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button>
                                                   <Button variant="" className="btn-null" onClick={() => setActionType('view')}>
                                                     Cancel
                                                   </Button>
-                                                </div>}
-                                            </div>
-                                          </Col>
-                                        </Row>
-                                      </div>
-                                    </Col>
+                                                </div>
+                                              }
+                                            </div >
+                                          </Col >
+                                        </Row >
+                                      </div >
+                                    </Col >
                                     <Col lg={6}>
 
                                       <div className="city-location-right text-right">
                                         {ActionType == 'view' && <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={deleteicon} alt="" /></a>}
                                         <Button className="city-location-btn-delete ms-3" variant="" onClick={() => setActionType('edit')} disabled={ActionType == 'edit'} >Edit</Button>
-                                      </div>
-                                    </Col>
-                                  </Row>
-                                </div>
-                              </Col>
-                            </Row>
-                          </Tab.Pane>
+                                      </div >
+                                    </Col >
+                                  </Row >
+                                </div >
+                              </Col >
+                            </Row >
+                          </Tab.Pane >
                           <Tab.Pane eventKey="contacts" id="contacts">
                             <Row>
                               <Col lg={12}>
@@ -335,7 +339,7 @@ const UserDetails = (props) => {
                                         <label class="form-label" for="">Login Sessions</label>
                                       </div>
                                     </Col>
-                                    <Col lg={6}>
+                                    <Col lg={8}>
                                       <div className="profile_events">
                                         <Table>
                                           <thead>
@@ -357,13 +361,13 @@ const UserDetails = (props) => {
                                               <td>Australia</td>
                                               <td>Safari - iOS</td>
                                               <td>207.17.48.227</td>
-                                              <td>23 seconds ago</td>
+                                              <td>3 days ago</td>
                                             </tr>
                                             <tr>
                                               <td>Australia</td>
                                               <td>Chrome - Windows</td>
-                                              <td>207.34.43.19</td>
-                                              <td>23 seconds ago</td>
+                                              <td></td>
+                                              <td>last week</td>
                                             </tr>
                                           </tbody>
                                         </Table>
@@ -444,17 +448,17 @@ const UserDetails = (props) => {
                             </Row>
                           </Tab.Pane>
 
-                        </Tab.Content>
-                      </Col>
-                    </Row>
-                  </Tab.Container>
-                </div>
-              </div>
-            </div>
-          </Col>
-        </Row>
+                        </Tab.Content >
+                      </Col >
+                    </Row >
+                  </Tab.Container >
+                </div >
+              </div >
+            </div >
+          </Col >
+        </Row >
         <Row className="mt-3">{/* <DataTable /> */}</Row>
-      </Container>
+      </Container >
       <Modal
         className="delete-location"
         show={showDeleteModal}
