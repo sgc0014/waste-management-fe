@@ -833,30 +833,7 @@ function VehicleGroups(props) {
                         </Form.Group>
                        
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
-                        <Col lg={12}>
-                          <Form.Group className="mb-3" controlId="">
-                            <Form.Label>
-                              Assign to Customer <span className="require-star">*</span>{" "}
-                            </Form.Label>
-                            <Multiselect
-                              options={CustomerOptions}
-                              displayValue="name"
-                              ref={customerRef}
-                              selectedValues={VehicleCustomer}
-                              onSelect={(data) => setVehicleCustomer(data)}
-                              onRemove={(data) => setVehicleCustomer(data)}
-                              // disablePreSelectedValues={ActionType == "view"}
-                              disable={ActionType == "view"}
-                            />
-                             <div className="position-relative">
-                                  <a href="#" className="add-location-icon">
-                                    <img src={addLocation} className alt="" />
-                                  </a>
-                                </div>
-
-                          </Form.Group>
-                        </Col></>)}
+                    
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>

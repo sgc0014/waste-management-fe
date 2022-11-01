@@ -156,6 +156,20 @@ const SideBar = () => {
                       </Navbar>
                     </div>
 
+                    {path === "/contracts" ?
+                      <div className="sidebar-view myContracts">
+                        <div className="sidebar-view-page-title">
+                          <h6>My <br /> Contracts</h6>
+                        </div>
+                        <div className="sidebar-view-sub-menu">
+                          <p>There are no contracts added yet.</p>
+                          <p>Kickstart your CRM by adding a your first customer</p>
+                          <Button className="btn btn-fill btn" variant="">
+                            <span>+</span> <span>Add New Contract</span>
+                          </Button>
+                        </div>
+
+                      </div> : ""}
 
                     {path !== "/contracts" &&
                       path !== "/" &&
@@ -178,7 +192,7 @@ const SideBar = () => {
                           </div>
                         </div>
                         {/* <div className="user-detail">
-                          <div className="d-flex align-items-center">
+                          <div className="d-flex align-items-center p-4 pb-0">
                             <div className="user-image-detail">
                               <img src={userImage} alt="" />
                             </div>
@@ -186,22 +200,27 @@ const SideBar = () => {
                               <h5>John Karas</h5>
                               <p>admin@demo.com</p>
                             </div>
+                            <div className="user-admin">
+                              <p>Admin</p>
+                            </div>
                           </div>
-                          <ul className="m-0 p-4 list-unstyled">
+                          <hr />
+                          <ul className="m-0 p-4 py-0 list-unstyled">
                             <li>
                               <a href="">My Profile</a>
                             </li>
                             <li>
                               <a href="">General Settings</a>
                             </li>
-                            <hr />
+                          </ul>
+                          <hr/>
+                          <ul className="m-0 p-4 py-0 list-unstyled">
                             <li>
                               <a href="">Admin Dashboard</a>
                             </li>
                             <li>
                               <a href="">Sign Out</a>
                             </li>
-                            <hr />
                           </ul>
                         </div> */}
                         <div className="sidebar-view">

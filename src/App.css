@@ -14,6 +14,15 @@
   /* IE 10+ */
 }
 
+.sidebar-view.myContracts h6 {
+  font-weight: 700;
+}
+
+.sidebar-view.myContracts .sidebar-view-sub-menu p {
+  font-size: 14px;
+  color: #B5B5C3;
+}
+
 
 
 .sidebar-view::-webkit-scrollbar:hover {
@@ -52,21 +61,53 @@
   bottom: 90px;
 }
 
+.user-detail-txt p {
+  margin-bottom: 0;
+}
+
 .user-detail a {
   text-decoration: none;
   color: #7E8299;
 }
-.user-detail-txt h5{
+
+.user-detail-txt h5 {
   font-size: 15px;
   color: #181C32;
+  text-align: start;
+  margin-bottom: 0;
 }
-.user-detail-txt p{
+
+.user-admin {
+  background-color: #F1FAFF;
+  border-radius: 4px;
+  padding: 5px 15px;
+
+}
+
+.user-image-detail img {
+  margin-right: 16px;
+}
+
+.user-detail-txt {
+  margin-right: 18px;
+}
+
+.user-admin p {
+  font-size: 9px;
+  color: #009EF7;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+.user-detail-txt p {
   font-size: 11px;
   color: #A1A5B7;
   font-weight: 400;
 }
+
 .user-detail li {
   margin-bottom: 22px;
+  text-align: start;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -656,9 +656,9 @@ function Cities(props) {
                         <div className="city-location align-items-center">
                           <div className="city-location-left">
                             <h3>London</h3>
-                            {/* <p>
+                            <p>
                               <img src={locationIcon} alt="" /> London, UK
-                            </p> */}
+                            </p>
                           </div>
                           <div className="city-location-right mb-2">
                             {/* <Button
@@ -846,6 +846,125 @@ function Cities(props) {
                                                   </Form.Label>
                                                   <Form.Control
                                                     type="Text"
+                                                    placeholder="Name Here"
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    {" "}
+                                                    Email
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="Email Here"
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    Phone
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="Phone Here                            "
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                            </Row>
+                                          </div>
+                                        </Modal.Body>
+                                        <Modal.Footer>
+                                          <div className="model-footer-left">
+                                            <Button
+                                              className="btn-null"
+                                              variant=""
+                                              onClick={
+                                                addCityContactHandleClose
+                                              }
+                                            >
+                                              Close
+                                            </Button>
+                                          </div>
+                                          <div className="model-footer-right">
+                                            <Button
+                                              className="btn-fill"
+                                              variant=""
+                                              onClick={
+                                                addCityContactHandleClose
+                                              }
+                                            >
+                                              Delete
+                                            </Button>
+                                            <Button
+                                              className="btn-fill"
+                                              variant=""
+                                              onClick={
+                                                addCityContactHandleClose
+                                              }
+                                            >
+                                              Save
+                                            </Button>
+                                          </div>
+                                        </Modal.Footer>
+                                      </Modal>
+                                    </div>
+                                  </Col>
+                                  <Col lg={6}>
+                                    <div className="contact-box">
+                                      <div className="contact-profile-image">
+                                        <img alt="" />
+                                      </div>
+                                      <div className="contact-profile-details">
+                                        <h3>Max Smith</h3>
+                                        <p>info@email.com</p>
+                                        <p className="contact-email-id">
+                                          +30 5669486498
+                                        </p>
+                                        <Button className="btn-remove btn-edit">
+                                          <img src={settings_icon} alt="" /> Edit
+                                        </Button>
+
+                                        <Modal
+                                        show={addCityContactshow}
+                                        onHide={addCityContactHandleClose}
+                                        className="add-new-city"
+                                      >
+                                        <Modal.Header closeButton>
+                                          <Modal.Title>
+                                          Edit  City Contact
+                                          </Modal.Title>
+                                        </Modal.Header>
+                                        <Modal.Body>
+                                          <div className=".new-wastemgmt-model">
+                                            <Row>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    Name{" "}
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
                                                     placeholder="Max Smith"
                                                   />
                                                 </Form.Group>
@@ -922,22 +1041,7 @@ function Cities(props) {
                                           </div>
                                         </Modal.Footer>
                                       </Modal>
-                                    </div>
-                                  </Col>
-                                  <Col lg={6}>
-                                    <div className="contact-box">
-                                      <div className="contact-profile-image">
-                                        <img alt="" />
-                                      </div>
-                                      <div className="contact-profile-details">
-                                        <h3>Max Smith</h3>
-                                        <p>info@email.com</p>
-                                        <p className="contact-email-id">
-                                          +30 5669486498
-                                        </p>
-                                        <Button className="btn-remove btn-edit">
-                                          <img src={settings_icon} alt="" /> Edit
-                                        </Button>
+
                                         <Button className="btn-remove">
                                           <img src={delete_icon} alt="" /> Remove
                                         </Button>

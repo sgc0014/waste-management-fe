@@ -207,7 +207,7 @@ const UserDetails = (props) => {
                                                   </Form.Group>
                                                 </div>
                                               </div>
-                                              <div className="profile_page_button">
+                                              <div className="profile_page_button mt-4">
                                                 <button type="button" class="zone-btn-save btn">Save</button>
                                                 <button type="button" class="delete_profile_button btn">Delete</button>
                                                 <Button variant="" className="btn-null" onClick={InviteUserHandleClose}>
