@@ -719,7 +719,7 @@ const Users = (props) => {
             </div>
             <div className="model-footer-right">
               <button type="button" class="zone-btn-save btn" onClick={() => {
-                if (ActionType == 'add' || ActionType == 'invite') { handleCreateUser(); }
+                if (ActionType == 'add' || ActionType == '') { handleCreateUser(); }
                 else if (ActionType == 'edit') { handleUpdateUser(); }
               }}>
                 {ActionType == 'invite' ? 'Invite' : (ActionType == 'edit' ? 'Update' : 'Create')}

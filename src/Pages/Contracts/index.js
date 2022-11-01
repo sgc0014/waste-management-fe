@@ -154,24 +154,24 @@ function Contracts(props) {
                                   <Form.Group className="mb-3" controlId="">
                                     <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
                                     <div className="select-zone-number">
-                                      <a href="#">
+                                      <a href="javascript:void(0)">
                                         <div className="zone-number-box">
                                           <p>1-3</p>
                                         </div>
                                       </a>
-                                      <a href="#">
+                                      <a href="javascript:void(0)">
                                         <div className="zone-number-box">
-                                          <p>1-3</p>
+                                          <p>3-10</p>
                                         </div>
                                       </a>
-                                      <a href="#">
+                                      <a href="javascript:void(0)">
                                         <div className="zone-number-box">
-                                          <p>1-3</p>
+                                          <p>10-50</p>
                                         </div>
                                       </a>
-                                      <a href="#">
+                                      <a href="javascript:void(0)">
                                         <div className="zone-number-box">
-                                          <p>1-3</p>
+                                          <p>50+</p>
                                         </div>
                                       </a>
                                     </div>
@@ -182,24 +182,24 @@ function Contracts(props) {
                                   <Form.Group className="mb-3" controlId="">
                                     <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
                                     <div className="select-zone-number">
-                                      <a href="#">
+                                      <a href="javascript:void(0)">
                                         <div className="zone-number-box">
                                           <p>1-3</p>
                                         </div>
                                       </a>
-                                      <a href="#">
+                                      <a href="javascript:void(0)">
                                         <div className="zone-number-box">
-                                          <p>1-3</p>
+                                          <p>3-10</p>
                                         </div>
                                       </a>
-                                      <a href="#">
+                                      <a href="javascript:void(0)">
                                         <div className="zone-number-box">
-                                          <p>1-3</p>
+                                          <p>10-50</p>
                                         </div>
                                       </a>
-                                      <a href="#">
+                                      <a href="javascript:void(0)">
                                         <div className="zone-number-box">
-                                          <p>1-3</p>
+                                          <p>50+</p>
                                         </div>
                                       </a>
                                     </div>
@@ -231,6 +231,7 @@ function Contracts(props) {
                                           name="group1"
                                           type="radio"
                                           id="service"
+                                          checked
                                         />
                                       </div>
                                     </div>
@@ -249,6 +250,7 @@ function Contracts(props) {
                                           name="group1"
                                           type="radio"
                                           id="service"
+                                          
                                         />
                                       </div>
                                     </div>
@@ -272,6 +274,7 @@ function Contracts(props) {
                                           name="group1"
                                           type="radio"
                                           id="service"
+                                          checked
                                         />
                                       </div>
                                     </div>
@@ -418,7 +421,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Country <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Open this select menu</option>
                                     <option value="1">One</option>
@@ -432,7 +435,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Timezone <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>(GMT+2:00) Athens</option>
                                     <option value="1">One</option>
@@ -445,7 +448,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Hour Format <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>24- hour clock</option>
                                     <option value="1">One</option>
@@ -458,7 +461,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Distance <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Meters (m)</option>
                                     <option value="1">One</option>
@@ -471,7 +474,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Weight <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Kilograms (Kg)</option>
                                     <option value="1">One</option>
@@ -484,7 +487,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Volume <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Liter (L)</option>
                                     <option value="1">One</option>
@@ -497,7 +500,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Currency<span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Dollars ($)</option>
                                     <option value="1">One</option>

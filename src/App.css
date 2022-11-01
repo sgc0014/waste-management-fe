@@ -23,6 +23,15 @@
   color: #B5B5C3;
 }
 
+.myContracts button.btn.btn-filter {
+  background-color: transparent;
+  width: auto;
+}
+
+.myContracts .search-box input {
+  max-width: 170px;
+  width: 100%;
+}
 
 
 .sidebar-view::-webkit-scrollbar:hover {
