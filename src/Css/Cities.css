@@ -35,6 +35,31 @@
     color: #B5B5C3;
 }
 
+.citie-map {
+    position: relative;
+}
+
+.map-icon {
+    background-color: #fff;
+    border: 2px solid gray;
+    border-radius: 5px;
+    display: inline-block;
+    /* padding: 8px 7px; */
+    position:absolute;
+    top: 10px;
+    left: 5px;
+}
+.map-icon img:last-child {
+    border-top: 2px solid gray;
+}
+
+.map-icon img {
+    display: block;
+    cursor: pointer;
+    padding: 5px;
+    margin: 0 auto;
+}
+
 .btn.city-location-btn-delete {
     background-color: #E9E9ED;
     font-style: normal;
@@ -88,9 +113,9 @@
     color: #B5B5C3;
 }
 
-.add-vechicle-active{
+.add-vechicle-active {
     color: #009EF7 !important;
-} 
+}
 
 .data-box h5 {
     margin: 0;
@@ -250,20 +275,25 @@ button.city-location-btn-clear:hover {
     width: 100%;
     margin: 0 auto;
 }
-.add-new-city .form-control{
+
+.add-new-city .form-control {
     background-color: #F5F8FA;
     border: none;
 }
-.add-new-city .btn-fill{
+
+.add-new-city .btn-fill {
     padding: 10px 25px !important;
 }
-button.london-btn img{
+
+button.london-btn img {
     margin-right: 15px;
 }
+
 button.london-btn.btn-null.btn.btn {
     background-color: #009EF7 !important;
     color: #fff;
 }
+
 .btn-edit {
     display: block;
     margin: 0 auto;

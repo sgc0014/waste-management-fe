@@ -83,6 +83,7 @@ const SideBar = () => {
   const location = useLocation();
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
+  const [showUserDetail, setshowUserDetail] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
   useEffect(() => {
@@ -171,7 +172,7 @@ const SideBar = () => {
 
                       </div> : ""}
 
-                    {path !== "/contracts" &&
+                    {
                       path !== "/" &&
                       path !== "/register" &&
                       path !== "/users" &&
@@ -179,7 +180,7 @@ const SideBar = () => {
                       path.indexOf("userdetail") === -1 ? (
                       <div>
                         <div className="account-box">
-                          <div className="user-image">
+                          <div className="user-image" onClick={() => setshowUserDetail(!showUserDetail)}>
                             <img src={userImage} alt="" />
                           </div>
                           <div className="user-account">
@@ -191,7 +192,8 @@ const SideBar = () => {
                             <img src={backArrow} alt="" />
                           </div>
                         </div>
-                        {/* <div className="user-detail">
+                        {showUserDetail &&
+                        <div className="user-detail">
                           <div className="d-flex align-items-center p-4 pb-0">
                             <div className="user-image-detail">
                               <img src={userImage} alt="" />
@@ -222,7 +224,8 @@ const SideBar = () => {
                               <a href="">Sign Out</a>
                             </li>
                           </ul>
-                        </div> */}
+                        </div>}
+                        {path !== "/contracts" &&
                         <div className="sidebar-view">
                           <div className="sidebar-view-page-title">
                             <h6>Configuration</h6>
@@ -548,19 +551,19 @@ const SideBar = () => {
                           </div>
 
                           {/* <div className="account-box">
-                        <div className="user-image">
-                          <img src={userImage} alt="" />
-                        </div>
-                        <div className="user-account">
-                          <img src={userIcon} alt="" />
-                          <h6>Supervisor Account</h6>
-                          <img src={chevronRight} alt="" />
-                        </div>
-                        <div className="back-arrow">
-                          <img src={backArrow} alt="" />
-                        </div>
-                      </div> */}
-                        </div>
+                            <div className="user-image">
+                              <img src={userImage} alt="" />
+                            </div>
+                            <div className="user-account">
+                              <img src={userIcon} alt="" />
+                              <h6>Supervisor Account</h6>
+                              <img src={chevronRight} alt="" />
+                            </div>
+                            <div className="back-arrow">
+                              <img src={backArrow} alt="" />
+                            </div>
+                          </div> */}
+                        </div>}
                       </div>
                     ) : path === "/users" ||
                       path === "/roles" ||

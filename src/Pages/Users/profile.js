@@ -48,44 +48,48 @@ const UserDetails = (props) => {
           </Col>
           <Col lg={12}>
             <div className="viewUser">
-                  <div className="city-details-box">
-                    <div className="city-details-wrp profile_page_wrp">
-                        <div className="profile_img_details">
-                        <div className="city-image profile_img">
-                        <p>E</p>
-                      </div>
-                      <div className="city-location-left profile_heading">
-                            <h3>Emma Smith</h3>
-                            <p>Administrator </p>
-                          </div>
-                        </div>
-                      <div className="city-details-text profile-details-text ">
-                        <div className="city-location profile_location">
-                          
-                          <div className="city-location-right">
-                            <Button className="city-location-btn-delete" variant="">User List</Button>
-                          </div>
-                        </div>
-                        
-                      </div>
+              <div className="city-details-box">
+                <div className="city-details-wrp profile_page_wrp">
+                  <div className="profile_img_details">
+                    <div className="city-image profile_img">
+                      <p>E</p>
                     </div>
-                    <div className="city-details-tabs">
-                      <Tab.Container id="left-tabs-example" defaultActiveKey="first">
-                        <Row>
-                          <Col sm={12}>
-                            <Nav variant="pills" className="city-details-tabs-list" >
-                              <Nav.Item>
-                                <Nav.Link eventKey="overview">Details</Nav.Link>
-                              </Nav.Item>
-                              <Nav.Item>
-                                <Nav.Link eventKey="contacts">Security</Nav.Link>
-                              </Nav.Item>
-                              <Nav.Item>
-                                <Nav.Link eventKey="customers">Events & Logs</Nav.Link>
-                              </Nav.Item>
-                            </Nav>
-                          </Col>
-                        </Row>
+                    <div className="city-location-left profile_heading">
+                      <h3>Emma Smith</h3>
+                      <p>Administrator </p>
+                    </div>
+                    <div className="contracts-box">
+                      3
+                      Contracts
+                    </div>
+                  </div>
+                  <div className="city-details-text profile-details-text ">
+                    <div className="city-location profile_location">
+
+                      {/* <div className="city-location-right">
+                        <Button className="city-location-btn-delete" variant="">User List</Button>
+                      </div> */}
+                    </div>
+
+                  </div>
+                </div>
+                <div className="city-details-tabs">
+                  <Tab.Container id="left-tabs-example" defaultActiveKey="first">
+                    <Row>
+                      <Col sm={12}>
+                        <Nav variant="pills" className="city-details-tabs-list" >
+                          <Nav.Item>
+                            <Nav.Link eventKey="overview">Details</Nav.Link>
+                          </Nav.Item>
+                          <Nav.Item>
+                            <Nav.Link eventKey="contacts">Security</Nav.Link>
+                          </Nav.Item>
+                          <Nav.Item>
+                            <Nav.Link eventKey="customers">Events & Logs</Nav.Link>
+                          </Nav.Item>
+                        </Nav>
+                      </Col>
+                    </Row>
 
 
                     <Row>
@@ -222,7 +226,7 @@ const UserDetails = (props) => {
                                     <Col lg={6}>
 
                                       <div className="city-location-right text-right">
-                                        <img src={deleteicon} alt=""/>
+                                        <img src={deleteicon} alt="" />
                                         <Button className="city-location-btn-delete ms-3" variant="">Edit</Button>
                                       </div>
                                     </Col>
