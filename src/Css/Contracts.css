@@ -134,9 +134,11 @@ span.error-msg {
     justify-content: space-between;
     margin-top: 30px;
 }
-.tab-bottom-btn .btn-fill{
+
+.tab-bottom-btn .btn-fill {
     padding: 11px 30px;
 }
+
 .map-sub-text {
     font-size: 12px;
     color: #82828b;
@@ -167,7 +169,7 @@ span.error-msg {
 }
 
 
- 
+
 
 .dashboard-table.location-table .table thead tr th:nth-child(2) {
     width: 10%;
@@ -365,9 +367,9 @@ p.form-sub-text {
     color: #FFFFFF;
     padding: 8px 23px;
 }
-.contract-map-coverage{
 
-}
+.contract-map-coverage {}
+
 .contract-map-coverage p.form-sub-text {
     font-style: normal;
     font-weight: 400;
@@ -375,6 +377,7 @@ p.form-sub-text {
     line-height: 21px;
     margin-top: 33px;
 }
+
 .contract-map-coverage .map-box img {
     width: 100%;
 }
@@ -382,13 +385,15 @@ p.form-sub-text {
 
 
 @media (max-width: 1366px) {
- 
-    .search-box input{
+
+    .search-box input {
         height: auto;
         padding: 7px 11px 7px 25px;
-      }
-      .selected-zone input, .zone-map-left select{
+    }
+
+    .selected-zone input,
+    .zone-map-left select {
         height: auto;
-      }
-       
+    }
+
 }
