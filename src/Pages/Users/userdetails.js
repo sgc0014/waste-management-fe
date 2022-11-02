@@ -25,6 +25,7 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import addInviteUser from "../../assets/images/add-Invite-User.svg";
 import deleteicon from "../../assets/images/delete.svg";
 import userprofile from "../../assets/images/profile-svg.svg"
+import editdelete from "../../assets/images/editdelete.svg"
 
 import { HiFilter } from 'react-icons/hi';
 import Header from "../../Components/Header";
@@ -139,12 +140,12 @@ const UserDetails = (props) => {
               <div className="city-details-box">
                 <div className="city-details-wrp profile_page_wrp">
                   <div className="profile_img_details">
-                    <div className="city-image profile_img">
-                      {/* <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p> */}
-                      <img src={userprofile} />
+                    <div className="city-image profile_img user-view">
+                      <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p>
+                      {/* <img src={userprofile} /> */}
                     </div>
                     <div className="city-location-left profile_heading me-4">
-                      <h3>{singleUser.first_name} {singleUser.last_name}</h3>
+                      <h3>Emma Smith</h3>
                       <p>{singleUser?.role?.name} </p>
                     </div>
                     {/* <div className="contracts-box">
@@ -161,9 +162,9 @@ const UserDetails = (props) => {
                     </div> */}
                   </div>
                   <div className="city-details-text profile-details-text ">
-                    <div className="city-location profile_location">
-                      <div className="city-location-right">
-                        <Nav.Link href="/users"><Button className="city-location-btn-delete" variant="">User List</Button></Nav.Link>
+                    <div className="city-location profile_location justify-content-end">
+                      <div className="city-location-right ">
+                        <Nav.Link href="/users"><Button className="city-location-btn-delete " variant="">User List</Button></Nav.Link>
                       </div>
                     </div>
                   </div>
@@ -279,10 +280,11 @@ const UserDetails = (props) => {
                                     </Col >
                                     <Col lg={6}>
 
-                                      {/* <div className="city-location-right text-right">
-                                        {ActionType == 'view' && <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={deleteicon} alt="" /></a>}
+                                      <div className="city-location-right text-right">
+                                        {ActionType == 'view' &&
+                                         <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={editdelete} alt="" /></a>}
                                         <Button className="city-location-btn-delete ms-3" variant="" onClick={() => setActionType('edit')} disabled={ActionType == 'edit'} >Edit</Button>
-                                      </div > */}
+                                      </div >
                                     </Col >
                                   </Row >
                                 </div >

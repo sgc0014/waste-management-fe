@@ -26,6 +26,8 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import addInviteUser from "../../assets/images/add-Invite-User.svg";
 import deleteicon from "../../assets/images/delete.svg";
 import userprofile from "../../assets/images/profile-svg.svg"
+import avatar from "../../assets/images/Frame.svg"
+import editprofile  from "../../assets/images/editprofile.svg"
 
 import { HiFilter } from 'react-icons/hi';
 import Header from "../../Components/Header";
@@ -40,6 +42,7 @@ import {
   updateSingleUser
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
+import { Avatar } from "@material-ui/core";
 
 const Profile = (props) => {
   const { show, handleClose, handleShow } = props;
@@ -143,12 +146,13 @@ const Profile = (props) => {
               <div className="city-details-box">
                 <div className="city-details-wrp profile_page_wrp">
                   <div className="profile_img_details">
-                    <div className="city-image profile_img">
+                    <div className="city-image profile_img profile-img">
                       {/* <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p> */}
                       <img src={userprofile} />
+                      <img src ={avatar}/>
                     </div>
                     <div className="city-location-left profile_heading me-4">
-                      <h3>{singleUser.first_name} {singleUser.last_name}</h3>
+                      <h3>John Karas</h3>
                       <p>{singleUser?.role?.name} </p>
                     </div>
                     <div className="contracts-box">
@@ -179,6 +183,9 @@ const Profile = (props) => {
                           <Nav.Item>
                             <Nav.Link eventKey="customers">Events & Logs</Nav.Link>
                           </Nav.Item>
+                          {/* <Nav.Item>
+                            <Nav.Link eventKey="settings">General Settings</Nav.Link>
+                          </Nav.Item> */}
                         </Nav>
                       </Col>
                     </Row>
@@ -255,7 +262,7 @@ const Profile = (props) => {
                                               </div>
                                               {
                                                 ActionType != 'view' &&
-                                                <div className="profile_page_button">
+                                                <div className="profile_page_button mt-5 ">
                                                   <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateUser()}>Save</button>
                                                   <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button>
                                                   <Button variant="" className="btn-null">
@@ -413,39 +420,7 @@ const Profile = (props) => {
                                             <p>20 Jun 2022, 9:23 pm</p>
                                           </div>
                                         </div>
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Invoice<strong>#KIO-45656</strong> status has changed from In Transit to<span className="approved-status">Approved</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Melody Macy has made payment to<strong>#XRS-45670</strong> <span className="blue-span">In Progress</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
-
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Melody Macy has made payment to<strong>#XRS-45670</strong> <span className="blue-span">In Progress</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Invoice<strong>#LOP-45640</strong> has been<span className="declined-status">Declined</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
+                                                                           
                                       </div>
                                     </Col>
                                   </Row>
@@ -453,6 +428,118 @@ const Profile = (props) => {
                               </Col>
                             </Row>
                           </Tab.Pane>
+                       
+
+                          {/* { <Tab.Pane eventKey="settings" id="settings">
+                            <Row>
+                              <Col lg={6}>
+                                <div className="add-contact">
+                                  <p className="tab-title">Company Details</p>
+                                </div>
+                              </Col>
+                            </Row>
+                            <Row>
+                              <Col lg={12}>
+                                <div className="dashboard-table-box mt-0 setting-control ">
+                                  <Form>
+                                    <Row>
+                                      <Col sm={6}>
+                                        <Form.Label column sm={4}>
+                                          Company Name
+                                        </Form.Label>
+                                        <Col sm={9}>
+                                          <Form.Select aria-label="company name">
+                                            <option>Company Name</option>
+                                            <option value="3">Google</option>
+                                            <option value="1">Tcs</option>
+                                          </Form.Select>
+                                        </Col>                                      
+                                      </Col>
+
+                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                                        <Col sm={6}>
+                                          <Form.Label column sm={4}>
+                                            Country
+                                          </Form.Label>
+                                          <Col sm={9}>
+                                            <Form.Select aria-label="company name">
+                                              <option>Select Country</option>
+                                              <option value="3">India(in)</option>
+                                              <option value="1">Usa</option>
+                                            </Form.Select>
+                                          </Col>
+                                        </Col>
+                                      </Form.Group>
+                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                                        <Col sm={6}>
+                                          <Form.Label column sm={4}>
+                                            State/Provence
+                                          </Form.Label>
+                                          <Col sm={9}>
+                                            <Form.Select aria-label="company name">
+                                              <option>Select State/ Provence</option>
+                                              <option value="3">India(in)</option>
+                                              <option value="1">Usa</option>
+                                            </Form.Select>
+                                          </Col>
+                                        </Col>
+                                      </Form.Group>
+                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                                        <Col sm={6}>
+                                          <Form.Label column sm={4}>
+                                            City
+                                          </Form.Label>
+                                          <Col sm={9}>
+                                            <Form.Select aria-label="company name">
+                                              <option>Select City</option>
+                                              <option value="3">Surat</option>
+                                              <option value="1">Mumbai</option>
+                                            </Form.Select>
+                                          </Col>
+                                        </Col>
+                                      </Form.Group>
+
+                                      <Form.Group as={Row} className="mb-3 " controlId="formHorizontalEmail">
+                                        <Col sm={6}>
+                                          <Form.Label column sm={4}>
+                                            Address
+                                          </Form.Label>
+                                          <Col sm={9}>
+                                            <Form.Control
+                                              type="name"
+                                              placeholder="" />
+                                          </Col>
+                                        </Col>
+                                      </Form.Group>
+                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                                        <Col sm={6}>
+                                          <Form.Label column sm={4}>
+                                            Time Zone
+                                          </Form.Label>
+                                          <Col sm={9}>
+                                            <Form.Select aria-label="company name">
+                                              <option>UTC -10:00 (Hawaii)</option>
+                                              <option value="3">UTC -11:00 (Hawaii)</option>
+                                              <option value="1">UTC -12:00 (Hawaii)</option>
+                                            </Form.Select>
+                                          </Col>
+                                        </Col>
+                                      </Form.Group>
+
+                                    </Row>
+
+                                  </Form>
+                                  <div className="profile_page_button setting-page-btn">
+                                                  <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateUser()}>Save</button>
+                                                  <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button>
+                                                  <Button variant="" className="btn-null" onClick={() => setActionType('view')}>
+                                                    Cancel
+                                                  </Button>
+                                                </div>
+                                </div>
+                              </Col>
+                            </Row>
+                          </Tab.Pane> } */}
 
                         </Tab.Content >
                       </Col >

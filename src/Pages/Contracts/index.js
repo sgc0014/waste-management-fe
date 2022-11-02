@@ -28,14 +28,107 @@ import mapImage from "../../assets/images/map.png";
 import closeIcon from "../../assets/images/close.svg";
 import serviceIcon from "../../assets/images/service.svg";
 import "../../Css/Contracts.css";
+import { useDispatch, useSelector } from "react-redux";
+import { ToastContainer, toast } from "react-toastify";
+import {
+  AddContract,
+  setInitialVal,
+} from "../../Redux/Action/contractAction.js";
 
 function Contracts(props) {
   const { show, handleClose, handleShow } = props;
   const location = useLocation();
+  const dispatch = useDispatch();
+  const { successAddedContract } = useSelector((state) => state.contractReducer);
+
   const [path, setPath] = useState("");
+  const [ContractName, setContractName] = useState("");
+  const [ContractType, setContractType] = useState("");
+  const [ContractStartDate, setContractStartDate] = useState("");
+  const [ContractEndDate, setContractEndDate] = useState("");
+  const [NumberOfZones, setNumberOfZones] = useState("");
+  const [NumberOfCities, setNumberOfCities] = useState("");
+  const [NumberOfVehicles, setNumberOfVehicles] = useState("");
+  const [Services, setServices] = useState([]);
+  const [ServiceLever, setServiceLever] = useState(1);
+  const [contractTab, setcontractTab] = useState("accountInfo");
+
   useEffect(() => {
     setPath(location?.pathname);
   });
+
+  const handleCheckboxChange = (e) => {
+    const { value, checked } = e.target;
+    if (checked) {
+      setServices([...Services, value]);
+    }
+    else {
+      var newval = Services.filter((e) => e !== value);
+      setServices(newval);
+    }
+  };
+
+  const handleSaveContract = (type) => {
+    setcontractTab(type);
+    if (type == 'accountInfo') {
+      let requiredCheck = false;
+      if (ContractName === "") {
+        toast.error("Please enter contract name");
+        requiredCheck = true;
+      }
+      if (ContractType === "") {
+        toast.error("Please select contract type");
+        requiredCheck = true;
+      }
+      if (ContractStartDate === "") {
+        toast.error("Please enter contract start date");
+        requiredCheck = true;
+      }
+      if (ContractEndDate === "") {
+        toast.error("Please enter contract end date");
+        requiredCheck = true;
+      }
+      if (NumberOfCities === "") {
+        toast.error("Please enter number of cities");
+        requiredCheck = true;
+      }
+      if (NumberOfZones === "") {
+        toast.error("Please enter number of zones");
+        requiredCheck = true;
+      }
+      if (NumberOfVehicles === "") {
+        toast.error("Please enter number of vehicles");
+        requiredCheck = true;
+      }
+      if (Services.length == 0) {
+        toast.error("Please select any services");
+        requiredCheck = true;
+      }
+      if (requiredCheck) {
+        return false;
+      }
+
+      const contractData = {
+        "contract_name": ContractName,
+        "contract_type": ContractType,
+        "start_date": ContractStartDate,
+        "end_date": ContractEndDate,
+        "number_of_zones": NumberOfZones,
+        "number_of_cities": NumberOfCities,
+        "vehicles": NumberOfVehicles,
+        "service_level_agreement": ServiceLever,
+        "services": Services
+      };
+      dispatch(AddContract(contractData));
+    }
+  }
+
+  useEffect(() => {
+    if (successAddedContract === 201) {
+      toast.success("Contract created successfully");
+      dispatch(setInitialVal());
+    }
+  }, [successAddedContract]);
 
   return (
     <>
@@ -91,12 +184,12 @@ function Contracts(props) {
               <Col md={12}>
                 <div className="contract-data">
                   <Tabs
-                    defaultActiveKey="generalSettings"
+                    defaultActiveKey={contractTab}
                     id="uncontrolled-tab-example"
                     className="mb-3"
                   >
                     <Tab
-                      eventKey="generalSettings"
+                      eventKey="accountInfo"
                       title="Account Info"
                     >
                       <div className="tab-view">
@@ -115,12 +208,12 @@ function Contracts(props) {
                                     className="mb-3 align-items-center"
                                     controlId="">
                                     <Form.Label column sm="5">
-                                    Contract Name
+                                      Contract Name
                                       <span className="require-star">*</span>
                                     </Form.Label>
                                     <Form.Control
                                       type="name"
-                                      placeholder="Name Here" />
+                                      placeholder="Name Here" value={ContractName} onChange={(e) => setContractName(e.target.value)} />
                                     {/* <span className="error-msg">
                                     This field is require
                                   </span> */}
@@ -132,45 +225,46 @@ function Contracts(props) {
                                       Contract Type
                                       <span className="require-star">*</span>
                                     </Form.Label>
-                                    <Form.Select aria-label="Default select example">
-                                      <option>Service Provider</option>
-                                      <option value="1">Direct options</option>                                  
+                                    <Form.Select aria-label="Default select example" value={ContractType} onChange={(e) => setContractType(e.target.value)}>
+                                      <option value="">Select Type</option>
+                                      <option value="service_provider">Service Provider</option>
+                                      <option value="customer">Direct options</option>
                                     </Form.Select>
                                   </Form.Group>
                                 </Col>
                                 <Col lg={6}>
                                   <Form.Group className="mb-3" controlId="">
                                     <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
-                                    <Form.Control type="date" placeholder="Set Start Date" />
+                                    <Form.Control type="date" placeholder="Set Start Date" value={ContractStartDate} onChange={(e) => setContractStartDate(e.target.value)} />
                                   </Form.Group>
                                 </Col>
                                 <Col lg={6}>
                                   <Form.Group className="mb-3" controlId="">
                                     <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
-                                    <Form.Control type="date" placeholder="Set End Date" />
+                                    <Form.Control type="date" placeholder="Set End Date" value={ContractEndDate} onChange={(e) => setContractEndDate(e.target.value)} />
                                   </Form.Group>
                                 </Col>
                                 <Col lg={12}>
                                   <Form.Group className="mb-3" controlId="">
                                     <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
                                     <div className="select-zone-number">
-                                      <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                      <a href="javascript:void(0)" onClick={() => setNumberOfZones("1-3")}>
+                                        <div className={NumberOfZones == '1-3' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>1-3</p>
                                         </div>
                                       </a>
-                                      <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                      <a href="javascript:void(0)" onClick={() => setNumberOfZones("3-10")}>
+                                        <div className={NumberOfZones == '3-10' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>3-10</p>
                                         </div>
                                       </a>
-                                      <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                      <a href="javascript:void(0)" onClick={() => setNumberOfZones("10-50")}>
+                                        <div className={NumberOfZones == '10-50' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>10-50</p>
                                         </div>
                                       </a>
-                                      <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                      <a href="javascript:void(0)" onClick={() => setNumberOfZones("50+")}>
+                                        <div className={NumberOfZones == '50+' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>50+</p>
                                         </div>
                                       </a>
@@ -182,39 +276,39 @@ function Contracts(props) {
                                   <Form.Group className="mb-3" controlId="">
                                     <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
                                     <div className="select-zone-number">
-                                      <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                      <a href="javascript:void(0)" onClick={() => setNumberOfCities("1-3")}>
+                                        <div className={NumberOfCities == '1-3' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>1-3</p>
                                         </div>
                                       </a>
-                                      <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                      <a href="javascript:void(0)" onClick={() => setNumberOfCities("3-10")}>
+                                        <div className={NumberOfCities == '3-10' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>3-10</p>
                                         </div>
                                       </a>
-                                      <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                      <a href="javascript:void(0)" onClick={() => setNumberOfCities("10-50")}>
+                                        <div className={NumberOfCities == '10-50' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>10-50</p>
                                         </div>
                                       </a>
-                                      <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                      <a href="javascript:void(0)" onClick={() => setNumberOfCities("50+")}>
+                                        <div className={NumberOfCities == '50+' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>50+</p>
                                         </div>
                                       </a>
                                     </div>
                                     <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
                                   </Form.Group>
-                                </Col>
+                                </Col >
                                 <Col lg={8}>
                                   <Form.Group className="mb-3" controlId="">
                                     <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
-                                    <Form.Control className="custom-input vehicles-number" type="text" placeholder="" />
+                                    <Form.Control className="custom-input vehicles-number" type="text" placeholder="" value={NumberOfVehicles} onChange={(e) => setNumberOfVehicles(e.target.value)} />
                                   </Form.Group>
                                   <p className="form-sub-text">Set the accurate number of vehicles</p>
                                 </Col>
                                 <Col lg={12}>
-                                  <Form.Group className="mb-5" controlId="">
+                                  <Form.Group className="mb-5 services-box" controlId="">
                                     <Form.Label>Service Lever AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
                                     <div className="services-agreement-box">
                                       <div className="services-agreement-box-left">
@@ -231,7 +325,9 @@ function Contracts(props) {
                                           name="group1"
                                           type="radio"
                                           id="service"
-                                          checked
+                                          value="1"
+                                          onChange={(e) => setServiceLever(e.target.value)}
+                                          checked={ServiceLever == '1'}
                                         />
                                       </div>
                                     </div>
@@ -241,16 +337,18 @@ function Contracts(props) {
                                           <img src={serviceIcon} alt="" />
                                         </div>
                                         <div className="services-text">
-                                          <h3>Selection 1</h3>
+                                          <h3>Selection 2</h3>
                                           <p>Use images to enhance your post flow</p>
                                         </div>
                                       </div>
                                       <div className="services-agreement-box-right">
                                         <Form.Check
-                                          name="group1"
+                                          name="group2"
                                           type="radio"
                                           id="service"
-                                          
+                                          value="2"
+                                          onChange={(e) => setServiceLever(e.target.value)}
+                                          checked={ServiceLever == '2'}
                                         />
                                       </div>
                                     </div>
@@ -271,10 +369,12 @@ function Contracts(props) {
                                       </div>
                                       <div className="services-agreement-box-right">
                                         <Form.Check
-                                          name="group1"
-                                          type="radio"
+                                          name="group3"
+                                          type="checkbox"
                                           id="service"
-                                          checked
+                                          value="1"
+                                          onChange={(e) => handleCheckboxChange(e)}
+                                          checked={Services.indexOf("1") !== -1}
                                         />
                                       </div>
                                     </div>
@@ -290,9 +390,12 @@ function Contracts(props) {
                                       </div>
                                       <div className="services-agreement-box-right">
                                         <Form.Check
-                                          name="group1"
-                                          type="radio"
+                                          name="group4"
+                                          type="checkbox"
                                           id="service"
+                                          value="2"
+                                          onChange={(e) => handleCheckboxChange(e)}
+                                          checked={Services.indexOf("2") !== -1}
                                         />
                                       </div>
                                     </div>
@@ -308,9 +411,12 @@ function Contracts(props) {
                                       </div>
                                       <div className="services-agreement-box-right">
                                         <Form.Check
-                                          name="group1"
-                                          type="radio"
+                                          name="group5"
+                                          type="checkbox"
                                           id="service"
+                                          value="3"
+                                          onChange={(e) => handleCheckboxChange(e)}
+                                          checked={Services.indexOf("3") !== -1}
                                         />
                                       </div>
                                     </div>
@@ -322,18 +428,18 @@ function Contracts(props) {
                                     <Button className="btn-null btn" variant="">
                                       Cancel
                                     </Button>
-                                    <Button className="btn-fill btn" variant="">
+                                    <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract('accountInfo')}>
                                       Continue {">"}
                                     </Button>
                                   </div>
                                 </Col>
-                              </Row>
-                            </Form>
-                          </Col>
-                        </Row>
+                              </Row >
+                            </Form >
+                          </Col >
+                        </Row >
                       </div>
-                    </Tab>
-                    <Tab eventKey="mapAddress" title="Contract Members">
+                    </Tab >
+                    <Tab eventKey="contractMembers" title="Contract Members">
                       <div className="contract-members-tab">
                         <Row className="justify-content-center mt-3">
                           <Col lg={8}>
@@ -405,7 +511,7 @@ function Contracts(props) {
                       </div>
                     </Tab>
                     <Tab
-                      eventKey="placesManagement"
+                      eventKey="generalSettings"
                       title="General Settings">
                       <div className="general-settings-tab">
                         <Row className="justify-content-center mt-3">
@@ -424,9 +530,8 @@ function Contracts(props) {
                                 <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Open this select menu</option>
-                                    <option value="1">One</option>
-                                    <option value="2">Two</option>
-                                    <option value="3">Three</option>
+                                    <option value="1">India(in)</option>
+                                    <option value="3">Usa</option>
                                   </Form.Select>
                                 </Col>
                               </Form.Group>
@@ -510,7 +615,6 @@ function Contracts(props) {
                               <Row>
                                 <Col lg={12}>
                                   <div className="tab-bottom-btn">
-
                                     <Button className="btn-null btn" variant="">
                                       Cancel
                                     </Button>
@@ -526,12 +630,12 @@ function Contracts(props) {
                       </div>
                     </Tab>
                     <Tab
-                      eventKey="usersManagement"
+                      eventKey="contractMapCoverage"
                       title="Contract Map Coverage"
                     >
                       <div className="contract-map-coverage tab-view">
                         <Row className="justify-content-center mt-3">
-                          <Col lg={9}>
+                          <Col lg={8}>
                             <Form>
                               <Col lg={12}>
                                 <Form.Group
@@ -601,7 +705,7 @@ function Contracts(props) {
                                   <Button className="btn-null btn" variant="">
                                     Cancel
                                   </Button>
-                                  <Button className="btn-fill btn" variant="">
+                                  <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMembers")}>
                                     Continue {">"}
                                   </Button>
                                 </div>
@@ -613,7 +717,7 @@ function Contracts(props) {
                       </div>
                     </Tab>
                     <Tab
-                      eventKey="fleetManagement"
+                      eventKey="review"
                       title="Review">
                       <Row className="justify-content-center">
                         <Col lg={9}>
@@ -623,14 +727,15 @@ function Contracts(props) {
 
                     </Tab>
 
-                  </Tabs>
-                </div>
-              </Col>
-            </Row>
-          </Container>
-        </div>
+                  </Tabs >
+                </div >
+              </Col >
+            </Row >
+          </Container >
+        </div >
 
-      </div>
+      </div >
+      <ToastContainer />
     </>
   );
 }
