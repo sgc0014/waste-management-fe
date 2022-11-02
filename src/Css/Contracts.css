@@ -248,7 +248,8 @@ span.error-msg {
     min-width: 135px;
     width: 100%;
 }
-.select-zone-number .active{
+
+.select-zone-number .active {
     border-color: #7239EA;
 }
 
@@ -336,7 +337,7 @@ p.form-sub-text {
     margin-top: 10px;
 }
 
-.services-agreement-box .services-agreement-box-right input:focus {
+.services-box input:focus {
     background-color: #7239EA;
 }
 
