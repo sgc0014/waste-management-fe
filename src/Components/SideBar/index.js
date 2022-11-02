@@ -108,7 +108,7 @@ const SideBar = () => {
 
   useEffect(() => {
     dispatch(getAllContracts());
-  },[]);
+  }, []);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -210,26 +210,26 @@ const SideBar = () => {
                             <span>+</span> <span>Add New Contract</span>
                           </Button>
                           {allContracts?.results?.length > 0 &&
-                          <><div className="table-top-left mt-4">
-                            <Form.Group className="search-box" controlId="formBasicEmail">
-                              <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => (e.target.value)} />
-                            </Form.Group>
-                            <Button variant="" className="btn btn-filter" onClick={() => (true)}>
-                              <HiFilter />
-                            </Button>
-                          </div>
-                          {allContracts?.results?.map((data) => {
-                            return (<div className="contract-main d-flex align-items-center mt-4">
-                            <Form.Check
-                              className="table-check-box"
-                              aria-label="option 1"
-                            />
-                            <div className="contract-detail">
-                              <h5>{data.contract_name}</h5>
-                              <p>By {data?.created_by?.username}</p>
+                            <><div className="table-top-left mt-4">
+                              <Form.Group className="search-box" controlId="formBasicEmail">
+                                <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => (e.target.value)} />
+                              </Form.Group>
+                              <Button variant="" className="btn btn-filter" onClick={() => (true)}>
+                                <HiFilter />
+                              </Button>
                             </div>
-                          </div>)
-                          })}</>}
+                              {allContracts?.results?.map((data) => {
+                                return (<div className="contract-main d-flex align-items-center mt-4">
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                  />
+                                  <div className="contract-detail">
+                                    <h5>{data.contract_name}</h5>
+                                    <p>By {data?.created_by?.username}</p>
+                                  </div>
+                                </div>)
+                              })}</>}
                         </div >
 
                       </div > : ""}
@@ -291,6 +291,7 @@ const SideBar = () => {
                         path !== "/users" &&
                         path !== "/roles" &&
                         path !== "/myprofile" &&
+                        path !== "/generalSettings" &&
                         path.indexOf("userdetail") === -1 ? (
                         <div>
                           {path !== "/contracts" &&
@@ -710,7 +711,7 @@ const SideBar = () => {
                       )
                     }
                     {
-                      path === "/myprofile" &&
+                      (path === "/myprofile" || path === "/generalSettings") &&
                       <>
                         <div className="sidebar-view">
                           <div className="sidebar-view-page-title">
@@ -732,10 +733,10 @@ const SideBar = () => {
                                       My profile
                                     </Nav.Link>
                                     <Nav.Link
-                                    // onClick={() => navigate("/users")}
-                                    // className={
-                                    //   path === "/users" ? "active" : ""
-                                    // }
+                                      onClick={() => navigate("/generalSettings")}
+                                      className={
+                                        path === "/generalSettings" ? "active" : ""
+                                      }
                                     >
                                       <img src={setting} />
                                       General Settings
