@@ -27,7 +27,7 @@ import addInviteUser from "../../assets/images/add-Invite-User.svg";
 import deleteicon from "../../assets/images/delete.svg";
 import userprofile from "../../assets/images/profile-svg.svg"
 import avatar from "../../assets/images/Frame.svg"
-import editprofile  from "../../assets/images/editprofile.svg"
+import editprofile from "../../assets/images/editprofile.svg"
 
 import { HiFilter } from 'react-icons/hi';
 import Header from "../../Components/Header";
@@ -49,7 +49,7 @@ const Profile = (props) => {
   const { singleUser, allRoles, successDeleteUser, successUpdateUser } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  
+
   const [InviteUserShow, setShow] = useState(false);
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
@@ -58,7 +58,7 @@ const Profile = (props) => {
   const [ActionType, setActionType] = useState("edit");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [userId, setuserId] = useState("");
-  
+
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const InviteUserHandleClose = () => setShow(false);
   const InviteUserHandleShow = () => setShow(true);
@@ -149,7 +149,7 @@ const Profile = (props) => {
                     <div className="city-image profile_img profile-img">
                       {/* <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p> */}
                       <img src={userprofile} />
-                      <img src ={avatar}/>
+                      {/* <img src ={avatar}/> */}
                     </div>
                     <div className="city-location-left profile_heading me-4">
                       <h3>John Karas</h3>
@@ -420,7 +420,7 @@ const Profile = (props) => {
                                             <p>20 Jun 2022, 9:23 pm</p>
                                           </div>
                                         </div>
-                                                                           
+
                                       </div>
                                     </Col>
                                   </Row>
@@ -428,7 +428,7 @@ const Profile = (props) => {
                               </Col>
                             </Row>
                           </Tab.Pane>
-                       
+
 
                           {/* { <Tab.Pane eventKey="settings" id="settings">
                             <Row>
