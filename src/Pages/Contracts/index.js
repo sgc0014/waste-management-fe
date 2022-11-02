@@ -214,7 +214,7 @@ function Contracts(props) {
                                   <p className="form-sub-text">Set the accurate number of vehicles</p>
                                 </Col>
                                 <Col lg={12}>
-                                  <Form.Group className="mb-5" controlId="">
+                                  <Form.Group className="mb-5 services-box" controlId="">
                                     <Form.Label>Service Lever AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
                                     <div className="services-agreement-box">
                                       <div className="services-agreement-box-left">
@@ -247,7 +247,7 @@ function Contracts(props) {
                                       </div>
                                       <div className="services-agreement-box-right">
                                         <Form.Check
-                                          name="group1"
+                                          name="group2"
                                           type="radio"
                                           id="service"
                                           
@@ -271,8 +271,9 @@ function Contracts(props) {
                                       </div>
                                       <div className="services-agreement-box-right">
                                         <Form.Check
-                                          name="group1"
-                                          type="radio"
+                                        
+                                          name="group3"
+                                          type="checkbox"
                                           id="service"
                                           checked
                                         />
@@ -290,8 +291,8 @@ function Contracts(props) {
                                       </div>
                                       <div className="services-agreement-box-right">
                                         <Form.Check
-                                          name="group1"
-                                          type="radio"
+                                          name="group4"
+                                          type="checkbox"
                                           id="service"
                                         />
                                       </div>
@@ -308,8 +309,8 @@ function Contracts(props) {
                                       </div>
                                       <div className="services-agreement-box-right">
                                         <Form.Check
-                                          name="group1"
-                                          type="radio"
+                                          name="group5"
+                                          type="checkbox"
                                           id="service"
                                         />
                                       </div>
@@ -530,7 +531,7 @@ function Contracts(props) {
                     >
                       <div className="contract-map-coverage tab-view">
                         <Row className="justify-content-center mt-3">
-                          <Col lg={9}>
+                          <Col lg={8}>
                             <Form>
                               <Col lg={12}>
                                 <Form.Group

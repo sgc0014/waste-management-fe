@@ -335,6 +335,99 @@ const Profile = (props) => {
                               </Col>
                             </Row>
                           </Tab.Pane>
+                          <Tab.Pane eventKey="customers" id="customers">
+                            <Row>
+                              <Col lg={6}>
+                                <div className="add-contact">
+                                  <p className="tab-title">Event & Logs</p>
+                                </div>
+                              </Col>
+                            </Row>
+                            <Row>
+                              <Col lg={12}>
+                                <div className="dashboard-table-box mt-0">
+                                  <Row>
+                                    <Col lg={12}>
+                                      <div class="security-options-heading">
+                                        <label class="form-label" for="">Login Sessions</label>
+                                      </div>
+                                    </Col>
+                                    <Col lg={8}>
+                                      <div className="profile_events">
+                                        <Table>
+                                          <thead>
+                                            <tr>
+                                              <th>Location</th>
+                                              <th>Device</th>
+                                              <th>IP Address</th>
+                                              <th>Time</th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            <tr>
+                                              <td>Australia</td>
+                                              <td>Chome - Windows</td>
+                                              <td>207.17.29.227</td>
+                                              <td>23 seconds ago</td>
+                                            </tr>
+                                            <tr>
+                                              <td>Australia</td>
+                                              <td>Safari - iOS</td>
+                                              <td>207.17.48.227</td>
+                                              <td>3 days ago</td>
+                                            </tr>
+                                            <tr>
+                                              <td>Australia</td>
+                                              <td>Chrome - Windows</td>
+                                              <td></td>
+                                              <td>last week</td>
+                                            </tr>
+                                          </tbody>
+                                        </Table>
+                                      </div>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <div className="events">
+                                        <div className="e_heading">
+                                          <div class="security-options-heading">
+                                            <label class="form-label" for="">Events</label>
+                                          </div>
+                                          <div className="downloadReport">
+                                            <Button className="Download_Report_button" variant="">Download Report</Button>
+                                          </div>
+                                        </div>
+                                        <div className="events_d">
+                                          <div className="e-details">
+                                            <p>Invoice<strong>#WER-45670</strong> <span className="blue-span">In Progress</span></p>
+                                          </div>
+                                          <div className="events_date">
+                                            <p>20 Jun 2022, 9:23 pm</p>
+                                          </div>
+                                        </div>
+                                        <div className="events_d">
+                                          <div className="e-details">
+                                            <p>Sean Bean has made payment to<strong>#XRS-45670</strong></p>
+                                          </div>
+                                          <div className="events_date">
+                                            <p>20 Jun 2022, 9:23 pm</p>
+                                          </div>
+                                        </div>
+                                        <div className="events_d">
+                                          <div className="e-details">
+                                            <p>Invoice<strong>#KIO-45656</strong>status has changed from <span className="pending-status">Pending</span></p>
+                                          </div>
+                                          <div className="events_date">
+                                            <p>20 Jun 2022, 9:23 pm</p>
+                                          </div>
+                                        </div>
+                                                                           
+                                      </div>
+                                    </Col>
+                                  </Row>
+                                </div>
+                              </Col>
+                            </Row>
+                          </Tab.Pane>
                        
 
                           {/* { <Tab.Pane eventKey="settings" id="settings">
