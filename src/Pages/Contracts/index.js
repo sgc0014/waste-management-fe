@@ -60,10 +60,10 @@ function Contracts(props) {
   const handleCheckboxChange = (e) => {
     const { value, checked } = e.target;
     if (checked) {
-      setServices([...Services, value]);
+      setServices([...Services, parseInt(value)]);
     }
     else {
-      var newval = Services.filter((e) => e !== value);
+      var newval = Services.filter((e) => e !== parseInt(value));
       setServices(newval);
     }
   };
@@ -120,6 +120,9 @@ function Contracts(props) {
         "services": Services
       };
       dispatch(AddContract(contractData));
+      if (type == 'accountInfo') {
+        setcontractTab('contractMembers');
+      }
     }
   }
 
@@ -127,7 +130,6 @@ function Contracts(props) {
     if (successAddedContract === 201) {
       toast.success("Contract created successfully");
       dispatch(setInitialVal());
-
     }
   }, [successAddedContract]);
 
@@ -375,11 +377,11 @@ function Contracts(props) {
                                           id="service"
                                           value="1"
                                           onChange={(e) => handleCheckboxChange(e)}
-                                          checked={Services.indexOf("1") !== -1}
+                                          checked={Services.indexOf(1) !== -1}
                                         />
                                       </div>
                                     </div>
-                                    <div className="services-agreement-box">
+                                    {/* <div className="services-agreement-box">
                                       <div className="services-agreement-box-left">
                                         <div className="services-image">
                                           <img src={serviceIcon} alt="" />
@@ -396,7 +398,7 @@ function Contracts(props) {
                                           id="service"
                                           value="2"
                                           onChange={(e) => handleCheckboxChange(e)}
-                                          checked={Services.indexOf("2") !== -1}
+                                          checked={Services.indexOf(2) !== -1}
                                         />
                                       </div>
                                     </div>
@@ -417,10 +419,10 @@ function Contracts(props) {
                                           id="service"
                                           value="3"
                                           onChange={(e) => handleCheckboxChange(e)}
-                                          checked={Services.indexOf("3") !== -1}
+                                          checked={Services.indexOf(3) !== -1}
                                         />
                                       </div>
-                                    </div>
+                                    </div> */}
                                   </Form.Group>
                                 </Col>
                                 <Col lg={12}>
