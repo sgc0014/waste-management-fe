@@ -155,7 +155,30 @@ const AddGroup = (props) => {
                   </FloatingLabel>
                 </Form.Group>
               </Col>
-       
+
+              <Col lg={12} className="hide-option-preview">
+                <Form.Group
+                  className="mb-3 zone-type-created add-location-field"
+                  controlId=""
+                >
+                  <Form.Label>
+                    Add Location(s)
+                    <span className="require-star">*</span>{" "}
+                  </Form.Label>
+                  <Multiselect
+                    options={location}
+                    displayValue="name"
+                    selectedValues={locationTypeGroupLocation}
+                    onSelect={(data) =>
+                      setLocationTypeGroupLocation(data)
+                    }
+                    onRemove={(data) =>
+                      setLocationTypeGroupLocation(data)
+                    }
+                  />
+                </Form.Group>
+              </Col>
+
               {/* <Col lg={6}>
                 <Form.Group className="mb-3 zone-type-created" controlId="">
                   <Form.Label>Grouped Locations</Form.Label>
@@ -196,9 +219,9 @@ const AddGroup = (props) => {
                     onSelect={(data) => setCustomers(data)}
                     onRemove={(data) => setCustomers(data)}
                   />
-                     <div className="position-relative">
-                   <a href="#" className="add-location-icon"> 
-                   <img src={addLocation} className alt="" /> </a></div>
+                  <div className="position-relative">
+                    <a href="#" className="add-location-icon">
+                      <img src={addLocation} className alt="" /> </a></div>
                 </Col>
               )}
             </Row>

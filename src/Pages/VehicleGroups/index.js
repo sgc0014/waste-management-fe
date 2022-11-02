@@ -632,32 +632,31 @@ function VehicleGroups(props) {
                       </Col>
                       <div className="">
                         <Row>
-                          {ActionType != 'view' && (
-                            <Col lg={12}>
-                              <Form.Group
-                                className="mb-3 zone-type-created add-location-field"
-                                controlId=""
-                              >
-                                <Form.Label>Add vehicle(s)</Form.Label>  <span className="require-star">*</span>{" "}
-                                <Multiselect
-                                  options={Vehicles}
-                                  displayValue="name"
-                                  selectedValues={SelectedVehicle}
-                                  onSelect={(data) =>
-                                    setSelectedVehicle(data)
-                                  }
-                                  onRemove={(data) =>
-                                    setSelectedVehicle(data)
-                                  }
-                                  disable={ActionType == 'view'}
-                                />
-                                <div className="position-relative">
-                                  <a href="#" className="add-location-icon">
-                                    <img src={addLocation} className alt="" />
-                                  </a>
-                                </div>
-                              </Form.Group>
-                            </Col>)}
+                          <Col lg={12}>
+                            <Form.Group
+                              className="mb-3 zone-type-created add-location-field"
+                              controlId=""
+                            >
+                              <Form.Label>Add vehicle(s)</Form.Label>  <span className="require-star">*</span>{" "}
+                              <Multiselect
+                                options={Vehicles}
+                                displayValue="name"
+                                selectedValues={SelectedVehicle}
+                                onSelect={(data) =>
+                                  setSelectedVehicle(data)
+                                }
+                                onRemove={(data) =>
+                                  setSelectedVehicle(data)
+                                }
+                                disable={ActionType == 'view'}
+                              />
+                              <div className="position-relative">
+                                <a href="#" className="add-location-icon">
+                                  <img src={addLocation} className alt="" />
+                                </a>
+                              </div>
+                            </Form.Group>
+                          </Col>
                           {/* <Col lg={ActionType != 'view' ? 6 : 12}>
                             <Form.Group
                               className="mb-3 zone-type-created"
