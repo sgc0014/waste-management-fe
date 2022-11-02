@@ -165,22 +165,22 @@ function Contracts(props) {
                                     <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
                                     <div className="select-zone-number">
                                       <a href="javascript:void(0)" onClick={() => setNumberOfZones("1-3")}>
-                                        <div className="zone-number-box">
+                                        <div className={NumberOfZones == '1-3' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>1-3</p>
                                         </div>
                                       </a>
                                       <a href="javascript:void(0)" onClick={() => setNumberOfZones("3-10")}>
-                                        <div className="zone-number-box">
+                                        <div className={NumberOfZones == '3-10' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>3-10</p>
                                         </div>
                                       </a>
                                       <a href="javascript:void(0)" onClick={() => setNumberOfZones("10-50")}>
-                                        <div className="zone-number-box">
+                                        <div className={NumberOfZones == '10-50' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>10-50</p>
                                         </div>
                                       </a>
                                       <a href="javascript:void(0)" onClick={() => setNumberOfZones("50+")}>
-                                        <div className="zone-number-box active">
+                                        <div className={NumberOfZones == '50+' ? "zone-number-box active" : "zone-number-box"}>
                                           <p>50+</p>
                                         </div>
                                       </a>
@@ -241,6 +241,7 @@ function Contracts(props) {
                                           name="group1"
                                           type="radio"
                                           id="service"
+                                          value="1"
                                           checked
                                         />
                                       </div>
@@ -260,6 +261,7 @@ function Contracts(props) {
                                           name="group2"
                                           type="radio"
                                           id="service"
+                                          value="2"
                                         />
                                       </div>
                                     </div>
@@ -280,11 +282,11 @@ function Contracts(props) {
                                       </div>
                                       <div className="services-agreement-box-right">
                                         <Form.Check
-                                        
+
                                           name="group3"
                                           type="checkbox"
                                           id="service"
-                                          checked
+                                          value="1"
                                         />
                                       </div>
                                     </div>
@@ -303,6 +305,7 @@ function Contracts(props) {
                                           name="group4"
                                           type="checkbox"
                                           id="service"
+                                          value="2"
                                         />
                                       </div>
                                     </div>
@@ -321,6 +324,7 @@ function Contracts(props) {
                                           name="group5"
                                           type="checkbox"
                                           id="service"
+                                          value="3"
                                         />
                                       </div>
                                     </div>
