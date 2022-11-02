@@ -162,9 +162,9 @@ const UserDetails = (props) => {
                     </div> */}
                   </div>
                   <div className="city-details-text profile-details-text ">
-                    <div className="city-location profile_location">
-                      <div className="city-location-right">
-                        <Nav.Link href="/users"><Button className="city-location-btn-delete" variant="">User List</Button></Nav.Link>
+                    <div className="city-location profile_location justify-content-end">
+                      <div className="city-location-right ">
+                        <Nav.Link href="/users"><Button className="city-location-btn-delete " variant="">User List</Button></Nav.Link>
                       </div>
                     </div>
                   </div>
