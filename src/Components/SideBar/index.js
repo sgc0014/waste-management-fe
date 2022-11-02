@@ -31,7 +31,7 @@ import listicon7 from "../../../src/assets/images/car.svg";
 import listicon8 from "../../../src/assets/images/objects.svg";
 import listicon9 from "../../../src/assets/images/cities.svg";
 import account_circle from "../../assets/images/account_circle.svg";
-import setting from "../../assets/images/settings.svg" 
+import setting from "../../assets/images/settings.svg"
 import userImage from "../../../src/assets/images/user.png";
 import userIcon from "../../../src/assets/images/userIcon.svg";
 import chevronRight from "../../../src/assets/images/chevron_right.svg";
@@ -195,7 +195,7 @@ const SideBar = () => {
                           <Button className="btn btn-fill btn" variant="">
                             <span>+</span> <span>Add New Contract</span>
                           </Button>
-                          <div className="table-top-left mt-4">
+                          {/* <div className="table-top-left mt-4">
                             <Form.Group className="search-box" controlId="formBasicEmail">
                               <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => (e.target.value)} />
                             </Form.Group>
@@ -203,7 +203,6 @@ const SideBar = () => {
                               <HiFilter />
                             </Button>
                           </div>
-
                           <div className="contract-main d-flex align-items-center mt-4">
                             <Form.Check
                               className="table-check-box"
@@ -223,7 +222,7 @@ const SideBar = () => {
                               <h5>Contract 2</h5>
                               <p>By Admin</p>
                             </div>
-                          </div>
+                          </div> */}
                         </div>
 
                       </div> : ""}
@@ -243,40 +242,41 @@ const SideBar = () => {
                           <img src={backArrow} alt="" />
                         </div>
                       </div>
-                      {showUserDetail &&
-                        <div className="user-detail">
-                          <div className="d-flex align-items-center p-4 pb-0">
-                            <div className="user-image-detail">
-                              <img src={userImage} alt="" />
+                        {showUserDetail &&
+                          <div className="user-detail">
+                            <div className="d-flex align-items-center p-4 pb-0">
+                              <div className="user-image-detail">
+                                <img src={userImage} alt="" />
+                              </div>
+                              <div className="user-detail-txt">
+                                <h5>{singleUser?.first_name} {singleUser?.last_name}</h5>
+                                <p>{singleUser?.email}</p>
+                              </div>
+                              <div className="user-admin">
+                                <p>{singleUser?.role?.name.substr(0, 5)}</p>
+                              </div>
                             </div>
-                            <div className="user-detail-txt">
-                              <h5>{singleUser?.first_name} {singleUser?.last_name}</h5>
-                              <p>{singleUser?.email}</p>
-                            </div>
-                            <div className="user-admin">
-                              <p>{singleUser?.role?.name.substr(0, 5)}</p>
-                            </div>
-                          </div>
-                          <hr />
-                          <ul className="m-0 p-4 py-0 list-unstyled">
-                            <li>
-                              <a href="/myprofile">My Profile</a>
-                            </li>
-                            <li>
-                              <a href="">General Settings</a>
-                            </li>
-                          </ul>
-                          <hr />
-                          <ul className="m-0 p-4 py-0 list-unstyled">
-                            <li>
-                              <a href="">Admin Dashboard</a>
-                            </li>
-                            <li>
-                              <a onClick={handleLogout} style={{cursor:"pointer"}}>Sign Out</a>
-                            </li>
-                          </ul>
-                        </div>}</>)
-                    : ""}
+                            <hr />
+                            <ul className="m-0 p-4 py-0 list-unstyled">
+                              <li>
+                                <a href="/myprofile">My Profile</a>
+                              </li>
+                              <li>
+                                <a href="">General Settings</a>
+                              </li>
+                            </ul>
+                            <hr />
+                            <ul className="m-0 p-4 py-0 list-unstyled">
+                              {localStorage.getItem("role") == 'admin' &&
+                                <li>
+                                  <a href="">Admin Dashboard</a>
+                                </li>}
+                              <li>
+                                <a onClick={handleLogout} style={{ cursor: "pointer" }}>Sign Out</a>
+                              </li>
+                            </ul>
+                          </div>}</>)
+                      : ""}
                     {
                       path !== "/" &&
                         path !== "/register" &&
@@ -664,7 +664,7 @@ const SideBar = () => {
                                           Roles List
                                         </Nav.Link>
                                       </Nav>
-{/* 
+                                      {/* 
                                       <Nav className="">
                                         <Nav.Link
                                           onClick={() => navigate("/roles")}
@@ -689,7 +689,7 @@ const SideBar = () => {
                                         </Nav.Link>
                                       </Nav> */}
 
-                                      
+
                                     </Accordion.Body>
                                   </Accordion.Item>
                                 </Accordion>
@@ -700,7 +700,7 @@ const SideBar = () => {
                       ) : (
                         ""
                       )}
-                      {path === "/myprofile" &&
+                    {path === "/myprofile" &&
                       <>
                         <div className="sidebar-view">
                           <div className="sidebar-view-page-title">
@@ -720,10 +720,10 @@ const SideBar = () => {
                                       My profile
                                     </Nav.Link>
                                     <Nav.Link
-                                      // onClick={() => navigate("/users")}
-                                      // className={
-                                      //   path === "/users" ? "active" : ""
-                                      // }
+                                    // onClick={() => navigate("/users")}
+                                    // className={
+                                    //   path === "/users" ? "active" : ""
+                                    // }
                                     >
                                       General Settings
                                     </Nav.Link>

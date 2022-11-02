@@ -62,16 +62,6 @@ export default function RoutesWrapper() {
           <Route path="/login" element={<Login />} />
         </Route>
       </Routes>
-
-      {/* <Route
-          path="/userdetail/:id"
-          render={() => (isLoggedIn ? <UserDetails /> : <Redirect to="/" />)}
-        />
-        <Route
-          path="/users"
-          render={() => (isLoggedIn ? <Users /> : <Redirect to="/" />)}
-        />
-        */}
     </div>
   );
 }
