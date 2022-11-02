@@ -87,8 +87,32 @@
     display: flex;
     align-items: center;
     padding: 16px 0;
-    border-bottom: 1px solid #EFF2F5;
+    /* border-bottom: 1px solid #EFF2F5; */
 }
+.user-view{
+    max-width: 109px;
+    width: 100%;
+    background-color: #D9D9D9;
+}
+
+.profile-img{
+    position: relative;
+}
+.profile-img::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-image: url(../assets/images/editprofile.svg);
+    z-index: 99;
+    background-repeat: no-repeat;
+    background-color: #A1A5B7;
+    border-radius: 40px;
+    background-position: center;
+    right: 0px;
+    cursor: pointer;
+}
+
 
 .new-user-role-check .form-check-inline input {
     border-radius: 100px;
@@ -154,9 +178,17 @@
 .profile_img {
     height: 109px;
     width: 109px;
-    background: #D9D9D9;
+    /* background: #D9D9D9; */
     border-radius: 110px;
     text-align: center;
+    position: relative;
+}
+.profile_img img:last-child{
+    max-width: 109px;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
 }
 
 .profile_page_wrp {
@@ -237,6 +269,12 @@ button.delete_profile_button.btn:hover {
     background-color: #F5F8FA;
     border: none;
 }
+.setting-control .form-label{
+    font-size: 14px;
+    font-weight: 400;
+    color: #181C32;
+    font-family: 'Poppins';
+}
 
 .city-location-right img {
     cursor: pointer;
@@ -252,6 +290,10 @@ button.delete_profile_button.btn:hover {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+.profile_page_button button{
+    padding-left: 25px !important;
+    padding-right: 25px !important;
 }
 
 .profile_events table th {

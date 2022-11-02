@@ -248,6 +248,9 @@ span.error-msg {
     min-width: 135px;
     width: 100%;
 }
+.select-zone-number .active{
+    border-color: #7239EA;
+}
 
 .zone-number-box p {
     margin: 0;

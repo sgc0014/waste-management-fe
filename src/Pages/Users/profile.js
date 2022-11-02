@@ -26,6 +26,8 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import addInviteUser from "../../assets/images/add-Invite-User.svg";
 import deleteicon from "../../assets/images/delete.svg";
 import userprofile from "../../assets/images/profile-svg.svg"
+import avatar from "../../assets/images/Frame.svg"
+import editprofile  from "../../assets/images/editprofile.svg"
 
 import { HiFilter } from 'react-icons/hi';
 import Header from "../../Components/Header";
@@ -40,6 +42,7 @@ import {
   updateSingleUser
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
+import { Avatar } from "@material-ui/core";
 
 const Profile = (props) => {
   const { show, handleClose, handleShow } = props;
@@ -143,12 +146,13 @@ const Profile = (props) => {
               <div className="city-details-box">
                 <div className="city-details-wrp profile_page_wrp">
                   <div className="profile_img_details">
-                    <div className="city-image profile_img">
+                    <div className="city-image profile_img profile-img">
                       {/* <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p> */}
                       <img src={userprofile} />
+                      <img src ={avatar}/>
                     </div>
                     <div className="city-location-left profile_heading me-4">
-                      <h3>{singleUser.first_name} {singleUser.last_name}</h3>
+                      <h3>John Karas</h3>
                       <p>{singleUser?.role?.name} </p>
                     </div>
                     <div className="contracts-box">
@@ -179,9 +183,9 @@ const Profile = (props) => {
                           <Nav.Item>
                             <Nav.Link eventKey="customers">Events & Logs</Nav.Link>
                           </Nav.Item>
-                          <Nav.Item>
+                          {/* <Nav.Item>
                             <Nav.Link eventKey="settings">General Settings</Nav.Link>
-                          </Nav.Item>
+                          </Nav.Item> */}
                         </Nav>
                       </Col>
                     </Row>
@@ -258,7 +262,7 @@ const Profile = (props) => {
                                               </div>
                                               {
                                                 ActionType != 'view' &&
-                                                <div className="profile_page_button">
+                                                <div className="profile_page_button mt-5 ">
                                                   <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateUser()}>Save</button>
                                                   <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button>
                                                   <Button variant="" className="btn-null">
@@ -331,132 +335,9 @@ const Profile = (props) => {
                               </Col>
                             </Row>
                           </Tab.Pane>
-                          <Tab.Pane eventKey="customers" id="customers">
-                            <Row>
-                              <Col lg={6}>
-                                <div className="add-contact">
-                                  <p className="tab-title">Event & Logs</p>
-                                </div>
-                              </Col>
-                            </Row>
-                            <Row>
-                              <Col lg={12}>
-                                <div className="dashboard-table-box mt-0">
-                                  <Row>
-                                    <Col lg={12}>
-                                      <div class="security-options-heading">
-                                        <label class="form-label" for="">Login Sessions</label>
-                                      </div>
-                                    </Col>
-                                    <Col lg={8}>
-                                      <div className="profile_events">
-                                        <Table>
-                                          <thead>
-                                            <tr>
-                                              <th>Location</th>
-                                              <th>Device</th>
-                                              <th>IP Address</th>
-                                              <th>Time</th>
-                                            </tr>
-                                          </thead>
-                                          <tbody>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Chome - Windows</td>
-                                              <td>207.17.29.227</td>
-                                              <td>23 seconds ago</td>
-                                            </tr>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Safari - iOS</td>
-                                              <td>207.17.48.227</td>
-                                              <td>3 days ago</td>
-                                            </tr>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Chrome - Windows</td>
-                                              <td></td>
-                                              <td>last week</td>
-                                            </tr>
-                                          </tbody>
-                                        </Table>
-                                      </div>
-                                    </Col>
-                                    <Col lg={12}>
-                                      <div className="events">
-                                        <div className="e_heading">
-                                          <div class="security-options-heading">
-                                            <label class="form-label" for="">Events</label>
-                                          </div>
-                                          <div className="downloadReport">
-                                            <Button className="Download_Report_button" variant="">Download Report</Button>
-                                          </div>
-                                        </div>
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Invoice<strong>#WER-45670</strong> <span className="blue-span">In Progress</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Sean Bean has made payment to<strong>#XRS-45670</strong></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Invoice<strong>#KIO-45656</strong>status has changed from <span className="pending-status">Pending</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Invoice<strong>#KIO-45656</strong> status has changed from In Transit to<span className="approved-status">Approved</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Melody Macy has made payment to<strong>#XRS-45670</strong> <span className="blue-span">In Progress</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
+                       
 
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Melody Macy has made payment to<strong>#XRS-45670</strong> <span className="blue-span">In Progress</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
-                                        <div className="events_d">
-                                          <div className="e-details">
-                                            <p>Invoice<strong>#LOP-45640</strong> has been<span className="declined-status">Declined</span></p>
-                                          </div>
-                                          <div className="events_date">
-                                            <p>20 Jun 2022, 9:23 pm</p>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </Col>
-                                  </Row>
-                                </div>
-                              </Col>
-                            </Row>
-                          </Tab.Pane>
-                          <Tab.Pane eventKey="settings" id="settings">
+                          {/* { <Tab.Pane eventKey="settings" id="settings">
                             <Row>
                               <Col lg={6}>
                                 <div className="add-contact">
@@ -565,7 +446,7 @@ const Profile = (props) => {
                                 </div>
                               </Col>
                             </Row>
-                          </Tab.Pane>
+                          </Tab.Pane> } */}
 
                         </Tab.Content >
                       </Col >

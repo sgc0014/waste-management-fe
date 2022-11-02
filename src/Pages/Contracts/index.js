@@ -170,7 +170,7 @@ function Contracts(props) {
                                         </div>
                                       </a>
                                       <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                        <div className="zone-number-box active">
                                           <p>50+</p>
                                         </div>
                                       </a>
@@ -183,7 +183,7 @@ function Contracts(props) {
                                     <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
                                     <div className="select-zone-number">
                                       <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                        <div className="zone-number-box ">
                                           <p>1-3</p>
                                         </div>
                                       </a>
@@ -198,7 +198,7 @@ function Contracts(props) {
                                         </div>
                                       </a>
                                       <a href="javascript:void(0)">
-                                        <div className="zone-number-box">
+                                        <div className="zone-number-box active">
                                           <p>50+</p>
                                         </div>
                                       </a>

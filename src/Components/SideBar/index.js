@@ -30,8 +30,9 @@ import listicon6 from "../../../src/assets/images/groups.svg";
 import listicon7 from "../../../src/assets/images/car.svg";
 import listicon8 from "../../../src/assets/images/objects.svg";
 import listicon9 from "../../../src/assets/images/cities.svg";
-import account_circle from "../../assets/images/account_circle.svg";
-import setting from "../../assets/images/settings.svg" 
+import setting from "../../assets/images/settings.svg" ;
+import accountcircle from "../../assets/images/account_circle.svg";
+
 import userImage from "../../../src/assets/images/user.png";
 import userIcon from "../../../src/assets/images/userIcon.svg";
 import chevronRight from "../../../src/assets/images/chevron_right.svg";
@@ -40,6 +41,7 @@ import { Buffer } from 'buffer';
 import { MdOutlineWork, MdDashboard } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
 import { useNavigate, useLocation } from "react-router-dom";
+import GeneralSettings from "../../Pages/Users/generalSettings";
 
 // sidebar-view
 import Accordion from "react-bootstrap/Accordion";
@@ -195,7 +197,7 @@ const SideBar = () => {
                           <Button className="btn btn-fill btn" variant="">
                             <span>+</span> <span>Add New Contract</span>
                           </Button>
-                          <div className="table-top-left mt-4">
+                          <div className="table-top-left mt-4 mb-4">
                             <Form.Group className="search-box" controlId="formBasicEmail">
                               <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => (e.target.value)} />
                             </Form.Group>
@@ -263,13 +265,13 @@ const SideBar = () => {
                               <a href="/myprofile">My Profile</a>
                             </li>
                             <li>
-                              <a href="">General Settings</a>
+                              <a href="/generalSettings">General Settings</a>
                             </li>
                           </ul>
                           <hr />
                           <ul className="m-0 p-4 py-0 list-unstyled">
                             <li>
-                              <a href="">Admin Dashboard</a>
+                              <a>Admin Dashboard</a>
                             </li>
                             <li>
                               <a onClick={handleLogout} style={{cursor:"pointer"}}>Sign Out</a>
@@ -710,13 +712,15 @@ const SideBar = () => {
                             <div className="subMenu-List">
                               <Accordion defaultActiveKey="0">
                                 <Accordion.Item eventKey="1">
-                                  <Nav className="">
+                                  <Nav className="profile-menu">
                                     <Nav.Link
                                       onClick={() => navigate("/myprofile")}
                                       className={
                                         path === "/myprofile" ? "active" : ""
                                       }
                                     >
+                                      <img src={accountcircle}/>
+                                      
                                       My profile
                                     </Nav.Link>
                                     <Nav.Link
@@ -725,6 +729,7 @@ const SideBar = () => {
                                       //   path === "/users" ? "active" : ""
                                       // }
                                     >
+                                      <img src={setting}/>
                                       General Settings
                                     </Nav.Link>
                                   </Nav>
@@ -960,6 +965,14 @@ const SideBar = () => {
 
             {path === "/myprofile" && (
               <Profile
+                show={show}
+                handleClose={handleClose}
+                handleShow={handleShow}
+              />
+            )}
+
+            {path === "/generalSettings" && (
+              <GeneralSettings
                 show={show}
                 handleClose={handleClose}
                 handleShow={handleShow}
