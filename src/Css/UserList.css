@@ -78,6 +78,11 @@
     font-size: 14px;
 }
 
+.setting-page-btn button {
+    padding-right: 30px !important;
+    padding-left: 30px !important;
+}
+
 .new-user-role-list {
     display: flex;
     align-items: center;
@@ -226,6 +231,11 @@
 button.delete_profile_button.btn:hover {
     background-color: rgb(181 181 195 / 60%);
     color: #fff;
+}
+
+.setting-control .form-control {
+    background-color: #F5F8FA;
+    border: none;
 }
 
 .city-location-right img {

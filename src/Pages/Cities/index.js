@@ -34,6 +34,7 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
+import deletec from "../../assets/images/deletec.png"
 import CustomPagination from "../../CustomPagination";
 import {
   getAllCities,
@@ -951,7 +952,7 @@ function Cities(props) {
                                         </p>
 
                                         <Button className="btn-remove btn-edit" onClick={() => seteditCityContactshow(true)}>
-                                          <img src={settings_icon} alt="" />Edit
+                                          <img src={settings_icon} alt="" className="me-2" />Edit
                                         </Button>
                                         <Modal
                                         show={editCityContactshow}
@@ -1057,8 +1058,8 @@ function Cities(props) {
                                       </Modal>
 
                                         <Button className="btn-remove">
-                                          <img src={delete_icon} alt="" /> Remove
-                                        </Button>
+                                          <img src={deletec} alt="" className="me-2" /> Remove
+                                        </Button>                                 
                                       </div>
                                     </div>
                                   </Col>
