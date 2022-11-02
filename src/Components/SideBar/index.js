@@ -31,7 +31,9 @@ import listicon7 from "../../../src/assets/images/car.svg";
 import listicon8 from "../../../src/assets/images/objects.svg";
 import listicon9 from "../../../src/assets/images/cities.svg";
 import account_circle from "../../assets/images/account_circle.svg";
-import setting from "../../assets/images/settings.svg"
+import setting from "../../assets/images/settings.svg";
+import accountcircle from "../../assets/images/account_circle.svg";
+
 import userImage from "../../../src/assets/images/user.png";
 import userIcon from "../../../src/assets/images/userIcon.svg";
 import chevronRight from "../../../src/assets/images/chevron_right.svg";
@@ -40,6 +42,7 @@ import { Buffer } from 'buffer';
 import { MdOutlineWork, MdDashboard } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
 import { useNavigate, useLocation } from "react-router-dom";
+import GeneralSettings from "../../Pages/Users/generalSettings";
 
 // sidebar-view
 import Accordion from "react-bootstrap/Accordion";
@@ -223,60 +226,61 @@ const SideBar = () => {
                               <p>By Admin</p>
                             </div>
                           </div> */}
-                        </div>
+                        </div >
 
-                      </div> : ""}
-                    {localStorage.getItem("token") ?
-                      (<><div className="account-box">
-                        <div className="user-image">
-                          <a onClick={handleShowPopup}>
-                            <img src={userImage} alt="" />
-                          </a>
+                      </div > : ""}
+                    {
+                      localStorage.getItem("token") ?
+                        (<><div className="account-box">
+                          <div className="user-image">
+                            <a onClick={handleShowPopup}>
+                              <img src={userImage} alt="" />
+                            </a>
+                          </div>
+                          {localStorage.getItem("role") == 'admin' ? <div className="user-account">
+                            <img src={userIcon} alt="" />
+                            <h6>Supervisor Account</h6>
+                            <img src={chevronRight} alt="" />
+                          </div> : ''}
+                          <div className="back-arrow">
+                            <img src={backArrow} alt="" />
+                          </div>
                         </div>
-                        {localStorage.getItem("role") == 'admin' ? <div className="user-account">
-                          <img src={userIcon} alt="" />
-                          <h6>Supervisor Account</h6>
-                          <img src={chevronRight} alt="" />
-                        </div> : ''}
-                        <div className="back-arrow">
-                          <img src={backArrow} alt="" />
-                        </div>
-                      </div>
-                        {showUserDetail &&
-                          <div className="user-detail">
-                            <div className="d-flex align-items-center p-4 pb-0">
-                              <div className="user-image-detail">
-                                <img src={userImage} alt="" />
+                          {showUserDetail &&
+                            <div className="user-detail">
+                              <div className="d-flex align-items-center p-4 pb-0">
+                                <div className="user-image-detail">
+                                  <img src={userImage} alt="" />
+                                </div>
+                                <div className="user-detail-txt">
+                                  <h5>{singleUser?.first_name} {singleUser?.last_name}</h5>
+                                  <p>{singleUser?.email}</p>
+                                </div>
+                                <div className="user-admin">
+                                  <p>{singleUser?.role?.name.substr(0, 5)}</p>
+                                </div>
                               </div>
-                              <div className="user-detail-txt">
-                                <h5>{singleUser?.first_name} {singleUser?.last_name}</h5>
-                                <p>{singleUser?.email}</p>
-                              </div>
-                              <div className="user-admin">
-                                <p>{singleUser?.role?.name.substr(0, 5)}</p>
-                              </div>
-                            </div>
-                            <hr />
-                            <ul className="m-0 p-4 py-0 list-unstyled">
-                              <li>
-                                <a href="/myprofile">My Profile</a>
-                              </li>
-                              <li>
-                                <a href="">General Settings</a>
-                              </li>
-                            </ul>
-                            <hr />
-                            <ul className="m-0 p-4 py-0 list-unstyled">
-                              {localStorage.getItem("role") == 'admin' &&
+                              <hr />
+                              <ul className="m-0 p-4 py-0 list-unstyled">
                                 <li>
-                                  <a href="">Admin Dashboard</a>
-                                </li>}
-                              <li>
-                                <a onClick={handleLogout} style={{ cursor: "pointer" }}>Sign Out</a>
-                              </li>
-                            </ul>
-                          </div>}</>)
-                      : ""}
+                                  <a href="/myprofile">My Profile</a>
+                                </li>
+                                <li>
+                                  <a href="/generalSettings">General Settings</a>
+                                </li>
+                              </ul>
+                              <hr />
+                              <ul className="m-0 p-4 py-0 list-unstyled">
+                                {localStorage.getItem("role") == 'admin' &&
+                                  <li>
+                                    <a href="">Admin Dashboard</a>
+                                  </li>}
+                                <li>
+                                  <a onClick={handleLogout} style={{ cursor: "pointer" }}>Sign Out</a>
+                                </li>
+                              </ul>
+                            </div>}</>)
+                        : ""}
                     {
                       path !== "/" &&
                         path !== "/register" &&
@@ -699,8 +703,10 @@ const SideBar = () => {
                         </>
                       ) : (
                         ""
-                      )}
-                    {path === "/myprofile" &&
+                      )
+                    }
+                    {
+                      path === "/myprofile" &&
                       <>
                         <div className="sidebar-view">
                           <div className="sidebar-view-page-title">
@@ -710,13 +716,15 @@ const SideBar = () => {
                             <div className="subMenu-List">
                               <Accordion defaultActiveKey="0">
                                 <Accordion.Item eventKey="1">
-                                  <Nav className="">
+                                  <Nav className="profile-menu">
                                     <Nav.Link
                                       onClick={() => navigate("/myprofile")}
                                       className={
                                         path === "/myprofile" ? "active" : ""
                                       }
                                     >
+                                      <img src={accountcircle} />
+
                                       My profile
                                     </Nav.Link>
                                     <Nav.Link
@@ -725,6 +733,7 @@ const SideBar = () => {
                                     //   path === "/users" ? "active" : ""
                                     // }
                                     >
+                                      <img src={setting} />
                                       General Settings
                                     </Nav.Link>
                                   </Nav>
@@ -733,61 +742,72 @@ const SideBar = () => {
                             </div>
                           </div>
                         </div>
-                      </>}
-                  </div>
-                </Offcanvas.Body>
-              </Offcanvas>
+                      </>
+                    }
+                  </div >
+                </Offcanvas.Body >
+              </Offcanvas >
             ) : (
               ""
             )}
 
-            {path === "/location" && (
-              <div className="dashboard-details-wrp">
-                <Location
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+            {
+              path === "/location" && (
+                <div className="dashboard-details-wrp">
+                  <Location
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
 
-            {path === "/locationtypes" && (
-              <div className="dashboard-details-wrp">
-                <LocationTypes
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/locationtypegroup" && (
-              <div className="dashboard-details-wrp">
-                <LocationTypeGroup
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/zonetypes" && (
-              <div className="dashboard-details-wrp">
-                <ZoneTypes
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+            {
+              path === "/locationtypes" && (
+                <div className="dashboard-details-wrp">
+                  <LocationTypes
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
+            {
+              path === "/locationtypegroup" && (
+                <div className="dashboard-details-wrp">
+                  <LocationTypeGroup
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
+            {
+              path === "/zonetypes" && (
+                <div className="dashboard-details-wrp">
+                  <ZoneTypes
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
 
-            {path === "/zonegroups" && (
-              <div className="dashboard-details-wrp">
-                <ZoneGroups
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+            {
+              path === "/zonegroups" && (
+                <div className="dashboard-details-wrp">
+                  <ZoneGroups
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
             {/* {path === '/zones' && (
               <div className="dashboard-details-wrp">
                 <Zones
@@ -797,127 +817,153 @@ const SideBar = () => {
                 />
               </div>
             )}  */}
-            {path === "/zones" && (
-              <div className="dashboard-details-wrp">
-                <AddZone
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/contracts" && (
-              <div className="dashboard-details-wrp">
-                <Contracts
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+            {
+              path === "/zones" && (
+                <div className="dashboard-details-wrp">
+                  <AddZone
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
+            {
+              path === "/contracts" && (
+                <div className="dashboard-details-wrp">
+                  <Contracts
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
 
-            {path === "/bins" && (
-              <div className="dashboard-details-wrp">
-                <Bins
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+            {
+              path === "/bins" && (
+                <div className="dashboard-details-wrp">
+                  <Bins
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
 
-            {path === "/cities" && (
-              <div className="dashboard-details-wrp">
-                <Cities
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+            {
+              path === "/cities" && (
+                <div className="dashboard-details-wrp">
+                  <Cities
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
 
-            {path === "/objects" && (
-              <div className="dashboard-details-wrp">
-                <Objects
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+            {
+              path === "/objects" && (
+                <div className="dashboard-details-wrp">
+                  <Objects
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
 
-            {path === "/customers" && (
-              <div className="dashboard-details-wrp">
-                <Customers
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+            {
+              path === "/customers" && (
+                <div className="dashboard-details-wrp">
+                  <Customers
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
 
-            {path === "/customertypes" && (
-              <div className="dashboard-details-wrp">
-                <Customertypes
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+            {
+              path === "/customertypes" && (
+                <div className="dashboard-details-wrp">
+                  <Customertypes
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
 
-            {path === "/vehicles" && (
-              <div className="dashboard-details-wrp">
-                <Vehicles
+            {
+              path === "/vehicles" && (
+                <div className="dashboard-details-wrp">
+                  <Vehicles
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
+            {
+              path === "/vehicleGroups" && (
+                <div className="dashboard-details-wrp">
+                  <VehicleGroups
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
+            {
+              path === "/places" && (
+                <div className="dashboard-details-wrp">
+                  <Places
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
+            {
+              path === "/drivers" && (
+                <div className="dashboard-details-wrp">
+                  <Drivers
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
+            {
+              path === "/register" && (
+                <Register
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}
                 />
-              </div>
-            )}
-            {path === "/vehicleGroups" && (
-              <div className="dashboard-details-wrp">
-                <VehicleGroups
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/places" && (
-              <div className="dashboard-details-wrp">
-                <Places
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/drivers" && (
-              <div className="dashboard-details-wrp">
-                <Drivers
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
-            {path === "/register" && (
-              <Register
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
-            {path === "/dashboard" && (
-              <div className="dashboard-details-wrp">
-                <Dashboard
-                  show={show}
-                  handleClose={handleClose}
-                  handleShow={handleShow}
-                />
-              </div>
-            )}
+              )
+            }
+            {
+              path === "/dashboard" && (
+                <div className="dashboard-details-wrp">
+                  <Dashboard
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
             {/* { {path === "/register" && (
               <Register
                 show={show}
@@ -926,50 +972,70 @@ const SideBar = () => {
               />
             )} } */}
 
-            {path === "/" && (
-              <Login
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
+            {
+              path === "/" && (
+                <Login
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
 
-            {path === "/users" && (
-              <Users
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
+            {
+              path === "/users" && (
+                <Users
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
 
-            {path === "/roles" && (
-              <Roles
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
+            {
+              path === "/roles" && (
+                <Roles
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
 
-            {path.indexOf("userdetail") != -1 && (
-              <UserDetails
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
+            {
+              path.indexOf("userdetail") != -1 && (
+                <UserDetails
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
 
-            {path === "/myprofile" && (
-              <Profile
-                show={show}
-                handleClose={handleClose}
-                handleShow={handleShow}
-              />
-            )}
+            {
+              path === "/myprofile" && (
+                <Profile
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
+
+            {
+              path === "/generalSettings" && (
+                <GeneralSettings
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
 
             {/* <Routes/> */}
-          </div>
-        </div>
-      </Container>
+          </div >
+        </div >
+      </Container >
     </>
   );
 };

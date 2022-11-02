@@ -180,7 +180,7 @@ function Contracts(props) {
                                         </div>
                                       </a>
                                       <a href="javascript:void(0)" onClick={() => setNumberOfZones("50+")}>
-                                        <div className="zone-number-box">
+                                        <div className="zone-number-box active">
                                           <p>50+</p>
                                         </div>
                                       </a>
@@ -215,7 +215,7 @@ function Contracts(props) {
                                     </div>
                                     <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
                                   </Form.Group>
-                                </Col>
+                                </Col >
                                 <Col lg={8}>
                                   <Form.Group className="mb-3" controlId="">
                                     <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
@@ -336,12 +336,12 @@ function Contracts(props) {
                                     </Button>
                                   </div>
                                 </Col>
-                              </Row>
-                            </Form>
-                          </Col>
-                        </Row>
-                      </div>
-                    </Tab>
+                              </Row >
+                            </Form >
+                          </Col >
+                        </Row >
+                      </div >
+                    </Tab >
                     <Tab eventKey="mapAddress" title="Contract Members">
                       <div className="contract-members-tab">
                         <Row className="justify-content-center mt-3">
@@ -518,7 +518,6 @@ function Contracts(props) {
                               <Row>
                                 <Col lg={12}>
                                   <div className="tab-bottom-btn">
-
                                     <Button className="btn-null btn" variant="">
                                       Cancel
                                     </Button>
@@ -631,14 +630,14 @@ function Contracts(props) {
 
                     </Tab>
 
-                  </Tabs>
-                </div>
-              </Col>
-            </Row>
-          </Container>
-        </div>
+                  </Tabs >
+                </div >
+              </Col >
+            </Row >
+          </Container >
+        </div >
 
-      </div>
+      </div >
     </>
   );
 }

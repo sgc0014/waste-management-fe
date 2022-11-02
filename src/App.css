@@ -23,11 +23,17 @@
   color: #B5B5C3;
 }
 
+.contract-detail h5 {
+  font-size: 15px;
+  color: #3F4254;
+}
+
 .contract-detail {
   max-width: 130px;
   width: 100%;
 }
-.contract-detail p{
+
+.contract-detail p {
   margin-bottom: 0 !important;
 }
 
@@ -463,6 +469,15 @@ h2.accordion-header .accordion-button:hover {
   top: 43%;
   border-radius: 100px;
 }
+
+.profile-menu.nav a img {
+  padding-right: 13px;
+}
+
+.profile-menu.nav a:after {
+  display: none;
+}
+
 
 .subMenu-List .nav a:hover {
   color: #713ce6;
