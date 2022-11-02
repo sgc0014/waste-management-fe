@@ -30,6 +30,8 @@ import listicon6 from "../../../src/assets/images/groups.svg";
 import listicon7 from "../../../src/assets/images/car.svg";
 import listicon8 from "../../../src/assets/images/objects.svg";
 import listicon9 from "../../../src/assets/images/cities.svg";
+import account_circle from "../../assets/images/account_circle.svg";
+import setting from "../../assets/images/settings.svg" 
 import userImage from "../../../src/assets/images/user.png";
 import userIcon from "../../../src/assets/images/userIcon.svg";
 import chevronRight from "../../../src/assets/images/chevron_right.svg";
@@ -178,11 +180,27 @@ const SideBar = () => {
                               <HiFilter />
                             </Button>
                           </div>
-                          {/* <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                          /> */}
-                          {/* Contract 1 */}
+
+                          <div className="contract-main d-flex align-items-center mt-4">
+                            <Form.Check
+                              className="table-check-box"
+                              aria-label="option 1"
+                            />
+                            <div className="contract-detail">
+                              <h5>Contract 1</h5>
+                              <p>By Supervisor</p>
+                            </div>
+                          </div>
+                          <div className="contract-main d-flex align-items-center mt-4">
+                            <Form.Check
+                              className="table-check-box"
+                              aria-label="option 1"
+                            />
+                            <div className="contract-detail">
+                              <h5>Contract 2</h5>
+                              <p>By Admin</p>
+                            </div>
+                          </div>
                         </div>
 
                       </div> : ""}
@@ -621,6 +639,7 @@ const SideBar = () => {
                                           User List
                                         </Nav.Link>
                                       </Nav>
+
                                       <Nav className="">
                                         <Nav.Link
                                           onClick={() => navigate("/roles")}
@@ -631,6 +650,32 @@ const SideBar = () => {
                                           Roles List
                                         </Nav.Link>
                                       </Nav>
+{/* 
+                                      <Nav className="">
+                                        <Nav.Link
+                                          onClick={() => navigate("/roles")}
+                                          className={
+                                            path === "/roles" ? "active" : ""
+                                          }
+                                        >
+                                          <img src={account_circle} />
+                                          My Profile
+                                        </Nav.Link>
+                                      </Nav>
+                                      <Nav className="">
+                                        <Nav.Link
+                                          onClick={() => navigate("/roles")}
+                                          className={
+                                            path === "/roles" ? "active" : ""
+                                          }
+                                        >
+                                          <img src={setting}/>
+
+                                          General Settings
+                                        </Nav.Link>
+                                      </Nav> */}
+
+                                      
                                     </Accordion.Body>
                                   </Accordion.Item>
                                 </Accordion>

@@ -23,6 +23,19 @@
   color: #B5B5C3;
 }
 
+.contract-detail {
+  max-width: 130px;
+  width: 100%;
+}
+.contract-detail p{
+  margin-bottom: 0 !important;
+}
+
+.contract-main .form-check-input[type='checkbox'] {
+  width: 40px;
+  height: 40px;
+}
+
 .myContracts button.btn.btn-filter {
   background-color: transparent;
   width: auto;
