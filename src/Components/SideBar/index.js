@@ -36,7 +36,7 @@ import userImage from "../../../src/assets/images/user.png";
 import userIcon from "../../../src/assets/images/userIcon.svg";
 import chevronRight from "../../../src/assets/images/chevron_right.svg";
 import backArrow from "../../../src/assets/images/back-arrow.svg";
-
+import { Buffer } from 'buffer';
 import { MdOutlineWork, MdDashboard } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -76,15 +76,20 @@ import Objects from "../../Pages/Objects";
 import Users from "../../Pages/Users";
 import Roles from "../../Pages/Roles";
 import ZoneGroups from "../../Pages/ZoneGroups";
-import UserDetails from "../../Pages/Users/profile";
+import UserDetails from "../../Pages/Users/userdetails";
+import Profile from "../../Pages/Users/profile";
 import VehicleGroups from "../../Pages/VehicleGroups";
 import Dashboard from "../../Pages/Dashboard";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
+import { useDispatch, useSelector } from "react-redux";
+import { logout, getSingleUser } from "../../Redux/Action/userAction.js";
 
 const SideBar = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const location = useLocation();
+  const { singleUser } = useSelector((state) => state.userReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);
@@ -94,10 +99,28 @@ const SideBar = () => {
     setPath(location?.pathname);
   });
 
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/");
+  };
+
+  useEffect(() => {
+    let base64Url = localStorage.getItem("token").split('.')[1]; // token you get
+    let base64 = base64Url.replace('-', '+').replace('_', '/');
+    let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
+    const User_Id = decodedData?.user_id;
+    dispatch(getSingleUser(User_Id));
+  }, []);
+
   const [sidebarShow, setSidebarShow] = useState(false);
 
   const sidebarHandleClose = () => setSidebarShow(false);
   const sidebarHandleShow = () => setSidebarShow(true);
+
+  const handleShowPopup = () => {
+    setshowUserDetail(!showUserDetail);
+  }
+
   return (
     <>
       <Container fluid className="p-0">
@@ -204,60 +227,64 @@ const SideBar = () => {
                         </div>
 
                       </div> : ""}
-
+                    {localStorage.getItem("token") ?
+                      (<><div className="account-box">
+                        <div className="user-image">
+                          <a onClick={handleShowPopup}>
+                            <img src={userImage} alt="" />
+                          </a>
+                        </div>
+                        {localStorage.getItem("role") == 'admin' ? <div className="user-account">
+                          <img src={userIcon} alt="" />
+                          <h6>Supervisor Account</h6>
+                          <img src={chevronRight} alt="" />
+                        </div> : ''}
+                        <div className="back-arrow">
+                          <img src={backArrow} alt="" />
+                        </div>
+                      </div>
+                      {showUserDetail &&
+                        <div className="user-detail">
+                          <div className="d-flex align-items-center p-4 pb-0">
+                            <div className="user-image-detail">
+                              <img src={userImage} alt="" />
+                            </div>
+                            <div className="user-detail-txt">
+                              <h5>{singleUser?.first_name} {singleUser?.last_name}</h5>
+                              <p>{singleUser?.email}</p>
+                            </div>
+                            <div className="user-admin">
+                              <p>{singleUser?.role?.name.substr(0, 5)}</p>
+                            </div>
+                          </div>
+                          <hr />
+                          <ul className="m-0 p-4 py-0 list-unstyled">
+                            <li>
+                              <a href="/myprofile">My Profile</a>
+                            </li>
+                            <li>
+                              <a href="">General Settings</a>
+                            </li>
+                          </ul>
+                          <hr />
+                          <ul className="m-0 p-4 py-0 list-unstyled">
+                            <li>
+                              <a href="">Admin Dashboard</a>
+                            </li>
+                            <li>
+                              <a onClick={handleLogout} style={{cursor:"pointer"}}>Sign Out</a>
+                            </li>
+                          </ul>
+                        </div>}</>)
+                    : ""}
                     {
                       path !== "/" &&
                         path !== "/register" &&
                         path !== "/users" &&
                         path !== "/roles" &&
+                        path !== "/myprofile" &&
                         path.indexOf("userdetail") === -1 ? (
                         <div>
-                          <div className="account-box">
-                            <div className="user-image" onClick={() => setshowUserDetail(!showUserDetail)}>
-                              <img src={userImage} alt="" />
-                            </div>
-                            {localStorage.getItem("role") == 'admin' ? <div className="user-account">
-                              <img src={userIcon} alt="" />
-                              <h6>Supervisor Account</h6>
-                              <img src={chevronRight} alt="" />
-                            </div> : ''}
-                            <div className="back-arrow">
-                              <img src={backArrow} alt="" />
-                            </div>
-                          </div>
-                          {showUserDetail &&
-                            <div className="user-detail">
-                              <div className="d-flex align-items-center p-4 pb-0">
-                                <div className="user-image-detail">
-                                  <img src={userImage} alt="" />
-                                </div>
-                                <div className="user-detail-txt">
-                                  <h5>John Karas</h5>
-                                  <p>admin@demo.com</p>
-                                </div>
-                                <div className="user-admin">
-                                  <p>Admin</p>
-                                </div>
-                              </div>
-                              <hr />
-                              <ul className="m-0 p-4 py-0 list-unstyled">
-                                <li>
-                                  <a href="">My Profile</a>
-                                </li>
-                                <li>
-                                  <a href="">General Settings</a>
-                                </li>
-                              </ul>
-                              <hr />
-                              <ul className="m-0 p-4 py-0 list-unstyled">
-                                <li>
-                                  <a href="">Admin Dashboard</a>
-                                </li>
-                                <li>
-                                  <a href="">Sign Out</a>
-                                </li>
-                              </ul>
-                            </div>}
                           {path !== "/contracts" &&
                             <div className="sidebar-view">
                               <div className="sidebar-view-page-title">
@@ -584,37 +611,24 @@ const SideBar = () => {
                               </div>
 
                               {/* <div className="account-box">
-                            <div className="user-image">
-                              <img src={userImage} alt="" />
-                            </div>
-                            <div className="user-account">
-                              <img src={userIcon} alt="" />
-                              <h6>Supervisor Account</h6>
-                              <img src={chevronRight} alt="" />
-                            </div>
-                            <div className="back-arrow">
-                              <img src={backArrow} alt="" />
-                            </div>
-                          </div> */}
+                                <div className="user-image">
+                                  <img src={userImage} alt="" />
+                                </div>
+                                <div className="user-account">
+                                  <img src={userIcon} alt="" />
+                                  <h6>Supervisor Account</h6>
+                                  <img src={chevronRight} alt="" />
+                                </div>
+                                <div className="back-arrow">
+                                  <img src={backArrow} alt="" />
+                                </div>
+                              </div> */}
                             </div>}
                         </div>
                       ) : path === "/users" ||
                         path === "/roles" ||
                         path.indexOf("userdetail") != -1 ? (
                         <>
-                          <div className="account-box">
-                            <div className="user-image">
-                              <img src={userImage} alt="" />
-                            </div>
-                            <div className="user-account">
-                              <img src={userIcon} alt="" />
-                              <h6>Supervisor Account</h6>
-                              <img src={chevronRight} alt="" />
-                            </div>
-                            <div className="back-arrow">
-                              <img src={backArrow} alt="" />
-                            </div>
-                          </div>
                           <div className="sidebar-view">
                             <div className="sidebar-view-page-title">
                               <h6>Users Management</h6>
@@ -680,40 +694,46 @@ const SideBar = () => {
                                   </Accordion.Item>
                                 </Accordion>
                               </div>
-
-                              {/* <div className="account-box">
-                            <div className="user-image">
-                              <img src={userImage} alt="" />
-                            </div>
-                            <div className="user-account">
-                              <img src={userIcon} alt="" />
-                              <h6>Supervisor Account</h6>
-                              <img src={chevronRight} alt="" />
-                            </div>
-                            <div className="back-arrow">
-                              <img src={backArrow} alt="" />
-                            </div>
-                          </div>
-
-                          <div className="account-box">
-                            <div className="user-image">
-                              <img src={userImage} alt="" />
-                            </div>
-                            <div className="user-account">
-                              <img src={userIcon} alt="" />
-                              <h6>Supervisor Account</h6>
-                              <img src={chevronRight} alt="" />
-                            </div>
-                            <div className="back-arrow">
-                              <img src={backArrow} alt="" />
-                            </div>
-                          </div> */}
                             </div>
                           </div>
                         </>
                       ) : (
                         ""
                       )}
+                      {path === "/myprofile" &&
+                      <>
+                        <div className="sidebar-view">
+                          <div className="sidebar-view-page-title">
+                            <h6>User Account</h6>
+                          </div>
+                          <div className="sidebar-view-sub-menu">
+                            <div className="subMenu-List">
+                              <Accordion defaultActiveKey="0">
+                                <Accordion.Item eventKey="1">
+                                  <Nav className="">
+                                    <Nav.Link
+                                      onClick={() => navigate("/myprofile")}
+                                      className={
+                                        path === "/myprofile" ? "active" : ""
+                                      }
+                                    >
+                                      My profile
+                                    </Nav.Link>
+                                    <Nav.Link
+                                      // onClick={() => navigate("/users")}
+                                      // className={
+                                      //   path === "/users" ? "active" : ""
+                                      // }
+                                    >
+                                      General Settings
+                                    </Nav.Link>
+                                  </Nav>
+                                </Accordion.Item>
+                              </Accordion>
+                            </div>
+                          </div>
+                        </div>
+                      </>}
                   </div>
                 </Offcanvas.Body>
               </Offcanvas>
@@ -932,6 +952,14 @@ const SideBar = () => {
 
             {path.indexOf("userdetail") != -1 && (
               <UserDetails
+                show={show}
+                handleClose={handleClose}
+                handleShow={handleShow}
+              />
+            )}
+
+            {path === "/myprofile" && (
+              <Profile
                 show={show}
                 handleClose={handleClose}
                 handleShow={handleShow}

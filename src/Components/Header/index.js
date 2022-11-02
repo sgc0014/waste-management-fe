@@ -115,17 +115,20 @@ const Header = () => {
             </Button>
             <div>
               <h3>
-                {placesType} List
+                {placesType} {window.location.pathname != "/myprofile" && 'List'}
                 <img className="info-icon" src={infoIcon} alt="" />
               </h3>
               <ul className="header-pagination">
+              {window.location.pathname != "/myprofile" ? <>
                 <li>
                   <Nav.Link>Fleet & Customers Management</Nav.Link>
                 </li>
                 <li>/</li>
                 <li>
                   <Nav.Link>Places</Nav.Link>
-                </li>
+                </li></> : <li>
+                  <Nav.Link>User Account</Nav.Link>
+                </li>}
                 <li>/</li>
                 <li>
                   <Nav.Link>{placesType}</Nav.Link>
