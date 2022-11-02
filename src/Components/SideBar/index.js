@@ -108,11 +108,15 @@ const SideBar = () => {
   };
 
   useEffect(() => {
-    let base64Url = localStorage.getItem("token").split('.')[1]; // token you get
-    let base64 = base64Url.replace('-', '+').replace('_', '/');
-    let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
-    const User_Id = decodedData?.user_id;
-    dispatch(getSingleUser(User_Id));
+    let base64Url = localStorage.getItem("token")?.split('.')[1]; // token you get
+    let base64 = base64Url?.replace('-', '+')?.replace('_', '/');
+    console.log("check base64 ==> ", base64);
+    if(base64)
+    {
+      let decodedData = JSON.parse(Buffer.from(base64, 'base64')?.toString('binary'));
+      const User_Id = decodedData?.user_id;
+      dispatch(getSingleUser(User_Id));
+    }  
   }, []);
 
   const [sidebarShow, setSidebarShow] = useState(false);
