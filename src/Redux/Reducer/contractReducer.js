@@ -1,11 +1,13 @@
 import {
   GET_ALL_CONTRACTS,
-  GET_SUCCESS_ADD_CONTRACT
+  GET_SUCCESS_ADD_CONTRACT,
+  GET_SUCCESS_INVITED_CONTRACT
 } from "../Action/types.js";
 
 const initialState = {
   allContracts: {},
-  successAddedContract: {}
+  successAddedContract: {},
+  successInvitedContract: {}
 };
 
 const contractReducer = (state = initialState, action) => {
@@ -22,6 +24,12 @@ const contractReducer = (state = initialState, action) => {
         successAddedContract: action.payload,
       };
       break;
+    case GET_SUCCESS_INVITED_CONTRACT:
+      return {
+        ...state,
+        successInvitedContract: action.payload,
+      };
+      break;  
     default:
       return state;
   }

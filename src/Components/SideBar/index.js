@@ -87,12 +87,16 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { useDispatch, useSelector } from "react-redux";
 import { logout, getSingleUser } from "../../Redux/Action/userAction.js";
+import {
+  getAllContracts,
+} from "../../Redux/Action/contractAction.js";
 
 const SideBar = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
   const { singleUser } = useSelector((state) => state.userReducer);
+  const { allContracts } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);
@@ -101,6 +105,10 @@ const SideBar = () => {
   useEffect(() => {
     setPath(location?.pathname);
   });
+
+  useEffect(() => {
+    dispatch(getAllContracts());
+  },[]);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -201,7 +209,8 @@ const SideBar = () => {
                           <Button className="btn btn-fill btn" variant="">
                             <span>+</span> <span>Add New Contract</span>
                           </Button>
-                          {/* <div className="table-top-left mt-4">
+                          {allContracts?.results?.length > 0 &&
+                          <><div className="table-top-left mt-4">
                             <Form.Group className="search-box" controlId="formBasicEmail">
                               <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => (e.target.value)} />
                             </Form.Group>
@@ -209,26 +218,18 @@ const SideBar = () => {
                               <HiFilter />
                             </Button>
                           </div>
-                          <div className="contract-main d-flex align-items-center mt-4">
+                          {allContracts?.results?.map((data) => {
+                            return (<div className="contract-main d-flex align-items-center mt-4">
                             <Form.Check
                               className="table-check-box"
                               aria-label="option 1"
                             />
                             <div className="contract-detail">
-                              <h5>Contract 1</h5>
-                              <p>By Supervisor</p>
+                              <h5>{data.contract_name}</h5>
+                              <p>By {data?.created_by?.username}</p>
                             </div>
-                          </div>
-                          <div className="contract-main d-flex align-items-center mt-4">
-                            <Form.Check
-                              className="table-check-box"
-                              aria-label="option 1"
-                            />
-                            <div className="contract-detail">
-                              <h5>Contract 2</h5>
-                              <p>By Admin</p>
-                            </div>
-                          </div> */}
+                          </div>)
+                          })}</>}
                         </div >
 
                       </div > : ""}
