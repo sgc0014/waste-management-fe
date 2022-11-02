@@ -111,12 +111,11 @@ const SideBar = () => {
     let base64Url = localStorage.getItem("token")?.split('.')[1]; // token you get
     let base64 = base64Url?.replace('-', '+')?.replace('_', '/');
     console.log("check base64 ==> ", base64);
-    if(base64)
-    {
+    if (base64) {
       let decodedData = JSON.parse(Buffer.from(base64, 'base64')?.toString('binary'));
       const User_Id = decodedData?.user_id;
       dispatch(getSingleUser(User_Id));
-    }  
+    }
   }, []);
 
   const [sidebarShow, setSidebarShow] = useState(false);
@@ -427,8 +426,8 @@ const SideBar = () => {
                                         </Nav>
                                       </Accordion.Body>
                                     </Accordion.Item>
-                                    {CheckIsItAccessible("menu", "customer") ||
-                                      CheckIsItAccessible("menu", "customer_type") ? (
+                                    {localStorage.getItem("role") != 'customerAdmin' && localStorage.getItem("role") != 'customer' && (CheckIsItAccessible("menu", "customer") ||
+                                      CheckIsItAccessible("menu", "customer_type")) ? (
                                       <Accordion.Item eventKey="1">
                                         <Accordion.Header>
                                           {/* <TiGroup /> */}
@@ -556,12 +555,12 @@ const SideBar = () => {
                                 )}
                                 <div className="subMenu-List">
                                   <Accordion>
-                                    {CheckIsItAccessible("menu", "object") ||
+                                    {localStorage.getItem("role") == 'admin' && (CheckIsItAccessible("menu", "object") ||
                                       CheckIsItAccessible(
                                         "menu",
                                         "object_property"
                                       ) ||
-                                      CheckIsItAccessible("menu", "object_type") ? (
+                                      CheckIsItAccessible("menu", "object_type")) ? (
                                       <Accordion.Item eventKey="3">
                                         <Accordion.Header
                                           onClick={() => navigate("/objects")}
