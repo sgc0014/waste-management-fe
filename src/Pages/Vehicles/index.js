@@ -163,7 +163,6 @@ function Vehicles(props) {
   }, []);
 
   useEffect(() => {
-    console.log("CUSTOMER DATA ===> ", allCustomer);
     var tempCustomers = [];
     allCustomer?.results?.map((custData) => {
       tempCustomers.push({ id: custData.id, name: custData.customer_name });
@@ -198,7 +197,7 @@ function Vehicles(props) {
     //   toast.error("Please select Vehicle Location type");
     //   requiredCheck = true;
     // }
-    if (VehicleCustomer === "") {
+    if (CheckIsItAccessible("assignCustomer", "zone_group") && VehicleCustomer === "") {
       toast.error("Please select customer");
       requiredCheck = true;
     }
@@ -600,7 +599,7 @@ function Vehicles(props) {
       toast.error("Please enter Vehicle Identification Number");
       requiredCheck = true;
     }
-    if (VehicleCustomer === "") {
+    if (CheckIsItAccessible("assignCustomer", "zone_group") && VehicleCustomer === "") {
       toast.error("Please select customer");
       requiredCheck = true;
     }

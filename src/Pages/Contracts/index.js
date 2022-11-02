@@ -127,6 +127,7 @@ function Contracts(props) {
     if (successAddedContract === 201) {
       toast.success("Contract created successfully");
       dispatch(setInitialVal());
+
     }
   }, [successAddedContract]);
 
