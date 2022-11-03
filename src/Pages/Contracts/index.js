@@ -55,10 +55,11 @@ function Contracts(props) {
   const [Services, setServices] = useState([]);
   const [ServiceLever, setServiceLever] = useState(1);
   const [contractTab, setcontractTab] = useState("accountInfo");
-  const [ContractId, setContractId] = useState("");
+  const [ContractId, setContractId] = useState(23);
+  const [CustomerId, setCustomerId] = useState("");
   const [TotalContactMembersInvited, setTotalContactMembersInvited] = useState(0);
   const [ContactMembers, setContactMembers] = useState([
-    {email: "", role: "", invited: false}
+    { email: "", role: "", invited: false }
   ]);
   const [CurrentIndex, setCurrentIndex] = useState(0);
 
@@ -68,7 +69,7 @@ function Contracts(props) {
 
   useEffect(() => {
     dispatch(getAllRoles());
-  },[]);
+  }, []);
 
   const handleCheckboxChange = (e) => {
     const { value, checked } = e.target;
@@ -83,7 +84,7 @@ function Contracts(props) {
 
   const InviteAnotherMember = () => {
     var newmember = ContactMembers;
-    newmember.push({email: "", role: "", invited: false});
+    newmember.push({ email: "", role: "", invited: false });
     setContactMembers([...newmember]);
   }
 
@@ -146,31 +147,27 @@ function Contracts(props) {
       dispatch(AddContract(contractData));
       setcontractTab('contractMembers');
     }
-    else if(type=="contractMembers")
-    {
+    else if (type == "contractMembers") {
       setcontractTab('generalSettings');
     }
-    else if(type=="generalSettings")
-    {
+    else if (type == "generalSettings") {
       setcontractTab('contractMapCoverage');
     }
-    else if(type=="contractMapCoverage")
-    {
+    else if (type == "contractMapCoverage") {
       setcontractTab('review');
     }
   }
 
   useEffect(() => {
-    if (successAddedContract?.status === 201) {
+    if (successAddedContract?.status === 201)
       toast.success("Contract created successfully");
-      if(successAddedContract?.data?.id)
-      {
-        setContractId(successAddedContract?.data?.id);
-      }
-      dispatch(getAllContracts());
-      dispatch(setInitialVal());
-      dispatch(getAllRoles());
+    if (successAddedContract?.data?.id) {
+      setContractId(successAddedContract?.data?.id);
+      // setCustomerId();
     }
+    dispatch(getAllContracts());
+    dispatch(setInitialVal());
+    dispatch(getAllRoles());
   }, [successAddedContract]);
 
   const handleMemberInvitation = (indx) => {
@@ -193,20 +190,20 @@ function Contracts(props) {
     var InviteData = {
       email: email,
       role: role,
-      contract: ContractId
+      contract: ContractId,
+      customer: CustomerId
     };
     dispatch(InviteContractMember(InviteData));
   }
 
   useEffect(() => {
-    if(successInvitedContract == 200)
-    {
+    if (successInvitedContract == 200) {
       toast.success("User invited successfully");
       var newVal = ContactMembers;
       newVal[CurrentIndex].invited = true;
       setContactMembers([...newVal]);
     }
-  },[successInvitedContract]);
+  }, [successInvitedContract]);
 
   return (
     <>
@@ -262,11 +259,11 @@ function Contracts(props) {
               <Col md={12}>
                 <div className="contract-data">
                   <Tabs
-                    activeKey={contractTab} 
+                    activeKey={contractTab}
                     defaultActiveKey={contractTab}
                     id="uncontrolled-tab-example"
                     className="mb-3"
-                    onSelect={(e) => setcontractTab(e)} 
+                    onSelect={(e) => setcontractTab(e)}
                   >
                     <Tab
                       eventKey="accountInfo"
@@ -539,22 +536,22 @@ function Contracts(props) {
                               </Row>
                               {ContactMembers.map((data, index) => {
                                 return (
-                                  <Row style={{marginBottom: "8px"}}>
+                                  <Row style={{ marginBottom: "8px" }}>
                                     <Col lg={5}>
                                       <Form.Group
                                         className=" align-items-center"
                                         controlId="">
                                         <Form.Control
                                           type="email"
-                                          placeholder="email" 
-                                          value={data.email} 
-                                          readOnly={data.invited} 
+                                          placeholder="email"
+                                          value={data.email}
+                                          readOnly={data.invited}
                                           onChange={(e) => {
                                             var newVal = ContactMembers;
                                             newVal[index].email = e.target.value;
                                             setContactMembers([...newVal]);
                                           }}
-                                          />
+                                        />
                                         {/* <span className="error-msg">
                                         This field is require
                                       </span> */}
@@ -577,15 +574,15 @@ function Contracts(props) {
                                         <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
                                       </div>
                                     </Col>
-                                    {(ContactMembers.length-1) == index ?
-                                    <Col lg={12}>
-                                      <Form.Text className="text-muted my-2 d-block">
-                                        <Nav.Link onClick={() => InviteAnotherMember()}>+invite another member</Nav.Link>
-                                      </Form.Text>
-                                    </Col> : ''}
+                                    {(ContactMembers.length - 1) == index ?
+                                      <Col lg={12}>
+                                        <Form.Text className="text-muted my-2 d-block">
+                                          <Nav.Link onClick={() => InviteAnotherMember()}>+invite another member</Nav.Link>
+                                        </Form.Text>
+                                      </Col> : ''}
                                   </Row>
                                 );
-                              })}   
+                              })}
                               <Row>
                                 <Col lg={12}>
                                   <div className="tab-bottom-btn">
