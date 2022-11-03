@@ -14,6 +14,7 @@ import {
 } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
+import { HiFilter } from "react-icons/hi";
 import moment from "moment";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
@@ -28,6 +29,7 @@ import {
   deleteSelectedZoneType,
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
+import { getAllCustomerTypes } from "../../Redux/Action/userAction";
 
 // const Zones = (props) => {
 function Zones(props) {
@@ -62,6 +64,11 @@ function Zones(props) {
   const handleEditClose = () => setshowEdit(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
+    const [showFilterModal1, setShowFilterModal1] = useState(false);
+    const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+    const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+    const [CreatedByFilter, setCreatedByFilter] = useState("")
+
 
   let PageSize = 10;
 
@@ -298,6 +305,62 @@ function Zones(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
+
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setShowFilterModal1(!false)}
+                      >
+                        <HiFilter/> Filter
+                      </Button>
+                      {showFilterModal1 === true ? (
+                        <div className="filter-model" show={showFilterModal1}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  <option value="">1</option>
+                                  <option value="">2</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {getAllCustomerTypes?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setShowFilterModal1(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn">
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
+
+
+
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
