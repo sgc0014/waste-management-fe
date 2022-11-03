@@ -65,7 +65,7 @@
 }
 
 .myContracts .search-box input {
-  max-width: 170px;
+  max-width: 175px;
   width: 100%;
 }
 
@@ -364,7 +364,7 @@ a.nav-link.active img {
   /* box-shadow: 5px 0px 20px 0px #0000000d; */
   position: relative;
   height: 100%;
-  width: 325px;
+  width: 260px;
   overflow-y: scroll;
 }
 
@@ -428,9 +428,9 @@ a.nav-link.active img {
 
 
 /* subMenu-List */
-.subMenu-List {
+/* .subMenu-List {
   padding-left: 13px;
-}
+} */
 
 .subMenu-List .accordion {
   margin-bottom: 47px;
@@ -550,13 +550,12 @@ h2.accordion-header .accordion-button:hover {
   background-color: #F3F6F9;
   height: 100%;
   text-align: left;
-  width: calc(100% - 425px);
+  width: calc(100% - 350px);
   min-height: 100vh;
-
   flex: 1 auto;
   min-width: 0;
   flex-direction: column;
-  margin-left: 425px;
+  margin-left: 350px;
   overflow: hidden;
 }
 

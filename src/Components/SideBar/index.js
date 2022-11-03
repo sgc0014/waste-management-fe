@@ -89,6 +89,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout, getSingleUser } from "../../Redux/Action/userAction.js";
 import {
   getAllContracts,
+  AddNewContract
 } from "../../Redux/Action/contractAction.js";
 
 const SideBar = () => {
@@ -100,8 +101,10 @@ const SideBar = () => {
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);
+  const [showSidebar, setshowSidebar] = useState(true);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+
   useEffect(() => {
     setPath(location?.pathname);
   });
@@ -198,22 +201,26 @@ const SideBar = () => {
                       </Navbar>
                     </div>
 
-                    {path === "/contracts" ?
+                    {path === "/contracts" && showSidebar ?
                       <div className="sidebar-view myContracts">
+                        {allContracts?.results?.length == 0 && (
                         <div className="sidebar-view-page-title">
                           <h6>My <br /> Contracts</h6>
-                        </div>
+                        </div>)}
                         <div className="sidebar-view-sub-menu">
+                        {allContracts?.results?.length == 0 && (<>
                           <p>There are no contracts added yet.</p>
                           <p>Kickstart your CRM by adding a your first customer</p>
-                          <Button className="btn btn-fill btn" variant="">
+                        </>)}  
+                          <Button className="btn btn-fill btn btn-left" variant="" onClick={() => dispatch(AddNewContract(true))}>
                             <span>+</span> <span>Add New Contract</span>
                           </Button>
-                          <div class="sidebar-view-page-title mt-4 ">
-                            <h6>My  Contracts</h6>
-                          </div>
                           {allContracts?.results?.length > 0 &&
-                            <><div className="table-top-left mt-4 justify-content-start">
+                            <>
+                            <div class="sidebar-view-page-title mt-4 txt-left">
+                              <h6>My  Contracts</h6>
+                            </div>
+                            <div className="table-top-left mt-4 justify-content-start">
                               <Form.Group className="search-box" controlId="formBasicEmail">
                                 <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => (e.target.value)} />
                               </Form.Group>
@@ -249,6 +256,7 @@ const SideBar = () => {
                             <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
                           </div> : ''}
+                          {/* <a onClick={() => setshowSidebar(false)}> */}
                           <a>
                             <div className="back-arrow bottom-back">
                               <img src={backArrow} alt="" />
@@ -299,19 +307,12 @@ const SideBar = () => {
                         path !== "/generalSettings" &&
                         path.indexOf("userdetail") === -1 ? (
                         <div>
-                          {path !== "/contracts" &&
+                          {path !== "/contracts" && showSidebar && 
                             <>
-                              <div className="back-arrow top-arrow">
-                                <img src={backArrow} alt="" />
-                              </div>
-
                               <div className="sidebar-view">
                                 <div className="sidebar-view-page-title">
                                   <h6>Configuration</h6>
                                 </div>
-
-
-
                                 <div className="sidebar-view-sub-menu">
                                   <p>Fleet & Customers Management</p>
                                   <div className="subMenu-List">
@@ -630,28 +631,14 @@ const SideBar = () => {
                                     </Accordion>
                                   </div>
                                 </div>
-
-                                {/* <div className="account-box">
-                                <div className="user-image">
-                                  <img src={userImage} alt="" />
-                                </div>
-                                <div className="user-account">
-                                  <img src={userIcon} alt="" />
-                                  <h6>Supervisor Account</h6>
-                                  <img src={chevronRight} alt="" />
-                                </div>
-                                <div className="back-arrow">
-                                  <img src={backArrow} alt="" />
-                                </div>
-                              </div> */}
                               </div>
                             </>
                           }
 
                         </div>
-                      ) : path === "/users" ||
+                      ) : ((path === "/users" ||
                         path === "/roles" ||
-                        path.indexOf("userdetail") != -1 ? (
+                        path.indexOf("userdetail") != -1) && showSidebar) ? (
                         <>
                           <div className="sidebar-view">
                             <div className="sidebar-view-page-title">
@@ -726,7 +713,7 @@ const SideBar = () => {
                       )
                     }
                     {
-                      (path === "/myprofile" || path === "/generalSettings") &&
+                      ((path === "/myprofile" || path === "/generalSettings") && showSidebar) &&
                       <>
                         <div className="sidebar-view">
                           <div className="sidebar-view-page-title">
