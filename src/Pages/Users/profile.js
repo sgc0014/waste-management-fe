@@ -28,6 +28,8 @@ import deleteicon from "../../assets/images/delete.svg";
 import userprofile from "../../assets/images/profile-svg.svg"
 import avatar from "../../assets/images/Frame.svg"
 import editprofile from "../../assets/images/editprofile.svg"
+import pencil from "../../assets/images/pen-to-square-regular.svg"
+
 
 import { HiFilter } from 'react-icons/hi';
 import Header from "../../Components/Header";
@@ -146,10 +148,19 @@ const Profile = (props) => {
               <div className="city-details-box">
                 <div className="city-details-wrp profile_page_wrp">
                   <div className="profile_img_details">
-                    <div className="city-image profile_img profile-img">
+                    <div className="city-image profile_img ">
                       {/* <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p> */}
                       <img src={userprofile} />
                       {/* <img src ={avatar}/> */}
+                      <div className="profile_edit_img">
+                        <label for="edit">
+                          <img src={pencil} />
+                        </label>
+                        <Form.Check                  
+                          type="file"
+                          id="edit"
+                        />
+                      </div>
                     </div>
                     <div className="city-location-left profile_heading me-4">
                       <h3>John Karas</h3>

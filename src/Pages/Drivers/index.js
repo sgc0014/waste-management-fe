@@ -23,7 +23,7 @@ import addLocation from "../../assets/images/add_location.svg";
 import closeIcon from "../../assets/images/close.svg";
 import CustomPagination from "../../CustomPagination";
 import { CheckIsItAccessible } from "../../Helper.js";
-import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import { getAllCustomers, getAllCustomerTypes } from "../../Redux/Action/userAction.js";
 import moment from "moment";
 import "../../Css/Drivers.css";
 import { useDispatch, useSelector } from "react-redux";
@@ -51,6 +51,11 @@ function Drivers(props) {
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
   const handleFilterModalClose = () => setshowFilterModal(false);
+
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
 
   const [addDriverShow, addDriverSetShow] = useState(false);
 
@@ -455,13 +460,65 @@ function Drivers(props) {
                         placeholder="Search Location Types"
                       />
                     </Form.Group>
-                    <Button
+                    {/* <Button
                       variant=""
                       className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
                     >
                       <HiFilter /> Filter
-                    </Button>
+                    </Button> */}
+
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setShowFilterModal1(!false)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {showFilterModal1 === true ? (
+                        <div className="filter-model" show={showFilterModal1}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  <option value="">1</option>
+                                  <option value="">2</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {getAllCustomerTypes?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setShowFilterModal1(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn">
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
 
                     <Modal
                       show={showFilterModal}

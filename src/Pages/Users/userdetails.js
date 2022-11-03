@@ -25,7 +25,8 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import addInviteUser from "../../assets/images/add-Invite-User.svg";
 import deleteicon from "../../assets/images/delete.svg";
 import userprofile from "../../assets/images/profile-svg.svg"
-import editdelete from "../../assets/images/editdelete.svg"
+import editdelete from "../../assets/images/editdelete.svg";
+import pencil from "../../assets/images/pen-to-square-regular.svg"
 
 import { HiFilter } from 'react-icons/hi';
 import Header from "../../Components/Header";
@@ -143,6 +144,15 @@ const UserDetails = (props) => {
                     <div className="city-image profile_img user-view">
                       <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p>
                       {/* <img src={userprofile} /> */}
+                      <div className="profile_edit_img">
+                        <label for="edit">
+                          <img src={pencil} />
+                        </label>
+                        <Form.Check                  
+                          type="file"
+                          id="edit"
+                        />
+                      </div>
                     </div>
                     <div className="city-location-left profile_heading me-4">
                       <h3>{singleUser.first_name} {singleUser.last_name}</h3>
