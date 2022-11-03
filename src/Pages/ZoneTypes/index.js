@@ -334,7 +334,7 @@ function Zones(props) {
                       onHide={handleClose}
                     >
                       <Modal.Header closeButton>
-                        <Modal.Title>Add New Zone Types</Modal.Title>
+                        <Modal.Title>Add New Zone Type</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
@@ -552,13 +552,13 @@ function Zones(props) {
           <Modal.Header closeButton>
             {viewAction && (
               <>
-                <Modal.Title>View Zone Group</Modal.Title>
+                <Modal.Title>View Zone Type</Modal.Title>
               </>
               //
             )}
             {editAction && (
               <>
-                <Modal.Title>Edit Zone Group</Modal.Title>
+                <Modal.Title>Edit Zone Type</Modal.Title>
               </>
               //
             )}
@@ -605,8 +605,8 @@ function Zones(props) {
                     <Form.Label>Created by</Form.Label>
                     <Form.Control
                       type="text"
-                      placeholder="Supervisor 13-02-2021"
-                      value={createdBy}
+                      placeholder="Admin     23-08-2022"
+                      // value={createdBy}
                       readOnly={viewAction}
                     />
                   </Form.Group>

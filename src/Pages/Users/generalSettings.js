@@ -163,7 +163,7 @@ const GeneralSettings = (props) => {
                       </Col>
                     </Col>
 
-                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail">
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           Country
@@ -177,7 +177,7 @@ const GeneralSettings = (props) => {
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail">
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           State/Provence
@@ -185,13 +185,13 @@ const GeneralSettings = (props) => {
                         <Col sm={9}>
                           <Form.Select aria-label="company name">
                             <option>Select State/ Provence</option>
-                            <option value="3">India(in)</option>
-                            <option value="1">Usa</option>
+                            <option value="3">Gujarat</option>
+                            <option value="1">Maharashtra</option>
                           </Form.Select>
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail">
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           City
@@ -218,7 +218,7 @@ const GeneralSettings = (props) => {
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-4" controlId="formHorizontalEmail">
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           Time Zone

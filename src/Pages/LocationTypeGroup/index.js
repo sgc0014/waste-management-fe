@@ -34,6 +34,7 @@ import {
   getLocationDetail,
   updateSingleLocationGroup,
   deleteSelectedLocationGroups,
+  getAllLocationTypes,
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import { ToastContainer, toast } from "react-toastify";
@@ -78,6 +79,8 @@ function LocationTypeGroup(props) {
   const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
   const [LocationTypeGroupData, setLocationTypeGroupData] = useState([]);
   const [locationTypeGroupName, setLocationTypeGroupName] = useState("");
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [locationTypeGroupDescription, setLocationTypeGroupDescription] =
     useState("");
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] =
@@ -106,6 +109,8 @@ function LocationTypeGroup(props) {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
@@ -167,6 +172,8 @@ function LocationTypeGroup(props) {
     dispatch(getLocationDetail());
     dispatch(getAllCustomers());
   };
+
+  
 
   useEffect(() => {
     if (singleLocationGroup) {
@@ -419,10 +426,12 @@ function LocationTypeGroup(props) {
                               setLocationTypeGroupLocation(data)
                             }
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+
                         </Form.Group>
                       </Col>
 
-{/*             
+                      {/*             
                       {CheckIsItAccessible("assignCustomer", "location_group") && (
                         <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
@@ -636,14 +645,77 @@ function LocationTypeGroup(props) {
                         placeholder="Search Location Types"
                       />
                     </Form.Group>
-                    <Button
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setShowFilterModal1(!false)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {showFilterModal1 === true ? (
+                        <div className="filter-model" show={showFilterModal1}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                          <Row>
+                            <Col lg={12}>
+                              <Form.Group className=" " controlId="">
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example">
+                                  <option>Select Type</option>
+                                  {getAllLocationTypes?.results?.map(
+                                    (data, index) => {
+                                      return (
+                                        <>
+                                          <option value={data.id}>
+                                            {data.name}
+                                          </option>
+                                          <br />
+                                        </>
+                                      );
+                                    }
+                                  )}
+                                </Form.Select>
+                              </Form.Group>
+                            </Col>
+
+                            <Col lg={12} className="my-3">
+                              <Form.Label>Created By</Form.Label>
+                              <Form.Select>
+                                <option>Select</option>
+                                <option>1</option>
+                              </Form.Select>
+                            </Col>
+                          </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setShowFilterModal1(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn">
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
+                    {/* <Button
                       variant=""
                       className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
                     >
                       <HiFilter /> Filter
                     </Button>
-
                     <Modal
                       show={showFilterModal}
                       className="new-wastemgmt-model filter"
@@ -695,7 +767,7 @@ function LocationTypeGroup(props) {
                           </Button>
                         </div>
                       </Modal.Footer>
-                    </Modal>
+                    </Modal> */}
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (

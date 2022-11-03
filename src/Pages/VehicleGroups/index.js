@@ -14,7 +14,7 @@ import { getAllVehicleGroups, getAllVehicles, AddVehicleGroup, setInitialVal, ge
 import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import "../../Css/VehicleGroups.css";
-import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import { getAllCustomers, getAllCustomerTypes } from "../../Redux/Action/userAction.js";
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import { getLocationTypesList, getLocationDetail } from "../../Redux/Action/locationAction.js";
 import { getZoneList } from "../../Redux/Action/zoneAction.js";
@@ -409,6 +409,11 @@ function VehicleGroups(props) {
     setActionId(id);
     deleteModalhandleShow();
   }
+  
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
 
   useEffect(() => {
     if (singleVehicleGroup) {
@@ -622,7 +627,7 @@ function VehicleGroups(props) {
                 <Modal.Body>
                   <Form>
                     <Row>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Vehicle Group Name<span className="require-star">*</span>{" "}
@@ -686,7 +691,7 @@ function VehicleGroups(props) {
                           </Col> */}
                         </Row>
                       </div>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link City
@@ -700,6 +705,7 @@ function VehicleGroups(props) {
                           // disablePreSelectedValues={ActionType == "view"}
                           // disable={ActionType == "view"}
                           />
+                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
 
                       </Col>
@@ -727,7 +733,7 @@ function VehicleGroups(props) {
 
                           </Form.Group>
                         </Col></>)}
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Status
@@ -758,7 +764,7 @@ function VehicleGroups(props) {
                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link Location Type
@@ -770,9 +776,10 @@ function VehicleGroups(props) {
                             onSelect={(data) => setVehicleLocationType(data)}
                             onRemove={(data) => setVehicleLocationType(data)}
                           />
+                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link Location
@@ -784,6 +791,7 @@ function VehicleGroups(props) {
                             onSelect={(data) => setVehicleLocation(data)}
                             onRemove={(data) => setVehicleLocation(data)}
                           />
+                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
@@ -1183,9 +1191,61 @@ function VehicleGroups(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter btn">
+                    {/* <Button variant="" className="btn btn-filter btn">
                       <HiFilter /> Filter
-                    </Button>
+                    </Button> */}
+                             <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setShowFilterModal1(!false)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {showFilterModal1 === true ? (
+                        <div className="filter-model" show={showFilterModal1}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  <option value="">1</option>
+                                  <option value="">2</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {getAllCustomerTypes?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setShowFilterModal1(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn">
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
