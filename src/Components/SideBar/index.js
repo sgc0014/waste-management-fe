@@ -209,8 +209,11 @@ const SideBar = () => {
                           <Button className="btn btn-fill btn" variant="">
                             <span>+</span> <span>Add New Contract</span>
                           </Button>
+                          <div class="sidebar-view-page-title mt-4 ">
+                            <h6>My  Contracts</h6>
+                            </div>
                           {allContracts?.results?.length > 0 &&
-                            <><div className="table-top-left mt-4">
+                            <><div className="table-top-left mt-4 justify-content-end">
                               <Form.Group className="search-box" controlId="formBasicEmail">
                                 <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => (e.target.value)} />
                               </Form.Group>
@@ -221,7 +224,7 @@ const SideBar = () => {
                               {allContracts?.results?.map((data) => {
                                 return (<div className="contract-main d-flex align-items-center mt-4">
                                   <Form.Check
-                                    className="table-check-box"
+                                    className="table-check-box contract-check-box"
                                     aria-label="option 1"
                                   />
                                   <div className="contract-detail">
@@ -267,7 +270,7 @@ const SideBar = () => {
                               <hr />
                               <ul className="m-0 p-4 py-0 list-unstyled">
                                 <li>
-                                  <a href="/myprofile">My Profile</a>
+                                  <a href="/myprofile" className="active">My Profile</a>
                                 </li>
                                 <li>
                                   <a href="/generalSettings">General Settings</a>
@@ -729,7 +732,6 @@ const SideBar = () => {
                                       }
                                     >
                                       <img src={accountcircle} />
-
                                       My profile
                                     </Nav.Link>
                                     <Nav.Link
@@ -738,7 +740,7 @@ const SideBar = () => {
                                         path === "/generalSettings" ? "active" : ""
                                       }
                                     >
-                                      <img src={setting} />
+                                      <img src={setting}/>
                                       General Settings
                                     </Nav.Link>
                                   </Nav>

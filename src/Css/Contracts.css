@@ -222,6 +222,9 @@ span.error-msg {
     color: #181C32;
     margin-top: 47px;
 }
+.account-info h3 span{
+    color: #7239EA;
+}
 
 .account-info {
     margin-bottom: 46px;

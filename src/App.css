@@ -26,15 +26,22 @@
 .contract-detail h5 {
   font-size: 15px;
   color: #3F4254;
+  text-align: start;
 }
 
 .contract-detail {
-  max-width: 130px;
+  min-width: 130px;
   width: 100%;
+}
+.contract-check-box{
+  margin-right: 16px;
 }
 
 .contract-detail p {
+  font-size: 13px !important;
   margin-bottom: 0 !important;
+  margin-left: 0 !important;
+  text-align: start;
 }
 
 .contract-main .form-check-input[type='checkbox'] {
@@ -52,6 +59,10 @@
   width: 100%;
 }
 
+/* .myContracts button.btn.btn-filter:hover, button.btn.btn-filter:focus:hover{
+  color: #7239EA;
+  background-color: transparent;
+} */
 
 .sidebar-view::-webkit-scrollbar:hover {
   opacity: 1;
@@ -88,14 +99,20 @@
   left: 20px;
   bottom: 90px;
 }
+.user-detail ul li .active {
+  color: #7239EA !important;
+}
 
 .user-detail-txt p {
   margin-bottom: 0;
 }
 
 .user-detail a {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
   text-decoration: none;
-  color: #7E8299;
+  color: #7E8299 !important;
 }
 
 .user-detail-txt h5 {

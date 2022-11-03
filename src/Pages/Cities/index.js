@@ -342,9 +342,9 @@ function Cities(props) {
                             <td>Cybertruck</td>
                             <td>London Sub-Contractor</td>
                             <td>
-                              <span class="table-badge">See Schedule   </span>
+                              <span class="table-badge city-badge">See Schedule   </span>
                             </td>
-                            <td>Panos Karafskl</td>
+                            <td><span className="driver-name">Panos Karafskl</span></td>
                             <td>Supervisor</td>
                           </tr>
                           <tr>
@@ -358,9 +358,9 @@ function Cities(props) {
                             <td>Contractor</td>
                             <td>London</td>
                             <td>
-                              <span class="table-badge">Zone A</span>
+                              <span class="table-badge city-badge">See Schedule   </span>
                             </td>
-                            <td>Jhone | 23, street London +30 5678 445 454</td>
+                            <td><span className="driver-name">Panos Karafskl</span></td>
                             <td>Supervisor</td>
                           </tr>
                           <tr>
@@ -374,9 +374,9 @@ function Cities(props) {
                             <td>Contractor</td>
                             <td>London</td>
                             <td>
-                              <span class="table-badge">Zone A</span>
+                              <span class="table-badge city-badge">See Schedule</span>
                             </td>
-                            <td>Jhone | 23, street London +30 5678 445 454</td>
+                            <td><span className="driver-name">Panos Karafskl</span></td>
                             <td>Supervisor</td>
                           </tr>
                         </tbody>
