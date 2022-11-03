@@ -409,7 +409,7 @@ function VehicleGroups(props) {
     setActionId(id);
     deleteModalhandleShow();
   }
-  
+
   const [showFilterModal1, setShowFilterModal1] = useState(false);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("")
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
@@ -705,7 +705,7 @@ function VehicleGroups(props) {
                           // disablePreSelectedValues={ActionType == "view"}
                           // disable={ActionType == "view"}
                           />
-                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
 
                       </Col>
@@ -776,7 +776,7 @@ function VehicleGroups(props) {
                             onSelect={(data) => setVehicleLocationType(data)}
                             onRemove={(data) => setVehicleLocationType(data)}
                           />
-                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
@@ -791,7 +791,7 @@ function VehicleGroups(props) {
                             onSelect={(data) => setVehicleLocation(data)}
                             onRemove={(data) => setVehicleLocation(data)}
                           />
-                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
@@ -1194,7 +1194,7 @@ function VehicleGroups(props) {
                     {/* <Button variant="" className="btn btn-filter btn">
                       <HiFilter /> Filter
                     </Button> */}
-                             <div className="filter-box">
+                    <div className="filter-box">
                       <Button
                         variant=""
                         className="btn btn-filter"

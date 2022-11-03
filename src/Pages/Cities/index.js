@@ -34,8 +34,10 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
+import addLocation from "../../assets/images/add_location.svg";
 import deletec from "../../assets/images/deletec.png"
 import CustomPagination from "../../CustomPagination";
+import { Multiselect } from "multiselect-react-dropdown";
 import {
   getAllCities,
   getCityDetails,
@@ -51,21 +53,20 @@ import { ToastContainer, toast } from "react-toastify";
 import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
+import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import "../../Css/Cities.css";
 let PageSize = 10;
 
 function Cities(props) {
+  const customerRef = React.useRef(null);
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
   const { allCity, successAddedCities, successDeletedCity, selectedCityDetails,
     selectedCityContacts, selectedCityCustomers, selectedCityVehicles } = useSelector(
       (state) => state.cityReducer
     );
+  const { allCustomer } = useSelector((state) => state.userReducer);
 
-  console.log('selectedCityDetails', selectedCityDetails)
-  console.log('selectedCityContacts', selectedCityContacts)
-  console.log('selectedCityCustomers', selectedCityCustomers)
-  console.log('selectedCityVehicles', selectedCityVehicles)
   const [addCiteyshow, setaddCiteyshow] = useState(false);
   const [editCityshow, seteditCityshow] = useState(false);
   const [addCityContactshow, setaddCityContactshow] = useState(false);
@@ -78,6 +79,10 @@ function Cities(props) {
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showVehicleModal, setshowVehicleModal] = useState(false);
   const [editCityContactshow, seteditCityContactshow] = useState(false);
+  const [CustomerOptions, setCustomerOptions] = useState([]);
+  const [VehicleCustomer, setVehicleCustomer] = useState([]);
+  const [CityCustomer, setCityCustomer] = useState([]);
+  const [CityLocation, setCityLocation] = useState("");
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
@@ -89,11 +94,12 @@ function Cities(props) {
     setaddCityContactshow(true);
     setCityName("");
     setPolygonCoordinates([]);
+    dispatch(getAllCustomers());
   };
   const handleVehicleModalClose = () => setshowVehicleModal(false);
 
   const addMarkerToMap = (data) => {
-    setCityName(data.display_name);
+    setCityLocation(data.display_name);
     setAutocompleteList([]);
     // setCityCoords(coords);
     setselectedOption(data);
@@ -105,6 +111,10 @@ function Cities(props) {
 
   const handleSaveCity = () => {
     let requiredCheck = false;
+    let tempCustomers = [];
+    console.log("check selected city value ==> ", CityCustomer);
+    CityCustomer &&
+      CityCustomer?.map((data) => tempCustomers.push(data.id));
     if (CityName === "") {
       toast.error("Please enter city name");
       requiredCheck = true;
@@ -113,12 +123,19 @@ function Cities(props) {
       toast.error("Please enter valid city name");
       requiredCheck = true;
     }
+    console.log("after push in the array ==> ", CityCustomer);
+    if (CheckIsItAccessible("assignCustomer", "zone_group") && tempCustomers.length == 0) {
+      toast.error("Please select customer");
+      requiredCheck = true;
+    }
+
     if (requiredCheck) {
       return false;
     }
     const cityData = {
       name: CityName,
       city_coordinates: PolygonCoordinates,
+      customer: tempCustomers
     };
     dispatch(addCity(cityData));
   };
@@ -134,7 +151,16 @@ function Cities(props) {
 
   useEffect(() => {
     dispatch(getAllCities());
+    dispatch(getAllCustomers());
   }, []);
+
+  useEffect(() => {
+    var tempCustomers = [];
+    allCustomer?.results?.map((custData) => {
+      tempCustomers.push({ id: custData.id, name: custData.customer_name });
+    });
+    setCustomerOptions([...tempCustomers]);
+  }, [allCustomer]);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
@@ -144,7 +170,7 @@ function Cities(props) {
 
   const handleCityName = (event) => {
     const cityVal = event.target.value;
-    setCityName(cityVal);
+    setCityLocation(cityVal);
     if (cityVal != "") {
       fetch(
         `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
@@ -437,7 +463,7 @@ function Cities(props) {
                       <Form.Control
                         type="name"
                         placeholder="Search City"
-                        onChange={(e) => handleCityName(e)}
+                        onChange={(e) => setCityName(e.target.value)}
                         value={CityName}
                       />
                       {AutocompleteList.length > 0 ? (
@@ -480,8 +506,33 @@ function Cities(props) {
                           <img src={delete_icon} />
                         </div>
                       </div>
-
                     </Col>
+                  </Row>
+                  <Row style={{ marginTop: "15px" }}>
+                    {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
+                      <Col lg={12}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Assign to Customer <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Multiselect
+                            options={CustomerOptions}
+                            displayValue="name"
+                            ref={customerRef}
+                            selectedValues={CityCustomer}
+                            onSelect={(data) => setCityCustomer(data)}
+                            onRemove={(data) => setCityCustomer(data)}
+                          // disablePreSelectedValues={ActionType == "view"}
+                          // disable={ActionType == "view"}
+                          />
+                          <div className="position-relative">
+                            <a href="#" className="add-location-icon">
+                              <img src={addLocation} className alt="" />
+                            </a>
+                          </div>
+
+                        </Form.Group>
+                      </Col></>)}
                   </Row>
                 </Modal.Body>
                 <Modal.Footer className="modelfooter">
@@ -498,9 +549,9 @@ function Cities(props) {
                     <Button
                       className="btn-fill"
                       variant=""
-                      onClick={handleSaveCity}
+                    // onClick={handleSaveCity}
                     >
-                      Create new city
+                      Update city
                     </Button>
                   </div>
                 </Modal.Footer>
@@ -534,8 +585,22 @@ function Cities(props) {
                           <Form.Control
                             type="name"
                             placeholder="Search City"
-                            onChange={(e) => handleCityName(e)}
+                            onChange={(e) => setCityName(e.target.value)}
                             value={CityName}
+                          />
+                          {/* <img src={mapImage} alt="" className="mt-4" /> */}
+                        </Form.Group>
+                      </Col>
+                      <Col lg={12}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Location <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control
+                            type="name"
+                            placeholder="Seach location"
+                            onChange={(e) => handleCityName(e)}
+                            value={CityLocation}
                           />
                           {AutocompleteList.length > 0 ? (
                             <div class="dropdowndiv">
@@ -552,20 +617,6 @@ function Cities(props) {
                           ) : (
                             ""
                           )}
-                          {/* <img src={mapImage} alt="" className="mt-4" /> */}
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Location <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder="Seach location"
-                            onChange={(e) => handleCityName(e)}
-                            value={CityName}
-                          />
                         </Form.Group>
                       </Col>
 
@@ -576,12 +627,12 @@ function Cities(props) {
                             style={{ height: "500px" }}
                           >
                             {/* <EditPolygonGoogleMap
-              // onClick={}
-              // onChange={}
-              editMode={false}
-              coordinates={PolygonCoordinates}
-              edit
-            /> */}
+                              // onClick={}
+                              // onChange={}
+                              editMode={false}
+                              coordinates={PolygonCoordinates}
+                              edit
+                            /> */}
                             <GoogleCityPolygonMap
                               option={selectedOption}
                               handleCordinateVal={handleCordinateVal}
@@ -593,6 +644,32 @@ function Cities(props) {
                             </div>
                           </div>
                         </Col>
+                      </Row>
+                      <Row style={{ marginTop: "15px" }}>
+                        {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
+                          <Col lg={12}>
+                            <Form.Group className="mb-3" controlId="">
+                              <Form.Label>
+                                Assign to Customer <span className="require-star">*</span>{" "}
+                              </Form.Label>
+                              <Multiselect
+                                options={CustomerOptions}
+                                displayValue="name"
+                                ref={customerRef}
+                                selectedValues={CityCustomer}
+                                onSelect={(data) => setCityCustomer(data)}
+                                onRemove={(data) => setCityCustomer(data)}
+                              // disablePreSelectedValues={ActionType == "view"}
+                              // disable={ActionType == "view"}
+                              />
+                              <div className="position-relative">
+                                <a href="#" className="add-location-icon">
+                                  <img src={addLocation} className alt="" />
+                                </a>
+                              </div>
+
+                            </Form.Group>
+                          </Col></>)}
                       </Row>
                     </Modal.Body>
                     <Modal.Footer className="modelfooter">
@@ -637,7 +714,7 @@ function Cities(props) {
                     {currentTableData?.map((data, index) => {
                       return (
                         <>
-                          <li>
+                          <li onClick={() => handleGetCityChange(data.id)} style={{ cursor: "pointer" }}>
                             <div className="left-items">
                               <p>{data.name}</p>
                             </div>
@@ -975,7 +1052,7 @@ function Cities(props) {
                                                 <Button className="btn-remove btn-edit" onClick={() => seteditCityContactshow(true)}>
                                                   <img src={settings_icon} alt="" className="me-2" />Edit
                                                 </Button>
-                                               
+
 
                                                 <Button className="btn-remove">
                                                   <img src={deletec} alt="" className="me-2" /> Remove
@@ -986,108 +1063,108 @@ function Cities(props) {
                                         ))
 
                                       }
-                                       <Modal
-                                                  show={editCityContactshow}
-                                                  onHide={editCityContactHandleClose}
-                                                  className="add-new-city"
+                                      <Modal
+                                        show={editCityContactshow}
+                                        onHide={editCityContactHandleClose}
+                                        className="add-new-city"
+                                      >
+                                        <Modal.Header closeButton>
+                                          <Modal.Title>
+                                            Edit  City Contact
+                                          </Modal.Title>
+                                        </Modal.Header>
+                                        <Modal.Body>
+                                          <div className=".new-wastemgmt-model">
+                                            <Row>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
                                                 >
-                                                  <Modal.Header closeButton>
-                                                    <Modal.Title>
-                                                      Edit  City Contact
-                                                    </Modal.Title>
-                                                  </Modal.Header>
-                                                  <Modal.Body>
-                                                    <div className=".new-wastemgmt-model">
-                                                      <Row>
-                                                        <Col lg={12}>
-                                                          <Form.Group
-                                                            className="mb-3"
-                                                            controlId="formBasicEmail"
-                                                          >
-                                                            <Form.Label>
-                                                              Name{" "}
-                                                              <span className="require-star">
-                                                                *
-                                                              </span>{" "}
-                                                            </Form.Label>
-                                                            <Form.Control
-                                                              type="Text"
-                                                              placeholder="Max Smith"
-                                                            />
-                                                          </Form.Group>
-                                                        </Col>
-                                                        <Col lg={12}>
-                                                          <Form.Group
-                                                            className="mb-3"
-                                                            controlId="formBasicEmail"
-                                                          >
-                                                            <Form.Label>
-                                                              {" "}
-                                                              Email
-                                                              <span className="require-star">
-                                                                *
-                                                              </span>{" "}
-                                                            </Form.Label>
-                                                            <Form.Control
-                                                              type="Text"
-                                                              placeholder="email@email.com"
-                                                            />
-                                                          </Form.Group>
-                                                        </Col>
-                                                        <Col lg={12}>
-                                                          <Form.Group
-                                                            className="mb-3"
-                                                            controlId="formBasicEmail"
-                                                          >
-                                                            <Form.Label>
-                                                              Phone
-                                                              <span className="require-star">
-                                                                *
-                                                              </span>{" "}
-                                                            </Form.Label>
-                                                            <Form.Control
-                                                              type="Text"
-                                                              placeholder="54645646                            "
-                                                            />
-                                                          </Form.Group>
-                                                        </Col>
-                                                      </Row>
-                                                    </div>
-                                                  </Modal.Body>
-                                                  <Modal.Footer>
-                                                    <div className="model-footer-left">
-                                                      <Button
-                                                        className="btn-null"
-                                                        variant=""
-                                                        onClick={
-                                                          editCityContactHandleClose
-                                                        }
-                                                      >
-                                                        Close
-                                                      </Button>
-                                                    </div>
-                                                    <div className="model-footer-right">
-                                                      <Button
-                                                        className="btn-fill"
-                                                        variant=""
-                                                      // onClick={
-                                                      //   addCityContactHandleClose
-                                                      // }
-                                                      >
-                                                        Delete
-                                                      </Button>
-                                                      <Button
-                                                        className="btn-fill"
-                                                        variant=""
-                                                        onClick={
-                                                          editCityContactHandleClose
-                                                        }
-                                                      >
-                                                        Save
-                                                      </Button>
-                                                    </div>
-                                                  </Modal.Footer>
-                                                </Modal>
+                                                  <Form.Label>
+                                                    Name{" "}
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="Max Smith"
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    {" "}
+                                                    Email
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="email@email.com"
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    Phone
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="54645646                            "
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                            </Row>
+                                          </div>
+                                        </Modal.Body>
+                                        <Modal.Footer>
+                                          <div className="model-footer-left">
+                                            <Button
+                                              className="btn-null"
+                                              variant=""
+                                              onClick={
+                                                editCityContactHandleClose
+                                              }
+                                            >
+                                              Close
+                                            </Button>
+                                          </div>
+                                          <div className="model-footer-right">
+                                            <Button
+                                              className="btn-fill"
+                                              variant=""
+                                            // onClick={
+                                            //   addCityContactHandleClose
+                                            // }
+                                            >
+                                              Delete
+                                            </Button>
+                                            <Button
+                                              className="btn-fill"
+                                              variant=""
+                                              onClick={
+                                                editCityContactHandleClose
+                                              }
+                                            >
+                                              Save
+                                            </Button>
+                                          </div>
+                                        </Modal.Footer>
+                                      </Modal>
                                     </Row>
                                   </Row>
                                 </Tab.Pane>
