@@ -69,6 +69,7 @@ const Users = (props) => {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedUsers, setSelectedUsers] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [RoleVal, setRoleVal] = useState("");
 
   const editUserHandleClose = () => editUserSetShow(false);
   const editUserHandleShow = () => editUserSetShow(true);
@@ -90,6 +91,8 @@ const Users = (props) => {
 
   useEffect(() => {
     dispatch(getAllCustomerUsers());
+    var roleVal = localStorage.getItem("role").trim();
+    setRoleVal(roleVal);
   }, []);
 
   /* start checkbox */
@@ -632,7 +635,7 @@ const Users = (props) => {
                       />
                     </Form.Group>
                   </Col> : ''}
-                {localStorage.getItem("role") == 'admin' || localStorage.getItem("role") == 'customerAdmin' || localStorage.getItem("role") == 'serviceProvider' &&
+                {(RoleVal == 'admin' || RoleVal == 'customerAdmin' || RoleVal == 'serviceProvider') &&
                   <><Col lg={12}>
                     <Form.Group className="" controlId="">
                       <Form.Label>
