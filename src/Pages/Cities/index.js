@@ -82,6 +82,7 @@ function Cities(props) {
   const [CustomerOptions, setCustomerOptions] = useState([]);
   const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [CityCustomer, setCityCustomer] = useState([]);
+  const [CityLocation, setCityLocation] = useState("");
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
@@ -98,7 +99,7 @@ function Cities(props) {
   const handleVehicleModalClose = () => setshowVehicleModal(false);
 
   const addMarkerToMap = (data) => {
-    setCityName(data.display_name);
+    setCityLocation(data.display_name);
     setAutocompleteList([]);
     // setCityCoords(coords);
     setselectedOption(data);
@@ -169,7 +170,7 @@ function Cities(props) {
 
   const handleCityName = (event) => {
     const cityVal = event.target.value;
-    setCityName(cityVal);
+    setCityLocation(cityVal);
     if (cityVal != "") {
       fetch(
         `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
@@ -462,7 +463,7 @@ function Cities(props) {
                       <Form.Control
                         type="name"
                         placeholder="Search City"
-                        onChange={(e) => handleCityName(e)}
+                        onChange={(e) => setCityName(e.target.value)}
                         value={CityName}
                       />
                       {AutocompleteList.length > 0 ? (
@@ -584,8 +585,22 @@ function Cities(props) {
                           <Form.Control
                             type="name"
                             placeholder="Search City"
-                            onChange={(e) => handleCityName(e)}
+                            onChange={(e) => setCityName(e.target.value)}
                             value={CityName}
+                          />
+                          {/* <img src={mapImage} alt="" className="mt-4" /> */}
+                        </Form.Group>
+                      </Col>
+                      <Col lg={12}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Location <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control
+                            type="name"
+                            placeholder="Seach location"
+                            onChange={(e) => handleCityName(e)}
+                            value={CityLocation}
                           />
                           {AutocompleteList.length > 0 ? (
                             <div class="dropdowndiv">
@@ -602,20 +617,6 @@ function Cities(props) {
                           ) : (
                             ""
                           )}
-                          {/* <img src={mapImage} alt="" className="mt-4" /> */}
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Location <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder="Seach location"
-                            onChange={(e) => handleCityName(e)}
-                            value={CityName}
-                          />
                         </Form.Group>
                       </Col>
 
@@ -713,7 +714,7 @@ function Cities(props) {
                     {currentTableData?.map((data, index) => {
                       return (
                         <>
-                          <li>
+                          <li onClick={() => handleGetCityChange(data.id)} style={{ cursor: "pointer" }}>
                             <div className="left-items">
                               <p>{data.name}</p>
                             </div>
