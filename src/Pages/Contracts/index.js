@@ -521,7 +521,7 @@ function Contracts(props) {
                         <Row className="justify-content-center mt-3">
                           <Col lg={8}>
                             <div className="account-info">
-                              <h3>Invite Contract Members</h3>
+                              <h3>Invite Contract Members <span>(1 invited)</span></h3>
                               <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                             </div>
                           </Col>
@@ -618,7 +618,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Country <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={6}>
+                                <Col sm={7}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Open this select menu</option>
                                     <option value="1">India(in)</option>
@@ -631,7 +631,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Timezone <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={6}>
+                                <Col sm={7}>
                                   <Form.Select aria-label="Default select example">
                                     <option>(GMT+2:00) Athens</option>
                                     <option value="1">One</option>
@@ -644,7 +644,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Hour Format <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={6}>
+                                <Col sm={7}>
                                   <Form.Select aria-label="Default select example">
                                     <option>24- hour clock</option>
                                     <option value="1">One</option>
@@ -657,7 +657,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Distance <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={6}>
+                                <Col sm={7}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Meters (m)</option>
                                     <option value="1">One</option>
@@ -670,7 +670,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Weight <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={6}>
+                                <Col sm={7}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Kilograms (Kg)</option>
                                     <option value="1">One</option>
@@ -683,7 +683,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Volume <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={6}>
+                                <Col sm={7}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Liter (L)</option>
                                     <option value="1">One</option>
@@ -696,7 +696,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Currency<span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={6}>
+                                <Col sm={7}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Dollars ($)</option>
                                     <option value="1">One</option>

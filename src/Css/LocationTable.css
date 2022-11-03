@@ -687,20 +687,20 @@ button.btn-fill:hover img {
 
 
 @media (max-width: 1366px) {
-    .dashboard-table .table tbody tr td {
+    /* .dashboard-table .table tbody tr td {
         font-size: 11px;
-    }
+    } */
 
     .action-dropdown.dropdown button.btn,
     .dashboard-table.vehicles-list-table .table thead tr th {
-        font-size: 11px;
+       font-size: 11px;
     }
 
 }
 
 @media (max-width: 1366px) {
     .dashboard-table .table thead tr th {
-        font-size: 11px;
+        font-size: 12px;
     }
 }
 

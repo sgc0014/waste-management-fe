@@ -185,8 +185,8 @@ const GeneralSettings = (props) => {
                         <Col sm={9}>
                           <Form.Select aria-label="company name">
                             <option>Select State/ Provence</option>
-                            <option value="3">India(in)</option>
-                            <option value="1">Usa</option>
+                            <option value="3">Gujarat</option>
+                            <option value="1">Maharashtra</option>
                           </Form.Select>
                         </Col>
                       </Col>
