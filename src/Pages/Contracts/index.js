@@ -55,8 +55,7 @@ function Contracts(props) {
   const [Services, setServices] = useState([]);
   const [ServiceLever, setServiceLever] = useState(1);
   const [contractTab, setcontractTab] = useState("accountInfo");
-  const [ContractId, setContractId] = useState(23);
-  const [CustomerId, setCustomerId] = useState("");
+  const [ContractId, setContractId] = useState("");
   const [TotalContactMembersInvited, setTotalContactMembersInvited] = useState(0);
   const [ContactMembers, setContactMembers] = useState([
     { email: "", role: "", invited: false }
@@ -159,15 +158,15 @@ function Contracts(props) {
   }
 
   useEffect(() => {
-    if (successAddedContract?.status === 201)
+    if (successAddedContract?.status === 201) {
       toast.success("Contract created successfully");
-    if (successAddedContract?.data?.id) {
-      setContractId(successAddedContract?.data?.id);
-      // setCustomerId();
+      if (successAddedContract?.data?.id) {
+        setContractId(successAddedContract?.data?.id);
+      }
+      dispatch(getAllContracts());
+      dispatch(setInitialVal());
+      dispatch(getAllRoles());
     }
-    dispatch(getAllContracts());
-    dispatch(setInitialVal());
-    dispatch(getAllRoles());
   }, [successAddedContract]);
 
   const handleMemberInvitation = (indx) => {
@@ -190,8 +189,7 @@ function Contracts(props) {
     var InviteData = {
       email: email,
       role: role,
-      contract: ContractId,
-      customer: CustomerId
+      contract: ContractId
     };
     dispatch(InviteContractMember(InviteData));
   }
@@ -521,7 +519,7 @@ function Contracts(props) {
                         <Row className="justify-content-center mt-3">
                           <Col lg={8}>
                             <div className="account-info">
-                              <h3>Invite Contract Members <span>(1 invited)</span></h3>
+                              <h3>Invite Contract Members</h3>
                               <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                             </div>
                           </Col>
@@ -618,7 +616,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Country <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Open this select menu</option>
                                     <option value="1">India(in)</option>
@@ -631,7 +629,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Timezone <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>(GMT+2:00) Athens</option>
                                     <option value="1">One</option>
@@ -644,7 +642,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Hour Format <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>24- hour clock</option>
                                     <option value="1">One</option>
@@ -657,7 +655,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Distance <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Meters (m)</option>
                                     <option value="1">One</option>
@@ -670,7 +668,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Weight <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Kilograms (Kg)</option>
                                     <option value="1">One</option>
@@ -683,7 +681,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Volume <span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Liter (L)</option>
                                     <option value="1">One</option>
@@ -696,7 +694,7 @@ function Contracts(props) {
                                 <Form.Label column sm={4}>
                                   Currency<span className="require-star">*</span>
                                 </Form.Label>
-                                <Col sm={7}>
+                                <Col sm={6}>
                                   <Form.Select aria-label="Default select example">
                                     <option>Dollars ($)</option>
                                     <option value="1">One</option>

@@ -211,7 +211,7 @@ const SideBar = () => {
                           </Button>
                           <div class="sidebar-view-page-title mt-4 ">
                             <h6>My  Contracts</h6>
-                            </div>
+                          </div>
                           {allContracts?.results?.length > 0 &&
                             <><div className="table-top-left mt-4 justify-content-end">
                               <Form.Group className="search-box" controlId="formBasicEmail">
@@ -740,7 +740,7 @@ const SideBar = () => {
                                         path === "/generalSettings" ? "active" : ""
                                       }
                                     >
-                                      <img src={setting}/>
+                                      <img src={setting} />
                                       General Settings
                                     </Nav.Link>
                                   </Nav>
