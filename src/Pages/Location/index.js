@@ -1092,6 +1092,13 @@ function Location(props) {
                                 </Form.Select>
                               </Col>
                               <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
                                 <Form.Label>Customer(s)</Form.Label>
                                 <Multiselect
                                   options={allCustomer?.results}
@@ -1108,7 +1115,7 @@ function Location(props) {
                             <div className="model-footer-left"></div>
                             <div className="model-footer-right">
                               <button type="button" class="btn-null btn" onClick={() => resetFilter()}>Cancel</button>
-                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>Save Place</button>
+                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>Apply</button>
                             </div>
                           </div>
                         </div>
@@ -1125,15 +1132,15 @@ function Location(props) {
                     ) : (
                       <>
                         {CheckIsItAccessible("add", "location_group") ? (
-                          <CustomizedButton onClick={() => { openLocationGroupModal(), setFilterModal(false) }} icon={addIconColor} name="Add Group" />
+                          <CustomizedButton onClick={() => { openLocationGroupModal(); setFilterModal(false) }} icon={addIconColor} name="Add Group" />
                         ) : ("")}
                         {CheckIsItAccessible("add", "location_type") ? (
-                          <CustomizedButton variant="" className="btn btn-opacity" onClick={() => { cancelButtonLT("addtype"), setFilterModal(false) }} icon={addIconColor} name="Add Type"
+                          <CustomizedButton variant="" className="btn btn-opacity" onClick={() => { cancelButtonLT("addtype"); setFilterModal(false) }} icon={addIconColor} name="Add Type"
                           // onClick={setshowDeleteModalLT}
                           />
                         ) : ("")}
                         {CheckIsItAccessible("add", "location") ? (
-                          <CustomizedButton variant="" className="btn btn-fill" onClick={() => { handleAddLocation(true), setFilterModal(false) }} icon={addIconColor} name="Add Location"                          // onClick={setshowDeleteModalLT}
+                          <CustomizedButton variant="" className="btn btn-fill" onClick={() => { handleAddLocation(true); setFilterModal(false) }} icon={addIconColor} name="Add Location"                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""

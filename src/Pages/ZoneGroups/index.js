@@ -838,7 +838,7 @@ function ZoneGroup(props) {
                           <Button
                             variant=""
                             className="btn btn-fill"
-                            onClick={() => { setFilterModal(false), addZoneHandleShow() }}
+                            onClick={() => { setFilterModal(false); addZoneHandleShow() }}
                             name="Add Zone Group "
                           >
                             <img src={addIconColor} alt="" /> Add Zone Group

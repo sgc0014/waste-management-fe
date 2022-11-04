@@ -860,7 +860,7 @@ function LocationTypes(props) {
                       <>
                         {CheckIsItAccessible("add", "location_group") ? (
                           <CustomizedButton
-                            onClick={() => { setFilterModal(false), openLocationGroupModal() }}
+                            onClick={() => { setFilterModal(false); openLocationGroupModal() }}
                             icon={addIconColor}
                             name="Add Group Type"
                           />
@@ -869,7 +869,7 @@ function LocationTypes(props) {
                         )}
                         {CheckIsItAccessible("add", "location") ? (
                           <CustomizedButton
-                            onClick={() => { setFilterModal(false), setshowLocationModal(true) }}
+                            onClick={() => { setFilterModal(false); setshowLocationModal(true) }}
                             icon={addIconColor}
                             name="Add Location"
                           />
@@ -878,7 +878,7 @@ function LocationTypes(props) {
                         )}
                         {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
-                            onClick={() => { setFilterModal(false), handleShow() }}
+                            onClick={() => { setFilterModal(false); handleShow() }}
                             icon={addIconColor}
                             name="Add Location Type"
                             className="btn btn-fill"

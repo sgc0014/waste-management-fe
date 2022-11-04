@@ -372,7 +372,7 @@ function Zones(props) {
                             <Button
                               variant=""
                               className="btn btn-fill"
-                              onClick={() => { setFilterModal(false), handleShow() }}
+                              onClick={() => { setFilterModal(false); handleShow() }}
                             >
                               <img src={addIconColor} alt="" /> Add Zone Type
                             </Button>

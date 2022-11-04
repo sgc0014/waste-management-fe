@@ -847,7 +847,7 @@ function Customers(props) {
                           <Button
                             variant=""
                             className="btn btn-fill"
-                            onClick={() => { setFilterModal(false), handleAddCustomer() }}
+                            onClick={() => { setFilterModal(false); handleAddCustomer() }}
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>)}
