@@ -1,0 +1,63 @@
+.basic-setup-list {
+    margin-top: 68px;
+}
+
+.setup-icon {
+    width: 131px;
+    height: 131px;
+    left: 539px;
+    margin: 0 auto;
+    top: 140px;
+    background: #FFFFFF;
+    box-shadow: 0px 1.3px 13px rgba(0, 0, 0, 0.05);
+    border-radius: 5.525px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.setup-box {
+    cursor: pointer;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.setup-box h3 {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 22px;
+    text-align: center;
+    color: #7E8299;
+
+    max-width: 149px;
+    margin: 0 auto;
+    margin-top: 19px;
+}
+
+.setup-icon img {
+    filter: grayscale(1);
+    opacity: 0.8;
+}
+.setup-box:hover .setup-icon img{
+    filter: inherit;
+    opacity: 1;
+}
+.setup-box:hover h3{
+    color: #7239EA;
+}
+.basic-setup-list .form-check-input[type=checkbox]:checked + label .setup-box .setup-icon img{
+    filter: inherit;
+    opacity: 1;
+}
+.basic-setup-list .form-check-input[type=checkbox]:checked + label .setup-box h3{
+    color: #7239EA;
+}
+.basic-setup-list  .form-check{
+    padding: 0;
+    width: fit-content;
+    margin: 0 auto;
+}
+.basic-setup-list  .form-check input{
+     display: none;
+}

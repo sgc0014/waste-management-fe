@@ -33,6 +33,8 @@ import listicon9 from "../../../src/assets/images/cities.svg";
 import account_circle from "../../assets/images/account_circle.svg";
 import setting from "../../assets/images/settings.svg";
 import accountcircle from "../../assets/images/account_circle.svg";
+import basic_setup from "../../assets/images/basic_setup.png";
+import tune from "../../assets/images/tune.png";
 
 import userImage from "../../../src/assets/images/user.png";
 import userIcon from "../../../src/assets/images/userIcon.svg";
@@ -83,6 +85,8 @@ import UserDetails from "../../Pages/Users/userdetails";
 import Profile from "../../Pages/Users/profile";
 import VehicleGroups from "../../Pages/VehicleGroups";
 import Dashboard from "../../Pages/Dashboard";
+import Setup from "../../Pages/AdminDashboard/setup";
+import General from "../../Pages/AdminDashboard/general";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { useDispatch, useSelector } from "react-redux";
@@ -295,6 +299,7 @@ const SideBar = () => {
                         path !== "/roles" &&
                         path !== "/myprofile" &&
                         path !== "/generalSettings" &&
+                        path !== "/admin/setup" && path !== "/admin/general" &&
                         path.indexOf("userdetail") === -1 ? (
                         <div>
                           {path !== "/contracts" &&
@@ -647,7 +652,7 @@ const SideBar = () => {
                             </div>
                             <div className="sidebar-view-sub-menu">
                               <div className="subMenu-List">
-                                <Accordion defaultActiveKey="0">
+                                <Accordion defaultActiveKey="1">
                                   <Accordion.Item eventKey="1">
                                     <Accordion.Header>
                                       {/* <TiGroup /> */}
@@ -722,7 +727,7 @@ const SideBar = () => {
                           </div>
                           <div className="sidebar-view-sub-menu">
                             <div className="subMenu-List">
-                              <Accordion defaultActiveKey="0">
+                              <Accordion defaultActiveKey="2">
                                 <Accordion.Item eventKey="1">
                                   <Nav className="profile-menu">
                                     <Nav.Link
@@ -742,6 +747,44 @@ const SideBar = () => {
                                     >
                                       <img src={setting}/>
                                       General Settings
+                                    </Nav.Link>
+                                  </Nav>
+                                </Accordion.Item>
+                              </Accordion>
+                            </div>
+                          </div>
+                        </div>
+                      </>
+                    }
+                    {
+                      (path === "/admin/setup" || path === "/admin/general") &&
+                      <>
+                        <div className="sidebar-view">
+                          <div className="sidebar-view-page-title">
+                            <h6>Admin Dashboard</h6>
+                          </div>
+                          <div className="sidebar-view-sub-menu">
+                            <div className="subMenu-List">
+                              <Accordion defaultActiveKey="2">
+                                <Accordion.Item eventKey="1">
+                                  <Nav className="profile-menu">
+                                    <Nav.Link
+                                      onClick={() => navigate("/admin/setup")}
+                                      className={
+                                        path === "/admin/setup" ? "active" : ""
+                                      }
+                                    >
+                                      <img src={basic_setup} />
+                                      Basic Setup
+                                    </Nav.Link>
+                                    <Nav.Link
+                                      onClick={() => navigate("/admin/general")}
+                                      className={
+                                        path === "/admin/general" ? "active" : ""
+                                      }
+                                    >
+                                      <img src={tune}/>
+                                      General
                                     </Nav.Link>
                                   </Nav>
                                 </Accordion.Item>
@@ -1032,6 +1075,26 @@ const SideBar = () => {
             {
               path === "/generalSettings" && (
                 <GeneralSettings
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
+
+            {
+              path === "/admin/setup" && (
+                <Setup
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
+
+            {
+              path === "/admin/general" && (
+                <General
                   show={show}
                   handleClose={handleClose}
                   handleShow={handleShow}

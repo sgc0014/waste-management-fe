@@ -417,6 +417,7 @@ button.delete_profile_button.btn:hover {
     background: #E9E9ED;
     border-radius: 5.525px;
     text-align: center;
+    padding: 3px 8px;
 }
 
 .invite-new-user-model .security_options .form-check-inline input.form-check-input[type=checkbox]:checked {

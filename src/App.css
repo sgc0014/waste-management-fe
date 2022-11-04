@@ -33,7 +33,8 @@
   min-width: 130px;
   width: 100%;
 }
-.contract-check-box{
+
+.contract-check-box {
   margin-right: 16px;
 }
 
@@ -99,6 +100,7 @@
   left: 20px;
   bottom: 90px;
 }
+
 .user-detail ul li .active {
   color: #7239EA !important;
 }
@@ -824,6 +826,15 @@ button.navigation-btn.btn {
 
 .dashboard-sidebar-left.offcanvas-lg.offcanvas-start {
   flex: 1;
+}
+
+.profile-menu.nav .nav-link img {
+  filter: grayscale(1.5);
+  opacity: 0.8;
+}
+.profile-menu.nav .nav-link.active img {
+  filter: inherit;
+  opacity: 1;
 }
 
 @media (max-width: 1366px) {
