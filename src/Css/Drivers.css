@@ -20,16 +20,17 @@
     width: 10%;
 }
 span.work-status-badge {
-    
     padding: 4px 15px;
-    
     border: 1px solid;
     border-radius: 3px;
     font-size: 11px;
+    line-height: 11.05px;
+    display: inline-block;
 }
 span.work-status-badge.work-off{
     color: #f11432;
     border: 1px solid #F1416C;
+    text-align: center;
 }
 span.work-status-badge.work-on{
     color: #3292EB;

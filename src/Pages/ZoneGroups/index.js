@@ -1,18 +1,6 @@
 import React, { useState, useMemo, useEffect } from "react";
 import axios from "axios";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Pagination,
-  Dropdown,
-} from "react-bootstrap";
-
+import { Col, Row, Form, Container, Button, Nav, Modal, Table, Pagination, Dropdown } from "react-bootstrap";
 import { CustomizedButton } from "../../Components";
 import { CheckIsItAccessible } from "../../Helper.js";
 import moment from "moment";
@@ -117,7 +105,7 @@ function ZoneGroup(props) {
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
-
+  const [FilterModal, setFilterModal] = useState(false)
   // const { allCustomer } = useSelector((state) => state.userReducer);
   const [showFilterModal1, setShowFilterModal1] = useState(false);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("");
@@ -516,7 +504,7 @@ function ZoneGroup(props) {
                             onSelect={(data) => setCustomers(data)}
                             onRemove={(data) => setCustomers(data)}
                           />
-                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Col>
                       )}
 
@@ -600,7 +588,7 @@ function ZoneGroup(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      
+
 
 
                       {ActionType == "edit" ? (
@@ -712,16 +700,16 @@ function ZoneGroup(props) {
                     >
                       <HiFilter /> Filter
                     </Button> */}
-                     <div className="filter-box">
+                    <div className="filter-box">
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setShowFilterModal1(!false)}
+                        onClick={() => setFilterModal(!FilterModal)}
                       >
                         <HiFilter /> Filter
                       </Button>
-                      {showFilterModal1 === true ? (
-                        <div className="filter-model" show={showFilterModal1}>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
@@ -763,11 +751,11 @@ function ZoneGroup(props) {
                               <button
                                 type="button"
                                 class="btn-null btn"
-                                onClick={() => setShowFilterModal1(false)}
+                                onClick={() => setFilterModal(false)}
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn">
+                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>
                                 Save Place
                               </button>
                             </div>
@@ -850,7 +838,7 @@ function ZoneGroup(props) {
                           <Button
                             variant=""
                             className="btn btn-fill"
-                            onClick={addZoneHandleShow}
+                            onClick={() => { setFilterModal(false), addZoneHandleShow() }}
                             name="Add Zone Group "
                           >
                             <img src={addIconColor} alt="" /> Add Zone Group
@@ -860,7 +848,7 @@ function ZoneGroup(props) {
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

@@ -1,16 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Pagination,
-  Dropdown,
-} from "react-bootstrap";
+import { Col, Row, Form, Container, Button, Nav, Modal, Table, Pagination, Dropdown } from "react-bootstrap";
 import axios from "axios";
 import moment from "moment";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
@@ -78,7 +67,7 @@ function LocationTypes(props) {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [buttonType, setbuttonType] = useState("");
-
+  const [FilterModal, setFilterModal] = useState(false)
 
 
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -728,15 +717,11 @@ function LocationTypes(props) {
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
                     <div className="filter-box">
-                      <Button
-                        variant=""
-                        className="btn btn-filter"
-                        onClick={() => setShowFilterModal1(!false)}
-                      >
+                      <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(!FilterModal)}                      >
                         <HiFilter /> Filter
                       </Button>
-                      {showFilterModal1 === true ? (
-                        <div className="filter-model" show={showFilterModal1}>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
@@ -775,14 +760,10 @@ function LocationTypes(props) {
                           <div className="filter-footer modal-footer">
                             <div className="model-footer-left"></div>
                             <div className="model-footer-right">
-                              <button
-                                type="button"
-                                class="btn-null btn"
-                                onClick={() => setShowFilterModal1(false)}
-                              >
+                              <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}                              >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn">
+                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>
                                 Save Place
                               </button>
                             </div>
@@ -879,7 +860,7 @@ function LocationTypes(props) {
                       <>
                         {CheckIsItAccessible("add", "location_group") ? (
                           <CustomizedButton
-                            onClick={() => openLocationGroupModal()}
+                            onClick={() => { setFilterModal(false), openLocationGroupModal() }}
                             icon={addIconColor}
                             name="Add Group Type"
                           />
@@ -888,7 +869,7 @@ function LocationTypes(props) {
                         )}
                         {CheckIsItAccessible("add", "location") ? (
                           <CustomizedButton
-                            onClick={() => setshowLocationModal(true)}
+                            onClick={() => { setFilterModal(false), setshowLocationModal(true) }}
                             icon={addIconColor}
                             name="Add Location"
                           />
@@ -897,7 +878,7 @@ function LocationTypes(props) {
                         )}
                         {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
-                            onClick={handleShow}
+                            onClick={() => { setFilterModal(false), handleShow() }}
                             icon={addIconColor}
                             name="Add Location Type"
                             className="btn btn-fill"
@@ -910,11 +891,10 @@ function LocationTypes(props) {
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>
-                          {" "}
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"

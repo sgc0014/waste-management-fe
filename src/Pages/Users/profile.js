@@ -163,7 +163,7 @@ const Profile = (props) => {
                       </div>
                     </div>
                     <div className="city-location-left profile_heading me-4">
-                      <h3>John Karas</h3>
+                      <h3>{singleUser?.first_name} {singleUser?.last_name}</h3>
                       <p>{singleUser?.role?.name} </p>
                     </div>
                     <div className="contracts-box">
@@ -365,7 +365,7 @@ const Profile = (props) => {
                                     </Col>
                                     <Col lg={8}>
                                       <div className="profile_events">
-                                        <Table>
+                                        <Table responsive>
                                           <thead>
                                             <tr>
                                               <th>Location</th>

@@ -43,7 +43,8 @@
   min-width: 130px;
   width: 100%;
 }
-.contract-check-box{
+
+.contract-check-box {
   margin-right: 16px;
 }
 
@@ -65,7 +66,7 @@
 }
 
 .myContracts .search-box input {
-  max-width: 170px;
+  max-width: 175px;
   width: 100%;
 }
 
@@ -109,6 +110,7 @@
   left: 20px;
   bottom: 90px;
 }
+
 .user-detail ul li .active {
   color: #7239EA !important;
 }
@@ -364,7 +366,7 @@ a.nav-link.active img {
   /* box-shadow: 5px 0px 20px 0px #0000000d; */
   position: relative;
   height: 100%;
-  width: 325px;
+  width: 260px;
   overflow-y: scroll;
 }
 
@@ -428,9 +430,9 @@ a.nav-link.active img {
 
 
 /* subMenu-List */
-.subMenu-List {
+/* .subMenu-List {
   padding-left: 13px;
-}
+} */
 
 .subMenu-List .accordion {
   margin-bottom: 47px;
@@ -550,19 +552,18 @@ h2.accordion-header .accordion-button:hover {
   background-color: #F3F6F9;
   height: 100%;
   text-align: left;
-  width: calc(100% - 425px);
+  width: calc(100% - 350px);
   min-height: 100vh;
-
   flex: 1 auto;
   min-width: 0;
   flex-direction: column;
-  margin-left: 425px;
+  margin-left: 350px;
   overflow: hidden;
 }
 
 .dashboard-top-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
 }
 
@@ -836,6 +837,16 @@ button.navigation-btn.btn {
   flex: 1;
 }
 
+.profile-menu.nav .nav-link img {
+  filter: grayscale(1.5);
+  opacity: 0.8;
+}
+.profile-menu.nav .nav-link.active img {
+  filter: inherit;
+  opacity: 1;
+}
+ 
+
 @media (max-width: 1366px) {
   .header-right-items a.add.nav-link img {
     width: 22px;
@@ -953,6 +964,12 @@ button.navigation-btn.btn {
 
   .dashboard-view {
     padding: 20px 0 0 0;
+  }
+  .dashboard-top-header{
+    align-items: start;
+  }
+  .dashboard-table .table tbody tr td{
+    white-space: nowrap;
   }
 }
 
