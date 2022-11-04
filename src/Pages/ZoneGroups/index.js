@@ -860,7 +860,7 @@ function ZoneGroup(props) {
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

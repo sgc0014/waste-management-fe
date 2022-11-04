@@ -517,7 +517,7 @@ function Customertypes(props) {
                   </div>
                 </div>
                 <div className="dashboard-table customers-type-list-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

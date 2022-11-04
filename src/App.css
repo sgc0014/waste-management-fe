@@ -564,7 +564,7 @@ h2.accordion-header .accordion-button:hover {
 
 .dashboard-top-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
 }
 
@@ -846,6 +846,7 @@ button.navigation-btn.btn {
   filter: inherit;
   opacity: 1;
 }
+ 
 
 @media (max-width: 1366px) {
   .header-right-items a.add.nav-link img {
@@ -964,6 +965,12 @@ button.navigation-btn.btn {
 
   .dashboard-view {
     padding: 20px 0 0 0;
+  }
+  .dashboard-top-header{
+    align-items: start;
+  }
+  .dashboard-table .table tbody tr td{
+    white-space: nowrap;
   }
 }
 

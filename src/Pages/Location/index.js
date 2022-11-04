@@ -1197,7 +1197,7 @@ function Location(props) {
                   </div>
                 </div>
                 <div className="dashboard-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

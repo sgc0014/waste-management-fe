@@ -17,6 +17,7 @@
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
+    justify-content: space-between;
 }
 
 
@@ -674,7 +675,7 @@ button.btn-fill:hover img {
 
     .btn-null,
     .btn-outline,
-    .btn-fill {
+    .btn-fill, button.btn.btn-filter, .btn.btn-outline, .btn.btn-null, .delete, .invite-user-btn {
         gap: 5px;
         height: auto;
         width: auto;
@@ -716,10 +717,11 @@ button.btn-fill:hover img {
 }
 
 @media (max-width: 767px) {
-
-    .dashboard-table {
-        overflow-x: scroll;
+    .table-top{
+        flex-wrap: wrap;
+        gap: 10px;
     }
+   
 }
 
 @media (max-width: 575px) {

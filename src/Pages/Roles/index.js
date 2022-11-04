@@ -248,7 +248,7 @@ const Roles = (props) => {
             <div className="role_modal_detail mb-3">
               <h6 className="model-title">Role Permissions</h6>
               <div className="user-role-table">
-                <Table>
+                <Table responsive>
                   <tbody>
                     <tr>
                       <td>Administrator Access</td>

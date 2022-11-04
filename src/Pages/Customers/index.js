@@ -873,7 +873,7 @@ function Customers(props) {
                   </div>
                 </div>
                 <div className="dashboard-table customers-list-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>
