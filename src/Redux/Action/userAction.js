@@ -262,7 +262,11 @@ export const login = (data) => (dispatch) => {
 };
 
 export const getLoginResponse = (res) => {
+  console.log("res login", res)
   if (res.status == 200) {
+    localStorage.setItem("first_name", res.data.first_name)
+    localStorage.setItem("last_name", res.data.last_name)
+    localStorage.setItem("email", res.data.email)
     localStorage.setItem("token", res.data.token.access);
     var role = "customer";
     if (res.data.is_admin) {
@@ -273,6 +277,7 @@ export const getLoginResponse = (res) => {
       role = "serviceProvider";
     }
     localStorage.setItem("role", role);
+    localStorage.setItem("userrole", res.data.role);
     localStorage.setItem("permissions", JSON.stringify(res.data.permissions));
     return {
       type: LOGIN,

@@ -144,18 +144,18 @@ function Contracts(props) {
         return false;
       }
 
-      const contractData = {
-        "contract_name": ContractName,
-        "contract_type": ContractType,
-        "start_date": ContractStartDate,
-        "end_date": ContractEndDate,
-        "number_of_zones": NumberOfZones,
-        "number_of_cities": NumberOfCities,
-        "vehicles": NumberOfVehicles,
-        "service_level_agreement": ServiceLever,
-        "services": Services
-      };
-      dispatch(AddContract(contractData));
+      // const contractData = {
+      //   "contract_name": ContractName,
+      //   "contract_type": ContractType,
+      //   "start_date": ContractStartDate,
+      //   "end_date": ContractEndDate,
+      //   "number_of_zones": NumberOfZones,
+      //   "number_of_cities": NumberOfCities,
+      //   "vehicles": NumberOfVehicles,
+      //   "service_level_agreement": ServiceLever,
+      //   "services": Services
+      // };
+      // dispatch(AddContract(contractData));
       setcontractTab('contractMembers');
     }
     else if (type == "contractMembers") {
@@ -201,7 +201,7 @@ function Contracts(props) {
         "currency": Currency,
         "contract": ContractId
       };
-      dispatch(AddContractGeneralSetting(contractData));
+      // dispatch(AddContractGeneralSetting(contractData));
       setcontractTab('contractMapCoverage');
     }
     else if (type == "contractMapCoverage") {
@@ -528,7 +528,7 @@ function Contracts(props) {
                                   <Col lg={12}>
                                     <div className="tab-bottom-btn">
 
-                                      <Button className="btn-null btn" variant="">
+                                      <Button className="btn-null btn invisible" variant="">
                                         Cancel
                                       </Button>
                                       <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract('accountInfo')}>
@@ -614,8 +614,8 @@ function Contracts(props) {
                                   <Col lg={12}>
                                     <div className="tab-bottom-btn">
 
-                                      <Button className="btn-null btn" variant="">
-                                        Cancel
+                                      <Button className="btn-null btn" variant="" onClick={() => setcontractTab("accountInfo")}>
+                                        Back
                                       </Button>
                                       <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMembers")}>
                                         Continue {">"}
@@ -740,8 +740,8 @@ function Contracts(props) {
                                 <Row>
                                   <Col lg={12}>
                                     <div className="tab-bottom-btn">
-                                      <Button className="btn-null btn" variant="">
-                                        Cancel
+                                      <Button className="btn-null btn" variant="" onClick={() => setcontractTab("contractMembers")}>
+                                        Back
                                       </Button>
                                       <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("generalSettings")}>
                                         Continue {">"}
@@ -828,8 +828,8 @@ function Contracts(props) {
                                 <Col lg={12}>
                                   <div className="tab-bottom-btn">
 
-                                    <Button className="btn-null btn" variant="">
-                                      Cancel
+                                    <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}>
+                                      Back
                                     </Button>
                                     <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMapCoverage")}>
                                       Continue {">"}
