@@ -490,7 +490,7 @@ h2.accordion-header .accordion-button:hover {
 }
 
 .subMenu-List .nav a {
-  color: #82828b;
+  color: #7E8299;
   position: relative;
 }
 
@@ -575,7 +575,7 @@ h2.accordion-header .accordion-button:hover {
 
 .dashboard-top-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
 }
 
@@ -858,6 +858,7 @@ button.navigation-btn.btn {
   filter: inherit;
   opacity: 1;
 }
+ 
 
 @media (max-width: 1366px) {
   .header-right-items a.add.nav-link img {
@@ -873,7 +874,7 @@ button.navigation-btn.btn {
   }
 
   .action-dropdown.dropdown button.btn {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .header-right-items .right-icons a {
@@ -925,7 +926,7 @@ button.navigation-btn.btn {
   }
 
   .header-page-location h3 {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .dashboard-view {
@@ -933,7 +934,7 @@ button.navigation-btn.btn {
   }
 
   a.nav-link {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .subMenu-List .accordion-header button.accordion-button {
@@ -953,7 +954,7 @@ button.navigation-btn.btn {
   }
 
   .dashboard-view {
-    width: calc(100% - 365px);
+    width: calc(100% - 350px);
     margin-left: 350px;
   }
 }
@@ -976,6 +977,12 @@ button.navigation-btn.btn {
 
   .dashboard-view {
     padding: 20px 0 0 0;
+  }
+  .dashboard-top-header{
+    align-items: start;
+  }
+  .dashboard-table .table tbody tr td{
+    white-space: nowrap;
   }
 }
 

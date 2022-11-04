@@ -729,7 +729,7 @@ const AddZone = (props) => {
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
                             >
-                              <Form.Label>Add Vehicle Group(s)</Form.Label>
+                              <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
                               <Multiselect
                                 options={VehicleGroupOptions}
                                 displayValue="name"
@@ -748,7 +748,7 @@ const AddZone = (props) => {
                                 className="mb-6 zone-type-created add-location-field"
                                 controlId=""
                               >
-                                <Form.Label>Assign Customer(s)</Form.Label>
+                                <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
                                 <Multiselect
                                   options={CustomersOptions}
                                   displayValue="name"
@@ -959,7 +959,7 @@ const AddZone = (props) => {
                       )}
                       <Modal show={ModelShow} onHide={saveModelHandleClose}>
                         <Modal.Header closeButton>
-                          <Modal.Title>Save Zone?</Modal.Title>
+                          <Modal.Title className="save-zone">Save Zone?</Modal.Title>
                         </Modal.Header>
                         <Modal.Body>Save zone before leaving?</Modal.Body>
                         <Modal.Footer>
@@ -1037,10 +1037,10 @@ const AddZone = (props) => {
                   <h6 className="add-vehicles-label">Add Vehicles to Zone</h6>
                   <Col lg={12}>
                     <Form.Group
-                      className="mb-3 zone-type-created add-location-field"
+                      className="mb-3 zone-type-created add-location-field vehicle-label"
                       controlId=""
                     >
-                      <Form.Label>Add Vehicle(s)</Form.Label>
+                      <Form.Label>Type Vehicle</Form.Label>
                       <Multiselect
                         options={MultipleVehicle}
                         displayValue="name"
@@ -1055,10 +1055,10 @@ const AddZone = (props) => {
                       </div>
                     </Form.Group>
                     <Form.Group
-                      className="mb-3 zone-type-created add-location-field"
+                      className="mb-3 zone-type-created add-location-field vehicle-label"
                       controlId=""
                     >
-                      <Form.Label>Add Vehicle Group(s)</Form.Label>
+                      <Form.Label>Add Vehicle Group(s) to Zone</Form.Label>
                       <Multiselect
                                 options={VehicleGroupOptions}
                                 displayValue="name"
@@ -1074,10 +1074,10 @@ const AddZone = (props) => {
                     </Form.Group>
                     {CheckIsItAccessible("assignCustomer", "zone") && (
                       <Form.Group
-                        className="mb-6 zone-type-created add-location-field"
+                        className="mb-6 zone-type-created add-location-field vehicle-label"
                         controlId=""
                       >
-                        <Form.Label>Assign Customer(s)</Form.Label>
+                        <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
                         <Multiselect
                           options={CustomersOptions}
                           displayValue="name"

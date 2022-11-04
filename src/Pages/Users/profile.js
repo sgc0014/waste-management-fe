@@ -365,7 +365,7 @@ const Profile = (props) => {
                                     </Col>
                                     <Col lg={8}>
                                       <div className="profile_events">
-                                        <Table>
+                                        <Table responsive>
                                           <thead>
                                             <tr>
                                               <th>Location</th>

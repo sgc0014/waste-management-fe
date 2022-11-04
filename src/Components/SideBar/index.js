@@ -268,7 +268,6 @@ const SideBar = () => {
                             <a onClick={() => setshowSidebar(false)}>
                               <div className="back-arrow bottom-back">
                                 <img src={backArrow} alt="" />
-
                               </div>
                             </a> : <a onClick={() => setshowSidebar(true)}>
                               <div className="back-arrow bottom-back">

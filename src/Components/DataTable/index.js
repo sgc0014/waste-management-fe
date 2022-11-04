@@ -26,101 +26,101 @@ const DataTable = () => {
           </div>
           <div className="dashboard-table">
             <p>Zone Table</p>
-            <Table>
-              <thead>
-                <tr>
-                  <th>
-                    {" "}
-                    <Form.Check
-                      className="table-check-box"
-                      aria-label="option 1"
-                    />
-                  </th>
-                  <th>Name</th>
-                  <th>Description(optional)</th>
-                  <th>Added Date</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <Form.Check
-                      className="table-check-box"
-                      aria-label="option 1"
-                    />
-                  </td>
-                  <td>Zone A</td>
-                  <td>
-                    A description of the area can go here and of the trucks that
-                    work there…
-                  </td>
-                  <td>22 July 2021</td>
-                  <td>
-                    <Form.Select aria-label="Default select example">
-                      <option value="1">Action</option>
-                    </Form.Select>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <Form.Check
-                      className="table-check-box"
-                      aria-label="option 1"
-                    />
-                  </td>
-                  <td>Zone A</td>
-                  <td>
-                    A description of the area can go here and of the trucks that
-                    work there…
-                  </td>
-                  <td>22 July 2021</td>
-                  <td>
-                    <Form.Select aria-label="Default select example">
-                      <option value="1">Action</option>
-                    </Form.Select>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <Form.Check
-                      className="table-check-box"
-                      aria-label="option 1"
-                    />
-                  </td>
-                  <td>Zone A</td>
-                  <td>
-                    A description of the area can go here and of the trucks that
-                    work there…
-                  </td>
-                  <td>22 July 2021</td>
-                  <td>
-                    <Form.Select aria-label="Default select example">
-                      <option value="1">Action</option>
-                    </Form.Select>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <Form.Check
-                      className="table-check-box"
-                      aria-label="option 1"
-                    />
-                  </td>
-                  <td>Zone A</td>
-                  <td>
-                    A description of the area can go here and of the trucks that
-                    work there…
-                  </td>
-                  <td>22 July 2021</td>
-                  <td>
-                    <Form.Select aria-label="Default select example">
-                      <option value="1">Action</option>
-                    </Form.Select>
-                  </td>
-                </tr>
-              </tbody>
-            </Table>
+              <Table responsive>
+                <thead>
+                  <tr>
+                    <th>``
+                      {" "}
+                      <Form.Check
+                        className="table-check-box"
+                        aria-label="option 1"
+                      />
+                    </th>
+                    <th>Name</th>
+                    <th>Description(optional)</th>
+                    <th>Added Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <Form.Check
+                        className="table-check-box"
+                        aria-label="option 1"
+                      />
+                    </td>
+                    <td>Zone A</td>
+                    <td>
+                      A description of the area can go here and of the trucks that
+                      work there…
+                    </td>
+                    <td>22 July 2021</td>
+                    <td>
+                      <Form.Select aria-label="Default select example">
+                        <option value="1">Action</option>
+                      </Form.Select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <Form.Check
+                        className="table-check-box"
+                        aria-label="option 1"
+                      />
+                    </td>
+                    <td>Zone A</td>
+                    <td>
+                      A description of the area can go here and of the trucks that
+                      work there…
+                    </td>
+                    <td>22 July 2021</td>
+                    <td>
+                      <Form.Select aria-label="Default select example">
+                        <option value="1">Action</option>
+                      </Form.Select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <Form.Check
+                        className="table-check-box"
+                        aria-label="option 1"
+                      />
+                    </td>
+                    <td>Zone A</td>
+                    <td>
+                      A description of the area can go here and of the trucks that
+                      work there…
+                    </td>
+                    <td>22 July 2021</td>
+                    <td>
+                      <Form.Select aria-label="Default select example">
+                        <option value="1">Action</option>
+                      </Form.Select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <Form.Check
+                        className="table-check-box"
+                        aria-label="option 1"
+                      />
+                    </td>
+                    <td>Zone A</td>
+                    <td>
+                      A description of the area can go here and of the trucks that
+                      work there…
+                    </td>
+                    <td>22 July 2021</td>
+                    <td>
+                      <Form.Select aria-label="Default select example">
+                        <option value="1">Action</option>
+                      </Form.Select>
+                    </td>
+                  </tr>
+                </tbody>
+              </Table>
           </div>
         </div>
       </Col>
