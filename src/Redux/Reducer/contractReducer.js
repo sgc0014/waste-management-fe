@@ -3,7 +3,9 @@ import {
   GET_SUCCESS_ADD_CONTRACT,
   GET_SUCCESS_INVITED_CONTRACT, SHOW_ADD_NEW_CONTRACT,
   GET_SUCCESS_CONTRACT_GENERAL_SETTING,
-  GET_SUCCESS_GET_CONTRACT
+  GET_SUCCESS_GET_CONTRACT,
+  GET_SUCCESS_GET_SERVICE_LEVEL,
+  GET_SUCCESS_GET_SERVICES
 } from "../Action/types.js";
 
 const initialState = {
@@ -11,7 +13,9 @@ const initialState = {
   successAddedContract: {},
   successInvitedContract: {},
   showAddNewContract: false,
-  successContractGeneralSetting: {}
+  successContractGeneralSetting: {},
+  ServiceLevelAgreements: {},
+  AllServices: {}
 };
 
 const contractReducer = (state = initialState, action) => {
@@ -52,7 +56,16 @@ const contractReducer = (state = initialState, action) => {
         ...state,
         successContractGeneralSetting: action.payload,
       };
-
+    case GET_SUCCESS_GET_SERVICE_LEVEL:
+      return {
+        ...state,
+        ServiceLevelAgreements: action.payload,
+      };
+    case GET_SUCCESS_GET_SERVICES:
+      return {
+        ...state,
+        AllServices: action.payload,
+      };
     default:
       return state;
   }

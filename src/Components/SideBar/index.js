@@ -106,7 +106,7 @@ const SideBar = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const { singleUser } = useSelector((state) => state.userReducer);
-  const { allContracts, currentlySelectedContract } = useSelector((state) => state.contractReducer);
+  const { allContracts } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);

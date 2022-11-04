@@ -5,7 +5,9 @@ import {
   GET_SUCCESS_INVITED_CONTRACT,
   SHOW_ADD_NEW_CONTRACT,
   GET_SUCCESS_CONTRACT_GENERAL_SETTING,
-  GET_SUCCESS_GET_CONTRACT
+  GET_SUCCESS_GET_CONTRACT,
+  GET_SUCCESS_GET_SERVICE_LEVEL,
+  GET_SUCCESS_GET_SERVICES
 } from "./types.js";
 
 // Get zone types
@@ -36,6 +38,26 @@ export const GetContract = (id) => (dispatch) =>
 
 export const getContractResponse = (ContractAddedResponse) => {
   return { type: GET_SUCCESS_GET_CONTRACT, payload: ContractAddedResponse.data };
+};
+
+// Get contract
+export const GetServiceLevel = () => (dispatch) =>
+  axios
+    .get(`/contract/allServiceLevelAgreement/`)
+    .then((response) => dispatch(getServiceLeveResponse(response)));
+
+export const getServiceLeveResponse = (ContractAddedResponse) => {
+  return { type: GET_SUCCESS_GET_SERVICE_LEVEL, payload: ContractAddedResponse.data };
+};
+
+// Get contract
+export const GetServices = () => (dispatch) =>
+  axios
+    .get(`/contract/allServices/`)
+    .then((response) => dispatch(getServicesResponse(response)));
+
+export const getServicesResponse = (ContractAddedResponse) => {
+  return { type: GET_SUCCESS_GET_SERVICES, payload: ContractAddedResponse.data };
 };
 
 // Invite user member
