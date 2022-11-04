@@ -22,6 +22,8 @@ import Roles from "../Pages/Roles";
 import UserDetails from "../Pages/Users/userdetails";
 import GeneralSettings from "../Pages/Users/generalSettings";
 import Profile from "../Pages/Users/profile";
+import Setup from "../Pages/AdminDashboard/setup";
+import General from "../Pages/AdminDashboard/general";
 import Dashboard from "../Pages/Dashboard";
 import { Routes } from "react-router-dom";
 import LayoutContainer from "../Containers/LayoutContainer";
@@ -53,9 +55,11 @@ export default function RoutesWrapper() {
             <Route path="/objects" element={<Objects />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/drivers" element={<Drivers />} />
-            <Route path="/userdetails/:id" element={<UserDetails />} component={UserDetails} />
-            <Route path="/myprofile" element={<Profile />} component={Profile} />
-            <Route path="/generalSettings" element={<GeneralSettings />} component={GeneralSettings} />
+            <Route path="/userdetails/:id" element={<UserDetails />} />
+            <Route path="/myprofile" element={<Profile />} /> 
+            <Route path="/generalSettings" element={<GeneralSettings />} />
+            <Route path="/admin/setup" element={<Setup />} />
+            <Route path="/admin/general" element={<General />} />
           </Route>
         </Route>
         <Route element={<PublicRoute />}>

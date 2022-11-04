@@ -18,6 +18,14 @@ tr {
     margin-bottom: 20px;
 }
 
+.sidebar-view.myContracts .txt-left {
+    text-align: left;
+}    
+
+.sidebar-view.myContracts .txt-left {
+    text-align: left;
+}    
+
 .sidebar-view-page-title h6 {
     color: #0f1225;
     font-size: 22px;
@@ -198,6 +206,10 @@ span.error-msg {
 
 .sidebar-view-sub-menu .btn-fill {
     margin: 0 auto;
+}
+
+.sidebar-view-sub-menu .btn-left {
+    margin: 0;
 }
 
 .welcome-user-alert {

@@ -210,7 +210,6 @@ const Header = () => {
               <Dropdown.Toggle variant="" id="dropdown-basic">
                 <img src={addIcon} atl="" />
               </Dropdown.Toggle>
-
               <Dropdown.Menu>
                 <Dropdown.Item onClick={handleLogout}>
                   <span>LOGOUT</span>
