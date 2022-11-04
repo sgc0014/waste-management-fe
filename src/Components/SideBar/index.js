@@ -125,7 +125,6 @@ const SideBar = () => {
   useEffect(() => {
     let base64Url = localStorage.getItem("token")?.split('.')[1]; // token you get
     let base64 = base64Url?.replace('-', '+')?.replace('_', '/');
-    console.log("check base64 ==> ", base64);
     if (base64) {
       let decodedData = JSON.parse(Buffer.from(base64, 'base64')?.toString('binary'));
       const User_Id = decodedData?.user_id;
@@ -146,7 +145,7 @@ const SideBar = () => {
     <>
       <Container fluid className="p-0">
         <div className="dashboard">
-          <div className="dashboard-data">
+          <div className={showSidebar ? "dashboard-data" : "dashboard-data dashboard-data-close"}>
             <div>
               <Button
                 variant="primary"
@@ -208,30 +207,30 @@ const SideBar = () => {
                     {path === "/contracts" && showSidebar ?
                       <div className="sidebar-view myContracts">
                         {allContracts?.results?.length == 0 && (
-                        <div className="sidebar-view-page-title">
-                          <h6>My <br /> Contracts</h6>
-                        </div>)}
+                          <div className="sidebar-view-page-title">
+                            <h6>My <br /> Contracts</h6>
+                          </div>)}
                         <div className="sidebar-view-sub-menu">
-                        {allContracts?.results?.length == 0 && (<>
-                          <p>There are no contracts added yet.</p>
-                          <p>Kickstart your CRM by adding a your first customer</p>
-                        </>)}  
+                          {allContracts?.results?.length == 0 && (<>
+                            <p>There are no contracts added yet.</p>
+                            <p>Kickstart your CRM by adding a your first customer</p>
+                          </>)}
                           <Button className="btn btn-fill btn btn-left" variant="" onClick={() => dispatch(AddNewContract(true))}>
                             <span>+</span> <span>Add New Contract</span>
                           </Button>
                           {allContracts?.results?.length > 0 &&
                             <>
-                            <div class="sidebar-view-page-title mt-4 txt-left">
-                              <h6>My  Contracts</h6>
-                            </div>
-                            <div className="table-top-left mt-4 justify-content-start">
-                              <Form.Group className="search-box" controlId="formBasicEmail">
-                                <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => (e.target.value)} />
-                              </Form.Group>
-                              <Button variant="" className="btn btn-filter" onClick={() => (true)}>
-                                <HiFilter />
-                              </Button>
-                            </div>
+                              <div class="sidebar-view-page-title mt-4 txt-left">
+                                <h6>My  Contracts</h6>
+                              </div>
+                              <div className="table-top-left mt-4 justify-content-start">
+                                <Form.Group className="search-box" controlId="formBasicEmail">
+                                  <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => (e.target.value)} />
+                                </Form.Group>
+                                <Button variant="" className="btn btn-filter" onClick={() => (true)}>
+                                  <HiFilter />
+                                </Button>
+                              </div>
                               {allContracts?.results?.map((data) => {
                                 return (<div className="contract-main d-flex align-items-center mt-4">
                                   <Form.Check
@@ -255,17 +254,23 @@ const SideBar = () => {
                               <img src={userImage} alt="" />
                             </a>
                           </div>
-                          {localStorage.getItem("role") == 'admin' ? <div className="user-account">
+                          {localStorage.getItem("role") == 'admin' && showSidebar ? <div className="user-account">
                             <img src={userIcon} alt="" />
                             <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
                           </div> : ''}
-                          {/* <a onClick={() => setshowSidebar(false)}> */}
-                          <a>
-                            <div className="back-arrow bottom-back">
-                              <img src={backArrow} alt="" />
-                            </div>
-                          </a>
+                          {showSidebar ?
+                            <a onClick={() => setshowSidebar(false)}>
+                              <div className="back-arrow bottom-back">
+                                <img src={backArrow} alt="" />
+
+                              </div>
+                            </a> : <a onClick={() => setshowSidebar(true)}>
+                              <div className="back-arrow bottom-back">
+                                <img className="open-arrow" src={backArrow} alt="" />
+
+                              </div>
+                            </a>}
                         </div>
                           {showUserDetail &&
                             <div className="user-detail">
@@ -312,7 +317,7 @@ const SideBar = () => {
                         path !== "/admin/setup" && path !== "/admin/general" &&
                         path.indexOf("userdetail") === -1 ? (
                         <div>
-                          {path !== "/contracts" && showSidebar && 
+                          {path !== "/contracts" && showSidebar &&
                             <>
                               <div className="sidebar-view">
                                 <div className="sidebar-view-page-title">
@@ -756,7 +761,7 @@ const SideBar = () => {
                       </>
                     }
                     {
-                      (path === "/admin/setup" || path === "/admin/general") &&
+                      ((path === "/admin/setup" || path === "/admin/general") && showSidebar) &&
                       <>
                         <div className="sidebar-view">
                           <div className="sidebar-view-page-title">
@@ -782,7 +787,7 @@ const SideBar = () => {
                                         path === "/admin/general" ? "active" : ""
                                       }
                                     >
-                                      <img src={tune}/>
+                                      <img src={tune} />
                                       General
                                     </Nav.Link>
                                   </Nav>
