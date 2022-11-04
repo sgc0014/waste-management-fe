@@ -392,7 +392,7 @@ function Contracts(props) {
                                         <option value="">Select Type</option>
                                         {localStorage.getItem("role") != 'serviceProvider' &&
                                           <option value="service_provider">Service Provider</option>}
-                                        <option value="customer">Direct options</option>
+                                        <option value="customer">Customer</option>
                                       </Form.Select>
                                     </Form.Group>
                                   </Col>

@@ -24,7 +24,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { getLocationTypesList, getLocationDetail, getLocationGroupsList, saveLocationToGroup, setInitialVal, deleteLocationByModelId, deleteSelectedLocations, saveLocation } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
-
 // const baseURL = "http://127.0.0.1:8000/api/location";
 const locationUrl = `https://api.genio.co.il/api/location/addLocation/`;
 let id = 10;
@@ -104,9 +103,7 @@ function Location(props) {
   const [CreatedByFilter, setCreatedByFilter] = useState([]);
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false)
-
   const [showFilterModal1, setShowFilterModal1] = useState(false);
-
   const [SearchFilter, setSearchFilter] = useState("")
   let customerIDs = []
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
