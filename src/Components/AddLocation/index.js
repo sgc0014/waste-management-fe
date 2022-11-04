@@ -3,6 +3,7 @@ import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import locationicon from "../../assets/images/locationicon.svg";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import addLocation from "../../assets/images/add_location.svg";
 import { toast } from "react-toastify";
 import axios from "axios";
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -396,6 +397,19 @@ const AddLocation = (props) => {
                     onRemove={(data) => setCustomerGroups(data)}
                   />
                 </Col> */}
+                {CheckIsItAccessible("assignCustomer", "location") && (
+                  <Col lg={12} className="my-3">
+                    <Form.Label>Assign Customer(s)</Form.Label>
+                    <Multiselect
+                      options={CustomersOptions}
+                      displayValue="name"
+                      selectedValues={CustomerGroups}
+                      onSelect={(data) => setCustomerGroups(data)}
+                      onRemove={(data) => setCustomerGroups(data)}
+                    />
+                    <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                  </Col>
+                )}
               </Row>
             </Form>
           </Modal.Body>
@@ -425,13 +439,13 @@ const AddLocation = (props) => {
                 className="btn-fill"
                 variant=""
                 onClick={() => createLocation("save")}
-                //   (() => { // {() =>
-                //     clearValue();
-                //   })()(() => {
-                //     createLocation("save");
-                //   })()
-                // }
-                // {() => createLocation("save")}
+              //   (() => { // {() =>
+              //     clearValue();
+              //   })()(() => {
+              //     createLocation("save");
+              //   })()
+              // }
+              // {() => createLocation("save")}
               >
                 Save Place
               </Button>

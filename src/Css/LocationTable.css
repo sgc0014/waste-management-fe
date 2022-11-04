@@ -453,6 +453,10 @@ a.dropdown-item {
     z-index: 2;
 }
 
+img.open-arrow {
+    transform: rotate(180deg);
+}
+
 .account-box {
     display: flex;
     align-items: center;
@@ -694,7 +698,7 @@ button.btn-fill:hover img {
 
     .action-dropdown.dropdown button.btn,
     .dashboard-table.vehicles-list-table .table thead tr th {
-       font-size: 11px;
+        font-size: 11px;
     }
 
 }
@@ -712,6 +716,10 @@ button.btn-fill:hover img {
         right: 7%;
         width: 9px;
         height: 7px;
+    }
+
+    .back-arrow {
+        display: none;
     }
 }
 

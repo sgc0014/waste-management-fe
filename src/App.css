@@ -18,13 +18,15 @@
 .sidebar-view.myContracts h6 {
   font-weight: 700;
 }
+
 .top-arrow {
   /* background-color: #fff !important; */
   right: -25px !important;
   top: 50px !important;
   /* z-index: 2; */
 }
-.bottom-back{
+
+.bottom-back {
   right: -65px !important;
 }
 
@@ -561,6 +563,12 @@ h2.accordion-header .accordion-button:hover {
   overflow: hidden;
 }
 
+.dashboard-data-close .dashboard-view {
+  width: calc(100% - 100px);
+  margin-left: 100px;
+
+}
+
 .dashboard-top-header {
   display: flex;
   align-items: center;
@@ -841,6 +849,7 @@ button.navigation-btn.btn {
   filter: grayscale(1.5);
   opacity: 0.8;
 }
+
 .profile-menu.nav .nav-link.active img {
   filter: inherit;
   opacity: 1;
