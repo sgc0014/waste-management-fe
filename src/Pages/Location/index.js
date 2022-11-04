@@ -24,7 +24,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { getLocationTypesList, getLocationDetail, getLocationGroupsList, saveLocationToGroup, setInitialVal, deleteLocationByModelId, deleteSelectedLocations, saveLocation } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
-
 // const baseURL = "http://127.0.0.1:8000/api/location";
 const locationUrl = `https://api.genio.co.il/api/location/addLocation/`;
 let id = 10;
@@ -101,11 +100,10 @@ function Location(props) {
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
   const [EditCustomerGroups, setEditCustomerGroups] = useState([]);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("")
-  const [CreatedByFilter, setCreatedByFilter] = useState([])
+  const [CreatedByFilter, setCreatedByFilter] = useState([]);
+  const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false)
-
   const [showFilterModal1, setShowFilterModal1] = useState(false);
-
   const [SearchFilter, setSearchFilter] = useState("")
   let customerIDs = []
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
@@ -114,7 +112,11 @@ function Location(props) {
     CreatedByFilter?.map((data) => customerIDs.push(data.id))
   }, [CreatedByFilter, customerIDs])
 
-  const applyFilter = (event, filter = { location_type: LocationTypeFilter, created_by: customerIDs }) => {
+  const applyFilter = (event) => {
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    var filter = { location_type: LocationTypeFilter, created_by: CreatedByFilter, customer: tempCustomers.join(tempCustomers) }
     setFilterModal(true)
     dispatch(getLocationDetail(filter))
     setFilterModal(false)
@@ -1103,9 +1105,9 @@ function Location(props) {
                                 <Multiselect
                                   options={allCustomer?.results}
                                   displayValue="name"
-                                  selectedValues={CreatedByFilter}
-                                  onSelect={(data) => setCreatedByFilter(data)}
-                                  onRemove={(data) => setCreatedByFilter(data)}
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
                                 />
                                 <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                               </Col>

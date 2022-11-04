@@ -351,6 +351,10 @@ a.nav-link.active img {
   background-color: #f1f8fb;
 }
 
+.navbar-nav a.active {
+  background-color: #f1f8fb;
+}
+
 .navbar-nav a:hover svg {
   fill: #713ce6;
 }

@@ -4,7 +4,8 @@ import {
   GET_SUCCESS_ADD_CONTRACT,
   GET_SUCCESS_INVITED_CONTRACT,
   SHOW_ADD_NEW_CONTRACT,
-  GET_SUCCESS_CONTRACT_GENERAL_SETTING
+  GET_SUCCESS_CONTRACT_GENERAL_SETTING,
+  GET_SUCCESS_GET_CONTRACT
 } from "./types.js";
 
 // Get zone types
@@ -24,17 +25,27 @@ export const AddContract = (data) => (dispatch) =>
     .then((response) => dispatch(getContractAddedResponse(response)));
 
 export const getContractAddedResponse = (ContractAddedResponse) => {
-  return { type: GET_SUCCESS_ADD_CONTRACT, payload: {status: ContractAddedResponse.status, data: ContractAddedResponse.data} };
+  return { type: GET_SUCCESS_ADD_CONTRACT, payload: { status: ContractAddedResponse.status, data: ContractAddedResponse.data } };
+};
+
+// Get contract
+export const GetContract = (id) => (dispatch) =>
+  axios
+    .get(`/contract/accessSingleContract/${id}`)
+    .then((response) => dispatch(getContractResponse(response)));
+
+export const getContractResponse = (ContractAddedResponse) => {
+  return { type: GET_SUCCESS_GET_CONTRACT, payload: ContractAddedResponse.data };
 };
 
 // Invite user member
 export const InviteContractMember = (data, index) => (dispatch) =>
   axios
-    .post(index==0 ? "/contract/inviteContractCustomerAdmin/" : "/contract/inviteContractUsers/", data)
+    .post(index == 0 ? "/contract/inviteContractCustomerAdmin/" : "/contract/inviteContractUsers/", data)
     .then((response) => dispatch(getContractInvitedResponse(response.status)));
 
 export const getContractInvitedResponse = (ContractInvitedResponse) => {
-  return { type: GET_SUCCESS_INVITED_CONTRACT, payload: ContractInvitedResponse};
+  return { type: GET_SUCCESS_INVITED_CONTRACT, payload: ContractInvitedResponse };
 };
 
 // Invite user member
@@ -44,17 +55,17 @@ export const AddContractGeneralSetting = (data) => (dispatch) =>
     .then((response) => dispatch(getAddedContractGeneralSettingResponse(response.status)));
 
 export const getAddedContractGeneralSettingResponse = (ContractInvitedResponse) => {
-  return { type: GET_SUCCESS_CONTRACT_GENERAL_SETTING, payload: ContractInvitedResponse};
+  return { type: GET_SUCCESS_CONTRACT_GENERAL_SETTING, payload: ContractInvitedResponse };
 };
 
 export const AddNewContract = (show) => (dispatch) =>
-  dispatch({ type: SHOW_ADD_NEW_CONTRACT, payload: show});
+  dispatch({ type: SHOW_ADD_NEW_CONTRACT, payload: show });
 
 //Initial Values
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_SUCCESS_ADD_CONTRACT, payload: {} }),
-    dispatch({ type: GET_SUCCESS_INVITED_CONTRACT, payload: {}}),
-    dispatch({ type: GET_SUCCESS_CONTRACT_GENERAL_SETTING, payload: {}}),
+    dispatch({ type: GET_SUCCESS_INVITED_CONTRACT, payload: {} }),
+    dispatch({ type: GET_SUCCESS_CONTRACT_GENERAL_SETTING, payload: {} }),
   ]);
 };

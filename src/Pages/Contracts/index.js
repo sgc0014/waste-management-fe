@@ -361,7 +361,7 @@ function Contracts(props) {
                                     <Form.Select aria-label="Default select example" value={ContractType} onChange={(e) => setContractType(e.target.value)}>
                                       <option value="">Select Type</option>
                                       <option value="service_provider">Service Provider</option>
-                                      <option value="customer">Direct options</option>
+                                      <option value="customer">Customer</option>
                                     </Form.Select>
                                   </Form.Group>
                                 </Col>
