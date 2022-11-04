@@ -22,9 +22,13 @@ import {
 import logoImage from "../../../src/assets/images/logo.png";
 import SidebarlogoImage from "../../../src/assets/images/Sidebarlogo.png";
 import listicon1 from "../../../src/assets/images/fin006.svg";
+import listicon1_inactive from "../../../src/assets/images/listicon1_inactive.svg";
 import listicon2 from "../../../src/assets/images/gen025.svg";
+import listicon2_inactive from "../../../src/assets/images/listicon2_inactive.svg";
 import listicon3 from "../../../src/assets/images/gen032.svg";
+import listicon3_inactive from "../../../src/assets/images/listicon3_inactive.svg";
 import listicon4 from "../../../src/assets/images/user-shield.svg";
+import listicon4_inactive from "../../../src/assets/images/listicon4_inactive.svg";
 import listicon5 from "../../../src/assets/images/location.svg";
 import listicon6 from "../../../src/assets/images/groups.svg";
 import listicon7 from "../../../src/assets/images/car.svg";
@@ -93,7 +97,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout, getSingleUser } from "../../Redux/Action/userAction.js";
 import {
   getAllContracts,
-  AddNewContract
+  AddNewContract,
+  GetContract
 } from "../../Redux/Action/contractAction.js";
 
 const SideBar = () => {
@@ -101,7 +106,7 @@ const SideBar = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const { singleUser } = useSelector((state) => state.userReducer);
-  const { allContracts } = useSelector((state) => state.contractReducer);
+  const { allContracts, currentlySelectedContract } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);
@@ -173,28 +178,28 @@ const SideBar = () => {
                         </Navbar.Brand>
                         <Nav className="">
                           {CheckIsItAccessible("menu", "contract") ? (
-                            <Nav.Link href="/contracts">
-                              <img src={listicon2} alt="" />
+                            <Nav.Link onClick={() => navigate("/contracts")} className={location.pathname.includes("contracts") ? "active" : ""}>
+                              <img src={location.pathname.includes("contracts") ? listicon2 : listicon2_inactive} alt="" />
                               {/* <MdOutlineWork /> */}
                             </Nav.Link>
                           ) : (
                             ""
                           )}
-                          <Nav.Link href="#features">
-                            <img src={listicon1} alt="" />
+                          <Nav.Link onClick={() => navigate("/features")} className={location.pathname.includes("features") ? "active" : ""}>
+                            <img src={location.pathname.includes("features") ? listicon1 : listicon1_inactive} alt="" />
                             {/* <MdDashboard />{" "} */}
                           </Nav.Link>
                           {CheckIsItAccessible("menu", "role") ? (
-                            <Nav.Link href="/roles">
-                              <img src={listicon3} alt="" />
+                            <Nav.Link onClick={() => navigate("/roles")} className={location.pathname.includes("roles") ? "active" : ""}>
+                              <img src={location.pathname.includes("roles") ? listicon3 : listicon3_inactive} alt="" />
                               {/* <RiBarChartLine />{" "} */}
                             </Nav.Link>
                           ) : (
                             ""
                           )}
                           {CheckIsItAccessible("menu", "user") ? (
-                            <Nav.Link href="/users">
-                              <img src={listicon4} alt="" />
+                            <Nav.Link onClick={() => navigate("/users")} className={location.pathname.includes("users") ? "active" : ""}>
+                              <img src={location.pathname.includes("users") ? listicon4 : listicon4_inactive} alt="" />
                               {/* <RiBarChartLine />{" "} */}
                             </Nav.Link>
                           ) : (
@@ -232,12 +237,12 @@ const SideBar = () => {
                                 </Button>
                               </div>
                               {allContracts?.results?.map((data) => {
-                                return (<div className="contract-main d-flex align-items-center mt-4">
+                                return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => dispatch(GetContract(data.id))}>
                                   <Form.Check
                                     className="table-check-box contract-check-box"
                                     aria-label="option 1"
                                   />
-                                  <div className="contract-detail">
+                                  <div className="contract-detail ">
                                     <h5>{data.contract_name}</h5>
                                     <p>By {data?.created_by?.username}</p>
                                   </div>
