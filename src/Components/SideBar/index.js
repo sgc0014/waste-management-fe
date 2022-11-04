@@ -250,7 +250,7 @@ const SideBar = () => {
                             <img src={chevronRight} alt="" />
                           </div> : ''}
                           <a>
-                            <div className="back-arrow bottom-back">
+                            <div className="back-arrow bottom-back" >
                               <img src={backArrow} alt="" />
                             </div>
                           </a>

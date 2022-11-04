@@ -172,9 +172,7 @@ function LocationTypeGroup(props) {
     dispatch(getLocationDetail());
     dispatch(getAllCustomers());
   };
-
   
-
   useEffect(() => {
     if (singleLocationGroup) {
       let temp = [];
@@ -659,50 +657,54 @@ function LocationTypeGroup(props) {
                             <h3>Filter Options</h3>
                           </div>
                           <div className="filter-body">
-                          <Row>
-                            <Col lg={12}>
-                              <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  {getAllLocationTypes?.results?.map(
-                                    (data, index) => {
-                                      return (
-                                        <>
-                                          <option value={data.id}>
-                                            {data.name}
-                                          </option>
-                                          <br />
-                                        </>
-                                      );
-                                    }
-                                  )}
-                                </Form.Select>
-                              </Form.Group>
-                            </Col>
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Group className="location-label" controlId="">
+                                  <Form.Label>Location</Form.Label>
+                                  <Form.Select aria-label="Default select example">
+                                    <option>Select Location</option>
+                                    {getAllLocationTypes?.results?.map(
+                                      (data, index) => {
+                                        return (
+                                          <>
+                                            <option value={data.id}>
+                                              {data.name}
+                                            </option>
+                                            <br />
+                                          </>
+                                        );
+                                      }
+                                    )}
+                                  </Form.Select>
+                                </Form.Group>
+                              </Col>
 
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
-                              <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
-                              </Form.Select>
-                            </Col>
-                          </Row>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select>
+                                  <option>Select</option>
+                                  <option>1</option>
+                                </Form.Select>
+                              </Col>
+                            </Row>
                           </div>
                           <div className="filter-footer modal-footer">
                             <div className="model-footer-left"></div>
                             <div className="model-footer-right">
-                              <button
-                                type="button"
-                                class="btn-null btn"
-                                onClick={() => setShowFilterModal1(false)}
+                              <Button
+                                className="btn-null"
+                                variant=""
+                                onClick={handleFilterModalClose}
                               >
-                                Cancel
-                              </button>
-                              <button type="button" class="btn-fill btn">
-                                Save Place
-                              </button>
+                                Reset
+                              </Button>
+                              <Button
+                                className="btn-fill"
+                                variant=""
+                                onClick={handleClose}
+                              >
+                                Apply
+                              </Button>
                             </div>
                           </div>
                         </div>

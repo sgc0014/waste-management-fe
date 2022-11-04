@@ -5,6 +5,9 @@
   /* margin-top: 30px; */
   border-radius: 20px;
 }
+.vehicle-label .form-label{
+  font-weight: 500;
+}
 
 .zone-top {
   padding: 25px 25px 39px 25px;
@@ -78,7 +81,7 @@ ul.zone-list-data li:hover .right-items {
 .left-items p {
   margin: 0;
   font-size: 14px;
-  color: #3f4254;
+  color: #3F4254;
   word-break: break-all;
 }
 

@@ -428,7 +428,7 @@ const Users = (props) => {
                       className="btn btn-fill"
                       onClick={() => addUserHandleShow('add')}
                     >
-                      <img src={addIconColor} alt="" /> Add User
+                      <img src={addIconColor} alt="" /> Create User
                     </Button>
                   ) : (
                     ""
