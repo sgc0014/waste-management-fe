@@ -118,6 +118,12 @@ function ZoneGroup(props) {
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
 
+  // const { allCustomer } = useSelector((state) => state.userReducer);
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => { dispatch(getAllCustomers()); addZonesetShow(true); }
   const handleFilterModalClose = () => setshowFilterModal(false);
@@ -699,13 +705,76 @@ function ZoneGroup(props) {
                         placeholder="Search Location Types"
                       />
                     </Form.Group>
-                    <Button
+                    {/* <Button
                       variant=""
                       className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
                     >
                       <HiFilter /> Filter
-                    </Button>
+                    </Button> */}
+                     <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setShowFilterModal1(!false)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {showFilterModal1 === true ? (
+                        <div className="filter-model" show={showFilterModal1}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Group className=" " controlId="">
+                                  <Form.Label>Location Type</Form.Label>
+                                  <Form.Select aria-label="Default select example">
+                                    <option>Select Type</option>
+                                    {alllocationTypeGroupUrl?.results?.map(
+                                      (data, index) => {
+                                        return (
+                                          <>
+                                            <option value={data.id}>
+                                              {data.name}
+                                            </option>
+                                            <br />
+                                          </>
+                                        );
+                                      }
+                                    )}
+                                  </Form.Select>
+                                </Form.Group>
+                              </Col>
+
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select>
+                                  <option>Select</option>
+                                  <option>1</option>
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setShowFilterModal1(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn">
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
 
                     <Modal
                       show={showFilterModal}

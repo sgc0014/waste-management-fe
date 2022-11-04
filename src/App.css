@@ -14,8 +14,18 @@
   /* IE 10+ */
 }
 
+
 .sidebar-view.myContracts h6 {
   font-weight: 700;
+}
+.top-arrow {
+  /* background-color: #fff !important; */
+  right: -25px !important;
+  top: 50px !important;
+  /* z-index: 2; */
+}
+.bottom-back{
+  right: -65px !important;
 }
 
 .sidebar-view.myContracts .sidebar-view-sub-menu p {
@@ -352,8 +362,8 @@ a.nav-link.active img {
 /* sidebar-view */
 .sidebar-view {
   text-align: left;
-  padding: 25px 20px;
-  box-shadow: 5px 0px 20px 0px #0000000d;
+  padding: 25px 15px;
+  /* box-shadow: 5px 0px 20px 0px #0000000d; */
   position: relative;
   height: 100%;
   width: 325px;
@@ -919,7 +929,7 @@ button.navigation-btn.btn {
   }
 
   .sidebar-view {
-    width: 265px;
+    width: 250px;
   }
 
   input::placeholder {
@@ -932,7 +942,7 @@ button.navigation-btn.btn {
 
   .dashboard-view {
     width: calc(100% - 365px);
-    margin-left: 365px;
+    margin-left: 350px;
   }
 }
 

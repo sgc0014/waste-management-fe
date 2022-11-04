@@ -163,7 +163,7 @@ const GeneralSettings = (props) => {
                       </Col>
                     </Col>
 
-                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail">
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           Country
@@ -177,7 +177,7 @@ const GeneralSettings = (props) => {
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail">
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           State/Provence
@@ -191,7 +191,7 @@ const GeneralSettings = (props) => {
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail">
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           City
@@ -218,7 +218,7 @@ const GeneralSettings = (props) => {
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-4" controlId="formHorizontalEmail">
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           Time Zone

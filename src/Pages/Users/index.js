@@ -69,6 +69,7 @@ const Users = (props) => {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedUsers, setSelectedUsers] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [RoleVal, setRoleVal] = useState("");
 
   const editUserHandleClose = () => editUserSetShow(false);
   const editUserHandleShow = () => editUserSetShow(true);
@@ -90,6 +91,8 @@ const Users = (props) => {
 
   useEffect(() => {
     dispatch(getAllCustomerUsers());
+    var roleVal = localStorage.getItem("role").trim();
+    setRoleVal(roleVal);
   }, []);
 
   /* start checkbox */
@@ -632,42 +635,43 @@ const Users = (props) => {
                       />
                     </Form.Group>
                   </Col> : ''}
-                <Col lg={12}>
-                  <Form.Group className="" controlId="">
-                    <Form.Label>
-                      Role <span className="require-star">*</span>
-                    </Form.Label>
-                  </Form.Group>
-                </Col>
-                <Col lg={12}>
-                  <div className="new-user-role-list-box">
-                    {allRoles?.results?.map((data) => {
-                      return (
-                        <div className="new-user-role-list">
-                          <div className="new-user-role-check">
-                            <Form.Check
-                              inline
-                              type="checkbox"
-                              id="accountAdmin"
-                              checked={Role == data.id}
-                              onChange={() => setRole(data.id)}
-                            />
-                          </div>
-                          <div className="new-user-role-title">
-                            <Form.Group>
-                              <Form.Label htmlFor="accountAdmin">
-                                {data.name}
-                              </Form.Label>
-                              <p>
-                                Best for business owners and company
-                                administrators
-                              </p>
-                            </Form.Group>
-                          </div>
-                        </div>);
-                    })}
-                  </div>
-                </Col>
+                {(RoleVal == 'admin' || RoleVal == 'customerAdmin' || RoleVal == 'serviceProvider') &&
+                  <><Col lg={12}>
+                    <Form.Group className="" controlId="">
+                      <Form.Label>
+                        Role <span className="require-star">*</span>
+                      </Form.Label>
+                    </Form.Group>
+                  </Col>
+                    <Col lg={12}>
+                      <div className="new-user-role-list-box">
+                        {allRoles?.results?.map((data) => {
+                          return (
+                            <div className="new-user-role-list">
+                              <div className="new-user-role-check">
+                                <Form.Check
+                                  inline
+                                  type="checkbox"
+                                  id="accountAdmin"
+                                  checked={Role == data.id}
+                                  onChange={() => setRole(data.id)}
+                                />
+                              </div>
+                              <div className="new-user-role-title">
+                                <Form.Group>
+                                  <Form.Label htmlFor="accountAdmin">
+                                    {data.name}
+                                  </Form.Label>
+                                  <p>
+                                    Best for business owners and company
+                                    administrators
+                                  </p>
+                                </Form.Group>
+                              </div>
+                            </div>);
+                        })}
+                      </div>
+                    </Col></>}
                 <Col lg={12}>
                   <Form.Group
                     className="security-options-heading"

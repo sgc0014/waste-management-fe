@@ -100,21 +100,18 @@
     position: relative;
 }
 
-.profile-img::before {
-    content: '';
+.profile_edit_img img {
+    width: 22px;
+    height: 22px;
     position: absolute;
-    width: 35px;
-    height: 35px;
-    background-image: url(../assets/images/editprofile.svg);
-    z-index: 99;
-    background-repeat: no-repeat;
-    background-color: #A1A5B7;
-    border-radius: 40px;
-    background-position: center;
-    right: 0px;
+    right: 3px;
     cursor: pointer;
+    top: 2px;
 }
 
+.profile_edit_img .form-check-input {
+    display: none;
+}
 
 .new-user-role-check .form-check-inline input {
     border-radius: 100px;
@@ -186,13 +183,13 @@
     position: relative;
 }
 
-.profile_img img:last-child {
+/* .profile_img img:last-child {
     max-width: 109px;
     width: 100%;
     position: absolute;
     top: 0;
     left: 0;
-}
+} */
 
 .profile_page_wrp {
     padding-bottom: 40px;
@@ -463,6 +460,7 @@ button.delete_profile_button.btn:hover {
     border-radius: 6.175px;
     width: 342px;
     position: absolute;
+    z-index: 9;
 }
 
 .filter-header {

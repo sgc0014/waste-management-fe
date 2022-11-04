@@ -33,6 +33,7 @@ import {
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
+
 // const baseURL = "http://127.0.0.1:8000/api/location";
 const locationUrl = `https://api.genio.co.il/api/location/addLocation/`;
 let id = 10;
@@ -111,7 +112,11 @@ function Location(props) {
   const [LocationTypeFilter, setLocationTypeFilter] = useState("")
   const [CreatedByFilter, setCreatedByFilter] = useState("")
   const [FilterModal, setFilterModal] = useState(false)
+
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+
   const [SearchFilter, setSearchFilter] = useState("")
+
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
   const applyFilter = (event, filter = { location_type: LocationTypeFilter, created_by: CreatedByFilter }) => {
     setFilterModal(true)
@@ -790,7 +795,7 @@ function Location(props) {
                             onSelect={(data) => setCustomerGroups(data)}
                             onRemove={(data) => setCustomerGroups(data)}
                           />
-                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Col>
                       )}
                     </Row>
@@ -1015,14 +1020,14 @@ function Location(props) {
                                 selectedValues={EditCustomerGroups}
                                 onSelect={(data) => setEditCustomerGroups(data)}
                                 onRemove={(data) => setEditCustomerGroups(data)}
-                              />              
-                                        
+                              />
+
                             )}
-                               <div className="position-relative">
+                            <div className="position-relative">
                               <a href="#" className="add-location-icon">
                                 <img src={addLocation} className alt="" />
                               </a>
-                            </div>   
+                            </div>
                           </Form.Group>
                         </Col>
                       )}
@@ -1066,13 +1071,62 @@ function Location(props) {
             <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
-                  <div className="table-top-left">
+                  <div className="table-top-left" id>
                     <Form.Group className="search-box" controlId="formBasicEmail">
                       <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(true)}>
+                    {/* <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(true)}>
                       <HiFilter /> Filter
-                    </Button>
+                    </Button> */}
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setShowFilterModal1(!false)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {showFilterModal1 === true ? (
+                        <div className="filter-model" show={showFilterModal1}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setShowFilterModal1(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn">
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -1311,6 +1365,9 @@ function Location(props) {
         </Modal.Footer>
       </Modal>
       {/* END FILTER MODAL */}
+
+
+
 
       {/* START DELETE MODAL */}
       <Modal className="delete-location" show={showDeleteModal} onHide={handleDeleteModalClose}        >
