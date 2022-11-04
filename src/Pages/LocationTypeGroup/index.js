@@ -111,19 +111,14 @@ function LocationTypeGroup(props) {
   const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
   const [showFilterModal1, setShowFilterModal1] = useState(false);
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
-
+  const [FilterModal, setFilterModal] = useState(false)
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
-  const handleMultipleDeleteModalClose = () =>
-    setShowMultipleDeleteModal(false);
-  const handleAddTypeModalClose = () =>
-    showAddTypeModal ? setshowAddTypeModal(false) : setshowAddTypeModal(true);
-  const handleLocationModalClose = () =>
-    showLocationModal
-      ? setshowLocationModal(false)
-      : setshowLocationModal(true);
+  const handleMultipleDeleteModalClose = () => setShowMultipleDeleteModal(false);
+  const handleAddTypeModalClose = () => showAddTypeModal ? setshowAddTypeModal(false) : setshowAddTypeModal(true);
+  const handleLocationModalClose = () => showLocationModal ? setshowLocationModal(false) : setshowLocationModal(true);
 
   let config = {
     headers: {
@@ -131,7 +126,6 @@ function LocationTypeGroup(props) {
       Authorization: `Bearer ${getAccessToken}`,
     },
   };
-
   useEffect(() => {
     let temp = [];
     allCustomer?.results?.map((data) => {
@@ -173,7 +167,7 @@ function LocationTypeGroup(props) {
     dispatch(getAllCustomers());
   };
 
-  
+
 
   useEffect(() => {
     if (singleLocationGroup) {
@@ -646,63 +640,51 @@ function LocationTypeGroup(props) {
                       />
                     </Form.Group>
                     <div className="filter-box">
-                      <Button
-                        variant=""
-                        className="btn btn-filter"
-                        onClick={() => setShowFilterModal1(!false)}
-                      >
+                      <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(!FilterModal)}                      >
                         <HiFilter /> Filter
                       </Button>
-                      {showFilterModal1 === true ? (
-                        <div className="filter-model" show={showFilterModal1}>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
                           <div className="filter-body">
-                          <Row>
-                            <Col lg={12}>
-                              <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  {getAllLocationTypes?.results?.map(
-                                    (data, index) => {
-                                      return (
-                                        <>
-                                          <option value={data.id}>
-                                            {data.name}
-                                          </option>
-                                          <br />
-                                        </>
-                                      );
-                                    }
-                                  )}
-                                </Form.Select>
-                              </Form.Group>
-                            </Col>
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Group className=" " controlId="">
+                                  <Form.Label>Location Type</Form.Label>
+                                  <Form.Select aria-label="Default select example">
+                                    <option>Select Type</option>
+                                    {getAllLocationTypes?.results?.map(
+                                      (data, index) => {
+                                        return (
+                                          <>
+                                            <option value={data.id}>
+                                              {data.name}
+                                            </option>
+                                            <br />
+                                          </>
+                                        );
+                                      }
+                                    )}
+                                  </Form.Select>
+                                </Form.Group>
+                              </Col>
 
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
-                              <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
-                              </Form.Select>
-                            </Col>
-                          </Row>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select>
+                                  <option>Select</option>
+                                  <option>1</option>
+                                </Form.Select>
+                              </Col>
+                            </Row>
                           </div>
                           <div className="filter-footer modal-footer">
                             <div className="model-footer-left"></div>
                             <div className="model-footer-right">
-                              <button
-                                type="button"
-                                class="btn-null btn"
-                                onClick={() => setShowFilterModal1(false)}
-                              >
-                                Cancel
-                              </button>
-                              <button type="button" class="btn-fill btn">
-                                Save Place
-                              </button>
+                              <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}>Cancel</button>
+                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>Save Place </button>
                             </div>
                           </div>
                         </div>
@@ -790,7 +772,7 @@ function LocationTypeGroup(props) {
                         {CheckIsItAccessible("add", "location_type") && (
                           <CustomizedButton
                             variant=""
-                            onClick={() => setshowAddTypeModal(true)}
+                            onClick={() => { setFilterModal(false), setshowAddTypeModal(true) }}
                             icon={addIconColor}
                             name="Add Location Type"
                           />
@@ -798,7 +780,7 @@ function LocationTypeGroup(props) {
                         {CheckIsItAccessible("add", "location") && (
                           <CustomizedButton
                             variant=""
-                            onClick={() => setshowLocationModal(true)}
+                            onClick={() => { setFilterModal(false), setshowLocationModal(true) }}
                             icon={addIconColor}
                             name="Add Location"
                           />
@@ -807,7 +789,7 @@ function LocationTypeGroup(props) {
                           <CustomizedButton
                             variant=""
                             className="btn btn-fill"
-                            onClick={handleShow}
+                            onClick={() => { setFilterModal(false), handleShow() }}
                             icon={addIconColor}
                             name="Add Location Group"
                           />

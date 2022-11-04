@@ -1,15 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Dropdown,
-} from "react-bootstrap";
+import { Col, Row, Form, Container, Button, Nav, Modal, Table, Dropdown } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { BiSearch } from "react-icons/bi";
@@ -88,7 +78,7 @@ function Customers(props) {
   const [CitiesOptions, setCitiesOptions] = useState([]);
   const [TypeCreatedBy, setTypeCreatedBy] = useState("");
   const [AddButtonType, setAddButtonType] = useState("");
-
+  const [FilterModal, setFilterModal] = useState(false)
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -785,12 +775,12 @@ function Customers(props) {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setShowFilterModal1(!false)}
+                        onClick={() => setFilterModal(!FilterModal)}
                       >
                         <HiFilter /> Filter
                       </Button>
-                      {showFilterModal1 === true ? (
-                        <div className="filter-model" show={showFilterModal1}>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
@@ -815,16 +805,8 @@ function Customers(props) {
                           <div className="filter-footer modal-footer">
                             <div className="model-footer-left"></div>
                             <div className="model-footer-right">
-                              <button
-                                type="button"
-                                class="btn-null btn"
-                                onClick={() => setShowFilterModal1(false)}
-                              >
-                                Cancel
-                              </button>
-                              <button type="button" class="btn-fill btn">
-                                Save Place
-                              </button>
+                              <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}> Cancel </button>
+                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>Save Place</button>
                             </div>
                           </div>
                         </div>
@@ -856,6 +838,7 @@ function Customers(props) {
                             onClick={() => {
                               setCustomerTypeFrom("");
                               setshowCustomerType(true);
+                              setFilterModal(false)
                             }}
                           >
                             <img src={addIconColor} alt="" /> Add Customer Type
@@ -864,7 +847,7 @@ function Customers(props) {
                           <Button
                             variant=""
                             className="btn btn-fill"
-                            onClick={handleAddCustomer}
+                            onClick={() => { setFilterModal(false), handleAddCustomer() }}
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>)}
