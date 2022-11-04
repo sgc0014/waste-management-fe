@@ -31,7 +31,7 @@ import locationicon from "../../assets/images/locationicon.svg";
 import zoneMap from "../../assets/images/zone-demo-map.png";
 import closeIcon from "../../assets/images/close.svg";
 import addLocation from "../../assets/images/add_location.svg";
-import directionscar from"../../assets/images/directions_car.svg";
+import directionscar from "../../assets/images/directions_car.svg";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
@@ -65,7 +65,7 @@ const AddZone = (props) => {
     singleZone,
     SuccessUpdateZone,
   } = useSelector((state) => state.zoneReducer);
-  const { allVehicle,allVehicleGroup } = useSelector((state) => state.fleetReducer);
+  const { allVehicle, allVehicleGroup } = useSelector((state) => state.fleetReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const baseURL = `https://api.genio.co.il/api/user/login/`;
@@ -145,7 +145,7 @@ const AddZone = (props) => {
     dispatch(getAllVehicleGroups());
     handleShow();
   }
-  
+
   useEffect(() => {
     const accessToken =
       "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
@@ -364,7 +364,7 @@ const AddZone = (props) => {
     let tempVehicleGroups = [];
     SelectedVehicleGroups &&
       SelectedVehicleGroups?.map((data) => tempVehicleGroups.push(data.id));
-    
+
     const usersData = {
       polygons: cordinates_data,
       name: zoneTypesName,
@@ -419,7 +419,7 @@ const AddZone = (props) => {
             }
           });
         });
-        setEditCustomers(tempCustomers);
+      setEditCustomers(tempCustomers);
       let tempVehicles = [];
       singleZone?.vehicles &&
         singleZone?.vehicles.map((customerdata) => {
@@ -432,7 +432,7 @@ const AddZone = (props) => {
             }
           });
         });
-      setEditSelectedVehicle(tempVehicles);  
+      setEditSelectedVehicle(tempVehicles);
       let tempVehicleGroups = [];
       singleZone?.vehiclesGroups &&
         singleZone?.vehiclesGroups.map((customerdata) => {
@@ -445,7 +445,7 @@ const AddZone = (props) => {
             }
           });
         });
-        seteditSelectedVehicleGroups(tempVehicleGroups);  
+      seteditSelectedVehicleGroups(tempVehicleGroups);
     }
   }, [singleZone]);
 
@@ -472,14 +472,14 @@ const AddZone = (props) => {
     };
     let tempCustomers = [];
     EditCustomers &&
-    EditCustomers?.map((data) => tempCustomers.push(data.id));
+      EditCustomers?.map((data) => tempCustomers.push(data.id));
     let tempVehicles = [];
     EditSelectedVehicle &&
       EditSelectedVehicle?.map((data) => tempVehicles.push(data.id));
     let tempVehicleGroups = [];
     editSelectedVehicleGroups &&
-    editSelectedVehicleGroups?.map((data) => tempVehicleGroups.push(data.id));
-    
+      editSelectedVehicleGroups?.map((data) => tempVehicleGroups.push(data.id));
+
     const usersData = {
       polygons: cordinates_data,
       name: EditZoneName,
@@ -544,10 +544,10 @@ const AddZone = (props) => {
 
                 {/* <Button className="zone-btn" onClick={handleShow}> + Add Zone</Button> */}
                 {CheckIsItAccessible("add", "zone") && (
-                <Button className="zone-btn" onClick={handleAddZones}>
-                  {" "}
-                  + Add Zone
-                </Button>)}
+                  <Button className="zone-btn" onClick={handleAddZones}>
+                    {" "}
+                    + Add Zone
+                  </Button>)}
 
                 <Modal
                   className="new-wastemgmt-model"
@@ -704,7 +704,7 @@ const AddZone = (props) => {
 
                         <Row>
                           <h6 className="add-vehicles-label">
-                            Add Vehicles to Zone  
+                            Add Vehicles to Zone
                           </h6>
                           <Col lg={12}>
                             <Form.Group
@@ -720,16 +720,16 @@ const AddZone = (props) => {
                                 onRemove={(data) => setSelectedVehicles(data)}
                               />
                               <div className="position-relative">
-                              <a href="#" className="add-location-icon">
-                                <img src={addLocation} className alt="" />
-                              </a>
+                                <a href="#" className="add-location-icon">
+                                  <img src={addLocation} className alt="" />
+                                </a>
                               </div>
                             </Form.Group>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
                             >
-                              <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
+                              <Form.Label>Add Vehicle Group(s) to Zone</Form.Label>
                               <Multiselect
                                 options={VehicleGroupOptions}
                                 displayValue="name"
@@ -738,9 +738,9 @@ const AddZone = (props) => {
                                 onRemove={(data) => setSelectedVehicleGroups(data)}
                               />
                               <div className="position-relative">
-                              <a href="#" className="add-location-icon">
-                                <img src={addLocation} className alt="" />
-                              </a>
+                                <a href="#" className="add-location-icon">
+                                  <img src={addLocation} className alt="" />
+                                </a>
                               </div>
                             </Form.Group>
                             {CheckIsItAccessible("assignCustomer", "zone") && (
@@ -756,7 +756,7 @@ const AddZone = (props) => {
                                   onSelect={(data) => setCustomers(data)}
                                   onRemove={(data) => setCustomers(data)}
                                 />
-                                   <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                                <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                               </Form.Group>
                             )}
                           </Col>
@@ -842,7 +842,7 @@ const AddZone = (props) => {
                           <div
                             className="left-items"
                             onClick={() => {
-                              if(CheckIsItAccessible("view", "zone")){
+                              if (CheckIsItAccessible("view", "zone")) {
                                 handleEditZone(data.id);
                                 setMapEditMode(false);
                               }
@@ -855,22 +855,22 @@ const AddZone = (props) => {
                           </div>
                           <div className="right-items">
                             {CheckIsItAccessible("edit", "zone") && (
-                            <Nav.Link
-                              onClick={() => {
-                                handleEditZone(data.id);
-                                setMapEditMode(true);
-                              }}
-                            >
-                              <AiOutlineSetting />
-                            </Nav.Link>)}
+                              <Nav.Link
+                                onClick={() => {
+                                  handleEditZone(data.id);
+                                  setMapEditMode(true);
+                                }}
+                              >
+                                <AiOutlineSetting />
+                              </Nav.Link>)}
                             {CheckIsItAccessible("delete", "zone") && (
-                            <Nav.Link
-                              onClick={() => {
-                                handledeleteZone(data.id);
-                              }}
-                            >
-                              <RiDeleteBin6Line />
-                            </Nav.Link>)}
+                              <Nav.Link
+                                onClick={() => {
+                                  handledeleteZone(data.id);
+                                }}
+                              >
+                                <RiDeleteBin6Line />
+                              </Nav.Link>)}
                           </div>
                         </li>
                       </>
@@ -925,14 +925,14 @@ const AddZone = (props) => {
                     </Form.Select>
                   </div>
                   <div className="zone-map-right">
-                  {CheckIsItAccessible("edit", "zone") && (
-                    <Button
-                      variant=""
-                      className="btn-null"
-                      onClick={handleEditMode}
-                    >
-                      Edit Mode
-                    </Button>)}
+                    {CheckIsItAccessible("edit", "zone") && (
+                      <Button
+                        variant=""
+                        className="btn-null"
+                        onClick={handleEditMode}
+                      >
+                        Edit Mode
+                      </Button>)}
                     <div className="zone-map-save-cancel">
                       {UpdatedZone ? (
                         <Button variant="" className="zone-btn-saved">
@@ -948,13 +948,13 @@ const AddZone = (props) => {
                             Cancel
                           </Button>
                           {CheckIsItAccessible("edit", "zone") && (
-                          <Button
-                            variant=""
-                            className="zone-btn-save"
-                            onClick={saveModelHandleShow}
-                          >
-                            Save
-                          </Button>)}
+                            <Button
+                              variant=""
+                              className="zone-btn-save"
+                              onClick={saveModelHandleShow}
+                            >
+                              Save
+                            </Button>)}
                         </>
                       )}
                       <Modal show={ModelShow} onHide={saveModelHandleClose}>
@@ -1040,7 +1040,7 @@ const AddZone = (props) => {
                       className="mb-3 zone-type-created add-location-field vehicle-label"
                       controlId=""
                     >
-                      <Form.Label>Type Vehicle</Form.Label>
+                      <Form.Label>Add Vehicle</Form.Label>
                       <Multiselect
                         options={MultipleVehicle}
                         displayValue="name"
@@ -1049,9 +1049,9 @@ const AddZone = (props) => {
                         onRemove={(data) => setEditSelectedVehicle(data)}
                       />
                       <div className="position-relative">
-                      <a href="#" className="add-location-icon">
-                        <img src={addLocation} className alt="" />
-                      </a>
+                        <a href="#" className="add-location-icon">
+                          <img src={addLocation} className alt="" />
+                        </a>
                       </div>
                     </Form.Group>
                     <Form.Group
@@ -1060,16 +1060,16 @@ const AddZone = (props) => {
                     >
                       <Form.Label>Add Vehicle Group(s) to Zone</Form.Label>
                       <Multiselect
-                                options={VehicleGroupOptions}
-                                displayValue="name"
-                                selectedValues={editSelectedVehicleGroups}
-                                onSelect={(data) => seteditSelectedVehicleGroups(data)}
-                                onRemove={(data) => seteditSelectedVehicleGroups(data)}
-                              />
-                              <div className="position-relative">
-                      <a href="#" className="add-location-icon">
-                        <img src={addLocation} className alt="" />
-                      </a>
+                        options={VehicleGroupOptions}
+                        displayValue="name"
+                        selectedValues={editSelectedVehicleGroups}
+                        onSelect={(data) => seteditSelectedVehicleGroups(data)}
+                        onRemove={(data) => seteditSelectedVehicleGroups(data)}
+                      />
+                      <div className="position-relative">
+                        <a href="#" className="add-location-icon">
+                          <img src={addLocation} className alt="" />
+                        </a>
                       </div>
                     </Form.Group>
                     {CheckIsItAccessible("assignCustomer", "zone") && (
@@ -1085,9 +1085,9 @@ const AddZone = (props) => {
                           onSelect={(data) => setEditCustomers(data)}
                           onRemove={(data) => setEditCustomers(data)}
                         />
-                         <div className="position-relative">
-                   <a href="#" className="add-location-icon"> 
-                   <img src={addLocation} className alt="" /> </a></div>
+                        <div className="position-relative">
+                          <a href="#" className="add-location-icon">
+                            <img src={addLocation} className alt="" /> </a></div>
                       </Form.Group>
                     )}
                   </Col>
