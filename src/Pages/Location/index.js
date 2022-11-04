@@ -100,7 +100,7 @@ function Location(props) {
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
   const [EditCustomerGroups, setEditCustomerGroups] = useState([]);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("")
-  const [CreatedByFilter, setCreatedByFilter] = useState([]);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false)
   const [showFilterModal1, setShowFilterModal1] = useState(false);
@@ -108,19 +108,21 @@ function Location(props) {
   let customerIDs = []
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
 
-  useEffect(() => {
-    CreatedByFilter?.map((data) => customerIDs.push(data.id))
-  }, [CreatedByFilter, customerIDs])
+  // useEffect(() => {
+  //   CreatedByFilter?.map((data) => customerIDs.push(data.id))
+  // }, [CreatedByFilter, customerIDs])
 
   const applyFilter = (event) => {
+    console.log("CreatedByFilter ==> ", CreatedByFilter);
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
-    var filter = { location_type: LocationTypeFilter, created_by: CreatedByFilter, customer: tempCustomers.join(tempCustomers) }
+    var filter = { location_type: LocationTypeFilter, created_by: CreatedByFilter, customer: tempCustomers.join(",") }
     setFilterModal(true)
     dispatch(getLocationDetail(filter))
     setFilterModal(false)
   }
+
   useEffect(() => {
     dispatch(getLocationDetail({}, SearchFilter))
   }, [SearchFilter])
@@ -132,7 +134,7 @@ function Location(props) {
   }, [allLocation])
 
   const resetFilter = () => {
-    setCreatedByFilter([])
+    setCreatedByFilter("")
     setLocationTypeFilter("")
     setFilterModal(false)
     dispatch(getLocationDetail())
@@ -1093,17 +1095,17 @@ function Location(props) {
                                   {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
                                 </Form.Select>
                               </Col>
-                              <Col lg={12} className="my-3">
+                              <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
                                   <option value="">Select Created By</option>
                                   {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
                                 </Form.Select>
                               </Col>
-                              <Col lg={12} className="my-3">
+                              <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
                                 <Multiselect
-                                  options={allCustomer?.results}
+                                  options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
                                   onSelect={(data) => setCustomersFilter(data)}
@@ -1163,7 +1165,7 @@ function Location(props) {
                   </div>
                 </div>
                 <div className="dashboard-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

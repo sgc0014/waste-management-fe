@@ -268,7 +268,6 @@ const SideBar = () => {
                             <a onClick={() => setshowSidebar(false)}>
                               <div className="back-arrow bottom-back">
                                 <img src={backArrow} alt="" />
-
                               </div>
                             </a> : <a onClick={() => setshowSidebar(true)}>
                               <div className="back-arrow bottom-back">
@@ -284,11 +283,11 @@ const SideBar = () => {
                                   <img src={userImage} alt="" />
                                 </div>
                                 <div className="user-detail-txt">
-                                  <h5>{singleUser?.first_name} {singleUser?.last_name}</h5>
-                                  <p>{singleUser?.email}</p>
+                                  <h5>{localStorage.getItem("first_name")} {localStorage.getItem("last_name")}</h5>
+                                  <p>{localStorage.getItem("email")}</p>
                                 </div>
                                 <div className="user-admin">
-                                  <p>{singleUser?.role?.name.substr(0, 5)}</p>
+                                  <p>{localStorage.getItem("userrole")}</p>
                                 </div>
                               </div>
                               <hr />

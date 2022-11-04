@@ -43,7 +43,7 @@ const Places = (props) => {
 
               <div className="dashboard-table">
                 <p>Zone Table</p>
-                <Table>
+                <Table responsive>
                   <thead>
                     <tr>
                       <th>

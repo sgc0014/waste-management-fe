@@ -237,7 +237,7 @@ function Cities(props) {
                 <Modal.Body>
                   <div className="dashboard-table-box">
                     <div className="dashboard-table customers-list-table">
-                      <Table>
+                      <Table responsive>
                         <thead>
                           <tr>
                             <th>
@@ -356,7 +356,7 @@ function Cities(props) {
                 <Modal.Body>
                   <div className="dashboard-table-box">
                     <div className="dashboard-table customers-list-table ">
-                      <Table>
+                      <Table responsive>
                         <thead>
                           <tr>
                             <th>
@@ -560,7 +560,7 @@ function Cities(props) {
           </Row>}
 
           <Row className="mt-3">
-            <Col lg={4}>
+            <Col xl={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   {CheckIsItAccessible("add", "city") && (
@@ -752,7 +752,7 @@ function Cities(props) {
                 </div>
               </div>
             </Col>
-            <Col lg={8}>
+            <Col xl={8}>
               <Row>
                 <Col lg={12}>
                   {selectedCityDetails &&
@@ -1208,7 +1208,7 @@ function Cities(props) {
                                           </div>
                                         </div>
                                         <div className="dashboard-table location-type">
-                                          <Table>
+                                          <Table responsive>
                                             <thead>
                                               <tr>
                                                 <th>
@@ -1310,7 +1310,7 @@ function Cities(props) {
                                           </div>
                                         </div>
                                         <div className="dashboard-table location-type">
-                                          <Table>
+                                          <Table responsive>
                                             <thead>
                                               <tr>
                                                 <th>

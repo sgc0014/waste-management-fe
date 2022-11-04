@@ -166,9 +166,7 @@ function LocationTypeGroup(props) {
     dispatch(getLocationDetail());
     dispatch(getAllCustomers());
   };
-
-
-
+  
   useEffect(() => {
     if (singleLocationGroup) {
       let temp = [];
@@ -651,10 +649,10 @@ function LocationTypeGroup(props) {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
-                                <Form.Group className=" " controlId="">
-                                  <Form.Label>Location Type</Form.Label>
+                                <Form.Group className="location-label" controlId="">
+                                  <Form.Label>Location</Form.Label>
                                   <Form.Select aria-label="Default select example">
-                                    <option>Select Type</option>
+                                    <option>Select Location</option>
                                     {getAllLocationTypes?.results?.map(
                                       (data, index) => {
                                         return (
@@ -683,8 +681,20 @@ function LocationTypeGroup(props) {
                           <div className="filter-footer modal-footer">
                             <div className="model-footer-left"></div>
                             <div className="model-footer-right">
-                              <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}>Cancel</button>
-                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>Save Place </button>
+                              <Button
+                                className="btn-null"
+                                variant=""
+                                onClick={handleFilterModalClose}
+                              >
+                                Reset
+                              </Button>
+                              <Button
+                                className="btn-fill"
+                                variant=""
+                                onClick={handleClose}
+                              >
+                                Apply
+                              </Button>
                             </div>
                           </div>
                         </div>
@@ -823,7 +833,7 @@ function LocationTypeGroup(props) {
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

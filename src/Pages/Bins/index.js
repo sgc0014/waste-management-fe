@@ -160,7 +160,7 @@ function Bins(props) {
                   </div>
                 </div>
                 <div className="dashboard-table bins-list-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

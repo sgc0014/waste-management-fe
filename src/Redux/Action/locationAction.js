@@ -24,15 +24,18 @@ export const getLocationDetail = (filter = {}, search = "") => (dispatch) => {
     baseurl += '?q=' + search;
   }
   else if (filter != {}) {
-    console.log("filter", filter)
+    console.log("filter json ==> ", filter);
     if (filter.location_type) {
       baseurl += '?location_type=' + filter.location_type;
     }
-    if (filter.location_type && filter.created_by.length > 0) {
+    if (filter.location_type && filter.created_by) {
       baseurl += '&created_by=' + filter.created_by;
     }
-    if (!filter.location_type && filter.created_by) {
-      baseurl += '?customer=' + filter.created_by;
+    if (!filter.location_type && !filter.created_by && filter.customer) {
+      baseurl += '?customer=' + filter.customer;
+    }
+    if (filter.location_type && filter.created_by && filter.customer) {
+      baseurl += '&customer=' + filter.customer;
     }
   }
   axios

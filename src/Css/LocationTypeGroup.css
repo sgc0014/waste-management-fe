@@ -19,6 +19,13 @@
   margin-bottom: 45px;
 }
 
+.location-label label {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: #181C32;
+}
+
 /* .new-wastemgmt-model .modal-body .zone-type-created input {
   border: 1px solid #e9e9ed;
   background-color: #fff;
@@ -42,7 +49,8 @@
   overflow-x: hidden;
   padding: 17px;
 }
-.assigne-text p{
+
+.assigne-text p {
   color: #3292EB;
 }
 
@@ -98,7 +106,8 @@ a.location-list-close-icon img {
   margin: 0;
   /* margin-left: 15px; */
 }
-.grouped-locations-list p{
+
+.grouped-locations-list p {
   color: #7E8299;
   margin-bottom: 0;
 }

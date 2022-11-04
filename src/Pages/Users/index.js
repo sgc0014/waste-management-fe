@@ -428,7 +428,7 @@ const Users = (props) => {
                       className="btn btn-fill"
                       onClick={() => addUserHandleShow('add')}
                     >
-                      <img src={addIconColor} alt="" /> Add User
+                      <img src={addIconColor} alt="" /> Create User
                     </Button>
                   ) : (
                     ""
@@ -436,7 +436,7 @@ const Users = (props) => {
                 </div>
               </div>
               <div className="dashboard-table user-list-table">
-                <Table>
+                <Table responsive>
                   <thead>
                     <tr>
                       <th>
