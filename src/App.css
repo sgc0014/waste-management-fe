@@ -26,9 +26,9 @@
   /* z-index: 2; */
 }
 
-.bottom-back {
-  right: -65px !important;
-}
+/* .bottom-back {
+  right: -60px !important;
+} */
 
 .sidebar-view.myContracts .sidebar-view-sub-menu p {
   font-size: 14px;
@@ -107,7 +107,7 @@
   background: #FFFFFF;
   box-shadow: 0px 0px 50px rgba(82, 63, 105, 0.15);
   border-radius: 6.175px;
-  position: absolute;
+  position: fixed;
   z-index: 9;
   left: 20px;
   bottom: 90px;
@@ -374,6 +374,7 @@ a.nav-link.active img {
   height: 100%;
   width: 260px;
   overflow-y: scroll;
+  /* padding-bottom: 0; */
 }
 
 .sidebar-view::-webkit-scrollbar {
