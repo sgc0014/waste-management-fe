@@ -328,7 +328,7 @@ function Contracts(props) {
                     </div>
                     <div className="alert-text">
                       <Alert.Heading>
-                        Welcome <span>User 1</span>
+                        Welcome <span>{localStorage.getItem("first_name")}</span>
                       </Alert.Heading>
                       <p>
                         Start by adding all the details and preferences for
