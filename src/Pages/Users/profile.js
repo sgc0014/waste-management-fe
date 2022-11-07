@@ -57,6 +57,7 @@ const Profile = (props) => {
   const [LastName, setLastName] = useState("");
   const [Email, setEmail] = useState("");
   const [Role, setRole] = useState("");
+  const [Phone, setPhone] = useState("");
   const [ActionType, setActionType] = useState("edit");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [userId, setuserId] = useState("");
@@ -64,7 +65,7 @@ const Profile = (props) => {
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const InviteUserHandleClose = () => setShow(false);
   const InviteUserHandleShow = () => setShow(true);
-
+  console.log("singleUser", singleUser);
   useEffect(() => {
     let base64Url = localStorage.getItem("token").split('.')[1]; // token you get
     let base64 = base64Url.replace('-', '+').replace('_', '/');
@@ -237,7 +238,7 @@ const Profile = (props) => {
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Phone</Form.Label>
-                                              <Form.Control className="" type="number" placeholder="+69 6958790379" readOnly={ActionType == 'view'} />
+                                              <Form.Control className="" type="number" placeholder="+69 6958790379" onChange={(e) => setPhone(e.target.value)} readOnly={ActionType == 'view'} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={12}>

@@ -19,10 +19,13 @@ import {
   deleteSelectedLocationTypes,
   saveLocationType,
 } from "../../Redux/Action/locationAction.js";
+import addLocation from "../../assets/images/add_location.svg";
+import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
 import { IoConstructOutline } from "react-icons/io5";
+import { getAllCustomers } from "../../Redux/Action/userAction";
 
 
 var Token = "";
@@ -68,7 +71,8 @@ function LocationTypes(props) {
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [buttonType, setbuttonType] = useState("");
   const [FilterModal, setFilterModal] = useState(false)
-
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [CustomerGroups, setCustomerGroups] = useState("");
 
   const { allCustomer } = useSelector((state) => state.userReducer);
   const [showFilterModal1, setShowFilterModal1] = useState(false);
@@ -152,10 +156,15 @@ function LocationTypes(props) {
     if (requiredCheck) {
       return false;
     }
+
+    let tempCustomers = [];
+    CustomerGroups && CustomerGroups?.map((data) => tempCustomers.push(data.id));
+
     const locationtypeData = {
       name: nameLocationType,
       attribute: locationTypeAttribute,
       description: descriptionLocationType,
+      customers: tempCustomers,
     };
     dispatch(saveLocationType(locationtypeData));
   }
@@ -174,6 +183,18 @@ function LocationTypes(props) {
       dispatch(setInitialVal());
     }
   }, [successAddLocationType]);
+
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
+  console.log("allCustomer in types" , allCustomer);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
@@ -422,6 +443,19 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
+                      {CheckIsItAccessible("assignCustomer", "location") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={CustomerGroups}
+                            onSelect={(data) => setCustomerGroups(data)}
+                            onRemove={(data) => setCustomerGroups(data)}
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                        </Col>
+                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -878,7 +912,7 @@ function LocationTypes(props) {
                         )}
                         {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
-                            onClick={() => { setFilterModal(false); handleShow() }}
+                            onClick={() => { setFilterModal(false); handleShow(); dispatch(getAllCustomers()); }}
                             icon={addIconColor}
                             name="Add Location Type"
                             className="btn btn-fill"

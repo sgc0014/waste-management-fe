@@ -952,6 +952,7 @@ const AddZone = (props) => {
                               variant=""
                               className="zone-btn-save"
                               onClick={saveModelHandleShow}
+                              disabled={!MapEditMode}
                             >
                               Save
                             </Button>)}
