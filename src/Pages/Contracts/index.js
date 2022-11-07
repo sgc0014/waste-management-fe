@@ -144,6 +144,8 @@ function Contracts(props) {
         return false;
       }
 
+
+
       // const contractData = {
       //   "contract_name": ContractName,
       //   "contract_type": ContractType,
@@ -856,15 +858,15 @@ function Contracts(props) {
                       {showAddNewContract &&
                         <div className="tab-view Review">
                           <Row className="justify-content-center">
-                            <Col lg={7}>
+                            <Col lg={10}>
                               <div className="account-info">
                                 <h3>Contract Details</h3>
                               </div>
                             </Col>
-                            <Col lg={7}>
+                            <Col lg={10}>
                               <Form>
                                 <Row>
-                                  <Col lg={12}>
+                                  <Col lg={8}>
                                     <Form.Group
                                       className="mb-3 align-items-center"
                                       controlId="">
@@ -872,9 +874,11 @@ function Contracts(props) {
                                         Contract Name
                                         <span className="require-star">*</span>
                                       </Form.Label>
-                                      <Form.Control disabled
+                                      <Form.Control
                                         type="name"
-                                        placeholder="Name Here" />
+                                        placeholder="Bill"
+                                        disabled
+                                      />
                                       {/* <span className="error-msg">
                                     This field is require
                                   </span> */}
@@ -886,11 +890,11 @@ function Contracts(props) {
                                         Contract Type
                                         <span className="require-star">*</span>
                                       </Form.Label>
-                                      <Form.Select aria-label="Default select example" disabled>
-                                        <option value="">Select Type</option>
-                                        <option value="service_provider">Service Provider</option>
-                                        <option value="customer">Customer</option>
-                                      </Form.Select>
+                                      <Form.Control
+                                        type="name"
+                                        placeholder="Service Provider"
+                                        disabled
+                                      />
                                     </Form.Group>
                                   </Col>
                                   <Col lg={6}>
@@ -937,7 +941,7 @@ function Contracts(props) {
                                       <div className="select-zone-number">
                                         <a href="#">
                                           <div className="zone-number-box active">
-                                            <p>1-3</p>
+                                            <p>2-3</p>
                                           </div>
                                         </a>
                                       </div>
@@ -1044,7 +1048,7 @@ function Contracts(props) {
                                   </Col>
                                   <Col lg={12}>
                                     <Form>
-                                      <Row>
+                                      <Row className="general-border">
                                         <Col lg={6}>
                                           <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
                                             <Form.Label column sm={4}>
@@ -1160,7 +1164,7 @@ function Contracts(props) {
                                   <Col lg={10}>
                                     <Col lg={7}>
                                       <div className="account-info">
-                                        <h3>General Settings</h3>
+                                        <h3>Geofence Radius</h3>
                                       </div>
                                     </Col>
                                     <Form className="contract-map-coverage-form">
@@ -1231,13 +1235,16 @@ function Contracts(props) {
 
 
                                   <Col lg={12}>
-                                    <div className="tab-bottom-btn">
+                                    <div className="tab-bottom-btn justify-content-end">
 
-                                      <Button className="btn-null btn invisible" variant="">
-                                        Cancel
+                                      <Button className="btn-null btn " variant="">
+                                        Back
                                       </Button>
-                                      <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract('accountInfo')}>
-                                        Continue {">"}
+                                      <Button className="btn-null btn pdf-btn mx-3" variant="">
+                                        Download as PDF
+                                      </Button>
+                                      <Button className="btn-fill btn save-btn" variant="" onClick={() => handleSaveContract('accountInfo')}>
+                                        Save {">"}
                                       </Button>
                                     </div>
                                   </Col>
