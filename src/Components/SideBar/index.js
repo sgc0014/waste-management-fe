@@ -265,7 +265,9 @@ const SideBar = () => {
                             <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
                           </div> : ''}
-                          {showSidebar ?
+                     
+                        </div>
+                        {showSidebar ?
                             <a onClick={() => setshowSidebar(false)}>
                               <div className="back-arrow bottom-back">
                                 <img src={backArrow} alt="" />
@@ -276,7 +278,6 @@ const SideBar = () => {
 
                               </div>
                             </a>}
-                        </div>
                           {showUserDetail &&
                             <div className="user-detail">
                               <div className="d-flex align-items-center p-4 pb-0">
