@@ -18,6 +18,9 @@
 .zone-type-name {
   margin-bottom: 45px;
 }
+.location-type .table-responsive{
+  overflow-x: unset;
+}
 
 .location-label label {
   font-weight: 400;
