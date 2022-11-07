@@ -119,7 +119,9 @@ const Header = () => {
                 <img className="info-icon" src={infoIcon} alt="" />
               </h3>
               <ul className="header-pagination">
-              {window.location.pathname != "/myprofile" ? <>
+              {window.location.pathname != "/myprofile" && 
+              window.location.pathname != "/generalSettings"
+              ? <>
                 <li>
                   <Nav.Link>Fleet & Customers Management</Nav.Link>
                 </li>
@@ -201,7 +203,7 @@ const Header = () => {
               <img src={chart} atl="" />
             </Nav.Link>
             <Nav.Link>
-              <img src={bellIcon} atl="" />
+              {/* <img src={bellIcon} atl="" /> */}
             </Nav.Link>
             {/* <Nav.Link className="add">
               <img src={addIcon} atl="" />

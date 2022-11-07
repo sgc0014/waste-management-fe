@@ -9,9 +9,10 @@ import {
   Modal,
   Table,
   Alert,
+  Dropdown,
 } from "react-bootstrap";
-import { useLocation } from "react-router-dom";
-
+import { useLocation, useNavigate } from "react-router-dom";
+import addIcon from "../../../src/assets/images/add.svg";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
@@ -40,12 +41,13 @@ import {
   GetServiceLevel,
   GetServices
 } from "../../Redux/Action/contractAction.js";
-import { getAllRoles } from "../../Redux/Action/userAction.js";
+import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
 function Contracts(props) {
   const { show, handleClose, handleShow } = props;
   const location = useLocation();
   const dispatch = useDispatch();
+  const navigate = useNavigate()
   const { allRoles } = useSelector((state) => state.userReducer);
   const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices } = useSelector((state) => state.contractReducer);
   const [path, setPath] = useState("");
@@ -302,6 +304,11 @@ function Contracts(props) {
   //   }
   // }, [currentlySelectedContract])
 
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/");
+  };
+
   return (
     <>
       <div className="getting-started-wrp">
@@ -323,9 +330,20 @@ function Contracts(props) {
                       <Nav.Link>
                         <IoNotificationsSharp />{" "}
                       </Nav.Link>
-                      <Button variant="" className="add-btn">
+                      {/* <Button variant="" className="add-btn">
                         <MdOutlineAdd />{" "}
-                      </Button>
+                      </Button> */}
+
+                      <Dropdown className="header-logout add">
+                        <Dropdown.Toggle variant="" id="dropdown-basic">
+                          <img src={addIcon} atl="" />
+                        </Dropdown.Toggle>
+                        <Dropdown.Menu>
+                          <Dropdown.Item onClick={handleLogout}>
+                            <span>LOGOUT</span>
+                          </Dropdown.Item>
+                        </Dropdown.Menu>
+                      </Dropdown>
                     </div>
                   </div>
                 </div>
@@ -340,7 +358,7 @@ function Contracts(props) {
                     </div>
                     <div className="alert-text">
                       <Alert.Heading>
-                        Welcome <span>User 1</span>
+                        Welcome <span>{localStorage.getItem("first_name")}</span>
                       </Alert.Heading>
                       <p>
                         Start by adding all the details and preferences for

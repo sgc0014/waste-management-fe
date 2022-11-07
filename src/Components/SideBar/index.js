@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import "../../App.css";
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -101,18 +101,34 @@ import {
   GetContract
 } from "../../Redux/Action/contractAction.js";
 
+function useOutsideAlerter(ref, setState) {
+  React.useEffect(() => {
+      function handleClickOutside(event) {
+          if (ref.current && !ref.current.contains(event.target)) {
+            setState(false)
+          }
+      }
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => {
+          document.removeEventListener("mousedown", handleClickOutside);
+      };  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref]);
+}
+
 const SideBar = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
+  const myPorfileRef = useRef(null)
   const { singleUser } = useSelector((state) => state.userReducer);
   const { allContracts } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);
-  const [showSidebar, setshowSidebar] = useState(true);
+  const [showSidebar, setshowSidebar] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+  useOutsideAlerter(myPorfileRef, setshowUserDetail)
 
   useEffect(() => {
     setPath(location?.pathname);
@@ -254,7 +270,7 @@ const SideBar = () => {
                       </div > : ""}
                     {
                       localStorage.getItem("token") ?
-                        (<><div className="account-box">
+                        (<><div className="account-box" ref={myPorfileRef}>
                           <div className="user-image">
                             <a onClick={handleShowPopup}>
                               <img src={userImage} alt="" />
@@ -279,7 +295,7 @@ const SideBar = () => {
                               </div>
                             </a>}
                           {showUserDetail &&
-                            <div className="user-detail">
+                            <div className="user-detail" >
                               <div className="d-flex align-items-center p-4 pb-0">
                                 <div className="user-image-detail">
                                   <img src={userImage} alt="" />
