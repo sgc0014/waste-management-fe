@@ -159,6 +159,15 @@ function Contracts(props) {
       setcontractTab('contractMembers');
     }
     else if (type == "contractMembers") {
+      let requiredCheck = false;
+      var invitedMembers = ContactMembers[0]?.invited;
+      if (!invitedMembers) {
+        toast.error("Please invite atleast one contract member");
+        requiredCheck = true;
+      }
+      if (requiredCheck) {
+        return false;
+      }
       setcontractTab('generalSettings');
     }
     else if (type == "generalSettings") {
@@ -1147,13 +1156,13 @@ function Contracts(props) {
                                       </Row>
                                     </Form>
                                   </Col>
-                                
+
                                   <Col lg={10}>
-                                  <Col lg={7}>
-                                    <div className="account-info">
-                                      <h3>General Settings</h3>
-                                    </div>
-                                  </Col>
+                                    <Col lg={7}>
+                                      <div className="account-info">
+                                        <h3>General Settings</h3>
+                                      </div>
+                                    </Col>
                                     <Form className="contract-map-coverage-form">
                                       <Col lg={12}>
                                         <Form.Group
@@ -1165,7 +1174,7 @@ function Contracts(props) {
                                           </Form.Label>
                                           <Form.Control
                                             type="name"
-                                            placeholder="Address 01, Area, City" disabled/>
+                                            placeholder="Address 01, Area, City" disabled />
                                           {/* <span className="error-msg">
                                           This field is require
                                         </span> */}
