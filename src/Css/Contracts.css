@@ -72,13 +72,30 @@ tr {
 
 .contract-data ul {
     margin-bottom: 0 !important;
-    justify-content: center;
+    justify-content: space-between;
+    border: none;
+    flex: 0 0 auto;
+    width: 83.33333333%;
+    margin: 0 auto;
+}
+.tab-view.Review .account-info {
+    margin-bottom: 32px;
+}
+.tab-view.Review .form-control:disabled, .tab-view.Review .form-select:disabled{
+    background-color: #F5F8FA;
+}
+
+.tab-view, .contract-members-tab, .general-settings-tab, .contract-map-coverage  {
+    border-top: 1px solid #EFF2F5;
+}
+.contract-map-coverage-form{
+    margin-top: 47px;
 }
 
 .contract-data ul li.nav-item button {
     font-size: 16px;
-    margin: 0 15px;
-    padding: 5px 0 18px 0;
+    margin: 0;
+    padding: 5px 0px 18px 0px;
     border: none;
     color: #3F4254;
     font-weight: 500;
@@ -381,7 +398,7 @@ p.form-sub-text {
 }
 
 .invite-btn button {
-    background: #009EF7;
+    background-color: #009EF7;
     border-radius: 6.175px;
     font-style: normal;
     font-weight: 400;
@@ -390,9 +407,13 @@ p.form-sub-text {
     text-align: center;
     color: #FFFFFF;
     padding: 8px 23px;
+    height: 43px;
 }
 
-.contract-map-coverage {}
+.invite-btn button:hover{
+    background-color: #009EF7;
+    color: #FFFFFF;
+}
 
 .contract-map-coverage p.form-sub-text {
     font-style: normal;
@@ -406,7 +427,11 @@ p.form-sub-text {
     width: 100%;
 }
 
-
+.review-contact-form{
+    padding: 40px 0;
+    border-top: 1px solid #EFF2F5;
+    border-bottom: 1px solid #EFF2F5;
+}
 
 @media (max-width: 1366px) {
 
