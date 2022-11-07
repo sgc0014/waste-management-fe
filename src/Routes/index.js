@@ -56,7 +56,7 @@ export default function RoutesWrapper() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/drivers" element={<Drivers />} />
             <Route path="/userdetails/:id" element={<UserDetails />} />
-            <Route path="/myprofile" element={<Profile />} /> 
+            <Route path="/myprofile" element={<Profile />} />
             <Route path="/generalSettings" element={<GeneralSettings />} />
             <Route path="/admin/setup" element={<Setup />} />
             <Route path="/admin/general" element={<General />} />

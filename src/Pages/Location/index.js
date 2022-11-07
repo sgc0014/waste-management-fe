@@ -113,7 +113,6 @@ function Location(props) {
   // }, [CreatedByFilter, customerIDs])
 
   const applyFilter = (event) => {
-    console.log("CreatedByFilter ==> ", CreatedByFilter);
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
