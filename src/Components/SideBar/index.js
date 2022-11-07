@@ -185,6 +185,7 @@ const SideBar = () => {
                           ) : (
                             ""
                           )}
+                          
                           <Nav.Link onClick={() => navigate("/contracts")} className={location.pathname.includes("contracts") ? "active" : ""}>
                             <img src={location.pathname.includes("contracts") ? listicon1 : listicon1_inactive} alt="" />
                             {/* <MdDashboard />{" "} */}

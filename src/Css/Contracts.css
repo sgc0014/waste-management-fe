@@ -30,14 +30,23 @@ tr {
     color: #0f1225;
     font-size: 22px;
 }
-
+.general-border{
+    border-bottom: 1px solid #EFF2F5;
+    padding-bottom: 48px;
+}
 .sidebar-view.myContracts .sidebar-view-sub-menu p {
     text-transform: capitalize;
     width: 85%;
     margin: 0 auto;
     margin-bottom: 20px;
 }
-
+.pdf-btn{
+    background-color: #B5B5C3 !important;
+    color: #E9E9ED;
+}
+.save-btn{
+    background-color: #009EF7 !important;
+}
 
 /* alert-box */
 
@@ -404,6 +413,9 @@ p.form-sub-text {
 
 .contract-map-coverage .map-box img {
     width: 100%;
+}
+.Review .form-sub-text{
+    margin-top: 33px;
 }
 
 

@@ -846,11 +846,405 @@ function Contracts(props) {
                       eventKey="review"
                       title="Review">
                       {showAddNewContract &&
-                        <Row className="justify-content-center">
-                          <Col lg={9}>
-                            <div class="account-info"><h3>Contract Details</h3><p>If you need more info, please check out <a href="#">Help Page</a> </p></div>
-                          </Col>
-                        </Row>}
+                        <div className="tab-view Review">
+                          <Row className="justify-content-center">
+                            <Col lg={10}>
+                              <div className="account-info">
+                                <h3>Contract Details</h3>
+                              </div>
+                            </Col>
+                            <Col lg={10}>
+                              <Form>
+                                <Row>
+                                  <Col lg={8}>
+                                    <Form.Group
+                                      className="mb-3 align-items-center"
+                                      controlId="">
+                                      <Form.Label column sm="5">
+                                        Contract Name
+                                        <span className="require-star">*</span>
+                                      </Form.Label>
+                                      <Form.Control 
+                                        type="name"
+                                        placeholder="Bill" 
+                                        disabled
+                                        />
+                                      {/* <span className="error-msg">
+                                    This field is require
+                                  </span> */}
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={12}>
+                                    <Form.Group className="mb-3">
+                                      <Form.Label column sm="5" >
+                                        Contract Type
+                                        <span className="require-star">*</span>
+                                      </Form.Label>
+                                      <Form.Control 
+                                        type="name"
+                                        placeholder="Service Provider" 
+                                        disabled
+                                        />                                
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={6}>
+                                    <Form.Group className="mb-3" controlId="">
+                                      <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
+                                      <Form.Control type="date" placeholder="Set Start Date" disabled />
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={6}>
+                                    <Form.Group className="mb-3" controlId="">
+                                      <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
+                                      <Form.Control type="date" placeholder="Set End Date" disabled />
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={12}>
+                                    <Form.Group className="mb-3" controlId="">
+                                      <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
+                                      <div className="select-zone-number">
+                                        <a href="#">
+                                          <div className="zone-number-box active">
+                                            <p>1-3</p>
+                                          </div>
+                                        </a>
+                                      </div>
+                                      <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={12}>
+                                    <Form.Group className="mb-5" controlId="">
+                                      <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
+                                      <div className="select-zone-number">
+                                        <a href="#">
+                                          <div className="zone-number-box active">
+                                            <p>1-3</p>
+                                          </div>
+                                        </a>
+                                      </div>
+
+                                    </Form.Group>
+                                  </Col >
+                                  <Col lg={12}>
+                                    <Form.Group className="mb-5" controlId="">
+                                      <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
+                                      <div className="select-zone-number">
+                                        <a href="#">
+                                          <div className="zone-number-box active">
+                                            <p>2-3</p>
+                                          </div>
+                                        </a>
+                                      </div>
+
+                                    </Form.Group>
+                                  </Col >
+                                  <Col lg={12}>
+                                    <Form.Group className="mb-5 services-box" controlId="">
+                                      <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
+
+                                      <div className="services-agreement-box">
+                                        <div className="services-agreement-box-left">
+                                          <div className="services-image">
+                                            <img src={serviceIcon} alt="" />
+                                          </div>
+                                          <div className="services-text">
+                                            <h3 className="active" >Selection 1</h3>
+                                            <p>Use images to enhance your post flow</p>
+                                          </div>
+                                        </div>
+                                        <div className="services-agreement-box-right">
+                                          <Form.Check
+                                            name="group1"
+                                            type="radio"
+                                            id="service"
+                                          />
+                                        </div>
+                                      </div>
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={12}>
+                                    <Form.Group className="mb-3" controlId="">
+                                      <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
+
+                                      <div className="services-agreement-box">
+                                        <div className="services-agreement-box-left">
+                                          <div className="services-image">
+                                            <img src={serviceIcon} alt="" />
+                                          </div>
+                                          <div className="services-text">
+                                            <h3 className="active">Trial</h3>
+                                            <p>Use images to enhance your post flow</p>
+                                          </div>
+                                        </div>
+                                        <div className="services-agreement-box-right">
+                                          <Form.Check
+                                            name="group3"
+                                            type="radio"
+                                            id="service"
+                                          />
+                                        </div>
+                                      </div>
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={10}>
+                                    <Form className="review-contact-form">
+                                      <Row>
+                                        <Col lg={12}>
+                                          <Form.Label column sm="4">
+                                            Contact Member E mail
+                                          </Form.Label>
+                                        </Col>
+                                      </Row>
+
+                                      <Row style={{ marginBottom: "8px" }}>
+                                        <Col lg={5}>
+                                          <Form.Group
+                                            className=" align-items-center"
+                                            controlId="">
+                                            <Form.Control
+                                              type="email"
+                                              placeholder="email" disabled />
+                                            {/* <span className="error-msg">
+                                        This field is require
+                                      </span> */}
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={5}>
+                                          <Form.Select className="members-role-select" aria-label="Default select example" disabled>
+                                            <option value="">Select Role</option>
+                                            <option value="">Admin</option>
+                                          </Form.Select>
+                                        </Col>
+                                        <Col lg={2}>
+                                          <div className="invite-btn">
+                                            <Button className="btn" variant="">Invited</Button>
+                                          </div>
+                                        </Col>
+
+                                        <Col lg={12}>
+                                          <Form.Text className="text-muted my-2 d-block">
+                                            <Nav.Link>+invite another member</Nav.Link>
+                                          </Form.Text>
+                                        </Col>
+                                      </Row>
+
+
+                                    </Form>
+                                  </Col>
+                                  <Col lg={7}>
+                                    <div className="account-info">
+                                      <h3>General Settings</h3>
+                                    </div>
+                                  </Col>
+                                  <Col lg={12}>
+                                    <Form>
+                                      <Row className="general-border">
+                                        <Col lg={6}>
+                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                                            <Form.Label column sm={4}>
+                                              Country <span className="require-star">*</span>
+                                            </Form.Label>
+                                            <Col sm={8}>
+                                              <Form.Select aria-label="Default select example" value={Country} onChange={(e) => setCountry(e.target.value)} disabled>
+                                                <option value="">Open this select menu</option>
+                                                <option>American Samoa(AS)</option>
+                                                <option>Australia (AU)</option>
+                                                <option>Greece (GR)</option>
+                                                <option>India (IN)</option>
+                                              </Form.Select>
+                                            </Col>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={6}>
+                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                            <Form.Label column sm={4}>
+                                              Timezone <span className="require-star">*</span>
+                                            </Form.Label>
+                                            <Col sm={8}>
+                                              <Form.Select aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)} disabled>
+                                                <option value="">Open this select menu</option>
+                                                <option>(GMT+2:00) Athens</option>
+                                                <option>(UTC-04:00) Atlantic</option>
+                                                <option>(UTC−08:00) Pacific</option>
+                                              </Form.Select>
+                                            </Col>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={6}>
+                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                            <Form.Label column sm={4}>
+                                              Hour Format <span className="require-star">*</span>
+                                            </Form.Label>
+                                            <Col sm={8}>
+                                              <Form.Select aria-label="Default select example" value={HourFormat} onChange={(e) => setHourFormat(e.target.value)} disabled>
+                                                <option value="">Open this select menu</option>
+                                                <option>24-hour clock</option>
+                                                <option>12-hour clock</option>
+                                              </Form.Select>
+                                            </Col>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={6}>
+                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                            <Form.Label column sm={4}>
+                                              Distance <span className="require-star">*</span>
+                                            </Form.Label>
+                                            <Col sm={8}>
+                                              <Form.Select aria-label="Default select example" value={Distance} onChange={(e) => setDistance(e.target.value)} disabled>
+                                                <option value="">Open this select menu</option>
+                                                <option>Meters (m)</option>
+                                                <option>Millimeters (mm)</option>
+                                                <option>Kilometers (km)</option>
+                                                <option>Centimeters (cm)</option>
+                                              </Form.Select>
+                                            </Col>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={6}>
+                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                            <Form.Label column sm={4}>
+                                              Weight <span className="require-star">*</span>
+                                            </Form.Label>
+                                            <Col sm={8}>
+                                              <Form.Select aria-label="Default select example" value={Weight} onChange={(e) => setWeight(e.target.value)} disabled>
+                                                <option value="">Open this select menu</option>
+                                                <option>Kilograms (Kg)</option>
+                                                <option>Milligram(mg)</option>
+                                                <option>Centigram(cg)</option>
+                                                <option>Gram(g)</option>
+                                                <option>Dekagram (dag)</option>
+                                                <option>Hectogram (hg)</option>
+                                              </Form.Select>
+                                            </Col>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={6}>
+                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                            <Form.Label column sm={4}>
+                                              Volume <span className="require-star">*</span>
+                                            </Form.Label>
+                                            <Col sm={8}>
+                                              <Form.Select aria-label="Default select example" value={Volume} onChange={(e) => setVolume(e.target.value)} disabled>
+                                                <option value="">Open this select menu</option>
+                                                <option>Liter (L)</option>
+                                                <option>Gallon (gal)</option>
+                                                <option>Quart (qt)</option>
+                                                <option>Pint (pt)</option>
+                                              </Form.Select>
+                                            </Col>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={6}>
+                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                            <Form.Label column sm={4}>
+                                              Currency<span className="require-star">*</span>
+                                            </Form.Label>
+                                            <Col sm={8}>
+                                              <Form.Select aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)} disabled>
+                                                <option value="">Open this select menu</option>
+                                                <option>Dollars ($)</option>
+                                              </Form.Select>
+                                            </Col>
+                                          </Form.Group>
+                                        </Col>
+                                      </Row>
+                                    </Form>
+                                  </Col>
+                                  
+                                
+                                  <Col lg={10}>
+                                  <Col lg={7}>
+                                    <div className="account-info">
+                                      <h3>Geofence Radius</h3>
+                                    </div>
+                                  </Col>
+                                    <Form className="contract-map-coverage-form">
+                                      <Col lg={12}>
+                                        <Form.Group
+                                          className="mb-4 align-items-center"
+                                          controlId="">
+                                          <Form.Label column sm="4">
+                                            Enter Adress
+                                            <span className="require-star">*</span>
+                                          </Form.Label>
+                                          <Form.Control
+                                            type="name"
+                                            placeholder="Address 01, Area, City" disabled/>
+                                          {/* <span className="error-msg">
+                                          This field is require
+                                        </span> */}
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={12}>
+                                        <Form.Group
+                                          className="align-items-center"
+                                          controlId="">
+                                          <Form.Label column sm="3">
+                                            Location on Map
+                                            <span className="require-star">*</span>
+                                          </Form.Label>
+                                        </Form.Group>
+                                      </Col>
+
+                                      <Form.Group
+                                        as={Row}
+                                        className="mb-2"
+                                        controlId=""
+                                      >
+
+                                        <Col sm="12">
+                                          <div className="map-box">
+                                            <img
+                                              className="img-fluid"
+                                              src={mapImage}
+                                              alt=""
+                                            />
+                                          </div>
+                                        </Col>
+                                      </Form.Group>
+                                      <Row>
+                                        <Col lg={5}>
+                                          <Form.Group
+                                            className="mb-4 align-items-center"
+                                            controlId="">
+                                            <Form.Label column sm="4" className="w-100">
+                                              Geofence Radius
+                                              <span className="require-star">*</span>
+                                            </Form.Label>
+                                            <Form.Select aria-label="Default select example" disabled>
+                                              <option>500 meters</option>
+                                              <option value="1">One</option>
+                                            </Form.Select>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={7}>
+                                          <p className="form-sub-text">The geofence radius is used to determine the location entries that are associated to this place.</p>
+                                        </Col>
+                                      </Row>
+                                    </Form>
+                                  </Col>
+
+
+                                  <Col lg={12}>
+                                    <div className="tab-bottom-btn justify-content-end">
+
+                                      <Button className="btn-null btn " variant="">
+                                        Back
+                                      </Button>
+                                      <Button className="btn-null btn pdf-btn mx-3" variant="">
+                                      Download as PDF
+                                      </Button>
+                                      <Button className="btn-fill btn save-btn" variant="" onClick={() => handleSaveContract('accountInfo')}>
+                                        Save {">"}
+                                      </Button>
+                                    </div>
+                                  </Col>
+                                </Row>
+                              </Form>
+                            </Col>
+                          </Row>
+                        </div>
+                      }
                     </Tab>
                   </Tabs>
                 </div >

@@ -111,6 +111,8 @@
   z-index: 9;
   left: 20px;
   bottom: 90px;
+  transition: all 0.5s;
+  overflow: auto;
 }
 
 .user-detail ul li .active {
