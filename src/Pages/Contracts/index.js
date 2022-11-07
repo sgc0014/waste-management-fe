@@ -144,6 +144,8 @@ function Contracts(props) {
         return false;
       }
 
+
+
       // const contractData = {
       //   "contract_name": ContractName,
       //   "contract_type": ContractType,
@@ -352,18 +354,17 @@ function Contracts(props) {
                   >
                     <Tab
                       eventKey="accountInfo"
-                      title="Account Info"
-                    >
+                      title="Account Info">
                       <div className="tab-view">
                         {showAddNewContract &&
-                          <Row className="justify-content-center mt-3">
-                            <Col lg={7}>
+                          <Row className="justify-content-center">
+                            <Col lg={10}>
                               <div className="account-info">
                                 <h3>Contract Details</h3>
                                 <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                               </div>
                             </Col>
-                            <Col lg={7}>
+                            <Col lg={10}>
                               <Form>
                                 <Row>
                                   <Col lg={12}>
@@ -545,14 +546,14 @@ function Contracts(props) {
                     <Tab eventKey="contractMembers" title="Contract Members">
                       <div className="contract-members-tab">
                         {showAddNewContract &&
-                          <Row className="justify-content-center mt-3">
-                            <Col lg={8}>
+                          <Row className="justify-content-center">
+                            <Col lg={7}>
                               <div className="account-info">
                                 <h3>Invite Contract Members <a href="#" style={{ color: "#7239EA", textDecoration: "none" }}>(1 invited)</a></h3>
                                 <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                               </div>
                             </Col>
-                            <Col lg={8}>
+                            <Col lg={7}>
                               <Form>
                                 <Row>
                                   <Col lg={12}>
@@ -626,21 +627,21 @@ function Contracts(props) {
                               </Form>
                             </Col>
                           </Row>}
-                      </div>
+                      </div> 
                     </Tab>
                     <Tab
                       eventKey="generalSettings"
                       title="General Settings">
                       <div className="general-settings-tab">
                         {showAddNewContract &&
-                          <Row className="justify-content-center mt-3">
-                            <Col lg={8}>
+                          <Row className="justify-content-center">
+                            <Col lg={7}>
                               <div className="account-info">
                                 <h3>General Settings</h3>
                                 <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                               </div>
                             </Col>
-                            <Col lg={6}>
+                            <Col lg={7}>
                               <Form>
                                 <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
                                   <Form.Label column sm={4}>
@@ -760,9 +761,9 @@ function Contracts(props) {
                     >
                       <div className="contract-map-coverage tab-view">
                         {showAddNewContract &&
-                          <Row className="justify-content-center mt-3">
-                            <Col lg={8}>
-                              <Form>
+                          <Row className="justify-content-center">
+                            <Col lg={7}>
+                              <Form className="contract-map-coverage-form">
                                 <Col lg={12}>
                                   <Form.Group
                                     className="mb-4 align-items-center"
@@ -1246,6 +1247,7 @@ function Contracts(props) {
                         </div>
                       }
                     </Tab>
+
                   </Tabs>
                 </div >
               </Col >

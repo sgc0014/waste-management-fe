@@ -177,19 +177,19 @@ const SideBar = () => {
                           <img src={SidebarlogoImage} alt="" />
                         </Navbar.Brand>
                         <Nav className="">
+                          <Nav.Link onClick={() => navigate("/features")} className={location.pathname.includes("features") ? "active" : ""}>
+                            <img src={location.pathname.includes("features") ? listicon2 : listicon2_inactive} alt="" />
+                            {/* <MdOutlineWork /> */}
+                          </Nav.Link>
+
                           {CheckIsItAccessible("menu", "contract") ? (
-                            <Nav.Link onClick={() => navigate("/features")} className={location.pathname.includes("features") ? "active" : ""}>
-                              <img src={location.pathname.includes("features") ? listicon2 : listicon2_inactive} alt="" />
-                              {/* <MdOutlineWork /> */}
+                            <Nav.Link onClick={() => navigate("/contracts")} className={location.pathname.includes("contracts") ? "active" : ""}>
+                              <img src={location.pathname.includes("contracts") ? listicon1 : listicon1_inactive} alt="" />
+                              {/* <MdDashboard />{" "} */}
                             </Nav.Link>
                           ) : (
                             ""
                           )}
-                          
-                          <Nav.Link onClick={() => navigate("/contracts")} className={location.pathname.includes("contracts") ? "active" : ""}>
-                            <img src={location.pathname.includes("contracts") ? listicon1 : listicon1_inactive} alt="" />
-                            {/* <MdDashboard />{" "} */}
-                          </Nav.Link>
                           {CheckIsItAccessible("menu", "role") ? (
                             <Nav.Link onClick={() => navigate("/roles")} className={location.pathname.includes("roles") ? "active" : ""}>
                               <img src={location.pathname.includes("roles") ? listicon3 : listicon3_inactive} alt="" />
@@ -265,9 +265,7 @@ const SideBar = () => {
                             <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
                           </div> : ''}
-                         
-                        </div>
-                        {showSidebar ?
+                          {showSidebar ?
                             <a onClick={() => setshowSidebar(false)}>
                               <div className="back-arrow bottom-back">
                                 <img src={backArrow} alt="" />
@@ -275,8 +273,10 @@ const SideBar = () => {
                             </a> : <a onClick={() => setshowSidebar(true)}>
                               <div className="back-arrow bottom-back">
                                 <img className="open-arrow" src={backArrow} alt="" />
+
                               </div>
                             </a>}
+                        </div>
                           {showUserDetail &&
                             <div className="user-detail">
                               <div className="d-flex align-items-center p-4 pb-0">
@@ -304,7 +304,7 @@ const SideBar = () => {
                               <ul className="m-0 p-4 py-0 list-unstyled">
                                 {localStorage.getItem("role") == 'admin' &&
                                   <li>
-                                    <a href="/admin/setup">Admin Dashboard</a>
+                                    <a href="">Admin Dashboard</a>
                                   </li>}
                                 <li>
                                   <a onClick={handleLogout} style={{ cursor: "pointer" }}>Sign Out</a>

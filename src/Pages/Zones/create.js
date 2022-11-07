@@ -394,6 +394,7 @@ const AddZone = (props) => {
     setUpdatedZone(false);
     setZoneEdit(true);
     setEditId(id);
+    dispatch(getZoneTypesList());
     dispatch(getSingleZone(id));
     dispatch(getAllVehicles());
     dispatch(getAllCustomers());
