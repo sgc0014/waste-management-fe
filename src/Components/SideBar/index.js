@@ -177,18 +177,19 @@ const SideBar = () => {
                           <img src={SidebarlogoImage} alt="" />
                         </Navbar.Brand>
                         <Nav className="">
+                          <Nav.Link onClick={() => navigate("/features")} className={location.pathname.includes("features") ? "active" : ""}>
+                            <img src={location.pathname.includes("features") ? listicon2 : listicon2_inactive} alt="" />
+                            {/* <MdOutlineWork /> */}
+                          </Nav.Link>
+
                           {CheckIsItAccessible("menu", "contract") ? (
                             <Nav.Link onClick={() => navigate("/contracts")} className={location.pathname.includes("contracts") ? "active" : ""}>
-                              <img src={location.pathname.includes("contracts") ? listicon2 : listicon2_inactive} alt="" />
-                              {/* <MdOutlineWork /> */}
+                              <img src={location.pathname.includes("contracts") ? listicon1 : listicon1_inactive} alt="" />
+                              {/* <MdDashboard />{" "} */}
                             </Nav.Link>
                           ) : (
                             ""
                           )}
-                          <Nav.Link onClick={() => navigate("/features")} className={location.pathname.includes("features") ? "active" : ""}>
-                            <img src={location.pathname.includes("features") ? listicon1 : listicon1_inactive} alt="" />
-                            {/* <MdDashboard />{" "} */}
-                          </Nav.Link>
                           {CheckIsItAccessible("menu", "role") ? (
                             <Nav.Link onClick={() => navigate("/roles")} className={location.pathname.includes("roles") ? "active" : ""}>
                               <img src={location.pathname.includes("roles") ? listicon3 : listicon3_inactive} alt="" />
