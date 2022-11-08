@@ -68,8 +68,8 @@ const AddZone = (props) => {
   const { allVehicle, allVehicleGroup } = useSelector((state) => state.fleetReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
-  const baseURL = process.env.REACT_APP_BASE_API_URL + `user/login/`;
-  const allZoneTypesUrl = process.env.REACT_APP_BASE_API_URL + `zone/allZones/`;
+  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
+  const allZoneTypesUrl = "https://api.genio.co.il/api/" + `zone/allZones/`;
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
   const [coordinates, setCoordinates] = useState([]);
   const [allZoneTypes, setallZoneTypes] = useState([]);
@@ -301,7 +301,7 @@ const AddZone = (props) => {
   };
 
   // ===============================Start Zone Add================================
-  const baseZoneTypesurl = process.env.REACT_APP_BASE_API_URL + `zone/addZone/`;
+  const baseZoneTypesurl = "https://api.genio.co.il/api/" + `zone/addZone/`;
 
   let config = {
     headers: {
