@@ -125,18 +125,18 @@ const Header = () => {
                 <img className="info-icon" src={infoIcon} alt="" />
               </h3>
               <ul className="header-pagination">
-              {window.location.pathname != "/myprofile" && 
-              window.location.pathname != "/generalSettings"
-              ? <>
-                <li>
-                  <Nav.Link>Fleet & Customers Management</Nav.Link>
-                </li>
-                <li>/</li>
-                <li>
-                  <Nav.Link>Places</Nav.Link>
-                </li></> : <li>
-                  <Nav.Link>User Account</Nav.Link>
-                </li>}
+                {window.location.pathname != "/myprofile" &&
+                  window.location.pathname != "/generalSettings"
+                  ? <>
+                    <li>
+                      <Nav.Link>Fleet & Customers Management</Nav.Link>
+                    </li>
+                    <li>/</li>
+                    <li>
+                      <Nav.Link>Places</Nav.Link>
+                    </li></> : <li>
+                    <Nav.Link>User Account</Nav.Link>
+                  </li>}
                 <li>/</li>
                 <li>
                   <Nav.Link>{placesType}</Nav.Link>
@@ -171,7 +171,7 @@ const Header = () => {
         </div>
 
         <div className="header-right-items d-flex align-items-end">
-          {window.location.pathname == "/dashboard" ? (
+          {window.location.pathname === "/dashboard" ? (
             <div className="dashboard-header-right me-2">
               <p>Show data for</p>
               <div className="dashboard-right">

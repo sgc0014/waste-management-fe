@@ -100,6 +100,7 @@ import {
   AddNewContract,
   GetContract
 } from "../../Redux/Action/contractAction.js";
+// import { truncateSync } from "fs";
 
 const SideBar = (props) => {
   const navigate = useNavigate();
@@ -138,12 +139,6 @@ const SideBar = (props) => {
       setshowUserDetail(false);
     }
   });
-  document.addEventListener('click', function (e) {
-    var container = document.getElementsByClassName('user-detail')[0];
-    if (!container?.contains(e.target)) {
-      setshowUserDetail(false);
-    }
-  });
 
   useEffect(() => {
     let base64Url = localStorage.getItem("token")?.split('.')[1]; // token you get
@@ -160,8 +155,13 @@ const SideBar = (props) => {
   const sidebarHandleClose = () => setSidebarShow(false);
   const sidebarHandleShow = () => setSidebarShow(true);
 
-  const handleShowPopup = (val) => {
-    setshowUserDetail(val);
+  const handleShowPopup = () => {
+    if (showUserDetail) {
+      setshowUserDetail(false);
+    }
+    else {
+      setshowUserDetail(true);
+    }
   }
 
   return (
@@ -231,12 +231,12 @@ const SideBar = (props) => {
 
                     {path === "/contracts" && showSidebar ?
                       <div className="sidebar-view myContracts">
-                        {allContracts?.results?.length == 0 && (
+                        {allContracts?.results?.length === 0 && (
                           <div className="sidebar-view-page-title">
                             <h6>My <br /> Contracts</h6>
                           </div>)}
                         <div className="sidebar-view-sub-menu">
-                          {allContracts?.results?.length == 0 && (<>
+                          {allContracts?.results?.length === 0 && (<>
                             <p>There are no contracts added yet.</p>
                             <p>Kickstart your CRM by adding a your first customer</p>
                           </>)}
@@ -275,11 +275,11 @@ const SideBar = (props) => {
                       localStorage.getItem("token") ?
                         (<><div className="account-box" ref={myPorfileRef}>
                           <div className="user-image">
-                            <a onClick={() => handleShowPopup(!showUserDetail)}>
+                            <a onClick={() => handleShowPopup()}>
                               <img src={userImage} alt="" />
                             </a>
                           </div>
-                          {localStorage.getItem("role") == 'admin' && showSidebar ? <div className="user-account">
+                          {localStorage.getItem("role") === 'admin' && showSidebar ? <div className="user-account">
                             <img src={userIcon} alt="" />
                             <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
@@ -322,7 +322,7 @@ const SideBar = (props) => {
                               </ul>
                               <hr />
                               <ul className="m-0 p-4 py-0 list-unstyled">
-                                {localStorage.getItem("role") == 'admin' &&
+                                {localStorage.getItem("role") === 'admin' &&
                                   <li>
                                     <a href="/admin/setup" style={{ cursor: "pointer" }}>Admin Dashboard</a>
                                   </li>}
@@ -605,7 +605,7 @@ const SideBar = (props) => {
                                   )}
                                   <div className="subMenu-List">
                                     <Accordion>
-                                      {localStorage.getItem("role") == 'admin' && (CheckIsItAccessible("menu", "object") ||
+                                      {localStorage.getItem("role") === 'admin' && (CheckIsItAccessible("menu", "object") ||
                                         CheckIsItAccessible(
                                           "menu",
                                           "object_property"

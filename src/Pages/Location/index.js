@@ -127,7 +127,7 @@ function Location(props) {
   }, [SearchFilter])
 
   useEffect(() => {
-    if (LocationTypeAndCreatedByFilter.length == 0 && Object.keys(allLocation).length != 0) {
+    if (LocationTypeAndCreatedByFilter.length === 0 && Object.keys(allLocation).length != 0) {
       setLocationTypeAndCreatedByFilter(allLocation)
     }
   }, [allLocation])
@@ -141,9 +141,9 @@ function Location(props) {
 
   const handleDeleteModalCloseLT = () => {
     setshowDeleteModalLT(false);
-    if (currentFormType == "edit") {
+    if (currentFormType === "edit") {
       handleLocationEdit(editId, "Edit");
-    } else if (currentFormType == "add") {
+    } else if (currentFormType === "add") {
       handleShow();
     }
   };
@@ -354,7 +354,7 @@ function Location(props) {
         response.data.customers &&
           response.data.customers.map((custdata) => {
             allCustomer?.results?.map((data) => {
-              if (data.id == custdata.id) {
+              if (data.id === custdata.id) {
                 temp.push({
                   id: data.id,
                   name: data.customer_name,
@@ -364,7 +364,7 @@ function Location(props) {
           });
         setEditCustomerGroups(temp);
         allLocationType?.results?.map((locationtypedata) => {
-          if (response.data.type.id == locationtypedata.id) {
+          if (response.data.type.id === locationtypedata.id) {
             setlocationTypeEditName(locationtypedata.name);
           }
         });
@@ -604,7 +604,7 @@ function Location(props) {
 
   function cancelButtonLT(value, type = "") {
     setcurrentFormType(type);
-    if (type == "edit") {
+    if (type === "edit") {
       setshowEditModal(false);
     }
     setCancelValue(value);
@@ -618,7 +618,7 @@ function Location(props) {
 
   function cancel() {
     if (cancelValue === "createnewtype") {
-      if (currentFormType == "edit") {
+      if (currentFormType === "edit") {
         handleLocationEdit(editId, "Edit");
       } else {
         handleAddLocation();
@@ -870,7 +870,7 @@ function Location(props) {
                                 <option>Select Type</option>
                                 {allLocationType?.results?.map(
                                   (locationtypedata, index) => {
-                                    return (<option value={locationtypedata.id} selected={locationTypeEdit == locationtypedata.id}>{locationtypedata.name} </option>);
+                                    return (<option value={locationtypedata.id} selected={locationTypeEdit === locationtypedata.id}>{locationtypedata.name} </option>);
                                   }
                                 )}
                               </Form.Select>

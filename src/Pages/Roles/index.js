@@ -116,7 +116,7 @@ const Roles = (props) => {
       singleRole?.customer &&
         singleRole?.customer.map((customerdata) => {
           allCustomer?.results?.map((data) => {
-            if (data.id == customerdata.id) {
+            if (data.id === customerdata.id) {
               tempCustomers.push({
                 id: data.id,
                 name: data.customer_name,
@@ -129,7 +129,7 @@ const Roles = (props) => {
       singleRole?.contract &&
         singleRole?.contract.map((customerdata) => {
           allContracts?.results?.map((data) => {
-            if (data.id == customerdata.id) {
+            if (data.id === customerdata.id) {
               tempContracts.push({
                 id: data.id,
                 name: data.contract_name,
@@ -177,7 +177,7 @@ const Roles = (props) => {
   }
 
   useEffect(() => {
-    if (successUpdateRole == 200) {
+    if (successUpdateRole === 200) {
       dispatch(getAllRoles());
       roleHandleClose();
       dispatch(setInitialVal());

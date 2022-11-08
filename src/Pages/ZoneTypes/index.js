@@ -116,7 +116,7 @@ function Zones(props) {
       .then((response) => {
         // notifySuccess();
         toast.success("Zone Type Successfully Added.");
-        if (type == "save") {
+        if (type === "save") {
           handleClose();
         } else {
           setZoneTypesName("");

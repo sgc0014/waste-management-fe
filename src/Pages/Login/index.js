@@ -21,13 +21,13 @@ function Login() {
   const handleValidation = () => {
     let formIsValid = true;
 
-    if (email == "") {
+    if (email === "") {
       formIsValid = false;
       toast.error("Please enter email.");
       return;
     }
 
-    if (password == "") {
+    if (password === "") {
       toast.error("Please enter password.");
       formIsValid = false;
       return false;
@@ -38,7 +38,7 @@ function Login() {
 
   const loginSubmit = (e) => {
     e.preventDefault();
-    if(handleValidation()){
+    if (handleValidation()) {
       const loginData = { email: email, password: password };
       dispatch(login(loginData));
     }

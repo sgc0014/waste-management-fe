@@ -85,7 +85,7 @@ function Customers(props) {
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
   const handleCustomerTypeClose = () => {
-    if (CustomerTypeFrom == "add") {
+    if (CustomerTypeFrom === "add") {
       handleShow();
     }
     setshowCustomerType(false);
@@ -113,7 +113,7 @@ function Customers(props) {
         SingleCustomer?.city &&
           SingleCustomer?.city.map((custdata) => {
             allCity?.results?.map((data) => {
-              if (data.id == custdata.id) {
+              if (data.id === custdata.id) {
                 tempCities.push({
                   id: data.id,
                   name: data.name,
@@ -127,7 +127,7 @@ function Customers(props) {
         SingleCustomer?.zones &&
           SingleCustomer?.zones.map((custdata) => {
             allZone?.results?.map((data) => {
-              if (data.id == custdata.id) {
+              if (data.id === custdata.id) {
                 tempZones.push({
                   id: data.id,
                   name: data.name,
@@ -141,7 +141,7 @@ function Customers(props) {
         SingleCustomer?.zone_group &&
           SingleCustomer?.zone_group.map((custdata) => {
             allZoneGroups?.results?.map((data) => {
-              if (data.id == custdata.id) {
+              if (data.id === custdata.id) {
                 tempZoneGroups.push({
                   id: data.id,
                   name: data.name,
@@ -337,7 +337,7 @@ function Customers(props) {
       dispatch(getAllCustomers());
       dispatch(setInitialVal());
       clearAllCheckbox();
-      if (ButtonType == "save") {
+      if (ButtonType === "save") {
         handleClose();
       } else {
         setCustEmail("");
@@ -445,9 +445,9 @@ function Customers(props) {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
-                    {ActionType == "add"
+                    {ActionType === "add"
                       ? "Add New"
-                      : ActionType == "edit"
+                      : ActionType === "edit"
                         ? "Edit"
                         : "View"}{" "}
                     Customer
@@ -467,7 +467,7 @@ function Customers(props) {
                             placeholder="Name Here"
                             onChange={(e) => setCustName(e.target.value)}
                             value={CustName}
-                            readOnly={ActionType == "view"}
+                            readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -479,7 +479,7 @@ function Customers(props) {
                           <Form.Select
                             onChange={(e) => setCustType(e.target.value)}
                             value={CustType}
-                            disabled={ActionType == "view"}
+                            disabled={ActionType === "view"}
                           >
                             <option value="">Select type</option>
                             {/* <option value="Admin">Admin</option>
@@ -501,7 +501,7 @@ function Customers(props) {
                               );
                             })}
                           </Form.Select>
-                          {ActionType == "add" || ActionType == "edit" ? (
+                          {ActionType === "add" || ActionType === "edit" ? (
                             <Form.Text className="text-muted my-2 d-block">
                               <Nav.Link
                                 onClick={() => handleAddNewCustomerType()}
@@ -524,14 +524,14 @@ function Customers(props) {
                             selectedValues={CustCity}
                             onSelect={(data) => setCustCity(data)}
                             onRemove={(data) => setCustCity(data)}
-                            // disablePreSelectedValues={ActionType == "view"}
-                            disable={ActionType == "view"}
+                            // disablePreSelectedValues={ActionType === "view"}
+                            disable={ActionType === "view"}
                           />
                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           {/* <Form.Select
                             onChange={(e) => setCustCity(e.target.value)}
                             value={CustCity}
-                            disabled={ActionType == "view"}
+                            disabled={ActionType === "view"}
                           >
                             <option>Select City</option>
                             {allCity?.results?.map((cityData) => {
@@ -555,8 +555,8 @@ function Customers(props) {
                             selectedValues={CustZone}
                             onSelect={(data) => setCustZone(data)}
                             onRemove={(data) => setCustZone(data)}
-                            // disablePreSelectedValues={ActionType == "view"}
-                            disable={ActionType == "view"}
+                            // disablePreSelectedValues={ActionType === "view"}
+                            disable={ActionType === "view"}
                           />
                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
@@ -573,7 +573,7 @@ function Customers(props) {
                             placeholder="Costas Costas"
                             onChange={(e) => setCustUserName(e.target.value)}
                             value={CustUserName}
-                            readOnly={ActionType == "view"}
+                            readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -585,7 +585,7 @@ function Customers(props) {
                             placeholder="address 23"
                             onChange={(e) => setCustAddress(e.target.value)}
                             value={CustAddress}
-                            readOnly={ActionType == "view"}
+                            readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -600,7 +600,7 @@ function Customers(props) {
                             placeholder="+34 553 343 4343"
                             onChange={(e) => setCustMobile(e.target.value)}
                             value={CustMobile}
-                            readOnly={ActionType == "view"}
+                            readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -614,11 +614,11 @@ function Customers(props) {
                             placeholder="Email@email.com"
                             onChange={(e) => setCustEmail(e.target.value)}
                             value={CustEmail}
-                            readOnly={ActionType == "view"}
+                            readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
-                      {ActionType == "view" || ActionType == "edit" ?
+                      {ActionType === "view" || ActionType === "edit" ?
                         <Col lg={6}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>Created by</Form.Label>
@@ -645,7 +645,7 @@ function Customers(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    {ActionType == "add" ? (
+                    {ActionType === "add" ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -656,7 +656,7 @@ function Customers(props) {
                     ) : (
                       ""
                     )}
-                    {(ActionType == "edit" || ActionType == "view") && CheckIsItAccessible("delete", "customer") ? (
+                    {(ActionType === "edit" || ActionType === "view") && CheckIsItAccessible("delete", "customer") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -667,15 +667,15 @@ function Customers(props) {
                     ) : (
                       ""
                     )}
-                    {ActionType == "add" || ActionType == "edit" ? (
+                    {ActionType === "add" || ActionType === "edit" ? (
                       <Button
                         className="btn-fill"
                         variant=""
                         onClick={() => {
-                          if (ActionType == "add") {
+                          if (ActionType === "add") {
                             handleSaveCustomer("save");
                           }
-                          if (ActionType == "edit") {
+                          if (ActionType === "edit") {
                             handleUpdateCustomer();
                           }
                         }}

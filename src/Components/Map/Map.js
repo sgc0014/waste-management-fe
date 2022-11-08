@@ -21,7 +21,7 @@ const Map = (props) => {
             lng: parseFloat(place.longitude),
           }}
         />
-        {props.type == "location" ? (
+        {props.type === "location" ? (
           <Circle
             defaultCenter={{
               lat: parseFloat(place.latitude),
@@ -37,7 +37,7 @@ const Map = (props) => {
         ) : (
           ""
         )}
-        {polygonCoordinates && props.type == "city" ? (
+        {polygonCoordinates && props.type === "city" ? (
           <Polygon
             key="0"
             paths={polygonCoordinates.center[0]}
