@@ -112,7 +112,9 @@
   left: 20px;
   bottom: 90px;
   transition: all 0.5s;
-  overflow: auto;
+  overflow: unset;
+  word-break: break-all;
+
 }
 
 .user-detail ul li .active {
@@ -861,7 +863,7 @@ button.navigation-btn.btn {
   filter: inherit;
   opacity: 1;
 }
- 
+
 
 @media (max-width: 1366px) {
   .header-right-items a.add.nav-link img {
@@ -981,10 +983,12 @@ button.navigation-btn.btn {
   .dashboard-view {
     padding: 20px 0 0 0;
   }
-  .dashboard-top-header{
+
+  .dashboard-top-header {
     align-items: start;
   }
-  .dashboard-table .table tbody tr td{
+
+  .dashboard-table .table tbody tr td {
     white-space: nowrap;
   }
 }
