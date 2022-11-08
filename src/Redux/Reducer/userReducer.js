@@ -24,7 +24,9 @@ import {
   GET_SINGLE_USER,
   GET_SUCCESS_UPDATE_SINGLE_USER,
   GET_SUCCESS_DELETE_SINGLE_USER,
-  GET_SUCCESS_DELETE_SELECTED_USER
+  GET_SUCCESS_DELETE_SELECTED_USER,
+  GET_PROFILE_DETAILS,
+  POST_UPDATE_PROFILE_DETAILS
 } from "../Action/types.js";
 
 const initialState = {
@@ -185,13 +187,13 @@ const userReducer = (state = initialState, action) => {
         ...state,
         singleRole: action.payload,
       };
-      break;  
+      break;
     case SUCCESS_SINGLE_ROLE_UPDATE:
       return {
         ...state,
         successUpdateRole: action.payload,
       };
-      break; 
+      break;
     case GET_SINGLE_USER:
       return {
         ...state,
@@ -203,19 +205,33 @@ const userReducer = (state = initialState, action) => {
         ...state,
         successUpdateUser: action.payload,
       };
-      break; 
+      break;
     case GET_SUCCESS_DELETE_SINGLE_USER:
       return {
         ...state,
         successDeleteUser: action.payload,
       };
-      break;  
+      break;
     case GET_SUCCESS_DELETE_SELECTED_USER:
       return {
         ...state,
         successDeleteSelectedUser: action.payload,
       };
-      break;            
+      break;
+
+    case GET_PROFILE_DETAILS:
+      return {
+        ...state,
+        userProfile: action.payload
+      }
+
+    case POST_UPDATE_PROFILE_DETAILS:
+      return {
+        ...state,
+        userProfile: action.payload.profile,
+        successUpdateUser: action.payload.status
+      }
+
     default:
       return state;
   }

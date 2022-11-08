@@ -26,7 +26,9 @@ import {
   GET_SINGLE_USER,
   GET_SUCCESS_UPDATE_SINGLE_USER,
   GET_SUCCESS_DELETE_SINGLE_USER,
-  GET_SUCCESS_DELETE_SELECTED_USER
+  GET_SUCCESS_DELETE_SELECTED_USER,
+  GET_PROFILE_DETAILS,
+  POST_UPDATE_PROFILE_DETAILS
 } from "./types.js";
 
 // Get all customers
@@ -352,6 +354,30 @@ export const InviteCustomerUser = (data) => (dispatch) =>
 export const getInvitedCustomerResponse = (allCustomerUser) => {
   return { type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: allCustomerUser };
 };
+
+
+
+// Get profile detials
+export const getProfileDetails = (id) => (dispatch) =>
+  axios
+    .get(`user/getProfile/${id}/`)
+    .then((response) => dispatch(getProfileDetailsResponse(response.data)));
+
+export const getProfileDetailsResponse = (profile) => {
+  return { type: GET_PROFILE_DETAILS, payload: profile };
+};
+
+
+// Post update profile detials
+export const postUpdateProfileDetails = (data) => (dispatch) =>
+  axios
+    .post(`user/updateProfile/`, data)
+    .then((response) => dispatch(postUpdateProfileDetailsResponse(response)));
+
+export const postUpdateProfileDetailsResponse = (profile) => {
+  return { type: POST_UPDATE_PROFILE_DETAILS, payload: {profile: profile?.data, status:profile?.status} };
+};
+
 
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([

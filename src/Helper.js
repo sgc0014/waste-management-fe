@@ -3,15 +3,15 @@ export function CheckIsItAccessible(type, module) {
   var permissions = JSON.parse(permi);
   var role = localStorage.getItem("role");
   var res = false;
-  if (role == "admin" || role == "serviceProvider") {
+  if (role == "admin") {
     res = true;
   }
-  // else if (role == "serviceProvider") {
-  //   if (type != 'delete' && type != 'edit') {
-  //     res = true;
-  //   }
-  //   res = true;
-  // }
+  else if (role == "serviceProvider") {
+    if (type == 'edit' && module == 'role') {
+      res = false;
+    }
+    res = true;
+  }
   else {
     if (type == "menu" && permissions?.[module]) {
       res = true;
