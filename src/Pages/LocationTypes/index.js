@@ -240,6 +240,7 @@ function LocationTypes(props) {
               }
             });
           });
+        console.log("check customer groups ==> ", temp, response.data?.customers);
         setCustomerGroupsEdit(temp);
       });
   }
