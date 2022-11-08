@@ -33,6 +33,9 @@
 .invited-status {
     color: #3292EB;
 }
+.user-list-table .table-responsive {
+    overflow-x: unset;
+}
 
 .invite-user-btn {
     height: 44px;

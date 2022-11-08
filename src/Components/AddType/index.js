@@ -8,9 +8,14 @@ import {
   getLocationTypesList,
   setInitialVal,
 } from '../../Redux/Action/locationAction.js';
+import { CheckIsItAccessible } from "../../Helper.js";
+import addLocation from "../../assets/images/add_location.svg";
+import { Multiselect } from "multiselect-react-dropdown";
+import { getAllCustomers } from "../../Redux/Action/userAction";
 
 const AddType = (props) => {
   const { show, handleClose, handleAddLocation } = props;
+  const { allCustomer } = useSelector((state) => state.userReducer);
   const { successAddLocationType } = useSelector(
     (state) => state.locationReducer
   );
@@ -20,6 +25,8 @@ const AddType = (props) => {
   const [descriptionLocationType, setdescriptionLoationType] = useState('');
   const [buttonType, setbuttonType] = useState('');
   const [errors, setErrors] = useState({});
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [CustomerGroups, setCustomerGroups] = useState([]);
 
   // ======================Start Add Location Type Handle==================================
   
@@ -38,10 +45,15 @@ const AddType = (props) => {
     {
       return false;
     }
+
+    let tempCustomers = [];
+    CustomerGroups && CustomerGroups?.map((data) => tempCustomers.push(data.id));
+
     const locationtypeData = {
       name: nameLocationType,
       attribute: locationTypeAttribute,
       description: descriptionLocationType,
+      customers: tempCustomers
     };
     dispatch(saveLocationType(locationtypeData));
   };
@@ -61,6 +73,21 @@ const AddType = (props) => {
       dispatch(setInitialVal());
     }
   }, [successAddLocationType]);
+
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
+
+  useEffect(() => {
+    dispatch(getAllCustomers());
+  },[]);
 
   return (
     <>
@@ -122,6 +149,19 @@ const AddType = (props) => {
                     </FloatingLabel>
                   </Form.Group>
                 </Col>
+                {CheckIsItAccessible("assignCustomer", "location_type") && (
+                  <Col lg={12} className="my-3">
+                    <Form.Label>Assign Customer(s)</Form.Label>
+                    <Multiselect
+                      options={CustomersOptions}
+                      displayValue="name"
+                      selectedValues={CustomerGroups}
+                      onSelect={(data) => setCustomerGroups(data)}
+                      onRemove={(data) => setCustomerGroups(data)}
+                    />
+                    <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                  </Col>
+                )}
               </Row>
             </Form>
           </Modal.Body>

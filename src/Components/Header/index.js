@@ -32,12 +32,12 @@ const Header = () => {
   let SecondheaderButton = {};
   if (window.location.pathname === "/zones") {
     placesType = "zones";
-    FirstheaderButton = { title: "Zones", url: "/zones" };
-    SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
+    FirstheaderButton = { title: "Zone Types", url: "/zonetypes" };
+    SecondheaderButton = { title: "Zone Groups", url: "/zonegroups" };
   }
   if (window.location.pathname === "/location") {
     placesType = "Location";
-    FirstheaderButton = { title: "Location", url: "/location" };
+    FirstheaderButton = { title: "Location Types", url: "/locationtypes" };
     SecondheaderButton = {
       title: "Location Groups",
       url: "/locationtypegroup",
@@ -55,14 +55,14 @@ const Header = () => {
     placesType = "Location Group";
     FirstheaderButton = { title: "Location", url: "/location" };
     SecondheaderButton = {
-      title: "Location Groups",
-      url: "/locationtypegroup",
+      title: "Location Types",
+      url: "/locationtypes",
     };
   }
   if (window.location.pathname === "/zonetypes") {
     placesType = "Zone Type";
     FirstheaderButton = { title: "Zones", url: "/zones" };
-    SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
+    SecondheaderButton = { title: "Zone Groups", url: "/zonegroups" };
   }
   if (window.location.pathname === "/zonegroups") {
     placesType = "Zone Group";
@@ -70,15 +70,21 @@ const Header = () => {
     SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
   }
   if (window.location.pathname === "/customers") {
-    FirstheaderButton = { title: "Customers", url: "/customers" };
-    SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
+    // FirstheaderButton = { title: "Customers", url: "/customers" };
+    FirstheaderButton = { title: "Customer Types", url: "/customertypes" };
   }
   if (window.location.pathname === "/customertypes") {
     FirstheaderButton = { title: "Customers", url: "/customers" };
-    SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
+    // SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
   }
   if (window.location.pathname === "/cities") {
     FirstheaderButton = { title: "cities", url: "/cities" };
+  }
+  if (window.location.pathname === "/vehicles") {
+    FirstheaderButton = { title: "Vehicle Groups", url: "/vehicleGroups" };
+  }
+  if (window.location.pathname === "/vehicleGroups") {
+    FirstheaderButton = { title: "Vehicles", url: "/vehicles" };
   }
 
   const handleLogout = () => {
@@ -119,7 +125,9 @@ const Header = () => {
                 <img className="info-icon" src={infoIcon} alt="" />
               </h3>
               <ul className="header-pagination">
-              {window.location.pathname != "/myprofile" ? <>
+              {window.location.pathname != "/myprofile" && 
+              window.location.pathname != "/generalSettings"
+              ? <>
                 <li>
                   <Nav.Link>Fleet & Customers Management</Nav.Link>
                 </li>
