@@ -115,7 +115,7 @@ const Profile = (props) => {
   }
 
   useEffect(() => {
-    if (successDeleteUser == 204) {
+    if (successDeleteUser === 204) {
       deleteModalHandleClose();
       dispatch(setInitialVal());
       toast.success("User deleted successfully.");
@@ -141,15 +141,15 @@ const Profile = (props) => {
       toast.error("Please Enter First Name");
       requiredCheck = true;
     }
-    if (LastName == "") {
+    if (LastName === "") {
       toast.error("Please Enter Last Name");
       requiredCheck = true;
     }
-    if (Email == "") {
+    if (Email === "") {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (Role == "") {
+    if (Role === "") {
       toast.error("Please select role");
       requiredCheck = true;
     }
@@ -171,7 +171,7 @@ const Profile = (props) => {
   }
 
   useEffect(() => {
-    if (successUpdateUser == 200) {
+    if (successUpdateUser === 200) {
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
     }
@@ -207,7 +207,7 @@ const Profile = (props) => {
                       <h3>{userProfile?.first_name} {userProfile?.last_name}</h3>
                       <p>{userProfile?.role} </p>
                     </div>
-                    {localStorage.getItem("role") == 'serviceProvider' &&
+                    {localStorage.getItem("role") === 'serviceProvider' &&
                       <><div className="contracts-box">
                         <h6>3</h6>
                         <p>Contracts</p>
@@ -233,7 +233,7 @@ const Profile = (props) => {
                           <Nav.Item>
                             <Nav.Link eventKey="security">Security</Nav.Link>
                           </Nav.Item>
-                          {(localStorage.getItem("role") == 'serviceProvider' || localStorage.getItem("role") == 'customer') &&
+                          {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'customer') &&
                             <Nav.Item>
                               <Nav.Link eventKey="MyContract">My Contract</Nav.Link>
                             </Nav.Item>}
@@ -265,25 +265,25 @@ const Profile = (props) => {
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>First Name</Form.Label>
-                                              <Form.Control className="" type="name" placeholder="Name" value={FirstName} onChange={(e) => setFirstName(e.target.value)} readOnly={ActionType == 'view'} />
+                                              <Form.Control className="" type="name" placeholder="Name" value={FirstName} onChange={(e) => setFirstName(e.target.value)} readOnly={ActionType === 'view'} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Last Name</Form.Label>
-                                              <Form.Control className="" type="name" placeholder="Name" value={LastName} onChange={(e) => setLastName(e.target.value)} readOnly={ActionType == 'view'} />
+                                              <Form.Control className="" type="name" placeholder="Name" value={LastName} onChange={(e) => setLastName(e.target.value)} readOnly={ActionType === 'view'} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Email</Form.Label>
-                                              <Form.Control className="" type="email" placeholder="emma@gmail.com" value={Email} onChange={(e) => setEmail(e.target.value)} readOnly={ActionType == 'view'} />
+                                              <Form.Control className="" type="email" placeholder="emma@gmail.com" value={Email} onChange={(e) => setEmail(e.target.value)} readOnly={ActionType === 'view'} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Phone</Form.Label>
-                                              <Form.Control className="" type="number" placeholder="+69 6958790379" value={Phone} onChange={(e) => setPhone(e.target.value)} readOnly={ActionType == 'view'} />
+                                              <Form.Control className="" type="number" placeholder="+69 6958790379" value={Phone} onChange={(e) => setPhone(e.target.value)} readOnly={ActionType === 'view'} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={12}>
@@ -302,7 +302,7 @@ const Profile = (props) => {
                                                     type="checkbox"
                                                     id="accountAdmin"
                                                     checked
-                                                    disabled={ActionType == 'view'}
+                                                    disabled={ActionType === 'view'}
                                                   />
                                                 </div>
                                                 <div className="new-user-role-title">
@@ -335,8 +335,8 @@ const Profile = (props) => {
                                     <Col lg={6}>
 
                                       {/* <div className="city-location-right text-right">
-                                        {ActionType == 'view' && <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={deleteicon} alt="" /></a>}
-                                        <Button className="city-location-btn-delete ms-3" variant="" onClick={() => setActionType('edit')} disabled={ActionType == 'edit'} >Edit</Button>
+                                        {ActionType === 'view' && <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={deleteicon} alt="" /></a>}
+                                        <Button className="city-location-btn-delete ms-3" variant="" onClick={() => setActionType('edit')} disabled={ActionType === 'edit'} >Edit</Button>
                                       </div > */}
                                     </Col >
                                   </Row >

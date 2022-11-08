@@ -265,7 +265,7 @@ export const login = (data) => (dispatch) => {
 
 export const getLoginResponse = (res) => {
   console.log("res login", res)
-  if (res.status == 200) {
+  if (res.status === 200) {
     localStorage.setItem("first_name", res.data.first_name)
     localStorage.setItem("last_name", res.data.last_name)
     localStorage.setItem("email", res.data.email)
@@ -375,7 +375,7 @@ export const postUpdateProfileDetails = (data) => (dispatch) =>
     .then((response) => dispatch(postUpdateProfileDetailsResponse(response)));
 
 export const postUpdateProfileDetailsResponse = (profile) => {
-  return { type: POST_UPDATE_PROFILE_DETAILS, payload: {profile: profile?.data, status:profile?.status} };
+  return { type: POST_UPDATE_PROFILE_DETAILS, payload: { profile: profile?.data, status: profile?.status } };
 };
 
 

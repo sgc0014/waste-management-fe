@@ -278,7 +278,7 @@ function Customertypes(props) {
       dispatch(getAllCustomerUsers());
       dispatch(setInitialVal());
       clearAllCheckbox();
-      if (ButtonType == "save") {
+      if (ButtonType === "save") {
         setshowAddCustomer(false);
       } else {
         setCustEmail("");
@@ -319,7 +319,7 @@ function Customertypes(props) {
 
   const handleCustomerTypeClose = () => {
     handleClose();
-    if (CustomerTypeFrom == "add") {
+    if (CustomerTypeFrom === "add") {
       setshowAddCustomer(true);
     }
   };
@@ -685,7 +685,7 @@ function Customertypes(props) {
                     placeholder="Name Here"
                     onChange={(e) => setCustName(e.target.value)}
                     value={CustName}
-                    readOnly={ActionType == "view"}
+                    readOnly={ActionType === "view"}
                   />
                 </Form.Group>
               </Col>
@@ -697,7 +697,7 @@ function Customertypes(props) {
                   <Form.Select
                     onChange={(e) => setCustType(e.target.value)}
                     value={CustType}
-                    disabled={ActionType == "view"}
+                    disabled={ActionType === "view"}
                   >
                     <option value="">Select type</option>
                     {allCustomerType?.results?.map((cusData) => {
@@ -708,7 +708,7 @@ function Customertypes(props) {
                       );
                     })}
                   </Form.Select>
-                  {ActionType == "add" || ActionType == "edit" ? (
+                  {ActionType === "add" || ActionType === "edit" ? (
                     <Form.Text className="text-muted my-2 d-block">
                       <Nav.Link onClick={() => handleAddNewCustomerType()}>
                         + Create New Type
@@ -729,8 +729,8 @@ function Customertypes(props) {
                     selectedValues={CustCity}
                     onSelect={(data) => setCustCity(data)}
                     onRemove={(data) => setCustCity(data)}
-                    // disablePreSelectedValues={ActionType == "view"}
-                    disable={ActionType == "view"}
+                    // disablePreSelectedValues={ActionType === "view"}
+                    disable={ActionType === "view"}
                   />
                   <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                 </Form.Group>
@@ -744,8 +744,8 @@ function Customertypes(props) {
                     selectedValues={CustZone}
                     onSelect={(data) => setCustZone(data)}
                     onRemove={(data) => setCustZone(data)}
-                    // disablePreSelectedValues={ActionType == "view"}
-                    disable={ActionType == "view"}
+                    // disablePreSelectedValues={ActionType === "view"}
+                    disable={ActionType === "view"}
                   />
                   <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                 </Form.Group>
@@ -762,7 +762,7 @@ function Customertypes(props) {
                     placeholder="Costas Costas"
                     onChange={(e) => setCustUserName(e.target.value)}
                     value={CustUserName}
-                    readOnly={ActionType == "view"}
+                    readOnly={ActionType === "view"}
                   />
                 </Form.Group>
               </Col>
@@ -774,7 +774,7 @@ function Customertypes(props) {
                     placeholder="address 23"
                     onChange={(e) => setCustAddress(e.target.value)}
                     value={CustAddress}
-                    readOnly={ActionType == "view"}
+                    readOnly={ActionType === "view"}
                   />
                 </Form.Group>
               </Col>
@@ -789,7 +789,7 @@ function Customertypes(props) {
                     placeholder="+34 553 343 4343"
                     onChange={(e) => setCustMobile(e.target.value)}
                     value={CustMobile}
-                    readOnly={ActionType == "view"}
+                    readOnly={ActionType === "view"}
                   />
                 </Form.Group>
               </Col>
@@ -803,7 +803,7 @@ function Customertypes(props) {
                     placeholder="Email@email.com"
                     onChange={(e) => setCustEmail(e.target.value)}
                     value={CustEmail}
-                    readOnly={ActionType == "view"}
+                    readOnly={ActionType === "view"}
                   />
                 </Form.Group>
               </Col>

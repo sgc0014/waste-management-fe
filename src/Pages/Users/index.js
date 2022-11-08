@@ -179,19 +179,19 @@ const Users = (props) => {
       toast.error("Please Enter First Name");
       requiredCheck = true;
     }
-    if (LastName == "") {
+    if (LastName === "") {
       toast.error("Please Enter Last Name");
       requiredCheck = true;
     }
-    if (Email == "") {
+    if (Email === "") {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (ActionType == 'add' && Password == "") {
+    if (ActionType === 'add' && Password === "") {
       toast.error("Please Enter Password");
       requiredCheck = true;
     }
-    if (Role == "") {
+    if (Role === "") {
       toast.error("Please select role");
       requiredCheck = true;
     }
@@ -207,7 +207,7 @@ const Users = (props) => {
       change_password: ChangePassword ? true : false,
       password_complexity: PasswordComplexity ? true : false
     };
-    if (ActionType == 'invite') {
+    if (ActionType === 'invite') {
       dispatch(InviteCustomerUser(createData));
     }
     else {
@@ -216,7 +216,7 @@ const Users = (props) => {
   }
 
   useEffect(() => {
-    if (successAddCustomerUser == 201) {
+    if (successAddCustomerUser === 201) {
       dispatch(getAllCustomerUsers());
       addUserHandleClose();
       dispatch(setInitialVal());
@@ -225,7 +225,7 @@ const Users = (props) => {
   }, [successAddCustomerUser]);
 
   useEffect(() => {
-    if (successInviteCustomerUser == 201) {
+    if (successInviteCustomerUser === 201) {
       dispatch(getAllCustomerUsers());
       addUserHandleClose();
       dispatch(setInitialVal());
@@ -258,15 +258,15 @@ const Users = (props) => {
       toast.error("Please Enter First Name");
       requiredCheck = true;
     }
-    if (LastName == "") {
+    if (LastName === "") {
       toast.error("Please Enter Last Name");
       requiredCheck = true;
     }
-    if (Email == "") {
+    if (Email === "") {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (Role == "") {
+    if (Role === "") {
       toast.error("Please select role");
       requiredCheck = true;
     }
@@ -285,7 +285,7 @@ const Users = (props) => {
   }
 
   useEffect(() => {
-    if (successUpdateUser == 200) {
+    if (successUpdateUser === 200) {
       dispatch(getAllCustomerUsers());
       addUserHandleClose();
       dispatch(setInitialVal());
@@ -298,7 +298,7 @@ const Users = (props) => {
   }
 
   useEffect(() => {
-    if (successDeleteUser == 204) {
+    if (successDeleteUser === 204) {
       dispatch(getAllCustomerUsers());
       deleteModalHandleClose();
       dispatch(setInitialVal());
@@ -570,7 +570,7 @@ const Users = (props) => {
           onHide={addUserHandleClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>{ActionType == 'invite' ? 'Invite New User' : (ActionType == 'edit' ? 'Edit User' : 'Add New User')}</Modal.Title>
+            <Modal.Title>{ActionType === 'invite' ? 'Invite New User' : (ActionType === 'edit' ? 'Edit User' : 'Add New User')}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <Form className="model-user-fild">
@@ -635,7 +635,7 @@ const Users = (props) => {
                       />
                     </Form.Group>
                   </Col> : ''}
-                {(RoleVal == 'admin' || RoleVal == 'customerAdmin' || RoleVal == 'serviceProvider') &&
+                {(RoleVal === 'admin' || RoleVal === 'customerAdmin' || RoleVal === 'serviceProvider') &&
                   <><Col lg={12}>
                     <Form.Group className="" controlId="">
                       <Form.Label>
@@ -653,7 +653,7 @@ const Users = (props) => {
                                   inline
                                   type="checkbox"
                                   id="accountAdmin"
-                                  checked={Role == data.id}
+                                  checked={Role === data.id}
                                   onChange={() => setRole(data.id)}
                                 />
                               </div>
@@ -723,10 +723,10 @@ const Users = (props) => {
             </div>
             <div className="model-footer-right">
               <button type="button" class="zone-btn-save btn" onClick={() => {
-                if (ActionType == 'add' || ActionType == '') { handleCreateUser(); }
-                else if (ActionType == 'edit') { handleUpdateUser(); }
+                if (ActionType === 'add' || ActionType === '') { handleCreateUser(); }
+                else if (ActionType === 'edit') { handleUpdateUser(); }
               }}>
-                {ActionType == 'invite' ? 'Invite' : (ActionType == 'edit' ? 'Update' : 'Create')}
+                {ActionType === 'invite' ? 'Invite' : (ActionType === 'edit' ? 'Update' : 'Create')}
               </button>
             </div>
           </Modal.Footer>

@@ -150,7 +150,7 @@ function Contracts(props) {
 
   const handleSaveContract = (type) => {
     setcontractTab(type);
-    if (type == 'accountInfo') {
+    if (type === 'accountInfo') {
       let requiredCheck = false;
       if (ContractName === "") {
         toast.error("Please enter contract name");
@@ -180,7 +180,7 @@ function Contracts(props) {
         toast.error("Please enter number of vehicles");
         requiredCheck = true;
       }
-      if (Services.length == 0) {
+      if (Services.length === 0) {
         toast.error("Please select any services");
         requiredCheck = true;
       }
@@ -189,7 +189,7 @@ function Contracts(props) {
       }
       setcontractTab('contractMembers');
     }
-    else if (type == "contractMembers") {
+    else if (type === "contractMembers") {
       let requiredCheck = false;
       var invitedMembers = ContactMembers[0]?.invited;
       if (!invitedMembers) {
@@ -201,7 +201,7 @@ function Contracts(props) {
       }
       setcontractTab('generalSettings');
     }
-    else if (type == "generalSettings") {
+    else if (type === "generalSettings") {
       let requiredCheck = false;
       if (Currency === "") {
         toast.error("Please select currency");
@@ -232,7 +232,7 @@ function Contracts(props) {
       }
       setcontractTab('contractMapCoverage');
     }
-    else if (type == "contractMapCoverage") {
+    else if (type === "contractMapCoverage") {
       let requiredCheck = false;
       if (Address === "") {
         toast.error("Please enter address");
@@ -243,7 +243,7 @@ function Contracts(props) {
       }
       setcontractTab('review');
     }
-    else if (type == "save") {
+    else if (type === "save") {
       const contractData = {
         "contract_name": ContractName,
         "contract_type": ContractType,
@@ -320,7 +320,7 @@ function Contracts(props) {
       toast.error("Please select role");
       requiredCheck = true;
     }
-    if (email == 0) {
+    if (email === 0) {
       toast.error("Please enter email");
       requiredCheck = true;
     }
@@ -332,7 +332,7 @@ function Contracts(props) {
   }
 
   // useEffect(() => {
-  //   if (successInvitedContract == 200) {
+  //   if (successInvitedContract === 200) {
   //     toast.success("User invited successfully");
   //     var newVal = ContactMembers;
   //     newVal[CurrentIndex].invited = true;
@@ -571,22 +571,22 @@ function Contracts(props) {
                                       <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
                                       <div className="select-zone-number">
                                         <a href="javascript:void(0)" onClick={() => setNumberOfZones("1-3")}>
-                                          <div className={NumberOfZones == '1-3' ? "zone-number-box active" : "zone-number-box"}>
+                                          <div className={NumberOfZones === '1-3' ? "zone-number-box active" : "zone-number-box"}>
                                             <p>1-3</p>
                                           </div>
                                         </a>
                                         <a href="javascript:void(0)" onClick={() => setNumberOfZones("3-10")}>
-                                          <div className={NumberOfZones == '3-10' ? "zone-number-box active" : "zone-number-box"}>
+                                          <div className={NumberOfZones === '3-10' ? "zone-number-box active" : "zone-number-box"}>
                                             <p>3-10</p>
                                           </div>
                                         </a>
                                         <a href="javascript:void(0)" onClick={() => setNumberOfZones("10-50")}>
-                                          <div className={NumberOfZones == '10-50' ? "zone-number-box active" : "zone-number-box"}>
+                                          <div className={NumberOfZones === '10-50' ? "zone-number-box active" : "zone-number-box"}>
                                             <p>10-50</p>
                                           </div>
                                         </a>
                                         <a href="javascript:void(0)" onClick={() => setNumberOfZones("50+")}>
-                                          <div className={NumberOfZones == '50+' ? "zone-number-box active" : "zone-number-box"}>
+                                          <div className={NumberOfZones === '50+' ? "zone-number-box active" : "zone-number-box"}>
                                             <p>50+</p>
                                           </div>
                                         </a>
@@ -599,22 +599,22 @@ function Contracts(props) {
                                       <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
                                       <div className="select-zone-number">
                                         <a href="javascript:void(0)" onClick={() => setNumberOfCities("1-3")}>
-                                          <div className={NumberOfCities == '1-3' ? "zone-number-box active" : "zone-number-box"}>
+                                          <div className={NumberOfCities === '1-3' ? "zone-number-box active" : "zone-number-box"}>
                                             <p>1-3</p>
                                           </div>
                                         </a>
                                         <a href="javascript:void(0)" onClick={() => setNumberOfCities("3-10")}>
-                                          <div className={NumberOfCities == '3-10' ? "zone-number-box active" : "zone-number-box"}>
+                                          <div className={NumberOfCities === '3-10' ? "zone-number-box active" : "zone-number-box"}>
                                             <p>3-10</p>
                                           </div>
                                         </a>
                                         <a href="javascript:void(0)" onClick={() => setNumberOfCities("10-50")}>
-                                          <div className={NumberOfCities == '10-50' ? "zone-number-box active" : "zone-number-box"}>
+                                          <div className={NumberOfCities === '10-50' ? "zone-number-box active" : "zone-number-box"}>
                                             <p>10-50</p>
                                           </div>
                                         </a>
                                         <a href="javascript:void(0)" onClick={() => setNumberOfCities("50+")}>
-                                          <div className={NumberOfCities == '50+' ? "zone-number-box active" : "zone-number-box"}>
+                                          <div className={NumberOfCities === '50+' ? "zone-number-box active" : "zone-number-box"}>
                                             <p>50+</p>
                                           </div>
                                         </a>
@@ -650,7 +650,7 @@ function Contracts(props) {
                                               id="service"
                                               value={data.id}
                                               onChange={(e) => setServiceLever(e.target.value)}
-                                              checked={ServiceLever == data.id}
+                                              checked={ServiceLever === data.id}
                                             />
                                           </div>
                                         </div>))}
@@ -765,7 +765,7 @@ function Contracts(props) {
                                           <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
                                         </div>
                                       </Col>
-                                      {(ContactMembers.length - 1) == index ?
+                                      {(ContactMembers.length - 1) === index ?
                                         <Col lg={12}>
                                           <Form.Text className="text-muted my-2 d-block">
                                             <Nav.Link onClick={() => InviteAnotherMember()} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>
@@ -1121,7 +1121,7 @@ function Contracts(props) {
                                     <Form.Group className="mb-5 services-box" controlId="">
                                       <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
                                       {ServiceLevelAgreements?.results?.map((data) => {
-                                        if (data.id == ServiceLever) {
+                                        if (data.id === ServiceLever) {
                                           return (<div className="services-agreement-box">
                                             <div className="services-agreement-box-left">
                                               <div className="services-image">
@@ -1137,7 +1137,7 @@ function Contracts(props) {
                                                 name="group1"
                                                 type="radio"
                                                 id="service"
-                                                checked={ServiceLever == data.id}
+                                                checked={ServiceLever === data.id}
                                               />
                                             </div>
                                           </div>)
@@ -1229,7 +1229,7 @@ function Contracts(props) {
                                                 <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
                                               </div>
                                             </Col>
-                                            {(ContactMembers.length - 1) == index ?
+                                            {(ContactMembers.length - 1) === index ?
                                               <Col lg={12}>
                                                 <Form.Text className="text-muted my-2 d-block">
                                                   <Nav.Link onClick={() => setcontractTab("contractMembers")} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>

@@ -152,11 +152,11 @@ function LocationTypeGroup(props) {
 
   // Start Location Type Group  Edit
   const handleLocationTypeGroupEdit = (type, editId) => {
-    if (type == "edit") {
+    if (type === "edit") {
       setshowEditModal(true);
       setshowViewModal(false);
     }
-    if (type == "view") {
+    if (type === "view") {
       setshowViewModal(true);
       setshowEditModal(false);
     }
@@ -166,14 +166,14 @@ function LocationTypeGroup(props) {
     dispatch(getLocationDetail());
     dispatch(getAllCustomers());
   };
-  
+
   useEffect(() => {
     if (singleLocationGroup) {
       let temp = [];
       singleLocationGroup?.location &&
         singleLocationGroup?.location.map((locationdata) => {
           allLocation?.results?.map((data) => {
-            if (data.id == locationdata.id) {
+            if (data.id === locationdata.id) {
               temp.push({
                 id: data.id,
                 name: data.name,
@@ -187,7 +187,7 @@ function LocationTypeGroup(props) {
       singleLocationGroup?.customer &&
         singleLocationGroup?.customer.map((customerdata) => {
           allCustomer?.results?.map((data) => {
-            if (data.id == customerdata.id) {
+            if (data.id === customerdata.id) {
               tempCustomers.push({
                 id: data.id,
                 name: data.customer_name,
@@ -196,7 +196,7 @@ function LocationTypeGroup(props) {
           });
         });
       setCustomers([...tempCustomers]);
-      if (tempCustomers.length == 0) {
+      if (tempCustomers.length === 0) {
         customerRef?.current?.resetSelectedValues();
       }
       setLocationTypeGroupEditNameM(singleLocationGroup.name);

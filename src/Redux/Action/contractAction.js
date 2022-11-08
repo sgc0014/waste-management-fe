@@ -64,7 +64,7 @@ export const getServicesResponse = (ContractAddedResponse) => {
 // Invite user member
 export const InviteContractMember = (data, index) => (dispatch) =>
   axios
-    .post(index == 0 ? "/contract/inviteContractCustomerAdmin/" : "/contract/inviteContractUsers/", data)
+    .post(index === 0 ? "/contract/inviteContractCustomerAdmin/" : "/contract/inviteContractUsers/", data)
     .then((response) => dispatch(getContractInvitedResponse(response.status)));
 
 export const getContractInvitedResponse = (ContractInvitedResponse) => {
@@ -100,6 +100,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_ADD_CONTRACT, payload: {} }),
     dispatch({ type: GET_SUCCESS_INVITED_CONTRACT, payload: {} }),
     dispatch({ type: GET_SUCCESS_CONTRACT_GENERAL_SETTING, payload: {} }),
-    dispatch({ type: GET_SUCCESS_CONTRACT_MAP_COVERAGE, payload: {}})
+    dispatch({ type: GET_SUCCESS_CONTRACT_MAP_COVERAGE, payload: {} })
   ]);
 };

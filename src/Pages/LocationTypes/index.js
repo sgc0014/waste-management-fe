@@ -201,11 +201,11 @@ function LocationTypes(props) {
 
   // Start Lcoation Type Edit
   function handleLocationTypeEdit(type, editId) {
-    if (type == "edit") {
+    if (type === "edit") {
       setshowEditModal(true);
       setshowViewModal(false);
     }
-    if (type == "view") {
+    if (type === "view") {
       setshowViewModal(true);
       setshowEditModal(false);
     }
@@ -232,7 +232,7 @@ function LocationTypes(props) {
         response.data?.customers &&
           response.data?.customers.map((custdata) => {
             allCustomer?.results?.map((data) => {
-              if (data.id == custdata.id) {
+              if (data.id === custdata.id) {
                 temp.push({
                   id: data.id,
                   name: data.customer_name,

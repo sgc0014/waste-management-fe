@@ -84,7 +84,7 @@ const GeneralSettings = (props) => {
   }
 
   useEffect(() => {
-    if (successDeleteUser == 204) {
+    if (successDeleteUser === 204) {
       deleteModalHandleClose();
       dispatch(setInitialVal());
       toast.success("User deleted successfully.");
@@ -98,15 +98,15 @@ const GeneralSettings = (props) => {
       toast.error("Please Enter First Name");
       requiredCheck = true;
     }
-    if (LastName == "") {
+    if (LastName === "") {
       toast.error("Please Enter Last Name");
       requiredCheck = true;
     }
-    if (Email == "") {
+    if (Email === "") {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (Role == "") {
+    if (Role === "") {
       toast.error("Please select role");
       requiredCheck = true;
     }
@@ -125,7 +125,7 @@ const GeneralSettings = (props) => {
   }
 
   useEffect(() => {
-    if (successUpdateUser == 200) {
+    if (successUpdateUser === 200) {
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
     }

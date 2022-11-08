@@ -58,7 +58,7 @@ const EditPolygonGoogleMap = (props) => {
     for (var i = 0; i < colors.length; ++i) {
       var currColor = colors[i];
       colorButtons[currColor].style.border =
-        currColor == color ? "2px solid #789" : "2px solid #fff";
+        currColor === color ? "2px solid #789" : "2px solid #fff";
     }
 
     // Retrieves the current options from the drawing manager and replaces the
@@ -82,7 +82,7 @@ const EditPolygonGoogleMap = (props) => {
 
   const setSelectedShapeColor = (color) => {
     if (selectedShape) {
-      if (selectedShape.type == google.maps.drawing.OverlayType.POLYLINE) {
+      if (selectedShape.type === google.maps.drawing.OverlayType.POLYLINE) {
         selectedShape.set("strokeColor", color);
       } else {
         selectedShape.set("fillColor", color);
@@ -388,7 +388,7 @@ const EditPolygonGoogleMap = (props) => {
     // searchBox.addListener("places_changed", function () {
     //   var places = searchBox.getPlaces();
 
-    //   if (places.length == 0) {
+    //   if (places.length === 0) {
     //     return;
     //   }
 

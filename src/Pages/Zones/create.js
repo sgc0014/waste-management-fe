@@ -412,7 +412,7 @@ const AddZone = (props) => {
       singleZone?.customer &&
         singleZone?.customer.map((customerdata) => {
           allCustomer?.results?.map((data) => {
-            if (data.id == customerdata) {
+            if (data.id === customerdata) {
               tempCustomers.push({
                 id: data.id,
                 name: data.customer_name,
@@ -425,7 +425,7 @@ const AddZone = (props) => {
       singleZone?.vehicles &&
         singleZone?.vehicles.map((customerdata) => {
           allVehicle?.results?.map((data) => {
-            if (data.id == customerdata) {
+            if (data.id === customerdata) {
               tempVehicles.push({
                 id: data.id,
                 name: data.vehicle_name,
@@ -438,7 +438,7 @@ const AddZone = (props) => {
       singleZone?.vehiclesGroups &&
         singleZone?.vehiclesGroups.map((customerdata) => {
           allVehicleGroup?.results?.map((data) => {
-            if (data.id == customerdata) {
+            if (data.id === customerdata) {
               tempVehicleGroups.push({
                 id: data.id,
                 name: data.vehicle_group_name,
@@ -461,10 +461,10 @@ const AddZone = (props) => {
   };
 
   const handleUpdateZone = () => {
-    if (EditZoneName == "") {
+    if (EditZoneName === "") {
       toast.error("Please enter zone name");
     }
-    if (EditZoneType == "") {
+    if (EditZoneType === "") {
       toast.error("Please select any zone type");
     }
     let cordinates_data = {
@@ -918,7 +918,7 @@ const AddZone = (props) => {
                       {allZoneType?.results?.map((data) => (
                         <option
                           value={data.id}
-                          selected={EditZoneType == data.id}
+                          selected={EditZoneType === data.id}
                         >
                           {data.name}
                         </option>
