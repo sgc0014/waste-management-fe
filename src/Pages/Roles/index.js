@@ -12,6 +12,7 @@ import {
   Pagination,
   Modal,
 } from "react-bootstrap";
+import { CheckIsItAccessible } from "../../Helper.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getAllRoles,
