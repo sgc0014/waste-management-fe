@@ -7,7 +7,8 @@ import {
   GET_SUCCESS_CONTRACT_GENERAL_SETTING,
   GET_SUCCESS_GET_CONTRACT,
   GET_SUCCESS_GET_SERVICE_LEVEL,
-  GET_SUCCESS_GET_SERVICES
+  GET_SUCCESS_GET_SERVICES,
+  GET_SUCCESS_CONTRACT_MAP_COVERAGE
 } from "./types.js";
 
 // Get zone types
@@ -80,6 +81,16 @@ export const getAddedContractGeneralSettingResponse = (ContractInvitedResponse) 
   return { type: GET_SUCCESS_CONTRACT_GENERAL_SETTING, payload: ContractInvitedResponse };
 };
 
+// save address coverage
+export const AddContractMapCoverage = (data) => (dispatch) =>
+  axios
+    .post("/contract/addMapCoverage/", data)
+    .then((response) => dispatch(getAddedContractCoverageResponse(response.status)));
+
+export const getAddedContractCoverageResponse = (ContractInvitedResponse) => {
+  return { type: GET_SUCCESS_CONTRACT_MAP_COVERAGE, payload: ContractInvitedResponse };
+};
+
 export const AddNewContract = (show) => (dispatch) =>
   dispatch({ type: SHOW_ADD_NEW_CONTRACT, payload: show });
 
@@ -89,5 +100,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_ADD_CONTRACT, payload: {} }),
     dispatch({ type: GET_SUCCESS_INVITED_CONTRACT, payload: {} }),
     dispatch({ type: GET_SUCCESS_CONTRACT_GENERAL_SETTING, payload: {} }),
+    dispatch({ type: GET_SUCCESS_CONTRACT_MAP_COVERAGE, payload: {}})
   ]);
 };

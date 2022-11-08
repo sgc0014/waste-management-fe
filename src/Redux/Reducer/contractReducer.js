@@ -5,7 +5,8 @@ import {
   GET_SUCCESS_CONTRACT_GENERAL_SETTING,
   GET_SUCCESS_GET_CONTRACT,
   GET_SUCCESS_GET_SERVICE_LEVEL,
-  GET_SUCCESS_GET_SERVICES
+  GET_SUCCESS_GET_SERVICES,
+  GET_SUCCESS_CONTRACT_MAP_COVERAGE
 } from "../Action/types.js";
 
 const initialState = {
@@ -15,8 +16,9 @@ const initialState = {
   showAddNewContract: false,
   successContractGeneralSetting: {},
   ServiceLevelAgreements: {},
-  AllServices: {}
-};
+  AllServices: {},
+  successContractMapCoverage: {}
+}  
 
 const contractReducer = (state = initialState, action) => {
   switch (action.type) {
@@ -66,6 +68,11 @@ const contractReducer = (state = initialState, action) => {
         ...state,
         AllServices: action.payload,
       };
+    case GET_SUCCESS_CONTRACT_MAP_COVERAGE:
+      return {
+        ...state,
+        successContractMapCoverage: action.payload,
+      };  
     default:
       return state;
   }

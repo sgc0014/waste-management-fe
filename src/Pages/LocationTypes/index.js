@@ -73,16 +73,13 @@ function LocationTypes(props) {
   const [FilterModal, setFilterModal] = useState(false)
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [CustomerGroups, setCustomerGroups] = useState("");
+  const [CustomerGroupsEdit, setCustomerGroupsEdit] = useState([]);
 
   const { allCustomer } = useSelector((state) => state.userReducer);
   const [showFilterModal1, setShowFilterModal1] = useState(false);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("");
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
-
-
-
-
 
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -219,7 +216,6 @@ function LocationTypes(props) {
     axios
       .get(
         `https://api.genio.co.il/api/location/accessSingleLocationType/${editId}/`,
-
         {
           headers: {
             Accept: "application/json",
@@ -232,6 +228,19 @@ function LocationTypes(props) {
         setlocationTypeAttributeEdit(response.data.attribute);
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);
+        let temp = [];
+        response.data?.customers &&
+          response.data?.customers.map((custdata) => {
+            allCustomer?.results?.map((data) => {
+              if (data.id == custdata.id) {
+                temp.push({
+                  id: data.id,
+                  name: data.customer_name,
+                });
+              }
+            });
+          });
+          setCustomerGroupsEdit(temp);
       });
   }
   //End Lcoation Type Edit
@@ -258,6 +267,10 @@ function LocationTypes(props) {
     if (requiredCheck) {
       return false;
     }
+
+    let tempCustomers = [];
+    CustomerGroupsEdit && CustomerGroupsEdit?.map((data) => tempCustomers.push(data.id));
+
     axios
       .put(
         `https://api.genio.co.il/api/location/accessSingleLocationType/${locationTypeEditId}/`,
@@ -265,6 +278,7 @@ function LocationTypes(props) {
           name: nameLocationTypeEdit,
           description: descriptionLocationTypeEdit,
           attribute: locationTypeAttributeEdit,
+          customers: tempCustomers
         },
         {
           headers: {
@@ -364,6 +378,16 @@ function LocationTypes(props) {
     }
   }, [CheckboxList]);
 
+  const handleAddLocationType = () => {
+    setFilterModal(false); 
+    handleShow(); 
+    dispatch(getAllCustomers());
+    setCustomerGroups([]);
+    setdescriptionLoationType("");
+    setlocationTypeAttribute("");
+    setnameLocationType("");
+  }
+
   return (
     <>
       <div className="dashboard-view">
@@ -443,7 +467,7 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "location") && (
+                      {CheckIsItAccessible("assignCustomer", "location_type") && (
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
@@ -563,6 +587,19 @@ function LocationTypes(props) {
                             />
                           </FloatingLabel>
                         </Form.Group>
+                        {CheckIsItAccessible("assignCustomer", "location_type") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={CustomerGroupsEdit}
+                            onSelect={(data) => setCustomerGroupsEdit(data)}
+                            onRemove={(data) => setCustomerGroupsEdit(data)}
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                        </Col>
+                      )}
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
@@ -687,6 +724,20 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
+                      {CheckIsItAccessible("assignCustomer", "location_type") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={CustomerGroupsEdit}
+                            onSelect={(data) => setCustomerGroupsEdit(data)}
+                            onRemove={(data) => setCustomerGroupsEdit(data)}
+                            disable
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                        </Col>
+                      )}
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Created by</Form.Label>
@@ -912,7 +963,7 @@ function LocationTypes(props) {
                         )}
                         {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
-                            onClick={() => { setFilterModal(false); handleShow(); dispatch(getAllCustomers()); }}
+                            onClick={() => handleAddLocationType()}
                             icon={addIconColor}
                             name="Add Location Type"
                             className="btn btn-fill"
