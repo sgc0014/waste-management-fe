@@ -197,11 +197,11 @@ const Profile = (props) => {
                     </div>
                     <div className="contracts-box">
                       <h6>75</h6>
-                      <p>Contracts</p>
+                      <p>Customers</p>
                     </div>
                     <div className="contracts-box">
                       <h6>300</h6>
-                      <p>Contracts</p>
+                      <p>Vehicles</p>
                     </div>
                   </div>
                 </div>
@@ -471,9 +471,10 @@ const Profile = (props) => {
                             <div class="col-lg-12"><div class="add-contact"><p>My Contract</p></div></div>
                             <Row className="contract-bg">
 
-                              <Col lg={10}>
-                                <div className="add-contact">
+                              <Col lg={12}>
+                                <div className="add-contact justify-content-between">
                                   <h5>Contract Details</h5>
+                                  <p className="date-add">Date : 23/11/2022</p>
                                 </div>
                               </Col>
                               <Col lg={12}>
