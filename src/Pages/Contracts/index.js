@@ -82,6 +82,7 @@ function Contracts(props) {
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [geofenceRadius, setgeofenceRadius] = useState(500);
   const [coords, setcoords] = useState({ lat: "", lng: "" });
+  const [hideBottomSection, sethideBottomSection] = useState(true);
 
   useEffect(() => {
     setPath(location?.pathname);
@@ -303,6 +304,7 @@ function Contracts(props) {
       dispatch(AddContractMapCoverage(mapData));
       dispatch(setInitialVal());
       toast.success("Contract created successfully");
+      printDocument();
       dispatch(getAllContracts());
       dispatch(AddNewContract(false));
     }
@@ -352,7 +354,7 @@ function Contracts(props) {
         services } = currentlySelectedContract || {}
 
       setContractName(contract_name)
-      setContractType(contract_type === "Customer" ? "customer":"service_provider")
+      setContractType(contract_type === "Customer" ? "customer" : "service_provider")
       setContractStartDate(start_date)
       setContractEndDate(end_date)
       setNumberOfZones(number_of_zones)
@@ -423,17 +425,14 @@ function Contracts(props) {
   };
 
   const printDocument = () => {
-    alert("hii");
     const input = document.getElementById('printSection');
     html2canvas(input)
       .then((canvas) => {
         const imgData = canvas.toDataURL('image/png');
-        const pdf = new jsPDF({
-          orientation: 'p',
-          unit: 'pt',
-          format: 'a4'
-        });
-        pdf.addImage(imgData, 'JPEG', 0, 0);
+        const pdf = new jsPDF("p", "mm", "a4");
+        var width = pdf.internal.pageSize.getWidth();
+        var height = pdf.internal.pageSize.getHeight();
+        pdf.addImage(imgData, 'JPEG', 0, 0, width - 30, height - 20);
         // pdf.output('dataurlnewwindow');
         pdf.save("download.pdf");
       });
@@ -1433,9 +1432,8 @@ function Contracts(props) {
                                       </Row>
                                     </Form>
                                   </Col>
-                                  <Col lg={12}>
+                                  <Col lg={12} data-html2canvas-ignore="true">
                                     <div className="tab-bottom-btn justify-content-end">
-
                                       <Button className="btn-null btn " variant="" onClick={() => setcontractTab("contractMapCoverage")}>
                                         Back
                                       </Button>
