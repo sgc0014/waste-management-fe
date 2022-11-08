@@ -338,31 +338,34 @@ function Contracts(props) {
   //   }
   // }, [successInvitedContract]);
 
-  // useEffect(() => {
-  //   console.log("currentlySelectedContract", currentlySelectedContract)
-  //   if (currentlySelectedContract) {
-  //     dispatch(AddNewContract(true))
-  //     let { contract_name,
-  //       contract_type,
-  //       start_date,
-  //       end_date,
-  //       number_of_zones,
-  //       number_of_cities,
-  //       vehicles,
-  //       service_level_agreement,
-  //       services } = currentlySelectedContract || {}
+  useEffect(() => {
+    if (currentlySelectedContract) {
+      dispatch(AddNewContract(true))
+      let { contract_name,
+        contract_type,
+        start_date,
+        end_date,
+        number_of_zones,
+        number_of_cities,
+        vehicles,
+        service_level_agreement,
+        services } = currentlySelectedContract || {}
 
-  //     setContractName(contract_name)
-  //     setContractType(contract_type)
-  //     setContractStartDate(start_date)
-  //     setContractEndDate(end_date)
-  //     setNumberOfZones(number_of_zones)
-  //     setNumberOfCities(number_of_cities)
-  //     setNumberOfVehicles(vehicles)
-  //     setServiceLever(service_level_agreement)
-  //     setServices(services)
-  //   }
-  // }, [currentlySelectedContract])
+      setContractName(contract_name)
+      setContractType(contract_type === "Customer" ? "customer":"service_provider")
+      setContractStartDate(start_date)
+      setContractEndDate(end_date)
+      setNumberOfZones(number_of_zones)
+      setNumberOfCities(number_of_cities)
+      setNumberOfVehicles(vehicles)
+      setServiceLever(service_level_agreement.id)
+      let tempServs = []
+      services.forEach((service) => tempServs.push(service.id))
+      setServices(tempServs)
+
+    }
+  }, [currentlySelectedContract])
+
 
   const handleLogout = () => {
     dispatch(logout());

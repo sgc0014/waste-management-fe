@@ -42,7 +42,9 @@ import {
   getAllRoles,
   deleteSingleUser,
   setInitialVal,
-  updateSingleUser
+  updateSingleUser,
+  getProfileDetails,
+  postUpdateProfileDetails
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
 import { Avatar } from "@material-ui/core";
@@ -50,7 +52,7 @@ import mapImage from "../../assets/images/map.png";
 
 const Profile = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser } = useSelector((state) => state.userReducer);
+  const { singleUser, allRoles, successDeleteUser, successUpdateUser, userProfile } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -83,7 +85,7 @@ const Profile = (props) => {
     let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
     const User_Id = decodedData?.user_id;
     setuserId(User_Id);
-    // dispatch(getSingleUser(User_Id));
+    dispatch(getProfileDetails(User_Id));
     dispatch(getAllRoles());
   }, []);
 
@@ -95,6 +97,18 @@ const Profile = (props) => {
   //     setRole(singleUser?.role?.id);
   //   }
   // }, [singleUser]);
+
+  useEffect(() => {
+    if (userProfile) {
+
+      let { first_name, last_name, email, phone, role } = userProfile || {}
+      setFirstName(first_name)
+      setLastName(last_name)
+      setEmail(email)
+      setPhone(phone)
+      setRole(role)
+    }
+  }, [userProfile])
 
   const handleDeleteUser = () => {
     dispatch(deleteSingleUser(userId));
@@ -143,14 +157,17 @@ const Profile = (props) => {
       return false;
     }
     const createData = {
+      id: userId,
       first_name: FirstName,
       last_name: LastName,
       email: Email,
-      role: Role,
-      change_password: singleUser.change_password,
-      password_complexity: singleUser.password_complexity
+      // role: Role,
+      phone: Phone,
+      // change_password: singleUser.change_password,
+      // password_complexity: singleUser.password_complexity
     };
-    dispatch(updateSingleUser(userId, createData));
+    // dispatch(updateSingleUser(userId, createData));
+    dispatch(postUpdateProfileDetails(createData));
   }
 
   useEffect(() => {
@@ -187,8 +204,8 @@ const Profile = (props) => {
                       </div>
                     </div>
                     <div className="city-location-left profile_heading me-4">
-                      <h3>{singleUser?.first_name} {singleUser?.last_name}</h3>
-                      <p>{singleUser?.role?.name} </p>
+                      <h3>{userProfile?.first_name} {userProfile?.last_name}</h3>
+                      <p>{userProfile?.role} </p>
                     </div>
                     <div className="contracts-box">
                       <h6>3</h6>
@@ -290,7 +307,7 @@ const Profile = (props) => {
                                                 <div className="new-user-role-title">
                                                   <Form.Group>
                                                     <Form.Label htmlFor="accountAdmin">
-                                                      {singleUser?.role?.name}
+                                                      {userProfile?.role}
                                                     </Form.Label>
                                                     <p>
                                                       Best for business owners and company
