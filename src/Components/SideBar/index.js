@@ -101,7 +101,7 @@ import {
   GetContract
 } from "../../Redux/Action/contractAction.js";
 
-const SideBar = () => {
+const SideBar = (props) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
@@ -128,7 +128,17 @@ const SideBar = () => {
     navigate("/");
   };
 
+  useEffect(() => {
+    setshowUserDetail(false);
+  }, [props]);
+
   document.addEventListener('mouseup', function (e) {
+    var container = document.getElementsByClassName('user-detail')[0];
+    if (!container?.contains(e.target)) {
+      setshowUserDetail(false);
+    }
+  });
+  document.addEventListener('click', function (e) {
     var container = document.getElementsByClassName('user-detail')[0];
     if (!container?.contains(e.target)) {
       setshowUserDetail(false);
@@ -150,8 +160,8 @@ const SideBar = () => {
   const sidebarHandleClose = () => setSidebarShow(false);
   const sidebarHandleShow = () => setSidebarShow(true);
 
-  const handleShowPopup = () => {
-    setshowUserDetail(!showUserDetail);
+  const handleShowPopup = (val) => {
+    setshowUserDetail(val);
   }
 
   return (
@@ -265,7 +275,7 @@ const SideBar = () => {
                       localStorage.getItem("token") ?
                         (<><div className="account-box" ref={myPorfileRef}>
                           <div className="user-image">
-                            <a onClick={handleShowPopup}>
+                            <a onClick={() => handleShowPopup(!showUserDetail)}>
                               <img src={userImage} alt="" />
                             </a>
                           </div>

@@ -207,18 +207,19 @@ const Profile = (props) => {
                       <h3>{userProfile?.first_name} {userProfile?.last_name}</h3>
                       <p>{userProfile?.role} </p>
                     </div>
-                    <div className="contracts-box">
-                      <h6>3</h6>
-                      <p>Contracts</p>
-                    </div>
-                    <div className="contracts-box">
-                      <h6>75</h6>
-                      <p>Customers</p>
-                    </div>
-                    <div className="contracts-box">
-                      <h6>300</h6>
-                      <p>Vehicles</p>
-                    </div>
+                    {localStorage.getItem("role") == 'serviceProvider' &&
+                      <><div className="contracts-box">
+                        <h6>3</h6>
+                        <p>Contracts</p>
+                      </div>
+                        <div className="contracts-box">
+                          <h6>75</h6>
+                          <p>Customers</p>
+                        </div>
+                        <div className="contracts-box">
+                          <h6>300</h6>
+                          <p>Vehicles</p>
+                        </div></>}
                   </div>
                 </div>
                 <div className="city-details-tabs">
@@ -236,9 +237,6 @@ const Profile = (props) => {
                             <Nav.Item>
                               <Nav.Link eventKey="MyContract">My Contract</Nav.Link>
                             </Nav.Item>}
-                          <Nav.Item>
-                            <Nav.Link eventKey="contract">My Contract</Nav.Link>
-                          </Nav.Item>
                           <Nav.Item>
                             <Nav.Link eventKey="customers">Events & Logs</Nav.Link>
                           </Nav.Item>
