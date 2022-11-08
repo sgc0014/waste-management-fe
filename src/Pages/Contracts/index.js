@@ -516,6 +516,7 @@ function Contracts(props) {
                             <Col lg={7}>
                               <div className="account-info">
                                 <h3>Contract Details</h3>
+                                <p className="date-add">Date : 23/11/2022</p>
                                 <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                               </div>
                             </Col>
@@ -1063,13 +1064,13 @@ function Contracts(props) {
                                       />
                                     </Form.Group>
                                   </Col>
-                                  <Col lg={6}>
+                                  <Col lg={4}>
                                     <Form.Group className="mb-3" controlId="">
                                       <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
                                       <Form.Control type="date" placeholder="Set Start Date" disabled value={ContractStartDate} />
                                     </Form.Group>
                                   </Col>
-                                  <Col lg={6}>
+                                  <Col lg={4}>
                                     <Form.Group className="mb-3" controlId="">
                                       <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
                                       <Form.Control type="date" placeholder="Set End Date" disabled value={ContractEndDate} />
@@ -1114,7 +1115,7 @@ function Contracts(props) {
 
                                     </Form.Group>
                                   </Col >
-                                  <Col lg={12}>
+                                  <Col lg={8}>
                                     <Form.Group className="mb-5 services-box" controlId="">
                                       <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
                                       {ServiceLevelAgreements?.results?.map((data) => {
@@ -1142,7 +1143,7 @@ function Contracts(props) {
                                       })}
                                     </Form.Group>
                                   </Col>
-                                  <Col lg={12}>
+                                  <Col lg={8}>
                                     <Form.Group className="mb-3" controlId="">
                                       <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
                                       {AllServices?.results?.map((data) => {
@@ -1253,7 +1254,7 @@ function Contracts(props) {
                                             </Form.Label>
                                             <Col sm={8}>
                                               <Form.Select aria-label="Default select example" value={Country} onChange={(e) => setCountry(e.target.value)} disabled>
-                                                <option value="">Open this select menu</option>
+                                                <option value="">Country</option>
                                                 <option>American Samoa(AS)</option>
                                                 <option>Australia (AU)</option>
                                                 <option>Greece (GR)</option>
@@ -1269,7 +1270,7 @@ function Contracts(props) {
                                             </Form.Label>
                                             <Col sm={8}>
                                               <Form.Select aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)} disabled>
-                                                <option value="">Open this select menu</option>
+                                                <option value="">(GMT+2:00) Athens</option>
                                                 <option>(GMT+2:00) Athens</option>
                                                 <option>(UTC-04:00) Atlantic</option>
                                                 <option>(UTC−08:00) Pacific</option>
@@ -1284,7 +1285,7 @@ function Contracts(props) {
                                             </Form.Label>
                                             <Col sm={8}>
                                               <Form.Select aria-label="Default select example" value={HourFormat} onChange={(e) => setHourFormat(e.target.value)} disabled>
-                                                <option value="">Open this select menu</option>
+                                                <option value="">24- hour clock</option>
                                                 <option>24-hour clock</option>
                                                 <option>12-hour clock</option>
                                               </Form.Select>
@@ -1298,7 +1299,7 @@ function Contracts(props) {
                                             </Form.Label>
                                             <Col sm={8}>
                                               <Form.Select aria-label="Default select example" value={Distance} onChange={(e) => setDistance(e.target.value)} disabled>
-                                                <option value="">Open this select menu</option>
+                                                <option value="">Meters (m)</option>
                                                 <option>Meters (m)</option>
                                                 <option>Millimeters (mm)</option>
                                                 <option>Kilometers (km)</option>
@@ -1314,7 +1315,7 @@ function Contracts(props) {
                                             </Form.Label>
                                             <Col sm={8}>
                                               <Form.Select aria-label="Default select example" value={Weight} onChange={(e) => setWeight(e.target.value)} disabled>
-                                                <option value="">Open this select menu</option>
+                                                <option value="">Kilograms (Kg)</option>
                                                 <option>Kilograms (Kg)</option>
                                                 <option>Milligram(mg)</option>
                                                 <option>Centigram(cg)</option>
@@ -1332,7 +1333,7 @@ function Contracts(props) {
                                             </Form.Label>
                                             <Col sm={8}>
                                               <Form.Select aria-label="Default select example" value={Volume} onChange={(e) => setVolume(e.target.value)} disabled>
-                                                <option value="">Open this select menu</option>
+                                                <option value="">Liter (L)</option>
                                                 <option>Liter (L)</option>
                                                 <option>Gallon (gal)</option>
                                                 <option>Quart (qt)</option>
@@ -1348,7 +1349,7 @@ function Contracts(props) {
                                             </Form.Label>
                                             <Col sm={8}>
                                               <Form.Select aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)} disabled>
-                                                <option value="">Open this select menu</option>
+                                                <option value="">Dollars ($)</option>
                                                 <option>Dollars ($)</option>
                                               </Form.Select>
                                             </Col>
@@ -1396,7 +1397,6 @@ function Contracts(props) {
                                         className="mb-2"
                                         controlId=""
                                       >
-
                                         <Col sm="12">
                                           <div className="map-box">
                                             {/* Here  Map Component */}
