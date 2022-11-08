@@ -1,15 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Dropdown,
-} from "react-bootstrap";
+import { Col, Row, Form, Container, Button, Nav, Modal, Table, Dropdown } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { BiSearch } from "react-icons/bi";
@@ -18,6 +8,7 @@ import axios from "axios";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import addLocation from "../../assets/images/add_location.svg";
 import Header from "../../Components/Header";
 import "../../Css/Customers.css";
 import { CustomerType } from "../../Components";
@@ -87,7 +78,7 @@ function Customers(props) {
   const [CitiesOptions, setCitiesOptions] = useState([]);
   const [TypeCreatedBy, setTypeCreatedBy] = useState("");
   const [AddButtonType, setAddButtonType] = useState("");
-
+  const [FilterModal, setFilterModal] = useState(false)
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -261,6 +252,13 @@ function Customers(props) {
     setCustZone([]);
     setCustZoneGroup([]);
   };
+
+
+
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
 
   useEffect(() => {
     if (successDeleteSelectedCustomer === 204) {
@@ -517,7 +515,7 @@ function Customers(props) {
                         </Form.Group>
                       </Col>
                       <p className="model-fields-title">LOCATION INFORMATION</p>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>City </Form.Label>
                           <Multiselect
@@ -529,6 +527,7 @@ function Customers(props) {
                             // disablePreSelectedValues={ActionType == "view"}
                             disable={ActionType == "view"}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           {/* <Form.Select
                             onChange={(e) => setCustCity(e.target.value)}
                             value={CustCity}
@@ -547,7 +546,7 @@ function Customers(props) {
                           </Form.Select> */}
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Zone </Form.Label>
                           <Multiselect
@@ -559,22 +558,10 @@ function Customers(props) {
                             // disablePreSelectedValues={ActionType == "view"}
                             disable={ActionType == "view"}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Zone Group</Form.Label>
-                          <Multiselect
-                            options={allZoneGroups.results}
-                            displayValue="name"
-                            selectedValues={CustZoneGroup}
-                            onSelect={(data) => setCustZoneGroup(data)}
-                            onRemove={(data) => setCustZoneGroup(data)}
-                            // disablePreSelectedValues={ActionType == "view"}
-                            disable={ActionType == "view"}
-                          />
-                        </Form.Group>
-                      </Col>
+
                       <p className="model-fields-title">Contact information</p>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
@@ -723,7 +710,8 @@ function Customers(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button
+
+                    {/* <Button
                       variant=""
                       className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
@@ -781,7 +769,50 @@ function Customers(props) {
                           </Button>
                         </div>
                       </Modal.Footer>
-                    </Modal>
+                    </Modal> */}
+
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setFilterModal(!FilterModal)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}> Cancel </button>
+                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>Save Place</button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -807,6 +838,7 @@ function Customers(props) {
                             onClick={() => {
                               setCustomerTypeFrom("");
                               setshowCustomerType(true);
+                              setFilterModal(false)
                             }}
                           >
                             <img src={addIconColor} alt="" /> Add Customer Type
@@ -815,7 +847,7 @@ function Customers(props) {
                           <Button
                             variant=""
                             className="btn btn-fill"
-                            onClick={handleAddCustomer}
+                            onClick={() => { setFilterModal(false); handleAddCustomer() }}
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>)}
@@ -824,7 +856,7 @@ function Customers(props) {
                   </div>
                 </div>
                 <div className="dashboard-table customers-list-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

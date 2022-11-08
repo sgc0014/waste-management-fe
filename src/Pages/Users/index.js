@@ -33,7 +33,11 @@ import {
   setInitialVal,
   getAllRoles,
   AddCustomerUser,
-  InviteCustomerUser
+  InviteCustomerUser,
+  getSingleUser,
+  updateSingleUser,
+  deleteSingleUser,
+  deleteSelectedUsers
 } from "../../Redux/Action/userAction.js";
 
 let PageSize = 10;
@@ -41,7 +45,7 @@ let PageSize = 10;
 const Users = (props) => {
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
-  const { allCustomerUsers, allRoles, successAddCustomerUser, successInviteCustomerUser } = useSelector((state) => state.userReducer);
+  const { allCustomerUsers, allRoles, successAddCustomerUser, successInviteCustomerUser, singleUser, successUpdateUser, successDeleteUser, successDeleteSelectedUser } = useSelector((state) => state.userReducer);
   const [InviteUserShow, setShow] = useState(false);
   const [addUserShow, setAddShow] = useState(false);
   const [userView, userSetShow] = useState(false);
@@ -62,6 +66,10 @@ const Users = (props) => {
   const [PasswordComplexity, setPasswordComplexity] = useState(false);
   const [ActionType, setActionType] = useState("");
   const [ActionId, setActionId] = useState("");
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [SelectedUsers, setSelectedUsers] = useState([]);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [RoleVal, setRoleVal] = useState("");
 
   const editUserHandleClose = () => editUserSetShow(false);
   const editUserHandleShow = () => editUserSetShow(true);
@@ -72,6 +80,8 @@ const Users = (props) => {
   const addUserHandleClose = () => setAddShow(false);
   const userViewHandleClose = () => userSetShow(false);
   const userViewHandleShow = () => userSetShow(true);
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
 
   const addUserHandleShow = (type) => {
     setActionType(type);
@@ -81,6 +91,8 @@ const Users = (props) => {
 
   useEffect(() => {
     dispatch(getAllCustomerUsers());
+    var roleVal = localStorage.getItem("role").trim();
+    setRoleVal(roleVal);
   }, []);
 
   /* start checkbox */
@@ -107,16 +119,22 @@ const Users = (props) => {
   useEffect(() => {
     if (CheckboxList) {
       let checkeduserList = 0;
+      let selectedLocation = [];
       Object.keys(CheckboxList).map((key, i) => {
         if (CheckboxList[key]) {
+          selectedLocation.push(key);
           checkeduserList++;
         }
       });
       if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedUsers(selectedLocation);
         setbuttonVisible(true);
       } else {
         setbuttonVisible(false);
       }
+    } else {
+      setbuttonVisible(false);
     }
   }, [CheckboxList]);
 
@@ -186,8 +204,8 @@ const Users = (props) => {
       email: Email,
       password: Password,
       role: Role,
-      change_password: ChangePassword,
-      password_complexity: PasswordComplexity
+      change_password: ChangePassword ? true : false,
+      password_complexity: PasswordComplexity ? true : false
     };
     if (ActionType == 'invite') {
       dispatch(InviteCustomerUser(createData));
@@ -214,6 +232,102 @@ const Users = (props) => {
       toast.success("An invitation was successfully sent to this user.");
     }
   }, [successInviteCustomerUser]);
+
+  const handleUserUpdate = (id) => {
+    setAddShow(true);
+    setActionId(id);
+    setActionType('edit');
+    dispatch(getAllRoles());
+    dispatch(getSingleUser(id));
+  }
+
+  useEffect(() => {
+    if (singleUser) {
+      setFirstName(singleUser.first_name);
+      setLastName(singleUser.last_name);
+      setEmail(singleUser.email);
+      setRole(singleUser?.role?.id);
+      setPasswordComplexity(singleUser.password_complexity);
+      setChangePassword(singleUser.change_password);
+    }
+  }, [singleUser]);
+
+  const handleUpdateUser = () => {
+    let requiredCheck = false;
+    if (FirstName === "") {
+      toast.error("Please Enter First Name");
+      requiredCheck = true;
+    }
+    if (LastName == "") {
+      toast.error("Please Enter Last Name");
+      requiredCheck = true;
+    }
+    if (Email == "") {
+      toast.error("Please Enter Email");
+      requiredCheck = true;
+    }
+    if (Role == "") {
+      toast.error("Please select role");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
+    const createData = {
+      first_name: FirstName,
+      last_name: LastName,
+      email: Email,
+      role: Role,
+      change_password: ChangePassword,
+      password_complexity: PasswordComplexity
+    };
+    dispatch(updateSingleUser(ActionId, createData));
+  }
+
+  useEffect(() => {
+    if (successUpdateUser == 200) {
+      dispatch(getAllCustomerUsers());
+      addUserHandleClose();
+      dispatch(setInitialVal());
+      toast.success("User updated successfully.");
+    }
+  }, [successUpdateUser]);
+
+  const handleDeleteUser = () => {
+    dispatch(deleteSingleUser(ActionId));
+  }
+
+  useEffect(() => {
+    if (successDeleteUser == 204) {
+      dispatch(getAllCustomerUsers());
+      deleteModalHandleClose();
+      dispatch(setInitialVal());
+      toast.success("User deleted successfully.");
+    }
+  }, [successDeleteUser]);
+
+  const handleDeleteUserModal = (id) => {
+    setActionId(id);
+    deleteModaSetShow(true);
+  }
+
+  // START DELETE SELECTED  User
+  const handledeleteSelectedUsers = () => {
+    const Ids = SelectedUsers.join(",");
+    dispatch(deleteSelectedUsers(Ids));
+  };
+
+  useEffect(() => {
+    if (successDeleteSelectedUser === 204) {
+      toast.success("Selected users Deleted Successfully!");
+      dispatch(getAllCustomerUsers());
+      dispatch(setInitialVal());
+      clearAllCheckbox();
+      handleMultipleDeleteModalClose()
+    }
+  }, [successDeleteSelectedUser]);
+
+  //END DELETE SELECTED  VEHICLE
 
   return (
     <div className="dashboard-view">
@@ -292,9 +406,9 @@ const Users = (props) => {
                   {buttonVisible ? (
                     <div className="delete-items">
                       <a href="#">
-                        <span>1</span> Selected
+                        <span>{CheckboxListCount}</span> Selected
                       </a>
-                      <Button className="btn-delete" variant="">
+                      <Button className="btn-delete" variant="" onClick={() => setShowMultipleDeleteModal(true)}>
                         Delete Selected
                       </Button>
                     </div>
@@ -314,7 +428,7 @@ const Users = (props) => {
                       className="btn btn-fill"
                       onClick={() => addUserHandleShow('add')}
                     >
-                      <img src={addIconColor} alt="" /> Add User
+                      <img src={addIconColor} alt="" /> Create User
                     </Button>
                   ) : (
                     ""
@@ -322,7 +436,7 @@ const Users = (props) => {
                 </div>
               </div>
               <div className="dashboard-table user-list-table">
-                <Table>
+                <Table responsive>
                   <thead>
                     <tr>
                       <th>
@@ -371,7 +485,7 @@ const Users = (props) => {
                             </Dropdown.Toggle>
                             <Dropdown.Menu>
                               <Dropdown.Item
-                                href="/userdetails/1"
+                                href={"/userdetails/" + data.id}
                               // onClick={userViewHandleShow}
                               >
                                 View
@@ -379,13 +493,13 @@ const Users = (props) => {
 
                               <Dropdown.Item
                                 href=""
-                                onClick={editUserHandleShow}
+                                onClick={() => handleUserUpdate(data.id)}
                               >
                                 Edit
                               </Dropdown.Item>
                               <Dropdown.Item
-                                href="#"
-                                onClick={deleteModalhandleShow}
+                                href=""
+                                onClick={() => handleDeleteUserModal(data.id)}
                               >
                                 Delete
                               </Dropdown.Item>
@@ -413,493 +527,6 @@ const Users = (props) => {
         </Row>
         <Row className="mt-3">{/* <DataTable /> */}</Row>
         <Modal
-          show={userView}
-          onHide={userViewHandleClose}
-          className="invite-new-user-model"
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>View New User</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            <Form>
-              <Row>
-                <Col lg={6}>
-                  <Form.Group
-                    className="mb-3"
-                    controlId=""
-                  >
-                    <Form.Label>
-                      Location Type Name{" "}
-                      <span className="require-star">
-                        *
-                      </span>{" "}
-                    </Form.Label>
-                    <Form.Control
-                      type="text"
-                      name="nameLocationType"
-                      placeholder="Name Here"
-                    />
-                  </Form.Group>
-                </Col>
-                <Col lg={6}>
-                  <Form.Group className=" " controlId="">
-                    <Form.Label>
-                      Location Type Attribute{" "}
-                      <span className="require-star">
-                        *
-                      </span>{" "}
-                    </Form.Label>
-                    <Form.Select aria-label="Default select example">
-                      <option>Select Attribute </option>
-                      <option value="STARTING POINT">
-                        Starting point
-                      </option>
-                      <option value="ENDING POINT">
-                        Ending point
-                      </option>
-                      <option value="DUMPING STATION">
-                        Dumping station
-                      </option>
-                    </Form.Select>
-                  </Form.Group>
-                </Col>
-                <Col lg={6}>
-                  <Form.Group
-                    className="mb-3"
-                    controlId=""
-                  >
-                    <Form.Label>
-                      Email
-                      <span className="require-star">
-                        *
-                      </span>{" "}
-                    </Form.Label>
-                    <Form.Control
-                      type="text"
-                      name="nameLocationType"
-                      placeholder="Name Here"
-                    />
-                  </Form.Group>
-                </Col>
-                <Col lg={12}>
-                  <Form.Group className="" controlId="">
-                    <Form.Label>
-                      Role{" "}
-                      <span className="require-star">
-                        *
-                      </span>{" "}
-                    </Form.Label>
-                  </Form.Group>
-                </Col>
-                <Col lg={12}>
-                  <div className="new-user-role-list-box">
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="accountAdmin"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="accountAdmin">
-                            Account Admin
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="Administrator"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="Administrator">
-                            Administrator
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="Operator"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="Operator">
-                            Operator
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="reporter"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="reporter">
-                            Reporter
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="Service"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="Service">
-                            Service & Support (Help desk)
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                  </div>
-                </Col>
-                <Col lg={12}>
-                  <Form.Group
-                    className="security-options-heading"
-                    controlId=""
-                  >
-                    <Form.Label>
-                      Security Options{" "}
-                    </Form.Label>
-                  </Form.Group>
-                </Col>
-                <Col lg={12}>
-                  <div className="security_options">
-                    <div className="table-check-box">
-                      <Form.Check
-                        inline
-                        label="User can change password on first time login"
-                        type="checkbox"
-                        id="changePassword"
-                      />
-                    </div>
-                  </div>
-                  <div className="security_options">
-                    <div className="table-check-box">
-                      <Form.Check
-                        inline
-                        label="Password complexity"
-                        type="checkbox"
-                        id="complexity"
-                      />
-                    </div>
-                  </div>
-                </Col>
-              </Row>
-            </Form>
-          </Modal.Body>
-
-          <Modal.Footer>
-            <div className="model-footer-left">
-              <Button
-                variant=""
-                className="btn-null"
-                onClick={userViewHandleClose}
-              >
-                Cancel
-              </Button>
-            </div>
-            <div className="model-footer-right">
-              {/* <Button variant="" onClick={InviteUserHandleClose}>
-                            Invite
-                          </Button> */}
-              <button
-                type="button"
-                class="zone-btn-save btn"
-              >
-                Create
-              </button>
-            </div>
-          </Modal.Footer>
-        </Modal>
-        <Modal
-          show={editUserShow}
-          onHide={editUserHandleClose}
-          className="invite-new-user-model"
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>View New User</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            <Form>
-              <Row>
-                <Col lg={6}>
-                  <Form.Group
-                    className="mb-3"
-                    controlId=""
-                  >
-                    <Form.Label>
-                      Location Type Name{" "}
-                      <span className="require-star">
-                        *
-                      </span>{" "}
-                    </Form.Label>
-                    <Form.Control
-                      type="text"
-                      name="nameLocationType"
-                      placeholder="Name Here"
-                    />
-                  </Form.Group>
-                </Col>
-                <Col lg={6}>
-                  <Form.Group className=" " controlId="">
-                    <Form.Label>
-                      Location Type Attribute{" "}
-                      <span className="require-star">
-                        *
-                      </span>{" "}
-                    </Form.Label>
-                    <Form.Select aria-label="Default select example">
-                      <option>Select Attribute </option>
-                      <option value="STARTING POINT">
-                        Starting point
-                      </option>
-                      <option value="ENDING POINT">
-                        Ending point
-                      </option>
-                      <option value="DUMPING STATION">
-                        Dumping station
-                      </option>
-                    </Form.Select>
-                  </Form.Group>
-                </Col>
-                <Col lg={6}>
-                  <Form.Group
-                    className="mb-3"
-                    controlId=""
-                  >
-                    <Form.Label>
-                      Email
-                      <span className="require-star">
-                        *
-                      </span>{" "}
-                    </Form.Label>
-                    <Form.Control
-                      type="text"
-                      name="nameLocationType"
-                      placeholder="Name Here"
-                    />
-                  </Form.Group>
-                </Col>
-                <Col lg={12}>
-                  <Form.Group className="" controlId="">
-                    <Form.Label>
-                      Role{" "}
-                      <span className="require-star">
-                        *
-                      </span>{" "}
-                    </Form.Label>
-                  </Form.Group>
-                </Col>
-                <Col lg={12}>
-                  <div className="new-user-role-list-box">
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="accountAdmin"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="accountAdmin">
-                            Account Admin
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="Administrator"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="Administrator">
-                            Administrator
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="Operator"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="Operator">
-                            Operator
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="reporter"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="reporter">
-                            Reporter
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                    <div className="new-user-role-list">
-                      <div className="new-user-role-check">
-                        <Form.Check
-                          inline
-                          type="checkbox"
-                          id="Service"
-                        />
-                      </div>
-                      <div className="new-user-role-title">
-                        <Form.Group>
-                          <Form.Label htmlFor="Service">
-                            Service & Support (Help desk)
-                          </Form.Label>
-                          <p>
-                            Best for business owners and
-                            company administrators
-                          </p>
-                        </Form.Group>
-                      </div>
-                    </div>
-                  </div>
-                </Col>
-                <Col lg={12}>
-                  <Form.Group
-                    className="security-options-heading"
-                    controlId=""
-                  >
-                    <Form.Label>
-                      Security Options{" "}
-                      <span className="require-star">
-                        *
-                      </span>{" "}
-                    </Form.Label>
-                  </Form.Group>
-                </Col>
-                <Col lg={12}>
-                  <div className="security_options">
-                    <div className="table-check-box">
-                      <Form.Check
-                        inline
-                        label="User can change password on first time login"
-                        type="checkbox"
-                        id="changePassword"
-                      />
-                    </div>
-                  </div>
-                  <div className="security_options">
-                    <div className="table-check-box">
-                      <Form.Check
-                        inline
-                        label="Password complexity"
-                        type="checkbox"
-                        id="complexity"
-                      />
-                    </div>
-                  </div>
-                </Col>
-              </Row>
-            </Form>
-          </Modal.Body>
-
-          <Modal.Footer>
-            <div className="model-footer-left">
-              <Button
-                variant=""
-                className="btn-null"
-                onClick={editUserHandleClose}
-              >
-                Cancel
-              </Button>
-            </div>
-            <div className="model-footer-right">
-              {/* <Button variant="" onClick={InviteUserHandleClose}>
-                            Invite
-                          </Button> */}
-              <button
-                type="button"
-                class="zone-btn-save btn"
-              >
-                Create
-              </button>
-            </div>
-          </Modal.Footer>
-        </Modal>
-        <Modal
           className="delete-location"
           show={showDeleteModal}
           onHide={deleteModalHandleClose}
@@ -908,7 +535,7 @@ const Users = (props) => {
             <Modal.Title>Delete User</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            Are you sure you want to delete this Location?
+            Are you sure you want to delete this User?
           </Modal.Body>
           <Modal.Footer>
             <Button
@@ -922,10 +549,18 @@ const Users = (props) => {
             <Button
               variant=""
               className="delete"
-              onClick={deleteModalHandleClose}
+              onClick={handleDeleteUser}
             >
               Delete
             </Button>
+          </Modal.Footer>
+        </Modal>
+        <Modal className="delete-location" show={ShowMultipleDeleteModal} onHide={handleMultipleDeleteModalClose}  >
+          <Modal.Header closeButton>  <Modal.Title>Delete Users</Modal.Title></Modal.Header>
+          <Modal.Body> Are you sure you want to delete all selected Users?</Modal.Body>
+          <Modal.Footer>
+            <Button variant="" className="btn-null" onClick={handleMultipleDeleteModalClose}>Cancel</Button>
+            <Button variant="" className="delete" onClick={handledeleteSelectedUsers}>Delete </Button>
           </Modal.Footer>
         </Modal>
         {/* Add User model  */}
@@ -935,7 +570,7 @@ const Users = (props) => {
           onHide={addUserHandleClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>{ActionType == 'invite' ? 'Invite New User' : 'Add New User'}</Modal.Title>
+            <Modal.Title>{ActionType == 'invite' ? 'Invite New User' : (ActionType == 'edit' ? 'Edit User' : 'Add New User')}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <Form className="model-user-fild">
@@ -985,7 +620,7 @@ const Users = (props) => {
                     />
                   </Form.Group>
                 </Col>
-                {ActionType != 'invite' ?
+                {ActionType != 'invite' && ActionType != 'edit' ?
                   <Col lg={6}>
                     <Form.Group className="mb-3" controlId="">
                       <Form.Label>
@@ -1000,42 +635,43 @@ const Users = (props) => {
                       />
                     </Form.Group>
                   </Col> : ''}
-                <Col lg={12}>
-                  <Form.Group className="" controlId="">
-                    <Form.Label>
-                      Role <span className="require-star">*</span>
-                    </Form.Label>
-                  </Form.Group>
-                </Col>
-                <Col lg={12}>
-                  <div className="new-user-role-list-box">
-                    {allRoles?.results?.map((data) => {
-                      return (
-                        <div className="new-user-role-list">
-                          <div className="new-user-role-check">
-                            <Form.Check
-                              inline
-                              type="checkbox"
-                              id="accountAdmin"
-                              checked={Role == data.id}
-                              onChange={() => setRole(data.id)}
-                            />
-                          </div>
-                          <div className="new-user-role-title">
-                            <Form.Group>
-                              <Form.Label htmlFor="accountAdmin">
-                                {data.name}
-                              </Form.Label>
-                              <p>
-                                Best for business owners and company
-                                administrators
-                              </p>
-                            </Form.Group>
-                          </div>
-                        </div>);
-                    })}
-                  </div>
-                </Col>
+                {(RoleVal == 'admin' || RoleVal == 'customerAdmin' || RoleVal == 'serviceProvider') &&
+                  <><Col lg={12}>
+                    <Form.Group className="" controlId="">
+                      <Form.Label>
+                        Role <span className="require-star">*</span>
+                      </Form.Label>
+                    </Form.Group>
+                  </Col>
+                    <Col lg={12}>
+                      <div className="new-user-role-list-box">
+                        {allRoles?.results?.map((data) => {
+                          return (
+                            <div className="new-user-role-list">
+                              <div className="new-user-role-check">
+                                <Form.Check
+                                  inline
+                                  type="checkbox"
+                                  id="accountAdmin"
+                                  checked={Role == data.id}
+                                  onChange={() => setRole(data.id)}
+                                />
+                              </div>
+                              <div className="new-user-role-title">
+                                <Form.Group>
+                                  <Form.Label htmlFor="accountAdmin">
+                                    {data.name}
+                                  </Form.Label>
+                                  <p>
+                                    Best for business owners and company
+                                    administrators
+                                  </p>
+                                </Form.Group>
+                              </div>
+                            </div>);
+                        })}
+                      </div>
+                    </Col></>}
                 <Col lg={12}>
                   <Form.Group
                     className="security-options-heading"
@@ -1086,8 +722,11 @@ const Users = (props) => {
               </Button>
             </div>
             <div className="model-footer-right">
-              <button type="button" class="zone-btn-save btn" onClick={handleCreateUser}>
-                {ActionType == 'invite' ? 'Invite' : 'Create'}
+              <button type="button" class="zone-btn-save btn" onClick={() => {
+                if (ActionType == 'add' || ActionType == '') { handleCreateUser(); }
+                else if (ActionType == 'edit') { handleUpdateUser(); }
+              }}>
+                {ActionType == 'invite' ? 'Invite' : (ActionType == 'edit' ? 'Update' : 'Create')}
               </button>
             </div>
           </Modal.Footer>

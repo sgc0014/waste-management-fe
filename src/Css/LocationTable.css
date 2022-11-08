@@ -17,6 +17,47 @@
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+
+ul.optionContainer li.lhyQmCtWOINviMz0WG_gr {
+    background: rgb(0 158 247 / 20%);
+    opacity: 100%;
+    color: #009EF7;
+}
+
+ul.optionContainer .highlight {
+    position: relative;
+}
+
+ul.optionContainer .highlight::before {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-image: url(../assets/images/true\ \(2\).png);
+    background-repeat: no-repeat;
+    right: -15px;
+    top: 30%;
+}
+
+/* ._3vt7_Mh4hRCFbp__dFqBCI li:hover {
+  
+} */
+
+._3vt7_Mh4hRCFbp__dFqBCI ul li:hover {
+    background: rgb(0 158 247 / 20%);
+    opacity: 100%;
+    color: #009EF7;
+}
+
+._3vt7_Mh4hRCFbp__dFqBCI ul {
+    background: #FFFFFF;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border: none;
+    overflow-x: hidden;
+
 }
 
 .Toastify__toast-body>div:last-child {
@@ -184,7 +225,7 @@ ul.pagination li a {
 }
 
 .new-wastemgmt-model .modal-dialog {
-    min-width: 608px !important;
+    max-width: 608px !important;
 }
 
 .new-wastemgmt-model .btn-fill {
@@ -234,6 +275,9 @@ iframe {
 
 .customer-box {
     position: relative;
+    max-height: 100px;
+    height: 100%;
+    overflow-y: auto;
 }
 
 ul.customer-list-box {
@@ -285,6 +329,7 @@ ul.customer-list-box::-webkit-scrollbar-thumb {
     font-weight: 400;
     font-size: 12px;
     line-height: 19px;
+    border: none;
     color: #7E8299;
     background: #FFFFFF;
     box-shadow: 0px 0px 50px rgba(82, 63, 105, 0.15);
@@ -379,7 +424,10 @@ a.dropdown-item {
     left: 0;
     top: 50%;
     transform: translateY(-50%);
+    cursor: pointer;
 }
+
+
 
 .user-account {
     background: #F5F8FA;
@@ -394,12 +442,34 @@ a.dropdown-item {
 
 
 .back-arrow {
-    background: #FFFFFF;
+    background-color: #FFFFFF;
     box-shadow: 0px 1.3px 13px rgb(0 0 0 / 5%);
     border-radius: 5.525px;
     padding: 13px;
     position: absolute;
-    right: -59px;
+    right: -20px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 45px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 2;
+}
+
+img.open-arrow {
+    transform: rotate(180deg);
+}
+
+/* .back-arrow {
+    background-color: #FFFFFF;
+    box-shadow: 0px 1.3px 13px rgb(0 0 0 / 5%);
+    border-radius: 5.525px;
+    padding: 13px;
+    position: relative;
+    right: -224px;
     width: 38px;
     height: 38px;
     display: flex;
@@ -408,7 +478,8 @@ a.dropdown-item {
     top: 50%;
     transform: translateY(-50%);
     cursor: pointer;
-}
+    z-index: 2;
+} */
 
 .account-box {
     display: flex;
@@ -417,8 +488,9 @@ a.dropdown-item {
     z-index: 1;
     left: 24px;
     bottom: 20px;
-    right: 40px;
+    right: 24px;
     justify-content: flex-end;
+    margin-bottom: 18px;
 }
 
 .user-account h6 {
@@ -631,12 +703,17 @@ button.btn-fill:hover img {
 
     .btn-null,
     .btn-outline,
-    .btn-fill {
+    .btn-fill,
+    button.btn.btn-filter,
+    .btn.btn-outline,
+    .btn.btn-null,
+    .delete,
+    .invite-user-btn {
         gap: 5px;
         height: auto;
         width: auto;
         min-width: auto;
-        font-size: 11px;
+        font-size: 14px;
         padding: 6px 12px;
     }
 
@@ -645,20 +722,20 @@ button.btn-fill:hover img {
 
 
 @media (max-width: 1366px) {
-    .dashboard-table .table tbody tr td {
+    /* .dashboard-table .table tbody tr td {
         font-size: 11px;
-    }
+    } */
 
     .action-dropdown.dropdown button.btn,
     .dashboard-table.vehicles-list-table .table thead tr th {
-        font-size: 11px;
+        font-size: 12px;
     }
 
 }
 
 @media (max-width: 1366px) {
     .dashboard-table .table thead tr th {
-        font-size: 11px;
+        font-size: 12px;
     }
 }
 
@@ -670,13 +747,18 @@ button.btn-fill:hover img {
         width: 9px;
         height: 7px;
     }
+
+    .back-arrow {
+        display: none;
+    }
 }
 
 @media (max-width: 767px) {
-
-    .dashboard-table {
-        overflow-x: scroll;
+    .table-top {
+        flex-wrap: wrap;
+        gap: 10px;
     }
+
 }
 
 @media (max-width: 575px) {

@@ -1,16 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Pagination,
-  Dropdown,
-} from "react-bootstrap";
+import { Col, Row, Form, Container, Button, Nav, Modal, Table, Pagination, Dropdown } from "react-bootstrap";
 import axios from "axios";
 import moment from "moment";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
@@ -30,10 +19,14 @@ import {
   deleteSelectedLocationTypes,
   saveLocationType,
 } from "../../Redux/Action/locationAction.js";
+import addLocation from "../../assets/images/add_location.svg";
+import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
 import { IoConstructOutline } from "react-icons/io5";
+import { getAllCustomers } from "../../Redux/Action/userAction";
+
 
 var Token = "";
 let PageSize = 10;
@@ -77,6 +70,16 @@ function LocationTypes(props) {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [buttonType, setbuttonType] = useState("");
+  const [FilterModal, setFilterModal] = useState(false)
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [CustomerGroups, setCustomerGroups] = useState("");
+  const [CustomerGroupsEdit, setCustomerGroupsEdit] = useState([]);
+
+  const { allCustomer } = useSelector((state) => state.userReducer);
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
 
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -150,10 +153,15 @@ function LocationTypes(props) {
     if (requiredCheck) {
       return false;
     }
+
+    let tempCustomers = [];
+    CustomerGroups && CustomerGroups?.map((data) => tempCustomers.push(data.id));
+
     const locationtypeData = {
       name: nameLocationType,
       attribute: locationTypeAttribute,
       description: descriptionLocationType,
+      customers: tempCustomers,
     };
     dispatch(saveLocationType(locationtypeData));
   }
@@ -172,6 +180,18 @@ function LocationTypes(props) {
       dispatch(setInitialVal());
     }
   }, [successAddLocationType]);
+
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
+  console.log("allCustomer in types" , allCustomer);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
@@ -196,7 +216,6 @@ function LocationTypes(props) {
     axios
       .get(
         `https://api.genio.co.il/api/location/accessSingleLocationType/${editId}/`,
-
         {
           headers: {
             Accept: "application/json",
@@ -209,6 +228,19 @@ function LocationTypes(props) {
         setlocationTypeAttributeEdit(response.data.attribute);
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);
+        let temp = [];
+        response.data?.customers &&
+          response.data?.customers.map((custdata) => {
+            allCustomer?.results?.map((data) => {
+              if (data.id == custdata.id) {
+                temp.push({
+                  id: data.id,
+                  name: data.customer_name,
+                });
+              }
+            });
+          });
+          setCustomerGroupsEdit(temp);
       });
   }
   //End Lcoation Type Edit
@@ -235,6 +267,10 @@ function LocationTypes(props) {
     if (requiredCheck) {
       return false;
     }
+
+    let tempCustomers = [];
+    CustomerGroupsEdit && CustomerGroupsEdit?.map((data) => tempCustomers.push(data.id));
+
     axios
       .put(
         `https://api.genio.co.il/api/location/accessSingleLocationType/${locationTypeEditId}/`,
@@ -242,6 +278,7 @@ function LocationTypes(props) {
           name: nameLocationTypeEdit,
           description: descriptionLocationTypeEdit,
           attribute: locationTypeAttributeEdit,
+          customers: tempCustomers
         },
         {
           headers: {
@@ -341,6 +378,16 @@ function LocationTypes(props) {
     }
   }, [CheckboxList]);
 
+  const handleAddLocationType = () => {
+    setFilterModal(false); 
+    handleShow(); 
+    dispatch(getAllCustomers());
+    setCustomerGroups([]);
+    setdescriptionLoationType("");
+    setlocationTypeAttribute("");
+    setnameLocationType("");
+  }
+
   return (
     <>
       <div className="dashboard-view">
@@ -420,6 +467,19 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
+                      {CheckIsItAccessible("assignCustomer", "location_type") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={CustomerGroups}
+                            onSelect={(data) => setCustomerGroups(data)}
+                            onRemove={(data) => setCustomerGroups(data)}
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                        </Col>
+                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -527,6 +587,19 @@ function LocationTypes(props) {
                             />
                           </FloatingLabel>
                         </Form.Group>
+                        {CheckIsItAccessible("assignCustomer", "location_type") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={CustomerGroupsEdit}
+                            onSelect={(data) => setCustomerGroupsEdit(data)}
+                            onRemove={(data) => setCustomerGroupsEdit(data)}
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                        </Col>
+                      )}
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
@@ -651,6 +724,20 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
+                      {CheckIsItAccessible("assignCustomer", "location_type") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={CustomerGroupsEdit}
+                            onSelect={(data) => setCustomerGroupsEdit(data)}
+                            onRemove={(data) => setCustomerGroupsEdit(data)}
+                            disable
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                        </Col>
+                      )}
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Created by</Form.Label>
@@ -714,7 +801,63 @@ function LocationTypes(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button
+                    <div className="filter-box">
+                      <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(!FilterModal)}                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Group className=" " controlId="">
+                                  <Form.Label>Location Type</Form.Label>
+                                  <Form.Select aria-label="Default select example">
+                                    <option>Select Type</option>
+                                    {allLocationType?.results?.map(
+                                      (data, index) => {
+                                        return (
+                                          <>
+                                            <option value={data.id}>
+                                              {data.name}
+                                            </option>
+                                            <br />
+                                          </>
+                                        );
+                                      }
+                                    )}
+                                  </Form.Select>
+                                </Form.Group>
+                              </Col>
+
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select>
+                                  <option>Select</option>
+                                  <option>1</option>
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
+                    {/* <Button
                       variant=""
                       className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
@@ -781,7 +924,8 @@ function LocationTypes(props) {
                           </Button>
                         </div>
                       </Modal.Footer>
-                    </Modal>
+                    </Modal>  */}
+
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -801,16 +945,16 @@ function LocationTypes(props) {
                       <>
                         {CheckIsItAccessible("add", "location_group") ? (
                           <CustomizedButton
-                            onClick={() => openLocationGroupModal()}
+                            onClick={() => { setFilterModal(false); openLocationGroupModal() }}
                             icon={addIconColor}
-                            name="Add Group"
+                            name="Add Group Type"
                           />
                         ) : (
                           ""
                         )}
                         {CheckIsItAccessible("add", "location") ? (
                           <CustomizedButton
-                            onClick={() => setshowLocationModal(true)}
+                            onClick={() => { setFilterModal(false); setshowLocationModal(true) }}
                             icon={addIconColor}
                             name="Add Location"
                           />
@@ -819,9 +963,9 @@ function LocationTypes(props) {
                         )}
                         {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
-                            onClick={handleShow}
+                            onClick={() => handleAddLocationType()}
                             icon={addIconColor}
-                            name="Add Type"
+                            name="Add Location Type"
                             className="btn btn-fill"
                           />
                         ) : (
@@ -832,11 +976,10 @@ function LocationTypes(props) {
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>
-                          {" "}
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
@@ -855,42 +998,42 @@ function LocationTypes(props) {
                       {console.log("check  ===> ", currentTableData)}
                       {currentTableData
                         ? currentTableData?.map((data, index) => {
-                            return (
-                              <>
-                                <tr>
-                                  <td>
-                                    <Form.Check
-                                      className="table-check-box"
-                                      aria-label="option 1"
-                                      onChange={(e) =>
-                                        handleSingleChecked(e, data.id)
-                                      }
-                                      checked={CheckboxList[data.id]}
-                                    />
-                                  </td>
-                                  {console.log("Data In Table : ", data)}
-                                  <td>{data.name}</td>
-                                  <td>{data.attribute}</td>
-                                  <td>{data.description}</td>
-                                  <td>{data.created_by.username}</td>
-                                  <td>
-                                    {moment(data.createdAt).format(
-                                      "DD-MM-YYYY hh:mm:ss"
-                                    )}
-                                  </td>
-                                  <td>
-                                    <Dropdown className="action-dropdown">
-                                      <Dropdown.Toggle
-                                        variant=""
-                                        id="dropdown-basic"
-                                      >
-                                        Action
-                                      </Dropdown.Toggle>
-                                      <Dropdown.Menu>
-                                        {CheckIsItAccessible(
-                                          "view",
-                                          "location_type"
-                                        ) && (
+                          return (
+                            <>
+                              <tr>
+                                <td>
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, data.id)
+                                    }
+                                    checked={CheckboxList[data.id]}
+                                  />
+                                </td>
+                                {console.log("Data In Table : ", data)}
+                                <td>{data.name}</td>
+                                <td>{data.attribute}</td>
+                                <td>{data.description}</td>
+                                <td>{data.created_by.username}</td>
+                                <td>
+                                  {moment(data.createdAt).format(
+                                    "DD-MM-YYYY hh:mm:ss"
+                                  )}
+                                </td>
+                                <td>
+                                  <Dropdown className="action-dropdown">
+                                    <Dropdown.Toggle
+                                      variant=""
+                                      id="dropdown-basic"
+                                    >
+                                      Action
+                                    </Dropdown.Toggle>
+                                    <Dropdown.Menu>
+                                      {CheckIsItAccessible(
+                                        "view",
+                                        "location_type"
+                                      ) && (
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {
@@ -903,10 +1046,10 @@ function LocationTypes(props) {
                                             View
                                           </Dropdown.Item>
                                         )}
-                                        {CheckIsItAccessible(
-                                          "edit",
-                                          "location_type"
-                                        ) && (
+                                      {CheckIsItAccessible(
+                                        "edit",
+                                        "location_type"
+                                      ) && (
                                           <Dropdown.Item
                                             href="#"
                                             // onClick={() => setshowEditModal(true)}
@@ -920,10 +1063,10 @@ function LocationTypes(props) {
                                             Edit
                                           </Dropdown.Item>
                                         )}
-                                        {CheckIsItAccessible(
-                                          "delete",
-                                          "location_type"
-                                        ) && (
+                                      {CheckIsItAccessible(
+                                        "delete",
+                                        "location_type"
+                                      ) && (
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {
@@ -933,13 +1076,13 @@ function LocationTypes(props) {
                                             Delete
                                           </Dropdown.Item>
                                         )}
-                                      </Dropdown.Menu>
-                                    </Dropdown>
-                                  </td>
-                                </tr>
-                              </>
-                            );
-                          })
+                                    </Dropdown.Menu>
+                                  </Dropdown>
+                                </td>
+                              </tr>
+                            </>
+                          );
+                        })
                         : ""}
                     </tbody>
                   </Table>

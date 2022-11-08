@@ -165,14 +165,14 @@ const Roles = (props) => {
     let tempCustomers = [];
     AssignCustomer &&
       AssignCustomer?.map((data) => tempCustomers.push(data.id));
-    let tempContract = [];
+    let tempContracts = [];
     Contract &&
-      Contract?.map((data) => tempContract.push(data.id));
+      Contract?.map((data) => tempContracts.push(data.id));
     const createData = {
       name: RoleName,
       role_permissions: RolePermissions,
       customer: tempCustomers,
-      contract: tempContract
+      contract: tempContracts
     };
     dispatch(updateSingleRole(RoleId, createData));
   }
@@ -248,7 +248,7 @@ const Roles = (props) => {
             <div className="role_modal_detail mb-3">
               <h6 className="model-title">Role Permissions</h6>
               <div className="user-role-table">
-                <Table>
+                <Table responsive>
                   <tbody>
                     <tr>
                       <td>Administrator Access</td>

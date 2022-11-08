@@ -18,18 +18,35 @@ tr {
     margin-bottom: 20px;
 }
 
+.sidebar-view.myContracts .txt-left {
+    text-align: left;
+}    
+
+.sidebar-view.myContracts .txt-left {
+    text-align: left;
+}    
+
 .sidebar-view-page-title h6 {
     color: #0f1225;
     font-size: 22px;
 }
-
+.general-border{
+    border-bottom: 1px solid #EFF2F5;
+    padding-bottom: 48px;
+}
 .sidebar-view.myContracts .sidebar-view-sub-menu p {
     text-transform: capitalize;
     width: 85%;
     margin: 0 auto;
     margin-bottom: 20px;
 }
-
+.pdf-btn{
+    background-color: #B5B5C3 !important;
+    color: #E9E9ED;
+}
+.save-btn{
+    background-color: #009EF7 !important;
+}
 
 /* alert-box */
 
@@ -64,15 +81,33 @@ tr {
 
 .contract-data ul {
     margin-bottom: 0 !important;
-    justify-content: center;
+    justify-content: space-between;
+    border: none;
+    flex: 0 0 auto;
+    width: 83.33333333%;
+    margin: 0 auto;
+}
+.tab-view.Review .account-info {
+    margin-bottom: 32px;
+}
+.tab-view.Review .form-control:disabled, .tab-view.Review .form-select:disabled{
+    background-color: #F5F8FA;
+}
+
+.tab-view, .contract-members-tab, .general-settings-tab, .contract-map-coverage  {
+    border-top: 1px solid #EFF2F5;
+}
+.contract-map-coverage-form{
+    margin-top: 47px;
 }
 
 .contract-data ul li.nav-item button {
-    font-size: 12px;
-    margin: 0 15px;
-    padding: 5px 0 18px 0;
+    font-size: 16px;
+    margin: 0;
+    padding: 5px 0px 18px 0px;
     border: none;
-    color: #82828b;
+    color: #3F4254;
+    font-weight: 500;
 }
 
 
@@ -134,9 +169,11 @@ span.error-msg {
     justify-content: space-between;
     margin-top: 30px;
 }
-.tab-bottom-btn .btn-fill{
+
+.tab-bottom-btn .btn-fill {
     padding: 11px 30px;
 }
+
 .map-sub-text {
     font-size: 12px;
     color: #82828b;
@@ -167,7 +204,7 @@ span.error-msg {
 }
 
 
- 
+
 
 .dashboard-table.location-table .table thead tr th:nth-child(2) {
     width: 10%;
@@ -197,6 +234,10 @@ span.error-msg {
     margin: 0 auto;
 }
 
+.sidebar-view-sub-menu .btn-left {
+    margin: 0;
+}
+
 .welcome-user-alert {
     position: relative;
 }
@@ -218,6 +259,9 @@ span.error-msg {
     line-height: 23px;
     color: #181C32;
     margin-top: 47px;
+}
+.account-info h3 span{
+    color: #7239EA;
 }
 
 .account-info {
@@ -244,6 +288,10 @@ span.error-msg {
     border-radius: 6.175px;
     min-width: 135px;
     width: 100%;
+}
+
+.select-zone-number .active {
+    border-color: #7239EA;
 }
 
 .zone-number-box p {
@@ -310,6 +358,10 @@ p.form-sub-text {
     margin: 0;
 }
 
+.services-text .active {
+    color: #713ce6;
+}
+
 .services-text p {
     font-style: normal;
     font-weight: 400;
@@ -326,7 +378,7 @@ p.form-sub-text {
     margin-top: 10px;
 }
 
-.services-agreement-box .services-agreement-box-right input:focus {
+.services-box input:focus {
     background-color: #7239EA;
 }
 
@@ -355,7 +407,7 @@ p.form-sub-text {
 }
 
 .invite-btn button {
-    background: #009EF7;
+    background-color: #009EF7;
     border-radius: 6.175px;
     font-style: normal;
     font-weight: 400;
@@ -364,10 +416,14 @@ p.form-sub-text {
     text-align: center;
     color: #FFFFFF;
     padding: 8px 23px;
+    height: 43px;
 }
-.contract-map-coverage{
 
+.invite-btn button:hover{
+    background-color: #009EF7;
+    color: #FFFFFF;
 }
+
 .contract-map-coverage p.form-sub-text {
     font-style: normal;
     font-weight: 400;
@@ -375,20 +431,30 @@ p.form-sub-text {
     line-height: 21px;
     margin-top: 33px;
 }
+
 .contract-map-coverage .map-box img {
     width: 100%;
 }
+.Review .form-sub-text{
+    margin-top: 33px;
+}
 
-
+.review-contact-form{
+    padding: 40px 0;
+    border-top: 1px solid #EFF2F5;
+    border-bottom: 1px solid #EFF2F5;
+}
 
 @media (max-width: 1366px) {
- 
-    .search-box input{
+
+    .search-box input {
         height: auto;
         padding: 7px 11px 7px 25px;
-      }
-      .selected-zone input, .zone-map-left select{
+    }
+
+    .selected-zone input,
+    .zone-map-left select {
         height: auto;
-      }
-       
+    }
+
 }

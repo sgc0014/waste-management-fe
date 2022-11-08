@@ -18,22 +18,14 @@ function Login() {
   const [passwordError, setpasswordError] = useState("");
   const [emailError, setemailError] = useState("");
 
-  const handleValidation = (event) => {
+  const handleValidation = () => {
     let formIsValid = true;
 
-    if (!email.match(/^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$/)) {
+    if (email == "") {
       formIsValid = false;
-      toast.error("Email Not Valid");
-      return false;
+      toast.error("Please enter email.");
+      return;
     }
-
-    // if (!password.match(/^[a-zA-Z0-9]{8,22}$/)) {
-    //   formIsValid = false;
-    //   toast.error(
-    //     "Letters and digits and length must best min 8 Chracters and Max 22 Chracters"
-    //   );
-    //   return false;
-    // }
 
     if (password == "") {
       toast.error("Please enter password.");
@@ -46,9 +38,10 @@ function Login() {
 
   const loginSubmit = (e) => {
     e.preventDefault();
-    handleValidation();
-    const loginData = { email: email, password: password };
-    dispatch(login(loginData));
+    if(handleValidation()){
+      const loginData = { email: email, password: password };
+      dispatch(login(loginData));
+    }
   };
 
   useEffect(() => {

@@ -14,6 +14,7 @@ import {
 } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { BiSearch } from "react-icons/bi";
+import { HiFilter } from "react-icons/hi";
 import moment from "moment";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import Header from "../../Components/Header";
@@ -28,6 +29,7 @@ import {
   deleteSelectedZoneType,
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
+import { getAllCustomerTypes } from "../../Redux/Action/userAction";
 
 // const Zones = (props) => {
 function Zones(props) {
@@ -62,6 +64,11 @@ function Zones(props) {
   const handleEditClose = () => setshowEdit(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
+  const [FilterModal, setFilterModal] = useState(false)
 
   let PageSize = 10;
 
@@ -298,6 +305,50 @@ function Zones(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
+
+                    <div className="filter-box">
+                      <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(!FilterModal)}                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  <option value="">1</option>
+                                  <option value="">2</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {getAllCustomerTypes?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}>Cancel</button>
+                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>Save Place</button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
+
+
+
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -306,26 +357,26 @@ function Zones(props) {
                           <span>{CheckboxListCount}</span> Selected
                         </a>
                         {CheckIsItAccessible("delete", "zone_type") && (
-                        <Button
-                          className="btn-delete"
-                          variant=""
-                          onClick={() => setShowMultipleDeleteModal(true)}
-                        >
-                          Delete Selected
-                        </Button>)}
+                          <Button
+                            className="btn-delete"
+                            variant=""
+                            onClick={() => setShowMultipleDeleteModal(true)}
+                          >
+                            Delete Selected
+                          </Button>)}
                       </div>
                     ) : (
                       <>
-                      {CheckIsItAccessible("add", "zone_type") && (
-                        <Nav.Link>
-                          <Button
-                            variant=""
-                            className="btn btn-fill"
-                            onClick={handleShow}
-                          >
-                            <img src={addIconColor} alt="" /> Add Zone Type
-                          </Button>
-                        </Nav.Link>)}
+                        {CheckIsItAccessible("add", "zone_type") && (
+                          <Nav.Link>
+                            <Button
+                              variant=""
+                              className="btn btn-fill"
+                              onClick={() => { setFilterModal(false); handleShow() }}
+                            >
+                              <img src={addIconColor} alt="" /> Add Zone Type
+                            </Button>
+                          </Nav.Link>)}
                       </>
                     )}
                     <Modal
@@ -334,7 +385,7 @@ function Zones(props) {
                       onHide={handleClose}
                     >
                       <Modal.Header closeButton>
-                        <Modal.Title>Add New Zone Types</Modal.Title>
+                        <Modal.Title>Add New Zone Type</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
@@ -460,34 +511,34 @@ function Zones(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                  {CheckIsItAccessible("view", "zone_type") && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationEdit(data.id, "View");
-                                      }}
-                                    >
-                                      View
-                                    </Dropdown.Item>)}
+                                    {CheckIsItAccessible("view", "zone_type") && (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleLocationEdit(data.id, "View");
+                                        }}
+                                      >
+                                        View
+                                      </Dropdown.Item>)}
                                     {CheckIsItAccessible("edit", "zone_type") && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationEdit(data.id, "Edit");
-                                      }}
-                                    >
-                                      Edit
-                                    </Dropdown.Item>)}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleLocationEdit(data.id, "Edit");
+                                        }}
+                                      >
+                                        Edit
+                                      </Dropdown.Item>)}
                                     {CheckIsItAccessible("delete", "zone_type") && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationTypeDelete(data.id);
-                                      }}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleLocationTypeDelete(data.id);
+                                        }}
                                       // onClick={setshowDeleteModal}
-                                    >
-                                      Delete
-                                    </Dropdown.Item>)}
+                                      >
+                                        Delete
+                                      </Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -552,13 +603,13 @@ function Zones(props) {
           <Modal.Header closeButton>
             {viewAction && (
               <>
-                <Modal.Title>View Zone Group</Modal.Title>
+                <Modal.Title>View Zone Type</Modal.Title>
               </>
               //
             )}
             {editAction && (
               <>
-                <Modal.Title>Edit Zone Group</Modal.Title>
+                <Modal.Title>Edit Zone Type</Modal.Title>
               </>
               //
             )}
@@ -605,8 +656,8 @@ function Zones(props) {
                     <Form.Label>Created by</Form.Label>
                     <Form.Control
                       type="text"
-                      placeholder="Supervisor 13-02-2021"
-                      value={createdBy}
+                      placeholder="Admin     23-08-2022"
+                      // value={createdBy}
                       readOnly={viewAction}
                     />
                   </Form.Group>
@@ -629,19 +680,19 @@ function Zones(props) {
                 ""
               )}
               {CheckIsItAccessible("delete", "zone_type") && (
-              <Button
-                className="btn-outline"
-                variant=""
-                onClick={() => handleLocationTypeDelete(editId)}
-              >
-                Delete
-              </Button>)}
+                <Button
+                  className="btn-outline"
+                  variant=""
+                  onClick={() => handleLocationTypeDelete(editId)}
+                >
+                  Delete
+                </Button>)}
               {!viewAction ? (
                 <Button className="btn-fill" variant="" onClick={editZoneType}>
                   Save
                 </Button>
               ) : (
-                CheckIsItAccessible("edit", "zone_type") && 
+                CheckIsItAccessible("edit", "zone_type") &&
                 <Button
                   className="btn-fill"
                   variant=""

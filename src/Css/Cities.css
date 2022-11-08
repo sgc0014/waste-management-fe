@@ -16,6 +16,13 @@
     background-color: #fff;
     padding: 0 0 10px 0;
     border-radius: 0 0 11.005px 11.005px;
+    
+}
+.city-badge {
+    color: #7239EA !important;
+}
+.driver-name{
+    /* border: 1px solid #E9E9ED; */
 }
 
 .city-location-left h3 {
@@ -24,6 +31,27 @@
     font-size: 19px;
     line-height: 29px;
     color: #3F4254;
+    margin-bottom: 10px;
+}
+
+.contracts-box {
+    border: 1px solid #E4E6EF;
+    border-radius: 6.175px;
+    padding: 5px 15px;
+    padding-right: 32px;
+    margin-right: 20px;
+}
+.contracts-box h6{
+    font-size: 20px;
+    color: #181C32;
+    font-family: 'Inter';
+}
+.contracts-box p{
+    font-size: 14px;
+    color: #B5B5C3;
+    margin-bottom: 0;
+    font-family: 'Inter';
+
 }
 
 .city-location-left p {
@@ -34,13 +62,39 @@
     color: #B5B5C3;
 }
 
+.citie-map {
+    position: relative;
+}
+
+.map-icon {
+    background-color: #fff;
+    border: 2px solid gray;
+    border-radius: 5px;
+    display: inline-block;
+    /* padding: 8px 7px; */
+    position: absolute;
+    top: 10px;
+    left: 5px;
+}
+
+.map-icon img:last-child {
+    border-top: 2px solid gray;
+}
+
+.map-icon img {
+    display: block;
+    cursor: pointer;
+    padding: 5px;
+    margin: 0 auto;
+}
+
 .btn.city-location-btn-delete {
     background-color: #E9E9ED;
     font-style: normal;
     border-radius: 6.175px;
     color: #7E8299;
     border: none;
-    padding: 11px 24px;
+    padding: 11px 35px;
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
@@ -57,7 +111,7 @@
     background: #FFFFFF;
     box-shadow: 0px 10px 35px rgb(56 71 109 / 8%);
     border-radius: 11.005px 11.005px 0 0;
-    padding: 29px 29px 17px 29px;
+    padding: 15px 29px 17px 29px;
 }
 
 .city-details-text {
@@ -85,6 +139,10 @@
     font-size: 14px;
     line-height: 21px;
     color: #B5B5C3;
+}
+
+.add-vechicle-active {
+    color: #009EF7 !important;
 }
 
 .data-box h5 {
@@ -225,6 +283,53 @@ button.city-location-btn-clear:hover {
     padding: 10px 17px;
 }
 
+/* .new-zone-map button.gm-control-active.gm-fullscreen-control {
+    left: 0;
+    border: 3px solid black !important;
+    border-radius: 4px !important;
+} */
+/* .new-zone-map button.gm-control-active.gm-fullscreen-control::before{
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 0;
+    background-image: url(../assets/images/delete.svg);
+    background-repeat: no-repeat;
+} */
+
+.add-new-city .modal-content {
+    max-width: 398px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.add-new-city .form-control {
+    background-color: #F5F8FA;
+    border: none;
+}
+
+.add-new-city .btn-fill {
+    padding: 10px 25px !important;
+}
+
+button.london-btn img {
+    margin-right: 15px;
+}
+
+button.london-btn.btn-null.btn.btn {
+    background-color: #009EF7 !important;
+    color: #fff;
+}
+
+.btn-edit {
+    display: block;
+    margin: 0 auto;
+    max-width: 110px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
 button.btn-remove:hover {
     background-color: #F5F8FA;
     color: #7E8299;
@@ -251,10 +356,10 @@ p.contact-email-id {
     margin-bottom: 39px;
 }
 
-.city-image {
+/* .city-image {
     height: 160px;
     width: 160px;
-}
+} */
 
 .city-image img {
     border-radius: 6.175px;
@@ -309,6 +414,12 @@ p.contact-email-id {
     margin: 0;
 }
 
+.mycontract-box {
+    background: #FFFFFF;
+    box-shadow: 0px 10px 35px rgb(56 71 109 / 8%);
+    border-radius: 11.05px;
+    padding: 25px;
+}
 
 ul.show-location-list #custom-switch {
     border-radius: 100px;
@@ -332,6 +443,8 @@ ul.show-location-list li h5 {
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
+    max-width: 95px;
+    width: 100%;
 }
 
 ul.show-location-list li {

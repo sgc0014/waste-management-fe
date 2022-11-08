@@ -1,69 +1,35 @@
 import React, { useEffect, useState, useMemo } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Badge,
-  Dropdown,
-} from "react-bootstrap";
-
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { DataTable } from "../../Components";
+import { Col, Row, Form, Container, Button, Nav, Modal, Table, Badge, Dropdown } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import { CheckIsItAccessible } from "../../Helper.js";
-import closeIcon from "../../assets/images/close.svg";
-import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
 import { BiSearch } from "react-icons/bi";
-import { AiOutlineSetting } from "react-icons/ai";
-import { RiDeleteBin6Line } from "react-icons/ri";
 import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import { Multiselect } from "multiselect-react-dropdown";
 import addLocation from "../../assets/images/add_location.svg";
-import LocationClose from "../../assets/images/close.svg";
 import { getAllVehicleGroups, getAllVehicles, AddVehicleGroup, setInitialVal, getSingleVehicleGroup, updateSingleVehicleGroup, deleteSingleVehicleGroup, deleteSelectedVehicleGroups } from "../../Redux/Action/fleetAction.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { ToastContainer, toast } from "react-toastify";
-import CustomPagination from "../../CustomPagination";
 import "../../Css/VehicleGroups.css";
-import {
-  getAllCustomers,
-} from "../../Redux/Action/userAction.js";
+import { getAllCustomers, getAllCustomerTypes } from "../../Redux/Action/userAction.js";
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
-import {
-  getLocationTypesList,
-  getLocationDetail,
-  getLocationGroupsList,
-} from "../../Redux/Action/locationAction.js";
-import {
-  getZoneList,
-  getZoneGroupList,
-} from "../../Redux/Action/zoneAction.js";
-
+import { getLocationTypesList, getLocationDetail } from "../../Redux/Action/locationAction.js";
+import { getZoneList } from "../../Redux/Action/zoneAction.js";
 let PageSize = 10;
 
 function VehicleGroups(props) {
   const dispatch = useDispatch();
+  const customerRef = React.useRef(null);
   const { allCity } = useSelector((state) => state.cityReducer);
-  const { allCustomer } = useSelector(
-    (state) => state.userReducer
-  );
+  const { allCustomer } = useSelector((state) => state.userReducer);
   const { allObject } = useSelector((state) => state.objectReducer);
-  const { allLocation, allLocationGroup, allLocationType } = useSelector(
-    (state) => state.locationReducer
-  );
+  const { allLocation, allLocationGroup, allLocationType } = useSelector((state) => state.locationReducer);
   const { allZone, allZoneGroups } = useSelector((state) => state.zoneReducer);
   const { show, handleClose, handleShow } = props;
-  const { allVehicleGroup, allVehicle, successAddedVehicleGroup, singleVehicleGroup, successUpdatedVehicleGroup, deletedSingleVehicleGroup, deletedSelectedVehicleGroup } = useSelector((state) => state.fleetReducer);
+  const { allVehicleGroup, allVehicle, successAddedVehicleGroup, singleVehicleGroup, successUpdatedVehicleGroup, deletedSingleVehicleGroup, deletedSelectedVehicleGroup, singleVehicle } = useSelector((state) => state.fleetReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [viewVehicleShow, setViewShow] = useState(false);
   const [CurrentPageVehicles, SetCurrentPageVehicles] = useState(1);
@@ -93,96 +59,32 @@ function VehicleGroups(props) {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedSchedule, setSelectedSchedule] = useState("");
   const scheValue = {
-    Sunday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Monday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Tuesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Wednesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Thursday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Friday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Saturday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
+    Sunday: { split: false, Checked: false, working_hours: [] },
+    Monday: { split: false, Checked: false, working_hours: [] },
+    Tuesday: { split: false, Checked: false, working_hours: [] },
+    Wednesday: { split: false, Checked: false, working_hours: [] },
+    Thursday: { split: false, Checked: false, working_hours: [] },
+    Friday: { split: false, Checked: false, working_hours: [] },
+    Saturday: { split: false, Checked: false, working_hours: [] },
   };
   const DefaultscheValue = {
-    Sunday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Monday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Tuesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Wednesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Thursday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Friday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Saturday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
+    Sunday: { split: false, Checked: false, working_hours: [] },
+    Monday: { split: false, Checked: false, working_hours: [] },
+    Tuesday: { split: false, Checked: false, working_hours: [] },
+    Wednesday: { split: false, Checked: false, working_hours: [] },
+    Thursday: { split: false, Checked: false, working_hours: [] },
+    Friday: { split: false, Checked: false, working_hours: [] },
+    Saturday: { split: false, Checked: false, working_hours: [] },
   };
   const [AddVehicleWorkingHours, setAddVehicleWorkingHours] = useState(scheValue);
   const [VehicleObject, setVehicleObject] = useState([]);
-
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
   const viewVehicleHandleClose = () => setViewShow(false);
   const viewVehicleHandleShow = () => setViewShow(true);
-  const handleMultipleDeleteModalClose = () =>
-    setShowMultipleDeleteModal(false);
-  const schedule = (id) => {
-    setShowText(!showText);
-    setScheduleDataId(id);
-  };
-
-  useEffect(() => {
-    dispatch(getAllVehicleGroups());
-  }, []);
+  const handleMultipleDeleteModalClose = () => setShowMultipleDeleteModal(false);
+  const schedule = (id) => { setShowText(!showText); setScheduleDataId(id) };
+  useEffect(() => { dispatch(getAllVehicleGroups()) }, []);
 
   useEffect(() => {
     let temp = [];
@@ -262,7 +164,7 @@ function VehicleGroups(props) {
     setVehicleObject([]);
     setVehicleStatus("");
     setVehicleCustomer([]);
-    setVehicleCity("");
+    setVehicleCity([]);
     setScheduleName("");
     setAddVehicleWorkingHours(DefaultscheValue);
     setSelectedVehicle([]);
@@ -292,6 +194,7 @@ function VehicleGroups(props) {
     let tempLocation = [];
     let tempLocationType = [];
     let tempObject = [];
+    let tempLinkCity = [];
     // VehicleCity && VehicleCity?.map((data) => tempCities.push(data.id));
     VehicleCustomer &&
       VehicleCustomer?.map((data) => tempCustomers.push(data.id));
@@ -299,13 +202,10 @@ function VehicleGroups(props) {
     let tempVehicles = [];
     SelectedVehicle &&
       SelectedVehicle?.map((data) => tempVehicles.push(data.id));
-    // VehicleLocationType &&
-    //   VehicleLocationType?.map((data) => tempLocationType.push(data.id));
-    // VehicleLocation &&
-    //   VehicleLocation?.map((data) => tempLocation.push(data.id));
-    VehicleObject &&
-      VehicleObject?.map((data) => tempObject.push(data.id));
-
+    VehicleLocationType && VehicleLocationType?.map((data) => tempLocationType.push(data.id));
+    VehicleLocation && VehicleLocation?.map((data) => tempLocation.push(data.id));
+    VehicleObject && VehicleObject?.map((data) => tempObject.push(data.id));
+    VehicleCity && VehicleCity.map((data) => tempLinkCity.push(data.id))
     var scheduleData = {};
     Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
       if (val.Checked) {
@@ -322,12 +222,12 @@ function VehicleGroups(props) {
       status: VehicleStatus,
       schedule_name: ScheduleName,
       schedule: scheduleData,
-      link_city: VehicleCity,
+      link_city: tempLinkCity,
       customer: tempCustomers,
       inherit_schedule: false,
       link_zone: tempZones,
-      link_location_type: VehicleLocationType,
-      link_location: VehicleLocation,
+      link_location_type: tempLocationType,
+      link_location: tempLocation,
       link_object: tempObject,
     };
     dispatch(AddVehicleGroup(vehicleData));
@@ -339,29 +239,26 @@ function VehicleGroups(props) {
       dispatch(getAllVehicleGroups());
       dispatch(setInitialVal());
       clearAllCheckbox();
-      if (ButtonType == "save") {
-        handleClose();
-      } else {
-        setVehicleGroupName("");
-        setVehicleZone([]);
-        setVehicleLocation([]);
-        setVehicleLocationType([]);
-        setVehicleObject([]);
-        setVehicleStatus("");
-        setVehicleCustomer([]);
-        setVehicleCity("");
-        // setScheduleDataId("");
-        // setVehicleIdentiNumber("");
-        setScheduleName("");
-        setAddVehicleWorkingHours(DefaultscheValue);
-        setSelectedVehicle([]);
-      }
+      if (ButtonType == "save") { handleClose() }
     } else if (successAddedVehicleGroup?.status === 409) {
       toast.error(successAddedVehicleGroup.data);
       dispatch(setInitialVal());
     } else if (successAddedVehicleGroup?.status === 403) {
       toast.error(successAddedVehicleGroup.data);
     }
+    setVehicleGroupName("");
+    setVehicleZone([]);
+    setVehicleLocation([]);
+    setVehicleLocationType([]);
+    setVehicleObject([]);
+    setVehicleStatus("");
+    setVehicleCustomer([]);
+    setVehicleCity([]);
+    // setScheduleDataId("");
+    // setVehicleIdentiNumber("");
+    setScheduleName("");
+    setAddVehicleWorkingHours(DefaultscheValue);
+    setSelectedVehicle([]);
   }, [successAddedVehicleGroup]);
 
   const handleUpdateVehicleGroup = () => {
@@ -386,7 +283,9 @@ function VehicleGroups(props) {
     let tempZones = [];
     let tempLocation = [];
     let tempLocationType = [];
+    let tempLinkCity = [];
     let tempObject = [];
+
     // VehicleCity && VehicleCity?.map((data) => tempCities.push(data.id));
     VehicleCustomer &&
       VehicleCustomer?.map((data) => tempCustomers.push(data.id));
@@ -394,12 +293,12 @@ function VehicleGroups(props) {
     let tempVehicles = [];
     SelectedVehicle &&
       SelectedVehicle?.map((data) => tempVehicles.push(data.id));
-    // VehicleLocationType &&
-    //   VehicleLocationType?.map((data) => tempLocationType.push(data.id));
-    // VehicleLocation &&
-    //   VehicleLocation?.map((data) => tempLocation.push(data.id));
-    VehicleObject &&
-      VehicleObject?.map((data) => tempObject.push(data.id));
+    VehicleLocationType &&
+      VehicleLocationType?.map((data) => tempLocationType.push(data.id));
+    VehicleLocation &&
+      VehicleLocation?.map((data) => tempLocation.push(data.id));
+    VehicleObject && VehicleObject?.map((data) => tempObject.push(data.id));
+    VehicleCity && VehicleCity.map((data) => tempLinkCity.push(data.id))
 
     var scheduleData = {};
     Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
@@ -417,12 +316,12 @@ function VehicleGroups(props) {
       status: VehicleStatus,
       schedule_name: ScheduleName,
       schedule: scheduleData,
-      link_city: VehicleCity,
+      link_city: tempLinkCity,
       customer: tempCustomers,
       inherit_schedule: false,
       link_zone: tempZones,
-      link_location_type: VehicleLocationType,
-      link_location: VehicleLocation,
+      link_location_type: tempLocationType,
+      link_location: tempLocation,
       link_object: tempObject,
     };
     dispatch(updateSingleVehicleGroup(vehicleData, ActionId));
@@ -436,6 +335,18 @@ function VehicleGroups(props) {
       clearAllCheckbox();
       handleClose();
     }
+    setVehicleGroupName("");
+    setVehicleZone([]);
+    setVehicleLocation([]);
+    setVehicleLocationType([]);
+    setVehicleObject([]);
+    setVehicleStatus("");
+    setVehicleCustomer([]);
+    setVehicleCity([]);
+    setScheduleName("");
+    setAddVehicleWorkingHours(DefaultscheValue);
+    setSelectedVehicle([]);
+    setActionId("")
   }, [successUpdatedVehicleGroup]);
 
   useEffect(() => {
@@ -443,7 +354,7 @@ function VehicleGroups(props) {
     allCustomer?.results?.map((custData) => {
       tempCustomers.push({ id: custData.id, name: custData.customer_name });
     });
-    setCustomerOptions(tempCustomers);
+    setCustomerOptions([...tempCustomers]);
   }, [allCustomer]);
 
   useEffect(() => {
@@ -451,7 +362,7 @@ function VehicleGroups(props) {
     allObject?.results?.map((custData) => {
       tempObjects.push({ id: custData.id, name: custData.name });
     });
-    setObjectOptions(tempObjects);
+    setObjectOptions([...tempObjects]);
   }, [allObject]);
 
   /* start working hours checkbox */
@@ -499,65 +410,55 @@ function VehicleGroups(props) {
     deleteModalhandleShow();
   }
 
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
+
   useEffect(() => {
     if (singleVehicleGroup) {
-      setVehicleCity(singleVehicleGroup?.link_city?.id);
-      let tempVehicles = [];
-      singleVehicleGroup?.vehicles &&
-        singleVehicleGroup?.vehicles.map((vehicledata) => {
-          allVehicle?.results?.map((data) => {
-            if (data.id == vehicledata.id) {
-              tempVehicles.push({
-                id: data.id,
-                name: data.vehicle_name,
-              });
-            }
-          });
-        });
-      setSelectedVehicle(tempVehicles);
+
+      let tempcustomer = [], tempCity = [], tempVehicles = [], tempzone = [], tempobject = [], tempVehicleLocationType = [], tempVehicleLocation = [];
+
+      singleVehicleGroup?.link_city && singleVehicleGroup?.link_city.map((citydata) => {
+        allCity?.results?.map((data) => (data.id == citydata.id) && tempCity.push({ id: data.id, name: data.name }));
+      });
+
+      singleVehicleGroup?.vehicles && singleVehicleGroup?.vehicles.map((vehicledata) => {
+        allVehicle?.results?.map((data) => (data.id == vehicledata.id) && tempVehicles.push({ id: data.id, name: data.vehicle_name }));
+      });
+
+      singleVehicleGroup?.link_zone && singleVehicleGroup?.link_zone.map((zonedata) => {
+        allZone?.results?.map((data) => (data.id == zonedata.id) && tempzone.push({ id: data.id, name: data.name, }))
+      });
+
+      singleVehicleGroup?.link_object && singleVehicleGroup?.link_object.map((objectdata) => {
+        allObject?.results?.map((data) => { (data.id == objectdata.id) && tempobject.push({ id: data.id, name: data.name }) });
+      });
+
+      singleVehicleGroup?.link_location_type && singleVehicleGroup?.link_location_type.map((locationtype) => {
+        allLocationType?.results?.map((data) => (data.id == locationtype.id) && tempVehicleLocationType.push({ id: data.id, name: data.name }))
+      });
+
+      singleVehicleGroup?.link_location && singleVehicleGroup?.link_location.map((locations) => {
+        allLocation?.results?.map((data) => (data.id == locations.id) && tempVehicleLocation.push({ id: data.id, name: data.name }))
+      });
+
+      singleVehicleGroup?.customer && singleVehicleGroup?.customer.map((cusdata) => {
+        allCustomer?.results?.map((data) => (data.id == cusdata.id) && tempcustomer.push({ id: data.id, name: data.customer_name }));
+      });
+      setVehicleZone([...tempzone]);
+      setVehicleCity([...tempCity]);
+      setSelectedVehicle([...tempVehicles]);
       setVehicleGroupName(singleVehicleGroup?.vehicle_group_name);
-      let tempzone = [];
-      singleVehicleGroup?.link_zone &&
-        singleVehicleGroup?.link_zone.map((zonedata) => {
-          allZone?.results?.map((data) => {
-            if (data.id == zonedata.id) {
-              tempzone.push({
-                id: data.id,
-                name: data.name,
-              });
-            }
-          });
-        });
-      setVehicleZone(tempzone);
-      let tempobject = [];
-      singleVehicleGroup?.link_object &&
-        singleVehicleGroup?.link_object.map((objectdata) => {
-          allObject?.results?.map((data) => {
-            if (data.id == objectdata.id) {
-              tempobject.push({
-                id: data.id,
-                name: data.name,
-              });
-            }
-          });
-        });
-      setVehicleObject(tempobject);
-      setVehicleLocation(singleVehicleGroup?.link_location?.id);
-      setVehicleLocationType(singleVehicleGroup?.link_location_type?.id);
+      setVehicleObject([...tempobject]);
+      setVehicleLocation([...tempVehicleLocation]);
+      setVehicleLocationType([...tempVehicleLocationType]);
       setVehicleStatus(singleVehicleGroup.status);
-      let tempcustomer = [];
-      singleVehicleGroup?.customer &&
-        singleVehicleGroup?.customer.map((cusdata) => {
-          allCustomer?.results?.map((data) => {
-            if (data.id == cusdata.id) {
-              tempcustomer.push({
-                id: data.id,
-                name: data.customer_name,
-              });
-            }
-          });
-        });
-      setVehicleCustomer(tempcustomer);
+      setVehicleCustomer([...tempcustomer]);
+      if (tempcustomer.length == 0) {
+        customerRef?.current?.resetSelectedValues();
+      }
       setScheduleName(singleVehicleGroup.schedule_name);
       var scheduleData = { ...AddVehicleWorkingHours };
       AddVehicleWorkingHours && Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
@@ -583,6 +484,7 @@ function VehicleGroups(props) {
       setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
     }
   }, [singleVehicleGroup]);
+
 
   /* start single delete */
   const handleSingleDelete = () => {
@@ -725,7 +627,7 @@ function VehicleGroups(props) {
                 <Modal.Body>
                   <Form>
                     <Row>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Vehicle Group Name<span className="require-star">*</span>{" "}
@@ -733,33 +635,34 @@ function VehicleGroups(props) {
                           <Form.Control type="name" placeholder="Name Here" readOnly={ActionType == 'view'} value={VehicleGroupName} onChange={(e) => setVehicleGroupName(e.target.value)} />
                         </Form.Group>
                       </Col>
-                      <div className="light-bg">
+                      <div className="">
                         <Row>
-                          {ActionType != 'view' && (
-                            <Col lg={6}>
-                              <Form.Group
-                                className="mb-3 zone-type-created add-location-field"
-                                controlId=""
-                              >
-                                <Form.Label>Add vehicle(s)</Form.Label>  <span className="require-star">*</span>{" "}
-                                <Multiselect
-                                  options={Vehicles}
-                                  displayValue="name"
-                                  selectedValues={SelectedVehicle}
-                                  onSelect={(data) =>
-                                    setSelectedVehicle(data)
-                                  }
-                                  onRemove={(data) =>
-                                    setSelectedVehicle(data)
-                                  }
-                                  disable={ActionType == 'view'}
-                                />
+                          <Col lg={12}>
+                            <Form.Group
+                              className="mb-3 zone-type-created add-location-field"
+                              controlId=""
+                            >
+                              <Form.Label>Add vehicle(s)</Form.Label>  <span className="require-star">*</span>{" "}
+                              <Multiselect
+                                options={Vehicles}
+                                displayValue="name"
+                                selectedValues={SelectedVehicle}
+                                onSelect={(data) =>
+                                  setSelectedVehicle(data)
+                                }
+                                onRemove={(data) =>
+                                  setSelectedVehicle(data)
+                                }
+                                disable={ActionType == 'view'}
+                              />
+                              <div className="position-relative">
                                 <a href="#" className="add-location-icon">
                                   <img src={addLocation} className alt="" />
                                 </a>
-                              </Form.Group>
-                            </Col>)}
-                          <Col lg={ActionType != 'view' ? 6 : 12}>
+                              </div>
+                            </Form.Group>
+                          </Col>
+                          {/* <Col lg={ActionType != 'view' ? 6 : 12}>
                             <Form.Group
                               className="mb-3 zone-type-created"
                               controlId=""
@@ -785,15 +688,15 @@ function VehicleGroups(props) {
                                   ))}
                               </div>
                             </Form.Group>
-                          </Col>
+                          </Col> */}
                         </Row>
                       </div>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link City
                           </Form.Label>
-                          {/* <Multiselect
+                          <Multiselect
                             options={allCity?.results}
                             displayValue="name"
                             selectedValues={VehicleCity}
@@ -801,31 +704,13 @@ function VehicleGroups(props) {
                             onRemove={(data) => setVehicleCity(data)}
                           // disablePreSelectedValues={ActionType == "view"}
                           // disable={ActionType == "view"}
-                          /> */}
-                          <Form.Select
-                            onChange={(e) =>
-                              setVehicleCity(e.target.value)
-                            }
-                            value={VehicleCity}
-                            disabled={ActionType == "view"}
-                          >
-                            <option value="">Select City</option>
-                            {allCity?.results?.map(
-                              (locationData) => {
-                                return (
-                                  <>
-                                    <option value={locationData.id}>
-                                      {locationData.name}
-                                    </option>
-                                  </>
-                                );
-                              }
-                            )}
-                          </Form.Select>
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
+
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
-                        <Col lg={6}>
+                        <Col lg={12}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>
                               Assign to Customer <span className="require-star">*</span>{" "}
@@ -833,15 +718,22 @@ function VehicleGroups(props) {
                             <Multiselect
                               options={CustomerOptions}
                               displayValue="name"
+                              ref={customerRef}
                               selectedValues={VehicleCustomer}
                               onSelect={(data) => setVehicleCustomer(data)}
                               onRemove={(data) => setVehicleCustomer(data)}
                               // disablePreSelectedValues={ActionType == "view"}
                               disable={ActionType == "view"}
                             />
+                            <div className="position-relative">
+                              <a href="#" className="add-location-icon">
+                                <img src={addLocation} className alt="" />
+                              </a>
+                            </div>
+
                           </Form.Group>
                         </Col></>)}
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Status
@@ -856,7 +748,7 @@ function VehicleGroups(props) {
                           </Form.Select>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link Object
@@ -869,77 +761,40 @@ function VehicleGroups(props) {
                             onRemove={(data) => setVehicleObject(data)}
                             disable={ActionType == 'view'}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link Location Type
                           </Form.Label>
-                          {/* <Multiselect
+                          <Multiselect
                             options={allLocationType?.results}
                             displayValue="name"
                             selectedValues={VehicleLocationType}
                             onSelect={(data) => setVehicleLocationType(data)}
                             onRemove={(data) => setVehicleLocationType(data)}
-                          /> */}
-                          <Form.Select
-                            onChange={(e) =>
-                              setVehicleLocationType(e.target.value)
-                            }
-                            value={VehicleLocationType}
-                            disabled={ActionType == "view"}
-                          >
-                            <option value="">Select Location Type</option>
-                            {allLocationType?.results?.map(
-                              (locationData) => {
-                                return (
-                                  <>
-                                    <option value={locationData.id}>
-                                      {locationData.name}
-                                    </option>
-                                  </>
-                                );
-                              }
-                            )}
-                          </Form.Select>
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link Location
                           </Form.Label>
-                          {/* <Multiselect
+                          <Multiselect
                             options={allLocation?.results}
                             displayValue="name"
                             selectedValues={VehicleLocation}
                             onSelect={(data) => setVehicleLocation(data)}
                             onRemove={(data) => setVehicleLocation(data)}
-                          /> */}
-                          <Form.Select
-                            onChange={(e) =>
-                              setVehicleLocation(e.target.value)
-                            }
-                            value={VehicleLocation}
-                            disabled={ActionType == "view"}
-                          >
-                            <option value="">Select Location</option>
-                            {allLocation?.results?.map(
-                              (locationData) => {
-                                return (
-                                  <>
-                                    <option value={locationData.id}>
-                                      {locationData.name}
-                                    </option>
-                                  </>
-                                );
-                              }
-                            )}
-                          </Form.Select>
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Link Zone
@@ -953,8 +808,10 @@ function VehicleGroups(props) {
                             // disablePreSelectedValues={ActionType == "view"}
                             disable={ActionType == "view"}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
+
 
                       {/* <p class="model-fields-title mt-4">Driver Information</p>
                       <Col lg={6}>
@@ -1334,9 +1191,61 @@ function VehicleGroups(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter btn">
+                    {/* <Button variant="" className="btn btn-filter btn">
                       <HiFilter /> Filter
-                    </Button>
+                    </Button> */}
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setShowFilterModal1(!false)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {showFilterModal1 === true ? (
+                        <div className="filter-model" show={showFilterModal1}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  <option value="">1</option>
+                                  <option value="">2</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {getAllCustomerTypes?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setShowFilterModal1(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn">
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -1356,18 +1265,13 @@ function VehicleGroups(props) {
                       </div>
                     ) : (
                       CheckIsItAccessible("add", "vehicle_group") && (
-                        <>
-                          <Button
-                            variant=""
-                            className="btn btn-fill"
-                            onClick={handleAddVehicleGroup}
-                          >
-                            <MdOutlineAdd /> Add Vehicle Group
-                          </Button></>))}
+                        <Button variant="" className="btn btn-fill" onClick={handleAddVehicleGroup}                          >
+                          <MdOutlineAdd /> Add Vehicle Group
+                        </Button>))}
                   </div>
                 </div>
                 <div className="dashboard-table vehicleGroups-list-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

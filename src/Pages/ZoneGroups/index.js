@@ -1,18 +1,6 @@
 import React, { useState, useMemo, useEffect } from "react";
 import axios from "axios";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Pagination,
-  Dropdown,
-} from "react-bootstrap";
-
+import { Col, Row, Form, Container, Button, Nav, Modal, Table, Pagination, Dropdown } from "react-bootstrap";
 import { CustomizedButton } from "../../Components";
 import { CheckIsItAccessible } from "../../Helper.js";
 import moment from "moment";
@@ -117,6 +105,12 @@ function ZoneGroup(props) {
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
+  const [FilterModal, setFilterModal] = useState(false)
+  // const { allCustomer } = useSelector((state) => state.userReducer);
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
 
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => { dispatch(getAllCustomers()); addZonesetShow(true); }
@@ -464,7 +458,7 @@ function ZoneGroup(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      <Col lg={6} className="hide-option-preview">
+                      <Col lg={12} className="hide-option-preview">
                         <Form.Group
                           className="mb-3 zone-type-created add-location-field"
                           controlId=""
@@ -491,46 +485,17 @@ function ZoneGroup(props) {
                               setLocationTypeGroupLocation(e.target.value)
                             }
                           /> */}
-                          <a href="#" className="add-location-icon">
-                            <img src={addLocation} className alt="" />
-                          </a>
-                        </Form.Group>
-                      </Col>
-
-                      <Col lg={6}>
-                        <Form.Group
-                          className="mb-3 zone-type-created"
-                          controlId=""
-                        >
-                          <Form.Label>Grouped Zones</Form.Label>
-                          <div className="grouped-locations-box">
-                            {locationTypeGroupLocation?.length > 0 &&
-                              locationTypeGroupLocation.map((locadata) => (
-                                <div className="grouped-locations-list">
-                                  <h3>{locadata.name}</h3>
-                                  {/* <Tooltip title={locadata.address}>
-                                    <div className="grouped-address-cite">
-                                      <span>
-                                        {locadata.address.substr(0, 13)}
-                                      </span>
-                                    </div>
-                                  </Tooltip> */}
-                                  <a
-                                    href="#"
-                                    className="location-list-close-icon"
-                                    onClick={() =>
-                                      handleRemoveGroupedLocation(locadata.id)
-                                    }
-                                  >
-                                    <img src={closeIcon} alt="remove" />
-                                  </a>
-                                </div>
-                              ))}
+                          <div className="position-relative">
+                            <a href="#" className="add-location-icon">
+                              <img src={addLocation} className alt="" />
+                            </a>
                           </div>
                         </Form.Group>
                       </Col>
+
+
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
-                        <Col lg={6} className="my-3">
+                        <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}
@@ -539,6 +504,7 @@ function ZoneGroup(props) {
                             onSelect={(data) => setCustomers(data)}
                             onRemove={(data) => setCustomers(data)}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Col>
                       )}
 
@@ -622,8 +588,11 @@ function ZoneGroup(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
+
+
+
                       {ActionType == "edit" ? (
-                        <Col lg={6} className="hide-option-preview">
+                        <Col lg={12} className="hide-option-preview">
                           <Form.Group
                             className="mb-3 zone-type-created add-location-field"
                             controlId=""
@@ -638,52 +607,16 @@ function ZoneGroup(props) {
                               onSelect={(data) => setEditZoneGroupedList(data)}
                               onRemove={(data) => setEditZoneGroupedList(data)}
                             />
+                            <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           </Form.Group>
                         </Col>
                       ) : (
                         ""
                       )}
 
-                      <Col lg={ActionType == "edit" ? 6 : 12}>
-                        <Form.Group
-                          className="mb-3 zone-type-created"
-                          controlId=""
-                        >
-                          <Form.Label>Grouped Zones</Form.Label>
-                          <div className="grouped-locations-box">
-                            {EditZoneGroupedList?.length > 0 &&
-                              EditZoneGroupedList.map((locadata) => (
-                                <div className="grouped-locations-list">
-                                  <h3>{locadata.name}</h3>
-                                  {/* <Tooltip title={locadata.address}>
-                                  <div className="grouped-address-cite">
-                                    <span>
-                                      {locadata.address.substr(0, 13)}
-                                    </span>
-                                  </div>
-                                </Tooltip> */}
-                                  {ActionType == "edit" ? (
-                                    <a
-                                      href="#"
-                                      className="location-list-close-icon"
-                                      onClick={() =>
-                                        handleRemoveEditGroupedLocation(
-                                          locadata.id
-                                        )
-                                      }
-                                    >
-                                      <img src={closeIcon} alt="remove" />
-                                    </a>
-                                  ) : (
-                                    ""
-                                  )}
-                                </div>
-                              ))}
-                          </div>
-                        </Form.Group>
-                      </Col>
+
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
-                        <Col lg={6} className="my-3">
+                        <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}
@@ -693,6 +626,7 @@ function ZoneGroup(props) {
                             onRemove={(data) => setEditCustomers(data)}
                             disable={ActionType == 'view'}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Col>
                       )}
 
@@ -759,13 +693,76 @@ function ZoneGroup(props) {
                         placeholder="Search Location Types"
                       />
                     </Form.Group>
-                    <Button
+                    {/* <Button
                       variant=""
                       className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
                     >
                       <HiFilter /> Filter
-                    </Button>
+                    </Button> */}
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setFilterModal(!FilterModal)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Group className=" " controlId="">
+                                  <Form.Label>Location Type</Form.Label>
+                                  <Form.Select aria-label="Default select example">
+                                    <option>Select Type</option>
+                                    {alllocationTypeGroupUrl?.results?.map(
+                                      (data, index) => {
+                                        return (
+                                          <>
+                                            <option value={data.id}>
+                                              {data.name}
+                                            </option>
+                                            <br />
+                                          </>
+                                        );
+                                      }
+                                    )}
+                                  </Form.Select>
+                                </Form.Group>
+                              </Col>
+
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select>
+                                  <option>Select</option>
+                                  <option>1</option>
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setFilterModal(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
 
                     <Modal
                       show={showFilterModal}
@@ -841,7 +838,7 @@ function ZoneGroup(props) {
                           <Button
                             variant=""
                             className="btn btn-fill"
-                            onClick={addZoneHandleShow}
+                            onClick={() => { setFilterModal(false); addZoneHandleShow() }}
                             name="Add Zone Group "
                           >
                             <img src={addIconColor} alt="" /> Add Zone Group
@@ -851,7 +848,7 @@ function ZoneGroup(props) {
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>
@@ -918,33 +915,9 @@ function ZoneGroup(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible("view", "zone_group") && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleZoneGroupEdit("view", data.id);
-                                        }}
-                                      >
-                                        View
-                                      </Dropdown.Item>)}
-                                    {CheckIsItAccessible("edit", "zone_group") && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleZoneGroupEdit("edit", data.id);
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>)}
-                                    {CheckIsItAccessible("delete", "zone_group") && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupDelete(data.id);
-                                        }}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>)}
+                                    {CheckIsItAccessible("view", "zone_group") && (<Dropdown.Item href="#" onClick={() => { handleZoneGroupEdit("view", data.id); }}>View</Dropdown.Item>)}
+                                    {CheckIsItAccessible("edit", "zone_group") && (<Dropdown.Item href="#" onClick={() => { handleZoneGroupEdit("edit", data.id) }}>Edit</Dropdown.Item>)}
+                                    {CheckIsItAccessible("delete", "zone_group") && (<Dropdown.Item href="#" onClick={() => { handleLocationTypeGroupDelete(data.id) }}>Delete</Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

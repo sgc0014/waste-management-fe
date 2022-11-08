@@ -5,6 +5,8 @@ import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { Multiselect } from "multiselect-react-dropdown";
 import closeIcon from "../../assets/images/close.svg";
+import addLocation from "../../assets/images/add_location.svg";
+
 import {
   getLocationDetail,
   saveLocationGroup,
@@ -14,6 +16,7 @@ import {
 import Tooltip from "@material-ui/core/Tooltip";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import AddLocation from "../AddLocation";
 
 const AddGroup = (props) => {
   const { show, handleClose } = props;
@@ -95,7 +98,7 @@ const AddGroup = (props) => {
     }
     let tempCustomers = [];
     Customers &&
-    Customers?.map((data) => tempCustomers.push(data.id));
+      Customers?.map((data) => tempCustomers.push(data.id));
     const requestData = {
       name: locationTypeGroupName,
       description: locationTypeGroupDescription,
@@ -115,7 +118,7 @@ const AddGroup = (props) => {
 
   return (
     <>
-      <Modal className="new-wastemgmt-model" show={show} onHide={handleClose}>
+      <Modal className="new-wastemgmt-model " show={show} onHide={handleClose}>
         <Modal.Header closeButton>
           <Modal.Title>Add New Location Group</Modal.Title>
         </Modal.Header>
@@ -152,19 +155,33 @@ const AddGroup = (props) => {
                   </FloatingLabel>
                 </Form.Group>
               </Col>
-              <Col lg={6} className="hide-option-preview">
-                <Form.Label>
-                  Add Location(s)<span className="require-star">*</span>
-                </Form.Label>
-                <Multiselect
-                  options={location}
-                  displayValue="name"
-                  selectedValues={locationTypeGroupLocation}
-                  onSelect={(data) => setLocationTypeGroupLocation(data)}
-                  onRemove={(data) => setLocationTypeGroupLocation(data)}
-                />
+
+              <Col lg={12} className="hide-option-preview">
+                <Form.Group
+                  className="mb-3 zone-type-created add-location-field"
+                  controlId=""
+                >
+                  <Form.Label>
+                    Add Location(s)
+                    <span className="require-star">*</span>{" "}
+                  </Form.Label>
+                  <Multiselect
+                    options={location}
+                    displayValue="name"
+                    selectedValues={locationTypeGroupLocation}
+                    onSelect={(data) =>
+                      setLocationTypeGroupLocation(data)
+                    }
+                    onRemove={(data) =>
+                      setLocationTypeGroupLocation(data)
+                    }
+                    
+                  />
+                   <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                </Form.Group>
               </Col>
-              <Col lg={6}>
+
+              {/* <Col lg={6}>
                 <Form.Group className="mb-3 zone-type-created" controlId="">
                   <Form.Label>Grouped Locations</Form.Label>
                   <div className="grouped-locations-box">
@@ -193,9 +210,9 @@ const AddGroup = (props) => {
                       ))}
                   </div>
                 </Form.Group>
-              </Col>
+              </Col> */}
               {CheckIsItAccessible("assignCustomer", "location_group") && (
-                <Col lg={6} className="my-3">
+                <Col lg={12} className="my-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
                   <Multiselect
                     options={CustomersOptions}
@@ -204,6 +221,9 @@ const AddGroup = (props) => {
                     onSelect={(data) => setCustomers(data)}
                     onRemove={(data) => setCustomers(data)}
                   />
+                  <div className="position-relative">
+                    <a href="#" className="add-location-icon">
+                      <img src={addLocation} className alt="" /> </a></div>
                 </Col>
               )}
             </Row>

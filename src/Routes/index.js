@@ -19,11 +19,17 @@ import ZoneTypes from "../Pages/ZoneTypes";
 import ZoneGroups from "../Pages/ZoneGroups";
 import Objects from "../Pages/Objects";
 import Roles from "../Pages/Roles";
+import UserDetails from "../Pages/Users/userdetails";
+import GeneralSettings from "../Pages/Users/generalSettings";
+import Profile from "../Pages/Users/profile";
+import Setup from "../Pages/AdminDashboard/setup";
+import General from "../Pages/AdminDashboard/general";
 import Dashboard from "../Pages/Dashboard";
 import { Routes } from "react-router-dom";
 import LayoutContainer from "../Containers/LayoutContainer";
 import { PrivateRoute } from "./PrivateRoutes";
 import { PublicRoute } from "./PublicRoutes";
+
 export default function RoutesWrapper() {
   return (
     <div className="App">
@@ -49,6 +55,11 @@ export default function RoutesWrapper() {
             <Route path="/objects" element={<Objects />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/drivers" element={<Drivers />} />
+            <Route path="/userdetails/:id" element={<UserDetails />} />
+            <Route path="/myprofile" element={<Profile />} />
+            <Route path="/generalSettings" element={<GeneralSettings />} />
+            <Route path="/admin/setup" element={<Setup />} />
+            <Route path="/admin/general" element={<General />} />
           </Route>
         </Route>
         <Route element={<PublicRoute />}>
@@ -57,16 +68,6 @@ export default function RoutesWrapper() {
           <Route path="/login" element={<Login />} />
         </Route>
       </Routes>
-
-      {/* <Route
-          path="/userdetail/:id"
-          render={() => (isLoggedIn ? <UserDetails /> : <Redirect to="/" />)}
-        />
-        <Route
-          path="/users"
-          render={() => (isLoggedIn ? <Users /> : <Redirect to="/" />)}
-        />
-        */}
     </div>
   );
 }

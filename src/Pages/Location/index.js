@@ -16,20 +16,12 @@ import autoLocation from "../../assets/images/autoLocation.svg";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import locationicon from "../../assets/images/locationicon.svg";
+import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/LocationTable.css";
 import CustomPagination from "../../CustomPagination";
 import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  getLocationTypesList,
-  getLocationDetail,
-  getLocationGroupsList,
-  saveLocationToGroup,
-  setInitialVal,
-  deleteLocationByModelId,
-  deleteSelectedLocations,
-  saveLocation,
-} from "../../Redux/Action/locationAction.js";
+import { getLocationTypesList, getLocationDetail, getLocationGroupsList, saveLocationToGroup, setInitialVal, deleteLocationByModelId, deleteSelectedLocations, saveLocation } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
@@ -108,15 +100,28 @@ function Location(props) {
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
   const [EditCustomerGroups, setEditCustomerGroups] = useState([]);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("")
-  const [CreatedByFilter, setCreatedByFilter] = useState("")
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false)
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
   const [SearchFilter, setSearchFilter] = useState("")
+  let customerIDs = []
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
-  const applyFilter = (event, filter = { location_type: LocationTypeFilter, created_by: CreatedByFilter }) => {
+
+  // useEffect(() => {
+  //   CreatedByFilter?.map((data) => customerIDs.push(data.id))
+  // }, [CreatedByFilter, customerIDs])
+
+  const applyFilter = (event) => {
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    var filter = { location_type: LocationTypeFilter, created_by: CreatedByFilter, customer: tempCustomers.join(",") }
     setFilterModal(true)
     dispatch(getLocationDetail(filter))
     setFilterModal(false)
   }
+
   useEffect(() => {
     dispatch(getLocationDetail({}, SearchFilter))
   }, [SearchFilter])
@@ -133,7 +138,6 @@ function Location(props) {
     setFilterModal(false)
     dispatch(getLocationDetail())
   }
-
 
   const handleDeleteModalCloseLT = () => {
     setshowDeleteModalLT(false);
@@ -780,7 +784,7 @@ function Location(props) {
                         </div>
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "location") && (
-                        <Col lg={6} className="my-3">
+                        <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}
@@ -789,6 +793,7 @@ function Location(props) {
                             onSelect={(data) => setCustomerGroups(data)}
                             onRemove={(data) => setCustomerGroups(data)}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Col>
                       )}
                     </Row>
@@ -990,7 +995,7 @@ function Location(props) {
                         </Form.Group>
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "location") && (
-                        <Col lg={6}>
+                        <Col lg={12}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>Customer(s)</Form.Label>
                             {viewAction ? (
@@ -1014,7 +1019,13 @@ function Location(props) {
                                 onSelect={(data) => setEditCustomerGroups(data)}
                                 onRemove={(data) => setEditCustomerGroups(data)}
                               />
+
                             )}
+                            <div className="position-relative">
+                              <a href="#" className="add-location-icon">
+                                <img src={addLocation} className alt="" />
+                              </a>
+                            </div>
                           </Form.Group>
                         </Col>
                       )}
@@ -1058,63 +1069,81 @@ function Location(props) {
             <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
-                  <div className="table-top-left">
+                  <div className="table-top-left" id>
                     <Form.Group className="search-box" controlId="formBasicEmail">
                       <BiSearch /><Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(true)}>
+                    {/* <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(true)}>
                       <HiFilter /> Filter
-                    </Button>
+                    </Button> */}
+                    <div className="filter-box">
+                      <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(!FilterModal)}>
+                        <HiFilter /> Filter
+                      </Button>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12}>
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12}>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button type="button" class="btn-null btn" onClick={() => resetFilter()}>Cancel</button>
+                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>Apply</button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
                       <div className="delete-items">
-                        <a href="#">
-                          <span>{CheckboxListCount}</span> Selected
-                        </a>
-                        {CheckIsItAccessible("delete", "location") ? (
-                          <Button
-                            className="btn-delete"
-                            variant=""
-                            onClick={() => setShowMultipleDeleteModal(true)}
-                          >
-                            Delete Selected
-                          </Button>
-                        ) : (
-                          ""
-                        )}
+                        <a href="#"><span>{CheckboxListCount}</span> Selected</a>
+                        {CheckIsItAccessible("delete", "location") ?
+                          (<Button className="btn-delete" variant="" onClick={() => setShowMultipleDeleteModal(true)}>Delete Selected</Button>) : ("")}
                       </div>
                     ) : (
                       <>
                         {CheckIsItAccessible("add", "location_group") ? (
-                          <CustomizedButton
-                            onClick={() => openLocationGroupModal()}
-                            icon={addIconColor}
-                            name="Add Group"
-                          />
-                        ) : (
-                          ""
-                        )}
+                          <CustomizedButton onClick={() => { openLocationGroupModal(); setFilterModal(false) }} icon={addIconColor} name="Add Group" />
+                        ) : ("")}
                         {CheckIsItAccessible("add", "location_type") ? (
-                          <CustomizedButton
-                            variant=""
-                            className="btn btn-opacity"
-                            onClick={() => cancelButtonLT("addtype")}
-                            icon={addIconColor}
-                            name="Add Type"
+                          <CustomizedButton variant="" className="btn btn-opacity" onClick={() => { cancelButtonLT("addtype"); setFilterModal(false) }} icon={addIconColor} name="Add Type"
                           // onClick={setshowDeleteModalLT}
                           />
-                        ) : (
-                          ""
-                        )}
+                        ) : ("")}
                         {CheckIsItAccessible("add", "location") ? (
-                          <CustomizedButton
-                            variant=""
-                            className="btn btn-fill"
-                            onClick={() => handleAddLocation(true)}
-                            icon={addIconColor}
-                            name="Add Location"
-                          // onClick={setshowDeleteModalLT}
+                          <CustomizedButton variant="" className="btn btn-fill" onClick={() => { handleAddLocation(true); setFilterModal(false) }} icon={addIconColor} name="Add Location"                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1135,7 +1164,7 @@ function Location(props) {
                   </div>
                 </div>
                 <div className="dashboard-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>
@@ -1221,7 +1250,7 @@ function Location(props) {
                                   <Dropdown.Toggle variant="" id="dropdown-basic" >   Action </Dropdown.Toggle>
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible("view", "location") ? (<Dropdown.Item href="#" onClick={() => { handleLocationEdit(data.id, "View"); }}>  View</Dropdown.Item>) : ("")}
-                                    {CheckIsItAccessible("edit", "location") ? (<Dropdown.Item href="#" onClick={() => { handleLocationEdit(data.id, "Edit") }}>Edit </Dropdown.Item>) : ("")}
+                                    {CheckIsItAccessible("edit", "location") ? (<Dropdown.Item href="#" onClick={() => { handleLocationEdit(data.id, "Edit"); setEditCustomerGroups([]); setCustomersOptions([]); }}>Edit </Dropdown.Item>) : ("")}
                                     {CheckIsItAccessible("delete", "location") ? (<Dropdown.Item href="#" onClick={() => { setDeleteIdByModel(data.id); setshowDeleteModal(true); }}>  Delete</Dropdown.Item>) : ("")}
                                   </Dropdown.Menu>
                                 </Dropdown>
@@ -1271,38 +1300,6 @@ function Location(props) {
         {showLocationGroupModalLG ? (<AddGroup show={showLocationGroupModalLG} handleClose={handleLocationGroupModalCloseLG} />) : (
           "")}
       </Col>
-
-      {/* START FILTER MODAL */}
-      <Modal show={FilterModal} className="new-wastemgmt-model filter" onHide={() => setFilterModal(false)}>
-        <Modal.Header closeButton>   <Modal.Title>Filter Options</Modal.Title> </Modal.Header>
-        <Modal.Body>
-          <Form>
-            <Row>
-              <Col lg={12}>
-                <Form.Label>Location Type</Form.Label>
-                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
-                  <option value="">Select Type</option>
-                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
-                </Form.Select>
-              </Col>
-              <Col lg={12} className="my-3">
-                <Form.Label>Created By</Form.Label>
-                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
-                  <option value="">Select Created By</option>
-                  {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
-                </Form.Select>
-              </Col>
-            </Row>
-          </Form>
-        </Modal.Body>
-        <Modal.Footer>
-          <div className="model-footer-right">
-            <Button className="btn-null" variant="" onClick={resetFilter}>  Reset</Button>
-            <Button className="btn-fill" variant="" onClick={applyFilter}>  Apply</Button>
-          </div>
-        </Modal.Footer>
-      </Modal>
-      {/* END FILTER MODAL */}
 
       {/* START DELETE MODAL */}
       <Modal className="delete-location" show={showDeleteModal} onHide={handleDeleteModalClose}        >

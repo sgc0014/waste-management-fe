@@ -3,7 +3,47 @@ import {
   GET_ALL_CITIES,
   GET_ADDED_CITIES_RESPONSE,
   GET_DELETED_CITY_RESPONSE,
+  GET_CITY_DETAILS,
+  GET_CITY_CONTACTS,
+  GET_CITY_CUSTOMERS,
+  GET_CITY_VEHICLE,
 } from "./types.js";
+
+// Get one city details
+export const getCityDetails = (id) => dispatch =>
+  axios.get(`city/accessSingleCity/${id}`)
+    .then((response) => dispatch(getCityDetailsResponse(response.data)))
+
+export const getCityDetailsResponse = (city) => {
+  return { type: GET_CITY_DETAILS, payload: city };
+};
+
+// Get one city contacts
+export const getCityContacts = (id) => dispatch =>
+  axios.get(`city/allContactsByCity/${id}`)
+    .then((response) => dispatch(getCityContactsResponse(response.data)))
+
+export const getCityContactsResponse = (contacts) => {
+  return { type: GET_CITY_CONTACTS, payload: contacts };
+};
+
+// Get one city customers
+// export const getCityCustomers = (id) => dispatch =>
+//   axios.get(`city/allCustomersByCity/${id}`)
+//     .then((response) => dispatch(getCityCustomersResponse(response.data)))
+
+// export const getCityCustomersResponse = (customers) => {
+//   return { type: GET_CITY_CUSTOMERS, payload: customers };
+// };
+
+// Get one city Vehicle
+export const getCityVehicles = (id) => dispatch =>
+  axios.get(`city/allVehiclesByCity/${id}`)
+    .then((response) => dispatch(getCityVehiclesResponse(response.data)))
+
+export const getCityVehiclesResponse = (Vehicles) => {
+  return { type: GET_CITY_VEHICLE, payload: Vehicles };
+};
 
 // Get all cities
 export const getAllCities = () => (dispatch) =>

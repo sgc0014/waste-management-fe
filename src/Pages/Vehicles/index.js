@@ -36,6 +36,7 @@ import {
 import {
   getAllCustomerUsers,
   getAllCustomers,
+  getAllCustomerTypes,
 } from "../../Redux/Action/userAction.js";
 import {
   getZoneList,
@@ -82,8 +83,8 @@ function Vehicles(props) {
   const [VehicleCustomer, setVehicleCustomer] = useState("");
   const [VehicleStatus, setVehicleStatus] = useState("");
   const [VehicleObject, setVehicleObject] = useState(null);
-  const [VehicleLocationType, setVehicleLocationType] = useState(null);
-  const [VehicleLocation, setVehicleLocation] = useState(null);
+  const [VehicleLocationType, setVehicleLocationType] = useState([]);
+  const [VehicleLocation, setVehicleLocation] = useState([]);
   const [VehicleZone, setVehicleZone] = useState("");
   const [VehicleDriver, setVehicleDriver] = useState("");
   const [ButtonType, setButtonType] = useState("");
@@ -99,81 +100,24 @@ function Vehicles(props) {
   const [ActionType, setActionType] = useState("");
   const [SelectedSchedule, setSelectedSchedule] = useState("");
   const scheValue = {
-    Sunday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Monday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Tuesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Wednesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Thursday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Friday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Saturday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
+    Sunday: { split: false, Checked: false, working_hours: [] },
+    Monday: { split: false, Checked: false, working_hours: [] },
+    Tuesday: { split: false, Checked: false, working_hours: [] },
+    Wednesday: { split: false, Checked: false, working_hours: [] },
+    Thursday: { split: false, Checked: false, working_hours: [] },
+    Friday: { split: false, Checked: false, working_hours: [] },
+    Saturday: { split: false, Checked: false, working_hours: [] },
   };
   const DefaultscheValue = {
-    Sunday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Monday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Tuesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Wednesday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Thursday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Friday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
-    Saturday: {
-      split: false,
-      Checked: false,
-      working_hours: [],
-    },
+    Sunday: { split: false, Checked: false, working_hours: [] },
+    Monday: { split: false, Checked: false, working_hours: [] },
+    Tuesday: { split: false, Checked: false, working_hours: [] },
+    Wednesday: { split: false, Checked: false, working_hours: [] },
+    Thursday: { split: false, Checked: false, working_hours: [] },
+    Friday: { split: false, Checked: false, working_hours: [] },
+    Saturday: { split: false, Checked: false, working_hours: [] },
   };
-  const [AddVehicleWorkingHours, setAddVehicleWorkingHours] =
-    useState(scheValue);
+  const [AddVehicleWorkingHours, setAddVehicleWorkingHours] = useState(scheValue);
 
   const viewVehicleHandleClose = () => setViewShow(false);
   const viewVehicleHandleShow = () => setViewShow(true);
@@ -202,8 +146,8 @@ function Vehicles(props) {
     setVehicleDriver("");
     setVehicleZone("");
     setVehicleZoneGroup("");
-    setVehicleLocation("");
-    setVehicleLocationType("");
+    setVehicleLocation([]);
+    setVehicleLocationType([]);
     setVehicleObject("");
     setVehicleStatus("");
     setVehicleCustomer("");
@@ -220,7 +164,6 @@ function Vehicles(props) {
   }, []);
 
   useEffect(() => {
-    console.log("CUSTOMER DATA ===> ", allCustomer);
     var tempCustomers = [];
     allCustomer?.results?.map((custData) => {
       tempCustomers.push({ id: custData.id, name: custData.customer_name });
@@ -255,23 +198,21 @@ function Vehicles(props) {
     //   toast.error("Please select Vehicle Location type");
     //   requiredCheck = true;
     // }
-    if (VehicleCustomer === "") {
+    if (CheckIsItAccessible("assignCustomer", "zone_group") && VehicleCustomer === "") {
       toast.error("Please select customer");
       requiredCheck = true;
     }
     if (requiredCheck) {
       return false;
     }
-    let tempCities = [];
-    let tempCustomers = [];
-    let tempZones = [];
-    let tempZoneGroups = [];
+    let tempCities = [], tempCustomers = [], tempZones = [], tempZoneGroups = [], tempLinkLocation = [], tempLinkLocationType = [];
     VehicleCity && VehicleCity?.map((data) => tempCities.push(data.id));
-    VehicleCustomer &&
-      VehicleCustomer?.map((data) => tempCustomers.push(data.id));
+    VehicleCustomer && VehicleCustomer?.map((data) => tempCustomers.push(data.id));
     VehicleZone && VehicleZone?.map((data) => tempZones.push(data.id));
-    VehicleZoneGroup &&
-      VehicleZoneGroup?.map((data) => tempZoneGroups.push(data.id));
+    VehicleZoneGroup && VehicleZoneGroup?.map((data) => tempZoneGroups.push(data.id));
+    VehicleLocation && VehicleLocation?.map((data) => tempLinkLocation.push(data.id));
+    VehicleLocationType && VehicleLocationType?.map((data) => tempLinkLocationType.push(data.id));
+
 
     var scheduleData = {};
     Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
@@ -295,8 +236,8 @@ function Vehicles(props) {
       customer: tempCustomers,
       link_zone: tempZones,
       link_zonegroup: tempZoneGroups,
-      link_location_type: VehicleLocationType,
-      link_location: VehicleLocation,
+      link_location_type: tempLinkLocationType,
+      link_location: tempLinkLocation,
       link_object: VehicleObject,
     };
     dispatch(AddVehicle(vehicleData));
@@ -315,8 +256,8 @@ function Vehicles(props) {
         setVehicleDriver("");
         setVehicleZone("");
         setVehicleZoneGroup("");
-        setVehicleLocation("");
-        setVehicleLocationType("");
+        setVehicleLocation([]);
+        setVehicleLocationType([]);
         setVehicleObject("");
         setVehicleStatus("");
         setVehicleCustomer("");
@@ -360,6 +301,12 @@ function Vehicles(props) {
   const handleSingleChecked = (e, id) => {
     setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
   };
+
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
+
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
@@ -485,8 +432,8 @@ function Vehicles(props) {
     setVehicleDriver("");
     setVehicleZone("");
     setVehicleZoneGroup("");
-    setVehicleLocation("");
-    setVehicleLocationType("");
+    setVehicleLocation([]);
+    setVehicleLocationType([]);
     setVehicleObject("");
     setVehicleStatus("");
     setVehicleCustomer("");
@@ -659,7 +606,7 @@ function Vehicles(props) {
       toast.error("Please enter Vehicle Identification Number");
       requiredCheck = true;
     }
-    if (VehicleCustomer === "") {
+    if (CheckIsItAccessible("assignCustomer", "zone_group") && VehicleCustomer === "") {
       toast.error("Please select customer");
       requiredCheck = true;
     }
@@ -844,7 +791,7 @@ function Vehicles(props) {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link City</Form.Label>
                           <Multiselect
@@ -856,10 +803,11 @@ function Vehicles(props) {
                             // disablePreSelectedValues={ActionType == "view"}
                             disable={ActionType == "view"}
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (<>
-                        <Col lg={6}>
+                        <Col lg={12}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>
                               Assign to Customer{" "}
@@ -874,6 +822,7 @@ function Vehicles(props) {
                               // disablePreSelectedValues={ActionType == "view"}
                               disable={ActionType == "view"}
                             />
+                            <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           </Form.Group>
                         </Col></>)}
                       <Col lg={6}>
@@ -914,55 +863,37 @@ function Vehicles(props) {
                       </Col>
                       <div className="custom-input-box">
                         <Row>
-                          <Col lg={6}>
+                          <Col lg={12}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location Type </Form.Label>
-                              <Form.Select
-                                onChange={(e) =>
-                                  setVehicleLocationType(e.target.value)
-                                }
-                                value={VehicleLocationType}
-                                disabled={ActionType == "view"}
-                              >
-                                <option value="">Select Location Type</option>
-                                {allLocationType?.results?.map(
-                                  (locationData) => {
-                                    return (
-                                      <>
-                                        <option value={locationData.id}>
-                                          {locationData.name}
-                                        </option>
-                                      </>
-                                    );
-                                  }
-                                )}
-                              </Form.Select>
+                              <Multiselect
+                                options={allLocationType?.results}
+                                displayValue="name"
+                                selectedValues={VehicleLocationType}
+                                onSelect={(data) => setVehicleLocationType(data)}
+                                onRemove={(data) => setVehicleLocationType(data)}
+                                // disablePreSelectedValues={ActionType == "view"}
+                                disable={ActionType == "view"}
+                              />
+                              <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                             </Form.Group>
                           </Col>
-                          <Col lg={6}>
+                          <Col lg={12}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location </Form.Label>
-                              <Form.Select
-                                onChange={(e) =>
-                                  setVehicleLocation(e.target.value)
-                                }
-                                value={VehicleLocation}
-                                disabled={ActionType == "view"}
-                              >
-                                <option value="">Select location</option>
-                                {allLocation?.results?.map((locationData) => {
-                                  return (
-                                    <>
-                                      <option value={locationData.id}>
-                                        {locationData.name}
-                                      </option>
-                                    </>
-                                  );
-                                })}
-                              </Form.Select>
+                              <Multiselect
+                                options={allLocation?.results}
+                                displayValue="name"
+                                selectedValues={VehicleLocation}
+                                onSelect={(data) => setVehicleLocation(data)}
+                                onRemove={(data) => setVehicleLocation(data)}
+                                // disablePreSelectedValues={ActionType == "view"}
+                                disable={ActionType == "view"}
+                              />
+                              <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                             </Form.Group>
                           </Col>
-                          <Col lg={6}>
+                          <Col lg={12}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Zone</Form.Label>
                               <Multiselect
@@ -974,22 +905,10 @@ function Vehicles(props) {
                                 // disablePreSelectedValues={ActionType == "view"}
                                 disable={ActionType == "view"}
                               />
+                              <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                             </Form.Group>
                           </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Link Zone Group</Form.Label>
-                              <Multiselect
-                                options={allZoneGroups?.results}
-                                displayValue="name"
-                                selectedValues={VehicleZoneGroup}
-                                onSelect={(data) => setVehicleZoneGroup(data)}
-                                onRemove={(data) => setVehicleZoneGroup(data)}
-                                // disablePreSelectedValues={ActionType == "view"}
-                                disable={ActionType == "view"}
-                              />
-                            </Form.Group>
-                          </Col>
+
                         </Row>
                       </div>
                       <Row className="mb-3">
@@ -1355,9 +1274,65 @@ function Vehicles(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button variant="" className="btn btn-filter btn">
+
+                    {/* <Button variant="" className="btn btn-filter btn">
                       <HiFilter /> Filter
-                    </Button>
+                    </Button> */}
+
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setShowFilterModal1(!false)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {showFilterModal1 === true ? (
+                        <div className="filter-model" show={showFilterModal1}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  <option value="">1</option>
+                                  <option value="">2</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {getAllCustomerTypes?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setShowFilterModal1(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn">
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
+
+
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -1397,7 +1372,7 @@ function Vehicles(props) {
                   </div>
                 </div>
                 <div className="dashboard-table vehicles-list-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>

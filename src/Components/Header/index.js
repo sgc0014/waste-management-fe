@@ -14,19 +14,30 @@ const Header = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
-  let searchPath = window.location.pathname.replace(/[\/\\]/g, "");
-  let placesType =
-    searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
+  let windowsFullPath = window.location.pathname;
+  String.prototype.count = function (s1) {
+    return (this.length - this.replace(new RegExp(s1, "g"), '').length) / s1.length;
+  }
+  const countSlashes = windowsFullPath.count('/');
+  if (countSlashes > 1) {
+    const delimiter = '/';
+    windowsFullPath = windowsFullPath.trim();
+    const sepratedStr = windowsFullPath.split(delimiter);
+    windowsFullPath = '/' + sepratedStr[1];
+  }
+
+  let searchPath = windowsFullPath.replace(/[\/\\]/g, "");
+  let placesType = searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
   let FirstheaderButton = {};
   let SecondheaderButton = {};
   if (window.location.pathname === "/zones") {
     placesType = "zones";
-    FirstheaderButton = { title: "Zones", url: "/zones" };
-    SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
+    FirstheaderButton = { title: "Zone Types", url: "/zonetypes" };
+    SecondheaderButton = { title: "Zone Groups", url: "/zonegroups" };
   }
   if (window.location.pathname === "/location") {
     placesType = "Location";
-    FirstheaderButton = { title: "Location", url: "/location" };
+    FirstheaderButton = { title: "Location Types", url: "/locationtypes" };
     SecondheaderButton = {
       title: "Location Groups",
       url: "/locationtypegroup",
@@ -44,14 +55,14 @@ const Header = () => {
     placesType = "Location Group";
     FirstheaderButton = { title: "Location", url: "/location" };
     SecondheaderButton = {
-      title: "Location Groups",
-      url: "/locationtypegroup",
+      title: "Location Types",
+      url: "/locationtypes",
     };
   }
   if (window.location.pathname === "/zonetypes") {
     placesType = "Zone Type";
     FirstheaderButton = { title: "Zones", url: "/zones" };
-    SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
+    SecondheaderButton = { title: "Zone Groups", url: "/zonegroups" };
   }
   if (window.location.pathname === "/zonegroups") {
     placesType = "Zone Group";
@@ -59,15 +70,21 @@ const Header = () => {
     SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
   }
   if (window.location.pathname === "/customers") {
-    FirstheaderButton = { title: "Customers", url: "/customers" };
-    SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
+    // FirstheaderButton = { title: "Customers", url: "/customers" };
+    FirstheaderButton = { title: "Customer Types", url: "/customertypes" };
   }
   if (window.location.pathname === "/customertypes") {
     FirstheaderButton = { title: "Customers", url: "/customers" };
-    SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
+    // SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
   }
   if (window.location.pathname === "/cities") {
     FirstheaderButton = { title: "cities", url: "/cities" };
+  }
+  if (window.location.pathname === "/vehicles") {
+    FirstheaderButton = { title: "Vehicle Groups", url: "/vehicleGroups" };
+  }
+  if (window.location.pathname === "/vehicleGroups") {
+    FirstheaderButton = { title: "Vehicles", url: "/vehicles" };
   }
 
   const handleLogout = () => {
@@ -104,17 +121,22 @@ const Header = () => {
             </Button>
             <div>
               <h3>
-                {placesType} List
+                {placesType} {window.location.pathname != "/myprofile" && 'List'}
                 <img className="info-icon" src={infoIcon} alt="" />
               </h3>
               <ul className="header-pagination">
+              {window.location.pathname != "/myprofile" && 
+              window.location.pathname != "/generalSettings"
+              ? <>
                 <li>
                   <Nav.Link>Fleet & Customers Management</Nav.Link>
                 </li>
                 <li>/</li>
                 <li>
                   <Nav.Link>Places</Nav.Link>
-                </li>
+                </li></> : <li>
+                  <Nav.Link>User Account</Nav.Link>
+                </li>}
                 <li>/</li>
                 <li>
                   <Nav.Link>{placesType}</Nav.Link>
@@ -123,9 +145,10 @@ const Header = () => {
             </div>
           </div>
           {window.location.pathname != "/dashboard" &&
-          window.location.pathname != "/users" &&
-          window.location.pathname != "/roles" &&
-          FirstheaderButton?.title ? (
+            window.location.pathname != "/users" &&
+            window.location.pathname != "/roles" &&
+            window.location.pathname != "/cities" &&
+            FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">
@@ -195,7 +218,6 @@ const Header = () => {
               <Dropdown.Toggle variant="" id="dropdown-basic">
                 <img src={addIcon} atl="" />
               </Dropdown.Toggle>
-
               <Dropdown.Menu>
                 <Dropdown.Item onClick={handleLogout}>
                   <span>LOGOUT</span>

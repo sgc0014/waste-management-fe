@@ -26,6 +26,7 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import addLocation from "../../assets/images/add_location.svg";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import CustomPagination from "../../CustomPagination";
@@ -79,6 +80,11 @@ function Customertypes(props) {
   const [CustZone, setCustZone] = useState([]);
   const [showAddCustomer, setshowAddCustomer] = useState(false);
   const [CustZoneGroup, setCustZoneGroup] = useState([]);
+
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
 
   const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
@@ -356,7 +362,7 @@ function Customertypes(props) {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" />
                     </Form.Group>
-                    <Button
+                    {/* <Button
                       variant=""
                       className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
@@ -414,7 +420,64 @@ function Customertypes(props) {
                           </Button>
                         </div>
                       </Modal.Footer>
-                    </Modal>
+                    </Modal> */}
+
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="btn btn-filter"
+                        onClick={() => setShowFilterModal1(!false)}
+                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {showFilterModal1 === true ? (
+                        <div className="filter-model" show={showFilterModal1}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Location Type</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                  <option value="">Select Type</option>
+                                  <option value="">1</option>
+                                  <option value="">2</option>
+                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                </Form.Select>
+                              </Col>
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                  <option value="">Select Created By</option>
+                                  {allCustomerType?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setShowFilterModal1(false)}
+                              >
+                                Cancel
+                              </button>
+                              <button type="button" class="btn-fill btn">
+                                Save Place
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
+
+
+
+
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -423,38 +486,38 @@ function Customertypes(props) {
                           <span>{CheckboxListCount}</span> Selected
                         </a>
                         {CheckIsItAccessible("delete", "customer_type") && (
-                        <Button
-                          className="btn-delete"
-                          variant=""
-                          onClick={() => setShowMultipleDeleteModal(true)}
-                        >
-                          Delete Selected
-                        </Button>)}
+                          <Button
+                            className="btn-delete"
+                            variant=""
+                            onClick={() => setShowMultipleDeleteModal(true)}
+                          >
+                            Delete Selected
+                          </Button>)}
                       </div>
                     ) : (
                       <>
-                      {CheckIsItAccessible("add", "customer") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={handleAddCustomer}
-                        >
-                          <img src={addIconColor} alt="" /> Add Customer
-                        </Button>)}
+                        {CheckIsItAccessible("add", "customer") && (
+                          <Button
+                            variant=""
+                            className="btn btn-fill"
+                            onClick={handleAddCustomer}
+                          >
+                            <img src={addIconColor} alt="" /> Add Customer
+                          </Button>)}
                         {CheckIsItAccessible("add", "customer_type") && (
-                        <Button
-                          variant=""
-                          className="btn btn-opacity"
-                          onClick={handleAddCustomerType}
-                        >
-                          <img src={addIconColor} alt="" /> Add Customer Type
-                        </Button>)}
+                          <Button
+                            variant=""
+                            className="btn btn-opacity"
+                            onClick={handleAddCustomerType}
+                          >
+                            <img src={addIconColor} alt="" /> Add Customer Type
+                          </Button>)}
                       </>
                     )}
                   </div>
                 </div>
                 <div className="dashboard-table customers-type-list-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>
@@ -494,33 +557,33 @@ function Customertypes(props) {
                                   Action
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "customer_type") && (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      actionCustomerOpen(data.id, "view")
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>)}
+                                  {CheckIsItAccessible("view", "customer_type") && (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() =>
+                                        actionCustomerOpen(data.id, "view")
+                                      }
+                                    >
+                                      View
+                                    </Dropdown.Item>)}
                                   {CheckIsItAccessible("edit", "customer_type") && (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      actionCustomerOpen(data.id, "edit")
-                                    }
-                                  >
-                                    Edit
-                                  </Dropdown.Item>)}
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() =>
+                                        actionCustomerOpen(data.id, "edit")
+                                      }
+                                    >
+                                      Edit
+                                    </Dropdown.Item>)}
                                   {CheckIsItAccessible("delete", "customer_type") && (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      handleDeleteCustomerType(data.id)
-                                    }
-                                  >
-                                    Delete
-                                  </Dropdown.Item>)}
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() =>
+                                        handleDeleteCustomerType(data.id)
+                                      }
+                                    >
+                                      Delete
+                                    </Dropdown.Item>)}
                                 </Dropdown.Menu>
                               </Dropdown>
                             </td>
@@ -657,7 +720,7 @@ function Customertypes(props) {
                 </Form.Group>
               </Col>
               <p className="model-fields-title">LOCATION INFORMATION</p>
-              <Col lg={6}>
+              <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>City </Form.Label>
                   <Multiselect
@@ -669,9 +732,10 @@ function Customertypes(props) {
                     // disablePreSelectedValues={ActionType == "view"}
                     disable={ActionType == "view"}
                   />
+                  <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                 </Form.Group>
               </Col>
-              <Col lg={6}>
+              <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>Zone </Form.Label>
                   <Multiselect
@@ -683,22 +747,10 @@ function Customertypes(props) {
                     // disablePreSelectedValues={ActionType == "view"}
                     disable={ActionType == "view"}
                   />
+                  <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                 </Form.Group>
               </Col>
-              <Col lg={6}>
-                <Form.Group className="mb-3" controlId="">
-                  <Form.Label>Zone Group</Form.Label>
-                  <Multiselect
-                    options={allZoneGroups.results}
-                    displayValue="name"
-                    selectedValues={CustZoneGroup}
-                    onSelect={(data) => setCustZoneGroup(data)}
-                    onRemove={(data) => setCustZoneGroup(data)}
-                    // disablePreSelectedValues={ActionType == "view"}
-                    disable={ActionType == "view"}
-                  />
-                </Form.Group>
-              </Col>
+
               <p className="model-fields-title">Contact information</p>
               <Col lg={6}>
                 <Form.Group className="mb-3" controlId="">

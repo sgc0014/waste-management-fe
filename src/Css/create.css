@@ -5,6 +5,9 @@
   /* margin-top: 30px; */
   border-radius: 20px;
 }
+.vehicle-label .form-label{
+  font-weight: 500;
+}
 
 .zone-top {
   padding: 25px 25px 39px 25px;
@@ -33,7 +36,7 @@
 
 .search-box svg {
   position: absolute;
-  left: 3%;
+  left: 10px;
   top: 50%;
   transform: translateY(-50%);
 }
@@ -78,7 +81,7 @@ ul.zone-list-data li:hover .right-items {
 .left-items p {
   margin: 0;
   font-size: 14px;
-  color: #3f4254;
+  color: #3F4254;
   word-break: break-all;
 }
 
@@ -355,6 +358,10 @@ button.btn.zone-btn-save:focus {
 button.btn.zone-btn-save:focus:hover {
   background-color: #009ef7;
   color: #fff;
+}
+
+button.btn.zone-btn-save:disabled{
+  background-color: gray;
 }
 
 .btn.zone-btn-saved,

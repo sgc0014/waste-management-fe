@@ -18,6 +18,16 @@
 .zone-type-name {
   margin-bottom: 45px;
 }
+.location-type .table-responsive{
+  overflow-x: unset;
+}
+
+.location-label label {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: #181C32;
+}
 
 /* .new-wastemgmt-model .modal-body .zone-type-created input {
   border: 1px solid #e9e9ed;
@@ -34,15 +44,16 @@
 
 .grouped-locations-box {
   width: 100%;
-  min-height: 128px;
-  height: 100%;
-  background: #F5F8FA;
+  height: 205px;
+  /* height: 100%; */
+  border: 1px solid #E9E9ED;
   border-radius: 6.175px;
   overflow-y: scroll;
   overflow-x: hidden;
-  padding: 25px;
+  padding: 17px;
 }
-.assigne-text p{
+
+.assigne-text p {
   color: #3292EB;
 }
 
@@ -66,8 +77,8 @@
 
 .add-location-icon {
   position: absolute;
-  right: 5%;
-  top: 50%;
+  right: 5px;
+  top: -35px;
   pointer-events: none;
 }
 
@@ -75,7 +86,7 @@
 .grouped-locations-list {
   display: flex;
   justify-content: space-between;
-  padding: 10px;
+  /* padding: 10px; */
   align-items: center;
   border-bottom: 1px solid #eff2f5;
 }
@@ -96,9 +107,10 @@ a.location-list-close-icon img {
   line-height: 21px;
   color: #3292eb;
   margin: 0;
-  margin-left: 15px;
+  /* margin-left: 15px; */
 }
-.grouped-locations-list p{
+
+.grouped-locations-list p {
   color: #7E8299;
   margin-bottom: 0;
 }
@@ -133,10 +145,11 @@ a.location-list-close-icon img {
 .grouped-locations-list {
   display: flex;
   justify-content: space-between;
-  padding: 10px;
+  /* padding: 10px; */
   align-items: center;
   border-bottom: 1px solid #eff2f5;
-  padding-bottom: 20px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .location-group-view-model .grouped-locations-box {

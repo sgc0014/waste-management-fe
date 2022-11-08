@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import axios from "axios";
 import {
   Col,
@@ -34,6 +34,7 @@ import {
   getLocationDetail,
   updateSingleLocationGroup,
   deleteSelectedLocationGroups,
+  getAllLocationTypes,
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import { ToastContainer, toast } from "react-toastify";
@@ -51,6 +52,8 @@ function LocationTypeGroup(props) {
     { Country: "America", id: 2 },
     { Country: "France", id: 3 },
   ];
+
+  const customerRef = React.useRef(null);
 
   const {
     suceessDeleteLocationGroup,
@@ -76,6 +79,8 @@ function LocationTypeGroup(props) {
   const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
   const [LocationTypeGroupData, setLocationTypeGroupData] = useState([]);
   const [locationTypeGroupName, setLocationTypeGroupName] = useState("");
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [locationTypeGroupDescription, setLocationTypeGroupDescription] =
     useState("");
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] =
@@ -104,19 +109,16 @@ function LocationTypeGroup(props) {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
-
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const [FilterModal, setFilterModal] = useState(false)
   const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
-  const handleMultipleDeleteModalClose = () =>
-    setShowMultipleDeleteModal(false);
-  const handleAddTypeModalClose = () =>
-    showAddTypeModal ? setshowAddTypeModal(false) : setshowAddTypeModal(true);
-  const handleLocationModalClose = () =>
-    showLocationModal
-      ? setshowLocationModal(false)
-      : setshowLocationModal(true);
+  const handleMultipleDeleteModalClose = () => setShowMultipleDeleteModal(false);
+  const handleAddTypeModalClose = () => showAddTypeModal ? setshowAddTypeModal(false) : setshowAddTypeModal(true);
+  const handleLocationModalClose = () => showLocationModal ? setshowLocationModal(false) : setshowLocationModal(true);
 
   let config = {
     headers: {
@@ -124,7 +126,6 @@ function LocationTypeGroup(props) {
       Authorization: `Bearer ${getAccessToken}`,
     },
   };
-
   useEffect(() => {
     let temp = [];
     allCustomer?.results?.map((data) => {
@@ -163,8 +164,9 @@ function LocationTypeGroup(props) {
     setLocationTypeGroupEditId(editId);
     dispatch(getSingleLocationGroup(editId));
     dispatch(getLocationDetail());
+    dispatch(getAllCustomers());
   };
-
+  
   useEffect(() => {
     if (singleLocationGroup) {
       let temp = [];
@@ -180,7 +182,7 @@ function LocationTypeGroup(props) {
             }
           });
         });
-      setLocationTypeGroupLocation(temp);
+      setLocationTypeGroupLocation([...temp]);
       let tempCustomers = [];
       singleLocationGroup?.customer &&
         singleLocationGroup?.customer.map((customerdata) => {
@@ -193,12 +195,15 @@ function LocationTypeGroup(props) {
             }
           });
         });
-      setCustomers(tempCustomers);
+      setCustomers([...tempCustomers]);
+      if (tempCustomers.length == 0) {
+        customerRef?.current?.resetSelectedValues();
+      }
       setLocationTypeGroupEditNameM(singleLocationGroup.name);
       setLocationTypeGroupEditDescM(singleLocationGroup.description);
       setCreatedByEdit(singleLocationGroup?.created_by?.username);
     }
-  }, [singleLocationGroup, allLocation]);
+  }, [singleLocationGroup, allLocation, customerRef]);
 
   const editLocationTypeGroup = () => {
     let tempLocation = [];
@@ -218,7 +223,7 @@ function LocationTypeGroup(props) {
     }
     let tempCustomers = [];
     Customers &&
-    Customers?.map((data) => tempCustomers.push(data.id));
+      Customers?.map((data) => tempCustomers.push(data.id));
     const updateData = {
       name: locationTypeGroupEditNameM,
       description: locationTypeGroupEditDescM,
@@ -355,7 +360,7 @@ function LocationTypeGroup(props) {
                 onHide={handleEditModalClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>Edit Location Group</Modal.Title>
+                  <Modal.Title>Edit New Location Group</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
@@ -393,7 +398,7 @@ function LocationTypeGroup(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
-                      <Col lg={6} className="hide-option-preview">
+                      <Col lg={12} className="hide-option-preview">
                         <Form.Group
                           className="mb-3 zone-type-created add-location-field"
                           controlId=""
@@ -413,53 +418,25 @@ function LocationTypeGroup(props) {
                               setLocationTypeGroupLocation(data)
                             }
                           />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+
                         </Form.Group>
                       </Col>
 
-                      <Col lg={6}>
-                        <Form.Group
-                          className="mb-3 zone-type-created"
-                          controlId=""
-                        >
-                          <Form.Label>Grouped Locations</Form.Label>
-                          <div className="grouped-locations-box">
-                            {locationTypeGroupLocation.length > 0 &&
-                              locationTypeGroupLocation.map((locadata) => (
-                                <div className="grouped-locations-list">
-                                  <h3>{locadata.name}</h3>
-                                  <Tooltip title={locadata.address}>
-                                    <div className="grouped-address-cite">
-                                      <span>
-                                        {locadata.address.substr(0, 13)}
-                                      </span>
-                                    </div>
-                                  </Tooltip>
-                                  <a
-                                    href="#"
-                                    className="location-list-close-icon"
-                                    onClick={() =>
-                                      handleRemoveGroupedLocation(locadata.id)
-                                    }
-                                  >
-                                    <img src={closeIcon} alt="remove" />
-                                  </a>
-                                </div>
-                              ))}
-                          </div>
-                        </Form.Group>
-                      </Col>
+                      {/*             
                       {CheckIsItAccessible("assignCustomer", "location_group") && (
-                        <Col lg={6}>
+                        <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
                             options={CustomersOptions}
+                            ref={customerRef}
                             displayValue="name"
                             selectedValues={Customers}
                             onSelect={(data) => setCustomers(data)}
                             onRemove={(data) => setCustomers(data)}
                           />
                         </Col>
-                      )}
+                      )} */}
                       <Col lg={6}>
                         <Form.Group
                           className="mb-3 zone-type-created"
@@ -516,7 +493,7 @@ function LocationTypeGroup(props) {
                 onHide={handleViewModalClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>View Location Group</Modal.Title>
+                  <Modal.Title>View New Location Group</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
@@ -524,7 +501,7 @@ function LocationTypeGroup(props) {
                       <Col lg={6}>
                         <Form.Group className="zone-type-name" controlId="">
                           <Form.Label>
-                            Location Group Name{" "}
+                            Location Type Group Name{" "}
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control
@@ -576,7 +553,7 @@ function LocationTypeGroup(props) {
                           </div>
                         </Form.Group>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "location_group") && (
+                      {/* {CheckIsItAccessible("assignCustomer", "location_group") && (
                         <Col lg={6}>
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <Multiselect
@@ -588,7 +565,7 @@ function LocationTypeGroup(props) {
                             disable
                           />
                         </Col>
-                      )}
+                      )} */}
                       <Col lg={6}>
                         <Form.Group
                           className="mb-3 zone-type-created"
@@ -618,15 +595,15 @@ function LocationTypeGroup(props) {
                   </div>
                   <div className="model-footer-right">
                     {CheckIsItAccessible("delete", "location_group") && (
-                    <Button
-                      className="btn-outline"
-                      variant=""
-                      onClick={() =>
-                        handleLocationTypeGroupDelete(locationTypeGroupEditId)
-                      }
-                    >
-                      Delete
-                    </Button>)}
+                      <Button
+                        className="btn-outline"
+                        variant=""
+                        onClick={() =>
+                          handleLocationTypeGroupDelete(locationTypeGroupEditId)
+                        }
+                      >
+                        Delete
+                      </Button>)}
                     <Button
                       className="btn-fill"
                       variant=""
@@ -660,14 +637,77 @@ function LocationTypeGroup(props) {
                         placeholder="Search Location Types"
                       />
                     </Form.Group>
-                    <Button
+                    <div className="filter-box">
+                      <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(!FilterModal)}                      >
+                        <HiFilter /> Filter
+                      </Button>
+                      {FilterModal ? (
+                        <div className="filter-model" show={FilterModal}>
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Group className="location-label" controlId="">
+                                  <Form.Label>Location</Form.Label>
+                                  <Form.Select aria-label="Default select example">
+                                    <option>Select Location</option>
+                                    {getAllLocationTypes?.results?.map(
+                                      (data, index) => {
+                                        return (
+                                          <>
+                                            <option value={data.id}>
+                                              {data.name}
+                                            </option>
+                                            <br />
+                                          </>
+                                        );
+                                      }
+                                    )}
+                                  </Form.Select>
+                                </Form.Group>
+                              </Col>
+
+                              <Col lg={12} className="my-3">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select>
+                                  <option>Select</option>
+                                  <option>1</option>
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <Button
+                                className="btn-null"
+                                variant=""
+                                onClick={handleFilterModalClose}
+                              >
+                                Reset
+                              </Button>
+                              <Button
+                                className="btn-fill"
+                                variant=""
+                                onClick={handleClose}
+                              >
+                                Apply
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
+                    {/* <Button
                       variant=""
                       className="btn btn-filter"
                       onClick={() => setshowFilterModal(true)}
                     >
                       <HiFilter /> Filter
                     </Button>
-
                     <Modal
                       show={showFilterModal}
                       className="new-wastemgmt-model filter"
@@ -719,7 +759,7 @@ function LocationTypeGroup(props) {
                           </Button>
                         </div>
                       </Modal.Footer>
-                    </Modal>
+                    </Modal> */}
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -742,15 +782,15 @@ function LocationTypeGroup(props) {
                         {CheckIsItAccessible("add", "location_type") && (
                           <CustomizedButton
                             variant=""
-                            onClick={() => setshowAddTypeModal(true)}
+                            onClick={() => { setFilterModal(false); setshowAddTypeModal(true) }}
                             icon={addIconColor}
-                            name="Add Type"
+                            name="Add Location Type"
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
                           <CustomizedButton
                             variant=""
-                            onClick={() => setshowLocationModal(true)}
+                            onClick={() => { setFilterModal(false); setshowLocationModal(true) }}
                             icon={addIconColor}
                             name="Add Location"
                           />
@@ -759,9 +799,9 @@ function LocationTypeGroup(props) {
                           <CustomizedButton
                             variant=""
                             className="btn btn-fill"
-                            onClick={handleShow}
+                            onClick={() => { setFilterModal(false); handleShow() }}
                             icon={addIconColor}
-                            name="Add Group"
+                            name="Add Location Group"
                           />
                         )}
                       </>
@@ -793,7 +833,7 @@ function LocationTypeGroup(props) {
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>
@@ -858,53 +898,9 @@ function LocationTypeGroup(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible(
-                                      "view",
-                                      "location_group"
-                                    ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupEdit(
-                                            "view",
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    )}
-                                    {CheckIsItAccessible(
-                                      "edit",
-                                      "location_group"
-                                    ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupEdit(
-                                            "edit",
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    )}
-                                    {CheckIsItAccessible(
-                                      "delete",
-                                      "location_group"
-                                    ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupDelete(
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    )}
+                                    {CheckIsItAccessible("view", "location_group") && (<Dropdown.Item href="#" onClick={() => { handleLocationTypeGroupEdit("view", data.id) }} > View</Dropdown.Item>)}
+                                    {CheckIsItAccessible("edit", "location_group") && (<Dropdown.Item href="#" onClick={() => { handleLocationTypeGroupEdit("edit", data.id); setCustomers([]); setCustomersOptions([]); }}>Edit</Dropdown.Item>)}
+                                    {CheckIsItAccessible("delete", "location_group") && (<Dropdown.Item href="#" onClick={() => { handleLocationTypeGroupDelete(data.id); }}>  Delete </Dropdown.Item>)}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

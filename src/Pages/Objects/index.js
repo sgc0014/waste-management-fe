@@ -217,7 +217,7 @@ function Objects(props) {
                   </div>
                 </div>
                 <div className="dashboard-table vehicles-list-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>
