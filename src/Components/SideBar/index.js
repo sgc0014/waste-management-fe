@@ -305,7 +305,7 @@ const SideBar = () => {
                               <ul className="m-0 p-4 py-0 list-unstyled">
                                 {localStorage.getItem("role") == 'admin' &&
                                   <li>
-                                    <a href="">Admin Dashboard</a>
+                                    <a href="/admin/setup">Admin Dashboard</a>
                                   </li>}
                                 <li>
                                   <a onClick={handleLogout} style={{ cursor: "pointer" }}>Sign Out</a>

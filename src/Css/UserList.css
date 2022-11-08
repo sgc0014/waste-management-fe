@@ -33,6 +33,7 @@
 .invited-status {
     color: #3292EB;
 }
+
 .user-list-table .table-responsive {
     overflow-x: unset;
 }
@@ -55,6 +56,13 @@
 .btn.invite-user-btn:hover {
     background-color: #E9E9ED;
     color: #3292EB;
+}
+
+.contract-bg {
+    background: #FFFFFF;
+    box-shadow: 0px 10px 35px rgba(56, 71, 109, 0.075);
+    border-radius: 11.05px;
+    padding: 25px;
 }
 
 .invite-user-btn:focus {

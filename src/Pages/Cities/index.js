@@ -329,12 +329,19 @@ function Cities(props) {
                 <Modal.Footer>
                   <div className="model-footer-left">
                     <Button
-                      className="london-btn btn-null"
+                      className="london-btn btn-null me-3"
                       variant="#fff"
                     >
                       <img src={addicon} alt="" />
 
                       Add Selected (2)
+                    </Button>
+                    <Button
+                      className="btn-outline"
+                      variant=""
+                      onClick={() => ("save&add")}
+                    >
+                      Add New Customer
                     </Button>
                   </div>
 
