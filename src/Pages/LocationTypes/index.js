@@ -42,9 +42,9 @@ function LocationTypes(props) {
   } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   let SERVER_URL = "http://132.145.149.69:8000";
-  const baseURL = `https://api.genio.co.il/api/user/login/`;
-  const baseLocationTypeurl = `https://api.genio.co.il/api/location/addLocationType/`;
-  const allLocationTypesUrl = `https://api.genio.co.il/api/location/allLocationTypes/`;
+  const baseURL = process.env.REACT_APP_BASE_API_URL + `user/login/`;
+  const baseLocationTypeurl = process.env.REACT_APP_BASE_API_URL + `location/addLocationType/`;
+  const allLocationTypesUrl = process.env.REACT_APP_BASE_API_URL + `location/allLocationTypes/`;
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
     useState(false);
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
@@ -191,7 +191,7 @@ function LocationTypes(props) {
     });
     setCustomersOptions(temp);
   }, [allCustomer]);
-  console.log("allCustomer in types" , allCustomer);
+  console.log("allCustomer in types", allCustomer);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
@@ -215,7 +215,7 @@ function LocationTypes(props) {
     setLocationTypeEditId(editId);
     axios
       .get(
-        `https://api.genio.co.il/api/location/accessSingleLocationType/${editId}/`,
+        process.env.REACT_APP_BASE_API_URL + `location/accessSingleLocationType/${editId}/`,
         {
           headers: {
             Accept: "application/json",
@@ -240,7 +240,7 @@ function LocationTypes(props) {
               }
             });
           });
-          setCustomerGroupsEdit(temp);
+        setCustomerGroupsEdit(temp);
       });
   }
   //End Lcoation Type Edit
@@ -273,7 +273,7 @@ function LocationTypes(props) {
 
     axios
       .put(
-        `https://api.genio.co.il/api/location/accessSingleLocationType/${locationTypeEditId}/`,
+        process.env.REACT_APP_BASE_API_URL + `location/accessSingleLocationType/${locationTypeEditId}/`,
         {
           name: nameLocationTypeEdit,
           description: descriptionLocationTypeEdit,
@@ -379,8 +379,8 @@ function LocationTypes(props) {
   }, [CheckboxList]);
 
   const handleAddLocationType = () => {
-    setFilterModal(false); 
-    handleShow(); 
+    setFilterModal(false);
+    handleShow();
     dispatch(getAllCustomers());
     setCustomerGroups([]);
     setdescriptionLoationType("");
@@ -588,18 +588,18 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                         {CheckIsItAccessible("assignCustomer", "location_type") && (
-                        <Col lg={12} className="my-3">
-                          <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
-                            options={CustomersOptions}
-                            displayValue="name"
-                            selectedValues={CustomerGroupsEdit}
-                            onSelect={(data) => setCustomerGroupsEdit(data)}
-                            onRemove={(data) => setCustomerGroupsEdit(data)}
-                          />
-                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
-                        </Col>
-                      )}
+                          <Col lg={12} className="my-3">
+                            <Form.Label>Assign Customer(s)</Form.Label>
+                            <Multiselect
+                              options={CustomersOptions}
+                              displayValue="name"
+                              selectedValues={CustomerGroupsEdit}
+                              onSelect={(data) => setCustomerGroupsEdit(data)}
+                              onRemove={(data) => setCustomerGroupsEdit(data)}
+                            />
+                            <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          </Col>
+                        )}
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">

@@ -114,7 +114,7 @@ const SideBar = () => {
   const [showSidebar, setshowSidebar] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
-  
+
   useEffect(() => {
     setPath(location?.pathname);
   });
@@ -128,7 +128,7 @@ const SideBar = () => {
     navigate("/");
   };
 
-  document.addEventListener('mouseup', function(e) {
+  document.addEventListener('mouseup', function (e) {
     var container = document.getElementsByClassName('user-detail')[0];
     if (!container?.contains(e.target)) {
       setshowUserDetail(false);
@@ -198,15 +198,15 @@ const SideBar = () => {
                           ) : (
                             ""
                           )}
-                          
-                            <Nav.Link 
-                            // onClick={() => navigate("/roles")} 
-                            // className={location.pathname.includes("roles") ? "active" : ""}
-                            >
-                              <img src={location.pathname.includes("roles") ? listicon3 : listicon3_inactive} alt="" />
-                              {/* <RiBarChartLine />{" "} */}
-                            </Nav.Link>
-                          
+
+                          <Nav.Link
+                          // onClick={() => navigate("/roles")} 
+                          // className={location.pathname.includes("roles") ? "active" : ""}
+                          >
+                            <img src={location.pathname.includes("roles") ? listicon3 : listicon3_inactive} alt="" />
+                            {/* <RiBarChartLine />{" "} */}
+                          </Nav.Link>
+
                           {CheckIsItAccessible("menu", "user") ? (
                             <Nav.Link onClick={() => navigate("/users")} className={location.pathname.includes("users") ? "active" : ""}>
                               <img src={location.pathname.includes("users") ? listicon4 : listicon4_inactive} alt="" />
@@ -274,9 +274,9 @@ const SideBar = () => {
                             <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
                           </div> : ''}
-                     
+
                         </div>
-                        {showSidebar ?
+                          {showSidebar ?
                             <a onClick={() => setshowSidebar(false)}>
                               <div className="back-arrow bottom-back">
                                 <img src={backArrow} alt="" />
@@ -689,17 +689,17 @@ const SideBar = () => {
                                           User List
                                         </Nav.Link>
                                       </Nav>
-                                      {CheckIsItAccessible("menu", "role") && 
-                                      <Nav className="">
-                                        <Nav.Link
-                                          onClick={() => navigate("/roles")}
-                                          className={
-                                            path === "/roles" ? "active" : ""
-                                          }
-                                        >
-                                          Roles List
-                                        </Nav.Link>
-                                      </Nav>}
+                                      {CheckIsItAccessible("menu", "role") &&
+                                        <Nav className="">
+                                          <Nav.Link
+                                            onClick={() => navigate("/roles")}
+                                            className={
+                                              path === "/roles" ? "active" : ""
+                                            }
+                                          >
+                                            Roles List
+                                          </Nav.Link>
+                                        </Nav>}
                                       {/* 
                                       <Nav className="">
                                         <Nav.Link

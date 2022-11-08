@@ -37,9 +37,9 @@ let PageSize = 10;
 function ZoneGroup(props) {
   var Token = "";
   // All Urls
-  const locationTypeGroupUrl = `https://api.genio.co.il/api/location/addLocationGroup/`;
-  const alllocationTypeGroupUrl = `https://api.genio.co.il/api/location/allLocationGroups/`;
-  const baseURL = `https://api.genio.co.il/api/user/login/`;
+  const locationTypeGroupUrl = process.env.REACT_APP_BASE_API_URL + `location/addLocationGroup/`;
+  const alllocationTypeGroupUrl = process.env.REACT_APP_BASE_API_URL + `location/allLocationGroups/`;
+  const baseURL = process.env.REACT_APP_BASE_API_URL + `user/login/`;
   const dispatch = useDispatch();
   const {
     allZoneGroups,

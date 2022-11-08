@@ -33,8 +33,8 @@ import { getAllCustomerTypes } from "../../Redux/Action/userAction";
 
 // const Zones = (props) => {
 function Zones(props) {
-  const baseURL = `https://api.genio.co.il/api/user/login/`;
-  const baseZoneTypesurl = `https://api.genio.co.il/api/zone/addZoneType/`;
+  const baseURL = process.env.REACT_APP_BASE_API_URL + `user/login/`;
+  const baseZoneTypesurl = process.env.REACT_APP_BASE_API_URL + `zone/addZoneType/`;
   var Token = "";
   const dispatch = useDispatch();
   const { allZoneType, SuccessDeleteSelectedZoneType } = useSelector(
@@ -148,7 +148,7 @@ function Zones(props) {
   function deleteLocationType() {
     axios
       .delete(
-        `https://api.genio.co.il/api/zone/accessSingleZoneTypes/${locationTypedeleteId}`,
+        process.env.REACT_APP_BASE_API_URL + `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -188,7 +188,7 @@ function Zones(props) {
 
     axios
       .get(
-        `https://api.genio.co.il/api/zone/accessSingleZoneTypes/${id}`,
+        process.env.REACT_APP_BASE_API_URL + `zone/accessSingleZoneTypes/${id}`,
         config
       )
       .then((response) => {
@@ -209,7 +209,7 @@ function Zones(props) {
     }
     axios
       .put(
-        `https://api.genio.co.il/api/zone/accessSingleZoneTypes/${editId}/`,
+        process.env.REACT_APP_BASE_API_URL + `zone/accessSingleZoneTypes/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
