@@ -516,7 +516,6 @@ function Contracts(props) {
                             <Col lg={7}>
                               <div className="account-info">
                                 <h3>Contract Details</h3>
-                                <p className="date-add">Date : 23/11/2022</p>
                                 <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                               </div>
                             </Col>
@@ -1026,6 +1025,7 @@ function Contracts(props) {
                             <Col lg={10}>
                               <div className="account-info">
                                 <h3>Contract Details</h3>
+                                <p className="date-add">Date : 23/11/2022</p>
                               </div>
                             </Col>
                             <Col lg={10}>
