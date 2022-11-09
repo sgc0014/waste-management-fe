@@ -49,6 +49,7 @@ import {
   GetContractMapCoverage,
   UpdateContract,
   UpdateContractGeneralSetting,
+  UpdateContractMapCoverage
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
@@ -307,12 +308,7 @@ function Contracts(props) {
         "currency": Currency,
         "contract": successAddedContract?.data?.id
       };
-      if (contractActionType === 'edit') {
-        dispatch(UpdateContractGeneralSetting(GeneralSettingId, contractData));
-      }
-      else {
-        dispatch(AddContractGeneralSetting(contractData));
-      }
+      dispatch(AddContractGeneralSetting(contractData));
 
       /* fourth step */
       const mapData = {
@@ -320,19 +316,9 @@ function Contracts(props) {
         "geofence_radius": geofenceRadius,
         "contract": successAddedContract?.data?.id
       };
-      if (contractActionType === 'edit') {
-
-      }
-      else {
-        dispatch(AddContractMapCoverage(mapData));
-      }
+      dispatch(AddContractMapCoverage(mapData));
       dispatch(setInitialVal());
-      if (contractActionType === 'edit') {
-        toast.success("Contract updated successfully");
-      }
-      else {
-        toast.success("Contract created successfully");
-      }
+      toast.success("Contract created successfully");
       printDocument();
       dispatch(getAllContracts());
       dispatch(AddNewContract(false));
@@ -341,19 +327,14 @@ function Contracts(props) {
 
   useEffect(() => {
     if (successUpdateContract?.status === 200) {
-      if (successUpdateContract?.data?.id) {
-        setContractId(successUpdateContract?.data?.id);
-        setCustomerId(successUpdateContract?.data?.customer?.id);
-      }
-
       /* second step */
       var newVal = ContactMembers;
       newVal.map((row, inx) => {
         if (row.invited && row.added === false) {
           var InviteData = {
             email: row.email,
-            contract: successUpdateContract?.data?.id,
-            customer: successUpdateContract?.data?.customer?.id
+            contract: ContractId,
+            customer: CustomerId
           };
           if (inx > 0) {
             InviteData.role = row.role
@@ -371,7 +352,7 @@ function Contracts(props) {
         "weight": Weight,
         "volume": Volume,
         "currency": Currency,
-        "contract": successUpdateContract?.data?.id
+        "contract": ContractId
       };
       dispatch(UpdateContractGeneralSetting(GeneralSettingId, contractData));
 
@@ -379,9 +360,9 @@ function Contracts(props) {
       const mapData = {
         "address": Address,
         "geofence_radius": geofenceRadius,
-        "contract": successUpdateContract?.data?.id
+        "contract": ContractId
       };
-      dispatch(AddContractMapCoverage(mapData));
+      dispatch(UpdateContractMapCoverage(MapCoverageId, mapData));
       dispatch(setInitialVal());
       toast.success("Contract updated successfully");
       dispatch(getAllContracts());
@@ -430,7 +411,7 @@ function Contracts(props) {
         number_of_cities,
         vehicles,
         service_level_agreement,
-        services } = currentlySelectedContract || {}
+        services, customer } = currentlySelectedContract || {}
       setContractName(contract_name)
       setContractType(contract_type === "Customer" ? "customer" : "service_provider")
       setContractStartDate(start_date)
@@ -443,6 +424,7 @@ function Contracts(props) {
       services.forEach((service) => tempServs.push(service.id));
       setServices(tempServs);
       setContractId(id);
+      setCustomerId(customer?.id);
       dispatch(GetContractGeneralSetting(id));
       dispatch(GetContractMapCoverage(id));
       dispatch(GetInvitedCustomerAdmin(id));
@@ -474,8 +456,8 @@ function Contracts(props) {
       console.log("Array value before push ==> ", contractMemberArray);
       allInvitedCustomerUser && allInvitedCustomerUser.map((data) => {
         var newVall = {};
-        newVall.email = data.email;
-        // newVall.role = allInvitedCustomerUser.email;
+        newVall.email = data?.email;
+        newVall.role = data?.role?.id;
         newVall.invited = true;
         newVall.added = true;
         contractMemberArray.push(newVall);

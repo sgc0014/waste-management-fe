@@ -252,7 +252,7 @@ const SideBar = (props) => {
                           {allContracts?.results?.length > 0 &&
                             <>
                               <div class="sidebar-view-page-title mt-4 txt-left">
-                                <h6>My  Contracts</h6>
+                                <h6>My Contracts</h6>
                               </div>
                               <div className="table-top-left mt-4 justify-content-start">
                                 <Form.Group className="search-box" controlId="formBasicEmail">

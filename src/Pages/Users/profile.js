@@ -457,9 +457,13 @@ const Profile = (props) => {
                                 <div className="mycontract-box">
                                   <Container>
                                     <Row>
-                                      <Col lg={10}>
+                                      <Col lg={8}>
                                         <div className="add-contact">
                                           <p>Contract Details</p>
+                                        </div>
+                                      </Col>
+                                      <Col lg={4}>
+                                        <div className="add-contact">
                                           <p className="date-add">Date : 23/11/2022</p>
                                         </div>
                                       </Col>
