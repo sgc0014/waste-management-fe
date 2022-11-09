@@ -44,15 +44,21 @@ import {
   setInitialVal,
   updateSingleUser,
   getProfileDetails,
-  postUpdateProfileDetails
+  postUpdateProfileDetails,
+  postChangePasswordeDetails,
+  postChangePasswordeDetailsResponse,
+  logout,
+  getMyContractDetails,
+  getEventLogs
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
 import { Avatar } from "@material-ui/core";
 import mapImage from "../../assets/images/map.png";
+import moment from "moment";
 
 const Profile = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser, userProfile } = useSelector((state) => state.userReducer);
+  const { singleUser, allRoles, successDeleteUser, successUpdateUser, userProfile, changePasswordStatus, changePasswordMessage, eventLogs } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -74,6 +80,9 @@ const Profile = (props) => {
   const [Currency, setCurrency] = useState("");
   const [ContractId, setContractId] = useState("");
 
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confPassowrd, setConfPassowrd] = useState("");
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const InviteUserHandleClose = () => setShow(false);
@@ -86,6 +95,7 @@ const Profile = (props) => {
     const User_Id = decodedData?.user_id;
     setuserId(User_Id);
     dispatch(getProfileDetails(User_Id));
+    dispatch(getEventLogs(User_Id))
     dispatch(getAllRoles());
   }, []);
 
@@ -170,12 +180,53 @@ const Profile = (props) => {
     dispatch(postUpdateProfileDetails(createData));
   }
 
+  const handleChangePassword = () => {
+    if (currentPassword === "") {
+      toast.error("Please Enter Current Password");
+      return
+    }
+    if (newPassword === "") {
+      toast.error("Please Enter New Password");
+      return
+    }
+    if (confPassowrd === "") {
+      toast.error("Please Enter Confirm Password");
+      return
+    }
+    if (newPassword !== confPassowrd) {
+      toast.error("Password and Confirm password did not match")
+      return
+    }
+    let changePasswordPayload = {
+      cur_password: currentPassword,
+      password: newPassword,
+      password2: confPassowrd
+    }
+    dispatch(postChangePasswordeDetails(changePasswordPayload))
+  }
+
   useEffect(() => {
     if (successUpdateUser === 200) {
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
     }
   }, [successUpdateUser]);
+
+  useEffect(() => {
+    if (changePasswordStatus == 200) {
+      toast.success(changePasswordMessage);
+    }
+    if (changePasswordMessage && changePasswordStatus !== 200) {
+      toast.error(changePasswordMessage)
+    }
+    dispatch(postChangePasswordeDetailsResponse({}))
+  }, [changePasswordStatus])
+
+  useEffect(() => {
+    if ((localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin')) {
+      dispatch(getMyContractDetails())
+    }
+  }, [])
 
   return (
     <div className="dashboard-view">
@@ -233,12 +284,12 @@ const Profile = (props) => {
                           <Nav.Item>
                             <Nav.Link eventKey="security">Security</Nav.Link>
                           </Nav.Item>
-                          {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'customer') &&
+                          {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin') &&
                             <Nav.Item>
                               <Nav.Link eventKey="MyContract">My Contract</Nav.Link>
                             </Nav.Item>}
                           <Nav.Item>
-                            <Nav.Link eventKey="customers">Events & Logs</Nav.Link>
+                            <Nav.Link eventKey="EventsLogs">Events & Logs</Nav.Link>
                           </Nav.Item>
                           {/* <Nav.Item>
                             <Nav.Link eventKey="settings">General Settings</Nav.Link>
@@ -360,7 +411,8 @@ const Profile = (props) => {
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Current Password</Form.Label>
-                                              <Form.Control className="" type="password" placeholder="Password" />
+                                              <Form.Control className="" type="password" placeholder="Password"
+                                                onChange={(e) => setCurrentPassword(e.target.value)} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
@@ -369,13 +421,15 @@ const Profile = (props) => {
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>New Password</Form.Label>
-                                              <Form.Control className="" type="password" placeholder="Password" />
+                                              <Form.Control className="" type="password" placeholder="Password"
+                                                onChange={(e) => setNewPassword(e.target.value)} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Confirm New Password</Form.Label>
-                                              <Form.Control className="" type="password" placeholder="Password" />
+                                              <Form.Control className="" type="password" placeholder="Password"
+                                                onChange={(e) => setConfPassowrd(e.target.value)} />
                                             </Form.Group>
                                           </Col>
                                         </Row>
@@ -383,7 +437,7 @@ const Profile = (props) => {
                                     </Col>
                                   </Row>
                                   <div className="profile_page_button">
-                                    <button type="button" class="zone-btn-save btn">Update</button>
+                                    <button type="button" class="zone-btn-save btn" onClick={handleChangePassword}>Update</button>
                                     <Button variant="" className="btn-null" onClick={InviteUserHandleClose}>
                                       Cancel
                                     </Button>
@@ -824,24 +878,17 @@ const Profile = (props) => {
                                             </tr>
                                           </thead>
                                           <tbody>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Chome - Windows</td>
-                                              <td>207.17.29.227</td>
-                                              <td>23 seconds ago</td>
-                                            </tr>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Safari - iOS</td>
-                                              <td>207.17.48.227</td>
-                                              <td>3 days ago</td>
-                                            </tr>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Chrome - Windows</td>
-                                              <td></td>
-                                              <td>last week</td>
-                                            </tr>
+                                            {
+                                              eventLogs &&
+                                              eventLogs.map((event, index) => (
+                                                <tr key={index}>
+                                                  <td>{event?.location}</td>
+                                                  <td>{event?.device} - {event?.os_name}</td>
+                                                  <td>{event?.ip_address}</td>
+                                                  <td>{moment(event?.time).fromNow(true)} ago</td>
+                                                </tr>
+                                              ))
+                                            }
                                           </tbody>
                                         </Table>
                                       </div>

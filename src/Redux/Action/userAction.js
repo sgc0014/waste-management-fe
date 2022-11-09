@@ -28,7 +28,10 @@ import {
   GET_SUCCESS_DELETE_SINGLE_USER,
   GET_SUCCESS_DELETE_SELECTED_USER,
   GET_PROFILE_DETAILS,
-  POST_UPDATE_PROFILE_DETAILS
+  POST_UPDATE_PROFILE_DETAILS,
+  POST_CHANGE_PASSWORD,
+  GET_MY_CONTRACT_DETAILS,
+  GET_EVENT_LOGS
 } from "./types.js";
 
 // Get all customers
@@ -376,6 +379,39 @@ export const postUpdateProfileDetails = (data) => (dispatch) =>
 
 export const postUpdateProfileDetailsResponse = (profile) => {
   return { type: POST_UPDATE_PROFILE_DETAILS, payload: { profile: profile?.data, status: profile?.status } };
+};
+
+
+// Post change password
+export const postChangePasswordeDetails = (data) => (dispatch) =>
+  axios
+    .post(`user/changepassword/`, data)
+    .then((response) => dispatch(postChangePasswordeDetailsResponse(response)))
+    .catch((error) => dispatch(postChangePasswordeDetailsResponse(error.response)));
+
+export const postChangePasswordeDetailsResponse = (response) => {
+  return { type: POST_CHANGE_PASSWORD, payload: { status: response?.status, message: response?.data?.msg } };
+};
+
+
+// Post change password
+export const getMyContractDetails = () => (dispatch) =>
+  axios
+    .get(`contract/MyContract`)
+    .then((response) => dispatch(getMyContractDetailsResponse(response?.data)))
+
+export const getMyContractDetailsResponse = (response) => {
+  return { type: GET_MY_CONTRACT_DETAILS, payload: response };
+};
+
+// Get event logs 
+export const getEventLogs = (id) => (dispatch) =>
+  axios
+    .get(`user/eventlogs/${id}`)
+    .then((response) => dispatch(getEventLogsResponse(response?.data)))
+
+export const getEventLogsResponse = (response) => {
+  return { type: GET_EVENT_LOGS, payload: response };
 };
 
 

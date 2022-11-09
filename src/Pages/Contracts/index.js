@@ -42,7 +42,8 @@ import {
   AddNewContract,
   GetServiceLevel,
   GetServices,
-  AddContractMapCoverage
+  AddContractMapCoverage,
+  ShowCurrentContract
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
@@ -52,7 +53,7 @@ function Contracts(props) {
   const dispatch = useDispatch();
   const navigate = useNavigate()
   const { allRoles } = useSelector((state) => state.userReducer);
-  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices, successContractMapCoverage } = useSelector((state) => state.contractReducer);
+  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices, successContractMapCoverage, currentAction } = useSelector((state) => state.contractReducer);
   const [path, setPath] = useState("");
   const [ContractName, setContractName] = useState("");
   const [ContractType, setContractType] = useState("");
@@ -88,9 +89,10 @@ function Contracts(props) {
     setPath(location?.pathname);
     setgeofenceRadius(500);
   }, []);
+  console.log("currentAction ", currentAction)
 
   useEffect(() => {
-    if (!showAddNewContract) {
+    if (currentAction === "SHOW_ADD_NEW_CONTRACT") {
       setContractName("");
       setContractEndDate("");
       setContractStartDate("");
@@ -118,7 +120,7 @@ function Contracts(props) {
       setNumberOfCities("");
       setNumberOfZones("");
     }
-  }, [showAddNewContract]);
+  }, [currentAction]);
 
   useEffect(() => {
     dispatch(getAllRoles());
@@ -342,7 +344,7 @@ function Contracts(props) {
 
   useEffect(() => {
     if (currentlySelectedContract) {
-      dispatch(AddNewContract(true))
+      dispatch(ShowCurrentContract(true))
       let { contract_name,
         contract_type,
         start_date,
