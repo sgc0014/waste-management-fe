@@ -11,7 +11,9 @@ import {
   GET_INVITED_CUSTOMER_ADMIN_BY_CONTRACT,
   GET_INVITED_CUSTOMER_USER_BY_CONTRACT,
   GET_GENERAL_SETTINGS_BY_CONTRACT,
-  GET_MAP_COVERAGE_BY_CONTRACT
+  GET_MAP_COVERAGE_BY_CONTRACT,
+  GET_SUCCESS_UPDATE_CONTRACT,
+  GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING
 } from "../Action/types.js";
 
 const initialState = {
@@ -27,7 +29,9 @@ const initialState = {
   allInvitedCustomerAdmin: {},
   allInvitedCustomerUser: {},
   GeneralSettingByContract: {},
-  MapCoverageByContract: {}
+  MapCoverageByContract: {},
+  successUpdateContract: {},
+  successUpdateContractGeneralSetting: {},
 }
 
 const contractReducer = (state = initialState, action) => {
@@ -101,6 +105,16 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         MapCoverageByContract: action.payload,
+      };
+    case GET_SUCCESS_UPDATE_CONTRACT:
+      return {
+        ...state,
+        successUpdateContract: action.payload,
+      };
+    case GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING:
+      return {
+        ...state,
+        successUpdateContractGeneralSetting: action.payload,
       };
     default:
       return state;

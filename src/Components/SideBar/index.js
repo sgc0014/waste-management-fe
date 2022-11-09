@@ -103,6 +103,20 @@ import {
 } from "../../Redux/Action/contractAction.js";
 // import { truncateSync } from "fs";
 
+function useOutsideAlerter(ref, setState) {
+  React.useEffect(() => {
+      function handleClickOutside(event) {
+          if (ref.current && !ref.current.contains(event.target)) {
+            setState(false)
+          }
+      }
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => {
+          document.removeEventListener("mousedown", handleClickOutside);
+      };  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref]);
+}
+
 const SideBar = (props) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -116,6 +130,8 @@ const SideBar = (props) => {
   const [showSidebar, setshowSidebar] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+
+  useOutsideAlerter(myPorfileRef, setshowUserDetail)
 
   useEffect(() => {
     setPath(location?.pathname);
@@ -134,13 +150,6 @@ const SideBar = (props) => {
     setshowUserDetail(false);
   }, [props]);
 
-  document.addEventListener('mouseup', function (e) {
-    var container = document.getElementsByClassName('user-detail')[0];
-    if (!container?.contains(e.target)) {
-      setshowUserDetail(false);
-    }
-  });
-
   useEffect(() => {
     let base64Url = localStorage.getItem("token")?.split('.')[1]; // token you get
     let base64 = base64Url?.replace('-', '+')?.replace('_', '/');
@@ -157,12 +166,7 @@ const SideBar = (props) => {
   const sidebarHandleShow = () => setSidebarShow(true);
 
   const handleShowPopup = () => {
-    if (showUserDetail) {
-      setshowUserDetail(false);
-    }
-    else {
-      setshowUserDetail(true);
-    }
+      setshowUserDetail(!showUserDetail);
   }
 
   return (
@@ -274,7 +278,8 @@ const SideBar = (props) => {
                       </div > : ""}
                     {
                       localStorage.getItem("token") ?
-                        (<><div className="account-box" ref={myPorfileRef}>
+                        (<div ref={myPorfileRef}>
+                        <div className="account-box" >
                           <div className="user-image">
                             <a onClick={() => handleShowPopup()}>
                               <img src={userImage} alt="" />
@@ -324,13 +329,13 @@ const SideBar = (props) => {
                               <ul className="m-0 p-4 py-0 list-unstyled">
                                 {localStorage.getItem("role") === 'admin' &&
                                   <li>
-                                    <a href="/admin/setup" style={{ cursor: "pointer" }}>Admin Dashboard</a>
+                                    <a onClick={() => navigate("/admin/setup")} style={{ cursor: "pointer" }}>Admin Dashboard</a>
                                   </li>}
                                 <li>
                                   <a onClick={handleLogout} style={{ cursor: "pointer" }}>Sign Out</a>
                                 </li>
                               </ul>
-                            </div>}</>)
+                            </div>}</div>)
                         : ""}
                     {
                       path !== "/" &&

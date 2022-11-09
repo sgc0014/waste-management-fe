@@ -26,7 +26,8 @@ import {
   GET_SUCCESS_DELETE_SINGLE_USER,
   GET_SUCCESS_DELETE_SELECTED_USER,
   GET_PROFILE_DETAILS,
-  POST_UPDATE_PROFILE_DETAILS
+  POST_UPDATE_PROFILE_DETAILS,
+  POST_CHANGE_PASSWORD
 } from "../Action/types.js";
 
 const initialState = {
@@ -230,6 +231,13 @@ const userReducer = (state = initialState, action) => {
         ...state,
         userProfile: action.payload.profile,
         successUpdateUser: action.payload.status
+      }
+
+    case POST_CHANGE_PASSWORD:
+      return {
+        ...state,
+        changePasswordStatus: action.payload.status,
+        changePasswordMessage: action.payload.message
       }
 
     default:
