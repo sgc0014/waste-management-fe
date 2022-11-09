@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axios1 = axios.create({
-  baseURL: "https://api.genio.co.il:8000/api/",
+  baseURL: "https://api.genio.co.il/api/",
 });
 
 axios1.interceptors.request.use((config) => {
