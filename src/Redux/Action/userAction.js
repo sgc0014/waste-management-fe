@@ -30,7 +30,8 @@ import {
   GET_PROFILE_DETAILS,
   POST_UPDATE_PROFILE_DETAILS,
   POST_CHANGE_PASSWORD,
-  GET_MY_CONTRACT_DETAILS
+  GET_MY_CONTRACT_DETAILS,
+  GET_EVENT_LOGS
 } from "./types.js";
 
 // Get all customers
@@ -400,8 +401,17 @@ export const getMyContractDetails = () => (dispatch) =>
     .then((response) => dispatch(getMyContractDetailsResponse(response?.data)))
 
 export const getMyContractDetailsResponse = (response) => {
-  console.log("response", response)
   return { type: GET_MY_CONTRACT_DETAILS, payload: response };
+};
+
+// Get event logs 
+export const getEventLogs = (id) => (dispatch) =>
+  axios
+    .get(`user/eventlogs/${id}`)
+    .then((response) => dispatch(getEventLogsResponse(response?.data)))
+
+export const getEventLogsResponse = (response) => {
+  return { type: GET_EVENT_LOGS, payload: response };
 };
 
 

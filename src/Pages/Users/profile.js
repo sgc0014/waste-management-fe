@@ -48,15 +48,17 @@ import {
   postChangePasswordeDetails,
   postChangePasswordeDetailsResponse,
   logout,
-  getMyContractDetails
+  getMyContractDetails,
+  getEventLogs
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
 import { Avatar } from "@material-ui/core";
 import mapImage from "../../assets/images/map.png";
+import moment from "moment";
 
 const Profile = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser, userProfile, changePasswordStatus, changePasswordMessage } = useSelector((state) => state.userReducer);
+  const { singleUser, allRoles, successDeleteUser, successUpdateUser, userProfile, changePasswordStatus, changePasswordMessage, eventLogs } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -93,6 +95,7 @@ const Profile = (props) => {
     const User_Id = decodedData?.user_id;
     setuserId(User_Id);
     dispatch(getProfileDetails(User_Id));
+    dispatch(getEventLogs(User_Id))
     dispatch(getAllRoles());
   }, []);
 
@@ -220,10 +223,10 @@ const Profile = (props) => {
   }, [changePasswordStatus])
 
   useEffect(() => {
-    if((localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin')){
+    if ((localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin')) {
       dispatch(getMyContractDetails())
     }
-  },[])
+  }, [])
 
   return (
     <div className="dashboard-view">
@@ -286,7 +289,7 @@ const Profile = (props) => {
                               <Nav.Link eventKey="MyContract">My Contract</Nav.Link>
                             </Nav.Item>}
                           <Nav.Item>
-                            <Nav.Link eventKey="customers">Events & Logs</Nav.Link>
+                            <Nav.Link eventKey="EventsLogs">Events & Logs</Nav.Link>
                           </Nav.Item>
                           {/* <Nav.Item>
                             <Nav.Link eventKey="settings">General Settings</Nav.Link>
@@ -875,24 +878,17 @@ const Profile = (props) => {
                                             </tr>
                                           </thead>
                                           <tbody>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Chome - Windows</td>
-                                              <td>207.17.29.227</td>
-                                              <td>23 seconds ago</td>
-                                            </tr>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Safari - iOS</td>
-                                              <td>207.17.48.227</td>
-                                              <td>3 days ago</td>
-                                            </tr>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Chrome - Windows</td>
-                                              <td></td>
-                                              <td>last week</td>
-                                            </tr>
+                                            {
+                                              eventLogs &&
+                                              eventLogs.map((event, index) => (
+                                                <tr key={index}>
+                                                  <td>{event?.location}</td>
+                                                  <td>{event?.device} - {event?.os_name}</td>
+                                                  <td>{event?.ip_address}</td>
+                                                  <td>{moment(event?.time).fromNow(true)} ago</td>
+                                                </tr>
+                                              ))
+                                            }
                                           </tbody>
                                         </Table>
                                       </div>

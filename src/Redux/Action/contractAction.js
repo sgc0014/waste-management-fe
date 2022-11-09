@@ -8,7 +8,8 @@ import {
   GET_SUCCESS_GET_CONTRACT,
   GET_SUCCESS_GET_SERVICE_LEVEL,
   GET_SUCCESS_GET_SERVICES,
-  GET_SUCCESS_CONTRACT_MAP_COVERAGE
+  GET_SUCCESS_CONTRACT_MAP_COVERAGE,
+  SHOW_CURRENT_CONTRACT
 } from "./types.js";
 
 // Get zone types
@@ -93,6 +94,9 @@ export const getAddedContractCoverageResponse = (ContractInvitedResponse) => {
 
 export const AddNewContract = (show) => (dispatch) =>
   dispatch({ type: SHOW_ADD_NEW_CONTRACT, payload: show });
+
+export const ShowCurrentContract = (show) => (dispatch) =>
+  dispatch({ type: SHOW_CURRENT_CONTRACT, payload: show });
 
 //Initial Values
 export const setInitialVal = () => (dispatch) => {

@@ -8,6 +8,8 @@ import { ToastContainer, toast } from "react-toastify";
 import { login, setInitialVal } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { BiWindows } from "react-icons/bi";
+import axios from "axios";
+import { browserName, browserVersion, osName, osVersion, deviceType } from 'react-device-detect';
 
 function Login() {
   const navigate = useNavigate();
@@ -17,6 +19,7 @@ function Login() {
   const [email, setEmail] = useState("");
   const [passwordError, setpasswordError] = useState("");
   const [emailError, setemailError] = useState("");
+  const [IPinfo, setIPinfo] = useState({})
 
   const handleValidation = () => {
     let formIsValid = true;
@@ -36,10 +39,21 @@ function Login() {
     return formIsValid;
   };
 
+
   const loginSubmit = (e) => {
     e.preventDefault();
     if (handleValidation()) {
-      const loginData = { email: email, password: password };
+      const loginData = {
+        email: email, 
+        password: password,
+        browser_name:  browserName,
+        browser_version: browserVersion,
+        country_name: IPinfo?.country_name,
+        device_type: deviceType,
+        IP: IPinfo?.IPv4,
+        os_name: osName,
+        os_version:osVersion,
+      };
       dispatch(login(loginData));
     }
   };
@@ -61,6 +75,15 @@ function Login() {
       dispatch(setInitialVal());
     }
   }, [LoginError]);
+
+  const getIPData = async () => {
+    const res = await axios.get('https://geolocation-db.com/json/')
+    setIPinfo(res.data)
+  }
+  
+  useEffect(() => {
+    getIPData()
+  }, [])
 
   return (
     <>
