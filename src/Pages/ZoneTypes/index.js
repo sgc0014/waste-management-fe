@@ -34,8 +34,8 @@ import { Multiselect } from "multiselect-react-dropdown";
 
 // const Zones = (props) => {
 function Zones(props) {
-  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
-  const baseZoneTypesurl = "https://api.genio.co.il/api/" + `zone/addZoneType/`;
+  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
+  const baseZoneTypesurl = "http://150.136.100.81:8000/api/" + `zone/addZoneType/`;
   var Token = "";
   const dispatch = useDispatch();
   const { allZoneType, SuccessDeleteSelectedZoneType } = useSelector(
@@ -170,7 +170,7 @@ function Zones(props) {
   function deleteLocationType() {
     axios
       .delete(
-        "https://api.genio.co.il/api/" + `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
+        "http://150.136.100.81:8000/api/" + `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -211,7 +211,7 @@ function Zones(props) {
 
     axios
       .get(
-        "https://api.genio.co.il/api/" + `zone/accessSingleZoneTypes/${id}`,
+        "http://150.136.100.81:8000/api/" + `zone/accessSingleZoneTypes/${id}`,
         config
       )
       .then((response) => {
@@ -236,7 +236,7 @@ function Zones(props) {
       Customers?.map((data) => tempCustomers.push(data.id));
     axios
       .put(
-        "https://api.genio.co.il/api/" + `zone/accessSingleZoneTypes/${editId}/`,
+        "http://150.136.100.81:8000/api/" + `zone/accessSingleZoneTypes/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,

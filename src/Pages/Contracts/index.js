@@ -43,6 +43,12 @@ import {
   GetServiceLevel,
   GetServices,
   AddContractMapCoverage,
+  GetInvitedCustomerAdmin,
+  GetInvitedCustomerUser,
+  GetContractGeneralSetting,
+  GetContractMapCoverage,
+  UpdateContract,
+  UpdateContractGeneralSetting,
   ShowCurrentContract
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
@@ -53,7 +59,7 @@ function Contracts(props) {
   const dispatch = useDispatch();
   const navigate = useNavigate()
   const { allRoles } = useSelector((state) => state.userReducer);
-  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices, successContractMapCoverage, currentAction } = useSelector((state) => state.contractReducer);
+  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, contractActionType, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices, successContractMapCoverage, allInvitedCustomerUser, allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract, successUpdateContract, currentAction } = useSelector((state) => state.contractReducer);
   const [path, setPath] = useState("");
   const [ContractName, setContractName] = useState("");
   const [ContractType, setContractType] = useState("");
@@ -76,7 +82,7 @@ function Contracts(props) {
   const [HourFormat, setHourFormat] = useState("");
   const [TimeZone, setTimeZone] = useState("");
   const [ContactMembers, setContactMembers] = useState([
-    { email: "", role: "", invited: false }
+    { email: "", role: "", invited: false, added: false }
   ]);
   const [CurrentIndex, setCurrentIndex] = useState(0);
   const [Address, setAddress] = useState("");
@@ -84,6 +90,8 @@ function Contracts(props) {
   const [geofenceRadius, setgeofenceRadius] = useState(500);
   const [coords, setcoords] = useState({ lat: "", lng: "" });
   const [hideBottomSection, sethideBottomSection] = useState(true);
+  const [GeneralSettingId, setGeneralSettingId] = useState("");
+  const [MapCoverageId, setMapCoverageId] = useState("");
 
   useEffect(() => {
     setPath(location?.pathname);
@@ -102,7 +110,7 @@ function Contracts(props) {
       setAddress("");
       setCurrentIndex("");
       setContactMembers([
-        { email: "", role: "", invited: false }
+        { email: "", role: "", invited: false, added: false }
       ]);
       setTimeZone("");
       setHourFormat("");
@@ -141,7 +149,7 @@ function Contracts(props) {
 
   const InviteAnotherMember = () => {
     var newmember = ContactMembers;
-    newmember.push({ email: "", role: "", invited: false });
+    newmember.push({ email: "", role: "", invited: false, added: false });
     setContactMembers([...newmember]);
   }
 
@@ -257,7 +265,12 @@ function Contracts(props) {
         "service_level_agreement": ServiceLever,
         "services": Services
       };
-      dispatch(AddContract(contractData));
+      if (contractActionType === 'edit') {
+        dispatch(UpdateContract(ContractId, contractData));
+      }
+      else {
+        dispatch(AddContract(contractData));
+      }
     }
   }
 
@@ -271,7 +284,7 @@ function Contracts(props) {
       /* second step */
       var newVal = ContactMembers;
       newVal.map((row, inx) => {
-        if (row.invited) {
+        if (row.invited && row.added === false) {
           var InviteData = {
             email: row.email,
             contract: successAddedContract?.data?.id,
@@ -295,7 +308,12 @@ function Contracts(props) {
         "currency": Currency,
         "contract": successAddedContract?.data?.id
       };
-      dispatch(AddContractGeneralSetting(contractData));
+      if (contractActionType === 'edit') {
+        dispatch(UpdateContractGeneralSetting(GeneralSettingId, contractData));
+      }
+      else {
+        dispatch(AddContractGeneralSetting(contractData));
+      }
 
       /* fourth step */
       const mapData = {
@@ -303,14 +321,79 @@ function Contracts(props) {
         "geofence_radius": geofenceRadius,
         "contract": successAddedContract?.data?.id
       };
-      dispatch(AddContractMapCoverage(mapData));
+      if (contractActionType === 'edit') {
+
+      }
+      else {
+        dispatch(AddContractMapCoverage(mapData));
+      }
       dispatch(setInitialVal());
-      toast.success("Contract created successfully");
+      if (contractActionType === 'edit') {
+        toast.success("Contract updated successfully");
+      }
+      else {
+        toast.success("Contract created successfully");
+      }
       printDocument();
       dispatch(getAllContracts());
       dispatch(AddNewContract(false));
     }
   }, [successAddedContract]);
+
+  useEffect(() => {
+    if (successAddedContract?.status === 201) {
+      if (successAddedContract?.data?.id) {
+        setContractId(successAddedContract?.data?.id);
+        setCustomerId(successAddedContract?.data?.customer?.id);
+      }
+
+      /* second step */
+      var newVal = ContactMembers;
+      newVal.map((row, inx) => {
+        if (row.invited && row.added === false) {
+          var InviteData = {
+            email: row.email,
+            contract: successAddedContract?.data?.id,
+            customer: successAddedContract?.data?.customer?.id
+          };
+          if (inx > 0) {
+            InviteData.role = row.role
+          }
+          dispatch(InviteContractMember(InviteData, inx));
+        }
+      });
+
+      /* third step */
+      const contractData = {
+        "country": Country,
+        "timezone": TimeZone,
+        "hour_format": HourFormat,
+        "distance": Distance,
+        "weight": Weight,
+        "volume": Volume,
+        "currency": Currency,
+        "contract": successAddedContract?.data?.id
+      };
+      if (contractActionType === 'edit') {
+        dispatch(UpdateContractGeneralSetting(GeneralSettingId, contractData));
+      }
+      else {
+        dispatch(AddContractGeneralSetting(contractData));
+      }
+
+      /* fourth step */
+      const mapData = {
+        "address": Address,
+        "geofence_radius": geofenceRadius,
+        "contract": ContractId
+      };
+      dispatch(AddContractMapCoverage(mapData));
+      dispatch(setInitialVal());
+      toast.success("Contract updated successfully");
+      dispatch(getAllContracts());
+      dispatch(AddNewContract(false));
+    }
+  }, [successUpdateContract]);
 
   const handleMemberInvitation = (indx) => {
     setCurrentIndex(indx);
@@ -330,6 +413,7 @@ function Contracts(props) {
       return false;
     }
     newVal[CurrentIndex].invited = true;
+    newVal[CurrentIndex].added = false;
     setContactMembers([...newVal]);
   }
 
@@ -343,9 +427,8 @@ function Contracts(props) {
   // }, [successInvitedContract]);
 
   useEffect(() => {
-    if (currentlySelectedContract) {
-      dispatch(ShowCurrentContract(true))
-      let { contract_name,
+    if (currentlySelectedContract && contractActionType === 'edit') {
+      let { id, contract_name,
         contract_type,
         start_date,
         end_date,
@@ -354,7 +437,6 @@ function Contracts(props) {
         vehicles,
         service_level_agreement,
         services } = currentlySelectedContract || {}
-
       setContractName(contract_name)
       setContractType(contract_type === "Customer" ? "customer" : "service_provider")
       setContractStartDate(start_date)
@@ -362,23 +444,83 @@ function Contracts(props) {
       setNumberOfZones(number_of_zones)
       setNumberOfCities(number_of_cities)
       setNumberOfVehicles(vehicles)
-      setServiceLever(service_level_agreement.id)
-      let tempServs = []
-      services.forEach((service) => tempServs.push(service.id))
-      setServices(tempServs)
-
+      setServiceLever(service_level_agreement?.id)
+      let tempServs = [];
+      services.forEach((service) => tempServs.push(service.id));
+      setServices(tempServs);
+      setContractId(id);
+      dispatch(GetContractGeneralSetting(id));
+      dispatch(GetContractMapCoverage(id));
+      dispatch(GetInvitedCustomerAdmin(id));
+      dispatch(GetInvitedCustomerUser(id));
     }
-  }, [currentlySelectedContract])
+  }, [currentlySelectedContract]);
 
+  useEffect(() => {
+    var contractMemberArray = [];
+    if (allInvitedCustomerAdmin && contractActionType == 'edit') {
+      var newVal = { ...ContactMembers[0] };
+      newVal.role = "";
+      newVal.email = allInvitedCustomerAdmin?.email;
+      newVal.invited = true;
+      newVal.added = true;
+      contractMemberArray.push(newVal);
+    }
+    setContactMembers([...contractMemberArray]);
+  }, [allInvitedCustomerAdmin]);
+
+  useEffect(() => {
+    if (allInvitedCustomerUser.length > 0) {
+      if (ContactMembers.length > 0) {
+        var contractMemberArray = ContactMembers;
+      }
+      else {
+        var contractMemberArray = [];
+      }
+      console.log("Array value before push ==> ", contractMemberArray);
+      allInvitedCustomerUser && allInvitedCustomerUser.map((data) => {
+        var newVall = {};
+        newVall.email = data.email;
+        // newVall.role = allInvitedCustomerUser.email;
+        newVall.invited = true;
+        newVall.added = true;
+        contractMemberArray.push(newVall);
+      });
+      setContactMembers([...contractMemberArray]);
+      dispatch(setInitialVal());
+    }
+  }, [allInvitedCustomerUser]);
+
+  useEffect(() => {
+    if (GeneralSettingByContract && contractActionType == 'edit') {
+      setGeneralSettingId(GeneralSettingByContract.id);
+      setCountry(GeneralSettingByContract.country);
+      setTimeZone(GeneralSettingByContract.timezone);
+      setHourFormat(GeneralSettingByContract.hour_format);
+      setDistance(GeneralSettingByContract.distance);
+      setWeight(GeneralSettingByContract.weight);
+      setVolume(GeneralSettingByContract.volume);
+      setCurrency(GeneralSettingByContract.currency);
+    }
+  }, [GeneralSettingByContract]);
+
+  useEffect(() => {
+    if (MapCoverageByContract && contractActionType == 'edit') {
+      setMapCoverageId(MapCoverageByContract.id);
+      setAddress(MapCoverageByContract.address);
+      setgeofenceRadius(MapCoverageByContract.geofence_radius);
+      // autosuggest(MapCoverageByContract.address);
+    }
+  }, [MapCoverageByContract]);
 
   const handleLogout = () => {
     dispatch(logout());
     navigate("/");
   };
 
-  const autosuggest = (e) => {
+  const autosuggest = (val) => {
     const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-    let searchString = e.target.value;
+    let searchString = val;
     setAddress(searchString);
     if (searchString != "") {
       fetch(
@@ -396,11 +538,11 @@ function Contracts(props) {
                   lng: item.position.lng,
                   title: item.title,
                 });
-              innerHTMLEdit.push({
-                lat: item.position.lat,
-                lng: item.position.lng,
-                title: item.title,
-              });
+              // innerHTMLEdit.push({
+              //   lat: item.position.lat,
+              //   lng: item.position.lng,
+              //   title: item.title,
+              // });
             });
           }
           setAutocompleteList([...innerHTML]);
@@ -939,7 +1081,7 @@ function Contracts(props) {
                                     </Form.Label>
                                     <Form.Control
                                       type="name"
-                                      placeholder="Address 01, Area, City" value={Address} onChange={(e) => autosuggest(e)} />
+                                      placeholder="Address 01, Area, City" value={Address} onChange={(e) => autosuggest(e.target.value)} />
                                     {AutocompleteList.length > 0 ? (
                                       <div class="dropdowndiv">
                                         <ul className="dropdowndivul" style={{ width: "100%" }}>

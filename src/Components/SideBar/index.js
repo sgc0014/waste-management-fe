@@ -98,21 +98,22 @@ import { logout, getSingleUser } from "../../Redux/Action/userAction.js";
 import {
   getAllContracts,
   AddNewContract,
-  GetContract
+  GetContract,
+  setContractActionType
 } from "../../Redux/Action/contractAction.js";
 // import { truncateSync } from "fs";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
-      function handleClickOutside(event) {
-          if (ref.current && !ref.current.contains(event.target)) {
-            setState(false)
-          }
+    function handleClickOutside(event) {
+      if (ref.current && !ref.current.contains(event.target)) {
+        setState(false)
       }
-      document.addEventListener("mousedown", handleClickOutside);
-      return () => {
-          document.removeEventListener("mousedown", handleClickOutside);
-      };  // eslint-disable-next-line react-hooks/exhaustive-deps
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ref]);
 }
 
@@ -165,7 +166,7 @@ const SideBar = (props) => {
   const sidebarHandleShow = () => setSidebarShow(true);
 
   const handleShowPopup = () => {
-      setshowUserDetail(!showUserDetail);
+    setshowUserDetail(!showUserDetail);
   }
 
   return (
@@ -244,7 +245,7 @@ const SideBar = (props) => {
                             <p>There are no contracts added yet.</p>
                             <p>Kickstart your CRM by adding a your first customer</p>
                           </>)}
-                          <Button className="btn btn-fill btn btn-left" variant="" onClick={() => dispatch(AddNewContract(true))}>
+                          <Button className="btn btn-fill btn btn-left" variant="" onClick={() => { dispatch(setContractActionType('add')); dispatch(AddNewContract(true)); }}>
                             <span>+</span> <span>Add New Contract</span>
                           </Button>
                           {allContracts?.results?.length > 0 &&
@@ -261,7 +262,7 @@ const SideBar = (props) => {
                                 </Button>
                               </div>
                               {allContracts?.results?.map((data) => {
-                                return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => dispatch(GetContract(data.id))}>
+                                return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => { dispatch(setContractActionType('edit')); dispatch(GetContract(data.id)); dispatch(AddNewContract(true)); }}>
                                   <Form.Check
                                     className="table-check-box contract-check-box"
                                     aria-label="option 1"
@@ -278,19 +279,19 @@ const SideBar = (props) => {
                     {
                       localStorage.getItem("token") ?
                         (<div ref={myPorfileRef}>
-                        <div className="account-box" >
-                          <div className="user-image">
-                            <a onClick={() => handleShowPopup()}>
-                              <img src={userImage} alt="" />
-                            </a>
-                          </div>
-                          {localStorage.getItem("role") === 'admin' && showSidebar ? <div className="user-account">
-                            <img src={userIcon} alt="" />
-                            <h6>Supervisor Account</h6>
-                            <img src={chevronRight} alt="" />
-                          </div> : ''}
+                          <div className="account-box" >
+                            <div className="user-image">
+                              <a onClick={() => handleShowPopup()}>
+                                <img src={userImage} alt="" />
+                              </a>
+                            </div>
+                            {localStorage.getItem("role") === 'admin' && showSidebar ? <div className="user-account">
+                              <img src={userIcon} alt="" />
+                              <h6>Supervisor Account</h6>
+                              <img src={chevronRight} alt="" />
+                            </div> : ''}
 
-                        </div>
+                          </div>
                           {showSidebar ?
                             <a onClick={() => setshowSidebar(false)}>
                               <div className="back-arrow bottom-back">
@@ -299,7 +300,6 @@ const SideBar = (props) => {
                             </a> : <a onClick={() => setshowSidebar(true)}>
                               <div className="back-arrow bottom-back">
                                 <img className="open-arrow" src={backArrow} alt="" />
-
                               </div>
                             </a>}
                           {showUserDetail &&
@@ -616,9 +616,10 @@ const SideBar = (props) => {
                                           "object_property"
                                         ) ||
                                         CheckIsItAccessible("menu", "object_type")) ? (
-                                        <Accordion.Item eventKey="3">
+                                        <Accordion.Item eventKey="0">
                                           <Accordion.Header
                                             onClick={() => navigate("/objects")}
+                                            className={path === "/objects" ? "active" : ""}
                                           >
                                             <img src={listicon8} alt="" /> Objects
                                           </Accordion.Header>
@@ -657,7 +658,7 @@ const SideBar = (props) => {
                                         ""
                                       )}
                                       {CheckIsItAccessible("menu", "city") ? (
-                                        <Accordion.Item eventKey="5">
+                                        <Accordion.Item eventKey="4">
                                           <Accordion.Header
                                             onClick={() => navigate("/cities")}
                                           >

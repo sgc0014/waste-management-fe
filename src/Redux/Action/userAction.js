@@ -261,7 +261,7 @@ export const getPowerAPITokenResponse = (PowerBIData) => {
 // login action
 export const login = (data) => (dispatch) => {
   axios1
-    .post(`https://api.genio.co.il/api/user/login/`, data)
+    .post(`http://150.136.100.81:8000/api/user/login/`, data)
     .then((response) => dispatch(getLoginResponse(response)))
     .catch((e) => dispatch(getLoginErrorResponse(e.response)));
 };
