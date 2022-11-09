@@ -6,7 +6,12 @@ import {
   GET_SUCCESS_GET_CONTRACT,
   GET_SUCCESS_GET_SERVICE_LEVEL,
   GET_SUCCESS_GET_SERVICES,
-  GET_SUCCESS_CONTRACT_MAP_COVERAGE
+  GET_SUCCESS_CONTRACT_MAP_COVERAGE,
+  CONTRACT_ACTION_TYPE,
+  GET_INVITED_CUSTOMER_ADMIN_BY_CONTRACT,
+  GET_INVITED_CUSTOMER_USER_BY_CONTRACT,
+  GET_GENERAL_SETTINGS_BY_CONTRACT,
+  GET_MAP_COVERAGE_BY_CONTRACT
 } from "../Action/types.js";
 
 const initialState = {
@@ -17,8 +22,13 @@ const initialState = {
   successContractGeneralSetting: {},
   ServiceLevelAgreements: {},
   AllServices: {},
-  successContractMapCoverage: {}
-}  
+  successContractMapCoverage: {},
+  contractActionType: "",
+  allInvitedCustomerAdmin: {},
+  allInvitedCustomerUser: {},
+  GeneralSettingByContract: {},
+  MapCoverageByContract: {}
+}
 
 const contractReducer = (state = initialState, action) => {
   switch (action.type) {
@@ -27,32 +37,26 @@ const contractReducer = (state = initialState, action) => {
         ...state,
         allContracts: action.payload,
       };
-
     case GET_SUCCESS_ADD_CONTRACT:
       return {
         ...state,
         successAddedContract: action.payload,
       };
-
     case GET_SUCCESS_GET_CONTRACT:
       return {
         ...state,
         currentlySelectedContract: action.payload,
       };
-
-
     case GET_SUCCESS_INVITED_CONTRACT:
       return {
         ...state,
         successInvitedContract: action.payload,
       };
-
     case SHOW_ADD_NEW_CONTRACT:
       return {
         ...state,
         showAddNewContract: action.payload,
       };
-
     case GET_SUCCESS_CONTRACT_GENERAL_SETTING:
       return {
         ...state,
@@ -72,7 +76,32 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         successContractMapCoverage: action.payload,
-      };  
+      };
+    case CONTRACT_ACTION_TYPE:
+      return {
+        ...state,
+        contractActionType: action.payload,
+      };
+    case GET_INVITED_CUSTOMER_ADMIN_BY_CONTRACT:
+      return {
+        ...state,
+        allInvitedCustomerAdmin: action.payload,
+      };
+    case GET_INVITED_CUSTOMER_USER_BY_CONTRACT:
+      return {
+        ...state,
+        allInvitedCustomerUser: action.payload,
+      };
+    case GET_GENERAL_SETTINGS_BY_CONTRACT:
+      return {
+        ...state,
+        GeneralSettingByContract: action.payload,
+      };
+    case GET_MAP_COVERAGE_BY_CONTRACT:
+      return {
+        ...state,
+        MapCoverageByContract: action.payload,
+      };
     default:
       return state;
   }

@@ -42,7 +42,11 @@ import {
   AddNewContract,
   GetServiceLevel,
   GetServices,
-  AddContractMapCoverage
+  AddContractMapCoverage,
+  GetInvitedCustomerAdmin,
+  GetInvitedCustomerUser,
+  GetContractGeneralSetting,
+  GetContractMapCoverage
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
@@ -52,7 +56,7 @@ function Contracts(props) {
   const dispatch = useDispatch();
   const navigate = useNavigate()
   const { allRoles } = useSelector((state) => state.userReducer);
-  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices, successContractMapCoverage } = useSelector((state) => state.contractReducer);
+  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, contractActionType, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices, successContractMapCoverage, allInvitedCustomerUser, allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract } = useSelector((state) => state.contractReducer);
   const [path, setPath] = useState("");
   const [ContractName, setContractName] = useState("");
   const [ContractType, setContractType] = useState("");
@@ -255,7 +259,12 @@ function Contracts(props) {
         "service_level_agreement": ServiceLever,
         "services": Services
       };
-      dispatch(AddContract(contractData));
+      if (contractActionType === 'add') {
+        dispatch(AddContract(contractData));
+      }
+      else {
+        // dispatch(UpdateContract(contractData));
+      }
     }
   }
 
@@ -341,9 +350,8 @@ function Contracts(props) {
   // }, [successInvitedContract]);
 
   useEffect(() => {
-    if (currentlySelectedContract) {
-      dispatch(AddNewContract(true))
-      let { contract_name,
+    if (currentlySelectedContract && contractActionType == 'edit') {
+      let { id, contract_name,
         contract_type,
         start_date,
         end_date,
@@ -352,7 +360,6 @@ function Contracts(props) {
         vehicles,
         service_level_agreement,
         services } = currentlySelectedContract || {}
-
       setContractName(contract_name)
       setContractType(contract_type === "Customer" ? "customer" : "service_provider")
       setContractStartDate(start_date)
@@ -360,23 +367,77 @@ function Contracts(props) {
       setNumberOfZones(number_of_zones)
       setNumberOfCities(number_of_cities)
       setNumberOfVehicles(vehicles)
-      setServiceLever(service_level_agreement.id)
-      let tempServs = []
-      services.forEach((service) => tempServs.push(service.id))
-      setServices(tempServs)
-
+      setServiceLever(service_level_agreement?.id)
+      let tempServs = [];
+      services.forEach((service) => tempServs.push(service.id));
+      setServices(tempServs);
+      setContractId(id);
+      dispatch(GetInvitedCustomerAdmin(id));
+      dispatch(GetInvitedCustomerUser(id));
+      dispatch(GetContractGeneralSetting(id));
+      dispatch(GetContractMapCoverage(id));
     }
-  }, [currentlySelectedContract])
+  }, [currentlySelectedContract]);
 
+  useEffect(() => {
+    var contractMemberArray = [];
+    if (allInvitedCustomerAdmin && contractActionType == 'edit') {
+      var newVal = { ...ContactMembers[0] };
+      newVal.role = "";
+      newVal.email = allInvitedCustomerAdmin?.email;
+      newVal.invited = true;
+      contractMemberArray.push(newVal);
+    }
+    // if (allInvitedCustomerUser) {
+    //   var newVall = {};
+    //   newVall.email = allInvitedCustomerUser.email;
+    //   newVall.role = allInvitedCustomerUser.email;
+    //   newVall.invited = true;
+    //   contractMemberArray.push(newVal);
+    // }
+    setContactMembers([...contractMemberArray]);
+  }, [allInvitedCustomerAdmin]);
+
+  useEffect(() => {
+    var contractMemberArray = [];
+    // if (allInvitedCustomerUser) {
+    //   var newVall = {};
+    //   newVall.email = allInvitedCustomerUser.email;
+    //   newVall.role = allInvitedCustomerUser.email;
+    //   newVall.invited = true;
+    //   contractMemberArray.push(newVal);
+    // }
+    // setContactMembers([...newVal]);
+  }, [allInvitedCustomerUser]);
+
+  useEffect(() => {
+    if (GeneralSettingByContract && contractActionType == 'edit') {
+      setCountry(GeneralSettingByContract.country);
+      setTimeZone(GeneralSettingByContract.timezone);
+      setHourFormat(GeneralSettingByContract.hour_format);
+      setDistance(GeneralSettingByContract.distance);
+      setWeight(GeneralSettingByContract.weight);
+      setVolume(GeneralSettingByContract.volume);
+      setCurrency(GeneralSettingByContract.currency);
+    }
+  }, [GeneralSettingByContract]);
+
+  useEffect(() => {
+    if (MapCoverageByContract && contractActionType == 'edit') {
+      setAddress(MapCoverageByContract.address);
+      setgeofenceRadius(MapCoverageByContract.geofence_radius);
+      // autosuggest(MapCoverageByContract.address);
+    }
+  }, [MapCoverageByContract]);
 
   const handleLogout = () => {
     dispatch(logout());
     navigate("/");
   };
 
-  const autosuggest = (e) => {
+  const autosuggest = (val) => {
     const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-    let searchString = e.target.value;
+    let searchString = val;
     setAddress(searchString);
     if (searchString != "") {
       fetch(
@@ -394,11 +455,11 @@ function Contracts(props) {
                   lng: item.position.lng,
                   title: item.title,
                 });
-              innerHTMLEdit.push({
-                lat: item.position.lat,
-                lng: item.position.lng,
-                title: item.title,
-              });
+              // innerHTMLEdit.push({
+              //   lat: item.position.lat,
+              //   lng: item.position.lng,
+              //   title: item.title,
+              // });
             });
           }
           setAutocompleteList([...innerHTML]);
@@ -937,7 +998,7 @@ function Contracts(props) {
                                     </Form.Label>
                                     <Form.Control
                                       type="name"
-                                      placeholder="Address 01, Area, City" value={Address} onChange={(e) => autosuggest(e)} />
+                                      placeholder="Address 01, Area, City" value={Address} onChange={(e) => autosuggest(e.target.value)} />
                                     {AutocompleteList.length > 0 ? (
                                       <div class="dropdowndiv">
                                         <ul className="dropdowndivul" style={{ width: "100%" }}>
