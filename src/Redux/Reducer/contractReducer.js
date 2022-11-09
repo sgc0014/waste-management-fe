@@ -13,7 +13,9 @@ import {
   GET_GENERAL_SETTINGS_BY_CONTRACT,
   GET_MAP_COVERAGE_BY_CONTRACT,
   GET_SUCCESS_UPDATE_CONTRACT,
-  GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING
+  GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING,
+  SHOW_CURRENT_CONTRACT,
+  GET_SUCCESS_UPDATE_MAP_COVERAGE
 } from "../Action/types.js";
 
 const initialState = {
@@ -32,6 +34,7 @@ const initialState = {
   MapCoverageByContract: {},
   successUpdateContract: {},
   successUpdateContractGeneralSetting: {},
+  successUpdateMapCoverage: {}
 }
 
 const contractReducer = (state = initialState, action) => {
@@ -61,6 +64,12 @@ const contractReducer = (state = initialState, action) => {
         currentAction: action.type
       };
     case SHOW_ADD_NEW_CONTRACT:
+      return {
+        ...state,
+        showAddNewContract: action.payload,
+        currentAction: action.type
+      };
+    case SHOW_CURRENT_CONTRACT:
       return {
         ...state,
         showAddNewContract: action.payload,
@@ -130,6 +139,12 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         successUpdateContractGeneralSetting: action.payload,
+        currentAction: action.type
+      };
+    case GET_SUCCESS_UPDATE_MAP_COVERAGE:
+      return {
+        ...state,
+        successUpdateMapCoverage: action.payload,
         currentAction: action.type
       };
     default:

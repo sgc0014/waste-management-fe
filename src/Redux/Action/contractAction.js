@@ -16,7 +16,8 @@ import {
   GET_MAP_COVERAGE_BY_CONTRACT,
   GET_SUCCESS_UPDATE_CONTRACT,
   GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING,
-  SHOW_CURRENT_CONTRACT
+  SHOW_CURRENT_CONTRACT,
+  GET_SUCCESS_UPDATE_MAP_COVERAGE
 } from "./types.js";
 
 // Get zone types
@@ -59,7 +60,7 @@ export const getServiceLeveResponse = (ContractAddedResponse) => {
   return { type: GET_SUCCESS_GET_SERVICE_LEVEL, payload: ContractAddedResponse.data };
 };
 
-// Update con tract
+// Update contract
 export const UpdateContract = (id, data) => (dispatch) =>
   axios
     .put(`/contract/accessSingleContract/${id}`, data)
@@ -145,7 +146,7 @@ export const getGeneralSettingsResponse = (ContractGeneralSettingResponse) => {
   return { type: GET_GENERAL_SETTINGS_BY_CONTRACT, payload: ContractGeneralSettingResponse };
 };
 
-// Get single contract general settings
+// update single contract general settings
 export const UpdateContractGeneralSetting = (id, data) => (dispatch) =>
   axios
     .put(`/contract/accessSingleGeneralSetting/${id}`, data)
@@ -164,6 +165,17 @@ export const GetContractMapCoverage = (id) => (dispatch) =>
 export const getMapCoverageResponse = (ContractMapCoverageResponse) => {
   return { type: GET_MAP_COVERAGE_BY_CONTRACT, payload: ContractMapCoverageResponse };
 };
+
+// update single contract map coverage
+export const UpdateContractMapCoverage = (id, data) => (dispatch) =>
+  axios
+    .put(`/contract/accessSingleMapCoverage/${id}`, data)
+    .then((response) => dispatch(getUpdatedMapCoverageResponse(response.status)));
+
+export const getUpdatedMapCoverageResponse = (ContractMapCoverageResponse) => {
+  return { type: GET_SUCCESS_UPDATE_MAP_COVERAGE, payload: ContractMapCoverageResponse };
+};
+
 export const ShowCurrentContract = (show) => (dispatch) =>
   dispatch({ type: SHOW_CURRENT_CONTRACT, payload: show });
 
@@ -175,6 +187,7 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_CONTRACT_GENERAL_SETTING, payload: {} }),
     dispatch({ type: GET_SUCCESS_CONTRACT_MAP_COVERAGE, payload: {} }),
     dispatch({ type: GET_SUCCESS_UPDATE_CONTRACT, payload: {} }),
-    dispatch({ type: GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING, payload: {} })
+    dispatch({ type: GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING, payload: {} }),
+    dispatch({ type: GET_SUCCESS_UPDATE_MAP_COVERAGE, payload: {} })
   ]);
 };

@@ -49,7 +49,7 @@ import {
   GetContractMapCoverage,
   UpdateContract,
   UpdateContractGeneralSetting,
-  ShowCurrentContract
+  UpdateContractMapCoverage
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
@@ -96,8 +96,8 @@ function Contracts(props) {
   useEffect(() => {
     setPath(location?.pathname);
     setgeofenceRadius(500);
+    dispatch(AddNewContract(false))
   }, []);
-  console.log("currentAction ", currentAction)
 
   useEffect(() => {
     if (currentAction === "SHOW_ADD_NEW_CONTRACT") {
@@ -308,12 +308,7 @@ function Contracts(props) {
         "currency": Currency,
         "contract": successAddedContract?.data?.id
       };
-      if (contractActionType === 'edit') {
-        dispatch(UpdateContractGeneralSetting(GeneralSettingId, contractData));
-      }
-      else {
-        dispatch(AddContractGeneralSetting(contractData));
-      }
+      dispatch(AddContractGeneralSetting(contractData));
 
       /* fourth step */
       const mapData = {
@@ -321,19 +316,9 @@ function Contracts(props) {
         "geofence_radius": geofenceRadius,
         "contract": successAddedContract?.data?.id
       };
-      if (contractActionType === 'edit') {
-
-      }
-      else {
-        dispatch(AddContractMapCoverage(mapData));
-      }
+      dispatch(AddContractMapCoverage(mapData));
       dispatch(setInitialVal());
-      if (contractActionType === 'edit') {
-        toast.success("Contract updated successfully");
-      }
-      else {
-        toast.success("Contract created successfully");
-      }
+      toast.success("Contract created successfully");
       printDocument();
       dispatch(getAllContracts());
       dispatch(AddNewContract(false));
@@ -341,20 +326,15 @@ function Contracts(props) {
   }, [successAddedContract]);
 
   useEffect(() => {
-    if (successAddedContract?.status === 201) {
-      if (successAddedContract?.data?.id) {
-        setContractId(successAddedContract?.data?.id);
-        setCustomerId(successAddedContract?.data?.customer?.id);
-      }
-
+    if (successUpdateContract?.status === 200) {
       /* second step */
       var newVal = ContactMembers;
       newVal.map((row, inx) => {
         if (row.invited && row.added === false) {
           var InviteData = {
             email: row.email,
-            contract: successAddedContract?.data?.id,
-            customer: successAddedContract?.data?.customer?.id
+            contract: ContractId,
+            customer: CustomerId
           };
           if (inx > 0) {
             InviteData.role = row.role
@@ -372,14 +352,9 @@ function Contracts(props) {
         "weight": Weight,
         "volume": Volume,
         "currency": Currency,
-        "contract": successAddedContract?.data?.id
+        "contract": ContractId
       };
-      if (contractActionType === 'edit') {
-        dispatch(UpdateContractGeneralSetting(GeneralSettingId, contractData));
-      }
-      else {
-        dispatch(AddContractGeneralSetting(contractData));
-      }
+      dispatch(UpdateContractGeneralSetting(GeneralSettingId, contractData));
 
       /* fourth step */
       const mapData = {
@@ -387,7 +362,7 @@ function Contracts(props) {
         "geofence_radius": geofenceRadius,
         "contract": ContractId
       };
-      dispatch(AddContractMapCoverage(mapData));
+      dispatch(UpdateContractMapCoverage(MapCoverageId, mapData));
       dispatch(setInitialVal());
       toast.success("Contract updated successfully");
       dispatch(getAllContracts());
@@ -436,7 +411,7 @@ function Contracts(props) {
         number_of_cities,
         vehicles,
         service_level_agreement,
-        services } = currentlySelectedContract || {}
+        services, customer } = currentlySelectedContract || {}
       setContractName(contract_name)
       setContractType(contract_type === "Customer" ? "customer" : "service_provider")
       setContractStartDate(start_date)
@@ -449,6 +424,7 @@ function Contracts(props) {
       services.forEach((service) => tempServs.push(service.id));
       setServices(tempServs);
       setContractId(id);
+      setCustomerId(customer?.id);
       dispatch(GetContractGeneralSetting(id));
       dispatch(GetContractMapCoverage(id));
       dispatch(GetInvitedCustomerAdmin(id));
@@ -480,8 +456,8 @@ function Contracts(props) {
       console.log("Array value before push ==> ", contractMemberArray);
       allInvitedCustomerUser && allInvitedCustomerUser.map((data) => {
         var newVall = {};
-        newVall.email = data.email;
-        // newVall.role = allInvitedCustomerUser.email;
+        newVall.email = data?.email;
+        newVall.role = data?.role?.id;
         newVall.invited = true;
         newVall.added = true;
         contractMemberArray.push(newVall);
@@ -644,629 +620,141 @@ function Contracts(props) {
                   </Alert>
                 </div>
               </Col>
-              <Col md={12}>
-                <div className="contract-data" style={{ height: (!showAddNewContract ? '500px' : '') }}>
-                  <Tabs
-                    activeKey={contractTab}
-                    defaultActiveKey={contractTab}
-                    id="uncontrolled-tab-example"
-                    className="mb-3"
-                    onSelect={(e) => setcontractTab(e)}
-                  >
-                    <Tab
-                      eventKey="accountInfo"
-                      title="Account Info">
-                      <div className="tab-view">
-                        {showAddNewContract &&
-                          <Row className="justify-content-center">
-                            <Col lg={7}>
-                              <div className="account-info">
-                                <h3>Contract Details</h3>
-                                <p>If you need more info, please check out <a href="#">Help Page</a> </p>
-                              </div>
-                            </Col>
-                            <Col lg={7}>
-                              <Form>
-                                <Row>
-                                  <Col lg={12}>
-                                    <Form.Group
-                                      className="mb-3 align-items-center"
-                                      controlId="">
-                                      <Form.Label column sm="5">
-                                        Contract Name
-                                        <span className="require-star">*</span>
-                                      </Form.Label>
-                                      <Form.Control
-                                        type="name"
-                                        placeholder="Name Here" value={ContractName} onChange={(e) => setContractName(e.target.value)} />
-                                      {/* <span className="error-msg">
-                                    This field is require
-                                  </span> */}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-3">
-                                      <Form.Label column sm="5" >
-                                        Contract Type
-                                        <span className="require-star">*</span>
-                                      </Form.Label>
-                                      <Form.Select aria-label="Default select example" value={ContractType} onChange={(e) => setContractType(e.target.value)}>
-                                        <option value="">Select Type</option>
-                                        {localStorage.getItem("role") != 'serviceProvider' &&
-                                          <option value="service_provider">Service Provider</option>}
-                                        <option value="customer">Customer</option>
-                                      </Form.Select>
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={6}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
-                                      <Form.Control type="date" placeholder="Set Start Date" value={ContractStartDate} onChange={(e) => setContractStartDate(e.target.value)} />
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={6}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
-                                      <Form.Control type="date" placeholder="Set End Date" value={ContractEndDate} onChange={(e) => setContractEndDate(e.target.value)} />
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
-                                      <div className="select-zone-number">
-                                        <a href="javascript:void(0)" onClick={() => setNumberOfZones("1-3")}>
-                                          <div className={NumberOfZones === '1-3' ? "zone-number-box active" : "zone-number-box"}>
-                                            <p>1-3</p>
-                                          </div>
-                                        </a>
-                                        <a href="javascript:void(0)" onClick={() => setNumberOfZones("3-10")}>
-                                          <div className={NumberOfZones === '3-10' ? "zone-number-box active" : "zone-number-box"}>
-                                            <p>3-10</p>
-                                          </div>
-                                        </a>
-                                        <a href="javascript:void(0)" onClick={() => setNumberOfZones("10-50")}>
-                                          <div className={NumberOfZones === '10-50' ? "zone-number-box active" : "zone-number-box"}>
-                                            <p>10-50</p>
-                                          </div>
-                                        </a>
-                                        <a href="javascript:void(0)" onClick={() => setNumberOfZones("50+")}>
-                                          <div className={NumberOfZones === '50+' ? "zone-number-box active" : "zone-number-box"}>
-                                            <p>50+</p>
-                                          </div>
-                                        </a>
-                                      </div>
-                                      <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
-                                      <div className="select-zone-number">
-                                        <a href="javascript:void(0)" onClick={() => setNumberOfCities("1-3")}>
-                                          <div className={NumberOfCities === '1-3' ? "zone-number-box active" : "zone-number-box"}>
-                                            <p>1-3</p>
-                                          </div>
-                                        </a>
-                                        <a href="javascript:void(0)" onClick={() => setNumberOfCities("3-10")}>
-                                          <div className={NumberOfCities === '3-10' ? "zone-number-box active" : "zone-number-box"}>
-                                            <p>3-10</p>
-                                          </div>
-                                        </a>
-                                        <a href="javascript:void(0)" onClick={() => setNumberOfCities("10-50")}>
-                                          <div className={NumberOfCities === '10-50' ? "zone-number-box active" : "zone-number-box"}>
-                                            <p>10-50</p>
-                                          </div>
-                                        </a>
-                                        <a href="javascript:void(0)" onClick={() => setNumberOfCities("50+")}>
-                                          <div className={NumberOfCities === '50+' ? "zone-number-box active" : "zone-number-box"}>
-                                            <p>50+</p>
-                                          </div>
-                                        </a>
-                                      </div>
-                                      <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
-                                    </Form.Group>
-                                  </Col >
-                                  <Col lg={8}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
-                                      <Form.Control className="custom-input vehicles-number" type="text" placeholder="" value={NumberOfVehicles} onChange={(e) => setNumberOfVehicles(e.target.value)} />
-                                    </Form.Group>
-                                    <p className="form-sub-text">Set the accurate number of vehicles</p>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-5 services-box" controlId="">
-                                      <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
-                                      {ServiceLevelAgreements?.results?.map((data) => (
-                                        <div className="services-agreement-box">
-                                          <div className="services-agreement-box-left">
-                                            <div className="services-image">
-                                              <img src={serviceIcon} alt="" />
-                                            </div>
-                                            <div className="services-text">
-                                              <h3 className="active" >{data.name}</h3>
-                                              <p>Use images to enhance your post flow</p>
-                                            </div>
-                                          </div>
-                                          <div className="services-agreement-box-right">
-                                            <Form.Check
-                                              name="group1"
-                                              type="radio"
-                                              id="service"
-                                              value={data.id}
-                                              onChange={(e) => setServiceLever(e.target.value)}
-                                              checked={ServiceLever === data.id}
-                                            />
-                                          </div>
-                                        </div>))}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
-                                      {AllServices?.results?.map((data) => (
-                                        <div className="services-agreement-box">
-                                          <div className="services-agreement-box-left">
-                                            <div className="services-image">
-                                              <img src={serviceIcon} alt="" />
-                                            </div>
-                                            <div className="services-text">
-                                              <h3 className="active">{data.name}</h3>
-                                              <p>Use images to enhance your post flow</p>
-                                            </div>
-                                          </div>
-                                          <div className="services-agreement-box-right">
-                                            <Form.Check
-                                              name="group3"
-                                              type="checkbox"
-                                              id="service"
-                                              value={data.id}
-                                              onChange={(e) => handleCheckboxChange(e)}
-                                              checked={Services.indexOf(data.id) !== -1}
-                                            />
-                                          </div>
-                                        </div>))}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <div className="tab-bottom-btn">
-
-                                      <Button className="btn-null btn invisible" variant="">
-                                        Cancel
-                                      </Button>
-                                      <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract('accountInfo')}>
-                                        Continue {">"}
-                                      </Button>
-                                    </div>
-                                  </Col>
-                                </Row >
-                              </Form >
-                            </Col >
-                          </Row >}
-                      </div>
-                    </Tab >
-                    <Tab eventKey="contractMembers" title="Contract Members">
-                      <div className="contract-members-tab">
-                        {showAddNewContract &&
-                          <Row className="justify-content-center">
-                            <Col lg={7}>
-                              <div className="account-info">
-                                <h3>Invite Contract Members <a href="#" style={{ color: "#7239EA", textDecoration: "none" }}>(1 invited)</a></h3>
-                                <p>If you need more info, please check out <a href="#">Help Page</a> </p>
-                              </div>
-                            </Col>
-                            <Col lg={7}>
-                              <Form>
-                                <Row>
-                                  <Col lg={12}>
-                                    <Form.Label column sm="4">
-                                      Contact Member E mail
-                                    </Form.Label>
-                                  </Col>
-                                </Row>
-                                {ContactMembers.map((data, index) => {
-                                  return (
-                                    <Row style={{ marginBottom: "8px" }}>
-                                      <Col lg={5}>
-                                        <Form.Group
-                                          className=" align-items-center"
-                                          controlId="">
-                                          <Form.Control
-                                            type="email"
-                                            placeholder="email"
-                                            value={data.email}
-                                            readOnly={data.invited}
-                                            onChange={(e) => {
-                                              var newVal = ContactMembers;
-                                              newVal[index].email = e.target.value;
-                                              setContactMembers([...newVal]);
-                                            }}
-                                          />
-                                          {/* <span className="error-msg">
-                                        This field is require
-                                      </span> */}
-                                        </Form.Group>
-                                      </Col>
-                                      <Col lg={5}>
-                                        {index > 0 ?
-                                          <Form.Select className="members-role-select" aria-label="Default select example" value={data.role} disabled={data.invited} onChange={(e) => {
-                                            var newVal = ContactMembers;
-                                            newVal[index].role = e.target.value;
-                                            setContactMembers([...newVal]);
-                                          }}>
-                                            <option value="">Select Role</option>
-                                            {allRoles?.results?.map((val) => (
-                                              <option value={val.id}>{val.name}</option>
-                                            ))}
-                                          </Form.Select> : <Form.Control
-                                            type="role"
-                                            placeholder="role"
-                                            value="Admin"
-                                            readOnly={true}
-                                          />}
-                                      </Col>
-                                      <Col lg={2}>
-                                        <div className="invite-btn">
-                                          <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
-                                        </div>
-                                      </Col>
-                                      {(ContactMembers.length - 1) === index ?
-                                        <Col lg={12}>
-                                          <Form.Text className="text-muted my-2 d-block">
-                                            <Nav.Link onClick={() => InviteAnotherMember()} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>
-                                          </Form.Text>
-                                        </Col> : ''}
-                                    </Row>
-                                  );
-                                })}
-                                <Row>
-                                  <Col lg={12}>
-                                    <div className="tab-bottom-btn">
-
-                                      <Button className="btn-null btn" variant="" onClick={() => setcontractTab("accountInfo")}>
-                                        Back
-                                      </Button>
-                                      <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMembers")}>
-                                        Continue {">"}
-                                      </Button>
-                                    </div>
-                                  </Col>
-                                </Row>
-                              </Form>
-                            </Col>
-                          </Row>}
-                      </div>
-                    </Tab>
-                    <Tab
-                      eventKey="generalSettings"
-                      title="General Settings">
-                      <div className="general-settings-tab">
-                        {showAddNewContract &&
-                          <Row className="justify-content-center">
-                            <Col lg={7}>
-                              <div className="account-info">
-                                <h3>General Settings</h3>
-                                <p>If you need more info, please check out <a href="#">Help Page</a> </p>
-                              </div>
-                            </Col>
-                            <Col lg={7}>
-                              <Form>
-                                <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
-                                  <Form.Label column sm={4}>
-                                    Country <span className="require-star">*</span>
-                                  </Form.Label>
-                                  <Col sm={6}>
-                                    <Form.Select aria-label="Default select example" value={Country} onChange={(e) => setCountry(e.target.value)}>
-                                      <option value="">Open this select menu</option>
-                                      <option>American Samoa(AS)</option>
-                                      <option>Australia (AU)</option>
-                                      <option>Greece (GR)</option>
-                                      <option>India (IN)</option>
-                                    </Form.Select>
-                                  </Col>
-                                </Form.Group>
-
-                                <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                  <Form.Label column sm={4}>
-                                    Timezone <span className="require-star">*</span>
-                                  </Form.Label>
-                                  <Col sm={6}>
-                                    <Form.Select aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)}>
-                                      <option value="">Open this select menu</option>
-                                      <option>(GMT+2:00) Athens</option>
-                                      <option>(UTC-04:00) Atlantic</option>
-                                      <option>(UTC−08:00) Pacific</option>
-                                    </Form.Select>
-                                  </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                  <Form.Label column sm={4}>
-                                    Hour Format <span className="require-star">*</span>
-                                  </Form.Label>
-                                  <Col sm={6}>
-                                    <Form.Select aria-label="Default select example" value={HourFormat} onChange={(e) => setHourFormat(e.target.value)}>
-                                      <option value="">Open this select menu</option>
-                                      <option>24-hour clock</option>
-                                      <option>12-hour clock</option>
-                                    </Form.Select>
-                                  </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                  <Form.Label column sm={4}>
-                                    Distance <span className="require-star">*</span>
-                                  </Form.Label>
-                                  <Col sm={6}>
-                                    <Form.Select aria-label="Default select example" value={Distance} onChange={(e) => setDistance(e.target.value)}>
-                                      <option value="">Open this select menu</option>
-                                      <option>Meters (m)</option>
-                                      <option>Millimeters (mm)</option>
-                                      <option>Kilometers (km)</option>
-                                      <option>Centimeters (cm)</option>
-                                    </Form.Select>
-                                  </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                  <Form.Label column sm={4}>
-                                    Weight <span className="require-star">*</span>
-                                  </Form.Label>
-                                  <Col sm={6}>
-                                    <Form.Select aria-label="Default select example" value={Weight} onChange={(e) => setWeight(e.target.value)}>
-                                      <option value="">Open this select menu</option>
-                                      <option>Kilograms (Kg)</option>
-                                      <option>Milligram(mg)</option>
-                                      <option>Centigram(cg)</option>
-                                      <option>Gram(g)</option>
-                                      <option>Dekagram (dag)</option>
-                                      <option>Hectogram (hg)</option>
-                                    </Form.Select>
-                                  </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                  <Form.Label column sm={4}>
-                                    Volume <span className="require-star">*</span>
-                                  </Form.Label>
-                                  <Col sm={6}>
-                                    <Form.Select aria-label="Default select example" value={Volume} onChange={(e) => setVolume(e.target.value)}>
-                                      <option value="">Open this select menu</option>
-                                      <option>Liter (L)</option>
-                                      <option>Gallon (gal)</option>
-                                      <option>Quart (qt)</option>
-                                      <option>Pint (pt)</option>
-                                    </Form.Select>
-                                  </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                  <Form.Label column sm={4}>
-                                    Currency<span className="require-star">*</span>
-                                  </Form.Label>
-                                  <Col sm={6}>
-                                    <Form.Select aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)}>
-                                      <option value="">Open this select menu</option>
-                                      <option>Dollars ($)</option>
-                                    </Form.Select>
-                                  </Col>
-                                </Form.Group>
-                                <Row>
-                                  <Col lg={12}>
-                                    <div className="tab-bottom-btn">
-                                      <Button className="btn-null btn" variant="" onClick={() => setcontractTab("contractMembers")}>
-                                        Back
-                                      </Button>
-                                      <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("generalSettings")}>
-                                        Continue {">"}
-                                      </Button>
-                                    </div>
-                                  </Col>
-                                </Row>
-                              </Form>
-                            </Col>
-                          </Row>}
-                      </div>
-                    </Tab>
-                    <Tab
-                      eventKey="contractMapCoverage"
-                      title="Contract Map Coverage"
+              {showAddNewContract &&
+                <Col md={12}>
+                  <div className="contract-data" style={{ height: (!showAddNewContract ? '500px' : '') }}>
+                    <Tabs
+                      activeKey={contractTab}
+                      defaultActiveKey={contractTab}
+                      id="uncontrolled-tab-example"
+                      className="mb-3"
+                      onSelect={(e) => setcontractTab(e)}
                     >
-                      <div className="contract-map-coverage tab-view">
-                        {showAddNewContract &&
-                          <Row className="justify-content-center">
-                            <Col lg={7}>
-                              <Form className="contract-map-coverage-form">
-                                <Col lg={12}>
-                                  <Form.Group
-                                    className="mb-4 align-items-center"
-                                    controlId="">
-                                    <Form.Label column sm="4">
-                                      Enter Adress
-                                      <span className="require-star">*</span>
-                                    </Form.Label>
-                                    <Form.Control
-                                      type="name"
-                                      placeholder="Address 01, Area, City" value={Address} onChange={(e) => autosuggest(e.target.value)} />
-                                    {AutocompleteList.length > 0 ? (
-                                      <div class="dropdowndiv">
-                                        <ul className="dropdowndivul" style={{ width: "100%" }}>
-                                          {AutocompleteList.map((todo) => {
-                                            return (<li onClick={() => addMarkerToMap(todo.lat, todo.lng, `${todo.title}`)}>{todo.title}</li>)
-                                          })}
-                                        </ul>
-                                      </div>
-                                    ) : (
-                                      ""
-                                    )}
-                                    {/* <span className="error-msg">
+                      <Tab
+                        eventKey="accountInfo"
+                        title="Account Info">
+                        <div className="tab-view">
+                          {showAddNewContract &&
+                            <Row className="justify-content-center">
+                              <Col lg={7}>
+                                <div className="account-info">
+                                  <h3>Contract Details</h3>
+                                  <p>If you need more info, please check out <a href="#">Help Page</a> </p>
+                                </div>
+                              </Col>
+                              <Col lg={7}>
+                                <Form>
+                                  <Row>
+                                    <Col lg={12}>
+                                      <Form.Group
+                                        className="mb-3 align-items-center"
+                                        controlId="">
+                                        <Form.Label column sm="5">
+                                          Contract Name
+                                          <span className="require-star">*</span>
+                                        </Form.Label>
+                                        <Form.Control
+                                          type="name"
+                                          placeholder="Name Here" value={ContractName} onChange={(e) => setContractName(e.target.value)} />
+                                        {/* <span className="error-msg">
                                     This field is require
                                   </span> */}
-                                  </Form.Group>
-                                </Col>
-                                <Col lg={12}>
-                                  <Form.Group
-                                    className="align-items-center"
-                                    controlId="">
-                                    <Form.Label column sm="3">
-                                      Location on Map
-                                      <span className="require-star">*</span>
-                                    </Form.Label>
-                                  </Form.Group>
-                                </Col>
-
-                                <Form.Group
-                                  as={Row}
-                                  className="mb-2"
-                                  controlId=""
-                                >
-                                  <Col sm="12">
-                                    <div className="map-box">
-                                      {/* Here  Map Component */}
-                                      <div className="map-view">
-                                        <div className="map-control">
-                                          <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} />
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-3">
+                                        <Form.Label column sm="5" >
+                                          Contract Type
+                                          <span className="require-star">*</span>
+                                        </Form.Label>
+                                        <Form.Select aria-label="Default select example" value={ContractType} onChange={(e) => setContractType(e.target.value)}>
+                                          <option value="">Select Type</option>
+                                          {localStorage.getItem("role") != 'serviceProvider' &&
+                                            <option value="service_provider">Service Provider</option>}
+                                          <option value="customer">Customer</option>
+                                        </Form.Select>
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={6}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
+                                        <Form.Control type="date" placeholder="Set Start Date" value={ContractStartDate} onChange={(e) => setContractStartDate(e.target.value)} />
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={6}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
+                                        <Form.Control type="date" placeholder="Set End Date" value={ContractEndDate} onChange={(e) => setContractEndDate(e.target.value)} />
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
+                                        <div className="select-zone-number">
+                                          <a href="javascript:void(0)" onClick={() => setNumberOfZones("1-3")}>
+                                            <div className={NumberOfZones === '1-3' ? "zone-number-box active" : "zone-number-box"}>
+                                              <p>1-3</p>
+                                            </div>
+                                          </a>
+                                          <a href="javascript:void(0)" onClick={() => setNumberOfZones("3-10")}>
+                                            <div className={NumberOfZones === '3-10' ? "zone-number-box active" : "zone-number-box"}>
+                                              <p>3-10</p>
+                                            </div>
+                                          </a>
+                                          <a href="javascript:void(0)" onClick={() => setNumberOfZones("10-50")}>
+                                            <div className={NumberOfZones === '10-50' ? "zone-number-box active" : "zone-number-box"}>
+                                              <p>10-50</p>
+                                            </div>
+                                          </a>
+                                          <a href="javascript:void(0)" onClick={() => setNumberOfZones("50+")}>
+                                            <div className={NumberOfZones === '50+' ? "zone-number-box active" : "zone-number-box"}>
+                                              <p>50+</p>
+                                            </div>
+                                          </a>
                                         </div>
-                                      </div>
-                                    </div>
-                                  </Col>
-                                </Form.Group>
-                                <Row>
-                                  <Col lg={4}>
-                                    <Form.Group
-                                      className="mb-4 align-items-center"
-                                      controlId="">
-                                      <Form.Label column sm="4" className="w-100">
-                                        Geofence Radius
-                                        <span className="require-star">*</span>
-                                      </Form.Label>
-                                      <Form.Select aria-label="Default select example" value={geofenceRadius} onChange={(e) => setgeofenceRadius(parseInt(e.target.value))}>
-                                        <option value={500} selected>500 meters</option>
-                                        <option value={1000}>1000 meters</option>
-                                        <option value={1500}>1500 meters</option>
-                                      </Form.Select>
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={5}>
-                                    <p className="form-sub-text">The geofence radius is used to determine the location entries that are associated to this place.</p>
-                                  </Col>
-                                </Row>
-                                <Col lg={12}>
-                                  <div className="tab-bottom-btn">
-
-                                    <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}>
-                                      Back
-                                    </Button>
-                                    <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMapCoverage")}>
-                                      Continue {">"}
-                                    </Button>
-                                  </div>
-                                </Col>
-                              </Form>
-                            </Col>
-
-                          </Row>}
-                      </div>
-                    </Tab>
-                    <Tab
-                      eventKey="review"
-                      title="Review">
-                      {showAddNewContract &&
-                        <div className="tab-view Review">
-                          <Row className="justify-content-center" id="printSection">
-                            <Col lg={10}>
-                              <div className="account-info">
-                                <h3>Contract Details</h3>
-                                <p className="date-add">Date : 23/11/2022</p>
-                              </div>
-                            </Col>
-                            <Col lg={10}>
-                              <Form>
-                                <Row>
-                                  <Col lg={12}>
-                                    <Form.Group
-                                      className="mb-3 align-items-center"
-                                      controlId="">
-                                      <Form.Label column sm="5">
-                                        Contract Name
-                                        <span className="require-star">*</span>
-                                      </Form.Label>
-                                      <Form.Control
-                                        type="name"
-                                        placeholder="Bill"
-                                        value={ContractName}
-                                        disabled
-                                      />
-                                      {/* <span className="error-msg">
-                                      This field is require
-                                    </span> */}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-3">
-                                      <Form.Label column sm="5" >
-                                        Contract Type
-                                        <span className="require-star">*</span>
-                                      </Form.Label>
-                                      <Form.Control
-                                        type="name"
-                                        value={ContractType}
-                                        placeholder="Service Provider"
-                                        disabled
-                                      />
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={4}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
-                                      <Form.Control type="date" placeholder="Set Start Date" disabled value={ContractStartDate} />
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={4}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
-                                      <Form.Control type="date" placeholder="Set End Date" disabled value={ContractEndDate} />
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
-                                      <div className="select-zone-number">
-                                        <a href="#">
-                                          <div className="zone-number-box active">
-                                            <p>{NumberOfZones}</p>
-                                          </div>
-                                        </a>
-                                      </div>
-                                      <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-5" controlId="">
-                                      <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
-                                      <div className="select-zone-number">
-                                        <a href="#">
-                                          <div className="zone-number-box active">
-                                            <p>{NumberOfCities}</p>
-                                          </div>
-                                        </a>
-                                      </div>
-
-                                    </Form.Group>
-                                  </Col >
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-5" controlId="">
-                                      <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
-                                      <div className="select-zone-number">
-                                        <a href="#">
-                                          <div className="zone-number-box active">
-                                            <p>{NumberOfVehicles}</p>
-                                          </div>
-                                        </a>
-                                      </div>
-
-                                    </Form.Group>
-                                  </Col >
-                                  <Col lg={8}>
-                                    <Form.Group className="mb-5 services-box" controlId="">
-                                      <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
-                                      {ServiceLevelAgreements?.results?.map((data) => {
-                                        if (data.id === ServiceLever) {
-                                          return (<div className="services-agreement-box">
+                                        <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
+                                        <div className="select-zone-number">
+                                          <a href="javascript:void(0)" onClick={() => setNumberOfCities("1-3")}>
+                                            <div className={NumberOfCities === '1-3' ? "zone-number-box active" : "zone-number-box"}>
+                                              <p>1-3</p>
+                                            </div>
+                                          </a>
+                                          <a href="javascript:void(0)" onClick={() => setNumberOfCities("3-10")}>
+                                            <div className={NumberOfCities === '3-10' ? "zone-number-box active" : "zone-number-box"}>
+                                              <p>3-10</p>
+                                            </div>
+                                          </a>
+                                          <a href="javascript:void(0)" onClick={() => setNumberOfCities("10-50")}>
+                                            <div className={NumberOfCities === '10-50' ? "zone-number-box active" : "zone-number-box"}>
+                                              <p>10-50</p>
+                                            </div>
+                                          </a>
+                                          <a href="javascript:void(0)" onClick={() => setNumberOfCities("50+")}>
+                                            <div className={NumberOfCities === '50+' ? "zone-number-box active" : "zone-number-box"}>
+                                              <p>50+</p>
+                                            </div>
+                                          </a>
+                                        </div>
+                                        <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
+                                      </Form.Group>
+                                    </Col >
+                                    <Col lg={8}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
+                                        <Form.Control className="custom-input vehicles-number" type="text" placeholder="" value={NumberOfVehicles} onChange={(e) => setNumberOfVehicles(e.target.value)} />
+                                      </Form.Group>
+                                      <p className="form-sub-text">Set the accurate number of vehicles</p>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-5 services-box" controlId="">
+                                        <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
+                                        {ServiceLevelAgreements?.results?.map((data) => (
+                                          <div className="services-agreement-box">
                                             <div className="services-agreement-box-left">
                                               <div className="services-image">
                                                 <img src={serviceIcon} alt="" />
@@ -1281,20 +769,19 @@ function Contracts(props) {
                                                 name="group1"
                                                 type="radio"
                                                 id="service"
+                                                value={data.id}
+                                                onChange={(e) => setServiceLever(e.target.value)}
                                                 checked={ServiceLever === data.id}
                                               />
                                             </div>
-                                          </div>)
-                                        }
-                                      })}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={8}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
-                                      {AllServices?.results?.map((data) => {
-                                        if (Services.indexOf(data.id) !== -1) {
-                                          return (<div className="services-agreement-box">
+                                          </div>))}
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
+                                        {AllServices?.results?.map((data) => (
+                                          <div className="services-agreement-box">
                                             <div className="services-agreement-box-left">
                                               <div className="services-image">
                                                 <img src={serviceIcon} alt="" />
@@ -1309,297 +796,788 @@ function Contracts(props) {
                                                 name="group3"
                                                 type="checkbox"
                                                 id="service"
+                                                value={data.id}
+                                                onChange={(e) => handleCheckboxChange(e)}
                                                 checked={Services.indexOf(data.id) !== -1}
-                                                disabled
                                               />
                                             </div>
-                                          </div>)
-                                        }
-                                      })}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={10}>
-                                    <Form className="review-contact-form">
-                                      <Row>
-                                        <Col lg={12}>
-                                          <Form.Label column sm="4">
-                                            Contact Member E mail
-                                          </Form.Label>
-                                        </Col>
-                                      </Row>
-                                      {ContactMembers.map((data, index) => {
-                                        return (
-                                          <Row style={{ marginBottom: "8px" }}>
-                                            <Col lg={5}>
-                                              <Form.Group
-                                                className=" align-items-center"
-                                                controlId="">
-                                                <Form.Control
-                                                  type="email"
-                                                  placeholder="email"
-                                                  value={data.email}
-                                                  readOnly={data.invited}
-                                                  onChange={(e) => {
-                                                    var newVal = ContactMembers;
-                                                    newVal[index].email = e.target.value;
-                                                    setContactMembers([...newVal]);
-                                                  }}
-                                                />
-                                                {/* <span className="error-msg">
-                                                This field is require
-                                              </span> */}
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={5}>
-                                              {index > 0 ?
-                                                <Form.Select className="members-role-select" aria-label="Default select example" value={data.role} disabled={data.invited} onChange={(e) => {
-                                                  var newVal = ContactMembers;
-                                                  newVal[index].role = e.target.value;
-                                                  setContactMembers([...newVal]);
-                                                }}>
-                                                  <option value="">Select Role</option>
-                                                  {allRoles?.results?.map((val) => (
-                                                    <option value={val.id}>{val.name}</option>
-                                                  ))}
-                                                </Form.Select> : <Form.Control
-                                                  type="role"
-                                                  placeholder="role"
-                                                  value="Admin"
-                                                  readOnly={true}
-                                                />}
-                                            </Col>
-                                            <Col lg={2}>
-                                              <div className="invite-btn">
-                                                <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
-                                              </div>
-                                            </Col>
-                                            {(ContactMembers.length - 1) === index ?
-                                              <Col lg={12}>
-                                                <Form.Text className="text-muted my-2 d-block">
-                                                  <Nav.Link onClick={() => setcontractTab("contractMembers")} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>
-                                                </Form.Text>
-                                              </Col> : ''}
-                                          </Row>
-                                        );
-                                      })}
+                                          </div>))}
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <div className="tab-bottom-btn">
 
-                                    </Form>
-                                  </Col>
-                                  <Col lg={7}>
-                                    <div className="account-info">
-                                      <h3>General Settings</h3>
-                                    </div>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form>
-                                      <Row className="general-border">
-                                        <Col lg={6}>
-                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
-                                            <Form.Label column sm={4}>
-                                              Country <span className="require-star">*</span>
-                                            </Form.Label>
-                                            <Col sm={8}>
-                                              <Form.Select aria-label="Default select example" value={Country} onChange={(e) => setCountry(e.target.value)} disabled>
-                                                <option value="">Country</option>
-                                                <option>American Samoa(AS)</option>
-                                                <option>Australia (AU)</option>
-                                                <option>Greece (GR)</option>
-                                                <option>India (IN)</option>
-                                              </Form.Select>
-                                            </Col>
-                                          </Form.Group>
-                                        </Col>
-                                        <Col lg={6}>
-                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                            <Form.Label column sm={4}>
-                                              Timezone <span className="require-star">*</span>
-                                            </Form.Label>
-                                            <Col sm={8}>
-                                              <Form.Select aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)} disabled>
-                                                <option value="">(GMT+2:00) Athens</option>
-                                                <option>(GMT+2:00) Athens</option>
-                                                <option>(UTC-04:00) Atlantic</option>
-                                                <option>(UTC−08:00) Pacific</option>
-                                              </Form.Select>
-                                            </Col>
-                                          </Form.Group>
-                                        </Col>
-                                        <Col lg={6}>
-                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                            <Form.Label column sm={4}>
-                                              Hour Format <span className="require-star">*</span>
-                                            </Form.Label>
-                                            <Col sm={8}>
-                                              <Form.Select aria-label="Default select example" value={HourFormat} onChange={(e) => setHourFormat(e.target.value)} disabled>
-                                                <option value="">24- hour clock</option>
-                                                <option>24-hour clock</option>
-                                                <option>12-hour clock</option>
-                                              </Form.Select>
-                                            </Col>
-                                          </Form.Group>
-                                        </Col>
-                                        <Col lg={6}>
-                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                            <Form.Label column sm={4}>
-                                              Distance <span className="require-star">*</span>
-                                            </Form.Label>
-                                            <Col sm={8}>
-                                              <Form.Select aria-label="Default select example" value={Distance} onChange={(e) => setDistance(e.target.value)} disabled>
-                                                <option value="">Meters (m)</option>
-                                                <option>Meters (m)</option>
-                                                <option>Millimeters (mm)</option>
-                                                <option>Kilometers (km)</option>
-                                                <option>Centimeters (cm)</option>
-                                              </Form.Select>
-                                            </Col>
-                                          </Form.Group>
-                                        </Col>
-                                        <Col lg={6}>
-                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                            <Form.Label column sm={4}>
-                                              Weight <span className="require-star">*</span>
-                                            </Form.Label>
-                                            <Col sm={8}>
-                                              <Form.Select aria-label="Default select example" value={Weight} onChange={(e) => setWeight(e.target.value)} disabled>
-                                                <option value="">Kilograms (Kg)</option>
-                                                <option>Kilograms (Kg)</option>
-                                                <option>Milligram(mg)</option>
-                                                <option>Centigram(cg)</option>
-                                                <option>Gram(g)</option>
-                                                <option>Dekagram (dag)</option>
-                                                <option>Hectogram (hg)</option>
-                                              </Form.Select>
-                                            </Col>
-                                          </Form.Group>
-                                        </Col>
-                                        <Col lg={6}>
-                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                            <Form.Label column sm={4}>
-                                              Volume <span className="require-star">*</span>
-                                            </Form.Label>
-                                            <Col sm={8}>
-                                              <Form.Select aria-label="Default select example" value={Volume} onChange={(e) => setVolume(e.target.value)} disabled>
-                                                <option value="">Liter (L)</option>
-                                                <option>Liter (L)</option>
-                                                <option>Gallon (gal)</option>
-                                                <option>Quart (qt)</option>
-                                                <option>Pint (pt)</option>
-                                              </Form.Select>
-                                            </Col>
-                                          </Form.Group>
-                                        </Col>
-                                        <Col lg={6}>
-                                          <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                            <Form.Label column sm={4}>
-                                              Currency<span className="require-star">*</span>
-                                            </Form.Label>
-                                            <Col sm={8}>
-                                              <Form.Select aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)} disabled>
-                                                <option value="">Dollars ($)</option>
-                                                <option>Dollars ($)</option>
-                                              </Form.Select>
-                                            </Col>
-                                          </Form.Group>
-                                        </Col>
-                                      </Row>
-                                    </Form>
-                                  </Col>
-                                  <Col lg={10}>
-                                    <Col lg={7}>
-                                      <div className="account-info">
-                                        <h3>Geofence Radius</h3>
+                                        <Button className="btn-null btn invisible" variant="">
+                                          Cancel
+                                        </Button>
+                                        <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract('accountInfo')}>
+                                          Continue {">"}
+                                        </Button>
                                       </div>
                                     </Col>
-                                    <Form className="contract-map-coverage-form">
-                                      <Col lg={12}>
-                                        <Form.Group
-                                          className="mb-4 align-items-center"
-                                          controlId="">
-                                          <Form.Label column sm="4">
-                                            Enter Adress
-                                            <span className="require-star">*</span>
-                                          </Form.Label>
-                                          <Form.Control
-                                            type="name"
-                                            placeholder="Address 01, Area, City" disabled value={Address} />
-                                          {/* <span className="error-msg">
-                                            This field is require
-                                          </span> */}
-                                        </Form.Group>
-                                      </Col>
-                                      <Col lg={12}>
-                                        <Form.Group
-                                          className="align-items-center"
-                                          controlId="">
-                                          <Form.Label column sm="3">
-                                            Location on Map
-                                            <span className="require-star">*</span>
-                                          </Form.Label>
-                                        </Form.Group>
-                                      </Col>
-
-                                      <Form.Group
-                                        as={Row}
-                                        className="mb-2"
-                                        controlId=""
-                                      >
-                                        <Col sm="12">
-                                          <div className="map-box">
-                                            {/* Here  Map Component */}
-                                            <div className="map-view">
-                                              <div className="map-control">
-                                                <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} />
-                                              </div>
-                                            </div>
+                                  </Row >
+                                </Form >
+                              </Col >
+                            </Row >}
+                        </div>
+                      </Tab >
+                      <Tab eventKey="contractMembers" title="Contract Members">
+                        <div className="contract-members-tab">
+                          {showAddNewContract &&
+                            <Row className="justify-content-center">
+                              <Col lg={7}>
+                                <div className="account-info">
+                                  <h3>Invite Contract Members <a href="#" style={{ color: "#7239EA", textDecoration: "none" }}>(1 invited)</a></h3>
+                                  <p>If you need more info, please check out <a href="#">Help Page</a> </p>
+                                </div>
+                              </Col>
+                              <Col lg={7}>
+                                <Form>
+                                  <Row>
+                                    <Col lg={12}>
+                                      <Form.Label column sm="4">
+                                        Contact Member E mail
+                                      </Form.Label>
+                                    </Col>
+                                  </Row>
+                                  {ContactMembers.map((data, index) => {
+                                    return (
+                                      <Row style={{ marginBottom: "8px" }}>
+                                        <Col lg={5}>
+                                          <Form.Group
+                                            className=" align-items-center"
+                                            controlId="">
+                                            <Form.Control
+                                              type="email"
+                                              placeholder="email"
+                                              value={data.email}
+                                              readOnly={data.invited}
+                                              onChange={(e) => {
+                                                var newVal = ContactMembers;
+                                                newVal[index].email = e.target.value;
+                                                setContactMembers([...newVal]);
+                                              }}
+                                            />
+                                            {/* <span className="error-msg">
+                                        This field is require
+                                      </span> */}
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={5}>
+                                          {index > 0 ?
+                                            <Form.Select className="members-role-select" aria-label="Default select example" value={data.role} disabled={data.invited} onChange={(e) => {
+                                              var newVal = ContactMembers;
+                                              newVal[index].role = e.target.value;
+                                              setContactMembers([...newVal]);
+                                            }}>
+                                              <option value="">Select Role</option>
+                                              {allRoles?.results?.map((val) => (
+                                                <option value={val.id}>{val.name}</option>
+                                              ))}
+                                            </Form.Select> : <Form.Control
+                                              type="role"
+                                              placeholder="role"
+                                              value="Admin"
+                                              readOnly={true}
+                                            />}
+                                        </Col>
+                                        <Col lg={2}>
+                                          <div className="invite-btn">
+                                            <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
                                           </div>
                                         </Col>
+                                        {(ContactMembers.length - 1) === index ?
+                                          <Col lg={12}>
+                                            <Form.Text className="text-muted my-2 d-block">
+                                              <Nav.Link onClick={() => InviteAnotherMember()} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>
+                                            </Form.Text>
+                                          </Col> : ''}
+                                      </Row>
+                                    );
+                                  })}
+                                  <Row>
+                                    <Col lg={12}>
+                                      <div className="tab-bottom-btn">
+
+                                        <Button className="btn-null btn" variant="" onClick={() => setcontractTab("accountInfo")}>
+                                          Back
+                                        </Button>
+                                        <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMembers")}>
+                                          Continue {">"}
+                                        </Button>
+                                      </div>
+                                    </Col>
+                                  </Row>
+                                </Form>
+                              </Col>
+                            </Row>}
+                        </div>
+                      </Tab>
+                      <Tab
+                        eventKey="generalSettings"
+                        title="General Settings">
+                        <div className="general-settings-tab">
+                          {showAddNewContract &&
+                            <Row className="justify-content-center">
+                              <Col lg={7}>
+                                <div className="account-info">
+                                  <h3>General Settings</h3>
+                                  <p>If you need more info, please check out <a href="#">Help Page</a> </p>
+                                </div>
+                              </Col>
+                              <Col lg={7}>
+                                <Form>
+                                  <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                                    <Form.Label column sm={4}>
+                                      Country <span className="require-star">*</span>
+                                    </Form.Label>
+                                    <Col sm={6}>
+                                      <Form.Select aria-label="Default select example" value={Country} onChange={(e) => setCountry(e.target.value)}>
+                                        <option value="">Open this select menu</option>
+                                        <option>American Samoa(AS)</option>
+                                        <option>Australia (AU)</option>
+                                        <option>Greece (GR)</option>
+                                        <option>India (IN)</option>
+                                      </Form.Select>
+                                    </Col>
+                                  </Form.Group>
+
+                                  <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                    <Form.Label column sm={4}>
+                                      Timezone <span className="require-star">*</span>
+                                    </Form.Label>
+                                    <Col sm={6}>
+                                      <Form.Select aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)}>
+                                        <option value="">Open this select menu</option>
+                                        <option>(GMT+2:00) Athens</option>
+                                        <option>(UTC-04:00) Atlantic</option>
+                                        <option>(UTC−08:00) Pacific</option>
+                                      </Form.Select>
+                                    </Col>
+                                  </Form.Group>
+                                  <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                    <Form.Label column sm={4}>
+                                      Hour Format <span className="require-star">*</span>
+                                    </Form.Label>
+                                    <Col sm={6}>
+                                      <Form.Select aria-label="Default select example" value={HourFormat} onChange={(e) => setHourFormat(e.target.value)}>
+                                        <option value="">Open this select menu</option>
+                                        <option>24-hour clock</option>
+                                        <option>12-hour clock</option>
+                                      </Form.Select>
+                                    </Col>
+                                  </Form.Group>
+                                  <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                    <Form.Label column sm={4}>
+                                      Distance <span className="require-star">*</span>
+                                    </Form.Label>
+                                    <Col sm={6}>
+                                      <Form.Select aria-label="Default select example" value={Distance} onChange={(e) => setDistance(e.target.value)}>
+                                        <option value="">Open this select menu</option>
+                                        <option>Meters (m)</option>
+                                        <option>Millimeters (mm)</option>
+                                        <option>Kilometers (km)</option>
+                                        <option>Centimeters (cm)</option>
+                                      </Form.Select>
+                                    </Col>
+                                  </Form.Group>
+                                  <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                    <Form.Label column sm={4}>
+                                      Weight <span className="require-star">*</span>
+                                    </Form.Label>
+                                    <Col sm={6}>
+                                      <Form.Select aria-label="Default select example" value={Weight} onChange={(e) => setWeight(e.target.value)}>
+                                        <option value="">Open this select menu</option>
+                                        <option>Kilograms (Kg)</option>
+                                        <option>Milligram(mg)</option>
+                                        <option>Centigram(cg)</option>
+                                        <option>Gram(g)</option>
+                                        <option>Dekagram (dag)</option>
+                                        <option>Hectogram (hg)</option>
+                                      </Form.Select>
+                                    </Col>
+                                  </Form.Group>
+                                  <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                    <Form.Label column sm={4}>
+                                      Volume <span className="require-star">*</span>
+                                    </Form.Label>
+                                    <Col sm={6}>
+                                      <Form.Select aria-label="Default select example" value={Volume} onChange={(e) => setVolume(e.target.value)}>
+                                        <option value="">Open this select menu</option>
+                                        <option>Liter (L)</option>
+                                        <option>Gallon (gal)</option>
+                                        <option>Quart (qt)</option>
+                                        <option>Pint (pt)</option>
+                                      </Form.Select>
+                                    </Col>
+                                  </Form.Group>
+                                  <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                    <Form.Label column sm={4}>
+                                      Currency<span className="require-star">*</span>
+                                    </Form.Label>
+                                    <Col sm={6}>
+                                      <Form.Select aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)}>
+                                        <option value="">Open this select menu</option>
+                                        <option>Dollars ($)</option>
+                                      </Form.Select>
+                                    </Col>
+                                  </Form.Group>
+                                  <Row>
+                                    <Col lg={12}>
+                                      <div className="tab-bottom-btn">
+                                        <Button className="btn-null btn" variant="" onClick={() => setcontractTab("contractMembers")}>
+                                          Back
+                                        </Button>
+                                        <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("generalSettings")}>
+                                          Continue {">"}
+                                        </Button>
+                                      </div>
+                                    </Col>
+                                  </Row>
+                                </Form>
+                              </Col>
+                            </Row>}
+                        </div>
+                      </Tab>
+                      <Tab
+                        eventKey="contractMapCoverage"
+                        title="Contract Map Coverage"
+                      >
+                        <div className="contract-map-coverage tab-view">
+                          {showAddNewContract &&
+                            <Row className="justify-content-center">
+                              <Col lg={7}>
+                                <Form className="contract-map-coverage-form">
+                                  <Col lg={12}>
+                                    <Form.Group
+                                      className="mb-4 align-items-center"
+                                      controlId="">
+                                      <Form.Label column sm="4">
+                                        Enter Adress
+                                        <span className="require-star">*</span>
+                                      </Form.Label>
+                                      <Form.Control
+                                        type="name"
+                                        placeholder="Address 01, Area, City" value={Address} onChange={(e) => autosuggest(e.target.value)} />
+                                      {AutocompleteList.length > 0 ? (
+                                        <div class="dropdowndiv">
+                                          <ul className="dropdowndivul" style={{ width: "100%" }}>
+                                            {AutocompleteList.map((todo) => {
+                                              return (<li onClick={() => addMarkerToMap(todo.lat, todo.lng, `${todo.title}`)}>{todo.title}</li>)
+                                            })}
+                                          </ul>
+                                        </div>
+                                      ) : (
+                                        ""
+                                      )}
+                                      {/* <span className="error-msg">
+                                    This field is require
+                                  </span> */}
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={12}>
+                                    <Form.Group
+                                      className="align-items-center"
+                                      controlId="">
+                                      <Form.Label column sm="3">
+                                        Location on Map
+                                        <span className="require-star">*</span>
+                                      </Form.Label>
+                                    </Form.Group>
+                                  </Col>
+
+                                  <Form.Group
+                                    as={Row}
+                                    className="mb-2"
+                                    controlId=""
+                                  >
+                                    <Col sm="12">
+                                      <div className="map-box">
+                                        {/* Here  Map Component */}
+                                        <div className="map-view">
+                                          <div className="map-control">
+                                            <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} />
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </Col>
+                                  </Form.Group>
+                                  <Row>
+                                    <Col lg={4}>
+                                      <Form.Group
+                                        className="mb-4 align-items-center"
+                                        controlId="">
+                                        <Form.Label column sm="4" className="w-100">
+                                          Geofence Radius
+                                          <span className="require-star">*</span>
+                                        </Form.Label>
+                                        <Form.Select aria-label="Default select example" value={geofenceRadius} onChange={(e) => setgeofenceRadius(parseInt(e.target.value))}>
+                                          <option value={500} selected>500 meters</option>
+                                          <option value={1000}>1000 meters</option>
+                                          <option value={1500}>1500 meters</option>
+                                        </Form.Select>
                                       </Form.Group>
-                                      <Row>
-                                        <Col lg={5}>
+                                    </Col>
+                                    <Col lg={5}>
+                                      <p className="form-sub-text">The geofence radius is used to determine the location entries that are associated to this place.</p>
+                                    </Col>
+                                  </Row>
+                                  <Col lg={12}>
+                                    <div className="tab-bottom-btn">
+
+                                      <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}>
+                                        Back
+                                      </Button>
+                                      <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMapCoverage")}>
+                                        Continue {">"}
+                                      </Button>
+                                    </div>
+                                  </Col>
+                                </Form>
+                              </Col>
+
+                            </Row>}
+                        </div>
+                      </Tab>
+                      <Tab
+                        eventKey="review"
+                        title="Review">
+                        {showAddNewContract &&
+                          <div className="tab-view Review">
+                            <Row className="justify-content-center" id="printSection">
+                              <Col lg={10}>
+                                <div className="account-info">
+                                  <h3>Contract Details</h3>
+                                  <p className="date-add">Date : 23/11/2022</p>
+                                </div>
+                              </Col>
+                              <Col lg={10}>
+                                <Form>
+                                  <Row>
+                                    <Col lg={12}>
+                                      <Form.Group
+                                        className="mb-3 align-items-center"
+                                        controlId="">
+                                        <Form.Label column sm="5">
+                                          Contract Name
+                                          <span className="require-star">*</span>
+                                        </Form.Label>
+                                        <Form.Control
+                                          type="name"
+                                          placeholder="Bill"
+                                          value={ContractName}
+                                          disabled
+                                        />
+                                        {/* <span className="error-msg">
+                                      This field is require
+                                    </span> */}
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-3">
+                                        <Form.Label column sm="5" >
+                                          Contract Type
+                                          <span className="require-star">*</span>
+                                        </Form.Label>
+                                        <Form.Control
+                                          type="name"
+                                          value={ContractType}
+                                          placeholder="Service Provider"
+                                          disabled
+                                        />
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={4}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
+                                        <Form.Control type="date" placeholder="Set Start Date" disabled value={ContractStartDate} />
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={4}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
+                                        <Form.Control type="date" placeholder="Set End Date" disabled value={ContractEndDate} />
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
+                                        <div className="select-zone-number">
+                                          <a href="#">
+                                            <div className="zone-number-box active">
+                                              <p>{NumberOfZones}</p>
+                                            </div>
+                                          </a>
+                                        </div>
+                                        <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-5" controlId="">
+                                        <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
+                                        <div className="select-zone-number">
+                                          <a href="#">
+                                            <div className="zone-number-box active">
+                                              <p>{NumberOfCities}</p>
+                                            </div>
+                                          </a>
+                                        </div>
+
+                                      </Form.Group>
+                                    </Col >
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-5" controlId="">
+                                        <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
+                                        <div className="select-zone-number">
+                                          <a href="#">
+                                            <div className="zone-number-box active">
+                                              <p>{NumberOfVehicles}</p>
+                                            </div>
+                                          </a>
+                                        </div>
+
+                                      </Form.Group>
+                                    </Col >
+                                    <Col lg={8}>
+                                      <Form.Group className="mb-5 services-box" controlId="">
+                                        <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
+                                        {ServiceLevelAgreements?.results?.map((data) => {
+                                          if (data.id === ServiceLever) {
+                                            return (<div className="services-agreement-box">
+                                              <div className="services-agreement-box-left">
+                                                <div className="services-image">
+                                                  <img src={serviceIcon} alt="" />
+                                                </div>
+                                                <div className="services-text">
+                                                  <h3 className="active" >{data.name}</h3>
+                                                  <p>Use images to enhance your post flow</p>
+                                                </div>
+                                              </div>
+                                              <div className="services-agreement-box-right">
+                                                <Form.Check
+                                                  name="group1"
+                                                  type="radio"
+                                                  id="service"
+                                                  checked={ServiceLever === data.id}
+                                                />
+                                              </div>
+                                            </div>)
+                                          }
+                                        })}
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={8}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
+                                        {AllServices?.results?.map((data) => {
+                                          if (Services.indexOf(data.id) !== -1) {
+                                            return (<div className="services-agreement-box">
+                                              <div className="services-agreement-box-left">
+                                                <div className="services-image">
+                                                  <img src={serviceIcon} alt="" />
+                                                </div>
+                                                <div className="services-text">
+                                                  <h3 className="active">{data.name}</h3>
+                                                  <p>Use images to enhance your post flow</p>
+                                                </div>
+                                              </div>
+                                              <div className="services-agreement-box-right">
+                                                <Form.Check
+                                                  name="group3"
+                                                  type="checkbox"
+                                                  id="service"
+                                                  checked={Services.indexOf(data.id) !== -1}
+                                                  disabled
+                                                />
+                                              </div>
+                                            </div>)
+                                          }
+                                        })}
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={10}>
+                                      <Form className="review-contact-form">
+                                        <Row>
+                                          <Col lg={12}>
+                                            <Form.Label column sm="4">
+                                              Contact Member E mail
+                                            </Form.Label>
+                                          </Col>
+                                        </Row>
+                                        {ContactMembers.map((data, index) => {
+                                          return (
+                                            <Row style={{ marginBottom: "8px" }}>
+                                              <Col lg={5}>
+                                                <Form.Group
+                                                  className=" align-items-center"
+                                                  controlId="">
+                                                  <Form.Control
+                                                    type="email"
+                                                    placeholder="email"
+                                                    value={data.email}
+                                                    readOnly={data.invited}
+                                                    onChange={(e) => {
+                                                      var newVal = ContactMembers;
+                                                      newVal[index].email = e.target.value;
+                                                      setContactMembers([...newVal]);
+                                                    }}
+                                                  />
+                                                  {/* <span className="error-msg">
+                                                This field is require
+                                              </span> */}
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={5}>
+                                                {index > 0 ?
+                                                  <Form.Select className="members-role-select" aria-label="Default select example" value={data.role} disabled={data.invited} onChange={(e) => {
+                                                    var newVal = ContactMembers;
+                                                    newVal[index].role = e.target.value;
+                                                    setContactMembers([...newVal]);
+                                                  }}>
+                                                    <option value="">Select Role</option>
+                                                    {allRoles?.results?.map((val) => (
+                                                      <option value={val.id}>{val.name}</option>
+                                                    ))}
+                                                  </Form.Select> : <Form.Control
+                                                    type="role"
+                                                    placeholder="role"
+                                                    value="Admin"
+                                                    readOnly={true}
+                                                  />}
+                                              </Col>
+                                              <Col lg={2}>
+                                                <div className="invite-btn">
+                                                  <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
+                                                </div>
+                                              </Col>
+                                              {(ContactMembers.length - 1) === index ?
+                                                <Col lg={12}>
+                                                  <Form.Text className="text-muted my-2 d-block">
+                                                    <Nav.Link onClick={() => setcontractTab("contractMembers")} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>
+                                                  </Form.Text>
+                                                </Col> : ''}
+                                            </Row>
+                                          );
+                                        })}
+
+                                      </Form>
+                                    </Col>
+                                    <Col lg={7}>
+                                      <div className="account-info">
+                                        <h3>General Settings</h3>
+                                      </div>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form>
+                                        <Row className="general-border">
+                                          <Col lg={6}>
+                                            <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                                              <Form.Label column sm={4}>
+                                                Country <span className="require-star">*</span>
+                                              </Form.Label>
+                                              <Col sm={8}>
+                                                <Form.Select aria-label="Default select example" value={Country} onChange={(e) => setCountry(e.target.value)} disabled>
+                                                  <option value="">Country</option>
+                                                  <option>American Samoa(AS)</option>
+                                                  <option>Australia (AU)</option>
+                                                  <option>Greece (GR)</option>
+                                                  <option>India (IN)</option>
+                                                </Form.Select>
+                                              </Col>
+                                            </Form.Group>
+                                          </Col>
+                                          <Col lg={6}>
+                                            <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                              <Form.Label column sm={4}>
+                                                Timezone <span className="require-star">*</span>
+                                              </Form.Label>
+                                              <Col sm={8}>
+                                                <Form.Select aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)} disabled>
+                                                  <option value="">(GMT+2:00) Athens</option>
+                                                  <option>(GMT+2:00) Athens</option>
+                                                  <option>(UTC-04:00) Atlantic</option>
+                                                  <option>(UTC−08:00) Pacific</option>
+                                                </Form.Select>
+                                              </Col>
+                                            </Form.Group>
+                                          </Col>
+                                          <Col lg={6}>
+                                            <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                              <Form.Label column sm={4}>
+                                                Hour Format <span className="require-star">*</span>
+                                              </Form.Label>
+                                              <Col sm={8}>
+                                                <Form.Select aria-label="Default select example" value={HourFormat} onChange={(e) => setHourFormat(e.target.value)} disabled>
+                                                  <option value="">24- hour clock</option>
+                                                  <option>24-hour clock</option>
+                                                  <option>12-hour clock</option>
+                                                </Form.Select>
+                                              </Col>
+                                            </Form.Group>
+                                          </Col>
+                                          <Col lg={6}>
+                                            <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                              <Form.Label column sm={4}>
+                                                Distance <span className="require-star">*</span>
+                                              </Form.Label>
+                                              <Col sm={8}>
+                                                <Form.Select aria-label="Default select example" value={Distance} onChange={(e) => setDistance(e.target.value)} disabled>
+                                                  <option value="">Meters (m)</option>
+                                                  <option>Meters (m)</option>
+                                                  <option>Millimeters (mm)</option>
+                                                  <option>Kilometers (km)</option>
+                                                  <option>Centimeters (cm)</option>
+                                                </Form.Select>
+                                              </Col>
+                                            </Form.Group>
+                                          </Col>
+                                          <Col lg={6}>
+                                            <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                              <Form.Label column sm={4}>
+                                                Weight <span className="require-star">*</span>
+                                              </Form.Label>
+                                              <Col sm={8}>
+                                                <Form.Select aria-label="Default select example" value={Weight} onChange={(e) => setWeight(e.target.value)} disabled>
+                                                  <option value="">Kilograms (Kg)</option>
+                                                  <option>Kilograms (Kg)</option>
+                                                  <option>Milligram(mg)</option>
+                                                  <option>Centigram(cg)</option>
+                                                  <option>Gram(g)</option>
+                                                  <option>Dekagram (dag)</option>
+                                                  <option>Hectogram (hg)</option>
+                                                </Form.Select>
+                                              </Col>
+                                            </Form.Group>
+                                          </Col>
+                                          <Col lg={6}>
+                                            <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                              <Form.Label column sm={4}>
+                                                Volume <span className="require-star">*</span>
+                                              </Form.Label>
+                                              <Col sm={8}>
+                                                <Form.Select aria-label="Default select example" value={Volume} onChange={(e) => setVolume(e.target.value)} disabled>
+                                                  <option value="">Liter (L)</option>
+                                                  <option>Liter (L)</option>
+                                                  <option>Gallon (gal)</option>
+                                                  <option>Quart (qt)</option>
+                                                  <option>Pint (pt)</option>
+                                                </Form.Select>
+                                              </Col>
+                                            </Form.Group>
+                                          </Col>
+                                          <Col lg={6}>
+                                            <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                              <Form.Label column sm={4}>
+                                                Currency<span className="require-star">*</span>
+                                              </Form.Label>
+                                              <Col sm={8}>
+                                                <Form.Select aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)} disabled>
+                                                  <option value="">Dollars ($)</option>
+                                                  <option>Dollars ($)</option>
+                                                </Form.Select>
+                                              </Col>
+                                            </Form.Group>
+                                          </Col>
+                                        </Row>
+                                      </Form>
+                                    </Col>
+                                    <Col lg={10}>
+                                      <Col lg={7}>
+                                        <div className="account-info">
+                                          <h3>Geofence Radius</h3>
+                                        </div>
+                                      </Col>
+                                      <Form className="contract-map-coverage-form">
+                                        <Col lg={12}>
                                           <Form.Group
                                             className="mb-4 align-items-center"
                                             controlId="">
-                                            <Form.Label column sm="4" className="w-100">
-                                              Geofence Radius
+                                            <Form.Label column sm="4">
+                                              Enter Adress
                                               <span className="require-star">*</span>
                                             </Form.Label>
-                                            <Form.Select aria-label="Default select example" value={geofenceRadius} disabled>
-                                              <option value={500}>500 meters</option>
-                                              <option value={1000}>1000 meters</option>
-                                              <option value={1500}>1500 meters</option>
-                                            </Form.Select>
+                                            <Form.Control
+                                              type="name"
+                                              placeholder="Address 01, Area, City" disabled value={Address} />
+                                            {/* <span className="error-msg">
+                                            This field is require
+                                          </span> */}
                                           </Form.Group>
                                         </Col>
-                                        <Col lg={7}>
-                                          <p className="form-sub-text">The geofence radius is used to determine the location entries that are associated to this place.</p>
+                                        <Col lg={12}>
+                                          <Form.Group
+                                            className="align-items-center"
+                                            controlId="">
+                                            <Form.Label column sm="3">
+                                              Location on Map
+                                              <span className="require-star">*</span>
+                                            </Form.Label>
+                                          </Form.Group>
                                         </Col>
-                                      </Row>
-                                    </Form>
-                                  </Col>
-                                  <Col lg={12} data-html2canvas-ignore="true">
-                                    <div className="tab-bottom-btn justify-content-end">
-                                      <Button className="btn-null btn " variant="" onClick={() => setcontractTab("contractMapCoverage")}>
-                                        Back
-                                      </Button>
-                                      <Button className="btn-null btn pdf-btn mx-3" variant="" style={{ color: "white" }} onClick={() => printDocument()}>
-                                        Download as PDF
-                                      </Button>
-                                      <Button className="btn-fill btn save-btn" variant="" onClick={() => handleSaveContract('save')}>
-                                        Save {">"}
-                                      </Button>
-                                    </div>
-                                  </Col>
-                                </Row>
-                              </Form>
-                            </Col>
-                          </Row>
-                        </div>
-                      }
-                    </Tab>
 
-                  </Tabs>
-                </div >
-              </Col >
+                                        <Form.Group
+                                          as={Row}
+                                          className="mb-2"
+                                          controlId=""
+                                        >
+                                          <Col sm="12">
+                                            <div className="map-box">
+                                              {/* Here  Map Component */}
+                                              <div className="map-view">
+                                                <div className="map-control">
+                                                  <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} />
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </Col>
+                                        </Form.Group>
+                                        <Row>
+                                          <Col lg={5}>
+                                            <Form.Group
+                                              className="mb-4 align-items-center"
+                                              controlId="">
+                                              <Form.Label column sm="4" className="w-100">
+                                                Geofence Radius
+                                                <span className="require-star">*</span>
+                                              </Form.Label>
+                                              <Form.Select aria-label="Default select example" value={geofenceRadius} disabled>
+                                                <option value={500}>500 meters</option>
+                                                <option value={1000}>1000 meters</option>
+                                                <option value={1500}>1500 meters</option>
+                                              </Form.Select>
+                                            </Form.Group>
+                                          </Col>
+                                          <Col lg={7}>
+                                            <p className="form-sub-text">The geofence radius is used to determine the location entries that are associated to this place.</p>
+                                          </Col>
+                                        </Row>
+                                      </Form>
+                                    </Col>
+                                    <Col lg={12} data-html2canvas-ignore="true">
+                                      <div className="tab-bottom-btn justify-content-end">
+                                        <Button className="btn-null btn " variant="" onClick={() => setcontractTab("contractMapCoverage")}>
+                                          Back
+                                        </Button>
+                                        <Button className="btn-null btn pdf-btn mx-3" variant="" style={{ color: "white" }} onClick={() => printDocument()}>
+                                          Download as PDF
+                                        </Button>
+                                        <Button className="btn-fill btn save-btn" variant="" onClick={() => handleSaveContract('save')}>
+                                          Save {">"}
+                                        </Button>
+                                      </div>
+                                    </Col>
+                                  </Row>
+                                </Form>
+                              </Col>
+                            </Row>
+                          </div>
+                        }
+                      </Tab>
+
+                    </Tabs>
+                  </div >
+                </Col >
+              }
             </Row >
           </Container >
         </div >
