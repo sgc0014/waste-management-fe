@@ -48,7 +48,8 @@ import {
   GetContractGeneralSetting,
   GetContractMapCoverage,
   UpdateContract,
-  UpdateContractGeneralSetting
+  UpdateContractGeneralSetting,
+  ShowCurrentContract
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
@@ -58,7 +59,7 @@ function Contracts(props) {
   const dispatch = useDispatch();
   const navigate = useNavigate()
   const { allRoles } = useSelector((state) => state.userReducer);
-  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, contractActionType, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices, successContractMapCoverage, allInvitedCustomerUser, allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract, successUpdateContract } = useSelector((state) => state.contractReducer);
+  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, contractActionType, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices, successContractMapCoverage, allInvitedCustomerUser, allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract, successUpdateContract, currentAction } = useSelector((state) => state.contractReducer);
   const [path, setPath] = useState("");
   const [ContractName, setContractName] = useState("");
   const [ContractType, setContractType] = useState("");
@@ -96,9 +97,10 @@ function Contracts(props) {
     setPath(location?.pathname);
     setgeofenceRadius(500);
   }, []);
+  console.log("currentAction ", currentAction)
 
   useEffect(() => {
-    if (!showAddNewContract) {
+    if (currentAction === "SHOW_ADD_NEW_CONTRACT") {
       setContractName("");
       setContractEndDate("");
       setContractStartDate("");
@@ -126,7 +128,7 @@ function Contracts(props) {
       setNumberOfCities("");
       setNumberOfZones("");
     }
-  }, [showAddNewContract]);
+  }, [currentAction]);
 
   useEffect(() => {
     dispatch(getAllRoles());

@@ -15,7 +15,8 @@ import {
   GET_GENERAL_SETTINGS_BY_CONTRACT,
   GET_MAP_COVERAGE_BY_CONTRACT,
   GET_SUCCESS_UPDATE_CONTRACT,
-  GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING
+  GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING,
+  SHOW_CURRENT_CONTRACT
 } from "./types.js";
 
 // Get zone types
@@ -163,6 +164,8 @@ export const GetContractMapCoverage = (id) => (dispatch) =>
 export const getMapCoverageResponse = (ContractMapCoverageResponse) => {
   return { type: GET_MAP_COVERAGE_BY_CONTRACT, payload: ContractMapCoverageResponse };
 };
+export const ShowCurrentContract = (show) => (dispatch) =>
+  dispatch({ type: SHOW_CURRENT_CONTRACT, payload: show });
 
 //Initial Values
 export const setInitialVal = () => (dispatch) => {
