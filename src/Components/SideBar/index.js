@@ -99,7 +99,8 @@ import {
   getAllContracts,
   AddNewContract,
   GetContract,
-  setContractActionType
+  setContractActionType,
+  ShowCurrentContract
 } from "../../Redux/Action/contractAction.js";
 // import { truncateSync } from "fs";
 
@@ -262,7 +263,7 @@ const SideBar = (props) => {
                                 </Button>
                               </div>
                               {allContracts?.results?.map((data) => {
-                                return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => { dispatch(setContractActionType('edit')); dispatch(GetContract(data.id)); dispatch(AddNewContract(true)); }}>
+                                return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => { dispatch(setContractActionType('edit')); dispatch(GetContract(data.id)); dispatch(ShowCurrentContract(true)); }}>
                                   <Form.Check
                                     className="table-check-box contract-check-box"
                                     aria-label="option 1"
