@@ -341,10 +341,10 @@ function Contracts(props) {
   }, [successAddedContract]);
 
   useEffect(() => {
-    if (successAddedContract?.status === 201) {
-      if (successAddedContract?.data?.id) {
-        setContractId(successAddedContract?.data?.id);
-        setCustomerId(successAddedContract?.data?.customer?.id);
+    if (successUpdateContract?.status === 200) {
+      if (successUpdateContract?.data?.id) {
+        setContractId(successUpdateContract?.data?.id);
+        setCustomerId(successUpdateContract?.data?.customer?.id);
       }
 
       /* second step */
@@ -353,8 +353,8 @@ function Contracts(props) {
         if (row.invited && row.added === false) {
           var InviteData = {
             email: row.email,
-            contract: successAddedContract?.data?.id,
-            customer: successAddedContract?.data?.customer?.id
+            contract: successUpdateContract?.data?.id,
+            customer: successUpdateContract?.data?.customer?.id
           };
           if (inx > 0) {
             InviteData.role = row.role
@@ -372,20 +372,15 @@ function Contracts(props) {
         "weight": Weight,
         "volume": Volume,
         "currency": Currency,
-        "contract": successAddedContract?.data?.id
+        "contract": successUpdateContract?.data?.id
       };
-      if (contractActionType === 'edit') {
-        dispatch(UpdateContractGeneralSetting(GeneralSettingId, contractData));
-      }
-      else {
-        dispatch(AddContractGeneralSetting(contractData));
-      }
+      dispatch(UpdateContractGeneralSetting(GeneralSettingId, contractData));
 
       /* fourth step */
       const mapData = {
         "address": Address,
         "geofence_radius": geofenceRadius,
-        "contract": ContractId
+        "contract": successUpdateContract?.data?.id
       };
       dispatch(AddContractMapCoverage(mapData));
       dispatch(setInitialVal());
