@@ -145,7 +145,7 @@ span.require-star {
 
 .tab-view input:focus {
     box-shadow: none;
-    background-color: #f1f8fb;
+    /* background-color: #f1f8fb; */
 }
 
 .tab-content label {
@@ -209,6 +209,7 @@ span.error-msg {
 .single .form-check-input {
     border: 1px solid #7239EA;
 }
+
 
 .multiple .form-check-input[type='checkbox'] {
     border: 1px solid #7239EA;
@@ -350,7 +351,7 @@ span.error-msg {
 }
 
 p.form-sub-text {
-    font-family: 'Inter';
+    font-family: 'Poppins';
     font-style: normal;
     font-weight: 400;
     font-size: 12px;
@@ -403,8 +404,13 @@ p.form-sub-text {
     margin-top: 10px;
 }
 
-.services-box input:focus {
+/* .services-box input:focus {
     background-color: #7239EA;
+} */
+
+.tab-view input:focus {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='2' fill='%23fff'/%3E%3C/svg%3E") !important;
+    background: #7239EA;
 }
 
 .services-agreement-box .services-agreement-box-right input::placeholder {
