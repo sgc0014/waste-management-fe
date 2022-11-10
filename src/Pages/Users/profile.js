@@ -268,7 +268,7 @@ const Profile = (props) => {
                   <div className="profile_img_details">
                     <div className="city-image profile_img ">
                       {/* <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p> */}
-                      <img src={userProfileImage ? process.env.REACT_APP_SERVER_URL + userProfileImage : avatar} />
+                      <img src={userProfileImage ? 'https://api.genio.co.il' + userProfileImage : avatar} />
                       {/* <img src ={avatar}/> */}
                       <div className="profile_edit_img">
                         <label for="edit">
