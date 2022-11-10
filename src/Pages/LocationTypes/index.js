@@ -28,7 +28,6 @@ import { IoConstructOutline } from "react-icons/io5";
 import { getAllCustomers } from "../../Redux/Action/userAction";
 import { useLocation } from "react-router-dom";
 
-
 var Token = "";
 let PageSize = 10;
 
@@ -43,9 +42,9 @@ function LocationTypes(props) {
   } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   let SERVER_URL = "http://132.145.149.69:8000";
-  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
-  const baseLocationTypeurl = "http://150.136.100.81:8000/api/" + `location/addLocationType/`;
-  const allLocationTypesUrl = "http://150.136.100.81:8000/api/" + `location/allLocationTypes/`;
+  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
+  const baseLocationTypeurl = "https://api.genio.co.il/api/" + `location/addLocationType/`;
+  const allLocationTypesUrl = "https://api.genio.co.il/api/" + `location/allLocationTypes/`;
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
     useState(false);
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
@@ -216,7 +215,7 @@ function LocationTypes(props) {
     setLocationTypeEditId(editId);
     axios
       .get(
-        "http://150.136.100.81:8000/api/" + `location/accessSingleLocationType/${editId}/`,
+        "https://api.genio.co.il/api/" + `location/accessSingleLocationType/${editId}/`,
         {
           headers: {
             Accept: "application/json",
@@ -274,7 +273,7 @@ function LocationTypes(props) {
 
     axios
       .put(
-        "http://150.136.100.81:8000/api/" + `location/accessSingleLocationType/${locationTypeEditId}/`,
+        "https://api.genio.co.il/api/" + `location/accessSingleLocationType/${locationTypeEditId}/`,
         {
           name: nameLocationTypeEdit,
           description: descriptionLocationTypeEdit,
