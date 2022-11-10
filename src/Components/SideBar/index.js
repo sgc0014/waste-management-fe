@@ -431,8 +431,8 @@ const SideBar = (props) => {
                                               <Nav.Link
                                                 onClick={
                                                   () =>
-                                                    (window.location.href = "zones")
-                                                  // navigate("/zones")
+                                                    // (window.location.href = "zones")
+                                                    navigate("/zones")
                                                 }
                                                 className={
                                                   path === "/zones" ? "active" : ""
@@ -630,7 +630,7 @@ const SideBar = (props) => {
                                                 "menu",
                                                 "object"
                                               ) ? (
-                                                <Nav.Link>Objects</Nav.Link>
+                                                <Nav.Link onClick={() => navigate("/objects")}>Objects</Nav.Link>
                                               ) : (
                                                 ""
                                               )}

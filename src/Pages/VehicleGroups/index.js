@@ -18,10 +18,12 @@ import { getAllCustomers, getAllCustomerTypes } from "../../Redux/Action/userAct
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import { getLocationTypesList, getLocationDetail } from "../../Redux/Action/locationAction.js";
 import { getZoneList } from "../../Redux/Action/zoneAction.js";
+import { useLocation } from "react-router-dom";
 let PageSize = 10;
 
 function VehicleGroups(props) {
   const dispatch = useDispatch();
+  const browserLocation = useLocation();
   const customerRef = React.useRef(null);
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -84,7 +86,7 @@ function VehicleGroups(props) {
   const viewVehicleHandleShow = () => setViewShow(true);
   const handleMultipleDeleteModalClose = () => setShowMultipleDeleteModal(false);
   const schedule = (id) => { setShowText(!showText); setScheduleDataId(id) };
-  useEffect(() => { dispatch(getAllVehicleGroups()) }, []);
+  useEffect(() => { dispatch(getAllVehicleGroups()) }, [browserLocation]);
 
   useEffect(() => {
     let temp = [];

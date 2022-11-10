@@ -54,9 +54,11 @@ import {
   useConfirmAddress,
   config,
 } from "@mapbox/search-js-react";
+import { useLocation } from "react-router-dom";
 
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
+  const browserLocation = useLocation();
   const {
     allZoneType,
     allZone,
@@ -276,7 +278,7 @@ const AddZone = (props) => {
     dispatch(getAllCustomers());
     dispatch(getAllVehicles());
     dispatch(getAllVehicleGroups());
-  }, []);
+  }, [browserLocation]);
 
   const handledeleteZone = (deleteId) => {
     setDeleteId(deleteId);

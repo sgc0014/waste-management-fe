@@ -37,11 +37,13 @@ import {
   deleteMultipleDriver,
 } from "../../Redux/Action/driverAction";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import { useLocation } from "react-router-dom";
 
 let PageSize = 10;
 
 function Drivers(props) {
   const dispatch = useDispatch();
+  const browserLocation = useLocation();
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { show, handleClose, handleShow } = props;
   const [viewAction, setviewAction] = useState(false);
@@ -98,7 +100,7 @@ function Drivers(props) {
     dispatch(getDrivers());
     dispatch(getAllVehicles());
     dispatch(getAllCustomers());
-  }, []);
+  }, [browserLocation]);
   // start update driver
   const editDriver = (id, DriverData) => {
     let requiredCheck = false;

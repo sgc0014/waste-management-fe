@@ -44,11 +44,13 @@ import {
 } from "../../Redux/Action/zoneAction.js";
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import "../../Css/Vehicles.css";
+import { useLocation } from "react-router-dom";
 
 let PageSize = 10;
 
 function Vehicles(props) {
   const dispatch = useDispatch();
+  const browserLocation = useLocation();
   const { allObject } = useSelector((state) => state.objectReducer);
   const { show, handleClose, handleShow } = props;
   const { allLocation, allLocationGroup, allLocationType } = useSelector(
@@ -161,7 +163,7 @@ function Vehicles(props) {
 
   useEffect(() => {
     dispatch(getAllVehicles());
-  }, []);
+  }, [browserLocation]);
 
   useEffect(() => {
     var tempCustomers = [];

@@ -24,10 +24,12 @@ import "../../Css/Objects.css";
 import { useState } from "react";
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import { useDispatch, useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
 
 let PageSize = 10;
 function Objects(props) {
   const dispatch = useDispatch();
+  const browserLocation = useLocation();
   const { allObject } = useSelector((state) => state.objectReducer);
   const { show, handleClose, handleShow } = props;
 
@@ -45,7 +47,7 @@ function Objects(props) {
 
   useEffect(() => {
     dispatch(getAllObjects());
-  }, []);
+  }, [browserLocation]);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
