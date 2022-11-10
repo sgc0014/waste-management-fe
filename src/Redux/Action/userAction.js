@@ -26,7 +26,12 @@ import {
   GET_SINGLE_USER,
   GET_SUCCESS_UPDATE_SINGLE_USER,
   GET_SUCCESS_DELETE_SINGLE_USER,
-  GET_SUCCESS_DELETE_SELECTED_USER
+  GET_SUCCESS_DELETE_SELECTED_USER,
+  GET_PROFILE_DETAILS,
+  POST_UPDATE_PROFILE_DETAILS,
+  POST_CHANGE_PASSWORD,
+  GET_MY_CONTRACT_DETAILS,
+  GET_EVENT_LOGS
 } from "./types.js";
 
 // Get all customers
@@ -253,7 +258,7 @@ export const getPowerAPITokenResponse = (PowerBIData) => {
   };
 };
 
-// login action
+// login action 
 export const login = (data) => (dispatch) => {
   axios1
     .post(`https://api.genio.co.il/api/user/login/`, data)
@@ -263,7 +268,7 @@ export const login = (data) => (dispatch) => {
 
 export const getLoginResponse = (res) => {
   console.log("res login", res)
-  if (res.status == 200) {
+  if (res.status === 200) {
     localStorage.setItem("first_name", res.data.first_name)
     localStorage.setItem("last_name", res.data.last_name)
     localStorage.setItem("email", res.data.email)
@@ -353,6 +358,60 @@ export const getInvitedCustomerResponse = (allCustomerUser) => {
   return { type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: allCustomerUser };
 };
 
+
+
+// Get profile detials
+export const getProfileDetails = (id) => (dispatch) =>
+  axios
+    .get(`user/getProfile/${id}/`)
+    .then((response) => dispatch(getProfileDetailsResponse(response.data)));
+
+export const getProfileDetailsResponse = (profile) => {
+  return { type: GET_PROFILE_DETAILS, payload: profile };
+};
+
+
+// Post update profile detials
+export const postUpdateProfileDetails = (data) => (dispatch) =>
+  axios
+    .post(`user/updateProfile/`, data)
+    .then((response) => dispatch(postUpdateProfileDetailsResponse(response)));
+
+export const postUpdateProfileDetailsResponse = (profile) => {
+  return { type: POST_UPDATE_PROFILE_DETAILS, payload: { profile: profile?.data, status: profile?.status } };
+};
+
+// Post change password
+export const postChangePasswordeDetails = (data) => (dispatch) =>
+  axios
+    .post(`user/changepassword/`, data)
+    .then((response) => dispatch(postChangePasswordeDetailsResponse(response)))
+    .catch((error) => dispatch(postChangePasswordeDetailsResponse(error.response)));
+
+export const postChangePasswordeDetailsResponse = (response) => {
+  return { type: POST_CHANGE_PASSWORD, payload: { status: response?.status, message: response?.data?.msg } };
+};
+
+
+// Post change password
+export const getMyContractDetails = () => (dispatch) =>
+  axios
+    .get(`contract/MyContract`)
+    .then((response) => dispatch(getMyContractDetailsResponse(response?.data)))
+
+export const getMyContractDetailsResponse = (response) => {
+  return { type: GET_MY_CONTRACT_DETAILS, payload: response };
+};
+
+// Get event logs 
+export const getEventLogs = (id) => (dispatch) =>
+  axios
+    .get(`user/eventlogs/${id}`)
+    .then((response) => dispatch(getEventLogsResponse(response?.data)))
+
+export const getEventLogsResponse = (response) => {
+  return { type: GET_EVENT_LOGS, payload: response };
+};
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_DELETE_CUSTOMER_RESPONSE, payload: {} }),

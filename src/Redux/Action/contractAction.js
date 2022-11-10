@@ -8,7 +8,16 @@ import {
   GET_SUCCESS_GET_CONTRACT,
   GET_SUCCESS_GET_SERVICE_LEVEL,
   GET_SUCCESS_GET_SERVICES,
-  GET_SUCCESS_CONTRACT_MAP_COVERAGE
+  GET_SUCCESS_CONTRACT_MAP_COVERAGE,
+  CONTRACT_ACTION_TYPE,
+  GET_INVITED_CUSTOMER_ADMIN_BY_CONTRACT,
+  GET_INVITED_CUSTOMER_USER_BY_CONTRACT,
+  GET_GENERAL_SETTINGS_BY_CONTRACT,
+  GET_MAP_COVERAGE_BY_CONTRACT,
+  GET_SUCCESS_UPDATE_CONTRACT,
+  GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING,
+  SHOW_CURRENT_CONTRACT,
+  GET_SUCCESS_UPDATE_MAP_COVERAGE
 } from "./types.js";
 
 // Get zone types
@@ -31,7 +40,7 @@ export const getContractAddedResponse = (ContractAddedResponse) => {
   return { type: GET_SUCCESS_ADD_CONTRACT, payload: { status: ContractAddedResponse.status, data: ContractAddedResponse.data } };
 };
 
-// Get contract
+// Get single contract
 export const GetContract = (id) => (dispatch) =>
   axios
     .get(`/contract/accessSingleContract/${id}`)
@@ -51,6 +60,16 @@ export const getServiceLeveResponse = (ContractAddedResponse) => {
   return { type: GET_SUCCESS_GET_SERVICE_LEVEL, payload: ContractAddedResponse.data };
 };
 
+// Update contract
+export const UpdateContract = (id, data) => (dispatch) =>
+  axios
+    .put(`/contract/accessSingleContract/${id}`, data)
+    .then((response) => dispatch(getUpdateContractResponse(response)));
+
+export const getUpdateContractResponse = (ContractUpdatedResponse) => {
+  return { type: GET_SUCCESS_UPDATE_CONTRACT, payload: ContractUpdatedResponse.status };
+};
+
 // Get contract
 export const GetServices = () => (dispatch) =>
   axios
@@ -64,7 +83,7 @@ export const getServicesResponse = (ContractAddedResponse) => {
 // Invite user member
 export const InviteContractMember = (data, index) => (dispatch) =>
   axios
-    .post(index == 0 ? "/contract/inviteContractCustomerAdmin/" : "/contract/inviteContractUsers/", data)
+    .post(index === 0 ? "/contract/inviteContractCustomerAdmin/" : "/contract/inviteContractUsers/", data)
     .then((response) => dispatch(getContractInvitedResponse(response.status)));
 
 export const getContractInvitedResponse = (ContractInvitedResponse) => {
@@ -94,12 +113,81 @@ export const getAddedContractCoverageResponse = (ContractInvitedResponse) => {
 export const AddNewContract = (show) => (dispatch) =>
   dispatch({ type: SHOW_ADD_NEW_CONTRACT, payload: show });
 
+export const setContractActionType = (type) => (dispatch) =>
+  dispatch({ type: CONTRACT_ACTION_TYPE, payload: type });
+
+// Get single contract invite customer admin
+export const GetInvitedCustomerAdmin = (id) => (dispatch) =>
+  axios
+    .get(`/contract/getInvitedCustomerAdminByContract/${id}`)
+    .then((response) => dispatch(getInvitedCustomerAdminResponse(response.data)));
+
+export const getInvitedCustomerAdminResponse = (ContractInvitedCustomerAdminResponse) => {
+  return { type: GET_INVITED_CUSTOMER_ADMIN_BY_CONTRACT, payload: ContractInvitedCustomerAdminResponse };
+};
+
+// Get single contract invite customer user
+export const GetInvitedCustomerUser = (id) => (dispatch) =>
+  axios
+    .get(`/contract/getInvitedCustomerUserByContract/${id}`)
+    .then((response) => dispatch(getInvitedCustomerUserResponse(response.data)));
+
+export const getInvitedCustomerUserResponse = (ContractInvitedCustomerUserResponse) => {
+  return { type: GET_INVITED_CUSTOMER_USER_BY_CONTRACT, payload: ContractInvitedCustomerUserResponse };
+};
+
+// Get single contract general settings
+export const GetContractGeneralSetting = (id) => (dispatch) =>
+  axios
+    .get(`/contract/getGeneralSettingsByContract/${id}`)
+    .then((response) => dispatch(getGeneralSettingsResponse(response.data)));
+
+export const getGeneralSettingsResponse = (ContractGeneralSettingResponse) => {
+  return { type: GET_GENERAL_SETTINGS_BY_CONTRACT, payload: ContractGeneralSettingResponse };
+};
+
+// update single contract general settings
+export const UpdateContractGeneralSetting = (id, data) => (dispatch) =>
+  axios
+    .put(`/contract/accessSingleGeneralSetting/${id}`, data)
+    .then((response) => dispatch(getUpdatedGeneralSettingsResponse(response.status)));
+
+export const getUpdatedGeneralSettingsResponse = (ContractGeneralSettingResponse) => {
+  return { type: GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING, payload: ContractGeneralSettingResponse };
+};
+
+// get contract address coverage
+export const GetContractMapCoverage = (id) => (dispatch) =>
+  axios
+    .get(`/contract/getMapCoverageByContract/${id}`)
+    .then((response) => dispatch(getMapCoverageResponse(response.data)));
+
+export const getMapCoverageResponse = (ContractMapCoverageResponse) => {
+  return { type: GET_MAP_COVERAGE_BY_CONTRACT, payload: ContractMapCoverageResponse };
+};
+
+// update single contract map coverage
+export const UpdateContractMapCoverage = (id, data) => (dispatch) =>
+  axios
+    .put(`/contract/accessSingleMapCoverage/${id}`, data)
+    .then((response) => dispatch(getUpdatedMapCoverageResponse(response.status)));
+
+export const getUpdatedMapCoverageResponse = (ContractMapCoverageResponse) => {
+  return { type: GET_SUCCESS_UPDATE_MAP_COVERAGE, payload: ContractMapCoverageResponse };
+};
+
+export const ShowCurrentContract = (show) => (dispatch) =>
+  dispatch({ type: SHOW_CURRENT_CONTRACT, payload: show });
+
 //Initial Values
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_SUCCESS_ADD_CONTRACT, payload: {} }),
     dispatch({ type: GET_SUCCESS_INVITED_CONTRACT, payload: {} }),
     dispatch({ type: GET_SUCCESS_CONTRACT_GENERAL_SETTING, payload: {} }),
-    dispatch({ type: GET_SUCCESS_CONTRACT_MAP_COVERAGE, payload: {}})
+    dispatch({ type: GET_SUCCESS_CONTRACT_MAP_COVERAGE, payload: {} }),
+    dispatch({ type: GET_SUCCESS_UPDATE_CONTRACT, payload: {} }),
+    dispatch({ type: GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING, payload: {} }),
+    dispatch({ type: GET_SUCCESS_UPDATE_MAP_COVERAGE, payload: {} })
   ]);
 };

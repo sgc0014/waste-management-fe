@@ -59,7 +59,7 @@ const PolygonGoogleMap = (props) => {
     for (var i = 0; i < colors.length; ++i) {
       var currColor = colors[i];
       colorButtons[currColor].style.border =
-        currColor == color ? "2px solid #789" : "2px solid #fff";
+        currColor === color ? "2px solid #789" : "2px solid #fff";
     }
 
     // Retrieves the current options from the drawing manager and replaces the
@@ -83,7 +83,7 @@ const PolygonGoogleMap = (props) => {
 
   const setSelectedShapeColor = (color) => {
     if (selectedShape) {
-      if (selectedShape.type == googleM.maps.drawing.OverlayType.POLYLINE) {
+      if (selectedShape.type === googleM.maps.drawing.OverlayType.POLYLINE) {
         selectedShape.set("strokeColor", color);
       } else {
         selectedShape.set("fillColor", color);
@@ -228,7 +228,7 @@ const PolygonGoogleMap = (props) => {
     // more details for that place.
     searchBox.addListener("places_changed", function () {
       var places = searchBox.getPlaces();
-      if (places.length == 0) {
+      if (places.length === 0) {
         return;
       }
 

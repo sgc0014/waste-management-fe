@@ -25,7 +25,7 @@ import { getLocationTypesList, getLocationDetail, getLocationGroupsList, saveLoc
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
-const locationUrl = "https://api.genio.co.il/api/" + `location/addLocation/`;
+const locationUrl = "http://150.136.100.81:8000/api/" + `location/addLocation/`;
 let id = 10;
 
 let PageSize = 10;
@@ -127,7 +127,7 @@ function Location(props) {
   }, [SearchFilter])
 
   useEffect(() => {
-    if (LocationTypeAndCreatedByFilter.length == 0 && Object.keys(allLocation).length != 0) {
+    if (LocationTypeAndCreatedByFilter.length === 0 && Object.keys(allLocation).length != 0) {
       setLocationTypeAndCreatedByFilter(allLocation)
     }
   }, [allLocation])
@@ -141,9 +141,9 @@ function Location(props) {
 
   const handleDeleteModalCloseLT = () => {
     setshowDeleteModalLT(false);
-    if (currentFormType == "edit") {
+    if (currentFormType === "edit") {
       handleLocationEdit(editId, "Edit");
-    } else if (currentFormType == "add") {
+    } else if (currentFormType === "add") {
       handleShow();
     }
   };
@@ -168,7 +168,7 @@ function Location(props) {
 
   var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
+  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
 
   let config = {
     headers: {
@@ -178,7 +178,7 @@ function Location(props) {
   };
 
   // ======================Start Add Location Type Handle==================================
-  const baseLocationTypeurl = "https://api.genio.co.il/api/" + `location/addLocationType/`;
+  const baseLocationTypeurl = "http://150.136.100.81:8000/api/" + `location/addLocationType/`;
 
   const locationtypeData = {
     name: nameLocationType,
@@ -190,7 +190,7 @@ function Location(props) {
 
   // ===========================Start Location Type Group====================================
   let tempLocation = [];
-  const locationTypeGroupUrl = "https://api.genio.co.il/api/" + `location/addLocationGroup/`;
+  const locationTypeGroupUrl = "http://150.136.100.81:8000/api/" + `location/addLocationGroup/`;
 
   // ===========================End Location Type Group====================================
   useEffect(() => {
@@ -332,7 +332,7 @@ function Location(props) {
     setEditId(id);
     setshowEditModal(true);
     axios
-      .get("https://api.genio.co.il/api/" + `location/accessSingleLocation/${id}/`, {
+      .get("http://150.136.100.81:8000/api/" + `location/accessSingleLocation/${id}/`, {
         headers: {
           Accept: "application/json",
           Authorization: `Bearer ${getAccessToken}`,
@@ -354,7 +354,7 @@ function Location(props) {
         response.data.customers &&
           response.data.customers.map((custdata) => {
             allCustomer?.results?.map((data) => {
-              if (data.id == custdata.id) {
+              if (data.id === custdata.id) {
                 temp.push({
                   id: data.id,
                   name: data.customer_name,
@@ -364,7 +364,7 @@ function Location(props) {
           });
         setEditCustomerGroups(temp);
         allLocationType?.results?.map((locationtypedata) => {
-          if (response.data.type.id == locationtypedata.id) {
+          if (response.data.type.id === locationtypedata.id) {
             setlocationTypeEditName(locationtypedata.name);
           }
         });
@@ -409,7 +409,7 @@ function Location(props) {
       EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
     axios
       .put(
-        "https://api.genio.co.il/api/" + `location/accessSingleLocation/${editId}/`,
+        "http://150.136.100.81:8000/api/" + `location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -604,7 +604,7 @@ function Location(props) {
 
   function cancelButtonLT(value, type = "") {
     setcurrentFormType(type);
-    if (type == "edit") {
+    if (type === "edit") {
       setshowEditModal(false);
     }
     setCancelValue(value);
@@ -618,7 +618,7 @@ function Location(props) {
 
   function cancel() {
     if (cancelValue === "createnewtype") {
-      if (currentFormType == "edit") {
+      if (currentFormType === "edit") {
         handleLocationEdit(editId, "Edit");
       } else {
         handleAddLocation();
@@ -870,7 +870,7 @@ function Location(props) {
                                 <option>Select Type</option>
                                 {allLocationType?.results?.map(
                                   (locationtypedata, index) => {
-                                    return (<option value={locationtypedata.id} selected={locationTypeEdit == locationtypedata.id}>{locationtypedata.name} </option>);
+                                    return (<option value={locationtypedata.id} selected={locationTypeEdit === locationtypedata.id}>{locationtypedata.name} </option>);
                                   }
                                 )}
                               </Form.Select>

@@ -119,12 +119,12 @@ function Cities(props) {
       toast.error("Please enter city name");
       requiredCheck = true;
     }
-    if (PolygonCoordinates.length == 0) {
+    if (PolygonCoordinates.length === 0) {
       toast.error("Please enter valid city name");
       requiredCheck = true;
     }
     console.log("after push in the array ==> ", CityCustomer);
-    if (CheckIsItAccessible("assignCustomer", "zone_group") && tempCustomers.length == 0) {
+    if (CheckIsItAccessible("assignCustomer", "zone_group") && tempCustomers.length === 0) {
       toast.error("Please select customer");
       requiredCheck = true;
     }
@@ -529,8 +529,8 @@ function Cities(props) {
                             selectedValues={CityCustomer}
                             onSelect={(data) => setCityCustomer(data)}
                             onRemove={(data) => setCityCustomer(data)}
-                          // disablePreSelectedValues={ActionType == "view"}
-                          // disable={ActionType == "view"}
+                          // disablePreSelectedValues={ActionType === "view"}
+                          // disable={ActionType === "view"}
                           />
                           <div className="position-relative">
                             <a href="#" className="add-location-icon">
@@ -666,8 +666,8 @@ function Cities(props) {
                                 selectedValues={CityCustomer}
                                 onSelect={(data) => setCityCustomer(data)}
                                 onRemove={(data) => setCityCustomer(data)}
-                              // disablePreSelectedValues={ActionType == "view"}
-                              // disable={ActionType == "view"}
+                              // disablePreSelectedValues={ActionType === "view"}
+                              // disable={ActionType === "view"}
                               />
                               <div className="position-relative">
                                 <a href="#" className="add-location-icon">

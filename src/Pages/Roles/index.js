@@ -12,6 +12,7 @@ import {
   Pagination,
   Modal,
 } from "react-bootstrap";
+import { CheckIsItAccessible } from "../../Helper.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getAllRoles,
@@ -108,15 +109,14 @@ const Roles = (props) => {
   }
 
   useEffect(() => {
-    if(singleRole)
-    {
+    if (singleRole) {
       setRoleName(singleRole.name);
       setRolePermissions(singleRole.role_permissions);
       let tempCustomers = [];
       singleRole?.customer &&
         singleRole?.customer.map((customerdata) => {
           allCustomer?.results?.map((data) => {
-            if (data.id == customerdata.id) {
+            if (data.id === customerdata.id) {
               tempCustomers.push({
                 id: data.id,
                 name: data.customer_name,
@@ -124,12 +124,12 @@ const Roles = (props) => {
             }
           });
         });
-        setAssignCustomer(tempCustomers);
-        let tempContracts = [];
+      setAssignCustomer(tempCustomers);
+      let tempContracts = [];
       singleRole?.contract &&
         singleRole?.contract.map((customerdata) => {
-        allContracts?.results?.map((data) => {
-            if (data.id == customerdata.id) {
+          allContracts?.results?.map((data) => {
+            if (data.id === customerdata.id) {
               tempContracts.push({
                 id: data.id,
                 name: data.contract_name,
@@ -137,20 +137,19 @@ const Roles = (props) => {
             }
           });
         });
-        setContract(tempCustomers);
+      setContract(tempCustomers);
     }
-  },[singleRole]);
+  }, [singleRole]);
 
   const handleRolePermissionUpdate = (module, permission, val) => {
-    if(RolePermissions[module])
-    {
+    if (RolePermissions[module]) {
       RolePermissions[module][permission] = val;
     }
-    else{
+    else {
       RolePermissions[module] = {};
       RolePermissions[module][permission] = val;
     }
-    setRolePermissions({...RolePermissions});
+    setRolePermissions({ ...RolePermissions });
   }
 
   const handleUpdateSingleRole = () => {
@@ -178,14 +177,13 @@ const Roles = (props) => {
   }
 
   useEffect(() => {
-    if(successUpdateRole == 200)
-    {
+    if (successUpdateRole === 200) {
       dispatch(getAllRoles());
       roleHandleClose();
       dispatch(setInitialVal());
       toast.success("Role Updated Successfully.");
     }
-  },[successUpdateRole]);
+  }, [successUpdateRole]);
 
   return (
     <div className="dashboard-view">
@@ -208,9 +206,10 @@ const Roles = (props) => {
                     <div className="role-cards">
                       <div className="role-name-edit">
                         <h3>{data.name}</h3>
-                        <Button className="btn view-header-btn ms-3" onClick={() => handleRoleUpdate(data.id)}>
-                          Edit Role
-                        </Button>
+                        {CheckIsItAccessible("edit", "role") &&
+                          <Button className="btn view-header-btn ms-3" onClick={() => handleRoleUpdate(data.id)}>
+                            Edit Role
+                          </Button>}
                       </div>
                       <p>Total users with this role: {roleCount}</p>
                       <ul>

@@ -102,7 +102,7 @@ function Drivers(props) {
   // start update driver
   const editDriver = (id, DriverData) => {
     let requiredCheck = false;
-    if (DriverData.first_name == "") {
+    if (DriverData.first_name === "") {
       toast.error("Please Enter First Name!");
       requiredCheck = true;
     }
@@ -182,21 +182,21 @@ function Drivers(props) {
   const EditViewGroup = (type, driver_id) => {
     seteditAction(false);
     setviewAction(false);
-    if (type == "edit") {
+    if (type === "edit") {
       setEditDriverModalShow(true);
       setViewDriverModalShow(false);
       setDeleteDriverModalShow(false);
       seteditAction(true);
       setviewAction(false);
     }
-    if (type == "view") {
+    if (type === "view") {
       setEditDriverModalShow(false);
       setViewDriverModalShow(true);
       setDeleteDriverModalShow(false);
       seteditAction(false);
       setviewAction(true);
     }
-    if (type == "delete") {
+    if (type === "delete") {
       setDeleteDriverModalShow(true);
       setEditDriverModalShow(false);
       setViewDriverModalShow(false);
@@ -230,7 +230,7 @@ function Drivers(props) {
       singleDriver?.vehicle &&
         singleDriver?.vehicle.map((vehicledata) => {
           allVehicle?.results?.map((data) => {
-            if (data.id == vehicledata.id) {
+            if (data.id === vehicledata.id) {
               temp.push({
                 id: data?.id,
                 name: data?.vehicle_name,
@@ -244,7 +244,7 @@ function Drivers(props) {
       singleDriver?.customer &&
         singleDriver?.customer.map((vehicledata) => {
           allCustomer?.results?.map((data) => {
-            if (data.id == vehicledata.id) {
+            if (data.id === vehicledata.id) {
               tempcustomers.push({
                 id: data?.id,
                 name: data?.customer_name,
@@ -279,7 +279,7 @@ function Drivers(props) {
 
   const createDriver = (ButtonType) => {
     let requiredCheck = false;
-    if (DriverData.first_name == "") {
+    if (DriverData.first_name === "") {
       toast.error("Please Enter First Name!");
       requiredCheck = true;
     }

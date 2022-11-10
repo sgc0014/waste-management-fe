@@ -249,7 +249,7 @@ function Vehicles(props) {
       dispatch(getAllVehicles());
       dispatch(setInitialVal());
       clearAllCheckbox();
-      if (ButtonType == "save") {
+      if (ButtonType === "save") {
         handleClose();
       } else {
         setVehicleType("");
@@ -338,7 +338,7 @@ function Vehicles(props) {
 
   /* start working hours checkbox */
   const handleWorkingHoursChange = (e, type) => {
-    if (type == "all") {
+    if (type === "all") {
       setCheckedAll(e.target.checked);
       Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
         AddVehicleWorkingHours[key].Checked = e.target.checked;
@@ -381,7 +381,7 @@ function Vehicles(props) {
 
   /* start working hours code */
   const handleWorkingService = (day, type) => {
-    if (type == "split") {
+    if (type === "split") {
       AddVehicleWorkingHours[day].split = true;
       setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
     } else {
@@ -394,7 +394,7 @@ function Vehicles(props) {
   /* start store time state */
   const handleTimeVal = (day, type, key, val) => {
     let workigHoursVal0 = { from: "", to: "" };
-    if (type == "from") {
+    if (type === "from") {
       if (AddVehicleWorkingHours[day].working_hours.length > 0) {
         if (AddVehicleWorkingHours[day].working_hours[key]) {
           AddVehicleWorkingHours[day].working_hours[key].from = val;
@@ -406,7 +406,7 @@ function Vehicles(props) {
         workigHoursVal0.from = val;
         AddVehicleWorkingHours[day].working_hours[key] = workigHoursVal0;
       }
-    } else if (type == "to") {
+    } else if (type === "to") {
       if (AddVehicleWorkingHours[day].working_hours.length > 0) {
         if (AddVehicleWorkingHours[day].working_hours[key]) {
           AddVehicleWorkingHours[day].working_hours[key].to = val;
@@ -466,7 +466,7 @@ function Vehicles(props) {
       singleVehicle?.link_zone &&
         singleVehicle?.link_zone.map((zonedata) => {
           allZone?.results?.map((data) => {
-            if (data.id == zonedata.id) {
+            if (data.id === zonedata.id) {
               tempzone.push({
                 id: data.id,
                 name: data.name,
@@ -479,7 +479,7 @@ function Vehicles(props) {
       singleVehicle?.link_zone_group &&
         singleVehicle?.link_zone_group.map((zonedata) => {
           allZoneGroups?.results?.map((data) => {
-            if (data.id == zonedata.id) {
+            if (data.id === zonedata.id) {
               tempzonegroup.push({
                 id: data.id,
                 name: data.name,
@@ -496,7 +496,7 @@ function Vehicles(props) {
       singleVehicle?.customer &&
         singleVehicle?.customer.map((cusdata) => {
           allCustomer?.results?.map((data) => {
-            if (data.id == cusdata.id) {
+            if (data.id === cusdata.id) {
               tempcustomer.push({
                 id: data.id,
                 name: data.customer_name,
@@ -509,7 +509,7 @@ function Vehicles(props) {
       singleVehicle?.link_city &&
         singleVehicle?.link_city.map((cusdata) => {
           allCity?.results?.map((data) => {
-            if (data.id == cusdata.id) {
+            if (data.id === cusdata.id) {
               tempcity.push({
                 id: data.id,
                 name: data.name,
@@ -525,7 +525,7 @@ function Vehicles(props) {
       var scheduleData = { ...AddVehicleWorkingHours };
       AddVehicleWorkingHours && Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
         singleVehicle.schedule && Object.entries(singleVehicle.schedule).map(([key1, val1]) => {
-          if (key == key1) {
+          if (key === key1) {
             AddVehicleWorkingHours[key].Checked = true;
             AddVehicleWorkingHours[key].split = val1.split;
             AddVehicleWorkingHours[key].working_hours = val1.working_hours;
@@ -667,10 +667,10 @@ function Vehicles(props) {
     var scheduleVal = e.target.value;
     setSelectedSchedule(e.target.value);
     allVehicle?.results?.map((VehicleVal) => {
-      if (VehicleVal.id == scheduleVal) {
+      if (VehicleVal.id === scheduleVal) {
         AddVehicleWorkingHours && Object.entries(AddVehicleWorkingHours).map(([key, val]) => {
           VehicleVal.schedule && Object.entries(VehicleVal.schedule).map(([key1, val1]) => {
-            if (key == key1) {
+            if (key === key1) {
               AddVehicleWorkingHours[key].Checked = true;
               AddVehicleWorkingHours[key].split = val1.split;
               AddVehicleWorkingHours[key].working_hours = val1.working_hours;
@@ -710,9 +710,9 @@ function Vehicles(props) {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
-                    {ActionType == "view"
+                    {ActionType === "view"
                       ? "View"
-                      : ActionType == "add"
+                      : ActionType === "add"
                         ? "Add New"
                         : "Edit"}{" "}
                     Vehicle
@@ -731,7 +731,7 @@ function Vehicles(props) {
                             placeholder=""
                             value={VehicleName}
                             onChange={(e) => setVehicleName(e.target.value)}
-                            readOnly={ActionType == "view"}
+                            readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -743,7 +743,7 @@ function Vehicles(props) {
                           <Form.Select
                             value={VehicleType}
                             onChange={(e) => setVehicleType(e.target.value)}
-                            disabled={ActionType == "view"}
+                            disabled={ActionType === "view"}
                           >
                             <option>Select Type</option>
                             {allVehicleType.length > 0 &&
@@ -770,7 +770,7 @@ function Vehicles(props) {
                             placeholder=""
                             value={LicensePlate}
                             onChange={(e) => setLicensePlate(e.target.value)}
-                            readOnly={ActionType == "view"}
+                            readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -787,7 +787,7 @@ function Vehicles(props) {
                             onChange={(e) =>
                               setVehicleIdentiNumber(e.target.value)
                             }
-                            readOnly={ActionType == "view"}
+                            readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -800,8 +800,8 @@ function Vehicles(props) {
                             selectedValues={VehicleCity}
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
-                            // disablePreSelectedValues={ActionType == "view"}
-                            disable={ActionType == "view"}
+                            // disablePreSelectedValues={ActionType === "view"}
+                            disable={ActionType === "view"}
                           />
                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
@@ -819,8 +819,8 @@ function Vehicles(props) {
                               selectedValues={VehicleCustomer}
                               onSelect={(data) => setVehicleCustomer(data)}
                               onRemove={(data) => setVehicleCustomer(data)}
-                              // disablePreSelectedValues={ActionType == "view"}
-                              disable={ActionType == "view"}
+                              // disablePreSelectedValues={ActionType === "view"}
+                              disable={ActionType === "view"}
                             />
                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           </Form.Group>
@@ -831,7 +831,7 @@ function Vehicles(props) {
                           <Form.Select
                             onChange={(e) => setVehicleStatus(e.target.value)}
                             value={VehicleStatus}
-                            disabled={ActionType == "view"}
+                            disabled={ActionType === "view"}
                           >
                             <option value="">Select status</option>
                             <option value="Online">Online</option>
@@ -846,7 +846,7 @@ function Vehicles(props) {
                           <Form.Select
                             onChange={(e) => setVehicleObject(e.target.value)}
                             value={VehicleObject}
-                            disabled={ActionType == "view"}
+                            disabled={ActionType === "view"}
                           >
                             <option value="">Select Object</option>
                             {allObject?.results?.map((locationData) => {
@@ -872,8 +872,8 @@ function Vehicles(props) {
                                 selectedValues={VehicleLocationType}
                                 onSelect={(data) => setVehicleLocationType(data)}
                                 onRemove={(data) => setVehicleLocationType(data)}
-                                // disablePreSelectedValues={ActionType == "view"}
-                                disable={ActionType == "view"}
+                                // disablePreSelectedValues={ActionType === "view"}
+                                disable={ActionType === "view"}
                               />
                               <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                             </Form.Group>
@@ -887,8 +887,8 @@ function Vehicles(props) {
                                 selectedValues={VehicleLocation}
                                 onSelect={(data) => setVehicleLocation(data)}
                                 onRemove={(data) => setVehicleLocation(data)}
-                                // disablePreSelectedValues={ActionType == "view"}
-                                disable={ActionType == "view"}
+                                // disablePreSelectedValues={ActionType === "view"}
+                                disable={ActionType === "view"}
                               />
                               <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                             </Form.Group>
@@ -902,8 +902,8 @@ function Vehicles(props) {
                                 selectedValues={VehicleZone}
                                 onSelect={(data) => setVehicleZone(data)}
                                 onRemove={(data) => setVehicleZone(data)}
-                                // disablePreSelectedValues={ActionType == "view"}
-                                disable={ActionType == "view"}
+                                // disablePreSelectedValues={ActionType === "view"}
+                                disable={ActionType === "view"}
                               />
                               <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                             </Form.Group>
@@ -925,7 +925,7 @@ function Vehicles(props) {
                           >
                             <Form.Select
                               className="custom-select"
-                              disabled={ActionType == "view"}
+                              disabled={ActionType === "view"}
                               value={SelectedSchedule}
                               onChange={(e) => handleSelectedSchedule(e)}
                             >
@@ -968,7 +968,7 @@ function Vehicles(props) {
                                               handleWorkingHoursChange(e, key)
                                             }
                                             checked={val.Checked}
-                                            disabled={ActionType == "view"}
+                                            disabled={ActionType === "view"}
                                           />
                                         </div>
                                       </Col>
@@ -988,7 +988,7 @@ function Vehicles(props) {
                                                 )
                                               }
                                               value={val?.working_hours?.[0]?.from}
-                                              readOnly={ActionType == "view"}
+                                              readOnly={ActionType === "view"}
                                             />
                                           </Form.Group>
                                           <Form.Group>
@@ -1005,7 +1005,7 @@ function Vehicles(props) {
                                                 )
                                               }
                                               value={val?.working_hours?.[0]?.to}
-                                              readOnly={ActionType == "view"}
+                                              readOnly={ActionType === "view"}
                                             />
                                           </Form.Group>
                                           {val.split ? (
@@ -1025,7 +1025,7 @@ function Vehicles(props) {
                                                   }
                                                   value={val?.working_hours?.[1]?.from}
                                                   readOnly={
-                                                    ActionType == "view"
+                                                    ActionType === "view"
                                                   }
                                                 />
                                               </Form.Group>
@@ -1044,7 +1044,7 @@ function Vehicles(props) {
                                                   }
                                                   value={val?.working_hours?.[1]?.to}
                                                   readOnly={
-                                                    ActionType == "view"
+                                                    ActionType === "view"
                                                   }
                                                 />
                                               </Form.Group>
@@ -1052,7 +1052,7 @@ function Vehicles(props) {
                                           ) : (
                                             ""
                                           )}
-                                          {/* {ActionType == "add" ? ( */}
+                                          {/* {ActionType === "add" ? ( */}
                                           {ActionType != "view" ? (val.split ? (
                                             <Nav.Link
                                               className="working-days-split-link"
@@ -1100,7 +1100,7 @@ function Vehicles(props) {
                                       handleWorkingHoursChange(e, "all")
                                     }
                                     checked={CheckedAll}
-                                    disabled={ActionType == "view"}
+                                    disabled={ActionType === "view"}
                                   />
                                 </div>
                               </Col>
@@ -1152,7 +1152,7 @@ function Vehicles(props) {
                                         onClick={() =>
                                           setEditableScheduleName(true)
                                         }
-                                        disabled={ActionType == 'view'}
+                                        disabled={ActionType === 'view'}
                                       >
                                         Save
                                       </Button>
@@ -1162,7 +1162,7 @@ function Vehicles(props) {
                                         onClick={() =>
                                           setEditableScheduleName(false)
                                         }
-                                        disabled={ActionType == 'view'}
+                                        disabled={ActionType === 'view'}
                                       >
                                         edit
                                       </Button>
@@ -1179,7 +1179,7 @@ function Vehicles(props) {
                                           onChange={(e) =>
                                             setScheduleName(e.target.value)
                                           }
-                                          readOnly={EditableScheduleName || ActionType == 'view'}
+                                          readOnly={EditableScheduleName || ActionType === 'view'}
                                         />
                                       </Form.Group>
                                     </div>
@@ -1206,7 +1206,7 @@ function Vehicles(props) {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    {(ActionType == "edit" || ActionType == "view") && CheckIsItAccessible("delete", "vehicle") ? (
+                    {(ActionType === "edit" || ActionType === "view") && CheckIsItAccessible("delete", "vehicle") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1217,7 +1217,7 @@ function Vehicles(props) {
                     ) : (
                       ""
                     )}
-                    {ActionType == "add" ? (
+                    {ActionType === "add" ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1228,12 +1228,12 @@ function Vehicles(props) {
                     ) : (
                       ""
                     )}
-                    {(ActionType == "add" || ActionType == "edit") ? (
+                    {(ActionType === "add" || ActionType === "edit") ? (
                       <Button
                         className="btn-fill"
                         variant=""
                         onClick={() => {
-                          if (ActionType == "edit") {
+                          if (ActionType === "edit") {
                             handleUpdateVehicle();
                           } else {
                             handleSaveVehicle("save");
@@ -1245,7 +1245,7 @@ function Vehicles(props) {
                     ) : (
                       ""
                     )}
-                    {ActionType == "view" && CheckIsItAccessible("edit", "vehicle") && (
+                    {ActionType === "view" && CheckIsItAccessible("edit", "vehicle") && (
                       <Button
                         className="btn-fill"
                         variant=""
@@ -1424,7 +1424,7 @@ function Vehicles(props) {
                                     >
                                       See Schedule
                                     </Badge>
-                                    {showText && ScheduleDataId == data.id ? (
+                                    {showText && ScheduleDataId === data.id ? (
                                       <div className="schedule-box">
                                         <ul>
                                           {data.schedule &&

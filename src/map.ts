@@ -41,7 +41,7 @@ function initAutocomplete() {
   searchBox.addListener("places_changed", () => {
     const places = searchBox.getPlaces();
 
-    if (places.length == 0) {
+    if (places.length === 0) {
       return;
     }
 
@@ -95,4 +95,4 @@ declare global {
   }
 }
 window.initAutocomplete = initAutocomplete;
-export {};
+export { };

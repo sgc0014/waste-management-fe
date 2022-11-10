@@ -3,28 +3,29 @@ export function CheckIsItAccessible(type, module) {
   var permissions = JSON.parse(permi);
   var role = localStorage.getItem("role");
   var res = false;
-  if (role == "admin") {
+  if (role === "admin") {
     res = true;
   }
-  else if (role == "serviceProvider") {
-    if (type != 'delete' && type != 'edit') {
-      res = true;
+  else if (role === "serviceProvider") {
+    if (type === 'edit' && module === 'role') {
+      res = false;
     }
+    res = true;
   }
   else {
-    if (type == "menu" && permissions?.[module]) {
+    if (type === "menu" && permissions?.[module]) {
       res = true;
-    } else if (type == "add" && permissions?.[module]?.add) {
+    } else if (type === "add" && permissions?.[module]?.add) {
       res = true;
-    } else if (type == "edit" && permissions?.[module]?.edit) {
+    } else if (type === "edit" && permissions?.[module]?.edit) {
       res = true;
-    } else if (type == "delete" && permissions?.[module]?.delete) {
+    } else if (type === "delete" && permissions?.[module]?.delete) {
       res = true;
-    } else if (type == "view" && permissions?.[module]?.view) {
+    } else if (type === "view" && permissions?.[module]?.view) {
       res = true;
     } else if (
-      type == "assignCustomer" &&
-      (role == "admin" || role == "serviceProvider")
+      type === "assignCustomer" &&
+      (role === "admin" || role === "serviceProvider")
     ) {
       res = true;
     }

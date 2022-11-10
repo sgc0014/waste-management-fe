@@ -29,17 +29,19 @@ import {
   deleteSelectedZoneType,
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
-import { getAllCustomerTypes } from "../../Redux/Action/userAction";
+import { getAllCustomers, getAllCustomerTypes } from "../../Redux/Action/userAction";
+import { Multiselect } from "multiselect-react-dropdown";
 
 // const Zones = (props) => {
 function Zones(props) {
-  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
-  const baseZoneTypesurl = "https://api.genio.co.il/api/" + `zone/addZoneType/`;
+  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
+  const baseZoneTypesurl = "http://150.136.100.81:8000/api/" + `zone/addZoneType/`;
   var Token = "";
   const dispatch = useDispatch();
   const { allZoneType, SuccessDeleteSelectedZoneType } = useSelector(
     (state) => state.zoneReducer
   );
+  const { allCustomer } = useSelector((state) => state.userReducer);
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const { show, handleClose, handleShow } = props;
@@ -70,6 +72,9 @@ function Zones(props) {
   const [CreatedByFilter, setCreatedByFilter] = useState("")
   const [FilterModal, setFilterModal] = useState(false)
 
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [Customers, setCustomers] = useState([]);
+
   let PageSize = 10;
 
   //Start  Display Data
@@ -79,6 +84,7 @@ function Zones(props) {
 
   useEffect(() => {
     dispatch(getZoneTypesList());
+    dispatch(getAllCustomers());
   }, []);
 
   const currentTableData = useMemo(() => {
@@ -94,6 +100,17 @@ function Zones(props) {
     },
   };
 
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
+
   //End  Display Data
 
   // Start Add Zone Types
@@ -107,16 +124,21 @@ function Zones(props) {
     if (requiredCheck) {
       return false;
     }
+    let tempCustomers = [];
+    Customers &&
+      Customers?.map((data) => tempCustomers.push(data.id));
+
     const usersData = {
       name: zoneTypesName,
       description: zoneTypesDescription,
+      customer: tempCustomers
     };
     axios
       .post(baseZoneTypesurl, usersData, config)
       .then((response) => {
         // notifySuccess();
         toast.success("Zone Type Successfully Added.");
-        if (type == "save") {
+        if (type === "save") {
           handleClose();
         } else {
           setZoneTypesName("");
@@ -148,7 +170,7 @@ function Zones(props) {
   function deleteLocationType() {
     axios
       .delete(
-        "https://api.genio.co.il/api/" + `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
+        "http://150.136.100.81:8000/api/" + `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -174,6 +196,7 @@ function Zones(props) {
   function handleLocationEdit(id, name) {
     setNameEdit("");
     setDescriptionEdit("");
+    setCustomers([])
     seteditAction(false);
     setviewAction(false);
     // setshowEditModal(true);
@@ -188,13 +211,14 @@ function Zones(props) {
 
     axios
       .get(
-        "https://api.genio.co.il/api/" + `zone/accessSingleZoneTypes/${id}`,
+        "http://150.136.100.81:8000/api/" + `zone/accessSingleZoneTypes/${id}`,
         config
       )
       .then((response) => {
         setNameEdit(response.data.name);
         setCreatedBy(response.data.created_by.username);
         setDescriptionEdit(response.data.description);
+        setCustomers(response.data.customer);
       });
   }
 
@@ -207,12 +231,16 @@ function Zones(props) {
     if (requiredCheck) {
       return false;
     }
+    let tempCustomers = [];
+    Customers &&
+      Customers?.map((data) => tempCustomers.push(data.id));
     axios
       .put(
-        "https://api.genio.co.il/api/" + `zone/accessSingleZoneTypes/${editId}/`,
+        "http://150.136.100.81:8000/api/" + `zone/accessSingleZoneTypes/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
+          customer: tempCustomers
         },
         config
       )
@@ -372,7 +400,7 @@ function Zones(props) {
                             <Button
                               variant=""
                               className="btn btn-fill"
-                              onClick={() => { setFilterModal(false); handleShow() }}
+                              onClick={() => { setFilterModal(false); handleShow(); setCustomers([]) }}
                             >
                               <img src={addIconColor} alt="" /> Add Zone Type
                             </Button>
@@ -425,6 +453,16 @@ function Zones(props) {
                                   />
                                 </FloatingLabel>
                               </Form.Group>
+                            </Col>
+                            <Col lg={12}>
+                              <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
+                              <Multiselect
+                                options={CustomersOptions}
+                                displayValue="name"
+                                selectedValues={Customers}
+                                onSelect={(data) => setCustomers(data)}
+                                onRemove={(data) => setCustomers(data)}
+                              />
                             </Col>
                           </Row>
                         </Form>
@@ -650,6 +688,16 @@ function Zones(props) {
                       />
                     </FloatingLabel>
                   </Form.Group>
+                </Col>
+                <Col lg={12}>
+                  <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
+                  <Multiselect
+                    options={CustomersOptions}
+                    displayValue="name"
+                    selectedValues={Customers}
+                    onSelect={(data) => setCustomers(data)}
+                    onRemove={(data) => setCustomers(data)}
+                  />
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">

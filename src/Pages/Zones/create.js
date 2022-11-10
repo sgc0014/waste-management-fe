@@ -68,8 +68,8 @@ const AddZone = (props) => {
   const { allVehicle, allVehicleGroup } = useSelector((state) => state.fleetReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
-  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
-  const allZoneTypesUrl = "https://api.genio.co.il/api/" + `zone/allZones/`;
+  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
+  const allZoneTypesUrl = "http://150.136.100.81:8000/api/" + `zone/allZones/`;
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
   const [coordinates, setCoordinates] = useState([]);
   const [allZoneTypes, setallZoneTypes] = useState([]);
@@ -301,7 +301,7 @@ const AddZone = (props) => {
   };
 
   // ===============================Start Zone Add================================
-  const baseZoneTypesurl = "https://api.genio.co.il/api/" + `zone/addZone/`;
+  const baseZoneTypesurl = "http://150.136.100.81:8000/api/" + `zone/addZone/`;
 
   let config = {
     headers: {
@@ -412,7 +412,7 @@ const AddZone = (props) => {
       singleZone?.customer &&
         singleZone?.customer.map((customerdata) => {
           allCustomer?.results?.map((data) => {
-            if (data.id == customerdata) {
+            if (data.id === customerdata) {
               tempCustomers.push({
                 id: data.id,
                 name: data.customer_name,
@@ -425,7 +425,7 @@ const AddZone = (props) => {
       singleZone?.vehicles &&
         singleZone?.vehicles.map((customerdata) => {
           allVehicle?.results?.map((data) => {
-            if (data.id == customerdata) {
+            if (data.id === customerdata) {
               tempVehicles.push({
                 id: data.id,
                 name: data.vehicle_name,
@@ -438,7 +438,7 @@ const AddZone = (props) => {
       singleZone?.vehiclesGroups &&
         singleZone?.vehiclesGroups.map((customerdata) => {
           allVehicleGroup?.results?.map((data) => {
-            if (data.id == customerdata) {
+            if (data.id === customerdata) {
               tempVehicleGroups.push({
                 id: data.id,
                 name: data.vehicle_group_name,
@@ -461,10 +461,10 @@ const AddZone = (props) => {
   };
 
   const handleUpdateZone = () => {
-    if (EditZoneName == "") {
+    if (EditZoneName === "") {
       toast.error("Please enter zone name");
     }
-    if (EditZoneType == "") {
+    if (EditZoneType === "") {
       toast.error("Please select any zone type");
     }
     let cordinates_data = {
@@ -918,7 +918,7 @@ const AddZone = (props) => {
                       {allZoneType?.results?.map((data) => (
                         <option
                           value={data.id}
-                          selected={EditZoneType == data.id}
+                          selected={EditZoneType === data.id}
                         >
                           {data.name}
                         </option>

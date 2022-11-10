@@ -42,15 +42,23 @@ import {
   getAllRoles,
   deleteSingleUser,
   setInitialVal,
-  updateSingleUser
+  updateSingleUser,
+  getProfileDetails,
+  postUpdateProfileDetails,
+  postChangePasswordeDetails,
+  postChangePasswordeDetailsResponse,
+  logout,
+  getMyContractDetails,
+  getEventLogs
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
 import { Avatar } from "@material-ui/core";
 import mapImage from "../../assets/images/map.png";
+import moment from "moment";
 
 const Profile = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser } = useSelector((state) => state.userReducer);
+  const { singleUser, allRoles, successDeleteUser, successUpdateUser, userProfile, changePasswordStatus, changePasswordMessage, eventLogs } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -72,6 +80,9 @@ const Profile = (props) => {
   const [Currency, setCurrency] = useState("");
   const [ContractId, setContractId] = useState("");
 
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confPassowrd, setConfPassowrd] = useState("");
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const InviteUserHandleClose = () => setShow(false);
@@ -83,7 +94,8 @@ const Profile = (props) => {
     let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
     const User_Id = decodedData?.user_id;
     setuserId(User_Id);
-    // dispatch(getSingleUser(User_Id));
+    dispatch(getProfileDetails(User_Id));
+    dispatch(getEventLogs(User_Id))
     dispatch(getAllRoles());
   }, []);
 
@@ -96,12 +108,24 @@ const Profile = (props) => {
   //   }
   // }, [singleUser]);
 
+  useEffect(() => {
+    if (userProfile) {
+
+      let { first_name, last_name, email, phone, role } = userProfile || {}
+      setFirstName(first_name)
+      setLastName(last_name)
+      setEmail(email)
+      setPhone(phone)
+      setRole(role)
+    }
+  }, [userProfile])
+
   const handleDeleteUser = () => {
     dispatch(deleteSingleUser(userId));
   }
 
   useEffect(() => {
-    if (successDeleteUser == 204) {
+    if (successDeleteUser === 204) {
       deleteModalHandleClose();
       dispatch(setInitialVal());
       toast.success("User deleted successfully.");
@@ -127,15 +151,15 @@ const Profile = (props) => {
       toast.error("Please Enter First Name");
       requiredCheck = true;
     }
-    if (LastName == "") {
+    if (LastName === "") {
       toast.error("Please Enter Last Name");
       requiredCheck = true;
     }
-    if (Email == "") {
+    if (Email === "") {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (Role == "") {
+    if (Role === "") {
       toast.error("Please select role");
       requiredCheck = true;
     }
@@ -143,22 +167,66 @@ const Profile = (props) => {
       return false;
     }
     const createData = {
+      id: userId,
       first_name: FirstName,
       last_name: LastName,
       email: Email,
-      role: Role,
-      change_password: singleUser.change_password,
-      password_complexity: singleUser.password_complexity
+      // role: Role,
+      phone: Phone,
+      // change_password: singleUser.change_password,
+      // password_complexity: singleUser.password_complexity
     };
-    dispatch(updateSingleUser(userId, createData));
+    // dispatch(updateSingleUser(userId, createData));
+    dispatch(postUpdateProfileDetails(createData));
+  }
+
+  const handleChangePassword = () => {
+    if (currentPassword === "") {
+      toast.error("Please Enter Current Password");
+      return
+    }
+    if (newPassword === "") {
+      toast.error("Please Enter New Password");
+      return
+    }
+    if (confPassowrd === "") {
+      toast.error("Please Enter Confirm Password");
+      return
+    }
+    if (newPassword !== confPassowrd) {
+      toast.error("Password and Confirm password did not match")
+      return
+    }
+    let changePasswordPayload = {
+      cur_password: currentPassword,
+      password: newPassword,
+      password2: confPassowrd
+    }
+    dispatch(postChangePasswordeDetails(changePasswordPayload))
   }
 
   useEffect(() => {
-    if (successUpdateUser == 200) {
+    if (successUpdateUser === 200) {
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
     }
   }, [successUpdateUser]);
+
+  useEffect(() => {
+    if (changePasswordStatus == 200) {
+      toast.success(changePasswordMessage);
+    }
+    if (changePasswordMessage && changePasswordStatus !== 200) {
+      toast.error(changePasswordMessage)
+    }
+    dispatch(postChangePasswordeDetailsResponse({}))
+  }, [changePasswordStatus])
+
+  useEffect(() => {
+    if ((localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin')) {
+      dispatch(getMyContractDetails())
+    }
+  }, [])
 
   return (
     <div className="dashboard-view">
@@ -187,21 +255,22 @@ const Profile = (props) => {
                       </div>
                     </div>
                     <div className="city-location-left profile_heading me-4">
-                      <h3>{singleUser?.first_name} {singleUser?.last_name}</h3>
-                      <p>{singleUser?.role?.name} </p>
+                      <h3>{userProfile?.first_name} {userProfile?.last_name}</h3>
+                      <p>{userProfile?.role} </p>
                     </div>
-                    <div className="contracts-box">
-                      <h6>3</h6>
-                      <p>Contracts</p>
-                    </div>
-                    <div className="contracts-box">
-                      <h6>75</h6>
-                      <p>Customers</p>
-                    </div>
-                    <div className="contracts-box">
-                      <h6>300</h6>
-                      <p>Vehicles</p>
-                    </div>
+                    {localStorage.getItem("role") === 'serviceProvider' &&
+                      <><div className="contracts-box">
+                        <h6>3</h6>
+                        <p>Contracts</p>
+                      </div>
+                        <div className="contracts-box">
+                          <h6>75</h6>
+                          <p>Customers</p>
+                        </div>
+                        <div className="contracts-box">
+                          <h6>300</h6>
+                          <p>Vehicles</p>
+                        </div></>}
                   </div>
                 </div>
                 <div className="city-details-tabs">
@@ -215,7 +284,7 @@ const Profile = (props) => {
                           <Nav.Item>
                             <Nav.Link eventKey="security">Security</Nav.Link>
                           </Nav.Item>
-                          {(localStorage.getItem("role") == 'serviceProvider' || localStorage.getItem("role") == 'customer') &&
+                          {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'customer') &&
                             <Nav.Item>
                               <Nav.Link eventKey="MyContract">My Contract</Nav.Link>
                             </Nav.Item>}
@@ -247,25 +316,25 @@ const Profile = (props) => {
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>First Name</Form.Label>
-                                              <Form.Control className="" type="name" placeholder="Name" value={FirstName} onChange={(e) => setFirstName(e.target.value)} readOnly={ActionType == 'view'} />
+                                              <Form.Control className="" type="name" placeholder="Name" value={FirstName} onChange={(e) => setFirstName(e.target.value)} readOnly={ActionType === 'view'} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Last Name</Form.Label>
-                                              <Form.Control className="" type="name" placeholder="Name" value={LastName} onChange={(e) => setLastName(e.target.value)} readOnly={ActionType == 'view'} />
+                                              <Form.Control className="" type="name" placeholder="Name" value={LastName} onChange={(e) => setLastName(e.target.value)} readOnly={ActionType === 'view'} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Email</Form.Label>
-                                              <Form.Control className="" type="email" placeholder="emma@gmail.com" value={Email} onChange={(e) => setEmail(e.target.value)} readOnly={ActionType == 'view'} />
+                                              <Form.Control className="" type="email" placeholder="emma@gmail.com" value={Email} onChange={(e) => setEmail(e.target.value)} readOnly={ActionType === 'view'} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Phone</Form.Label>
-                                              <Form.Control className="" type="number" placeholder="+69 6958790379" value={Phone} onChange={(e) => setPhone(e.target.value)} readOnly={ActionType == 'view'} />
+                                              <Form.Control className="" type="number" placeholder="+69 6958790379" value={Phone} onChange={(e) => setPhone(e.target.value)} readOnly={ActionType === 'view'} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={12}>
@@ -284,13 +353,13 @@ const Profile = (props) => {
                                                     type="checkbox"
                                                     id="accountAdmin"
                                                     checked
-                                                    disabled={ActionType == 'view'}
+                                                    disabled={ActionType === 'view'}
                                                   />
                                                 </div>
                                                 <div className="new-user-role-title">
                                                   <Form.Group>
                                                     <Form.Label htmlFor="accountAdmin">
-                                                      {singleUser?.role?.name}
+                                                      {userProfile?.role}
                                                     </Form.Label>
                                                     <p>
                                                       Best for business owners and company
@@ -317,8 +386,8 @@ const Profile = (props) => {
                                     <Col lg={6}>
 
                                       {/* <div className="city-location-right text-right">
-                                        {ActionType == 'view' && <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={deleteicon} alt="" /></a>}
-                                        <Button className="city-location-btn-delete ms-3" variant="" onClick={() => setActionType('edit')} disabled={ActionType == 'edit'} >Edit</Button>
+                                        {ActionType === 'view' && <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={deleteicon} alt="" /></a>}
+                                        <Button className="city-location-btn-delete ms-3" variant="" onClick={() => setActionType('edit')} disabled={ActionType === 'edit'} >Edit</Button>
                                       </div > */}
                                     </Col >
                                   </Row >
@@ -342,7 +411,8 @@ const Profile = (props) => {
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Current Password</Form.Label>
-                                              <Form.Control className="" type="password" placeholder="Password" />
+                                              <Form.Control className="" type="password" placeholder="Password"
+                                                onChange={(e) => setCurrentPassword(e.target.value)} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
@@ -351,13 +421,15 @@ const Profile = (props) => {
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>New Password</Form.Label>
-                                              <Form.Control className="" type="password" placeholder="Password" />
+                                              <Form.Control className="" type="password" placeholder="Password"
+                                                onChange={(e) => setNewPassword(e.target.value)} />
                                             </Form.Group>
                                           </Col>
                                           <Col lg={6}>
                                             <Form.Group className="mb-3" controlId="">
                                               <Form.Label>Confirm New Password</Form.Label>
-                                              <Form.Control className="" type="password" placeholder="Password" />
+                                              <Form.Control className="" type="password" placeholder="Password"
+                                                onChange={(e) => setConfPassowrd(e.target.value)} />
                                             </Form.Group>
                                           </Col>
                                         </Row>
@@ -365,7 +437,7 @@ const Profile = (props) => {
                                     </Col>
                                   </Row>
                                   <div className="profile_page_button">
-                                    <button type="button" class="zone-btn-save btn">Update</button>
+                                    <button type="button" class="zone-btn-save btn" onClick={handleChangePassword}>Update</button>
                                     <Button variant="" className="btn-null" onClick={InviteUserHandleClose}>
                                       Cancel
                                     </Button>
@@ -385,11 +457,16 @@ const Profile = (props) => {
                                 <div className="mycontract-box">
                                   <Container>
                                     <Row>
-                                      <Col lg={10}>
-                                        <div className="add-contact">
+                                      <Col lg={12}>
+                                        <div className="add-contact justify-content-between flex-wrap">
                                           <p>Contract Details</p>
+                                          <p className="date-add">Date : 23/11/2022</p>
                                         </div>
                                       </Col>
+                                      {/* <Col lg={4}>
+                                        <div className="add-contact">
+                                        </div>
+                                      </Col> */}
                                       <Col lg={8}>
                                         <Form>
                                           <Row>
@@ -474,7 +551,7 @@ const Profile = (props) => {
                                                 </div>
 
                                               </Form.Group>
-                                            </Col >
+                                            </Col>
                                             <Col lg={12}>
                                               <Form.Group className="mb-5 services-box" controlId="">
                                                 <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
@@ -805,24 +882,17 @@ const Profile = (props) => {
                                             </tr>
                                           </thead>
                                           <tbody>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Chome - Windows</td>
-                                              <td>207.17.29.227</td>
-                                              <td>23 seconds ago</td>
-                                            </tr>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Safari - iOS</td>
-                                              <td>207.17.48.227</td>
-                                              <td>3 days ago</td>
-                                            </tr>
-                                            <tr>
-                                              <td>Australia</td>
-                                              <td>Chrome - Windows</td>
-                                              <td></td>
-                                              <td>last week</td>
-                                            </tr>
+                                            {
+                                              eventLogs &&
+                                              eventLogs.map((event, index) => (
+                                                <tr key={index}>
+                                                  <td>{event?.location}</td>
+                                                  <td>{event?.device} - {event?.os_name}</td>
+                                                  <td>{event?.ip_address}</td>
+                                                  <td>{moment(event?.time).fromNow(true)} ago</td>
+                                                </tr>
+                                              ))
+                                            }
                                           </tbody>
                                         </Table>
                                       </div>
@@ -869,10 +939,10 @@ const Profile = (props) => {
                               </Col>
                             </Row>
                           </Tab.Pane>
-                        </Tab.Content >
+                        </Tab.Content>
                       </Col >
                     </Row >
-                  </Tab.Container > 
+                  </Tab.Container >
                 </div >
               </div >
             </div >

@@ -98,10 +98,27 @@ import { logout, getSingleUser } from "../../Redux/Action/userAction.js";
 import {
   getAllContracts,
   AddNewContract,
-  GetContract
+  GetContract,
+  setContractActionType,
+  ShowCurrentContract
 } from "../../Redux/Action/contractAction.js";
+// import { truncateSync } from "fs";
 
-const SideBar = () => {
+function useOutsideAlerter(ref, setState) {
+  React.useEffect(() => {
+    function handleClickOutside(event) {
+      if (ref.current && !ref.current.contains(event.target)) {
+        setState(false)
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref]);
+}
+
+const SideBar = (props) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
@@ -114,6 +131,8 @@ const SideBar = () => {
   const [showSidebar, setshowSidebar] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+
+  useOutsideAlerter(myPorfileRef, setshowUserDetail)
 
   useEffect(() => {
     setPath(location?.pathname);
@@ -128,12 +147,9 @@ const SideBar = () => {
     navigate("/");
   };
 
-  document.addEventListener('mouseup', function (e) {
-    var container = document.getElementsByClassName('user-detail')[0];
-    if (!container?.contains(e.target)) {
-      setshowUserDetail(false);
-    }
-  });
+  useEffect(() => {
+    setshowUserDetail(false);
+  }, [props]);
 
   useEffect(() => {
     let base64Url = localStorage.getItem("token")?.split('.')[1]; // token you get
@@ -221,22 +237,22 @@ const SideBar = () => {
 
                     {path === "/contracts" && showSidebar ?
                       <div className="sidebar-view myContracts">
-                        {allContracts?.results?.length == 0 && (
+                        {allContracts?.results?.length === 0 && (
                           <div className="sidebar-view-page-title">
                             <h6>My <br /> Contracts</h6>
                           </div>)}
                         <div className="sidebar-view-sub-menu">
-                          {allContracts?.results?.length == 0 && (<>
+                          {allContracts?.results?.length === 0 && (<>
                             <p>There are no contracts added yet.</p>
                             <p>Kickstart your CRM by adding a your first customer</p>
                           </>)}
-                          <Button className="btn btn-fill btn btn-left" variant="" onClick={() => dispatch(AddNewContract(true))}>
+                          <Button className="btn btn-fill btn btn-left" variant="" onClick={() => { dispatch(setContractActionType('add')); dispatch(AddNewContract(true)); }}>
                             <span>+</span> <span>Add New Contract</span>
                           </Button>
                           {allContracts?.results?.length > 0 &&
                             <>
                               <div class="sidebar-view-page-title mt-4 txt-left">
-                                <h6>My  Contracts</h6>
+                                <h6>My Contracts</h6>
                               </div>
                               <div className="table-top-left mt-4 justify-content-start">
                                 <Form.Group className="search-box" controlId="formBasicEmail">
@@ -247,7 +263,7 @@ const SideBar = () => {
                                 </Button>
                               </div>
                               {allContracts?.results?.map((data) => {
-                                return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => dispatch(GetContract(data.id))}>
+                                return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => { dispatch(setContractActionType('edit')); dispatch(GetContract(data.id)); dispatch(ShowCurrentContract(true)); }}>
                                   <Form.Check
                                     className="table-check-box contract-check-box"
                                     aria-label="option 1"
@@ -263,19 +279,20 @@ const SideBar = () => {
                       </div > : ""}
                     {
                       localStorage.getItem("token") ?
-                        (<><div className="account-box" ref={myPorfileRef}>
-                          <div className="user-image">
-                            <a onClick={handleShowPopup}>
-                              <img src={userImage} alt="" />
-                            </a>
-                          </div>
-                          {localStorage.getItem("role") == 'admin' && showSidebar ? <div className="user-account">
-                            <img src={userIcon} alt="" />
-                            <h6>Supervisor Account</h6>
-                            <img src={chevronRight} alt="" />
-                          </div> : ''}
+                        (<div ref={myPorfileRef}>
+                          <div className="account-box" >
+                            <div className="user-image">
+                              <a onClick={() => handleShowPopup()}>
+                                <img src={userImage} alt="" />
+                              </a>
+                            </div>
+                            {localStorage.getItem("role") === 'admin' && showSidebar ? <div className="user-account">
+                              <img src={userIcon} alt="" />
+                              <h6>Supervisor Account</h6>
+                              <img src={chevronRight} alt="" />
+                            </div> : ''}
 
-                        </div>
+                          </div>
                           {showSidebar ?
                             <a onClick={() => setshowSidebar(false)}>
                               <div className="back-arrow bottom-back">
@@ -284,7 +301,6 @@ const SideBar = () => {
                             </a> : <a onClick={() => setshowSidebar(true)}>
                               <div className="back-arrow bottom-back">
                                 <img className="open-arrow" src={backArrow} alt="" />
-
                               </div>
                             </a>}
                           {showUserDetail &&
@@ -312,15 +328,15 @@ const SideBar = () => {
                               </ul>
                               <hr />
                               <ul className="m-0 p-4 py-0 list-unstyled">
-                                {localStorage.getItem("role") == 'admin' &&
+                                {localStorage.getItem("role") === 'admin' &&
                                   <li>
-                                    <a href="" style={{ cursor: "pointer" }}>Admin Dashboard</a>
+                                    <a onClick={() => navigate("/admin/setup")} style={{ cursor: "pointer" }}>Admin Dashboard</a>
                                   </li>}
                                 <li>
                                   <a onClick={handleLogout} style={{ cursor: "pointer" }}>Sign Out</a>
                                 </li>
                               </ul>
-                            </div>}</>)
+                            </div>}</div>)
                         : ""}
                     {
                       path !== "/" &&
@@ -595,15 +611,16 @@ const SideBar = () => {
                                   )}
                                   <div className="subMenu-List">
                                     <Accordion>
-                                      {localStorage.getItem("role") == 'admin' && (CheckIsItAccessible("menu", "object") ||
+                                      {localStorage.getItem("role") === 'admin' && (CheckIsItAccessible("menu", "object") ||
                                         CheckIsItAccessible(
                                           "menu",
                                           "object_property"
                                         ) ||
                                         CheckIsItAccessible("menu", "object_type")) ? (
-                                        <Accordion.Item eventKey="3">
+                                        <Accordion.Item eventKey="0">
                                           <Accordion.Header
                                             onClick={() => navigate("/objects")}
+                                            className={path === "/objects" ? "active" : ""}
                                           >
                                             <img src={listicon8} alt="" /> Objects
                                           </Accordion.Header>
@@ -642,7 +659,7 @@ const SideBar = () => {
                                         ""
                                       )}
                                       {CheckIsItAccessible("menu", "city") ? (
-                                        <Accordion.Item eventKey="5">
+                                        <Accordion.Item eventKey="4">
                                           <Accordion.Header
                                             onClick={() => navigate("/cities")}
                                           >

@@ -6,7 +6,16 @@ import {
   GET_SUCCESS_GET_CONTRACT,
   GET_SUCCESS_GET_SERVICE_LEVEL,
   GET_SUCCESS_GET_SERVICES,
-  GET_SUCCESS_CONTRACT_MAP_COVERAGE
+  GET_SUCCESS_CONTRACT_MAP_COVERAGE,
+  CONTRACT_ACTION_TYPE,
+  GET_INVITED_CUSTOMER_ADMIN_BY_CONTRACT,
+  GET_INVITED_CUSTOMER_USER_BY_CONTRACT,
+  GET_GENERAL_SETTINGS_BY_CONTRACT,
+  GET_MAP_COVERAGE_BY_CONTRACT,
+  GET_SUCCESS_UPDATE_CONTRACT,
+  GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING,
+  SHOW_CURRENT_CONTRACT,
+  GET_SUCCESS_UPDATE_MAP_COVERAGE
 } from "../Action/types.js";
 
 const initialState = {
@@ -17,8 +26,16 @@ const initialState = {
   successContractGeneralSetting: {},
   ServiceLevelAgreements: {},
   AllServices: {},
-  successContractMapCoverage: {}
-}  
+  successContractMapCoverage: {},
+  contractActionType: "",
+  allInvitedCustomerAdmin: {},
+  allInvitedCustomerUser: {},
+  GeneralSettingByContract: {},
+  MapCoverageByContract: {},
+  successUpdateContract: {},
+  successUpdateContractGeneralSetting: {},
+  successUpdateMapCoverage: {}
+}
 
 const contractReducer = (state = initialState, action) => {
   switch (action.type) {
@@ -26,53 +43,110 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         allContracts: action.payload,
+        currentAction: action.type
       };
-
     case GET_SUCCESS_ADD_CONTRACT:
       return {
         ...state,
         successAddedContract: action.payload,
+        currentAction: action.type
       };
-
     case GET_SUCCESS_GET_CONTRACT:
       return {
         ...state,
         currentlySelectedContract: action.payload,
+        currentAction: action.type
       };
-
-
     case GET_SUCCESS_INVITED_CONTRACT:
       return {
         ...state,
         successInvitedContract: action.payload,
+        currentAction: action.type
       };
-
     case SHOW_ADD_NEW_CONTRACT:
       return {
         ...state,
         showAddNewContract: action.payload,
+        currentAction: action.type
       };
-
+    case SHOW_CURRENT_CONTRACT:
+      return {
+        ...state,
+        showAddNewContract: action.payload,
+        currentAction: action.type
+      };
     case GET_SUCCESS_CONTRACT_GENERAL_SETTING:
       return {
         ...state,
         successContractGeneralSetting: action.payload,
+        currentAction: action.type
       };
     case GET_SUCCESS_GET_SERVICE_LEVEL:
       return {
         ...state,
         ServiceLevelAgreements: action.payload,
+        currentAction: action.type
       };
     case GET_SUCCESS_GET_SERVICES:
       return {
         ...state,
         AllServices: action.payload,
+        currentAction: action.type
       };
     case GET_SUCCESS_CONTRACT_MAP_COVERAGE:
       return {
         ...state,
         successContractMapCoverage: action.payload,
-      };  
+        currentAction: action.type
+      };
+    case CONTRACT_ACTION_TYPE:
+      return {
+        ...state,
+        contractActionType: action.payload,
+        currentAction: action.type
+      };
+    case GET_INVITED_CUSTOMER_ADMIN_BY_CONTRACT:
+      return {
+        ...state,
+        allInvitedCustomerAdmin: action.payload,
+        currentAction: action.type
+      };
+    case GET_INVITED_CUSTOMER_USER_BY_CONTRACT:
+      return {
+        ...state,
+        allInvitedCustomerUser: action.payload,
+        currentAction: action.type
+      };
+    case GET_GENERAL_SETTINGS_BY_CONTRACT:
+      return {
+        ...state,
+        GeneralSettingByContract: action.payload,
+        currentAction: action.type
+      };
+    case GET_MAP_COVERAGE_BY_CONTRACT:
+      return {
+        ...state,
+        MapCoverageByContract: action.payload,
+        currentAction: action.type
+      };
+    case GET_SUCCESS_UPDATE_CONTRACT:
+      return {
+        ...state,
+        successUpdateContract: action.payload,
+        currentAction: action.type
+      };
+    case GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING:
+      return {
+        ...state,
+        successUpdateContractGeneralSetting: action.payload,
+        currentAction: action.type
+      };
+    case GET_SUCCESS_UPDATE_MAP_COVERAGE:
+      return {
+        ...state,
+        successUpdateMapCoverage: action.payload,
+        currentAction: action.type
+      };
     default:
       return state;
   }

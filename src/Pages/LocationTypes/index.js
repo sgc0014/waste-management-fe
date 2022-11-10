@@ -42,9 +42,9 @@ function LocationTypes(props) {
   } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   let SERVER_URL = "http://132.145.149.69:8000";
-  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
-  const baseLocationTypeurl = "https://api.genio.co.il/api/" + `location/addLocationType/`;
-  const allLocationTypesUrl = "https://api.genio.co.il/api/" + `location/allLocationTypes/`;
+  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
+  const baseLocationTypeurl = "http://150.136.100.81:8000/api/" + `location/addLocationType/`;
+  const allLocationTypesUrl = "http://150.136.100.81:8000/api/" + `location/allLocationTypes/`;
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
     useState(false);
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
@@ -201,11 +201,11 @@ function LocationTypes(props) {
 
   // Start Lcoation Type Edit
   function handleLocationTypeEdit(type, editId) {
-    if (type == "edit") {
+    if (type === "edit") {
       setshowEditModal(true);
       setshowViewModal(false);
     }
-    if (type == "view") {
+    if (type === "view") {
       setshowViewModal(true);
       setshowEditModal(false);
     }
@@ -215,7 +215,7 @@ function LocationTypes(props) {
     setLocationTypeEditId(editId);
     axios
       .get(
-        "https://api.genio.co.il/api/" + `location/accessSingleLocationType/${editId}/`,
+        "http://150.136.100.81:8000/api/" + `location/accessSingleLocationType/${editId}/`,
         {
           headers: {
             Accept: "application/json",
@@ -232,7 +232,7 @@ function LocationTypes(props) {
         response.data?.customers &&
           response.data?.customers.map((custdata) => {
             allCustomer?.results?.map((data) => {
-              if (data.id == custdata.id) {
+              if (data.id === custdata.id) {
                 temp.push({
                   id: data.id,
                   name: data.customer_name,
@@ -240,7 +240,6 @@ function LocationTypes(props) {
               }
             });
           });
-        console.log("check customer groups ==> ", temp, response.data?.customers);
         setCustomerGroupsEdit(temp);
       });
   }
@@ -274,7 +273,7 @@ function LocationTypes(props) {
 
     axios
       .put(
-        "https://api.genio.co.il/api/" + `location/accessSingleLocationType/${locationTypeEditId}/`,
+        "http://150.136.100.81:8000/api/" + `location/accessSingleLocationType/${locationTypeEditId}/`,
         {
           name: nameLocationTypeEdit,
           description: descriptionLocationTypeEdit,

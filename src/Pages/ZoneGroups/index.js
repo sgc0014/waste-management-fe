@@ -37,9 +37,9 @@ let PageSize = 10;
 function ZoneGroup(props) {
   var Token = "";
   // All Urls
-  const locationTypeGroupUrl = "https://api.genio.co.il/api/" + `location/addLocationGroup/`;
-  const alllocationTypeGroupUrl = "https://api.genio.co.il/api/" + `location/allLocationGroups/`;
-  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
+  const locationTypeGroupUrl = "http://150.136.100.81:8000/api/" + `location/addLocationGroup/`;
+  const alllocationTypeGroupUrl = "http://150.136.100.81:8000/api/" + `location/allLocationGroups/`;
+  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
   const dispatch = useDispatch();
   const {
     allZoneGroups,
@@ -188,7 +188,7 @@ function ZoneGroup(props) {
       SingleZoneGroup.customer &&
         SingleZoneGroup.customer.map((custdata) => {
           allCustomer?.results?.map((data) => {
-            if (data.id == custdata.id) {
+            if (data.id === custdata.id) {
               temp.push({
                 id: data.id,
                 name: data.customer_name,
@@ -232,7 +232,7 @@ function ZoneGroup(props) {
   };
 
   useEffect(() => {
-    if (SuccessUpdateZoneGroup == 200) {
+    if (SuccessUpdateZoneGroup === 200) {
       dispatch(getZoneGroupList());
       handleViewModalClose();
       dispatch(setInitialVal());
@@ -547,7 +547,7 @@ function ZoneGroup(props) {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
-                    {ActionType == "edit" ? "Edit" : "View"} New Zone Group
+                    {ActionType === "edit" ? "Edit" : "View"} New Zone Group
                   </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
@@ -563,7 +563,7 @@ function ZoneGroup(props) {
                             type="name"
                             placeholder="Name Here"
                             value={EditZoneGroupName}
-                            readOnly={ActionType == "view"}
+                            readOnly={ActionType === "view"}
                             onChange={(e) =>
                               setEditZoneGroupName(e.target.value)
                             }
@@ -580,7 +580,7 @@ function ZoneGroup(props) {
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "100px" }}
                               value={EditZoneGroupDesc}
-                              readOnly={ActionType == "view"}
+                              readOnly={ActionType === "view"}
                               onChange={(e) =>
                                 setEditZoneGroupDesc(e.target.value)
                               }
@@ -591,7 +591,7 @@ function ZoneGroup(props) {
 
 
 
-                      {ActionType == "edit" ? (
+                      {ActionType === "edit" ? (
                         <Col lg={12} className="hide-option-preview">
                           <Form.Group
                             className="mb-3 zone-type-created add-location-field"
@@ -624,7 +624,7 @@ function ZoneGroup(props) {
                             selectedValues={EditCustomers}
                             onSelect={(data) => setEditCustomers(data)}
                             onRemove={(data) => setEditCustomers(data)}
-                            disable={ActionType == 'view'}
+                            disable={ActionType === 'view'}
                           />
                           <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Col>
@@ -653,7 +653,7 @@ function ZoneGroup(props) {
                     >
                       Delete
                     </Button>
-                    {ActionType == "edit" ? (
+                    {ActionType === "edit" ? (
                       <Button
                         className="btn-fill"
                         variant=""
