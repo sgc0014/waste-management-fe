@@ -32,9 +32,11 @@ import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
 import { ToastContainer, toast } from "react-toastify";
 import { Multiselect } from "multiselect-react-dropdown";
+import { useLocation } from "react-router-dom";
 
 let PageSize = 10;
 function Customers(props) {
+  const browserLocation = useLocation();
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
   const { allZone, allZoneGroups } = useSelector((state) => state.zoneReducer);
@@ -283,7 +285,7 @@ function Customers(props) {
 
   useEffect(() => {
     dispatch(getAllCustomers());
-  }, []);
+  }, [browserLocation]);
 
   const handleSaveCustomer = (buttonType) => {
     setButtonType(buttonType);

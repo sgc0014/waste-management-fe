@@ -40,9 +40,11 @@ import {
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { Multiselect } from "multiselect-react-dropdown";
+import { useLocation } from "react-router-dom";
 
 let PageSize = 10;
 function Customertypes(props) {
+  const browserLocation = useLocation();
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
   const {
@@ -116,7 +118,7 @@ function Customertypes(props) {
 
   useEffect(() => {
     dispatch(getAllCustomerTypes());
-  }, []);
+  }, [browserLocation]);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;

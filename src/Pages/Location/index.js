@@ -23,6 +23,7 @@ import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { getLocationTypesList, getLocationDetail, getLocationGroupsList, saveLocationToGroup, setInitialVal, deleteLocationByModelId, deleteSelectedLocations, saveLocation } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import { useLocation } from "react-router-dom";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
 const locationUrl = "http://150.136.100.81:8000/api/" + `location/addLocation/`;
@@ -37,6 +38,7 @@ const data = [
 
 function Location(props) {
   const dispatch = useDispatch();
+  const browserLocation = useLocation();
   const { show, handleClose, handleShow } = props;
   const { allLocation, allLocationGroup, successAddLocationToGroup, allLocationType, deleteLocationById, successSelectedDeleteLocation, successAddLocation } = useSelector((state) => state.locationReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -197,7 +199,7 @@ function Location(props) {
     setAccessToken(localStorage.getItem("token"));
     dispatch(getLocationDetail());
     getLocation();
-  }, []);
+  }, [browserLocation]);
 
   useEffect(() => {
     if (CheckboxList) {
@@ -397,7 +399,7 @@ function Location(props) {
       toast.error("Please select location type");
       requiredCheck = true;
     }
-    if (Address === "") {
+    if (addressEdit === "") {
       toast.error("Please enter address");
       requiredCheck = true;
     }
@@ -536,7 +538,7 @@ function Location(props) {
     dispatch(getLocationGroupsList());
     dispatch(getLocationTypesList());
     dispatch(getAllCustomers())
-  }, []);
+  }, [browserLocation]);
 
   useEffect(() => {
     if (deleteLocationById === 204) {

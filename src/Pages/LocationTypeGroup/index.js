@@ -42,11 +42,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { Multiselect } from "multiselect-react-dropdown";
 import "react-toastify/dist/ReactToastify.css";
 import Tooltip from "@material-ui/core/Tooltip";
+import { useLocation } from "react-router-dom";
 let PageSize = 10;
 function LocationTypeGroup(props) {
   var Token = "";
   // All Urls
-
+  const browserLocation = useLocation();
   const data = [
     { Country: "India", id: 1 },
     { Country: "America", id: 2 },
@@ -141,7 +142,7 @@ function LocationTypeGroup(props) {
   useEffect(() => {
     dispatch(getLocationGroupsList());
     dispatch(getAllCustomers());
-  }, []);
+  }, [browserLocation]);
   //End Location Type Group
 
   const LocationTypeGroupTableData = useMemo(() => {
