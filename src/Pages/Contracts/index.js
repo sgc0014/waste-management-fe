@@ -92,6 +92,7 @@ function Contracts(props) {
   const [hideBottomSection, sethideBottomSection] = useState(true);
   const [GeneralSettingId, setGeneralSettingId] = useState("");
   const [MapCoverageId, setMapCoverageId] = useState("");
+  const [CountInvitedMembers, setCountInvitedMembers] = useState(0);
 
   useEffect(() => {
     setPath(location?.pathname);
@@ -129,6 +130,16 @@ function Contracts(props) {
       setNumberOfZones("");
     }
   }, [currentAction]);
+
+  useEffect(() => {
+    var totalInvitedMembers = 0;
+    ContactMembers.map((data, index) => {
+      if (data.invited) {
+        totalInvitedMembers += 1;
+      }
+    });
+    setCountInvitedMembers(totalInvitedMembers);
+  }, [ContactMembers]);
 
   useEffect(() => {
     dispatch(getAllRoles());
@@ -380,16 +391,15 @@ function Contracts(props) {
       toast.error("Please select role");
       requiredCheck = true;
     }
-    if (email === 0) {
+    if (email === "") {
       toast.error("Please enter email");
       requiredCheck = true;
     }
     if (requiredCheck) {
       return false;
     }
-    newVal[CurrentIndex].invited = true;
-    newVal[CurrentIndex].added = false;
-    console.log("score rate ==> ", newVal);
+    newVal[indx].invited = true;
+    newVal[indx].added = false;
     setContactMembers([...newVal]);
   }
 
@@ -828,7 +838,7 @@ function Contracts(props) {
                             <Row className="justify-content-center">
                               <Col lg={7}>
                                 <div className="account-info">
-                                  <h3>Invite Contract Members <a href="#" style={{ color: "#7239EA", textDecoration: "none" }}>(1 invited)</a></h3>
+                                  <h3>Invite Contract Members {CountInvitedMembers > 0 && <a style={{ color: "#7239EA", textDecoration: "none" }}>({CountInvitedMembers} invited)</a>}</h3>
                                   <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                                 </div>
                               </Col>
