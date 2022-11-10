@@ -27,9 +27,11 @@ import {
 import Header from "../../Components/Header";
 import "../../Css/Roles.css";
 import { ToastContainer, toast } from "react-toastify";
+import { useLocation } from "react-router-dom";
 
 const Roles = (props) => {
   const dispatch = useDispatch();
+  const browserLocation = useLocation()
   const { allRoles, singleRole, allCustomer, successUpdateRole } = useSelector((state) => state.userReducer);
   const { allContracts } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
@@ -59,7 +61,7 @@ const Roles = (props) => {
 
   useEffect(() => {
     dispatch(getAllRoles());
-  }, []);
+  }, [browserLocation]);
 
   useEffect(() => {
     var tempCustomers = [];

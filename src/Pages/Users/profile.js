@@ -49,7 +49,8 @@ import {
   postChangePasswordeDetailsResponse,
   logout,
   getMyContractDetails,
-  getEventLogs
+  getEventLogs,
+  postUpdateProfilePicture
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
 import { Avatar } from "@material-ui/core";
@@ -58,11 +59,12 @@ import moment from "moment";
 
 const Profile = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser, userProfile, changePasswordStatus, changePasswordMessage, eventLogs } = useSelector((state) => state.userReducer);
+  const { singleUser, allRoles, successDeleteUser, successUpdateUser, userProfile, changePasswordStatus, changePasswordMessage, eventLogs, profileImageUpdateStatus, currentAction } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const [InviteUserShow, setShow] = useState(false);
+  const [userProfileImage, setUserProfileImage] = useState("");
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
   const [Email, setEmail] = useState("");
@@ -110,13 +112,13 @@ const Profile = (props) => {
 
   useEffect(() => {
     if (userProfile) {
-
-      let { first_name, last_name, email, phone, role } = userProfile || {}
+      let { first_name, last_name, email, phone, role, profile_image } = userProfile || {}
       setFirstName(first_name)
       setLastName(last_name)
       setEmail(email)
       setPhone(phone)
       setRole(role)
+      setUserProfileImage(profile_image)
     }
   }, [userProfile])
 
@@ -228,6 +230,30 @@ const Profile = (props) => {
     }
   }, [])
 
+  useEffect(() => {
+    if (currentAction === "UPDATE_PROFILE_PICTURE") {
+      toast.success("Profile Image Updated Successfully")
+      localStorage.setItem("profileImage", userProfile?.profile_image)
+    }
+  }, [currentAction])
+
+  const hanldeProfileChange = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      if (!e.target.files[0].type.includes("image")) {
+        toast.error("Please select image file")
+        return
+      }
+      if (e.target.files[0].size / 1000000 > 3) {
+        toast.error("Please select image file with size less than 3MB")
+        return
+      }
+      var profileData = new FormData()
+      profileData.append("id", userId)
+      profileData.append("profile_image", e.target.files[0])
+      dispatch(postUpdateProfilePicture(profileData))
+    }
+  }
+
   return (
     <div className="dashboard-view">
       <Container fluid>
@@ -242,15 +268,16 @@ const Profile = (props) => {
                   <div className="profile_img_details">
                     <div className="city-image profile_img ">
                       {/* <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p> */}
-                      <img src={userprofile} />
+                      <img src={userProfileImage ? process.env.REACT_APP_SERVER_URL + userProfileImage : avatar} />
                       {/* <img src ={avatar}/> */}
                       <div className="profile_edit_img">
                         <label for="edit">
                           <img src={pencil} />
                         </label>
-                        <Form.Check
+                        <Form.Check accept="image/*"
                           type="file"
                           id="edit"
+                          onChange={(e) => hanldeProfileChange(e)}
                         />
                       </div>
                     </div>
@@ -457,20 +484,16 @@ const Profile = (props) => {
                                 <div className="mycontract-box">
                                   <Container className="ms-0">
                                     <Row>
-                                      <Col lg={12}>
+                                      <Col lg={8}>
                                         <div className="add-contact justify-content-between flex-wrap">
                                           <p>Contract Details</p>
                                         </div>
                                       </Col>
-                                      <Col lg={4}>``
+                                      <Col lg={4}>
                                         <div className="add-contact" style={{ float: "right" }}>
                                           <p className="date-add">Date : 23/11/2022</p>
                                         </div>
                                       </Col>
-                                      {/* <Col lg={4}>
-                                        <div className="add-contact">
-                                        </div>
-                                      </Col> */}
                                       <Col lg={8}>
                                         <Form>
                                           <Row>
