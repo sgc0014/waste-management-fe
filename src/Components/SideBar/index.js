@@ -133,8 +133,8 @@ const SideBar = (props) => {
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
   var profile_image = userProfile?.profile_image ?
-    process.env.REACT_APP_SERVER_URL + userProfile?.profile_image : localStorage.getItem('profileImage') ?
-      process.env.REACT_APP_SERVER_URL + localStorage.getItem('profileImage') : avatar
+    'https://api.genio.co.il' + userProfile?.profile_image : localStorage.getItem('profileImage') ?
+      'https://api.genio.co.il' + localStorage.getItem('profileImage') : avatar
   useOutsideAlerter(myPorfileRef, setshowUserDetail)
 
   useEffect(() => {
