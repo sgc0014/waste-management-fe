@@ -389,6 +389,7 @@ function Contracts(props) {
     }
     newVal[CurrentIndex].invited = true;
     newVal[CurrentIndex].added = false;
+    console.log("score rate ==> ", newVal);
     setContactMembers([...newVal]);
   }
 
@@ -573,12 +574,12 @@ function Contracts(props) {
                   </div>
                   <div className="header-right-items">
                     <div className="right-icons">
-                      <Nav.Link>
+                      {/* <Nav.Link>
                         <RiBarChartLine />
                       </Nav.Link>
                       <Nav.Link>
                         <IoNotificationsSharp />{" "}
-                      </Nav.Link>
+                      </Nav.Link> */}
                       {/* <Button variant="" className="add-btn">
                         <MdOutlineAdd />{" "}
                       </Button> */}
@@ -633,7 +634,7 @@ function Contracts(props) {
                       <Tab
                         eventKey="accountInfo"
                         title="Account Info">
-                        <div className="tab-view">
+                        <div className="tab-view p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
                               <Col lg={7}>
@@ -822,7 +823,7 @@ function Contracts(props) {
                         </div>
                       </Tab >
                       <Tab eventKey="contractMembers" title="Contract Members">
-                        <div className="contract-members-tab">
+                        <div className="contract-members-tab p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
                               <Col lg={7}>
@@ -886,7 +887,7 @@ function Contracts(props) {
                                             <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
                                           </div>
                                         </Col>
-                                        {(ContactMembers.length - 1) === index ?
+                                        {(ContactMembers.length - 1) === index && ContactMembers[0]?.invited ?
                                           <Col lg={12}>
                                             <Form.Text className="text-muted my-2 d-block">
                                               <Nav.Link onClick={() => InviteAnotherMember()} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>
@@ -916,7 +917,7 @@ function Contracts(props) {
                       <Tab
                         eventKey="generalSettings"
                         title="General Settings">
-                        <div className="general-settings-tab">
+                        <div className="general-settings-tab p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
                               <Col lg={7}>
@@ -1043,7 +1044,7 @@ function Contracts(props) {
                         eventKey="contractMapCoverage"
                         title="Contract Map Coverage"
                       >
-                        <div className="contract-map-coverage tab-view">
+                        <div className="contract-map-coverage tab-view p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
                               <Col lg={7}>
@@ -1146,7 +1147,7 @@ function Contracts(props) {
                           <div className="tab-view Review">
                             <Row className="justify-content-center" id="printSection">
                               <Col lg={10}>
-                                <div className="account-info">
+                                <div className="account-info d-flex flex-wrap align-items-baseline justify-content-between">
                                   <h3>Contract Details</h3>
                                   <p className="date-add">Date : { }</p>
                                 </div>

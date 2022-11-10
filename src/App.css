@@ -990,6 +990,11 @@ button.navigation-btn.btn {
   .dashboard-table .table tbody tr td {
     white-space: nowrap;
   }
+
+  .dashboard-data-close .dashboard-view {
+    width: calc(100% - 0px);
+    margin-left: 0px;
+  }
 }
 
 @media (max-width: 767px) {
