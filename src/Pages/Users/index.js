@@ -39,12 +39,14 @@ import {
   deleteSingleUser,
   deleteSelectedUsers
 } from "../../Redux/Action/userAction.js";
+import { useLocation } from "react-router-dom";
 
 let PageSize = 10;
 
 const Users = (props) => {
   const { show, handleClose, handleShow } = props;
   const dispatch = useDispatch();
+  const browserLocation = useLocation()
   const { allCustomerUsers, allRoles, successAddCustomerUser, successInviteCustomerUser, singleUser, successUpdateUser, successDeleteUser, successDeleteSelectedUser } = useSelector((state) => state.userReducer);
   const [InviteUserShow, setShow] = useState(false);
   const [addUserShow, setAddShow] = useState(false);
@@ -93,7 +95,7 @@ const Users = (props) => {
     dispatch(getAllCustomerUsers());
     var roleVal = localStorage.getItem("role").trim();
     setRoleVal(roleVal);
-  }, []);
+  }, [browserLocation]);
 
   /* start checkbox */
   const handleAllChange = (e) => {

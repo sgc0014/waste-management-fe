@@ -102,6 +102,7 @@ import {
   setContractActionType,
   ShowCurrentContract
 } from "../../Redux/Action/contractAction.js";
+import avatar from "../../assets/images/Frame.svg"
 // import { truncateSync } from "fs";
 
 function useOutsideAlerter(ref, setState) {
@@ -123,7 +124,7 @@ const SideBar = (props) => {
   const dispatch = useDispatch();
   const location = useLocation();
   const myPorfileRef = useRef(null)
-  const { singleUser } = useSelector((state) => state.userReducer);
+  const { userProfile } = useSelector((state) => state.userReducer);
   const { allContracts } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
@@ -131,7 +132,9 @@ const SideBar = (props) => {
   const [showSidebar, setshowSidebar] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
-
+  var profile_image = userProfile?.profile_image ?
+    process.env.REACT_APP_SERVER_URL + userProfile?.profile_image : localStorage.getItem('profileImage') ?
+      process.env.REACT_APP_SERVER_URL + localStorage.getItem('profileImage') : avatar
   useOutsideAlerter(myPorfileRef, setshowUserDetail)
 
   useEffect(() => {
@@ -283,7 +286,7 @@ const SideBar = (props) => {
                           <div className="account-box" >
                             <div className="user-image">
                               <a onClick={() => handleShowPopup()}>
-                                <img src={userImage} alt="" />
+                                <img src={profile_image} alt="" />
                               </a>
                             </div>
                             {localStorage.getItem("role") === 'admin' && showSidebar ? <div className="user-account">
@@ -307,7 +310,7 @@ const SideBar = (props) => {
                             <div className="user-detail" >
                               <div className="d-flex align-items-center p-4 pb-0">
                                 <div className="user-image-detail">
-                                  <img src={userImage} alt="" />
+                                  <img src={profile_image} alt="" />
                                 </div>
                                 <div className="user-detail-txt">
                                   <h5>{localStorage.getItem("first_name")} {localStorage.getItem("last_name")}</h5>

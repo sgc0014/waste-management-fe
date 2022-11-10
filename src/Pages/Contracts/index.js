@@ -134,7 +134,7 @@ function Contracts(props) {
     dispatch(getAllRoles());
     dispatch(GetServiceLevel());
     dispatch(GetServices());
-  }, []);
+  }, [location]);
 
   const handleCheckboxChange = (e) => {
     const { value, checked } = e.target;

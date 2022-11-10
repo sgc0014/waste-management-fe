@@ -146,8 +146,19 @@
   padding: 4px 5px;
 }
 
+.user-image-detail{
+  height: 40px;
+  width: 40px;
+}
+.user-detail>div{
+  gap: 10px;
+}
 .user-image-detail img {
+  object-fit: cover;
   margin-right: 16px;
+  height: 100%;
+  width: 100%;
+  border-radius: 6.175px;
 }
 
 .user-detail-txt {

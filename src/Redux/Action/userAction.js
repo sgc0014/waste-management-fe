@@ -31,7 +31,8 @@ import {
   POST_UPDATE_PROFILE_DETAILS,
   POST_CHANGE_PASSWORD,
   GET_MY_CONTRACT_DETAILS,
-  GET_EVENT_LOGS
+  GET_EVENT_LOGS,
+  UPDATE_PROFILE_PICTURE
 } from "./types.js";
 
 // Get all customers
@@ -273,6 +274,7 @@ export const getLoginResponse = (res) => {
     localStorage.setItem("last_name", res.data.last_name)
     localStorage.setItem("email", res.data.email)
     localStorage.setItem("token", res.data.token.access);
+    localStorage.setItem("profileImage", res.data.profile_image);
     var role = "customer";
     if (res.data.is_admin) {
       role = "admin";
@@ -412,6 +414,19 @@ export const getEventLogs = (id) => (dispatch) =>
 export const getEventLogsResponse = (response) => {
   return { type: GET_EVENT_LOGS, payload: response };
 };
+
+// Get event logs 
+export const postUpdateProfilePicture = (data) => (dispatch) =>
+  axios
+    .post(`user/updateProfileImage/`, data)
+    .then((response) => dispatch(postUpdateProfilePictureResponse(response)))
+
+export const postUpdateProfilePictureResponse = (response) => {
+  console.log("response", response)
+  return { type: UPDATE_PROFILE_PICTURE, payload: response };
+};
+
+
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_DELETE_CUSTOMER_RESPONSE, payload: {} }),
