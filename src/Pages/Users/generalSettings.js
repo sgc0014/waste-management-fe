@@ -155,11 +155,7 @@ const GeneralSettings = (props) => {
                         Company Name
                       </Form.Label>
                       <Col sm={9}>
-                        <Form.Select aria-label="company name">
-                          <option>Company Name</option>
-                          <option value="3">Google</option>
-                          <option value="1">Tcs</option>
-                        </Form.Select>
+                        <Form.Control type="text" placeholder="" />
                       </Col>
                     </Col>
 
@@ -180,11 +176,11 @@ const GeneralSettings = (props) => {
                     <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail">
                       <Col sm={6}>
                         <Form.Label column sm={4}>
-                          State/Provence
+                          State/Province
                         </Form.Label>
                         <Col sm={9}>
                           <Form.Select aria-label="company name">
-                            <option>Select State/ Provence</option>
+                            <option>Select State/Province</option>
                             <option value="3">Gujarat</option>
                             <option value="1">Maharashtra</option>
                           </Form.Select>

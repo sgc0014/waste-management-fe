@@ -112,7 +112,6 @@ const Profile = (props) => {
 
   useEffect(() => {
     if (userProfile) {
-
       let { first_name, last_name, email, phone, role, profile_image } = userProfile || {}
       setFirstName(first_name)
       setLastName(last_name)
@@ -244,7 +243,7 @@ const Profile = (props) => {
         toast.error("Please select image file")
         return
       }
-      if(e.target.files[0].size/1000000 > 3){
+      if (e.target.files[0].size / 1000000 > 3) {
         toast.error("Please select image file with size less than 3MB")
         return
       }
@@ -485,20 +484,16 @@ const Profile = (props) => {
                                 <div className="mycontract-box">
                                   <Container className="ms-0">
                                     <Row>
-                                      <Col lg={12}>
+                                      <Col lg={8}>
                                         <div className="add-contact justify-content-between flex-wrap">
                                           <p>Contract Details</p>
                                         </div>
                                       </Col>
-                                      <Col lg={4}>``
+                                      <Col lg={4}>
                                         <div className="add-contact" style={{ float: "right" }}>
                                           <p className="date-add">Date : 23/11/2022</p>
                                         </div>
                                       </Col>
-                                      {/* <Col lg={4}>
-                                        <div className="add-contact">
-                                        </div>
-                                      </Col> */}
                                       <Col lg={8}>
                                         <Form>
                                           <Row>
