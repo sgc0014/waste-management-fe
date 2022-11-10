@@ -551,7 +551,7 @@ const Profile = (props) => {
                                                 </div>
 
                                               </Form.Group>
-                                            </Col >
+                                            </Col>
                                             <Col lg={12}>
                                               <Form.Group className="mb-5 services-box" controlId="">
                                                 <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
