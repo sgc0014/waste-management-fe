@@ -392,7 +392,6 @@ export const postChangePasswordeDetailsResponse = (response) => {
   return { type: POST_CHANGE_PASSWORD, payload: { status: response?.status, message: response?.data?.msg } };
 };
 
-
 // Post change password
 export const getMyContractDetails = () => (dispatch) =>
   axios
@@ -412,6 +411,7 @@ export const getEventLogs = (id) => (dispatch) =>
 export const getEventLogsResponse = (response) => {
   return { type: GET_EVENT_LOGS, payload: response };
 };
+
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_DELETE_CUSTOMER_RESPONSE, payload: {} }),

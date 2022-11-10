@@ -1148,9 +1148,14 @@ function Contracts(props) {
                               <Col lg={10}>
                                 <div className="account-info">
                                   <h3>Contract Details</h3>
-                                  <p className="date-add">Date : 23/11/2022</p>
+                                  <p className="date-add">Date : { }</p>
                                 </div>
                               </Col>
+                              {/* <Col lg={4}>
+                                <div className="add-contact" style={{ float: "right" }}>
+                                  <p className="date-add">Date : 23/11/2022</p>
+                                </div>
+                              </Col> */}
                               <Col lg={10}>
                                 <Form>
                                   <Row>

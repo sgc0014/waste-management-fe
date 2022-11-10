@@ -463,7 +463,7 @@ const Profile = (props) => {
                                         </div>
                                       </Col>
                                       <Col lg={4}>
-                                        <div className="add-contact">
+                                        <div className="add-contact" style={{ float: "right" }}>
                                           <p className="date-add">Date : 23/11/2022</p>
                                         </div>
                                       </Col>
