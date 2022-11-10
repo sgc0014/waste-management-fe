@@ -55,7 +55,6 @@ import {
   config,
 } from "@mapbox/search-js-react";
 import { useLocation } from "react-router-dom";
-
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
   const browserLocation = useLocation();
@@ -70,8 +69,8 @@ const AddZone = (props) => {
   const { allVehicle, allVehicleGroup } = useSelector((state) => state.fleetReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
-  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
-  const allZoneTypesUrl = "http://150.136.100.81:8000/api/" + `zone/allZones/`;
+  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
+  const allZoneTypesUrl = "https://api.genio.co.il/api/" + `zone/allZones/`;
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
   const [coordinates, setCoordinates] = useState([]);
   const [allZoneTypes, setallZoneTypes] = useState([]);
@@ -303,7 +302,7 @@ const AddZone = (props) => {
   };
 
   // ===============================Start Zone Add================================
-  const baseZoneTypesurl = "http://150.136.100.81:8000/api/" + `zone/addZone/`;
+  const baseZoneTypesurl = "https://api.genio.co.il/api/" + `zone/addZone/`;
 
   let config = {
     headers: {

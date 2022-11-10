@@ -23,10 +23,9 @@ import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { getLocationTypesList, getLocationDetail, getLocationGroupsList, saveLocationToGroup, setInitialVal, deleteLocationByModelId, deleteSelectedLocations, saveLocation } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
-import { useLocation } from "react-router-dom";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
-const locationUrl = "http://150.136.100.81:8000/api/" + `location/addLocation/`;
+const locationUrl = "https://api.genio.co.il/api/" + `location/addLocation/`;
 let id = 10;
 
 let PageSize = 10;
@@ -38,7 +37,6 @@ const data = [
 
 function Location(props) {
   const dispatch = useDispatch();
-  const browserLocation = useLocation();
   const { show, handleClose, handleShow } = props;
   const { allLocation, allLocationGroup, successAddLocationToGroup, allLocationType, deleteLocationById, successSelectedDeleteLocation, successAddLocation } = useSelector((state) => state.locationReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -170,7 +168,7 @@ function Location(props) {
 
   var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
+  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
 
   let config = {
     headers: {
@@ -180,7 +178,7 @@ function Location(props) {
   };
 
   // ======================Start Add Location Type Handle==================================
-  const baseLocationTypeurl = "http://150.136.100.81:8000/api/" + `location/addLocationType/`;
+  const baseLocationTypeurl = "https://api.genio.co.il/api/" + `location/addLocationType/`;
 
   const locationtypeData = {
     name: nameLocationType,
@@ -192,14 +190,14 @@ function Location(props) {
 
   // ===========================Start Location Type Group====================================
   let tempLocation = [];
-  const locationTypeGroupUrl = "http://150.136.100.81:8000/api/" + `location/addLocationGroup/`;
+  const locationTypeGroupUrl = "https://api.genio.co.il/api/" + `location/addLocationGroup/`;
 
   // ===========================End Location Type Group====================================
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
     dispatch(getLocationDetail());
     getLocation();
-  }, [browserLocation]);
+  }, []);
 
   useEffect(() => {
     if (CheckboxList) {
@@ -334,7 +332,7 @@ function Location(props) {
     setEditId(id);
     setshowEditModal(true);
     axios
-      .get("http://150.136.100.81:8000/api/" + `location/accessSingleLocation/${id}/`, {
+      .get("https://api.genio.co.il/api/" + `location/accessSingleLocation/${id}/`, {
         headers: {
           Accept: "application/json",
           Authorization: `Bearer ${getAccessToken}`,
@@ -399,7 +397,7 @@ function Location(props) {
       toast.error("Please select location type");
       requiredCheck = true;
     }
-    if (addressEdit === "") {
+    if (Address === "") {
       toast.error("Please enter address");
       requiredCheck = true;
     }
@@ -411,7 +409,7 @@ function Location(props) {
       EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
     axios
       .put(
-        "http://150.136.100.81:8000/api/" + `location/accessSingleLocation/${editId}/`,
+        "https://api.genio.co.il/api/" + `location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -538,7 +536,7 @@ function Location(props) {
     dispatch(getLocationGroupsList());
     dispatch(getLocationTypesList());
     dispatch(getAllCustomers())
-  }, [browserLocation]);
+  }, []);
 
   useEffect(() => {
     if (deleteLocationById === 204) {

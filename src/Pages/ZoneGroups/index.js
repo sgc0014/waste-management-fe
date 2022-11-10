@@ -32,16 +32,15 @@ import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomPagination from "../../CustomPagination";
 import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
-
 let PageSize = 10;
 
 function ZoneGroup(props) {
   var Token = "";
   // All Urls
   const browserLocation = useLocation();
-  const locationTypeGroupUrl = "http://150.136.100.81:8000/api/" + `location/addLocationGroup/`;
-  const alllocationTypeGroupUrl = "http://150.136.100.81:8000/api/" + `location/allLocationGroups/`;
-  const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
+  const locationTypeGroupUrl = "https://api.genio.co.il/api/" + `location/addLocationGroup/`;
+  const alllocationTypeGroupUrl = "https://api.genio.co.il/api/" + `location/allLocationGroups/`;
+  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
   const dispatch = useDispatch();
   const {
     allZoneGroups,
