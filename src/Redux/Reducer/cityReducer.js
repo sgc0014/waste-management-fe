@@ -44,11 +44,11 @@ const cityReducer = (state = initialState, action) => {
         ...state,
         selectedCityContacts: action.payload
       }
-    case GET_CITY_CUSTOMERS:
-      return {
-        ...state,
-        selectedCityCustomers: action.payload
-      }
+    // case GET_CITY_CUSTOMERS:
+    //   return {
+    //     ...state,
+    //     selectedCityCustomers: action.payload
+    //   }
     case GET_CITY_VEHICLE:
       return {
         ...state,

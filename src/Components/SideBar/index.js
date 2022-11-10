@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import "../../App.css";
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -105,12 +105,13 @@ const SideBar = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
+  const myPorfileRef = useRef(null)
   const { singleUser } = useSelector((state) => state.userReducer);
   const { allContracts } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);
-  const [showSidebar, setshowSidebar] = useState(true);
+  const [showSidebar, setshowSidebar] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
 
@@ -126,6 +127,13 @@ const SideBar = () => {
     dispatch(logout());
     navigate("/");
   };
+
+  document.addEventListener('mouseup', function (e) {
+    var container = document.getElementsByClassName('user-detail')[0];
+    if (!container?.contains(e.target)) {
+      setshowUserDetail(false);
+    }
+  });
 
   useEffect(() => {
     let base64Url = localStorage.getItem("token")?.split('.')[1]; // token you get
@@ -177,8 +185,8 @@ const SideBar = () => {
                           <img src={SidebarlogoImage} alt="" />
                         </Navbar.Brand>
                         <Nav className="">
-                          <Nav.Link onClick={() => navigate("/features")} className={location.pathname.includes("features") ? "active" : ""}>
-                            <img src={location.pathname.includes("features") ? listicon2 : listicon2_inactive} alt="" />
+                          <Nav.Link onClick={() => navigate("/location")} className={location.pathname.includes("location") ? "active" : ""}>
+                            <img src={location.pathname.includes("location") ? listicon2 : listicon2_inactive} alt="" />
                             {/* <MdOutlineWork /> */}
                           </Nav.Link>
 
@@ -190,14 +198,15 @@ const SideBar = () => {
                           ) : (
                             ""
                           )}
-                          {CheckIsItAccessible("menu", "role") ? (
-                            <Nav.Link onClick={() => navigate("/roles")} className={location.pathname.includes("roles") ? "active" : ""}>
-                              <img src={location.pathname.includes("roles") ? listicon3 : listicon3_inactive} alt="" />
-                              {/* <RiBarChartLine />{" "} */}
-                            </Nav.Link>
-                          ) : (
-                            ""
-                          )}
+
+                          <Nav.Link
+                          // onClick={() => navigate("/roles")} 
+                          // className={location.pathname.includes("roles") ? "active" : ""}
+                          >
+                            <img src={location.pathname.includes("roles") ? listicon3 : listicon3_inactive} alt="" />
+                            {/* <RiBarChartLine />{" "} */}
+                          </Nav.Link>
+
                           {CheckIsItAccessible("menu", "user") ? (
                             <Nav.Link onClick={() => navigate("/users")} className={location.pathname.includes("users") ? "active" : ""}>
                               <img src={location.pathname.includes("users") ? listicon4 : listicon4_inactive} alt="" />
@@ -254,7 +263,7 @@ const SideBar = () => {
                       </div > : ""}
                     {
                       localStorage.getItem("token") ?
-                        (<><div className="account-box">
+                        (<><div className="account-box" ref={myPorfileRef}>
                           <div className="user-image">
                             <a onClick={handleShowPopup}>
                               <img src={userImage} alt="" />
@@ -265,9 +274,9 @@ const SideBar = () => {
                             <h6>Supervisor Account</h6>
                             <img src={chevronRight} alt="" />
                           </div> : ''}
-                     
+
                         </div>
-                        {showSidebar ?
+                          {showSidebar ?
                             <a onClick={() => setshowSidebar(false)}>
                               <div className="back-arrow bottom-back">
                                 <img src={backArrow} alt="" />
@@ -279,7 +288,7 @@ const SideBar = () => {
                               </div>
                             </a>}
                           {showUserDetail &&
-                            <div className="user-detail">
+                            <div className="user-detail" >
                               <div className="d-flex align-items-center p-4 pb-0">
                                 <div className="user-image-detail">
                                   <img src={userImage} alt="" />
@@ -295,17 +304,17 @@ const SideBar = () => {
                               <hr />
                               <ul className="m-0 p-4 py-0 list-unstyled">
                                 <li>
-                                  <a href="/myprofile" className="active">My Profile</a>
+                                  <a className="active" onClick={() => navigate("/myprofile")} style={{ cursor: "pointer" }}>My Profile</a>
                                 </li>
                                 <li>
-                                  <a href="/generalSettings">General Settings</a>
+                                  <a onClick={() => navigate("/generalSettings")} style={{ cursor: "pointer" }}>General Settings</a>
                                 </li>
                               </ul>
                               <hr />
                               <ul className="m-0 p-4 py-0 list-unstyled">
                                 {localStorage.getItem("role") == 'admin' &&
                                   <li>
-                                    <a href="/admin/setup">Admin Dashboard</a>
+                                    <a href="" style={{ cursor: "pointer" }}>Admin Dashboard</a>
                                   </li>}
                                 <li>
                                   <a onClick={handleLogout} style={{ cursor: "pointer" }}>Sign Out</a>
@@ -680,17 +689,17 @@ const SideBar = () => {
                                           User List
                                         </Nav.Link>
                                       </Nav>
-
-                                      <Nav className="">
-                                        <Nav.Link
-                                          onClick={() => navigate("/roles")}
-                                          className={
-                                            path === "/roles" ? "active" : ""
-                                          }
-                                        >
-                                          Roles List
-                                        </Nav.Link>
-                                      </Nav>
+                                      {CheckIsItAccessible("menu", "role") &&
+                                        <Nav className="">
+                                          <Nav.Link
+                                            onClick={() => navigate("/roles")}
+                                            className={
+                                              path === "/roles" ? "active" : ""
+                                            }
+                                          >
+                                            Roles List
+                                          </Nav.Link>
+                                        </Nav>}
                                       {/* 
                                       <Nav className="">
                                         <Nav.Link

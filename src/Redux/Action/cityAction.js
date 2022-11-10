@@ -28,13 +28,13 @@ export const getCityContactsResponse = (contacts) => {
 };
 
 // Get one city customers
-export const getCityCustomers = (id) => dispatch =>
-  axios.get(`city/allCustomersByCity/${id}`)
-    .then((response) => dispatch(getCityCustomersResponse(response.data)))
+// export const getCityCustomers = (id) => dispatch =>
+//   axios.get(`city/allCustomersByCity/${id}`)
+//     .then((response) => dispatch(getCityCustomersResponse(response.data)))
 
-export const getCityCustomersResponse = (customers) => {
-  return { type: GET_CITY_CUSTOMERS, payload: customers };
-};
+// export const getCityCustomersResponse = (customers) => {
+//   return { type: GET_CITY_CUSTOMERS, payload: customers };
+// };
 
 // Get one city Vehicle
 export const getCityVehicles = (id) => dispatch =>

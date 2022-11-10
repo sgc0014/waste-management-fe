@@ -414,6 +414,12 @@ p.contact-email-id {
     margin: 0;
 }
 
+.mycontract-box {
+    background: #FFFFFF;
+    box-shadow: 0px 10px 35px rgb(56 71 109 / 8%);
+    border-radius: 11.05px;
+    padding: 25px;
+}
 
 ul.show-location-list #custom-switch {
     border-radius: 100px;

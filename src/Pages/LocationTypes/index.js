@@ -19,10 +19,13 @@ import {
   deleteSelectedLocationTypes,
   saveLocationType,
 } from "../../Redux/Action/locationAction.js";
+import addLocation from "../../assets/images/add_location.svg";
+import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
 import { IoConstructOutline } from "react-icons/io5";
+import { getAllCustomers } from "../../Redux/Action/userAction";
 
 
 var Token = "";
@@ -39,9 +42,9 @@ function LocationTypes(props) {
   } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   let SERVER_URL = "http://132.145.149.69:8000";
-  const baseURL = `https://api.genio.co.il/api/user/login/`;
-  const baseLocationTypeurl = `https://api.genio.co.il/api/location/addLocationType/`;
-  const allLocationTypesUrl = `https://api.genio.co.il/api/location/allLocationTypes/`;
+  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
+  const baseLocationTypeurl = "https://api.genio.co.il/api/" + `location/addLocationType/`;
+  const allLocationTypesUrl = "https://api.genio.co.il/api/" + `location/allLocationTypes/`;
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
     useState(false);
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
@@ -68,17 +71,15 @@ function LocationTypes(props) {
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [buttonType, setbuttonType] = useState("");
   const [FilterModal, setFilterModal] = useState(false)
-
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [CustomerGroups, setCustomerGroups] = useState("");
+  const [CustomerGroupsEdit, setCustomerGroupsEdit] = useState([]);
 
   const { allCustomer } = useSelector((state) => state.userReducer);
   const [showFilterModal1, setShowFilterModal1] = useState(false);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("");
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
-
-
-
-
 
   const visiblePopup = (val) => {
     setshowPopup(val);
@@ -152,10 +153,15 @@ function LocationTypes(props) {
     if (requiredCheck) {
       return false;
     }
+
+    let tempCustomers = [];
+    CustomerGroups && CustomerGroups?.map((data) => tempCustomers.push(data.id));
+
     const locationtypeData = {
       name: nameLocationType,
       attribute: locationTypeAttribute,
       description: descriptionLocationType,
+      customers: tempCustomers,
     };
     dispatch(saveLocationType(locationtypeData));
   }
@@ -174,6 +180,18 @@ function LocationTypes(props) {
       dispatch(setInitialVal());
     }
   }, [successAddLocationType]);
+
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.map((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
+  console.log("allCustomer in types", allCustomer);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
@@ -197,8 +215,7 @@ function LocationTypes(props) {
     setLocationTypeEditId(editId);
     axios
       .get(
-        `https://api.genio.co.il/api/location/accessSingleLocationType/${editId}/`,
-
+        "https://api.genio.co.il/api/" + `location/accessSingleLocationType/${editId}/`,
         {
           headers: {
             Accept: "application/json",
@@ -211,6 +228,20 @@ function LocationTypes(props) {
         setlocationTypeAttributeEdit(response.data.attribute);
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);
+        let temp = [];
+        response.data?.customers &&
+          response.data?.customers.map((custdata) => {
+            allCustomer?.results?.map((data) => {
+              if (data.id == custdata.id) {
+                temp.push({
+                  id: data.id,
+                  name: data.customer_name,
+                });
+              }
+            });
+          });
+        console.log("check customer groups ==> ", temp, response.data?.customers);
+        setCustomerGroupsEdit(temp);
       });
   }
   //End Lcoation Type Edit
@@ -237,13 +268,18 @@ function LocationTypes(props) {
     if (requiredCheck) {
       return false;
     }
+
+    let tempCustomers = [];
+    CustomerGroupsEdit && CustomerGroupsEdit?.map((data) => tempCustomers.push(data.id));
+
     axios
       .put(
-        `https://api.genio.co.il/api/location/accessSingleLocationType/${locationTypeEditId}/`,
+        "https://api.genio.co.il/api/" + `location/accessSingleLocationType/${locationTypeEditId}/`,
         {
           name: nameLocationTypeEdit,
           description: descriptionLocationTypeEdit,
           attribute: locationTypeAttributeEdit,
+          customers: tempCustomers
         },
         {
           headers: {
@@ -343,6 +379,16 @@ function LocationTypes(props) {
     }
   }, [CheckboxList]);
 
+  const handleAddLocationType = () => {
+    setFilterModal(false);
+    handleShow();
+    dispatch(getAllCustomers());
+    setCustomerGroups([]);
+    setdescriptionLoationType("");
+    setlocationTypeAttribute("");
+    setnameLocationType("");
+  }
+
   return (
     <>
       <div className="dashboard-view">
@@ -422,6 +468,19 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
+                      {CheckIsItAccessible("assignCustomer", "location_type") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={CustomerGroups}
+                            onSelect={(data) => setCustomerGroups(data)}
+                            onRemove={(data) => setCustomerGroups(data)}
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                        </Col>
+                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -529,6 +588,19 @@ function LocationTypes(props) {
                             />
                           </FloatingLabel>
                         </Form.Group>
+                        {CheckIsItAccessible("assignCustomer", "location_type") && (
+                          <Col lg={12} className="my-3">
+                            <Form.Label>Assign Customer(s)</Form.Label>
+                            <Multiselect
+                              options={CustomersOptions}
+                              displayValue="name"
+                              selectedValues={CustomerGroupsEdit}
+                              onSelect={(data) => setCustomerGroupsEdit(data)}
+                              onRemove={(data) => setCustomerGroupsEdit(data)}
+                            />
+                            <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          </Col>
+                        )}
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
@@ -653,6 +725,20 @@ function LocationTypes(props) {
                           </FloatingLabel>
                         </Form.Group>
                       </Col>
+                      {CheckIsItAccessible("assignCustomer", "location_type") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            selectedValues={CustomerGroupsEdit}
+                            onSelect={(data) => setCustomerGroupsEdit(data)}
+                            onRemove={(data) => setCustomerGroupsEdit(data)}
+                            disable
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                        </Col>
+                      )}
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Created by</Form.Label>
@@ -878,7 +964,7 @@ function LocationTypes(props) {
                         )}
                         {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
-                            onClick={() => { setFilterModal(false); handleShow() }}
+                            onClick={() => handleAddLocationType()}
                             icon={addIconColor}
                             name="Add Location Type"
                             className="btn btn-fill"
