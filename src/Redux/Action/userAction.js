@@ -258,10 +258,10 @@ export const getPowerAPITokenResponse = (PowerBIData) => {
   };
 };
 
-// login action
+// login action 
 export const login = (data) => (dispatch) => {
   axios1
-    .post(`http://150.136.100.81:8000/api/user/login/`, data)
+    .post(`https://api.genio.co.il/api/user/login/`, data)
     .then((response) => dispatch(getLoginResponse(response)))
     .catch((e) => dispatch(getLoginErrorResponse(e.response)));
 };
@@ -381,7 +381,6 @@ export const postUpdateProfileDetailsResponse = (profile) => {
   return { type: POST_UPDATE_PROFILE_DETAILS, payload: { profile: profile?.data, status: profile?.status } };
 };
 
-
 // Post change password
 export const postChangePasswordeDetails = (data) => (dispatch) =>
   axios
@@ -413,8 +412,6 @@ export const getEventLogs = (id) => (dispatch) =>
 export const getEventLogsResponse = (response) => {
   return { type: GET_EVENT_LOGS, payload: response };
 };
-
-
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: GET_DELETE_CUSTOMER_RESPONSE, payload: {} }),
