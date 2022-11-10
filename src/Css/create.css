@@ -5,7 +5,8 @@
   /* margin-top: 30px; */
   border-radius: 20px;
 }
-.vehicle-label .form-label{
+
+.vehicle-label .form-label {
   font-weight: 500;
 }
 
@@ -360,7 +361,7 @@ button.btn.zone-btn-save:focus:hover {
   color: #fff;
 }
 
-button.btn.zone-btn-save:disabled{
+button.btn.zone-btn-save:disabled {
   background-color: gray;
 }
 
@@ -388,7 +389,7 @@ mapbox-search-listbox div {
 @media (max-width: 1199px) {}
 
 @media (max-width: 991px) {
-  .zone-map{
+  .zone-map {
     height: auto;
   }
 }

@@ -394,7 +394,6 @@ export const postChangePasswordeDetailsResponse = (response) => {
   return { type: POST_CHANGE_PASSWORD, payload: { status: response?.status, message: response?.data?.msg } };
 };
 
-
 // Post change password
 export const getMyContractDetails = () => (dispatch) =>
   axios

@@ -20,32 +20,36 @@ tr {
 
 .sidebar-view.myContracts .txt-left {
     text-align: left;
-}    
+}
 
 .sidebar-view.myContracts .txt-left {
     text-align: left;
-}    
+}
 
 .sidebar-view-page-title h6 {
     color: #0f1225;
     font-size: 22px;
 }
-.general-border{
+
+.general-border {
     border-bottom: 1px solid #EFF2F5;
     padding-bottom: 48px;
 }
+
 .sidebar-view.myContracts .sidebar-view-sub-menu p {
     text-transform: capitalize;
     width: 85%;
     margin: 0 auto;
     margin-bottom: 20px;
 }
-.pdf-btn{
+
+.pdf-btn {
     padding: 10px 16px !important;
     background-color: #B5B5C3 !important;
     color: #E9E9ED !important;
 }
-.save-btn{
+
+.save-btn {
     background-color: #009EF7 !important;
 }
 
@@ -88,17 +92,24 @@ tr {
     width: 83.33333333%;
     margin: 0 auto;
 }
+
 .tab-view.Review .account-info {
-    margin-bottom: 32px;
+    margin-bottom: 0px;
 }
-.tab-view.Review .form-control:disabled, .tab-view.Review .form-select:disabled{
+
+.tab-view.Review .form-control:disabled,
+.tab-view.Review .form-select:disabled {
     background-color: #F5F8FA;
 }
 
-.tab-view, .contract-members-tab, .general-settings-tab, .contract-map-coverage  {
+.tab-view,
+.contract-members-tab,
+.general-settings-tab,
+.contract-map-coverage {
     border-top: 1px solid #EFF2F5;
 }
-.contract-map-coverage-form{
+
+.contract-map-coverage-form {
     margin-top: 47px;
 }
 
@@ -127,7 +138,7 @@ span.require-star {
 /* tab-1 */
 .tab-view input {
     background-color: #f1f8fb;
-    border: none;
+    /* border: 1px solid #7239EA; */
     padding: 11px;
     font-size: 14px;
 }
@@ -195,6 +206,14 @@ span.error-msg {
     font-size: 13px;
 }
 
+.single .form-check-input {
+    border: 1px solid #7239EA;
+}
+
+.multiple .form-check-input[type='checkbox'] {
+    border: 1px solid #7239EA;
+}
+
 .top-bar ul li a {
     font-weight: 500;
     color: #82828b;
@@ -259,9 +278,10 @@ span.error-msg {
     font-size: 20px;
     line-height: 23px;
     color: #181C32;
-    margin-top: 47px;
+    /* margin-top: 47px; */
 }
-.account-info h3 span{
+
+.account-info h3 span {
     color: #7239EA;
 }
 
@@ -293,6 +313,10 @@ span.error-msg {
 
 .select-zone-number .active {
     border-color: #7239EA;
+}
+
+.tab-view.Review {
+    padding: 25px;
 }
 
 .zone-number-box p {
@@ -391,7 +415,7 @@ p.form-sub-text {
 }
 
 .form-check-input:checked {
-    background-color: #7239EA;
+    /* background-color: #7239EA; */
 }
 
 .services-agreement-box-left {
@@ -420,7 +444,7 @@ p.form-sub-text {
     height: 43px;
 }
 
-.invite-btn button:hover{
+.invite-btn button:hover {
     background-color: #009EF7;
     color: #FFFFFF;
 }
@@ -436,11 +460,12 @@ p.form-sub-text {
 .contract-map-coverage .map-box img {
     width: 100%;
 }
-.Review .form-sub-text{
+
+.Review .form-sub-text {
     margin-top: 33px;
 }
 
-.review-contact-form{
+.review-contact-form {
     padding: 40px 0;
     border-top: 1px solid #EFF2F5;
     border-bottom: 1px solid #EFF2F5;

@@ -358,7 +358,8 @@ const SideBar = (props) => {
                                   <h6>Configuration</h6>
                                 </div>
                                 <div className="sidebar-view-sub-menu">
-                                  <p>Fleet & Customers Management</p>
+                                  {localStorage.getItem("role") === 'admin' &&
+                                    <p>Fleet & Customers Management</p>}
                                   <div className="subMenu-List">
                                     <Accordion defaultActiveKey="0">
                                       <Accordion.Item eventKey="0">
@@ -606,8 +607,8 @@ const SideBar = (props) => {
                                       )}
                                     </Accordion>
                                   </div>
-                                  {CheckIsItAccessible("menu", "object") ||
-                                    CheckIsItAccessible("menu", "city") ? (
+                                  {(CheckIsItAccessible("menu", "object") ||
+                                    CheckIsItAccessible("menu", "city")) && localStorage.getItem("role") === 'admin' ? (
                                     <p>Objects & Fields Properties</p>
                                   ) : (
                                     ""
