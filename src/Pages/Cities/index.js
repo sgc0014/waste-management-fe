@@ -55,11 +55,13 @@ import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import "../../Css/Cities.css";
+import { useLocation } from "react-router-dom";
 let PageSize = 10;
 
 function Cities(props) {
   const customerRef = React.useRef(null);
   const { show, handleClose, handleShow } = props;
+  const browserLocation = useLocation();
   const dispatch = useDispatch();
   const { allCity, successAddedCities, successDeletedCity, selectedCityDetails,
     selectedCityContacts, selectedCityVehicles } = useSelector(
@@ -152,7 +154,7 @@ function Cities(props) {
   useEffect(() => {
     dispatch(getAllCities());
     dispatch(getAllCustomers());
-  }, []);
+  }, [browserLocation]);
 
   useEffect(() => {
     var tempCustomers = [];

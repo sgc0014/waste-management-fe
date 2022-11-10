@@ -455,18 +455,22 @@ const Profile = (props) => {
                               </Col>
                               <Col lg={12}>
                                 <div className="mycontract-box">
-                                  <Container>
+                                  <Container className="ms-0">
                                     <Row>
-                                      <Col lg={8}>
-                                        <div className="add-contact">
+                                      <Col lg={12}>
+                                        <div className="add-contact justify-content-between flex-wrap">
                                           <p>Contract Details</p>
                                         </div>
                                       </Col>
-                                      <Col lg={4}>
-                                        <div className="add-contact">
+                                      <Col lg={4}>``
+                                        <div className="add-contact" style={{ float: "right" }}>
                                           <p className="date-add">Date : 23/11/2022</p>
                                         </div>
                                       </Col>
+                                      {/* <Col lg={4}>
+                                        <div className="add-contact">
+                                        </div>
+                                      </Col> */}
                                       <Col lg={8}>
                                         <Form>
                                           <Row>

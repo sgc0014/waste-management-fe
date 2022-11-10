@@ -31,9 +31,11 @@ import {
 import CustomPagination from "../../CustomPagination";
 import { getAllCustomers, getAllCustomerTypes } from "../../Redux/Action/userAction";
 import { Multiselect } from "multiselect-react-dropdown";
+import { useLocation } from "react-router-dom";
 
 // const Zones = (props) => {
 function Zones(props) {
+  const browserLocation = useLocation();
   const baseURL = "http://150.136.100.81:8000/api/" + `user/login/`;
   const baseZoneTypesurl = "http://150.136.100.81:8000/api/" + `zone/addZoneType/`;
   var Token = "";
@@ -85,7 +87,7 @@ function Zones(props) {
   useEffect(() => {
     dispatch(getZoneTypesList());
     dispatch(getAllCustomers());
-  }, []);
+  }, [browserLocation]);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;

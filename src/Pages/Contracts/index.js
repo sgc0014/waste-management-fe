@@ -92,6 +92,7 @@ function Contracts(props) {
   const [hideBottomSection, sethideBottomSection] = useState(true);
   const [GeneralSettingId, setGeneralSettingId] = useState("");
   const [MapCoverageId, setMapCoverageId] = useState("");
+  const [CountInvitedMembers, setCountInvitedMembers] = useState(0);
 
   useEffect(() => {
     setPath(location?.pathname);
@@ -129,6 +130,16 @@ function Contracts(props) {
       setNumberOfZones("");
     }
   }, [currentAction]);
+
+  useEffect(() => {
+    var totalInvitedMembers = 0;
+    ContactMembers.map((data, index) => {
+      if (data.invited) {
+        totalInvitedMembers += 1;
+      }
+    });
+    setCountInvitedMembers(totalInvitedMembers);
+  }, [ContactMembers]);
 
   useEffect(() => {
     dispatch(getAllRoles());
@@ -380,15 +391,15 @@ function Contracts(props) {
       toast.error("Please select role");
       requiredCheck = true;
     }
-    if (email === 0) {
+    if (email === "") {
       toast.error("Please enter email");
       requiredCheck = true;
     }
     if (requiredCheck) {
       return false;
     }
-    newVal[CurrentIndex].invited = true;
-    newVal[CurrentIndex].added = false;
+    newVal[indx].invited = true;
+    newVal[indx].added = false;
     setContactMembers([...newVal]);
   }
 
@@ -573,12 +584,12 @@ function Contracts(props) {
                   </div>
                   <div className="header-right-items">
                     <div className="right-icons">
-                      <Nav.Link>
+                      {/* <Nav.Link>
                         <RiBarChartLine />
                       </Nav.Link>
                       <Nav.Link>
                         <IoNotificationsSharp />{" "}
-                      </Nav.Link>
+                      </Nav.Link> */}
                       {/* <Button variant="" className="add-btn">
                         <MdOutlineAdd />{" "}
                       </Button> */}
@@ -633,7 +644,7 @@ function Contracts(props) {
                       <Tab
                         eventKey="accountInfo"
                         title="Account Info">
-                        <div className="tab-view">
+                        <div className="tab-view p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
                               <Col lg={7}>
@@ -764,7 +775,7 @@ function Contracts(props) {
                                                 <p>Use images to enhance your post flow</p>
                                               </div>
                                             </div>
-                                            <div className="services-agreement-box-right">
+                                            <div className="services-agreement-box-right single">
                                               <Form.Check
                                                 name="group1"
                                                 type="radio"
@@ -791,7 +802,7 @@ function Contracts(props) {
                                                 <p>Use images to enhance your post flow</p>
                                               </div>
                                             </div>
-                                            <div className="services-agreement-box-right">
+                                            <div className="services-agreement-box-right multiple">
                                               <Form.Check
                                                 name="group3"
                                                 type="checkbox"
@@ -822,12 +833,12 @@ function Contracts(props) {
                         </div>
                       </Tab >
                       <Tab eventKey="contractMembers" title="Contract Members">
-                        <div className="contract-members-tab">
+                        <div className="contract-members-tab p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
                               <Col lg={7}>
                                 <div className="account-info">
-                                  <h3>Invite Contract Members <a href="#" style={{ color: "#7239EA", textDecoration: "none" }}>(1 invited)</a></h3>
+                                  <h3>Invite Contract Members {CountInvitedMembers > 0 && <a style={{ color: "#7239EA", textDecoration: "none" }}>({CountInvitedMembers} invited)</a>}</h3>
                                   <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                                 </div>
                               </Col>
@@ -886,7 +897,7 @@ function Contracts(props) {
                                             <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
                                           </div>
                                         </Col>
-                                        {(ContactMembers.length - 1) === index ?
+                                        {(ContactMembers.length - 1) === index && ContactMembers[0]?.invited ?
                                           <Col lg={12}>
                                             <Form.Text className="text-muted my-2 d-block">
                                               <Nav.Link onClick={() => InviteAnotherMember()} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>
@@ -916,7 +927,7 @@ function Contracts(props) {
                       <Tab
                         eventKey="generalSettings"
                         title="General Settings">
-                        <div className="general-settings-tab">
+                        <div className="general-settings-tab p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
                               <Col lg={7}>
@@ -1043,7 +1054,7 @@ function Contracts(props) {
                         eventKey="contractMapCoverage"
                         title="Contract Map Coverage"
                       >
-                        <div className="contract-map-coverage tab-view">
+                        <div className="contract-map-coverage tab-view p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
                               <Col lg={7}>
@@ -1146,11 +1157,16 @@ function Contracts(props) {
                           <div className="tab-view Review">
                             <Row className="justify-content-center" id="printSection">
                               <Col lg={10}>
-                                <div className="account-info">
+                                <div className="account-info d-flex flex-wrap align-items-baseline justify-content-between">
                                   <h3>Contract Details</h3>
-                                  <p className="date-add">Date : 23/11/2022</p>
+                                  <p className="date-add">Date : { }</p>
                                 </div>
                               </Col>
+                              {/* <Col lg={4}>
+                                <div className="add-contact" style={{ float: "right" }}>
+                                  <p className="date-add">Date : 23/11/2022</p>
+                                </div>
+                              </Col> */}
                               <Col lg={10}>
                                 <Form>
                                   <Row>
@@ -1281,7 +1297,7 @@ function Contracts(props) {
                                                   <p>Use images to enhance your post flow</p>
                                                 </div>
                                               </div>
-                                              <div className="services-agreement-box-right">
+                                              <div className="services-agreement-box-right ">
                                                 <Form.Check
                                                   name="group3"
                                                   type="checkbox"

@@ -26,6 +26,7 @@ import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
 import { IoConstructOutline } from "react-icons/io5";
 import { getAllCustomers } from "../../Redux/Action/userAction";
+import { useLocation } from "react-router-dom";
 
 
 var Token = "";
@@ -33,7 +34,7 @@ let PageSize = 10;
 
 function LocationTypes(props) {
   // All Urls
-
+  const browserLocation = useLocation();
   const {
     suceessDeleteLocationType,
     allLocationType,
@@ -123,7 +124,7 @@ function LocationTypes(props) {
     setAccessToken(localStorage.getItem("token"));
     getLocationType();
     // dispatch(getLocationDetail());
-  }, [locationType]);
+  }, [locationType, browserLocation]);
 
   let config = {
     headers: {
