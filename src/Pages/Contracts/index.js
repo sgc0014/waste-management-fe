@@ -765,7 +765,7 @@ function Contracts(props) {
                                                 <p>Use images to enhance your post flow</p>
                                               </div>
                                             </div>
-                                            <div className="services-agreement-box-right">
+                                            <div className="services-agreement-box-right single">
                                               <Form.Check
                                                 name="group1"
                                                 type="radio"
@@ -792,7 +792,7 @@ function Contracts(props) {
                                                 <p>Use images to enhance your post flow</p>
                                               </div>
                                             </div>
-                                            <div className="services-agreement-box-right">
+                                            <div className="services-agreement-box-right multiple">
                                               <Form.Check
                                                 name="group3"
                                                 type="checkbox"
@@ -1287,7 +1287,7 @@ function Contracts(props) {
                                                   <p>Use images to enhance your post flow</p>
                                                 </div>
                                               </div>
-                                              <div className="services-agreement-box-right">
+                                              <div className="services-agreement-box-right ">
                                                 <Form.Check
                                                   name="group3"
                                                   type="checkbox"

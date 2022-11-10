@@ -159,7 +159,7 @@ button.view-control-btn {
 .form-check-input[type='checkbox'] {
   border-radius: 0.25em;
   background-color: #eff2f5;
-  border: none;
+  /* border: 1px solid #7239EA; */
   height: 20px;
   width: 20px;
   margin-top: 0;
