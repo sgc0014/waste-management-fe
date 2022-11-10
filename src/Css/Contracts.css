@@ -138,7 +138,7 @@ span.require-star {
 /* tab-1 */
 .tab-view input {
     background-color: #f1f8fb;
-    border: none;
+    /* border: 1px solid #7239EA; */
     padding: 11px;
     font-size: 14px;
 }
@@ -204,6 +204,14 @@ span.error-msg {
 
 .tab-view .top-bar ul li {
     font-size: 13px;
+}
+
+.single .form-check-input {
+    border: 1px solid #7239EA;
+}
+
+.multiple .form-check-input[type='checkbox'] {
+    border: 1px solid #7239EA;
 }
 
 .top-bar ul li a {
@@ -306,6 +314,7 @@ span.error-msg {
 .select-zone-number .active {
     border-color: #7239EA;
 }
+
 .tab-view.Review {
     padding: 25px;
 }

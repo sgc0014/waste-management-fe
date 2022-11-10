@@ -455,7 +455,7 @@ const Profile = (props) => {
                               </Col>
                               <Col lg={12}>
                                 <div className="mycontract-box">
-                                  <Container>
+                                  <Container className="ms-0">
                                     <Row>
                                       <Col lg={12}>
                                         <div className="add-contact justify-content-between flex-wrap">
