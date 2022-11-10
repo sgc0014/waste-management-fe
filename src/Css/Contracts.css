@@ -415,7 +415,7 @@ p.form-sub-text {
 }
 
 .form-check-input:checked {
-    background-color: #7239EA;
+    /* background-color: #7239EA; */
 }
 
 .services-agreement-box-left {
