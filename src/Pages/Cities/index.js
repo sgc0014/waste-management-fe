@@ -85,6 +85,7 @@ function Cities(props) {
   const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [CityCustomer, setCityCustomer] = useState([]);
   const [CityLocation, setCityLocation] = useState("");
+  const [VehiclesCount, setVehilesCount] = useState(0)
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
@@ -163,6 +164,19 @@ function Cities(props) {
     });
     setCustomerOptions([...tempCustomers]);
   }, [allCustomer]);
+
+  useEffect(() => {
+    let vehicles = 0
+
+
+    selectedCityVehicles?.results.forEach((item) => {
+      item?.vehicle?.forEach((vehicle) => {
+        vehicles += 1
+      })
+    })
+
+    setVehilesCount(vehicles)
+  }, [selectedCityVehicles])
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
@@ -569,7 +583,7 @@ function Cities(props) {
           </Row>}
 
           <Row className="mt-3">
-            <Col xl={4}>
+            <Col md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   {CheckIsItAccessible("add", "city") && (
@@ -761,7 +775,7 @@ function Cities(props) {
                 </div>
               </div>
             </Col>
-            <Col xl={8}>
+            <Col md={8}>
               <Row>
                 <Col lg={12}>
                   {selectedCityDetails &&
@@ -804,7 +818,7 @@ function Cities(props) {
                               <p>Customers</p>
                             </div>
                             <div className="data-box">
-                              <h5>{selectedCityVehicles?.count ?? 0}</h5>
+                              <h5>{VehiclesCount ?? 0}</h5>
                               <p>Vehicles</p>
                             </div>
                           </div>
@@ -1344,55 +1358,61 @@ function Cities(props) {
                                                     aria-label="option 1"
                                                   />
                                                 </th>
-                                                <th>CUSTOMER Name</th>
+                                                <th>Vehicle Name</th>
                                                 <th>TYPE</th>
-                                                <th>ZONE</th>
+                                                <th>DRIVER</th>
                                                 <th>Created by</th>
                                                 <th>Actions</th>
                                               </tr>
                                             </thead>
                                             <tbody>
-                                              <tr>
-                                                <td>
-                                                  <Form.Check
-                                                    className="table-check-box"
-                                                    aria-label="option 1"
-                                                  />
-                                                </td>
-                                                <td>
-                                                  <p className="name-key">
-                                                    34-565756
-                                                  </p>
-                                                </td>
-                                                <td>Sub-Contractor</td>
-                                                <td>
-                                                  <span className="table-badge">
-                                                    Zone A
-                                                  </span>
-                                                </td>
-                                                <td>Supervisor</td>
-                                                <td>
-                                                  <Dropdown className="action-dropdown">
-                                                    <Dropdown.Toggle
-                                                      variant=""
-                                                      id="dropdown-basic"
-                                                    >
-                                                      Action
-                                                    </Dropdown.Toggle>
-                                                    <Dropdown.Menu>
-                                                      <Dropdown.Item href="#">
-                                                        View
-                                                      </Dropdown.Item>
-                                                      <Dropdown.Item href="#">
-                                                        Edit
-                                                      </Dropdown.Item>
-                                                      <Dropdown.Item href="#">
-                                                        Delete
-                                                      </Dropdown.Item>
-                                                    </Dropdown.Menu>
-                                                  </Dropdown>
-                                                </td>
-                                              </tr>
+                                              {
+                                                selectedCityVehicles &&
+                                                selectedCityVehicles?.results.map((item) => (
+                                                  item?.vehicle?.map((vehicle) => (
+                                                    <tr>
+                                                      <td>
+                                                        <Form.Check
+                                                          className="table-check-box"
+                                                          aria-label="option 1"
+                                                        />
+                                                      </td>
+                                                      <td>
+                                                        <p className="name-key">
+                                                          {vehicle?.name}
+                                                        </p>
+                                                      </td>
+                                                      <td>{vehicle?.type}</td>
+                                                      <td>
+                                                        <span className="table-badge">
+                                                          {vehicle?.driver}
+                                                        </span>
+                                                      </td>
+                                                      <td>{item?.created_by?.username}</td>
+                                                      <td>
+                                                        <Dropdown className="action-dropdown">
+                                                          <Dropdown.Toggle
+                                                            variant=""
+                                                            id="dropdown-basic"
+                                                          >
+                                                            Action
+                                                          </Dropdown.Toggle>
+                                                          <Dropdown.Menu>
+                                                            <Dropdown.Item href="#">
+                                                              View
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item href="#">
+                                                              Edit
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item href="#">
+                                                              Delete
+                                                            </Dropdown.Item>
+                                                          </Dropdown.Menu>
+                                                        </Dropdown>
+                                                      </td>
+                                                    </tr>)
+                                                  )))
+                                              }
                                             </tbody>
                                           </Table>
                                         </div>
