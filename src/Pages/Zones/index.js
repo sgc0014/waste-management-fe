@@ -16,7 +16,7 @@ import Header from "../../Components/Header";
 import "../../Css/Zones.css";
 
 const Zones = (props) => {
-  const { show, handleClose, handleShow } = props;
+  const { handleShow } = props;
 
   return (
     <div className="dashboard-view">

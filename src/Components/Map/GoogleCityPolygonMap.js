@@ -23,6 +23,7 @@ const GoogleCityPolygonMap = (props) => {
 
   useEffect(() => {
     initMap();
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

@@ -1,8 +1,6 @@
 import axios from "../../axiosConfig.js";
 import {
   GET_ALL_OBJECTS,
-  GET_ADDED_CITIES_RESPONSE,
-  GET_DELETED_CITY_RESPONSE,
 } from "./types.js";
 
 // Get all objects

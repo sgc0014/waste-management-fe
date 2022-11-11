@@ -144,6 +144,7 @@ const SideBar = (props) => {
 
   useEffect(() => {
     dispatch(getAllContracts());
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLogout = () => {
@@ -162,7 +163,7 @@ const SideBar = (props) => {
       let decodedData = JSON.parse(Buffer.from(base64, 'base64')?.toString('binary'));
       const User_Id = decodedData?.user_id;
       dispatch(getSingleUser(User_Id));
-    }
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [sidebarShow, setSidebarShow] = useState(false);

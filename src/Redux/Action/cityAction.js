@@ -5,8 +5,10 @@ import {
   GET_DELETED_CITY_RESPONSE,
   GET_CITY_DETAILS,
   GET_CITY_CONTACTS,
-  GET_CITY_CUSTOMERS,
   GET_CITY_VEHICLE,
+  POST_ADD_CITY_CONTACT,
+  PUT_UPDATE_CITY_CONTACT,
+  DELETE_CITY_CONTACT,
 } from "./types.js";
 
 // Get one city details
@@ -73,6 +75,36 @@ export const deleteCity = (id) => (dispatch) =>
 
 export const getDeletedCityResponse = (deletedCities) => {
   return { type: GET_DELETED_CITY_RESPONSE, payload: deletedCities };
+};
+
+// Add City Contact
+export const postAddCityContact = (data) => (dispatch) =>
+  axios
+    .post("city/addContact/", data)
+    .then((response) => dispatch(postAddCityContactResponse(response)));
+
+const postAddCityContactResponse = (addedContactRes) => {
+  return { type: POST_ADD_CITY_CONTACT, payload: addedContactRes };
+};
+
+// Update City Contact
+export const putUpdateCityContact = (id, data) => (dispatch) =>
+  axios
+    .put(`/city/accessSingleContact/${id}`, data)
+    .then((response) => dispatch(putUpdateCityContactResponse(response)));
+
+const putUpdateCityContactResponse = (updatedContactRes) => {
+  return { type: PUT_UPDATE_CITY_CONTACT, payload: updatedContactRes };
+};
+
+// Delete City Contact
+export const deleteCityContact = (id) => (dispatch) =>
+  axios
+    .delete(`/city/accessSingleContact/${id}`)
+    .then((response) => dispatch(deleteCityContactResponse(response)));
+
+const deleteCityContactResponse = (deletedContactRes) => {
+  return { type: DELETE_CITY_CONTACT, payload: deletedContactRes };
 };
 
 export const setInitialVal = () => (dispatch) => {

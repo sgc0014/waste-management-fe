@@ -77,6 +77,7 @@ const AddGroup = (props) => {
   useEffect(() => {
     dispatch(getLocationDetail());
     dispatch(getAllCustomers());
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const createLocationTypeGroup = (e) => {

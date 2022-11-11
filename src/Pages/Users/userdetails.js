@@ -7,31 +7,26 @@ import {
   Button,
   Table,
   Nav,
-  Dropdown,
-  Pagination,
   Modal,
   Tab,
 } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import { IoNotificationsSharp } from "react-icons/io5";
-import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { BiSearch } from "react-icons/bi";
-import { AiOutlineSetting } from "react-icons/ai";
-import { RiDeleteBin6Line } from "react-icons/ri";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import addInviteUser from "../../assets/images/add-Invite-User.svg";
-import deleteicon from "../../assets/images/delete.svg";
-import userprofile from "../../assets/images/profile-svg.svg"
+// import { useParams } from "react-router-dom";
+// import { IoNotificationsSharp } from "react-icons/io5";
+// import { MdOutlineAdd } from "react-icons/md";
+// import { RiBarChartLine } from "react-icons/ri";
+// import FloatingLabel from "react-bootstrap/FloatingLabel";
+// import { BiSearch } from "react-icons/bi";
+// import { AiOutlineSetting } from "react-icons/ai";
+// import { RiDeleteBin6Line } from "react-icons/ri";
+// import addIconColor from "../../assets/images/add-iconColor.svg";
+// import addInviteUser from "../../assets/images/add-Invite-User.svg";
+// import deleteicon from "../../assets/images/delete.svg";
+// import userprofile from "../../assets/images/profile-svg.svg"
 import editdelete from "../../assets/images/editdelete.svg";
 import pencil from "../../assets/images/pen-to-square-regular.svg"
-
-import { HiFilter } from 'react-icons/hi';
 import Header from "../../Components/Header";
 import "../../Css/UserList.css";
-import { DataTable } from "../../Components";
 import { ToastContainer, toast } from "react-toastify";
 import {
   getSingleUser,
@@ -42,8 +37,8 @@ import {
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
 
-const UserDetails = (props) => {
-  const { show, handleClose, handleShow } = props;
+const UserDetails = () => {
+  // const { show, handleClose, handleShow } = props;
   const { singleUser, allRoles, successDeleteUser, successUpdateUser } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -60,11 +55,12 @@ const UserDetails = (props) => {
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const InviteUserHandleClose = () => setShow(false);
-  const InviteUserHandleShow = () => setShow(true);
+  // const InviteUserHandleShow = () => setShow(true);
 
   useEffect(() => {
     dispatch(getSingleUser(userId));
     dispatch(getAllRoles());
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -86,7 +82,7 @@ const UserDetails = (props) => {
       dispatch(setInitialVal());
       toast.success("User deleted successfully.");
       navigate("/users");
-    }
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteUser]);
 
   const handleUpdateUser = () => {
@@ -126,7 +122,7 @@ const UserDetails = (props) => {
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
       setActionType('view');
-    }
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateUser]);
 
   return (
@@ -146,7 +142,7 @@ const UserDetails = (props) => {
                       {/* <img src={userprofile} /> */}
                       <div className="profile_edit_img">
                         <label for="edit">
-                          <img src={pencil} />
+                          <img src={pencil} alt="pencilIcon" />
                         </label>
                         <Form.Check
                           type="file"
@@ -274,7 +270,7 @@ const UserDetails = (props) => {
                                                 })
                                               }
                                               {
-                                                ActionType != 'view' &&
+                                                ActionType !== 'view' &&
                                                 <div className="profile_page_button">
                                                   <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateUser()}>Save</button>
                                                   <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button>
@@ -292,7 +288,7 @@ const UserDetails = (props) => {
 
                                       <div className="city-location-right text-right">
                                         {ActionType === 'view' &&
-                                          <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={editdelete} alt="" /></a>}
+                                          <button onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={editdelete} alt="" /></button>}
                                         <Button className="city-location-btn-delete ms-3" variant="" onClick={() => setActionType('edit')} disabled={ActionType === 'edit'} >Edit</Button>
                                       </div >
                                     </Col >

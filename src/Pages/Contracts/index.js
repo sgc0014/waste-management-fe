@@ -105,6 +105,7 @@ function Contracts(props) {
     setPath(location?.pathname);
     setgeofenceRadius(500);
     dispatch(AddNewContract(false))
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -140,6 +141,7 @@ function Contracts(props) {
 
   useEffect(() => {
     dispatch(getCountryInfo())
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {

@@ -141,11 +141,12 @@ ul.zone-list-data li:hover .left-items p {
   width: 100%;
 }
 
-.map-control-view a {
+.map-control-view button {
   padding: 14px 11px;
+  border: none;
 }
 
-.map-control-view a:first-child {
+.map-control-view button:first-child {
   border-bottom: 1px solid #eff2f5;
 }
 

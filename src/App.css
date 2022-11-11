@@ -931,8 +931,10 @@ button.navigation-btn.btn {
     font-size: 11px;
   }
 
-  .footer-right a {
+  .footer-right button {
     font-size: 11px;
+    background: transparent;
+    border: none;
   }
 
   .pagination .page-item .page-link {
