@@ -68,6 +68,7 @@ const GeneralSettings = (props) => {
     setuserId(User_Id);
     dispatch(getSingleUser(User_Id));
     dispatch(getAllRoles());
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

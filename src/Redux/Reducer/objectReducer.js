@@ -1,7 +1,5 @@
 import {
   GET_ALL_OBJECTS,
-  GET_ADDED_CITIES_RESPONSE,
-  GET_DELETED_CITY_RESPONSE,
 } from "../Action/types.js";
 
 const initialState = {
@@ -17,7 +15,6 @@ const objectReducer = (state = initialState, action) => {
         ...state,
         allObject: action.payload,
       };
-      break;
     // case GET_ADDED_CITIES_RESPONSE:
     //   return {
     //     ...state,

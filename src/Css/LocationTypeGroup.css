@@ -76,6 +76,7 @@
 }
 
 .add-location-icon {
+  border: none !important;
   position: absolute;
   right: 5px;
   top: -35px;

@@ -87,6 +87,7 @@ const AddType = (props) => {
 
   useEffect(() => {
     dispatch(getAllCustomers());
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
 
   return (

@@ -1,19 +1,14 @@
-import React, { useEffect, useState, useMemo, useCallback } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import {
   Col,
   Row,
   Form,
   Container,
-  Stack,
   Button,
   Nav,
-  Navbar,
-  NavLink,
   Modal,
-  Pagination,
 } from "react-bootstrap";
-import MapboxMap from "../../Components/Map/MapboxMap";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import PolygonGoogleMap from "../../Components/Map/PolygonGoogleMap";
 import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
@@ -28,10 +23,7 @@ import deleteIcon from "../../assets/images/delete.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
-import zoneMap from "../../assets/images/zone-demo-map.png";
-import closeIcon from "../../assets/images/close.svg";
 import addLocation from "../../assets/images/add_location.svg";
-import directionscar from "../../assets/images/directions_car.svg";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
@@ -48,12 +40,6 @@ import {
 } from "../../Redux/Action/zoneAction.js";
 import { getAllVehicles, getAllVehicleGroups } from "../../Redux/Action/fleetAction.js";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  AddressAutofill,
-  AddressMinimap,
-  useConfirmAddress,
-  config,
-} from "@mapbox/search-js-react";
 import { useLocation } from "react-router-dom";
 const AddZone = (props) => {
   const { show, handleClose, handleShow } = props;
@@ -69,10 +55,10 @@ const AddZone = (props) => {
   const { allVehicle, allVehicleGroup } = useSelector((state) => state.fleetReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
-  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
-  const allZoneTypesUrl = "https://api.genio.co.il/api/" + `zone/allZones/`;
+  // const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
+  const allZoneTypesUrl = "https://api.genio.co.il/api/zone/allZones/";
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
-  const [coordinates, setCoordinates] = useState([]);
+  // const [coordinates, setCoordinates] = useState([]);
   const [allZoneTypes, setallZoneTypes] = useState([]);
   const [zone, setZone] = React.useState(null);
   const [ZoneEdit, setZoneEdit] = React.useState(false);
@@ -80,14 +66,14 @@ const AddZone = (props) => {
   const [DeleteId, setDeleteId] = React.useState("");
   const [ModelShow, setShow] = useState(false);
   const [Address, setAddress] = useState("");
-  const [AutocompleteList, setAutocompleteList] = useState([]);
+  // const [AutocompleteList, setAutocompleteList] = useState([]);
   const [coords, setcoords] = useState({ center: "" });
   const [zoneTypesName, setZoneTypesName] = useState("");
   const [zoneType, setZoneType] = useState("");
   const [CurrentPageZone, setCurrentPageZone] = useState(1);
   const [EditZoneName, setEditZoneName] = useState("");
   const [EditZoneType, setEditZoneType] = useState("");
-  const [EditZoneCoords, setEditZoneCoords] = useState({ center: "" });
+  // const [EditZoneCoords, setEditZoneCoords] = useState({ center: "" });
   const [EditZonePolygons, setEditZonePolygons] = useState([]);
   const [MapEditMode, setMapEditMode] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
@@ -96,10 +82,10 @@ const AddZone = (props) => {
   const [MultipleVehicle, setMultipleVehicle] = useState([]);
   const [EditSelectedVehicle, setEditSelectedVehicle] = useState([]);
   const [MapBoxToken, setMapBoxToken] = useState("");
-  const [showFormExpanded, setShowFormExpanded] = useState(false);
-  const [showMinimap, setShowMinimap] = useState(false);
+  // const [showFormExpanded, setShowFormExpanded] = useState(false);
+  // const [showMinimap, setShowMinimap] = useState(false);
   const [feature, setFeature] = useState([]);
-  const [showValidationText, setShowValidationText] = useState(false);
+  // const [showValidationText, setShowValidationText] = useState(false);
   const [PolygonFeature, setPolygonFeature] = useState([]);
   const [EditFeature, setEditFeature] = useState([]);
   const [EditPolygonFeature, setEditPolygonFeature] = useState([]);
@@ -115,31 +101,31 @@ const AddZone = (props) => {
   const handleDeleteModalClose = () => setshowDeleteModal(false);
 
   var Token = "";
-  const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
+  // const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
   let PageSize = 10;
-  const demo = {
-    gmap2:
-      '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d65364585.55409236!2d83.7740099433532!3d-0.6795618449940207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660046979989!5m2!1sen!2sin" width="300" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
-    gmap: '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d125155.04303516205!2d77.63299624541332!3d11.400639083320366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660045610978!5m2!1sen!2sin" width="470" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
-  };
+  // const demo = {
+  //   gmap2:
+  //     '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d65364585.55409236!2d83.7740099433532!3d-0.6795618449940207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660046979989!5m2!1sen!2sin" width="300" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+  //   gmap: '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d125155.04303516205!2d77.63299624541332!3d11.400639083320366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660045610978!5m2!1sen!2sin" width="470" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+  // };
 
-  function Iframe(props) {
-    return (
-      <div
-        dangerouslySetInnerHTML={{ __html: props.iframe ? props.iframe : "" }}
-      />
-    );
-  }
+  // function Iframe(props) {
+  //   return (
+  //     <div
+  //       dangerouslySetInnerHTML={{ __html: props.iframe ? props.iframe : "" }}
+  //     />
+  //   );
+  // }
 
   /* Start Autocomplete code */
-  const uuidv4 = () => {
-    return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
-      (
-        c ^
-        (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
-      ).toString(16)
-    );
-  };
+  // const uuidv4 = () => {
+  //   return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
+  //     (
+  //       c ^
+  //       (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
+  //     ).toString(16)
+  //   );
+  // };
 
   const handleAddZones = () => {
     dispatch(getZoneTypesList());
@@ -152,6 +138,7 @@ const AddZone = (props) => {
       "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
     setMapBoxToken(accessToken);
     config.accessToken = accessToken;
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // const handleRetrieve = useCallback(
   //   (res) => {
@@ -164,41 +151,41 @@ const AddZone = (props) => {
   //   [setFeature, setShowMinimap]
   // );
 
-  const autosuggest = (e) => {
-    let searchString = e.target.value;
-    const mapBoxAPIkey =
-      "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
-    const googleAPI = "AIzaSyB8Srbyo1bcu5i2PWHXdECuFhZwml5YD7U";
-    const session_token = uuidv4();
-    setAddress(searchString);
-    if (searchString != "") {
-      fetch(
-        // `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&types=address&limit=10&autocomplete=true`
-        // `https://api.mapbox.com/search/v1/suggest/${searchString}?language=en&limit=5&session_token=${session_token}&proximity=33.738045,73.084488&country=US&access_token=${mapBoxAPIkey}`
-        `https://api.mapbox.com/autofill/v1/suggest/${searchString}?access_token=${mapBoxAPIkey}&language=en-US&session_token=${session_token}&proximity=ip`
-      )
-        .then((res) => res.json())
-        .then((json) => {
-          console.log("auto complete response ==> ", json);
-          var innerHTML = [];
-          var innerHTMLEdit = [];
-          if (json.length != 0) {
-            json.features.map((item) => {
-              if ((item.center != undefined) & (item.center != ""))
-                innerHTML.push({
-                  title: item.place_name,
-                  center: item.center,
-                });
-              innerHTMLEdit.push({
-                title: item.place_name,
-                center: item.center,
-              });
-            });
-          }
-          setAutocompleteList([...innerHTML]);
-        });
-    }
-  };
+  // const autosuggest = (e) => {
+  //   let searchString = e.target.value;
+  //   const mapBoxAPIkey =
+  //     "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
+  //   const googleAPI = "AIzaSyB8Srbyo1bcu5i2PWHXdECuFhZwml5YD7U";
+  //   const session_token = uuidv4();
+  //   setAddress(searchString);
+  //   if (searchString != "") {
+  //     fetch(
+  //       // `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&types=address&limit=10&autocomplete=true`
+  //       // `https://api.mapbox.com/search/v1/suggest/${searchString}?language=en&limit=5&session_token=${session_token}&proximity=33.738045,73.084488&country=US&access_token=${mapBoxAPIkey}`
+  //       `https://api.mapbox.com/autofill/v1/suggest/${searchString}?access_token=${mapBoxAPIkey}&language=en-US&session_token=${session_token}&proximity=ip`
+  //     )
+  //       .then((res) => res.json())
+  //       .then((json) => {
+  //         console.log("auto complete response ==> ", json);
+  //         var innerHTML = [];
+  //         var innerHTMLEdit = [];
+  //         if (json.length != 0) {
+  //           json.features.map((item) => {
+  //             if ((item.center != undefined) & (item.center != ""))
+  //               innerHTML.push({
+  //                 title: item.place_name,
+  //                 center: item.center,
+  //               });
+  //             innerHTMLEdit.push({
+  //               title: item.place_name,
+  //               center: item.center,
+  //             });
+  //           });
+  //         }
+  //         setAutocompleteList([...innerHTML]);
+  //       });
+  //   }
+  // };
   /* End Autocomplete code */
 
   const requestLocation = () => {
@@ -218,17 +205,17 @@ const AddZone = (props) => {
     }));
   };
 
-  const addMarkerToMap = (center, title) => {
-    setAddress(title);
-    setAutocompleteList([]);
+  // const addMarkerToMap = (center, title) => {
+  //   setAddress(title);
+  //   setAutocompleteList([]);
 
-    let updatedValue = {};
-    updatedValue = { center: center };
-    setcoords((coords) => ({
-      ...coords,
-      ...updatedValue,
-    }));
-  };
+  //   let updatedValue = {};
+  //   updatedValue = { center: center };
+  //   setcoords((coords) => ({
+  //     ...coords,
+  //     ...updatedValue,
+  //   }));
+  // };
 
   useEffect(() => {
     setAccessTokenZoneTypes(localStorage.getItem("token"));
@@ -243,11 +230,12 @@ const AddZone = (props) => {
         setallZoneTypes([...response.data.results]);
       });
     // getLocation();
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zone]);
 
   useEffect(() => {
     let temp = [];
-    allCustomer?.results?.map((data) => {
+    allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
         name: data.customer_name,
@@ -256,27 +244,28 @@ const AddZone = (props) => {
     setCustomersOptions(temp);
   }, [allCustomer]);
 
-  const handleRemoveGroupedVehicles = (id) => {
-    setSelectedVehicles((locationTypeGroupLocation) =>
-      locationTypeGroupLocation.filter((locationGroupLoc) => {
-        return locationGroupLoc.id !== id;
-      })
-    );
-  };
+  // const handleRemoveGroupedVehicles = (id) => {
+  //   setSelectedVehicles((locationTypeGroupLocation) =>
+  //     locationTypeGroupLocation.filter((locationGroupLoc) => {
+  //       return locationGroupLoc.id !== id;
+  //     })
+  //   );
+  // };
 
-  const handleRemoveEditGroupedVehicles = (id) => {
-    setEditSelectedVehicle((locationTypeGroupLocation) =>
-      locationTypeGroupLocation.filter((locationGroupLoc) => {
-        return locationGroupLoc.id !== id;
-      })
-    );
-  };
+  // const handleRemoveEditGroupedVehicles = (id) => {
+  //   setEditSelectedVehicle((locationTypeGroupLocation) =>
+  //     locationTypeGroupLocation.filter((locationGroupLoc) => {
+  //       return locationGroupLoc.id !== id;
+  //     })
+  //   );
+  // };
 
   useEffect(() => {
     dispatch(getZoneList());
     dispatch(getAllCustomers());
     dispatch(getAllVehicles());
     dispatch(getAllVehicleGroups());
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
   const handledeleteZone = (deleteId) => {
@@ -294,7 +283,7 @@ const AddZone = (props) => {
       dispatch(getZoneList());
       dispatch(setInitialVal());
       setshowDeleteModal(false);
-    }
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessDeleteZone]);
 
   const handleAddressChange = (val) => {
@@ -302,7 +291,7 @@ const AddZone = (props) => {
   };
 
   // ===============================Start Zone Add================================
-  const baseZoneTypesurl = "https://api.genio.co.il/api/" + `zone/addZone/`;
+  // const baseZoneTypesurl = "https://api.genio.co.il/api/" + `zone/addZone/`;
 
   let config = {
     headers: {
@@ -358,13 +347,13 @@ const AddZone = (props) => {
     };
     let tempCustomers = [];
     Customers &&
-      Customers?.map((data) => tempCustomers.push(data.id));
+      Customers?.forEach((data) => tempCustomers.push(data.id));
     let tempVehicles = [];
     SelectedVehicles &&
-      SelectedVehicles?.map((data) => tempVehicles.push(data.id));
+      SelectedVehicles?.forEach((data) => tempVehicles.push(data.id));
     let tempVehicleGroups = [];
     SelectedVehicleGroups &&
-      SelectedVehicleGroups?.map((data) => tempVehicleGroups.push(data.id));
+      SelectedVehicleGroups?.forEach((data) => tempVehicleGroups.push(data.id));
 
     const usersData = {
       polygons: cordinates_data,
@@ -383,13 +372,13 @@ const AddZone = (props) => {
       handleClose();
       dispatch(getZoneList());
       dispatch(setInitialVal());
-    }
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessAddZone]);
 
-  const handleCoordinates = (val) => {
-    setCoordinates(val);
+  //const handleCoordinates = (val) => {
+    //setCoordinates(val);
     // setPolygonFeature(val);
-  };
+  //};
 
   const handleEditZone = (id) => {
     setUpdatedZone(false);
@@ -411,8 +400,8 @@ const AddZone = (props) => {
       setEditFeature(singleZone?.polygons?.marker_latlng);
       let tempCustomers = [];
       singleZone?.customer &&
-        singleZone?.customer.map((customerdata) => {
-          allCustomer?.results?.map((data) => {
+        singleZone?.customer.forEach((customerdata) => {
+          allCustomer?.results?.forEach((data) => {
             if (data.id === customerdata) {
               tempCustomers.push({
                 id: data.id,
@@ -424,8 +413,8 @@ const AddZone = (props) => {
       setEditCustomers(tempCustomers);
       let tempVehicles = [];
       singleZone?.vehicles &&
-        singleZone?.vehicles.map((customerdata) => {
-          allVehicle?.results?.map((data) => {
+        singleZone?.vehicles.forEach((customerdata) => {
+          allVehicle?.results?.forEach((data) => {
             if (data.id === customerdata) {
               tempVehicles.push({
                 id: data.id,
@@ -437,8 +426,8 @@ const AddZone = (props) => {
       setEditSelectedVehicle(tempVehicles);
       let tempVehicleGroups = [];
       singleZone?.vehiclesGroups &&
-        singleZone?.vehiclesGroups.map((customerdata) => {
-          allVehicleGroup?.results?.map((data) => {
+        singleZone?.vehiclesGroups.forEach((customerdata) => {
+          allVehicleGroup?.results?.forEach((data) => {
             if (data.id === customerdata) {
               tempVehicleGroups.push({
                 id: data.id,
@@ -448,7 +437,7 @@ const AddZone = (props) => {
           });
         });
       seteditSelectedVehicleGroups(tempVehicleGroups);
-    }
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleZone]);
 
   const handleEditZoneClose = () => {
@@ -474,13 +463,13 @@ const AddZone = (props) => {
     };
     let tempCustomers = [];
     EditCustomers &&
-      EditCustomers?.map((data) => tempCustomers.push(data.id));
+      EditCustomers?.forEach((data) => tempCustomers.push(data.id));
     let tempVehicles = [];
     EditSelectedVehicle &&
-      EditSelectedVehicle?.map((data) => tempVehicles.push(data.id));
+      EditSelectedVehicle?.forEach((data) => tempVehicles.push(data.id));
     let tempVehicleGroups = [];
     editSelectedVehicleGroups &&
-      editSelectedVehicleGroups?.map((data) => tempVehicleGroups.push(data.id));
+      editSelectedVehicleGroups?.forEach((data) => tempVehicleGroups.push(data.id));
 
     const usersData = {
       polygons: cordinates_data,
@@ -501,29 +490,32 @@ const AddZone = (props) => {
       dispatch(setInitialVal());
       setMapEditMode(false);
       toast.success("Zone updated successfully.");
-    }
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessUpdateZone]);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageZone - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
     return allZone?.results?.slice(firstPageIndex, lastPageIndex);
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [CurrentPageZone, allZone?.results]);
 
   useEffect(() => {
     let temp = [];
-    allVehicle?.results?.map((data) => {
+    allVehicle?.results?.forEach((data) => {
       temp.push({ id: data.id, name: data.vehicle_name });
     });
     setMultipleVehicle(temp);
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicle]);
 
   useEffect(() => {
     let temp = [];
-    allVehicleGroup?.results?.map((data) => {
+    allVehicleGroup?.results?.forEach((data) => {
       temp.push({ id: data.id, name: data.vehicle_group_name });
     });
     setVehicleGroupOptions(temp);
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicleGroup]);
 
   // ===============================End Zone Add================================
@@ -722,9 +714,9 @@ const AddZone = (props) => {
                                 onRemove={(data) => setSelectedVehicles(data)}
                               />
                               <div className="position-relative">
-                                <a href="#" className="add-location-icon">
+                                <button className="add-location-icon">
                                   <img src={addLocation} className alt="" />
-                                </a>
+                                </button>
                               </div>
                             </Form.Group>
                             <Form.Group
@@ -740,9 +732,9 @@ const AddZone = (props) => {
                                 onRemove={(data) => setSelectedVehicleGroups(data)}
                               />
                               <div className="position-relative">
-                                <a href="#" className="add-location-icon">
+                                <button className="add-location-icon">
                                   <img src={addLocation} className alt="" />
-                                </a>
+                                </button>
                               </div>
                             </Form.Group>
                             {CheckIsItAccessible("assignCustomer", "zone") && (
@@ -758,7 +750,7 @@ const AddZone = (props) => {
                                   onSelect={(data) => setCustomers(data)}
                                   onRemove={(data) => setCustomers(data)}
                                 />
-                                <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                                <div className="position-relative"> <button className="add-location-icon"> <img src={addLocation} className alt="" /> </button> </div>
                               </Form.Group>
                             )}
                           </Col>
@@ -992,8 +984,7 @@ const AddZone = (props) => {
 
                 <div className="mt-3 map-view">
                   <div className="map-control-view">
-                    <a
-                      href="#"
+                    <button
                       onClick={(e) => {
                         document
                           .querySelector(
@@ -1004,9 +995,8 @@ const AddZone = (props) => {
                       className={!MapEditMode ? "anchorDisabled" : ""}
                     >
                       <img src={zoneIcon} alt="" />
-                    </a>
-                    <a
-                      href="#"
+                    </button>
+                    <button
                       onClick={(e) => {
                         document
                           .querySelector(".zone-map .delete-polygon")
@@ -1015,7 +1005,7 @@ const AddZone = (props) => {
                       className={!MapEditMode ? "anchorDisabled" : ""}
                     >
                       <img src={deleteIcon} alt="" />
-                    </a>
+                    </button>
                   </div>
                   {/* <MapboxMap
                     onChange={handleCoordinates}
@@ -1052,9 +1042,9 @@ const AddZone = (props) => {
                         onRemove={(data) => setEditSelectedVehicle(data)}
                       />
                       <div className="position-relative">
-                        <a href="#" className="add-location-icon">
+                        <button className="add-location-icon">
                           <img src={addLocation} className alt="" />
-                        </a>
+                        </button>
                       </div>
                     </Form.Group>
                     <Form.Group
@@ -1070,9 +1060,9 @@ const AddZone = (props) => {
                         onRemove={(data) => seteditSelectedVehicleGroups(data)}
                       />
                       <div className="position-relative">
-                        <a href="#" className="add-location-icon">
+                        <button href="#" className="add-location-icon">
                           <img src={addLocation} className alt="" />
-                        </a>
+                        </button>
                       </div>
                     </Form.Group>
                     {CheckIsItAccessible("assignCustomer", "zone") && (
@@ -1089,8 +1079,8 @@ const AddZone = (props) => {
                           onRemove={(data) => setEditCustomers(data)}
                         />
                         <div className="position-relative">
-                          <a href="#" className="add-location-icon">
-                            <img src={addLocation} className alt="" /> </a></div>
+                          <button className="add-location-icon">
+                            <img src={addLocation} className alt="" /> </button></div>
                       </Form.Group>
                     )}
                   </Col>
@@ -1144,19 +1134,19 @@ const AddZone = (props) => {
             <div class="footer">
               <div class="footer-left">
                 <p>
-                  Created by <a href="">Projaix</a>{" "}
+                  Created by <button>Projaix</button>{" "}
                 </p>
               </div>
               <div class="footer-right">
-                <a role="button" class="nav-link" tabindex="0" href="#">
+                <button class="nav-link" tabindex="0" href="#">
                   About
-                </a>
-                <a role="button" class="nav-link" tabindex="0" href="#">
+                </button>
+                <button class="nav-link" tabindex="0" href="#">
                   Support
-                </a>
-                <a role="button" class="nav-link" tabindex="0" href="#">
+                </button>
+                <button class="nav-link" tabindex="0" href="#">
                   Purchase
-                </a>
+                </button>
               </div>
             </div>
           </Col>

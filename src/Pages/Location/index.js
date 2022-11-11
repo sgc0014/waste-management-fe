@@ -197,6 +197,7 @@ function Location(props) {
     setAccessToken(localStorage.getItem("token"));
     dispatch(getLocationDetail());
     getLocation();
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -536,6 +537,7 @@ function Location(props) {
     dispatch(getLocationGroupsList());
     dispatch(getLocationTypesList());
     dispatch(getAllCustomers())
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -1068,7 +1070,7 @@ function Location(props) {
           <Row className="mt-3">
             <Col lg={12}>
               <div className="dashboard-table-box">
-                <div className="loader"></div>
+                {/* <div className="loader"></div> */}
                 <div className="table-top">
                   <div className="table-top-left" id>
                     <Form.Group className="search-box" controlId="formBasicEmail">
