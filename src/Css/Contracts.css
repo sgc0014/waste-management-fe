@@ -424,6 +424,10 @@ p.form-sub-text {
     /* background-color: #7239EA; */
 }
 
+.form-check-input[type='radio']:checked {
+    background-color: #7239EA !important;
+}
+
 .services-agreement-box-left {
     display: flex;
     gap: 15px;

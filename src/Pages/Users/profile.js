@@ -8,58 +8,46 @@ import {
   Button,
   Table,
   Nav,
-  Dropdown,
-  Pagination,
   Modal,
   Tab,
 } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import { IoNotificationsSharp } from "react-icons/io5";
-import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { BiSearch } from "react-icons/bi";
-import { AiOutlineSetting } from "react-icons/ai";
-import { RiDeleteBin6Line } from "react-icons/ri";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import addInviteUser from "../../assets/images/add-Invite-User.svg";
-import deleteicon from "../../assets/images/delete.svg";
-import userprofile from "../../assets/images/profile-svg.svg"
 import avatar from "../../assets/images/Frame.svg"
-import editprofile from "../../assets/images/editprofile.svg"
 import pencil from "../../assets/images/pen-to-square-regular.svg"
 import serviceIcon from "../../assets/images/service.svg";
-
-
-import { HiFilter } from 'react-icons/hi';
+import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import Header from "../../Components/Header";
 import "../../Css/UserList.css";
-import { DataTable } from "../../Components";
+import html2canvas from "html2canvas";
+import { jsPDF } from "jspdf";
 import { ToastContainer, toast } from "react-toastify";
 import {
-  getSingleUser,
   getAllRoles,
   deleteSingleUser,
   setInitialVal,
-  updateSingleUser,
   getProfileDetails,
   postUpdateProfileDetails,
   postChangePasswordeDetails,
   postChangePasswordeDetailsResponse,
-  logout,
-  getMyContractDetails,
   getEventLogs,
   postUpdateProfilePicture
 } from "../../Redux/Action/userAction.js";
+import {
+  getMyContractDetails,
+  GetServiceLevel,
+  GetServices,
+  GetInvitedCustomerAdmin,
+  GetInvitedCustomerUser,
+  GetContractMapCoverage,
+  GetContractGeneralSetting
+} from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
-import { Avatar } from "@material-ui/core";
-import mapImage from "../../assets/images/map.png";
 import moment from "moment";
 
 const Profile = (props) => {
   const { show, handleClose, handleShow } = props;
   const { singleUser, allRoles, successDeleteUser, successUpdateUser, userProfile, changePasswordStatus, changePasswordMessage, eventLogs, profileImageUpdateStatus, currentAction } = useSelector((state) => state.userReducer);
+  const { MyContracts, ServiceLevelAgreements, AllServices, allInvitedCustomerUser, allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract } = useSelector((state) => state.contractReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -81,10 +69,10 @@ const Profile = (props) => {
   const [Volume, setVolume] = useState("");
   const [Currency, setCurrency] = useState("");
   const [ContractId, setContractId] = useState("");
-
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confPassowrd, setConfPassowrd] = useState("");
+  const [MyContractDetail, setMyContractDetail] = useState({});
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const InviteUserHandleClose = () => setShow(false);
@@ -99,7 +87,20 @@ const Profile = (props) => {
     dispatch(getProfileDetails(User_Id));
     dispatch(getEventLogs(User_Id))
     dispatch(getAllRoles());
+    dispatch(getMyContractDetails());
+    dispatch(GetServiceLevel());
+    dispatch(GetServices());
   }, []);
+
+  useEffect(() => {
+    if (MyContracts && MyContracts?.results?.length > 0) {
+      setMyContractDetail({ ...MyContracts.results[0] });
+      dispatch(GetInvitedCustomerAdmin(MyContracts.results[0].id));
+      dispatch(GetInvitedCustomerUser(MyContracts.results[0].id));
+      dispatch(GetContractGeneralSetting(MyContracts.results[0].id));
+      dispatch(GetContractMapCoverage(MyContracts.results[0].id));
+    }
+  }, [MyContracts]);
 
   // useEffect(() => {
   //   if (singleUser) {
@@ -109,6 +110,7 @@ const Profile = (props) => {
   //     setRole(singleUser?.role?.id);
   //   }
   // }, [singleUser]);
+  console.log("my contracts list ==> ", MyContracts);
 
   useEffect(() => {
     if (userProfile) {
@@ -254,7 +256,19 @@ const Profile = (props) => {
     }
   }
 
-  console.log("check env data ==> ", process.env.REACT_APP_BASE_API_URL);
+  const printDocument = () => {
+    const input = document.getElementById('printSection');
+    html2canvas(input)
+      .then((canvas) => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF("p", "mm", "a4");
+        var width = pdf.internal.pageSize.getWidth();
+        var height = pdf.internal.pageSize.getHeight();
+        pdf.addImage(imgData, 'JPEG', 0, 0, width - 30, height - 20);
+        // pdf.output('dataurlnewwindow');
+        pdf.save("download.pdf");
+      });
+  }
 
   return (
     <div className="dashboard-view">
@@ -475,7 +489,7 @@ const Profile = (props) => {
                               </Col>
                             </Row>
                           </Tab.Pane>
-                          <Tab.Pane eventKey="MyContract" id="MyContract">
+                          <Tab.Pane eventKey="MyContract">
                             <Row>
                               <Col lg={12}>
                                 <div className="add-contact">
@@ -485,7 +499,7 @@ const Profile = (props) => {
                               <Col lg={12}>
                                 <div className="mycontract-box">
                                   <Container className="ms-0">
-                                    <Row>
+                                    <Row id="printSection" style={{ padding: "30px" }}>
                                       <Col lg={8}>
                                         <div className="add-contact justify-content-between flex-wrap">
                                           <p>Contract Details</p>
@@ -493,7 +507,7 @@ const Profile = (props) => {
                                       </Col>
                                       <Col lg={4}>
                                         <div className="add-contact" style={{ float: "right" }}>
-                                          <p className="date-add">Date : 23/11/2022</p>
+                                          <p className="date-add">Date : {moment(MyContractDetail?.createdAt).format("DD/MM/YYYY")}</p>
                                         </div>
                                       </Col>
                                       <Col lg={8}>
@@ -511,10 +525,8 @@ const Profile = (props) => {
                                                   type="name"
                                                   placeholder="Bill"
                                                   readOnly
+                                                  value={MyContractDetail?.contract_name}
                                                 />
-                                                {/* <span className="error-msg">
-                                            This field is require
-                                          </span> */}
                                               </Form.Group>
                                             </Col>
                                             <Col lg={12}>
@@ -527,19 +539,20 @@ const Profile = (props) => {
                                                   type="name"
                                                   placeholder="Service Provider"
                                                   readOnly
+                                                  value={MyContractDetail?.contract_type}
                                                 />
                                               </Form.Group>
                                             </Col>
                                             <Col lg={6}>
                                               <Form.Group className="mb-3" controlId="">
                                                 <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
-                                                <Form.Control type="date" placeholder="Set Start Date" readOnly />
+                                                <Form.Control type="date" placeholder="Set Start Date" readOnly value={MyContractDetail?.start_date} />
                                               </Form.Group>
                                             </Col>
                                             <Col lg={6}>
                                               <Form.Group className="mb-3" controlId="">
                                                 <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
-                                                <Form.Control type="date" placeholder="Set End Date" readOnly />
+                                                <Form.Control type="date" placeholder="Set End Date" readOnly value={MyContractDetail?.end_date} />
                                               </Form.Group>
                                             </Col>
                                             <Col lg={12}>
@@ -548,7 +561,7 @@ const Profile = (props) => {
                                                 <div className="select-zone-number">
                                                   <a href="#">
                                                     <div className="zone-number-box active">
-                                                      <p>1-3</p>
+                                                      <p>{MyContractDetail?.number_of_zones}</p>
                                                     </div>
                                                   </a>
                                                 </div>
@@ -561,11 +574,10 @@ const Profile = (props) => {
                                                 <div className="select-zone-number">
                                                   <a href="#">
                                                     <div className="zone-number-box active">
-                                                      <p>1-3</p>
+                                                      <p>{MyContractDetail?.number_of_cities}</p>
                                                     </div>
                                                   </a>
                                                 </div>
-
                                               </Form.Group>
                                             </Col >
                                             <Col lg={12}>
@@ -574,104 +586,127 @@ const Profile = (props) => {
                                                 <div className="select-zone-number">
                                                   <a href="#">
                                                     <div className="zone-number-box active">
-                                                      <p>2-3</p>
+                                                      <p>{MyContractDetail?.vehicles}</p>
                                                     </div>
                                                   </a>
                                                 </div>
-
                                               </Form.Group>
                                             </Col>
                                             <Col lg={12}>
                                               <Form.Group className="mb-5 services-box" controlId="">
                                                 <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
-
-                                                <div className="services-agreement-box">
-                                                  <div className="services-agreement-box-left">
-                                                    <div className="services-image">
-                                                      <img src={serviceIcon} alt="" />
-                                                    </div>
-                                                    <div className="services-text">
-                                                      <h3 className="active" >Selection 1</h3>
-                                                      <p>Use images to enhance your post flow</p>
-                                                    </div>
-                                                  </div>
-                                                  <div className="services-agreement-box-right">
-                                                    <Form.Check
-                                                      name="group1"
-                                                      type="radio"
-                                                      id="service"
-                                                    />
-                                                  </div>
-                                                </div>
+                                                {ServiceLevelAgreements?.results?.map((data) => {
+                                                  if (data.id === MyContractDetail?.service_level_agreement?.id) {
+                                                    return (<div className="services-agreement-box">
+                                                      <div className="services-agreement-box-left">
+                                                        <div className="services-image">
+                                                          <img src={serviceIcon} alt="" />
+                                                        </div>
+                                                        <div className="services-text">
+                                                          <h3 className="active" >{data.name}</h3>
+                                                          <p>Use images to enhance your post flow</p>
+                                                        </div>
+                                                      </div>
+                                                      <div className="services-agreement-box-right single">
+                                                        <Form.Check
+                                                          name="group1"
+                                                          type="radio"
+                                                          id="service"
+                                                          value={data.id}
+                                                          checked={MyContractDetail?.service_level_agreement?.id === data.id}
+                                                        />
+                                                      </div>
+                                                    </div>)
+                                                  }
+                                                })}
                                               </Form.Group>
                                             </Col>
-                                            <Col lg={12}>
-                                              <Form.Group className="mb-3" controlId="">
-                                                <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
-
-                                                <div className="services-agreement-box">
-                                                  <div className="services-agreement-box-left">
-                                                    <div className="services-image">
-                                                      <img src={serviceIcon} alt="" />
-                                                    </div>
-                                                    <div className="services-text">
-                                                      <h3 className="active">Trial</h3>
-                                                      <p>Use images to enhance your post flow</p>
-                                                    </div>
-                                                  </div>
-                                                  <div className="services-agreement-box-right">
-                                                    <Form.Check
-                                                      name="group3"
-                                                      type="radio"
-                                                      id="service"
-                                                    />
-                                                  </div>
-                                                </div>
-                                              </Form.Group>
-                                            </Col>
+                                            {MyContractDetail?.services?.length > 0 &&
+                                              <Col lg={12}>
+                                                <Form.Group className="mb-3" controlId="">
+                                                  <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
+                                                  {AllServices?.results?.map((data) => {
+                                                    if (MyContractDetail?.services.indexOf(data.id) !== -1) {
+                                                      return (
+                                                        <div className="services-agreement-box">
+                                                          <div className="services-agreement-box-left">
+                                                            <div className="services-image">
+                                                              <img src={serviceIcon} alt="" />
+                                                            </div>
+                                                            <div className="services-text">
+                                                              <h3 className="active">{data.name}</h3>
+                                                              <p>Use images to enhance your post flow</p>
+                                                            </div>
+                                                          </div>
+                                                          <div className="services-agreement-box-right multiple">
+                                                            <Form.Check
+                                                              name="group3"
+                                                              type="checkbox"
+                                                              id="service"
+                                                              value={data.id}
+                                                              checked={MyContractDetail?.services.indexOf(data.id) !== -1}
+                                                            />
+                                                          </div>
+                                                        </div>)
+                                                    }
+                                                  })}
+                                                </Form.Group>
+                                              </Col>}
                                             <Col lg={10}>
                                               <Form className="review-contact-form">
                                                 <Row>
                                                   <Col lg={12}>
                                                     <Form.Label column sm="4">
-                                                      Contact Member E mail
+                                                      Contact Member Email
                                                     </Form.Label>
                                                   </Col>
                                                 </Row>
-
-                                                <Row style={{ marginBottom: "8px" }}>
-                                                  <Col lg={5}>
-                                                    <Form.Group
-                                                      className=" align-items-center"
-                                                      controlId="">
-                                                      <Form.Control
-                                                        type="email"
-                                                        placeholder="email" readOnly />
-                                                      {/* <span className="error-msg">
-                                                This field is require
-                                              </span> */}
-                                                    </Form.Group>
-                                                  </Col>
-                                                  <Col lg={5}>
-                                                    <Form.Select className="members-role-select" aria-label="Default select example" readOnly>
-                                                      <option value="">Select Role</option>
-                                                      <option value="">Admin</option>
-                                                    </Form.Select>
-                                                  </Col>
-                                                  <Col lg={2}>
-                                                    <div className="invite-btn">
-                                                      <Button className="btn" variant="">Invited</Button>
-                                                    </div>
-                                                  </Col>
-
-                                                  <Col lg={12}>
-                                                    <Form.Text className="text-muted my-2 d-block">
-                                                      <Nav.Link>+invite another member</Nav.Link>
-                                                    </Form.Text>
-                                                  </Col>
-                                                </Row>
-
-
+                                                {(allInvitedCustomerAdmin && allInvitedCustomerAdmin?.id) &&
+                                                  <>
+                                                    <Row style={{ marginBottom: "8px" }}>
+                                                      <Col lg={5}>
+                                                        <Form.Group
+                                                          className=" align-items-center"
+                                                          controlId="">
+                                                          <Form.Control
+                                                            type="email"
+                                                            placeholder="email" readOnly value={allInvitedCustomerAdmin?.email} />
+                                                        </Form.Group>
+                                                      </Col>
+                                                      <Col lg={5}>
+                                                        <Form.Control
+                                                          type="text"
+                                                          placeholder="role" readOnly value="Admin" />
+                                                      </Col>
+                                                      <Col lg={2}>
+                                                        <div className="invite-btn">
+                                                          <Button className="btn" variant="" disabled>Invited</Button>
+                                                        </div>
+                                                      </Col>
+                                                    </Row></>}
+                                                {(allInvitedCustomerUser && allInvitedCustomerUser.length > 0) &&
+                                                  allInvitedCustomerUser.map((data) => (
+                                                    <Row style={{ marginBottom: "8px" }}>
+                                                      <Col lg={5}>
+                                                        <Form.Group
+                                                          className=" align-items-center"
+                                                          controlId="">
+                                                          <Form.Control
+                                                            type="email"
+                                                            placeholder="email" readOnly value={data.email} />
+                                                        </Form.Group>
+                                                      </Col>
+                                                      <Col lg={5}>
+                                                        <Form.Control
+                                                          type="email"
+                                                          placeholder="email" readOnly value={data.role.name} />
+                                                      </Col>
+                                                      <Col lg={2}>
+                                                        <div className="invite-btn">
+                                                          <Button className="btn" variant="" disabled>Invited</Button>
+                                                        </div>
+                                                      </Col>
+                                                    </Row>))}
                                               </Form>
                                             </Col>
                                             <Col lg={7}>
@@ -688,13 +723,9 @@ const Profile = (props) => {
                                                         Country <span className="require-star">*</span>
                                                       </Form.Label>
                                                       <Col sm={8}>
-                                                        <Form.Select aria-label="Default select example" value={Country} onChange={(e) => setCountry(e.target.value)} disabled>
-                                                          <option value="">Open this select menu</option>
-                                                          <option>American Samoa(AS)</option>
-                                                          <option>Australia (AU)</option>
-                                                          <option>Greece (GR)</option>
-                                                          <option>India (IN)</option>
-                                                        </Form.Select>
+                                                        <Form.Control
+                                                          type="text"
+                                                          placeholder="country" readOnly value={GeneralSettingByContract?.country} />
                                                       </Col>
                                                     </Form.Group>
                                                   </Col>
@@ -704,12 +735,9 @@ const Profile = (props) => {
                                                         Timezone <span className="require-star">*</span>
                                                       </Form.Label>
                                                       <Col sm={8}>
-                                                        <Form.Select aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)} disabled>
-                                                          <option value="">Open this select menu</option>
-                                                          <option>(GMT+2:00) Athens</option>
-                                                          <option>(UTC-04:00) Atlantic</option>
-                                                          <option>(UTC−08:00) Pacific</option>
-                                                        </Form.Select>
+                                                        <Form.Control
+                                                          type="text"
+                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.timezone} />
                                                       </Col>
                                                     </Form.Group>
                                                   </Col>
@@ -719,11 +747,9 @@ const Profile = (props) => {
                                                         Hour Format <span className="require-star">*</span>
                                                       </Form.Label>
                                                       <Col sm={8}>
-                                                        <Form.Select aria-label="Default select example" value={HourFormat} onChange={(e) => setHourFormat(e.target.value)} disabled>
-                                                          <option value="">Open this select menu</option>
-                                                          <option>24-hour clock</option>
-                                                          <option>12-hour clock</option>
-                                                        </Form.Select>
+                                                        <Form.Control
+                                                          type="text"
+                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.hour_format} />
                                                       </Col>
                                                     </Form.Group>
                                                   </Col>
@@ -733,13 +759,9 @@ const Profile = (props) => {
                                                         Distance <span className="require-star">*</span>
                                                       </Form.Label>
                                                       <Col sm={8}>
-                                                        <Form.Select aria-label="Default select example" value={Distance} onChange={(e) => setDistance(e.target.value)} disabled>
-                                                          <option value="">Open this select menu</option>
-                                                          <option>Meters (m)</option>
-                                                          <option>Millimeters (mm)</option>
-                                                          <option>Kilometers (km)</option>
-                                                          <option>Centimeters (cm)</option>
-                                                        </Form.Select>
+                                                        <Form.Control
+                                                          type="text"
+                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.distance} />
                                                       </Col>
                                                     </Form.Group>
                                                   </Col>
@@ -749,15 +771,9 @@ const Profile = (props) => {
                                                         Weight <span className="require-star">*</span>
                                                       </Form.Label>
                                                       <Col sm={8}>
-                                                        <Form.Select aria-label="Default select example" value={Weight} onChange={(e) => setWeight(e.target.value)} disabled>
-                                                          <option value="">Open this select menu</option>
-                                                          <option>Kilograms (Kg)</option>
-                                                          <option>Milligram(mg)</option>
-                                                          <option>Centigram(cg)</option>
-                                                          <option>Gram(g)</option>
-                                                          <option>Dekagram (dag)</option>
-                                                          <option>Hectogram (hg)</option>
-                                                        </Form.Select>
+                                                        <Form.Control
+                                                          type="text"
+                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.weight} />
                                                       </Col>
                                                     </Form.Group>
                                                   </Col>
@@ -767,13 +783,9 @@ const Profile = (props) => {
                                                         Volume <span className="require-star">*</span>
                                                       </Form.Label>
                                                       <Col sm={8}>
-                                                        <Form.Select aria-label="Default select example" value={Volume} onChange={(e) => setVolume(e.target.value)} disabled>
-                                                          <option value="">Open this select menu</option>
-                                                          <option>Liter (L)</option>
-                                                          <option>Gallon (gal)</option>
-                                                          <option>Quart (qt)</option>
-                                                          <option>Pint (pt)</option>
-                                                        </Form.Select>
+                                                        <Form.Control
+                                                          type="text"
+                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.volume} />
                                                       </Col>
                                                     </Form.Group>
                                                   </Col>
@@ -783,18 +795,15 @@ const Profile = (props) => {
                                                         Currency<span className="require-star">*</span>
                                                       </Form.Label>
                                                       <Col sm={8}>
-                                                        <Form.Select aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)} disabled>
-                                                          <option value="">Open this select menu</option>
-                                                          <option>Dollars ($)</option>
-                                                        </Form.Select>
+                                                        <Form.Control
+                                                          type="text"
+                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.currency} />
                                                       </Col>
                                                     </Form.Group>
                                                   </Col>
                                                 </Row>
                                               </Form>
                                             </Col>
-
-
                                             <Col lg={10}>
                                               <Col lg={7}>
                                                 <div className="account-info">
@@ -812,7 +821,7 @@ const Profile = (props) => {
                                                     </Form.Label>
                                                     <Form.Control
                                                       type="name"
-                                                      placeholder="Address 01, Area, City" disabled />
+                                                      placeholder="Address 01, Area, City" value={MapCoverageByContract?.address} disabled />
                                                     {/* <span className="error-msg">
                                                   This field is require
                                                 </span> */}
@@ -828,20 +837,19 @@ const Profile = (props) => {
                                                     </Form.Label>
                                                   </Form.Group>
                                                 </Col>
-
                                                 <Form.Group
                                                   as={Row}
                                                   className="mb-2"
                                                   controlId=""
                                                 >
-
                                                   <Col sm="12">
                                                     <div className="map-box">
-                                                      <img
-                                                        className="img-fluid"
-                                                        src={mapImage}
-                                                        alt=""
-                                                      />
+                                                      {/* Here  Map Component */}
+                                                      <div className="map-view">
+                                                        <div className="map-control">
+                                                          <GoogleCustomMap type="location" coords={MapCoverageByContract?.coordinates} address={MapCoverageByContract?.address} geofenceRadius={MapCoverageByContract?.geofence_radius} />
+                                                        </div>
+                                                      </div>
                                                     </div>
                                                   </Col>
                                                 </Form.Group>
@@ -854,10 +862,9 @@ const Profile = (props) => {
                                                         Geofence Radius
                                                         <span className="require-star">*</span>
                                                       </Form.Label>
-                                                      <Form.Select aria-label="Default select example" disabled>
-                                                        <option>500 meters</option>
-                                                        <option value="1">One</option>
-                                                      </Form.Select>
+                                                      <Form.Control
+                                                        type="text"
+                                                        placeholder="timezone" readOnly value={MapCoverageByContract?.geofence_radius} />
                                                     </Form.Group>
                                                   </Col>
                                                   <Col lg={7}>
@@ -866,12 +873,10 @@ const Profile = (props) => {
                                                 </Row>
                                               </Form>
                                             </Col>
-                                            <Col lg={12}>
-                                              <div className="tab-bottom-btn">
-                                                <Button className="btn-null btn pdf-btn mx-3" variant="" style={{ color: "white" }}>
-                                                  Download as PDF
-                                                </Button>
-                                              </div>
+                                            <Col lg={12} data-html2canvas-ignore="true">
+                                              <Button className="btn-null btn pdf-btn" variant="" style={{ color: "white" }} onClick={() => printDocument()}>
+                                                Download as PDF
+                                              </Button>
                                             </Col>
                                           </Row>
                                         </Form>

@@ -847,7 +847,7 @@ function Contracts(props) {
                                   <Row>
                                     <Col lg={12}>
                                       <Form.Label column sm="4">
-                                        Contact Member E mail
+                                        Contact Member Email
                                       </Form.Label>
                                     </Col>
                                   </Row>

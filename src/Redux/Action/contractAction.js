@@ -17,7 +17,8 @@ import {
   GET_SUCCESS_UPDATE_CONTRACT,
   GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING,
   SHOW_CURRENT_CONTRACT,
-  GET_SUCCESS_UPDATE_MAP_COVERAGE
+  GET_SUCCESS_UPDATE_MAP_COVERAGE,
+  GET_MY_CONTRACT_DETAILS
 } from "./types.js";
 
 // Get zone types
@@ -174,6 +175,16 @@ export const UpdateContractMapCoverage = (id, data) => (dispatch) =>
 
 export const getUpdatedMapCoverageResponse = (ContractMapCoverageResponse) => {
   return { type: GET_SUCCESS_UPDATE_MAP_COVERAGE, payload: ContractMapCoverageResponse };
+};
+
+// Get my contract
+export const getMyContractDetails = () => (dispatch) =>
+  axios
+    .get(`contract/MyContract`)
+    .then((response) => dispatch(getMyContractDetailsResponse(response?.data)))
+
+export const getMyContractDetailsResponse = (response) => {
+  return { type: GET_MY_CONTRACT_DETAILS, payload: response };
 };
 
 export const ShowCurrentContract = (show) => (dispatch) =>
