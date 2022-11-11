@@ -254,6 +254,8 @@ const Profile = (props) => {
     }
   }
 
+  console.log("check env data ==> ", process.env.REACT_APP_BASE_API_URL);
+
   return (
     <div className="dashboard-view">
       <Container fluid>
