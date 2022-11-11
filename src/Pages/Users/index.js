@@ -355,7 +355,7 @@ const Users = (props) => {
                       <HiFilter /> Filter
                     </Button>
                     {showFilterModal === true ? (
-                      <div className="filter-model" show={showFilterModal}>
+                      <div className="filter-model filter-model-detail" show={showFilterModal}>
                         <div className="filter-header">
                           <h3>Filter Options</h3>
                         </div>

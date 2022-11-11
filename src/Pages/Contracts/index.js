@@ -49,7 +49,8 @@ import {
   GetContractMapCoverage,
   UpdateContract,
   UpdateContractGeneralSetting,
-  UpdateContractMapCoverage
+  UpdateContractMapCoverage,
+  getCountryInfo
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
@@ -59,7 +60,10 @@ function Contracts(props) {
   const dispatch = useDispatch();
   const navigate = useNavigate()
   const { allRoles } = useSelector((state) => state.userReducer);
-  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract, contractActionType, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices, successContractMapCoverage, allInvitedCustomerUser, allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract, successUpdateContract, currentAction } = useSelector((state) => state.contractReducer);
+  const { successAddedContract, allContracts, successInvitedContract, showAddNewContract,
+    contractActionType, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices,
+    successContractMapCoverage, allInvitedCustomerUser, allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract,
+    successUpdateContract, currentAction, countryData } = useSelector((state) => state.contractReducer);
   const [path, setPath] = useState("");
   const [ContractName, setContractName] = useState("");
   const [ContractType, setContractType] = useState("");
@@ -93,6 +97,9 @@ function Contracts(props) {
   const [GeneralSettingId, setGeneralSettingId] = useState("");
   const [MapCoverageId, setMapCoverageId] = useState("");
   const [CountInvitedMembers, setCountInvitedMembers] = useState(0);
+  const [countryOptions, setCountryOptions] = useState([]);
+  const [timezoneOptions, setTimezoneOptions] = useState([]);
+  const [currencyOptions, setCurrencyOptions] = useState([]);
 
   useEffect(() => {
     setPath(location?.pathname);
@@ -131,6 +138,22 @@ function Contracts(props) {
     }
   }, [currentAction]);
 
+  useEffect(() => {
+    dispatch(getCountryInfo())
+  }, [])
+
+  useEffect(() => {
+    setCountryOptions(countryData)
+  }, [countryData])
+
+  useEffect(() => {
+    let selectedCity = countryData?.find((x) => x.name === Country)
+    if(selectedCity){
+      setTimezoneOptions(selectedCity?.timezones)
+      setCurrencyOptions(selectedCity?.currencies)
+    }
+  }, [Country])
+  
   useEffect(() => {
     var totalInvitedMembers = 0;
     ContactMembers.map((data, index) => {
@@ -847,7 +870,7 @@ function Contracts(props) {
                                   <Row>
                                     <Col lg={12}>
                                       <Form.Label column sm="4">
-                                        Contact Member E mail
+                                        Contact Member Email
                                       </Form.Label>
                                     </Col>
                                   </Row>
@@ -943,12 +966,19 @@ function Contracts(props) {
                                       Country <span className="require-star">*</span>
                                     </Form.Label>
                                     <Col sm={6}>
-                                      <Form.Select aria-label="Default select example" value={Country} onChange={(e) => setCountry(e.target.value)}>
+                                      <Form.Select aria-label="Default select example"
+                                        value={Country} onChange={(e) => setCountry(e.target.value)}
+                                      >
                                         <option value="">Open this select menu</option>
-                                        <option>American Samoa(AS)</option>
+                                        {
+                                          countryOptions.map((country) => (
+                                            <option value={country?.name}>{country?.name} ({country?.alpha2Code})</option>
+                                          ))
+                                        }
+                                        {/* <option>American Samoa(AS)</option>
                                         <option>Australia (AU)</option>
                                         <option>Greece (GR)</option>
-                                        <option>India (IN)</option>
+                                        <option>India (IN)</option> */}
                                       </Form.Select>
                                     </Col>
                                   </Form.Group>
@@ -960,9 +990,12 @@ function Contracts(props) {
                                     <Col sm={6}>
                                       <Form.Select aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)}>
                                         <option value="">Open this select menu</option>
-                                        <option>(GMT+2:00) Athens</option>
+                                        {timezoneOptions?.map((timezone) => (
+                                          <option value={timezone}>{timezone}</option>
+                                        ))}
+                                        {/* <option>(GMT+2:00) Athens</option>
                                         <option>(UTC-04:00) Atlantic</option>
-                                        <option>(UTC−08:00) Pacific</option>
+                                        <option>(UTC−08:00) Pacific</option> */}
                                       </Form.Select>
                                     </Col>
                                   </Form.Group>
@@ -1029,7 +1062,9 @@ function Contracts(props) {
                                     <Col sm={6}>
                                       <Form.Select aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)}>
                                         <option value="">Open this select menu</option>
-                                        <option>Dollars ($)</option>
+                                        {currencyOptions?.map((currency) => (
+                                          <option value={currency.name}>{currency?.name} ({currency?.symbol})</option>
+                                        ))}
                                       </Form.Select>
                                     </Col>
                                   </Form.Group>

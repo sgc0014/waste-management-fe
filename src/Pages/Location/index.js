@@ -1068,6 +1068,7 @@ function Location(props) {
           <Row className="mt-3">
             <Col lg={12}>
               <div className="dashboard-table-box">
+                <div className="loader"></div>
                 <div className="table-top">
                   <div className="table-top-left" id>
                     <Form.Group className="search-box" controlId="formBasicEmail">
@@ -1081,12 +1082,23 @@ function Location(props) {
                         <HiFilter /> Filter
                       </Button>
                       {FilterModal ? (
-                        <div className="filter-model" show={FilterModal}>
+                        <div className="filter-model filter-model-detail" show={FilterModal}>
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
                           <div className="filter-body">
                             <Row>
+                              <Col lg={12}>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                              </Col>
                               <Col lg={12}>
                                 <Form.Label>Location Type</Form.Label>
                                 <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
@@ -1100,17 +1112,6 @@ function Location(props) {
                                   <option value="">Select Created By</option>
                                   {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
                                 </Form.Select>
-                              </Col>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                                <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                               </Col>
                             </Row>
                           </div>

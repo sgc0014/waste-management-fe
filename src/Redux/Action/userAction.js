@@ -394,16 +394,6 @@ export const postChangePasswordeDetailsResponse = (response) => {
   return { type: POST_CHANGE_PASSWORD, payload: { status: response?.status, message: response?.data?.msg } };
 };
 
-// Post change password
-export const getMyContractDetails = () => (dispatch) =>
-  axios
-    .get(`contract/MyContract`)
-    .then((response) => dispatch(getMyContractDetailsResponse(response?.data)))
-
-export const getMyContractDetailsResponse = (response) => {
-  return { type: GET_MY_CONTRACT_DETAILS, payload: response };
-};
-
 // Get event logs 
 export const getEventLogs = (id) => (dispatch) =>
   axios

@@ -35,6 +35,7 @@ import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
 import addLocation from "../../assets/images/add_location.svg";
+import editdelete from "../../assets/images/editdelete.svg"
 import deletec from "../../assets/images/deletec.png"
 import CustomPagination from "../../CustomPagination";
 import { Multiselect } from "multiselect-react-dropdown";
@@ -85,6 +86,11 @@ function Cities(props) {
   const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [CityCustomer, setCityCustomer] = useState([]);
   const [CityLocation, setCityLocation] = useState("");
+  const [VehiclesCount, setVehilesCount] = useState(0)
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
+  const [FilterModal, setFilterModal] = useState(false)
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
@@ -163,6 +169,19 @@ function Cities(props) {
     });
     setCustomerOptions([...tempCustomers]);
   }, [allCustomer]);
+
+  useEffect(() => {
+    let vehicles = 0
+
+
+    selectedCityVehicles?.results.forEach((item) => {
+      item?.vehicle?.forEach((vehicle) => {
+        vehicles += 1
+      })
+    })
+
+    setVehilesCount(vehicles)
+  }, [selectedCityVehicles])
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
@@ -569,7 +588,7 @@ function Cities(props) {
           </Row>}
 
           <Row className="mt-3">
-            <Col xl={4}>
+            <Col md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   {CheckIsItAccessible("add", "city") && (
@@ -761,7 +780,7 @@ function Cities(props) {
                 </div>
               </div>
             </Col>
-            <Col xl={8}>
+            <Col md={8}>
               <Row>
                 <Col lg={12}>
                   {selectedCityDetails &&
@@ -804,7 +823,7 @@ function Cities(props) {
                               <p>Customers</p>
                             </div>
                             <div className="data-box">
-                              <h5>{selectedCityVehicles?.count ?? 0}</h5>
+                              <h5>{VehiclesCount ?? 0}</h5>
                               <p>Vehicles</p>
                             </div>
                           </div>
@@ -832,11 +851,13 @@ function Cities(props) {
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
-                                <Nav.Item>
-                                  <Nav.Link eventKey="customers">
-                                    Customers
-                                  </Nav.Link>
-                                </Nav.Item>
+                                {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin') &&
+                                  <Nav.Item>
+                                    <Nav.Link eventKey="customers">
+                                      Customers
+                                    </Nav.Link>
+                                  </Nav.Item>
+                                }
                                 <Nav.Item>
                                   <Nav.Link eventKey="vehicles">
                                     Vehicles
@@ -975,6 +996,23 @@ function Cities(props) {
                                                     controlId="formBasicEmail"
                                                   >
                                                     <Form.Label>
+                                                      Position{" "}
+                                                      <span className="require-star">
+                                                        *
+                                                      </span>{" "}
+                                                    </Form.Label>
+                                                    <Form.Control
+                                                      type="Text"
+                                                      placeholder="Position Here"
+                                                    />
+                                                  </Form.Group>
+                                                </Col>
+                                                <Col lg={12}>
+                                                  <Form.Group
+                                                    className="mb-3"
+                                                    controlId="formBasicEmail"
+                                                  >
+                                                    <Form.Label>
                                                       {" "}
                                                       Email
                                                       <span className="require-star">
@@ -1001,6 +1039,23 @@ function Cities(props) {
                                                     <Form.Control
                                                       type="Text"
                                                       placeholder="Phone Here                            "
+                                                    />
+                                                  </Form.Group>
+                                                </Col>
+                                                <Col lg={12}>
+                                                  <Form.Group
+                                                    className="mb-3"
+                                                    controlId="formBasicEmail"
+                                                  >
+                                                    <Form.Label>
+                                                      Mobile{" "}
+                                                      <span className="require-star">
+                                                        *
+                                                      </span>{" "}
+                                                    </Form.Label>
+                                                    <Form.Control
+                                                      type="Text"
+                                                      placeholder="Mobile Here"
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1079,7 +1134,7 @@ function Cities(props) {
                                       >
                                         <Modal.Header closeButton>
                                           <Modal.Title>
-                                            Edit  City Contact
+                                            Edit City Contact
                                           </Modal.Title>
                                         </Modal.Header>
                                         <Modal.Body>
@@ -1099,6 +1154,23 @@ function Cities(props) {
                                                   <Form.Control
                                                     type="Text"
                                                     placeholder="Max Smith"
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    Position{" "}
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="Position Here"
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -1134,6 +1206,23 @@ function Cities(props) {
                                                   <Form.Control
                                                     type="Text"
                                                     placeholder="54645646                            "
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3"
+                                                  controlId="formBasicEmail"
+                                                >
+                                                  <Form.Label>
+                                                    Mobile{" "}
+                                                    <span className="require-star">
+                                                      *
+                                                    </span>{" "}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="Text"
+                                                    placeholder="9879877891"
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -1177,123 +1266,127 @@ function Cities(props) {
                                     </Row>
                                   </Row>
                                 </Tab.Pane>
-                                <Tab.Pane eventKey="customers" id="customers">
-                                  <Row>
-                                    <Col lg={6}>
-                                      <p className="tab-title">Customers</p>
-                                    </Col>
-                                  </Row>
-                                  <Row>
-                                    <Col lg={12}>
-                                      <div className="dashboard-table-box">
-                                        <div className="table-top">
-                                          <div className="table-top-left">
-                                            <Form.Group
-                                              className="search-box"
-                                              controlId="formBasicEmail"
-                                            >
-                                              <BiSearch />
-                                              <Form.Control
-                                                type="search"
-                                                placeholder="Search"
-                                              />
-                                            </Form.Group>
-                                            <Button
-                                              variant=""
-                                              className="btn btn-filter"
-                                            >
-                                              <HiFilter /> Filter
-                                            </Button>
+                                {
+                                  (localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin')
+                                  &&
+                                  <Tab.Pane eventKey="customers" id="customers">
+                                    <Row>
+                                      <Col lg={6}>
+                                        <p className="tab-title">Customers</p>
+                                      </Col>
+                                    </Row>
+                                    <Row>
+                                      <Col lg={12}>
+                                        <div className="dashboard-table-box">
+                                          <div className="table-top">
+                                            <div className="table-top-left">
+                                              <Form.Group
+                                                className="search-box"
+                                                controlId="formBasicEmail"
+                                              >
+                                                <BiSearch />
+                                                <Form.Control
+                                                  type="search"
+                                                  placeholder="Search"
+                                                />
+                                              </Form.Group>
+                                              <Button
+                                                variant=""
+                                                className="btn btn-filter"
+                                              >
+                                                <HiFilter /> Filter
+                                              </Button>
+                                            </div>
+                                            <div className="table-top-right">
+                                              <Button
+                                                variant=""
+                                                className="btn btn-fill"
+                                                onClick={handleShow}
+                                              >
+                                                <img src={addIconColor} alt="" />{" "}
+                                                Add Customer
+                                              </Button>
+                                            </div>
                                           </div>
-                                          <div className="table-top-right">
-                                            <Button
-                                              variant=""
-                                              className="btn btn-fill"
-                                              onClick={handleShow}
-                                            >
-                                              <img src={addIconColor} alt="" />{" "}
-                                              Add Customer
-                                            </Button>
+                                          <div className="dashboard-table location-type">
+                                            <Table responsive>
+                                              <thead>
+                                                <tr>
+                                                  <th>
+                                                    {" "}
+                                                    <Form.Check
+                                                      className="table-check-box"
+                                                      aria-label="option 1"
+                                                    />
+                                                  </th>
+                                                  <th>CUSTOMER Name</th>
+                                                  <th>TYPE</th>
+                                                  <th>ZONE</th>
+                                                  <th>Created by</th>
+                                                  <th>Actions</th>
+                                                </tr>
+                                              </thead>
+                                              <tbody>
+
+                                                {
+                                                  selectedCityDetails?.customer?.length > 0 &&
+                                                  selectedCityDetails?.customer?.map((customer, index) => (
+                                                    <tr key={index}>
+                                                      <td>
+                                                        <Form.Check
+                                                          className="table-check-box"
+                                                          aria-label="option 1"
+                                                        />
+                                                      </td>
+                                                      <td>{customer?.name}</td>
+                                                      <td>{customer?.type}</td>
+                                                      <td>
+                                                        {customer?.zone?.length > 0 &&
+
+                                                          customer?.zone?.map((zone, index) => (
+                                                            <span key={index} className="table-badge">
+                                                              {zone}
+                                                            </span>
+                                                          ))
+                                                        }
+                                                      </td>
+                                                      <td>{customer?.created_by}</td>
+                                                      <td>
+                                                        <Dropdown className="action-dropdown">
+                                                          <Dropdown.Toggle
+                                                            variant=""
+                                                            id="dropdown-basic"
+                                                          >
+                                                            Action
+                                                          </Dropdown.Toggle>
+                                                          <Dropdown.Menu>
+                                                            <Dropdown.Item href="#">
+                                                              View
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item href="#">
+                                                              Edit
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item href="#">
+                                                              Delete
+                                                            </Dropdown.Item>
+                                                          </Dropdown.Menu>
+                                                        </Dropdown>
+                                                      </td>
+                                                    </tr>
+
+                                                  ))
+                                                }
+
+
+
+                                              </tbody>
+                                            </Table>
                                           </div>
                                         </div>
-                                        <div className="dashboard-table location-type">
-                                          <Table responsive>
-                                            <thead>
-                                              <tr>
-                                                <th>
-                                                  {" "}
-                                                  <Form.Check
-                                                    className="table-check-box"
-                                                    aria-label="option 1"
-                                                  />
-                                                </th>
-                                                <th>CUSTOMER Name</th>
-                                                <th>TYPE</th>
-                                                <th>ZONE</th>
-                                                <th>Created by</th>
-                                                <th>Actions</th>
-                                              </tr>
-                                            </thead>
-                                            <tbody>
-
-                                              {
-                                                selectedCityDetails?.customer?.length > 0 &&
-                                                selectedCityDetails?.customer?.map((customer, index) => (
-                                                  <tr key={index}>
-                                                    <td>
-                                                      <Form.Check
-                                                        className="table-check-box"
-                                                        aria-label="option 1"
-                                                      />
-                                                    </td>
-                                                    <td>{customer?.name}</td>
-                                                    <td>{customer?.type}</td>
-                                                    <td>
-                                                      {customer?.zone?.length > 0 &&
-
-                                                        customer?.zone?.map((zone, index) => (
-                                                          <span key={index} className="table-badge">
-                                                            {zone}
-                                                          </span>
-                                                        ))
-                                                      }
-                                                    </td>
-                                                    <td>{customer?.created_by}</td>
-                                                    <td>
-                                                      <Dropdown className="action-dropdown">
-                                                        <Dropdown.Toggle
-                                                          variant=""
-                                                          id="dropdown-basic"
-                                                        >
-                                                          Action
-                                                        </Dropdown.Toggle>
-                                                        <Dropdown.Menu>
-                                                          <Dropdown.Item href="#">
-                                                            View
-                                                          </Dropdown.Item>
-                                                          <Dropdown.Item href="#">
-                                                            Edit
-                                                          </Dropdown.Item>
-                                                          <Dropdown.Item href="#">
-                                                            Delete
-                                                          </Dropdown.Item>
-                                                        </Dropdown.Menu>
-                                                      </Dropdown>
-                                                    </td>
-                                                  </tr>
-
-                                                ))
-                                              }
-
-
-
-                                            </tbody>
-                                          </Table>
-                                        </div>
-                                      </div>
-                                    </Col>
-                                  </Row>
-                                </Tab.Pane>
+                                      </Col >
+                                    </Row >
+                                  </Tab.Pane >
+                                }
                                 <Tab.Pane eventKey="vehicles" id="vehicles">
                                   <Row>
                                     <Col lg={6}>
@@ -1315,12 +1408,58 @@ function Cities(props) {
                                                 placeholder="Search"
                                               />
                                             </Form.Group>
-                                            <Button
+
+                                            {/* <Button
                                               variant=""
                                               className="btn btn-filter"
                                             >
                                               <HiFilter /> Filter
-                                            </Button>
+                                            </Button> */}
+
+                                            <div className="filter-box">
+                                              <Button
+                                                variant=""
+                                                className="btn btn-filter"
+                                                onClick={() => setFilterModal(!FilterModal)}
+                                              >
+                                                <HiFilter /> Filter
+                                              </Button>
+
+                                              {FilterModal ? (
+                                                <div className="filter-model filter-model-detail" show={FilterModal}>
+                                                  <div className="filter-header">
+                                                    <h3 >Filter Options</h3>
+                                                  </div>
+                                                  <div className="filter-body">
+                                                    <Row>
+                                                      <Col lg={12}>
+                                                        <Form.Label>Vehicles Type</Form.Label>
+                                                        <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                                          <option value="">Select Type</option>
+                                                          {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                                        </Form.Select>
+                                                      </Col>
+                                                      <Col lg={12} className="my-3">
+                                                        <Form.Label>Created By</Form.Label>
+                                                        <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                                          <option value="">Select Created By</option>
+                                                          {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                                        </Form.Select>
+                                                      </Col>
+                                                    </Row>
+                                                  </div>
+                                                  <div className="filter-footer modal-footer">
+                                                    <div className="model-footer-left"></div>
+                                                    <div className="model-footer-right">
+                                                      <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}> Cancel </button>
+                                                      <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>Save Place</button>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              ) : null}
+                                            </div>
+
+
                                           </div>
                                           <div className="table-top-right">
                                             <Button
@@ -1344,62 +1483,68 @@ function Cities(props) {
                                                     aria-label="option 1"
                                                   />
                                                 </th>
-                                                <th>CUSTOMER Name</th>
+                                                <th>Vehicle Name</th>
                                                 <th>TYPE</th>
-                                                <th>ZONE</th>
+                                                <th>DRIVER</th>
                                                 <th>Created by</th>
                                                 <th>Actions</th>
                                               </tr>
                                             </thead>
                                             <tbody>
-                                              <tr>
-                                                <td>
-                                                  <Form.Check
-                                                    className="table-check-box"
-                                                    aria-label="option 1"
-                                                  />
-                                                </td>
-                                                <td>
-                                                  <p className="name-key">
-                                                    34-565756
-                                                  </p>
-                                                </td>
-                                                <td>Sub-Contractor</td>
-                                                <td>
-                                                  <span className="table-badge">
-                                                    Zone A
-                                                  </span>
-                                                </td>
-                                                <td>Supervisor</td>
-                                                <td>
-                                                  <Dropdown className="action-dropdown">
-                                                    <Dropdown.Toggle
-                                                      variant=""
-                                                      id="dropdown-basic"
-                                                    >
-                                                      Action
-                                                    </Dropdown.Toggle>
-                                                    <Dropdown.Menu>
-                                                      <Dropdown.Item href="#">
-                                                        View
-                                                      </Dropdown.Item>
-                                                      <Dropdown.Item href="#">
-                                                        Edit
-                                                      </Dropdown.Item>
-                                                      <Dropdown.Item href="#">
-                                                        Delete
-                                                      </Dropdown.Item>
-                                                    </Dropdown.Menu>
-                                                  </Dropdown>
-                                                </td>
-                                              </tr>
-                                            </tbody>
-                                          </Table>
-                                        </div>
-                                      </div>
-                                    </Col>
-                                  </Row>
-                                </Tab.Pane>
+                                              {
+                                                selectedCityVehicles &&
+                                                selectedCityVehicles?.results.map((item) => (
+                                                  item?.vehicle?.map((vehicle) => (
+                                                    <tr>
+                                                      <td>
+                                                        <Form.Check
+                                                          className="table-check-box"
+                                                          aria-label="option 1"
+                                                        />
+                                                      </td>
+                                                      <td>
+                                                        <p className="name-key">
+                                                          {vehicle?.name}
+                                                        </p>
+                                                      </td>
+                                                      <td>{vehicle?.type}</td>
+                                                      <td>
+                                                        <span className="table-badge">
+                                                          {vehicle?.driver}
+                                                        </span>
+                                                      </td>
+                                                      <td>{item?.created_by?.username}</td>
+                                                      <td>
+                                                        <Dropdown className="action-dropdown">
+                                                          <Dropdown.Toggle
+                                                            variant=""
+                                                            id="dropdown-basic"
+                                                          >
+                                                            Action
+                                                          </Dropdown.Toggle>
+                                                          <Dropdown.Menu>
+                                                            <Dropdown.Item href="#">
+                                                              View
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item href="#">
+                                                              Edit
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item href="#">
+                                                              Delete
+                                                            </Dropdown.Item>
+                                                          </Dropdown.Menu>
+                                                        </Dropdown>
+                                                      </td>
+                                                    </tr>)
+                                                  )))
+                                              }
+                                            </tbody >
+                                          </Table >
+                                        </div >
+                                      </div >
+                                    </Col >
+                                  </Row >
+                                </Tab.Pane >
                               </Tab.Content >
                             </Col >
                           </Row >
