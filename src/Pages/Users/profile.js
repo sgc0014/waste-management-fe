@@ -301,17 +301,18 @@ const Profile = (props) => {
                       <h3>{userProfile?.first_name} {userProfile?.last_name}</h3>
                       <p>{userProfile?.role} </p>
                     </div>
+                    {console.log("localStorage.getIte", localStorage.getItem("role"))}
                     {localStorage.getItem("role") === 'serviceProvider' &&
                       <><div className="contracts-box">
-                        <h6>3</h6>
+                        <h6>{userProfile?.no_of_contracts ?? 0}</h6>
                         <p>Contracts</p>
                       </div>
                         <div className="contracts-box">
-                          <h6>75</h6>
+                          <h6>{userProfile?.no_of_customers ?? 0}</h6>
                           <p>Customers</p>
                         </div>
                         <div className="contracts-box">
-                          <h6>300</h6>
+                          <h6>{userProfile?.no_of_vehicles ?? 0}</h6>
                           <p>Vehicles</p>
                         </div></>}
                   </div>

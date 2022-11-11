@@ -1088,6 +1088,17 @@ function Location(props) {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                              </Col>
+                              <Col lg={12}>
                                 <Form.Label>Location Type</Form.Label>
                                 <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
                                   <option value="">Select Type</option>
@@ -1100,17 +1111,6 @@ function Location(props) {
                                   <option value="">Select Created By</option>
                                   {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
                                 </Form.Select>
-                              </Col>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                                <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                               </Col>
                             </Row>
                           </div>

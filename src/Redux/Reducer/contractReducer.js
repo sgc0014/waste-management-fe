@@ -16,7 +16,8 @@ import {
   GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING,
   SHOW_CURRENT_CONTRACT,
   GET_SUCCESS_UPDATE_MAP_COVERAGE,
-  GET_MY_CONTRACT_DETAILS
+  GET_MY_CONTRACT_DETAILS,
+  GET_COUNTRY_DATA
 } from "../Action/types.js";
 
 const initialState = {
@@ -153,6 +154,11 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         MyContracts: action.payload,
+      };
+    case GET_COUNTRY_DATA:
+      return {
+        ...state,
+        countryData: action.payload
       };
     default:
       return state;

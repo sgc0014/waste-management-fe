@@ -18,7 +18,8 @@ import {
   GET_SUCCESS_UPDATE_CONTRACT_GENERAL_SETTING,
   SHOW_CURRENT_CONTRACT,
   GET_SUCCESS_UPDATE_MAP_COVERAGE,
-  GET_MY_CONTRACT_DETAILS
+  GET_MY_CONTRACT_DETAILS,
+  GET_COUNTRY_DATA
 } from "./types.js";
 
 // Get zone types
@@ -189,6 +190,16 @@ export const getMyContractDetailsResponse = (response) => {
 
 export const ShowCurrentContract = (show) => (dispatch) =>
   dispatch({ type: SHOW_CURRENT_CONTRACT, payload: show });
+
+// Get City Info
+export const getCountryInfo = () => (dispatch) =>
+  axios
+    .get(`https://restcountries.com/v2/all`)
+    .then((response) => dispatch(getCountryInfoResponse(response.data)));
+
+export const getCountryInfoResponse = (countryData) => {
+  return { type: GET_COUNTRY_DATA, payload: countryData };
+};
 
 //Initial Values
 export const setInitialVal = () => (dispatch) => {

@@ -101,6 +101,7 @@ function Vehicles(props) {
   const [ActionId, setActionId] = useState("");
   const [ActionType, setActionType] = useState("");
   const [SelectedSchedule, setSelectedSchedule] = useState("");
+  const [ObjectOptions, setObjectOptions] = useState([]);
   const scheValue = {
     Sunday: { split: false, Checked: false, working_hours: [] },
     Monday: { split: false, Checked: false, working_hours: [] },
@@ -665,6 +666,14 @@ function Vehicles(props) {
     }
   }, [successUpdatedVehicle]);
 
+  useEffect(() => {
+    var tempObjects = [];
+    allObject?.results?.map((custData) => {
+      tempObjects.push({ id: custData.id, name: custData.name });
+    });
+    setObjectOptions([...tempObjects]);
+  }, [allObject]);
+
   const handleSelectedSchedule = (e) => {
     var scheduleVal = e.target.value;
     setSelectedSchedule(e.target.value);
@@ -827,7 +836,7 @@ function Vehicles(props) {
                             <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                           </Form.Group>
                         </Col></>)}
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Status</Form.Label>
                           <Form.Select
@@ -842,25 +851,18 @@ function Vehicles(props) {
                           </Form.Select>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Object</Form.Label>
-                          <Form.Select
-                            onChange={(e) => setVehicleObject(e.target.value)}
-                            value={VehicleObject}
-                            disabled={ActionType === "view"}
-                          >
-                            <option value="">Select Object</option>
-                            {allObject?.results?.map((locationData) => {
-                              return (
-                                <>
-                                  <option value={locationData.id}>
-                                    {locationData.name}
-                                  </option>
-                                </>
-                              );
-                            })}
-                          </Form.Select>
+                          <Multiselect
+                            options={ObjectOptions}
+                            displayValue="name"
+                            selectedValues={VehicleObject}
+                            onSelect={(data) => setVehicleObject(data)}
+                            onRemove={(data) => setVehicleObject(data)}
+                            disable={ActionType === 'view'}
+                          />
+                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                         </Form.Group>
                       </Col>
                       <div className="custom-input-box">
