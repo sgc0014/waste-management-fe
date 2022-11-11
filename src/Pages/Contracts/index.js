@@ -148,12 +148,12 @@ function Contracts(props) {
 
   useEffect(() => {
     let selectedCity = countryData?.find((x) => x.name === Country)
-    if(selectedCity){
+    if (selectedCity) {
       setTimezoneOptions(selectedCity?.timezones)
       setCurrencyOptions(selectedCity?.currencies)
     }
   }, [Country])
-  
+
   useEffect(() => {
     var totalInvitedMembers = 0;
     ContactMembers.map((data, index) => {
