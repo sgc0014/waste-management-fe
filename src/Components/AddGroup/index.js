@@ -175,9 +175,9 @@ const AddGroup = (props) => {
                     onRemove={(data) =>
                       setLocationTypeGroupLocation(data)
                     }
-                    
+
                   />
-                   <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                  <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                 </Form.Group>
               </Col>
 

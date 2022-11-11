@@ -626,6 +626,7 @@ function LocationTypeGroup(props) {
           <Row className="mt-3">
             <Col lg={12}>
               <div className="dashboard-table-box">
+              <div className="loader"></div>
                 <div className="table-top">
                   <div className="table-top-left">
                     <Form.Group
@@ -643,7 +644,7 @@ function LocationTypeGroup(props) {
                         <HiFilter /> Filter
                       </Button>
                       {FilterModal ? (
-                        <div className="filter-model" show={FilterModal}>
+                        <div className="filter-model filter-model-detail" show={FilterModal}>
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>

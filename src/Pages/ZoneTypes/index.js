@@ -339,7 +339,7 @@ function Zones(props) {
                         <HiFilter /> Filter
                       </Button>
                       {FilterModal ? (
-                        <div className="filter-model" show={FilterModal}>
+                        <div className="filter-model filter-model-detail" show={FilterModal}>
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>

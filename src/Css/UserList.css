@@ -194,12 +194,13 @@
     position: relative;
 }
 
-.profile_img img{
+.profile_img img {
     object-fit: cover;
     border-radius: 50% !important;
     height: 100%;
     width: 100%;
 }
+
 .date-add {
     font-size: 14px !important;
 }
@@ -223,6 +224,10 @@
 .profile_location {
     display: block;
     text-align: right;
+}
+
+.filter-model-detail .form-label {
+    font-size: 14px;
 }
 
 .profile_img_details {

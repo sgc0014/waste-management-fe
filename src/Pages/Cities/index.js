@@ -35,6 +35,7 @@ import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import locationicon from "../../assets/images/locationicon.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
 import addLocation from "../../assets/images/add_location.svg";
+import editdelete from "../../assets/images/editdelete.svg"
 import deletec from "../../assets/images/deletec.png"
 import CustomPagination from "../../CustomPagination";
 import { Multiselect } from "multiselect-react-dropdown";
@@ -85,9 +86,14 @@ function Cities(props) {
   const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [CityCustomer, setCityCustomer] = useState([]);
   const [CityLocation, setCityLocation] = useState("");
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
 
+
+  const [FilterModal, setFilterModal] = useState(false)
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
+  const [CreatedByFilter, setCreatedByFilter] = useState("")
   const addCityHandleShow = () => setaddCiteyshow(true);
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
@@ -1180,7 +1186,7 @@ function Cities(props) {
                                 <Tab.Pane eventKey="customers" id="customers">
                                   <Row>
                                     <Col lg={6}>
-                                      <p className="tab-title">Customers</p>
+                                      <p className="tab-title">Customers </p>
                                     </Col>
                                   </Row>
                                   <Row>
@@ -1198,12 +1204,58 @@ function Cities(props) {
                                                 placeholder="Search"
                                               />
                                             </Form.Group>
-                                            <Button
+
+                                            {/* <Button
                                               variant=""
                                               className="btn btn-filter"
                                             >
                                               <HiFilter /> Filter
-                                            </Button>
+                                            </Button> */}
+
+                                            <div className="filter-box">
+                                              <Button
+                                                variant=""
+                                                className="btn btn-filter"
+                                                onClick={() => setFilterModal(!FilterModal)}
+                                              >
+                                                <HiFilter /> Filter
+                                              </Button>
+                                              
+                                              {FilterModal ? (
+                                                <div className="filter-model filter-model-detail" show={FilterModal}>
+                                                  <div className="filter-header">
+                                                    <h3 >Filter Options</h3>
+                                                  </div>
+                                                  <div className="filter-body">
+                                                    <Row>
+                                                      <Col lg={12}>
+                                                        <Form.Label>Customers Type</Form.Label>
+                                                        <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                                          <option value="">Select Type</option>
+                                                          {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                                        </Form.Select>
+                                                      </Col>
+                                                      <Col lg={12} className="my-3">
+                                                        <Form.Label>Created By</Form.Label>
+                                                        <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                                          <option value="">Select Created By</option>
+                                                          {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                                        </Form.Select>
+                                                      </Col>
+                                                    </Row>
+                                                  </div>
+                                                  <div className="filter-footer modal-footer">
+                                                    <div className="model-footer-left"></div>
+                                                    <div className="model-footer-right">
+                                                      <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}> Cancel </button>
+                                                      <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>Save Place</button>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              ) : null}
+                                            </div>
+
+
                                           </div>
                                           <div className="table-top-right">
                                             <Button
@@ -1259,27 +1311,7 @@ function Cities(props) {
                                                       }
                                                     </td>
                                                     <td>{customer?.created_by}</td>
-                                                    <td>
-                                                      <Dropdown className="action-dropdown">
-                                                        <Dropdown.Toggle
-                                                          variant=""
-                                                          id="dropdown-basic"
-                                                        >
-                                                          Action
-                                                        </Dropdown.Toggle>
-                                                        <Dropdown.Menu>
-                                                          <Dropdown.Item href="#">
-                                                            View
-                                                          </Dropdown.Item>
-                                                          <Dropdown.Item href="#">
-                                                            Edit
-                                                          </Dropdown.Item>
-                                                          <Dropdown.Item href="#">
-                                                            Delete
-                                                          </Dropdown.Item>
-                                                        </Dropdown.Menu>
-                                                      </Dropdown>
-                                                    </td>
+                                                    <td className="text-center" style={{ cursor: 'pointer' }}><img src={editdelete} /></td>
                                                   </tr>
 
                                                 ))
@@ -1315,12 +1347,58 @@ function Cities(props) {
                                                 placeholder="Search"
                                               />
                                             </Form.Group>
-                                            <Button
+
+                                            {/* <Button
                                               variant=""
                                               className="btn btn-filter"
                                             >
                                               <HiFilter /> Filter
-                                            </Button>
+                                            </Button> */}
+
+<div className="filter-box">
+                                              <Button
+                                                variant=""
+                                                className="btn btn-filter"
+                                                onClick={() => setFilterModal(!FilterModal)}
+                                              >
+                                                <HiFilter /> Filter
+                                              </Button>
+                                              
+                                              {FilterModal ? (
+                                                <div className="filter-model filter-model-detail" show={FilterModal}>
+                                                  <div className="filter-header">
+                                                    <h3 >Filter Options</h3>
+                                                  </div>
+                                                  <div className="filter-body">
+                                                    <Row>
+                                                      <Col lg={12}>
+                                                        <Form.Label>Vehicles Type</Form.Label>
+                                                        <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                                          <option value="">Select Type</option>
+                                                          {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                                        </Form.Select>
+                                                      </Col>
+                                                      <Col lg={12} className="my-3">
+                                                        <Form.Label>Created By</Form.Label>
+                                                        <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                                          <option value="">Select Created By</option>
+                                                          {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                                        </Form.Select>
+                                                      </Col>
+                                                    </Row>
+                                                  </div>
+                                                  <div className="filter-footer modal-footer">
+                                                    <div className="model-footer-left"></div>
+                                                    <div className="model-footer-right">
+                                                      <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}> Cancel </button>
+                                                      <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>Save Place</button>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              ) : null}
+                                            </div>
+
+
                                           </div>
                                           <div className="table-top-right">
                                             <Button
@@ -1371,27 +1449,8 @@ function Cities(props) {
                                                   </span>
                                                 </td>
                                                 <td>Supervisor</td>
-                                                <td>
-                                                  <Dropdown className="action-dropdown">
-                                                    <Dropdown.Toggle
-                                                      variant=""
-                                                      id="dropdown-basic"
-                                                    >
-                                                      Action
-                                                    </Dropdown.Toggle>
-                                                    <Dropdown.Menu>
-                                                      <Dropdown.Item href="#">
-                                                        View
-                                                      </Dropdown.Item>
-                                                      <Dropdown.Item href="#">
-                                                        Edit
-                                                      </Dropdown.Item>
-                                                      <Dropdown.Item href="#">
-                                                        Delete
-                                                      </Dropdown.Item>
-                                                    </Dropdown.Menu>
-                                                  </Dropdown>
-                                                </td>
+                                                <td className="text-center" style={{ cursor: 'pointer' }}><img src={editdelete} /></td>
+
                                               </tr>
                                             </tbody>
                                           </Table>

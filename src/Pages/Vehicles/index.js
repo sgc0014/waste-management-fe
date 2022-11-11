@@ -1290,7 +1290,7 @@ function Vehicles(props) {
                         <HiFilter /> Filter
                       </Button>
                       {showFilterModal1 === true ? (
-                        <div className="filter-model" show={showFilterModal1}>
+                        <div className="filter-model filter-model-detail" show={showFilterModal1}>
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
