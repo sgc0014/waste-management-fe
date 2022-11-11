@@ -989,6 +989,23 @@ function Cities(props) {
                                                     controlId="formBasicEmail"
                                                   >
                                                     <Form.Label>
+                                                      Position{" "}
+                                                      <span className="require-star">
+                                                        *
+                                                      </span>{" "}
+                                                    </Form.Label>
+                                                    <Form.Control
+                                                      type="Text"
+                                                      placeholder="Position Here"
+                                                    />
+                                                  </Form.Group>
+                                                </Col>
+                                                <Col lg={12}>
+                                                  <Form.Group
+                                                    className="mb-3"
+                                                    controlId="formBasicEmail"
+                                                  >
+                                                    <Form.Label>
                                                       {" "}
                                                       Email
                                                       <span className="require-star">
@@ -1015,6 +1032,23 @@ function Cities(props) {
                                                     <Form.Control
                                                       type="Text"
                                                       placeholder="Phone Here                            "
+                                                    />
+                                                  </Form.Group>
+                                                </Col>
+                                                <Col lg={12}>
+                                                  <Form.Group
+                                                    className="mb-3"
+                                                    controlId="formBasicEmail"
+                                                  >
+                                                    <Form.Label>
+                                                      Mobile{" "}
+                                                      <span className="require-star">
+                                                        *
+                                                      </span>{" "}
+                                                    </Form.Label>
+                                                    <Form.Control
+                                                      type="Text"
+                                                      placeholder="Mobile Here"
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1093,7 +1127,7 @@ function Cities(props) {
                                       >
                                         <Modal.Header closeButton>
                                           <Modal.Title>
-                                            Edit  City Contact
+                                            Edit City Contact
                                           </Modal.Title>
                                         </Modal.Header>
                                         <Modal.Body>
@@ -1116,6 +1150,23 @@ function Cities(props) {
                                                   />
                                                 </Form.Group>
                                               </Col>
+                                              <Col lg={12}>
+                                                  <Form.Group
+                                                    className="mb-3"
+                                                    controlId="formBasicEmail"
+                                                  >
+                                                    <Form.Label>
+                                                      Position{" "}
+                                                      <span className="require-star">
+                                                        *
+                                                      </span>{" "}
+                                                    </Form.Label>
+                                                    <Form.Control
+                                                      type="Text"
+                                                      placeholder="Position Here"
+                                                    />
+                                                  </Form.Group>
+                                                </Col>
                                               <Col lg={12}>
                                                 <Form.Group
                                                   className="mb-3"
@@ -1151,6 +1202,23 @@ function Cities(props) {
                                                   />
                                                 </Form.Group>
                                               </Col>
+                                              <Col lg={12}>
+                                                  <Form.Group
+                                                    className="mb-3"
+                                                    controlId="formBasicEmail"
+                                                  >
+                                                    <Form.Label>
+                                                      Mobile{" "}
+                                                      <span className="require-star">
+                                                        *
+                                                      </span>{" "}
+                                                    </Form.Label>
+                                                    <Form.Control
+                                                      type="Text"
+                                                      placeholder="9879877891"
+                                                    />
+                                                  </Form.Group>
+                                                </Col>
                                             </Row>
                                           </div>
                                         </Modal.Body>
