@@ -337,6 +337,7 @@ function Cities(props) {
         if(deletedIndex > -1){
           currentContacts.splice(deletedIndex, 1)
           selectedCityContacts['results'] = currentContacts
+          selectedCityContacts['count'] = selectedCityContacts?.count ? (selectedCityContacts?.count - 1) : 0
           setCityContactEditID(null)
         }
         toast.success("City Contact Deleted Successfully")
