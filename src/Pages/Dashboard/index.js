@@ -84,6 +84,7 @@ function Dashboard(props) {
   useEffect(() => {
     dispatch(getPowerAPIToken());
     console.log("Base url =======> ", process.env.BASE_API_URL);
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

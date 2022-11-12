@@ -626,7 +626,7 @@ function LocationTypeGroup(props) {
           <Row className="mt-3">
             <Col lg={12}>
               <div className="dashboard-table-box">
-              <div className="loader"></div>
+                {/* <div className="loader"></div> */}
                 <div className="table-top">
                   <div className="table-top-left">
                     <Form.Group

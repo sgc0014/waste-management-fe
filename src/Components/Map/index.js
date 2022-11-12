@@ -39,6 +39,7 @@ const Map = (props) => {
 };
 
 function Mapfunc() {
+   // eslint-disable-next-line react-hooks/exhaustive-deps
   const center = useMemo(() => ({ lat: 44, lng: -80 }), []);
 
   return (

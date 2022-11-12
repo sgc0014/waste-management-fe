@@ -67,6 +67,7 @@ const Map = (props) => {
   const onUnmount = useCallback(() => {
     listenersRef.current.forEach((lis) => lis.remove());
     polygonRef.current = null;
+     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

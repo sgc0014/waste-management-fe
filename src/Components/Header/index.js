@@ -102,7 +102,7 @@ const Header = () => {
     const token = localStorage.getItem("token");
     if (!token || token === null) {
       navigate("/");
-    }
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

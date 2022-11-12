@@ -8,22 +8,15 @@ import {
   Nav,
   Modal,
   Table,
-  Badge,
-  Dropdown,
-  Pagination,
   Tab,
 } from "react-bootstrap";
-
+import deleteicon from "../../assets/images/delete.svg";
 import Header from "../../Components/Header";
-import { MdOutlineAdd } from "react-icons/md";
 import { BiSearch } from "react-icons/bi";
 import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { CheckIsItAccessible } from "../../Helper.js";
-import { FiChevronRight } from "react-icons/fi";
-import { MdChevronLeft } from "react-icons/md";
 import locationIcon from "../../assets/images/location-icon.svg";
-import removeIcon from "../../assets/images/remove-icon.svg";
 import mapImage from "../../assets/images/zone-demo-map.png";
 import delete_icon from "../../assets/images/delete.svg";
 import settings_icon from "../../assets/images/settings.svg";
@@ -31,11 +24,7 @@ import addicon from "../../assets/images/add-icon.svg";
 import mapicon from "../../assets/images/activity_zone.png";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
-import locationicon from "../../assets/images/locationicon.svg";
-import activityZone from "../../assets/images/zone-polygon.svg";
 import addLocation from "../../assets/images/add_location.svg";
-import editdelete from "../../assets/images/editdelete.svg"
 import deletec from "../../assets/images/deletec.png"
 import CustomPagination from "../../CustomPagination";
 import { Multiselect } from "multiselect-react-dropdown";
@@ -48,15 +37,17 @@ import {
   deleteCity,
   getCityCustomers,
   getCityVehicles,
+  postAddCityContact,
+  putUpdateCityContact,
+  deleteCityContact,
 } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
-import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
-import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import "../../Css/Cities.css";
 import { useLocation } from "react-router-dom";
+import ConfrimModal from "../../Components/ConfirmModal/ConfirmModal";
 let PageSize = 10;
 
 function Cities(props) {
@@ -65,9 +56,9 @@ function Cities(props) {
   const browserLocation = useLocation();
   const dispatch = useDispatch();
   const { allCity, successAddedCities, successDeletedCity, selectedCityDetails,
-    selectedCityContacts, selectedCityVehicles } = useSelector(
-      (state) => state.cityReducer
-    );
+    selectedCityContacts, selectedCityVehicles, addedContactResponse, updatedContactResponse,
+    deletedContactResponse,
+    currentAction } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
 
   const [addCiteyshow, setaddCiteyshow] = useState(false);
@@ -92,6 +83,19 @@ function Cities(props) {
   const [FilterModal, setFilterModal] = useState(false)
   const [CreatedByFilter, setCreatedByFilter] = useState("")
 
+  // New/Edit City Contact States
+  const [cityContactName, setCityContactName] = useState("")
+  const [cityContactPosition, setCityContactPosition] = useState("")
+  const [cityContactEmail, setCityContactEmail] = useState("")
+  const [cityContactPhone, setCityContactPhone] = useState("")
+  const [cityContactMobile, setCityContactMobile] = useState("")
+  const [cityContactEditID, setCityContactEditID] = useState(null)
+  // Confirm Modal States
+  const [showConfirmModal, setShowConfirmModal] = useState(false)
+  const [confrimModalTitle, setConfirmModalTitle] = useState("")
+  const [confrimModalMsg, setConfirmModalMsg] = useState("")
+
+  //
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
   const addCityHandleShow = () => setaddCiteyshow(true);
@@ -99,10 +103,12 @@ function Cities(props) {
   const deleteModalHandleClose = () => setshowDeleteModal(false);
   const editCityContactHandleClose = () => seteditCityContactshow(false);
   const addCityContactHandleShow = () => {
+    resetCityContactFields()
     setaddCityContactshow(true);
-    setCityName("");
-    setPolygonCoordinates([]);
-    dispatch(getAllCustomers());
+    setCityContactEditID(null)
+    // setCityName("");
+    // setPolygonCoordinates([]);
+    // dispatch(getAllCustomers());
   };
   const handleVehicleModalClose = () => setshowVehicleModal(false);
 
@@ -120,7 +126,6 @@ function Cities(props) {
   const handleSaveCity = () => {
     let requiredCheck = false;
     let tempCustomers = [];
-    console.log("check selected city value ==> ", CityCustomer);
     CityCustomer &&
       CityCustomer?.map((data) => tempCustomers.push(data.id));
     if (CityName === "") {
@@ -131,7 +136,6 @@ function Cities(props) {
       toast.error("Please enter valid city name");
       requiredCheck = true;
     }
-    console.log("after push in the array ==> ", CityCustomer);
     if (CheckIsItAccessible("assignCustomer", "zone_group") && tempCustomers.length === 0) {
       toast.error("Please select customer");
       requiredCheck = true;
@@ -236,8 +240,130 @@ function Cities(props) {
     }
   }, [successDeletedCity]);
 
+  const resetCityContactFields = () => {
+    setCityContactName("")
+    setCityContactPosition("")
+    setCityContactEmail("")
+    setCityContactPhone("")
+    setCityContactMobile("")
+  }
+
+  const handleSaveCityContact = () => {
+    if (cityContactName === "") {
+      toast.error("Please Enter Name")
+      return
+    }
+    if (cityContactPosition === "") {
+      toast.error("Please Enter Position")
+      return
+    }
+    if (cityContactEmail === "") {
+      toast.error("Please Enter Email")
+      return
+    }
+    if (cityContactPhone === "") {
+      toast.error("Please Enter Phone")
+      return
+    }
+    if (cityContactMobile === "") {
+      toast.error("Please Enter Mobile")
+      return
+    }
+
+    let apiPayload = {
+      "name": cityContactName,
+      "email": cityContactPosition,
+      "position": cityContactEmail,
+      "phone": cityContactPhone,
+      "mobile": cityContactMobile,
+      "city": selectedCityDetails.id
+    }
+
+    if (editCityContactshow && cityContactEditID) {
+      dispatch(putUpdateCityContact(cityContactEditID, apiPayload))
+      return
+    }
+
+    dispatch(postAddCityContact(apiPayload))
+  }
+
+  const handleEditCityContact = (contact) => {
+    seteditCityContactshow(true)
+    console.log("contact", contact)
+    let { name, email, position, phone, mobile, id } = contact
+    setCityContactEditID(id)
+    setCityContactName(name)
+    setCityContactPosition(position)
+    setCityContactEmail(email)
+    setCityContactPhone(phone)
+    setCityContactMobile(mobile)
+  }
+
+  const handleDeleteCityContact = (id) => {
+    setConfirmModalTitle("Delete City Contact")
+    setConfirmModalMsg("Are you sure you want to delete this Contact?")
+    setShowConfirmModal(true)
+    setCityContactEditID(id)
+  }
+
+  useEffect(() => {
+    if (currentAction === "POST_ADD_CITY_CONTACT") {
+      if (addedContactResponse.status === 200 || addedContactResponse.status === 201) {
+        setaddCityContactshow(false)
+        resetCityContactFields()
+        toast.success("New City Contact Added Successfully")
+        selectedCityContacts['results'].push(addedContactResponse.data)
+        selectedCityContacts['count'] = selectedCityContacts?.count ? (selectedCityContacts?.count + 1) : 1
+      }
+    }
+    if (currentAction === "PUT_UPDATE_CITY_CONTACT") {
+      if (updatedContactResponse.status === 200) {
+        seteditCityContactshow(false)
+        toast.success("City Contact Updated Successfully")
+        let currentContacts = [...selectedCityContacts['results']]
+        let editedIndex = currentContacts.findIndex((x) => x.id === updatedContactResponse.data.id)
+        if(editedIndex > -1) {
+          currentContacts[editedIndex] = updatedContactResponse.data
+          selectedCityContacts['results'] = currentContacts
+        }
+      }
+    }
+    if (currentAction === "DELETE_CITY_CONTACT") {
+      if (deletedContactResponse.status === 200 || deletedContactResponse.status === 204) {
+        seteditCityContactshow(false)
+        setShowConfirmModal(false)
+        let currentContacts = [...selectedCityContacts['results']]
+        let deletedIndex = currentContacts.findIndex((x) => x.id === cityContactEditID)
+        if(deletedIndex > -1){
+          currentContacts.splice(deletedIndex, 1)
+          selectedCityContacts['results'] = currentContacts
+          selectedCityContacts['count'] = selectedCityContacts?.count ? (selectedCityContacts?.count - 1) : 0
+          setCityContactEditID(null)
+        }
+        toast.success("City Contact Deleted Successfully")
+      }
+      //let currentContacts = [...selectedCityContacts['results']]
+      //let editedIndex = currentContacts.findIndex((x) => x.id === deletedContactResponse.data.id)
+    }
+  }, [currentAction])
+
+  const onConfrimModalCancel = () => { setShowConfirmModal(false) }
+  const onConfrimModalOkay = () => {
+    if (confrimModalTitle === "Delete City Contact") {
+      dispatch(deleteCityContact(cityContactEditID))
+    }
+  }
+
   return (
     <>
+      <ConfrimModal
+        show={showConfirmModal}
+        onCancel={onConfrimModalCancel}
+        onOkay={onConfrimModalOkay}
+        title={confrimModalTitle}
+        message={confrimModalMsg}
+        okButtonTitle="Delete"
+      />
       <div className="dashboard-view">
         <Container fluid>
           <Row>
@@ -356,13 +482,6 @@ function Cities(props) {
                       <img src={addicon} alt="" />
 
                       Add Selected (2)
-                    </Button>
-                    <Button
-                      className="btn-outline"
-                      variant=""
-                      onClick={() => ("save&add")}
-                    >
-                      Add New Customer
                     </Button>
                   </div>
 
@@ -987,6 +1106,8 @@ function Cities(props) {
                                                     <Form.Control
                                                       type="Text"
                                                       placeholder="Name Here"
+                                                      value={cityContactName}
+                                                      onChange={(e) => setCityContactName(e.target.value)}
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1004,6 +1125,8 @@ function Cities(props) {
                                                     <Form.Control
                                                       type="Text"
                                                       placeholder="Position Here"
+                                                      value={cityContactPosition}
+                                                      onChange={(e) => setCityContactPosition(e.target.value)}
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1022,6 +1145,8 @@ function Cities(props) {
                                                     <Form.Control
                                                       type="Text"
                                                       placeholder="Email Here"
+                                                      value={cityContactEmail}
+                                                      onChange={(e) => setCityContactEmail(e.target.value)}
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1037,8 +1162,10 @@ function Cities(props) {
                                                       </span>{" "}
                                                     </Form.Label>
                                                     <Form.Control
-                                                      type="Text"
-                                                      placeholder="Phone Here                            "
+                                                      type="number"
+                                                      placeholder="Phone Here"
+                                                      value={cityContactPhone}
+                                                      onChange={(e) => setCityContactPhone(e.target.value)}
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1054,8 +1181,10 @@ function Cities(props) {
                                                       </span>{" "}
                                                     </Form.Label>
                                                     <Form.Control
-                                                      type="Text"
+                                                      type="number"
                                                       placeholder="Mobile Here"
+                                                      value={cityContactMobile}
+                                                      onChange={(e) => setCityContactMobile(e.target.value)}
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1088,7 +1217,7 @@ function Cities(props) {
                                                 className="btn-fill"
                                                 variant=""
                                                 onClick={
-                                                  addCityContactHandleClose
+                                                  handleSaveCityContact
                                                 }
                                               >
                                                 Save
@@ -1113,12 +1242,12 @@ function Cities(props) {
                                                   {customer.phone}
                                                 </p>
 
-                                                <Button className="btn-remove btn-edit" onClick={() => seteditCityContactshow(true)}>
+                                                <Button className="btn-remove btn-edit" onClick={() => handleEditCityContact(customer)}>
                                                   <img src={settings_icon} alt="" className="me-2" />Edit
                                                 </Button>
 
 
-                                                <Button className="btn-remove">
+                                                <Button className="btn-remove" onClick={() => handleDeleteCityContact(customer.id)}>
                                                   <img src={deletec} alt="" className="me-2" /> Remove
                                                 </Button>
                                               </div>
@@ -1153,7 +1282,9 @@ function Cities(props) {
                                                   </Form.Label>
                                                   <Form.Control
                                                     type="Text"
-                                                    placeholder="Max Smith"
+                                                    placeholder="Name"
+                                                    value={cityContactName}
+                                                    onChange={(e) => setCityContactName(e.target.value)}
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -1171,6 +1302,8 @@ function Cities(props) {
                                                   <Form.Control
                                                     type="Text"
                                                     placeholder="Position Here"
+                                                    value={cityContactPosition}
+                                                    onChange={(e) => setCityContactPosition(e.target.value)}
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -1188,7 +1321,9 @@ function Cities(props) {
                                                   </Form.Label>
                                                   <Form.Control
                                                     type="Text"
-                                                    placeholder="email@email.com"
+                                                    placeholder="Email"
+                                                    value={cityContactEmail}
+                                                    onChange={(e) => setCityContactEmail(e.target.value)}
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -1205,7 +1340,9 @@ function Cities(props) {
                                                   </Form.Label>
                                                   <Form.Control
                                                     type="Text"
-                                                    placeholder="54645646                            "
+                                                    placeholder="Phone Number"
+                                                    value={cityContactPhone}
+                                                    onChange={(e) => setCityContactPhone(e.target.value)}
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -1222,7 +1359,9 @@ function Cities(props) {
                                                   </Form.Label>
                                                   <Form.Control
                                                     type="Text"
-                                                    placeholder="9879877891"
+                                                    placeholder="Mobile Number"
+                                                    value={cityContactMobile}
+                                                    onChange={(e) => setCityContactMobile(e.target.value)}
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -1245,18 +1384,14 @@ function Cities(props) {
                                             <Button
                                               className="btn-fill"
                                               variant=""
-                                            // onClick={
-                                            //   addCityContactHandleClose
-                                            // }
+                                              onClick={() => handleDeleteCityContact(cityContactEditID)}
                                             >
                                               Delete
                                             </Button>
                                             <Button
                                               className="btn-fill"
                                               variant=""
-                                              onClick={
-                                                editCityContactHandleClose
-                                              }
+                                              onClick={handleSaveCityContact}
                                             >
                                               Save
                                             </Button>
@@ -1352,25 +1487,9 @@ function Cities(props) {
                                                       </td>
                                                       <td>{customer?.created_by}</td>
                                                       <td>
-                                                        <Dropdown className="action-dropdown">
-                                                          <Dropdown.Toggle
-                                                            variant=""
-                                                            id="dropdown-basic"
-                                                          >
-                                                            Action
-                                                          </Dropdown.Toggle>
-                                                          <Dropdown.Menu>
-                                                            <Dropdown.Item href="#">
-                                                              View
-                                                            </Dropdown.Item>
-                                                            <Dropdown.Item href="#">
-                                                              Edit
-                                                            </Dropdown.Item>
-                                                            <Dropdown.Item href="#">
-                                                              Delete
-                                                            </Dropdown.Item>
-                                                          </Dropdown.Menu>
-                                                        </Dropdown>
+                                                        <div className="deleteAction">
+                                                          <img src={deleteicon} alt="deleteIcon" />
+                                                        </div>
                                                       </td>
                                                     </tr>
 
@@ -1515,25 +1634,9 @@ function Cities(props) {
                                                       </td>
                                                       <td>{item?.created_by?.username}</td>
                                                       <td>
-                                                        <Dropdown className="action-dropdown">
-                                                          <Dropdown.Toggle
-                                                            variant=""
-                                                            id="dropdown-basic"
-                                                          >
-                                                            Action
-                                                          </Dropdown.Toggle>
-                                                          <Dropdown.Menu>
-                                                            <Dropdown.Item href="#">
-                                                              View
-                                                            </Dropdown.Item>
-                                                            <Dropdown.Item href="#">
-                                                              Edit
-                                                            </Dropdown.Item>
-                                                            <Dropdown.Item href="#">
-                                                              Delete
-                                                            </Dropdown.Item>
-                                                          </Dropdown.Menu>
-                                                        </Dropdown>
+                                                        <div className="deleteAction">
+                                                          <img src={deleteicon} />
+                                                        </div>
                                                       </td>
                                                     </tr>)
                                                   )))
