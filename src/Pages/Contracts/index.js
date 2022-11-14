@@ -25,6 +25,7 @@ import { RiBarChartLine } from "react-icons/ri";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
 import { BiSearch } from "react-icons/bi";
+import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import { HiFilter } from "react-icons/hi";
 import alertImage from "../../assets/images/alert.png";
 import mapImage from "../../assets/images/map.png";
@@ -100,12 +101,15 @@ function Contracts(props) {
   const [countryOptions, setCountryOptions] = useState([]);
   const [timezoneOptions, setTimezoneOptions] = useState([]);
   const [currencyOptions, setCurrencyOptions] = useState([]);
+  const [CityRegion, setCityRegion] = useState("");
+  const [CitiesAutocompleteList, setCitiesAutocompleteList] = useState([]);
+  const [selectedOption, setselectedOption] = useState({});
+  const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
 
   useEffect(() => {
     setPath(location?.pathname);
     setgeofenceRadius(500);
     dispatch(AddNewContract(false))
-     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -594,6 +598,38 @@ function Contracts(props) {
       });
   }
 
+  const handleSearchCityRegion = (event) => {
+    const cityVal = event.target.value;
+    setCityRegion(cityVal);
+    if (cityVal != "") {
+      fetch(
+        `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
+      )
+        .then((res) => res.json())
+        .then((json) => {
+          let filterGeoJsonType = json.filter(function (data) {
+            return (
+              data.geojson.type === "MultiPolygon" ||
+              data.geojson.type === "Polygon"
+            );
+          });
+          setCitiesAutocompleteList([...filterGeoJsonType]);
+        });
+    }
+  }
+
+  const addCitiesMarkerToMap = (data) => {
+    setCityRegion(data.display_name);
+    setCitiesAutocompleteList([]);
+    // setCityCoords(coords);
+    console.log("check sleected option val ==> ",data);
+    setselectedOption(data);
+  };
+
+  const handleCordinateVal = (coords) => {
+    setPolygonCoordinates(coords);
+  };
+
   return (
     <>
       <div className="getting-started-wrp">
@@ -973,7 +1009,7 @@ function Contracts(props) {
                                       >
                                         <option value="">Open this select menu</option>
                                         {
-                                          countryOptions.map((country) => (
+                                          countryOptions?.map((country) => (
                                             <option value={country?.name}>{country?.name} ({country?.alpha2Code})</option>
                                           ))
                                         }
@@ -1106,11 +1142,11 @@ function Contracts(props) {
                                       </Form.Label>
                                       <Form.Control
                                         type="name"
-                                        placeholder="Address 01, Area, City" value={Address} onChange={(e) => autosuggest(e.target.value)} />
+                                        placeholder="Address 01, Area" value={Address} onChange={(e) => autosuggest(e.target.value)} />
                                       {AutocompleteList.length > 0 ? (
                                         <div class="dropdowndiv">
                                           <ul className="dropdowndivul" style={{ width: "100%" }}>
-                                            {AutocompleteList.map((todo) => {
+                                            {AutocompleteList?.map((todo) => {
                                               return (<li onClick={() => addMarkerToMap(todo.lat, todo.lng, `${todo.title}`)}>{todo.title}</li>)
                                             })}
                                           </ul>
@@ -1121,6 +1157,34 @@ function Contracts(props) {
                                       {/* <span className="error-msg">
                                     This field is require
                                   </span> */}
+                                    </Form.Group>
+                                  </Col>
+                                  <Col lg={12}>
+                                    <Form.Group className="mb-3" controlId="">
+                                      <Form.Label>
+                                        City / Region <span className="require-star">*</span>{" "}
+                                      </Form.Label>
+                                      <Form.Control
+                                        type="name"
+                                        placeholder="Seach city or region"
+                                        onChange={(e) => handleSearchCityRegion(e)}
+                                        value={CityRegion}
+                                      />
+                                      {CitiesAutocompleteList.length > 0 ? (
+                                        <div class="dropdowndiv">
+                                          <ul className="dropdowndivul" style={{width:"100%"}}>
+                                            {CitiesAutocompleteList?.map((todo) => {
+                                              return (
+                                                <li onClick={() => addCitiesMarkerToMap(todo)}>
+                                                  {todo.display_name}
+                                                </li>
+                                              );
+                                            })}
+                                          </ul>
+                                        </div>
+                                      ) : (
+                                        ""
+                                      )}
                                     </Form.Group>
                                   </Col>
                                   <Col lg={12}>
@@ -1143,8 +1207,15 @@ function Contracts(props) {
                                       <div className="map-box">
                                         {/* Here  Map Component */}
                                         <div className="map-view">
-                                          <div className="map-control">
-                                            <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} />
+                                          <div className="map-control" style={{height:"350px"}}>
+                                            {/* <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} /> */}
+                                            <GoogleCityPolygonMap
+                                              option={selectedOption}
+                                              handleCordinateVal={handleCordinateVal}
+                                              coords={coords} 
+                                              address={Address} 
+                                              geofenceRadius={geofenceRadius}
+                                            />
                                           </div>
                                         </div>
                                       </div>
@@ -1357,7 +1428,7 @@ function Contracts(props) {
                                             </Form.Label>
                                           </Col>
                                         </Row>
-                                        {ContactMembers.map((data, index) => {
+                                        {ContactMembers?.map((data, index) => {
                                           return (
                                             <Row style={{ marginBottom: "8px" }}>
                                               <Col lg={5}>

@@ -31,7 +31,9 @@ import {
   POST_UPDATE_PROFILE_DETAILS,
   POST_CHANGE_PASSWORD,
   GET_EVENT_LOGS,
-  UPDATE_PROFILE_PICTURE
+  UPDATE_PROFILE_PICTURE,
+  GET_COMPANY_DETAILS,
+  SUCCESS_UPDATE_COMPANY_SETTING
 } from "./types.js";
 
 // Get all customers
@@ -267,7 +269,6 @@ export const login = (data) => (dispatch) => {
 };
 
 export const getLoginResponse = (res) => {
-  console.log("res login", res)
   if (res.status === 200) {
     localStorage.setItem("first_name", res.data.first_name)
     localStorage.setItem("last_name", res.data.last_name)
@@ -414,6 +415,25 @@ export const postUpdateProfilePictureResponse = (response) => {
   return { type: UPDATE_PROFILE_PICTURE, payload: response };
 };
 
+// Get company details 
+export const getCompanyDetail = (id) => (dispatch) =>
+  axios
+    .get(`user/getCompanyDetail/${id}`)
+    .then((response) => dispatch(CompanyDetailsResponse(response.data)))
+
+export const CompanyDetailsResponse = (response) => {
+  return { type: GET_COMPANY_DETAILS, payload: response };
+};
+
+// update company details
+export const UpdateCompanyDetails = (id, data) => (dispatch) =>
+  axios
+    .patch(`user/updateCompanyDetail/${id}`, data)
+    .then((response) => dispatch(UpdateCompanyDetailsResponse(response)))
+
+export const UpdateCompanyDetailsResponse = (response) => {
+  return { type: SUCCESS_UPDATE_COMPANY_SETTING, payload: response };
+};
 
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
@@ -431,6 +451,7 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: SUCCESS_SINGLE_ROLE_UPDATE, payload: {} }),
     dispatch({ type: GET_SUCCESS_UPDATE_SINGLE_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_DELETE_SINGLE_USER, payload: {} }),
-    dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} })
+    dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} }),
+    dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {}})
   ]);
 };

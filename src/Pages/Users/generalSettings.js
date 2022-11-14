@@ -37,13 +37,15 @@ import {
   getAllRoles,
   deleteSingleUser,
   setInitialVal,
-  updateSingleUser
+  updateSingleUser,
+  getCompanyDetail,
+  UpdateCompanyDetails
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
 
 const GeneralSettings = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser } = useSelector((state) => state.userReducer);
+  const { singleUser, allRoles, successDeleteUser, successUpdateUser, companyDetails, successUpdateCompanyDetails } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -55,6 +57,12 @@ const GeneralSettings = (props) => {
   const [ActionType, setActionType] = useState("edit");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [userId, setuserId] = useState("");
+  const [CompanyName, setCompanyName] = useState("");
+  const [CompanyCountry, setCompanyCountry] = useState("");
+  const [CompanyState, setCompanyState] = useState("");
+  const [CompanyCity, setCompanyCity] = useState("");
+  const [CompanyAddress, setCompanyAddress] = useState("");
+  const [CompanyTimezone, setCompanyTimezone] = useState("");
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const InviteUserHandleClose = () => setShow(false);
@@ -68,6 +76,7 @@ const GeneralSettings = (props) => {
     setuserId(User_Id);
     dispatch(getSingleUser(User_Id));
     dispatch(getAllRoles());
+    dispatch(getCompanyDetail(User_Id));
      // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -79,6 +88,13 @@ const GeneralSettings = (props) => {
       setRole(singleUser?.role?.id);
     }
   }, [singleUser]);
+
+  // useEffect(() => {
+  //   if(companyDetails)
+  //   {
+  //     setCompanyName(companyDetails.);
+  //   }
+  // },[companyDetails]);
 
   const handleDeleteUser = () => {
     dispatch(deleteSingleUser(userId));
@@ -132,6 +148,28 @@ const GeneralSettings = (props) => {
     }
   }, [successUpdateUser]);
 
+  const handleUpdateCompanyDetails = () => {
+    let requiredCheck = false;
+    if (CompanyName === "") {
+      toast.error("Please Enter Company Name");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
+    // const createData = {
+    //   id: userId,
+    //   first_name: FirstName,
+    //   last_name: LastName,
+    //   email: Email,
+    //   // role: Role,
+    //   phone: Phone,
+    //   // change_password: singleUser.change_password,
+    //   // password_complexity: singleUser.password_complexity
+    // };
+    // dispatch(UpdateCompanyDetails(createData));
+  }
+
   return (
     <div className="dashboard-view">
       <Container fluid>
@@ -156,7 +194,7 @@ const GeneralSettings = (props) => {
                         Company Name
                       </Form.Label>
                       <Col sm={9}>
-                        <Form.Control type="text" placeholder="" />
+                        <Form.Control type="text" placeholder="" value={CompanyName} onChange={(e) => setCompanyName(e.target.value)} />
                       </Col>
                     </Col>
 
@@ -166,7 +204,7 @@ const GeneralSettings = (props) => {
                           Country
                         </Form.Label>
                         <Col sm={9}>
-                          <Form.Select aria-label="company name">
+                          <Form.Select aria-label="company name" value={CompanyCountry} onChange={(e) => setCompanyCountry(e.target.value)}>
                             <option>Select Country</option>
                             <option value="3">India(in)</option>
                             <option value="1">Usa</option>
@@ -174,7 +212,7 @@ const GeneralSettings = (props) => {
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail" value={CompanyState} onChange={(e) => setCompanyState(e.target.value)}>
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           State/Province
@@ -182,13 +220,13 @@ const GeneralSettings = (props) => {
                         <Col sm={9}>
                           <Form.Select aria-label="company name">
                             <option>Select State/Province</option>
-                            <option value="3">Gujarat</option>
-                            <option value="1">Maharashtra</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Maharashtra">Maharashtra</option>
                           </Form.Select>
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail" value={CompanyCity} onChange={(e) => setCompanyCity(e.target.value)}>
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           City
@@ -203,7 +241,7 @@ const GeneralSettings = (props) => {
                       </Col>
                     </Form.Group>
 
-                    <Form.Group as={Row} className="mb-3 " controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-3 " controlId="formHorizontalEmail" value={CompanyAddress} onChange={(e) => setCompanyAddress(e.target.value)}>
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           Address
@@ -215,7 +253,7 @@ const GeneralSettings = (props) => {
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-4" controlId="formHorizontalEmail">
+                    <Form.Group as={Row} className="mb-4" controlId="formHorizontalEmail" value={CompanyTimezone} onChange={(e) => setCompanyTimezone(e.target.value)}>
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           Time Zone
@@ -232,7 +270,7 @@ const GeneralSettings = (props) => {
                   </Row>
                 </Form>
                 <div className="profile_page_button setting-page-btn">
-                  <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateUser()}>Save</button>
+                  <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateCompanyDetails()}>Save</button>
                   <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button>
                   <Button variant="" className="btn-null" onClick={() => setActionType('view')}>
                     Cancel

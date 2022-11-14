@@ -766,7 +766,6 @@ function Cities(props) {
                           )}
                         </Form.Group>
                       </Col>
-
                       <Row>
                         <Col lg={12}>
                           <div
