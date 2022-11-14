@@ -135,7 +135,7 @@ const SideBar = (props) => {
   var profile_image = userProfile?.profile_image ?
     'https://api.genio.co.il' + userProfile?.profile_image : localStorage.getItem('profileImage') ?
       'https://api.genio.co.il' + localStorage.getItem('profileImage') : avatar;
-      
+
   useOutsideAlerter(myPorfileRef, setshowUserDetail)
 
   useEffect(() => {
@@ -144,7 +144,7 @@ const SideBar = (props) => {
 
   useEffect(() => {
     dispatch(getAllContracts());
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLogout = () => {
@@ -210,15 +210,12 @@ const SideBar = (props) => {
                             <img src={location.pathname.includes("location") ? listicon2 : listicon2_inactive} alt="" />
                             {/* <MdOutlineWork /> */}
                           </Nav.Link>
-
-                          {CheckIsItAccessible("menu", "contract") ? (
+                          {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin') && (
+                            // {CheckIsItAccessible("menu", "contract") ? (
                             <Nav.Link onClick={() => navigate("/contracts")} className={location.pathname.includes("contracts") ? "active" : ""}>
                               <img src={location.pathname.includes("contracts") ? listicon1 : listicon1_inactive} alt="" />
                               {/* <MdDashboard />{" "} */}
-                            </Nav.Link>
-                          ) : (
-                            ""
-                          )}
+                            </Nav.Link>)}
 
                           <Nav.Link
                           // onClick={() => navigate("/roles")} 

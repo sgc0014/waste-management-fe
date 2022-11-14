@@ -29,7 +29,10 @@ import {
   POST_UPDATE_PROFILE_DETAILS,
   POST_CHANGE_PASSWORD,
   GET_EVENT_LOGS,
-  UPDATE_PROFILE_PICTURE
+  UPDATE_PROFILE_PICTURE,
+  GET_COMPANY_DETAILS,
+  SUCCESS_UPDATE_COMPANY_SETTING,
+  POST_ADD_COMPANY_DETAILS
 } from "../Action/types.js";
 
 const initialState = {
@@ -58,7 +61,9 @@ const initialState = {
   singleUser: {},
   successUpdateUser: {},
   successDeleteUser: {},
-  successDeleteSelectedUser: {}
+  successDeleteSelectedUser: {},
+  companyDetails: {},
+  successCompanyDetails: {}
 };
 
 const userReducer = (state = initialState, action) => {
@@ -285,6 +290,27 @@ const userReducer = (state = initialState, action) => {
         userProfile: { ...state.userProfile, profile_image: action.payload?.data?.profile_image },
         currentAction: action.type
       }
+
+    case GET_COMPANY_DETAILS:
+      return {
+        ...state,
+        companyDetails: action.payload,
+        currentAction: action.type
+      } 
+    
+    case SUCCESS_UPDATE_COMPANY_SETTING:
+      return {
+        ...state,
+        successUpdateCompanyDetails: action.payload,
+        currentAction: action.type
+      }   
+      
+    case POST_ADD_COMPANY_DETAILS:
+      return {
+        ...state,
+        addedCompanyDetails: action.payload,
+        currentAction: action.type
+      }   
 
     default:
       return state;

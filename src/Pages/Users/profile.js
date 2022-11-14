@@ -90,7 +90,7 @@ const Profile = (props) => {
     dispatch(getMyContractDetails());
     dispatch(GetServiceLevel());
     dispatch(GetServices());
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -228,10 +228,10 @@ const Profile = (props) => {
   }, [changePasswordStatus])
 
   useEffect(() => {
-    if ((localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin')) {
+    if ((localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'customerAdmin')) {
       dispatch(getMyContractDetails())
     }
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -330,7 +330,7 @@ const Profile = (props) => {
                           <Nav.Item>
                             <Nav.Link eventKey="security">Security</Nav.Link>
                           </Nav.Item>
-                          {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'customer') &&
+                          {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'customerAdmin') &&
                             <Nav.Item>
                               <Nav.Link eventKey="MyContract">My Contract</Nav.Link>
                             </Nav.Item>}
