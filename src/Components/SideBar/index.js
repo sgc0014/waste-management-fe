@@ -202,14 +202,14 @@ const SideBar = (props) => {
   }
 
   useEffect(() => {
-    if(currentAction==="DELETE_SINGLE_CONTRACT"){
+    if (currentAction === "DELETE_SINGLE_CONTRACT") {
       console.log("deletedContractDetails", deletedContractDetails)
-      if(deletedContractDetails.status === 204){
+      if (deletedContractDetails.status === 204) {
         setShowConfirmModal(false)
         toast.success("Contract deleted successfully")
         let currentContracts = [...allContracts?.results] || []
         let deletedIndex = currentContracts.findIndex((x) => x.id === selectedContractID)
-        if(deletedIndex > -1){
+        if (deletedIndex > -1) {
           currentContracts.splice(deletedIndex, 1)
           allContracts['results'] = currentContracts
           setSelectedContractID(null)
@@ -320,18 +320,17 @@ const SideBar = (props) => {
                               </div>
                               {allContracts?.results?.map((data) => {
                                 return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => { dispatch(setContractActionType('edit')); dispatch(GetContract(data.id)); dispatch(ShowCurrentContract(true)); }}>
-                                  
+
                                   <div className="contract-sidebar-icon">
-                                    <img src={contractsIcon} alt=""/> 
+                                    <img src={contractsIcon} alt="" />
                                   </div>
                                   <div className="contract-detail ">
                                     <h5>{data.contract_name}</h5>
                                     <p>By {data?.created_by?.username}</p>
-                                    {/* <span onClick={() => handleDeleteContract(data?.id)}>Delete</span> */}
                                   </div>
                                   <div className="contract-detail-mouse-icon">
-                                    <button><img  src={settings_sidebar} alt=""/> </button>
-                                    <button><img  src={delete_sidebar} alt=""/> </button>
+                                    <button><img src={settings_sidebar} alt="settings_sidebar" /> </button>
+                                    <button onClick={() => handleDeleteContract(data?.id)}><img src={delete_sidebar} alt="delete_sidebar" /> </button>
                                   </div>
                                 </div>)
                               })}</>}
