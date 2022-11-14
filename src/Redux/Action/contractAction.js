@@ -19,7 +19,8 @@ import {
   SHOW_CURRENT_CONTRACT,
   GET_SUCCESS_UPDATE_MAP_COVERAGE,
   GET_MY_CONTRACT_DETAILS,
-  GET_COUNTRY_DATA
+  GET_COUNTRY_DATA,
+  DELETE_SINGLE_CONTRACT
 } from "./types.js";
 
 // Get zone types
@@ -201,6 +202,16 @@ export const getCountryInfo = () => (dispatch) =>
 
 export const getCountryInfoResponse = (countryData) => {
   return { type: GET_COUNTRY_DATA, payload: countryData };
+};
+
+// Delete Single Contract
+export const deleteSingleContract = (id) => (dispatch) =>
+  axios
+    .delete(`/contract/accessSingleContract/${id}`)
+    .then((response) => dispatch(deleteSingleContractResponse(response)));
+
+export const deleteSingleContractResponse = (response) => {
+  return { type: DELETE_SINGLE_CONTRACT, payload: response };
 };
 
 //Initial Values

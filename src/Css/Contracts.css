@@ -109,14 +109,14 @@ tr {
     border-top: 1px solid #EFF2F5;
 }
 
-.contract-map-coverage-form {
-    margin-top: 47px;
+.contract-map-coverage-form, .account-info {
+    margin-top: 28px;
 }
 
 .contract-data ul li.nav-item button {
     font-size: 16px;
     margin: 0;
-    padding: 5px 0px 18px 0px;
+    padding: 23px 0px 43px 0px;
     border: none;
     color: #3F4254;
     font-weight: 500;
@@ -478,6 +478,7 @@ p.form-sub-text {
 .review-contact-form {
     padding: 40px 0;
     border-top: 1px solid #EFF2F5;
+    margin-bottom: 44px;
     border-bottom: 1px solid #EFF2F5;
 }
 

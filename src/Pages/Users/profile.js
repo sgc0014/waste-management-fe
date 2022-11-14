@@ -186,8 +186,13 @@ const Profile = (props) => {
   }
 
   const handleChangePassword = () => {
+    let complexPassRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
     if (currentPassword === "") {
       toast.error("Please Enter Current Password");
+      return
+    }
+    if (!complexPassRegex.test(newPassword)) {
+      toast.error("Password must contain at least 8 characters, 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character");
       return
     }
     if (newPassword === "") {

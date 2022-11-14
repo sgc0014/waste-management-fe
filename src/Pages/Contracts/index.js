@@ -57,7 +57,7 @@ import {
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
 function Contracts(props) {
-  const { show, handleClose, handleShow } = props;
+  // const { show, handleClose, handleShow } = props;
   const location = useLocation();
   const dispatch = useDispatch();
   const navigate = useNavigate()
@@ -110,6 +110,7 @@ function Contracts(props) {
   useEffect(() => {
     setPath(location?.pathname);
     setgeofenceRadius(500);
+    dispatch(getAllContracts());
     dispatch(ShowCurrentContract(false))
   }, []);
 
@@ -611,6 +612,10 @@ function Contracts(props) {
         pdf.save("download.pdf");
       });
   }
+  
+  const [showCancelContract, setShow] = useState(false);
+  const handleCloseCancelContract = () => setShow(false);
+  const handleShowCancelContract = () => setShow(true);
 
   const handleSearchCityRegion = (event) => {
     const cityVal = event.target.value;
@@ -722,13 +727,13 @@ function Contracts(props) {
                         <div className="tab-view p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
-                              <Col lg={7}>
+                              <Col lg={10}>
                                 <div className="account-info">
                                   <h3>Contract Details</h3>
                                   <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                                 </div>
                               </Col>
-                              <Col lg={7}>
+                              <Col lg={10}>
                                 <Form>
                                   <Row>
                                     <Col lg={12}>
@@ -911,13 +916,13 @@ function Contracts(props) {
                         <div className="contract-members-tab p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
-                              <Col lg={7}>
+                              <Col lg={10}>
                                 <div className="account-info">
                                   <h3>Invite Contract Members {CountInvitedMembers > 0 && <a style={{ color: "#7239EA", textDecoration: "none" }}>({CountInvitedMembers} invited)</a>}</h3>
                                   <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                                 </div>
                               </Col>
-                              <Col lg={7}>
+                              <Col lg={10}>
                                 <Form>
                                   <Row>
                                     <Col lg={12}>
@@ -1058,8 +1063,9 @@ function Contracts(props) {
                                     <Col lg={12}>
                                       <div className="tab-bottom-btn">
 
-                                        <Button className="btn-null btn" variant="" onClick={() => setcontractTab("accountInfo")}>
-                                          Back
+                                        {/* <Button className="btn-null btn" variant="" onClick={() => setcontractTab("accountInfo")}> */}
+                                        <Button className="btn-null btn" variant="" onClick={handleShowCancelContract}>
+                                          Cancel
                                         </Button>
                                         <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMembers")}>
                                           Continue {">"}
@@ -1078,13 +1084,13 @@ function Contracts(props) {
                         <div className="general-settings-tab p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
-                              <Col lg={7}>
+                              <Col lg={10}>
                                 <div className="account-info">
                                   <h3>General Settings</h3>
                                   <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                                 </div>
                               </Col>
-                              <Col lg={7}>
+                              <Col lg={9}>
                                 <Form>
                                   <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
                                     <Form.Label column sm={4}>
@@ -1196,8 +1202,9 @@ function Contracts(props) {
                                   <Row>
                                     <Col lg={12}>
                                       <div className="tab-bottom-btn">
-                                        <Button className="btn-null btn" variant="" onClick={() => setcontractTab("contractMembers")}>
-                                          Back
+                                        {/* <Button className="btn-null btn" variant="" onClick={() => setcontractTab("contractMembers")}> */}
+                                        <Button className="btn-null btn" variant="" onClick={handleShowCancelContract}>
+                                          Cancel
                                         </Button>
                                         <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("generalSettings")}>
                                           Continue {">"}
@@ -1217,7 +1224,7 @@ function Contracts(props) {
                         <div className="contract-map-coverage tab-view p-4">
                           {showAddNewContract &&
                             <Row className="justify-content-center">
-                              <Col lg={7}>
+                              <Col lg={10}>
                                 <Form className="contract-map-coverage-form">
                                   <Col lg={12}>
                                     <Form.Group
@@ -1331,9 +1338,32 @@ function Contracts(props) {
                                   <Col lg={12}>
                                     <div className="tab-bottom-btn">
 
-                                      <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}>
-                                        Back
+                                      {/* <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}> */}
+                                      <Button className="btn-null btn" variant="" onClick={handleShowCancelContract}>
+                                        Cancel
                                       </Button>
+                                      <Modal
+                                        className="delete-location"
+                                        show={showCancelContract}
+                                        onHide={handleCloseCancelContract}
+                                      >
+                                        <Modal.Header closeButton>
+                                          <Modal.Title>Cancel Customer Contract Creation</Modal.Title>
+                                        </Modal.Header>
+                                        <Modal.Body>Do you want to cancel Customer Contract Creation?</Modal.Body>
+                                        <Modal.Footer>
+                                          <Button
+                                            variant=""
+                                            className="btn-null"
+                                            onClick={handleCloseCancelContract}
+                                          >
+                                            No
+                                          </Button>
+                                          <Button variant="" className="btn-fill btn" onClick={handleCloseCancelContract}>
+                                            Yes
+                                          </Button>
+                                        </Modal.Footer>
+                                      </Modal>
                                       <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMapCoverage")}>
                                         Continue {">"}
                                       </Button>

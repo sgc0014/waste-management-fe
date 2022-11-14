@@ -17,7 +17,8 @@ import {
   SHOW_CURRENT_CONTRACT,
   GET_SUCCESS_UPDATE_MAP_COVERAGE,
   GET_MY_CONTRACT_DETAILS,
-  GET_COUNTRY_DATA
+  GET_COUNTRY_DATA,
+  DELETE_SINGLE_CONTRACT
 } from "../Action/types.js";
 
 const initialState = {
@@ -154,12 +155,23 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         MyContracts: action.payload,
+        currentAction: action.type
       };
+
     case GET_COUNTRY_DATA:
       return {
         ...state,
-        countryData: action.payload
+        countryData: action.payload,
+        currentAction: action.type
       };
+  
+    case DELETE_SINGLE_CONTRACT:
+      return {
+        ...state,
+        deletedContractDetails: action.payload,
+        currentAction: action.type
+      }
+
     default:
       return state;
   }

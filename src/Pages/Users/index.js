@@ -177,23 +177,23 @@ const Users = (props) => {
 
   const handleCreateUser = () => {
     let requiredCheck = false;
-    if (FirstName === "") {
+    if (!FirstName) {
       toast.error("Please Enter First Name");
       requiredCheck = true;
     }
-    if (LastName === "") {
+    if (!LastName) {
       toast.error("Please Enter Last Name");
       requiredCheck = true;
     }
-    if (Email === "") {
+    if (!Email) {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (ActionType === 'add' && Password === "") {
+    if (ActionType === 'add' && !Password) {
       toast.error("Please Enter Password");
       requiredCheck = true;
     }
-    if (Role === "") {
+    if (!Role) {
       toast.error("Please select role");
       requiredCheck = true;
     }
@@ -209,6 +209,7 @@ const Users = (props) => {
       change_password: ChangePassword ? true : false,
       password_complexity: PasswordComplexity ? true : false
     };
+
     if (ActionType === 'invite') {
       dispatch(InviteCustomerUser(createData));
     }
@@ -218,20 +219,28 @@ const Users = (props) => {
   }
 
   useEffect(() => {
-    if (successAddCustomerUser === 201) {
+    if (successAddCustomerUser?.status === 201) {
       dispatch(getAllCustomerUsers());
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("User Created Successfully.");
+    } else {
+      if(successAddCustomerUser?.data?.detail){
+        toast.error(successAddCustomerUser?.data?.detail)
+      }
     }
   }, [successAddCustomerUser]);
 
   useEffect(() => {
-    if (successInviteCustomerUser === 201) {
+    if (successInviteCustomerUser?.status === 201) {
       dispatch(getAllCustomerUsers());
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("An invitation was successfully sent to this user.");
+    } else {
+      if(successInviteCustomerUser?.data?.detail){
+        toast.error(successAddCustomerUser?.data?.detail)
+      }
     }
   }, [successInviteCustomerUser]);
 
@@ -256,19 +265,19 @@ const Users = (props) => {
 
   const handleUpdateUser = () => {
     let requiredCheck = false;
-    if (FirstName === "") {
+    if (!FirstName) {
       toast.error("Please Enter First Name");
       requiredCheck = true;
     }
-    if (LastName === "") {
+    if (!LastName) {
       toast.error("Please Enter Last Name");
       requiredCheck = true;
     }
-    if (Email === "") {
+    if (!Email) {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (Role === "") {
+    if (!Role) {
       toast.error("Please select role");
       requiredCheck = true;
     }
@@ -725,7 +734,7 @@ const Users = (props) => {
             </div>
             <div className="model-footer-right">
               <button type="button" class="zone-btn-save btn" onClick={() => {
-                if (ActionType === 'add' || ActionType === '') { handleCreateUser(); }
+                if (ActionType === 'add' || ActionType === '' || ActionType === 'invite') { handleCreateUser(); }
                 else if (ActionType === 'edit') { handleUpdateUser(); }
               }}>
                 {ActionType === 'invite' ? 'Invite' : (ActionType === 'edit' ? 'Update' : 'Create')}
