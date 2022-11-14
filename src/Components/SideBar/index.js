@@ -261,15 +261,12 @@ const SideBar = (props) => {
                             <img src={location.pathname.includes("location") ? listicon2 : listicon2_inactive} alt="" />
                             {/* <MdOutlineWork /> */}
                           </Nav.Link>
-
-                          {CheckIsItAccessible("menu", "contract") ? (
+                          {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin') && (
+                            // {CheckIsItAccessible("menu", "contract") ? (
                             <Nav.Link onClick={() => navigate("/contracts")} className={location.pathname.includes("contracts") ? "active" : ""}>
                               <img src={location.pathname.includes("contracts") ? listicon1 : listicon1_inactive} alt="" />
                               {/* <MdDashboard />{" "} */}
-                            </Nav.Link>
-                          ) : (
-                            ""
-                          )}
+                            </Nav.Link>)}
 
                           <Nav.Link
                           // onClick={() => navigate("/roles")} 

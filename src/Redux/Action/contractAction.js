@@ -133,9 +133,11 @@ export const getInvitedCustomerAdminResponse = (ContractInvitedCustomerAdminResp
 export const GetInvitedCustomerUser = (id) => (dispatch) =>
   axios
     .get(`/contract/getInvitedCustomerUserByContract/${id}`)
-    .then((response) => dispatch(getInvitedCustomerUserResponse(response.data)));
+    .then((response) => dispatch(getInvitedCustomerUserResponse(response.data)))
+    .catch(() => dispatch(getInvitedCustomerUserResponse([])));
 
 export const getInvitedCustomerUserResponse = (ContractInvitedCustomerUserResponse) => {
+  console.log("ContractInvitedCustomerUserResponse", ContractInvitedCustomerUserResponse)
   return { type: GET_INVITED_CUSTOMER_USER_BY_CONTRACT, payload: ContractInvitedCustomerUserResponse };
 };
 

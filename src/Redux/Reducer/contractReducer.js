@@ -32,7 +32,7 @@ const initialState = {
   successContractMapCoverage: {},
   contractActionType: "",
   allInvitedCustomerAdmin: {},
-  allInvitedCustomerUser: {},
+  allInvitedCustomerUser: [],
   GeneralSettingByContract: {},
   MapCoverageByContract: {},
   successUpdateContract: {},

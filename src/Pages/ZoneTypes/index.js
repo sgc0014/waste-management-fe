@@ -454,16 +454,17 @@ function Zones(props) {
                                 </FloatingLabel>
                               </Form.Group>
                             </Col>
-                            <Col lg={12}>
-                              <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
-                              <Multiselect
-                                options={CustomersOptions}
-                                displayValue="name"
-                                selectedValues={Customers}
-                                onSelect={(data) => setCustomers(data)}
-                                onRemove={(data) => setCustomers(data)}
-                              />
-                            </Col>
+                            {CheckIsItAccessible("assignCustomer", "zone_type") && (
+                              <Col lg={12}>
+                                <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={Customers}
+                                  onSelect={(data) => setCustomers(data)}
+                                  onRemove={(data) => setCustomers(data)}
+                                />
+                              </Col>)}
                           </Row>
                         </Form>
                       </Modal.Body>

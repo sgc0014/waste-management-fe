@@ -51,7 +51,8 @@ import {
   UpdateContract,
   UpdateContractGeneralSetting,
   UpdateContractMapCoverage,
-  getCountryInfo
+  getCountryInfo,
+  ShowCurrentContract
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
@@ -63,7 +64,7 @@ function Contracts(props) {
   const { allRoles } = useSelector((state) => state.userReducer);
   const { successAddedContract, allContracts, successInvitedContract, showAddNewContract,
     contractActionType, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices,
-    successContractMapCoverage, allInvitedCustomerUser, allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract,
+    successContractMapCoverage, allInvitedCustomerUser = [], allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract,
     successUpdateContract, currentAction, countryData } = useSelector((state) => state.contractReducer);
   const [path, setPath] = useState("");
   const [ContractName, setContractName] = useState("");
@@ -87,7 +88,7 @@ function Contracts(props) {
   const [HourFormat, setHourFormat] = useState("");
   const [TimeZone, setTimeZone] = useState("");
   const [ContactMembers, setContactMembers] = useState([
-    { email: "", role: "", invited: false, added: false }
+    // { email: "", role: "", invited: false, added: false }
   ]);
   const [CurrentIndex, setCurrentIndex] = useState(0);
   const [Address, setAddress] = useState("");
@@ -111,6 +112,7 @@ function Contracts(props) {
     setgeofenceRadius(500);
     dispatch(AddNewContract(false))
     dispatch(getAllContracts());
+    dispatch(ShowCurrentContract(false))
   }, []);
 
   useEffect(() => {
@@ -141,6 +143,10 @@ function Contracts(props) {
       setNumberOfVehicles("");
       setNumberOfCities("");
       setNumberOfZones("");
+    }
+
+    if (currentAction === "SHOW_CURRENT_CONTRACT") {
+      setContactMembers([]);
     }
   }, [currentAction]);
 
@@ -473,40 +479,49 @@ function Contracts(props) {
     }
   }, [currentlySelectedContract]);
 
-  useEffect(() => {
-    var contractMemberArray = [];
-    if (allInvitedCustomerAdmin && contractActionType == 'edit') {
-      var newVal = { ...ContactMembers[0] };
-      newVal.role = "";
-      newVal.email = allInvitedCustomerAdmin?.email;
-      newVal.invited = true;
-      newVal.added = true;
-      contractMemberArray.push(newVal);
-    }
-    setContactMembers([...contractMemberArray]);
-  }, [allInvitedCustomerAdmin]);
+  // useEffect(() => {
+  //   console.count("we are in useeff")
+  //   var contractMemberArray = [...ContactMembers];
+  //   if (allInvitedCustomerAdmin && contractActionType == 'edit') {
+  //     var newVal = {};
+  //     newVal.role = "";
+  //     newVal.email = allInvitedCustomerAdmin?.user?.email;
+  //     newVal.invited = true;
+  //     newVal.added = true;
+  //     console.log("new val ===> ", newVal);
+  //     if (!contractMemberArray.includes(newVal)) {
+  //       contractMemberArray.push(newVal);
+  //     }
+  //   }
+  //   setContactMembers([...contractMemberArray]);
+  // }, [allInvitedCustomerAdmin]);
 
-  useEffect(() => {
-    if (allInvitedCustomerUser.length > 0) {
-      if (ContactMembers.length > 0) {
-        var contractMemberArray = ContactMembers;
-      }
-      else {
-        var contractMemberArray = [];
-      }
-      console.log("Array value before push ==> ", contractMemberArray);
-      allInvitedCustomerUser && allInvitedCustomerUser.map((data) => {
-        var newVall = {};
-        newVall.email = data?.email;
-        newVall.role = data?.role?.id;
-        newVall.invited = true;
-        newVall.added = true;
-        contractMemberArray.push(newVall);
-      });
-      setContactMembers([...contractMemberArray]);
-      dispatch(setInitialVal());
-    }
-  }, [allInvitedCustomerUser]);
+  // useEffect(() => {
+  //   if (allInvitedCustomerUser.length > 0) {
+  //     // if (ContactMembers.length > 0) {
+  //     //   var contractMemberArray = ContactMembers;
+  //     // }
+  //     // else {
+  //     // }
+  //     var contractMemberArray = [...ContactMembers];
+  //     allInvitedCustomerUser && allInvitedCustomerUser.map((data) => {
+  //       var newVall = {};
+  //       newVall.email = data?.email;
+  //       newVall.role = data?.role?.id;
+  //       newVall.invited = true;
+  //       newVall.added = true;
+  //       if (!contractMemberArray.includes(newVall)) {
+  //         contractMemberArray.push(newVall);
+  //       }
+  //     });
+  //     setContactMembers([...contractMemberArray]);
+  //     dispatch(setInitialVal());
+  //   }
+  // }, [allInvitedCustomerUser]);
+
+  console.log('ContactMembers', ContactMembers)
+  console.log('allInvitedCustomerAdmin', allInvitedCustomerAdmin)
+  console.log('allInvitedCustomerUser', allInvitedCustomerUser)
 
   useEffect(() => {
     if (GeneralSettingByContract && contractActionType == 'edit') {
@@ -627,7 +642,7 @@ function Contracts(props) {
     setCityRegion(data.display_name);
     setCitiesAutocompleteList([]);
     // setCityCoords(coords);
-    console.log("check sleected option val ==> ",data);
+    console.log("check sleected option val ==> ", data);
     setselectedOption(data);
   };
 
@@ -917,6 +932,75 @@ function Contracts(props) {
                                       </Form.Label>
                                     </Col>
                                   </Row>
+                                  {(contractActionType === 'edit' && allInvitedCustomerAdmin?.id) &&
+                                    <>
+                                      <Row style={{ marginBottom: "8px" }}>
+                                        <Col lg={5}>
+                                          <Form.Group
+                                            className=" align-items-center"
+                                            controlId="">
+                                            <Form.Control
+                                              type="email"
+                                              placeholder="email"
+                                              value={allInvitedCustomerAdmin?.user?.email}
+                                              readOnly
+                                            />
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={5}>
+                                          <Form.Control
+                                            type="role"
+                                            placeholder="role"
+                                            value="Admin"
+                                            readOnly={true}
+                                          />
+                                        </Col>
+                                        <Col lg={2}>
+                                          <div className="invite-btn">
+                                            <Button className="btn" variant="" disabled> Invited </Button>
+                                          </div>
+                                        </Col>
+
+                                      </Row>
+                                    </>
+                                  }
+                                  {contractActionType === 'edit' && allInvitedCustomerUser?.map((data, index) => {
+                                    return (
+                                      <Row style={{ marginBottom: "8px" }}>
+                                        <Col lg={5}>
+                                          <Form.Group
+                                            className=" align-items-center"
+                                            controlId="">
+                                            <Form.Control
+                                              type="email"
+                                              placeholder="email"
+                                              value={data.email}
+                                              readOnly
+                                            />
+                                            {/* <span className="error-msg">
+                                              This field is require
+                                            </span> */}
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={5}>
+                                          {
+                                            <Form.Select className="members-role-select" aria-label="Default select example" value={data.role.id} disabled >
+                                              <option value="">Select Role</option>
+                                              {allRoles?.results?.map((val) => (
+                                                <option value={val.id}>{val.name}</option>
+                                              ))}
+                                            </Form.Select>
+                                          }
+                                        </Col>
+                                        <Col lg={2}>
+                                          <div className="invite-btn">
+                                            <Button className="btn" variant="" disabled>{'Invited'}</Button>
+                                          </div>
+                                        </Col>
+
+                                      </Row>
+                                    );
+                                  })}
                                   {ContactMembers.map((data, index) => {
                                     return (
                                       <Row style={{ marginBottom: "8px" }}>
@@ -936,42 +1020,46 @@ function Contracts(props) {
                                               }}
                                             />
                                             {/* <span className="error-msg">
-                                        This field is require
-                                      </span> */}
+                                              This field is require
+                                            </span> */}
                                           </Form.Group>
                                         </Col>
                                         <Col lg={5}>
-                                          {index > 0 ?
-                                            <Form.Select className="members-role-select" aria-label="Default select example" value={data.role} disabled={data.invited} onChange={(e) => {
-                                              var newVal = ContactMembers;
-                                              newVal[index].role = e.target.value;
-                                              setContactMembers([...newVal]);
-                                            }}>
-                                              <option value="">Select Role</option>
-                                              {allRoles?.results?.map((val) => (
-                                                <option value={val.id}>{val.name}</option>
-                                              ))}
-                                            </Form.Select> : <Form.Control
+                                          {/* {index > 0 ? */}
+                                          <Form.Select className="members-role-select" aria-label="Default select example" value={data.role} disabled={data.invited} onChange={(e) => {
+                                            var newVal = ContactMembers;
+                                            newVal[index].role = e.target.value;
+                                            setContactMembers([...newVal]);
+                                          }}>
+                                            <option value="">Select Role</option>
+                                            {allRoles?.results?.map((val) => (
+                                              <option value={val.id}>{val.name}</option>
+                                            ))}
+                                          </Form.Select>
+                                          {/* : 
+                                            <Form.Control
                                               type="role"
                                               placeholder="role"
                                               value="Admin"
                                               readOnly={true}
-                                            />}
+                                            />
+                                             } */}
                                         </Col>
                                         <Col lg={2}>
                                           <div className="invite-btn">
                                             <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
                                           </div>
                                         </Col>
-                                        {(ContactMembers.length - 1) === index && ContactMembers[0]?.invited ?
-                                          <Col lg={12}>
-                                            <Form.Text className="text-muted my-2 d-block">
-                                              <Nav.Link onClick={() => InviteAnotherMember()} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>
-                                            </Form.Text>
-                                          </Col> : ''}
                                       </Row>
                                     );
                                   })}
+                                  {
+                                    <Col lg={12}>
+                                      <Form.Text className="text-muted my-2 d-block">
+                                        <Nav.Link onClick={() => InviteAnotherMember()} >+invite another member</Nav.Link>
+                                      </Form.Text>
+                                    </Col>
+                                  }
                                   <Row>
                                     <Col lg={12}>
                                       <div className="tab-bottom-btn">
@@ -1179,7 +1267,7 @@ function Contracts(props) {
                                       />
                                       {CitiesAutocompleteList.length > 0 ? (
                                         <div class="dropdowndiv">
-                                          <ul className="dropdowndivul" style={{width:"100%"}}>
+                                          <ul className="dropdowndivul" style={{ width: "100%" }}>
                                             {CitiesAutocompleteList?.map((todo) => {
                                               return (
                                                 <li onClick={() => addCitiesMarkerToMap(todo)}>
@@ -1214,13 +1302,13 @@ function Contracts(props) {
                                       <div className="map-box">
                                         {/* Here  Map Component */}
                                         <div className="map-view">
-                                          <div className="map-control" style={{height:"350px"}}>
+                                          <div className="map-control" style={{ height: "350px" }}>
                                             {/* <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} /> */}
                                             <GoogleCityPolygonMap
                                               option={selectedOption}
                                               handleCordinateVal={handleCordinateVal}
-                                              coords={coords} 
-                                              address={Address} 
+                                              coords={coords}
+                                              address={Address}
                                               geofenceRadius={geofenceRadius}
                                             />
                                           </div>
