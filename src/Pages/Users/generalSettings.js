@@ -39,16 +39,16 @@ import {
   setInitialVal,
   updateSingleUser,
   getCompanyDetail,
-  UpdateCompanyDetails
+  UpdateCompanyDetails,
+  addCompanyDetails
 } from "../../Redux/Action/userAction.js";
 import { useNavigate } from "react-router-dom";
 
 const GeneralSettings = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser, companyDetails, successUpdateCompanyDetails } = useSelector((state) => state.userReducer);
+  const { singleUser, allRoles, successDeleteUser, successUpdateUser, companyDetails, successUpdateCompanyDetails, addedCompanyDetails, currentAction } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
   const [InviteUserShow, setShow] = useState(false);
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
@@ -77,7 +77,7 @@ const GeneralSettings = (props) => {
     dispatch(getSingleUser(User_Id));
     dispatch(getAllRoles());
     dispatch(getCompanyDetail(User_Id));
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -89,12 +89,17 @@ const GeneralSettings = (props) => {
     }
   }, [singleUser]);
 
-  // useEffect(() => {
-  //   if(companyDetails)
-  //   {
-  //     setCompanyName(companyDetails.);
-  //   }
-  // },[companyDetails]);
+  useEffect(() => {
+    if (companyDetails) {
+      let { address, city, company_name, country, state, time_zone } = companyDetails || {}
+      setCompanyAddress(address)
+      setCompanyCity(city)
+      setCompanyName(company_name)
+      setCompanyCountry(country)
+      setCompanyState(state)
+      setCompanyTimezone(time_zone)
+    }
+  }, [companyDetails]);
 
   const handleDeleteUser = () => {
     dispatch(deleteSingleUser(userId));
@@ -149,26 +154,61 @@ const GeneralSettings = (props) => {
   }, [successUpdateUser]);
 
   const handleUpdateCompanyDetails = () => {
-    let requiredCheck = false;
     if (CompanyName === "") {
       toast.error("Please Enter Company Name");
-      requiredCheck = true;
+      return
     }
-    if (requiredCheck) {
-      return false;
+    if (CompanyCountry === "") {
+      toast.error("Please Enter Company Name");
+      return
     }
-    // const createData = {
-    //   id: userId,
-    //   first_name: FirstName,
-    //   last_name: LastName,
-    //   email: Email,
-    //   // role: Role,
-    //   phone: Phone,
-    //   // change_password: singleUser.change_password,
-    //   // password_complexity: singleUser.password_complexity
-    // };
-    // dispatch(UpdateCompanyDetails(createData));
+    if (CompanyState === "") {
+      toast.error("Please Enter Company Name");
+      return
+    }
+    if (CompanyCity === "") {
+      toast.error("Please Enter Company Name");
+      return
+    }
+    if (CompanyAddress === "") {
+      toast.error("Please Enter Company Name");
+      return
+    }
+    if (CompanyTimezone === "") {
+      toast.error("Please Enter Company Name");
+      return
+    }
+
+    let apiPayload = {
+      "company_name": CompanyName,
+      "country": CompanyCountry,
+      "state": CompanyState,
+      "city": CompanyCity,
+      "address": CompanyAddress,
+      "time_zone": CompanyTimezone,
+      "user": userId
+    }
+
+    if(companyDetails.id){
+      dispatch(UpdateCompanyDetails(apiPayload));
+      return
+    }
+
+    dispatch(addCompanyDetails(apiPayload));
   }
+
+  useEffect(() => {
+    if (currentAction === "POST_ADD_COMPANY_DETAILS") {
+      if (addedCompanyDetails.status === 201 || addedCompanyDetails.status === 200) {
+        toast.success("Company Details Added Successfully")
+      }
+    }
+    if (currentAction === "SUCCESS_UPDATE_COMPANY_SETTING") {
+      if (successUpdateCompanyDetails.status === 201 || successUpdateCompanyDetails.status === 200) {
+        toast.success("Company Details Updated Successfully")
+      }
+    }
+  }, [currentAction])
 
   return (
     <div className="dashboard-view">
@@ -212,13 +252,13 @@ const GeneralSettings = (props) => {
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail" value={CompanyState} onChange={(e) => setCompanyState(e.target.value)}>
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail" >
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           State/Province
                         </Form.Label>
                         <Col sm={9}>
-                          <Form.Select aria-label="company name">
+                          <Form.Select aria-label="company name" value={CompanyState} onChange={(e) => setCompanyState(e.target.value)}>
                             <option>Select State/Province</option>
                             <option value="Gujarat">Gujarat</option>
                             <option value="Maharashtra">Maharashtra</option>
@@ -226,13 +266,13 @@ const GeneralSettings = (props) => {
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail" value={CompanyCity} onChange={(e) => setCompanyCity(e.target.value)}>
+                    <Form.Group as={Row} className="mb-0" controlId="formHorizontalEmail" >
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           City
                         </Form.Label>
                         <Col sm={9}>
-                          <Form.Select aria-label="company name">
+                          <Form.Select aria-label="company name" value={CompanyCity} onChange={(e) => setCompanyCity(e.target.value)}>
                             <option>Select City</option>
                             <option value="3">Surat</option>
                             <option value="1">Mumbai</option>
@@ -241,7 +281,7 @@ const GeneralSettings = (props) => {
                       </Col>
                     </Form.Group>
 
-                    <Form.Group as={Row} className="mb-3 " controlId="formHorizontalEmail" value={CompanyAddress} onChange={(e) => setCompanyAddress(e.target.value)}>
+                    <Form.Group as={Row} className="mb-3 " controlId="formHorizontalEmail"  >
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           Address
@@ -249,20 +289,22 @@ const GeneralSettings = (props) => {
                         <Col sm={9}>
                           <Form.Control
                             type="name"
+                            value={CompanyAddress}
+                            onChange={(e) => setCompanyAddress(e.target.value)}
                             placeholder="" />
                         </Col>
                       </Col>
                     </Form.Group>
-                    <Form.Group as={Row} className="mb-4" controlId="formHorizontalEmail" value={CompanyTimezone} onChange={(e) => setCompanyTimezone(e.target.value)}>
+                    <Form.Group as={Row} className="mb-4" controlId="formHorizontalEmail" >
                       <Col sm={6}>
                         <Form.Label column sm={4}>
                           Time Zone
                         </Form.Label>
                         <Col sm={9}>
-                          <Form.Select aria-label="company name">
-                            <option>UTC -10:00 (Hawaii)</option>
-                            <option value="3">UTC -11:00 (Hawaii)</option>
-                            <option value="1">UTC -12:00 (Hawaii)</option>
+                          <Form.Select aria-label="company name" value={CompanyTimezone} onChange={(e) => setCompanyTimezone(e.target.value)}>
+                            <option value="0">UTC -10:00 (Hawaii)</option>
+                            <option value="1">UTC -11:00 (Hawaii)</option>
+                            <option value="2">UTC -12:00 (Hawaii)</option>
                           </Form.Select>
                         </Col>
                       </Col>
@@ -271,7 +313,7 @@ const GeneralSettings = (props) => {
                 </Form>
                 <div className="profile_page_button setting-page-btn">
                   <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateCompanyDetails()}>Save</button>
-                  <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button>
+                  {/* <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
                   <Button variant="" className="btn-null" onClick={() => setActionType('view')}>
                     Cancel
                   </Button>
