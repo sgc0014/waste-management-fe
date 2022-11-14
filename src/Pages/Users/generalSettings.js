@@ -189,7 +189,7 @@ const GeneralSettings = (props) => {
       "user": userId
     }
 
-    if(companyDetails.id){
+    if(companyDetails?.id){
       dispatch(UpdateCompanyDetails(apiPayload));
       return
     }
