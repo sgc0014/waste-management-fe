@@ -110,7 +110,6 @@ function Contracts(props) {
   useEffect(() => {
     setPath(location?.pathname);
     setgeofenceRadius(500);
-    dispatch(AddNewContract(false))
     dispatch(getAllContracts());
     dispatch(ShowCurrentContract(false))
   }, []);
