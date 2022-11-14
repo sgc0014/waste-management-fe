@@ -345,7 +345,8 @@ export const getSingleRoleUpdatedResponse = (singleCustomers) => {
 export const AddCustomerUser = (data) => (dispatch) =>
   axios
     .post("/contract/addCustomerUser/", data)
-    .then((response) => dispatch(getAddCustomerAddedResponse(response.status)));
+    .then((response) => dispatch(getAddCustomerAddedResponse(response)))
+    .catch((error) => dispatch(getAddCustomerAddedResponse(error.response)));
 
 export const getAddCustomerAddedResponse = (allCustomerUser) => {
   return { type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: allCustomerUser };
@@ -355,7 +356,8 @@ export const getAddCustomerAddedResponse = (allCustomerUser) => {
 export const InviteCustomerUser = (data) => (dispatch) =>
   axios
     .post("/contract/addUserInvitation/", data)
-    .then((response) => dispatch(getInvitedCustomerResponse(response.status)));
+    .then((response) => dispatch(getInvitedCustomerResponse(response)))
+    .catch((error) => dispatch(getInvitedCustomerResponse(error.response)))
 
 export const getInvitedCustomerResponse = (allCustomerUser) => {
   return { type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: allCustomerUser };
