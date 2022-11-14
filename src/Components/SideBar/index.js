@@ -38,7 +38,10 @@ import account_circle from "../../assets/images/account_circle.svg";
 import setting from "../../assets/images/settings.svg";
 import accountcircle from "../../assets/images/account_circle.svg";
 import basic_setup from "../../assets/images/basic_setup.png";
+import contractsIcon from "../../assets/images/Contracts.svg";
 import tune from "../../assets/images/tune.png";
+import settings_sidebar from "../../assets/images/settings-sidebar.svg";
+import delete_sidebar from "../../assets/images/delete-sidebar.svg";
 
 import userImage from "../../../src/assets/images/user.png";
 import userIcon from "../../../src/assets/images/userIcon.svg";
@@ -317,14 +320,18 @@ const SideBar = (props) => {
                               </div>
                               {allContracts?.results?.map((data) => {
                                 return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => { dispatch(setContractActionType('edit')); dispatch(GetContract(data.id)); dispatch(ShowCurrentContract(true)); }}>
-                                  <Form.Check
-                                    className="table-check-box contract-check-box"
-                                    aria-label="option 1"
-                                  />
+                                  
+                                  <div className="contract-sidebar-icon">
+                                    <img src={contractsIcon} alt=""/> 
+                                  </div>
                                   <div className="contract-detail ">
                                     <h5>{data.contract_name}</h5>
                                     <p>By {data?.created_by?.username}</p>
                                     {/* <span onClick={() => handleDeleteContract(data?.id)}>Delete</span> */}
+                                  </div>
+                                  <div className="contract-detail-mouse-icon">
+                                    <button><img  src={settings_sidebar} alt=""/> </button>
+                                    <button><img  src={delete_sidebar} alt=""/> </button>
                                   </div>
                                 </div>)
                               })}</>}
