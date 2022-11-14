@@ -100,9 +100,12 @@ import {
   AddNewContract,
   GetContract,
   setContractActionType,
-  ShowCurrentContract
+  ShowCurrentContract,
+  deleteSingleContract
 } from "../../Redux/Action/contractAction.js";
 import avatar from "../../assets/images/Frame.svg"
+import ConfrimModal from "../ConfirmModal/ConfirmModal";
+import { toast } from "react-toastify";
 // import { truncateSync } from "fs";
 
 function useOutsideAlerter(ref, setState) {
@@ -125,17 +128,23 @@ const SideBar = (props) => {
   const location = useLocation();
   const myPorfileRef = useRef(null)
   const { userProfile } = useSelector((state) => state.userReducer);
-  const { allContracts } = useSelector((state) => state.contractReducer);
+  const { allContracts, deletedContractDetails, currentAction } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);
   const [showSidebar, setshowSidebar] = useState(false);
+  const [selectedContractID, setSelectedContractID] = useState(null)
+  // Confirm Modal States
+  const [showConfirmModal, setShowConfirmModal] = useState(false)
+  const [confrimModalTitle, setConfirmModalTitle] = useState("")
+  const [confrimModalMsg, setConfirmModalMsg] = useState("")
+
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
   var profile_image = userProfile?.profile_image ?
     'https://api.genio.co.il' + userProfile?.profile_image : localStorage.getItem('profileImage') ?
       'https://api.genio.co.il' + localStorage.getItem('profileImage') : avatar;
-      
+
   useOutsideAlerter(myPorfileRef, setshowUserDetail)
 
   useEffect(() => {
@@ -144,7 +153,7 @@ const SideBar = (props) => {
 
   useEffect(() => {
     dispatch(getAllContracts());
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLogout = () => {
@@ -175,8 +184,47 @@ const SideBar = (props) => {
     setshowUserDetail(!showUserDetail);
   }
 
+  const handleDeleteContract = (id) => {
+    setConfirmModalTitle("Delete Contract")
+    setConfirmModalMsg("Are you sure you want to delete this Contract?")
+    setShowConfirmModal(true)
+    setSelectedContractID(id)
+  }
+
+  const onConfrimModalCancel = () => { setShowConfirmModal(false) }
+  const onConfrimModalOkay = () => {
+    if (confrimModalTitle === "Delete Contract") {
+      dispatch(deleteSingleContract(selectedContractID))
+    }
+  }
+
+  useEffect(() => {
+    if(currentAction==="DELETE_SINGLE_CONTRACT"){
+      console.log("deletedContractDetails", deletedContractDetails)
+      if(deletedContractDetails.status === 204){
+        setShowConfirmModal(false)
+        toast.success("Contract deleted successfully")
+        let currentContracts = [...allContracts?.results] || []
+        let deletedIndex = currentContracts.findIndex((x) => x.id === selectedContractID)
+        if(deletedIndex > -1){
+          currentContracts.splice(deletedIndex, 1)
+          allContracts['results'] = currentContracts
+          setSelectedContractID(null)
+        }
+      }
+    }
+  }, [currentAction])
+
   return (
     <>
+      <ConfrimModal
+        show={showConfirmModal}
+        onCancel={onConfrimModalCancel}
+        onOkay={onConfrimModalOkay}
+        title={confrimModalTitle}
+        message={confrimModalMsg}
+        okButtonTitle="Delete"
+      />
       <Container fluid className="p-0">
         <div className="dashboard">
           <div className={showSidebar ? "dashboard-data" : "dashboard-data dashboard-data-close"}>
@@ -276,6 +324,7 @@ const SideBar = (props) => {
                                   <div className="contract-detail ">
                                     <h5>{data.contract_name}</h5>
                                     <p>By {data?.created_by?.username}</p>
+                                    {/* <span onClick={() => handleDeleteContract(data?.id)}>Delete</span> */}
                                   </div>
                                 </div>)
                               })}</>}

@@ -90,7 +90,7 @@ const Profile = (props) => {
     dispatch(getMyContractDetails());
     dispatch(GetServiceLevel());
     dispatch(GetServices());
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -186,8 +186,13 @@ const Profile = (props) => {
   }
 
   const handleChangePassword = () => {
+    let complexPassRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
     if (currentPassword === "") {
       toast.error("Please Enter Current Password");
+      return
+    }
+    if (!complexPassRegex.test(newPassword)) {
+      toast.error("Password must contain at least 8 characters, 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character");
       return
     }
     if (newPassword === "") {
@@ -231,7 +236,7 @@ const Profile = (props) => {
     if ((localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'admin')) {
       dispatch(getMyContractDetails())
     }
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {

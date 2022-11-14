@@ -56,7 +56,7 @@ import {
 import { getAllRoles, logout } from "../../Redux/Action/userAction.js";
 
 function Contracts(props) {
-  const { show, handleClose, handleShow } = props;
+  // const { show, handleClose, handleShow } = props;
   const location = useLocation();
   const dispatch = useDispatch();
   const navigate = useNavigate()
@@ -110,6 +110,7 @@ function Contracts(props) {
     setPath(location?.pathname);
     setgeofenceRadius(500);
     dispatch(AddNewContract(false))
+    dispatch(getAllContracts());
   }, []);
 
   useEffect(() => {
