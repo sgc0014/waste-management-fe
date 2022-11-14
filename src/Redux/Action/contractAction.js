@@ -184,8 +184,9 @@ export const getUpdatedMapCoverageResponse = (ContractMapCoverageResponse) => {
 // Get my contract
 export const getMyContractDetails = () => (dispatch) =>
   axios
-    .get(`contract/MyContract`)
+    .get(`contract/MyContract/`)
     .then((response) => dispatch(getMyContractDetailsResponse(response?.data)))
+    .catch((e) => dispatch(getMyContractDetailsResponse(e.response.data)))
 
 export const getMyContractDetailsResponse = (response) => {
   return { type: GET_MY_CONTRACT_DETAILS, payload: response };

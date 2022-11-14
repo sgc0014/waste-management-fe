@@ -94,12 +94,13 @@ const Profile = (props) => {
   }, []);
 
   useEffect(() => {
-    if (MyContracts && MyContracts?.results?.length > 0) {
-      setMyContractDetail({ ...MyContracts.results[0] });
-      dispatch(GetInvitedCustomerAdmin(MyContracts.results[0].id));
-      dispatch(GetInvitedCustomerUser(MyContracts.results[0].id));
-      dispatch(GetContractGeneralSetting(MyContracts.results[0].id));
-      dispatch(GetContractMapCoverage(MyContracts.results[0].id));
+    console.log("check details ==> ", MyContracts);
+    if (MyContracts && MyContracts?.id) {
+      setMyContractDetail({ ...MyContracts });
+      dispatch(GetInvitedCustomerAdmin(MyContracts.id));
+      dispatch(GetInvitedCustomerUser(MyContracts.id));
+      dispatch(GetContractGeneralSetting(MyContracts.id));
+      dispatch(GetContractMapCoverage(MyContracts.id));
     }
   }, [MyContracts]);
 
@@ -507,389 +508,392 @@ const Profile = (props) => {
                               <Col lg={12}>
                                 <div className="mycontract-box">
                                   <Container className="ms-0">
-                                    <Row id="printSection" style={{ padding: "30px" }}>
-                                      <Col lg={8}>
-                                        <div className="add-contact justify-content-between flex-wrap">
-                                          <p>Contract Details</p>
-                                        </div>
-                                      </Col>
-                                      <Col lg={4}>
-                                        <div className="add-contact" style={{ float: "right" }}>
-                                          <p className="date-add">Date : {moment(MyContractDetail?.createdAt).format("DD/MM/YYYY")}</p>
-                                        </div>
-                                      </Col>
-                                      <Col lg={8}>
-                                        <Form>
-                                          <Row>
-                                            <Col lg={12}>
-                                              <Form.Group
-                                                className="mb-3 align-items-center"
-                                                controlId="">
-                                                <Form.Label column sm="5">
-                                                  Contract Name
-                                                  <span className="require-star">*</span>
-                                                </Form.Label>
-                                                <Form.Control
-                                                  type="name"
-                                                  placeholder="Bill"
-                                                  readOnly
-                                                  value={MyContractDetail?.contract_name}
-                                                />
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={12}>
-                                              <Form.Group className="mb-3">
-                                                <Form.Label column sm="5" >
-                                                  Contract Type
-                                                  <span className="require-star">*</span>
-                                                </Form.Label>
-                                                <Form.Control
-                                                  type="name"
-                                                  placeholder="Service Provider"
-                                                  readOnly
-                                                  value={MyContractDetail?.contract_type}
-                                                />
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group className="mb-3" controlId="">
-                                                <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
-                                                <Form.Control type="date" placeholder="Set Start Date" readOnly value={MyContractDetail?.start_date} />
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={6}>
-                                              <Form.Group className="mb-3" controlId="">
-                                                <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
-                                                <Form.Control type="date" placeholder="Set End Date" readOnly value={MyContractDetail?.end_date} />
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={12}>
-                                              <Form.Group className="mb-3" controlId="">
-                                                <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
-                                                <div className="select-zone-number">
-                                                  <a href="#">
-                                                    <div className="zone-number-box active">
-                                                      <p>{MyContractDetail?.number_of_zones}</p>
-                                                    </div>
-                                                  </a>
-                                                </div>
-                                                <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={12}>
-                                              <Form.Group className="mb-5" controlId="">
-                                                <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
-                                                <div className="select-zone-number">
-                                                  <a href="#">
-                                                    <div className="zone-number-box active">
-                                                      <p>{MyContractDetail?.number_of_cities}</p>
-                                                    </div>
-                                                  </a>
-                                                </div>
-                                              </Form.Group>
-                                            </Col >
-                                            <Col lg={12}>
-                                              <Form.Group className="mb-5" controlId="">
-                                                <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
-                                                <div className="select-zone-number">
-                                                  <a href="#">
-                                                    <div className="zone-number-box active">
-                                                      <p>{MyContractDetail?.vehicles}</p>
-                                                    </div>
-                                                  </a>
-                                                </div>
-                                              </Form.Group>
-                                            </Col>
-                                            <Col lg={12}>
-                                              <Form.Group className="mb-5 services-box" controlId="">
-                                                <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
-                                                {ServiceLevelAgreements?.results?.map((data) => {
-                                                  if (data.id === MyContractDetail?.service_level_agreement?.id) {
-                                                    return (<div className="services-agreement-box">
-                                                      <div className="services-agreement-box-left">
-                                                        <div className="services-image">
-                                                          <img src={serviceIcon} alt="" />
-                                                        </div>
-                                                        <div className="services-text">
-                                                          <h3 className="active" >{data.name}</h3>
-                                                          <p>Use images to enhance your post flow</p>
-                                                        </div>
-                                                      </div>
-                                                      <div className="services-agreement-box-right single">
-                                                        <Form.Check
-                                                          name="group1"
-                                                          type="radio"
-                                                          id="service"
-                                                          value={data.id}
-                                                          checked={MyContractDetail?.service_level_agreement?.id === data.id}
-                                                        />
-                                                      </div>
-                                                    </div>)
-                                                  }
-                                                })}
-                                              </Form.Group>
-                                            </Col>
-                                            {MyContractDetail?.services?.length > 0 &&
+                                    {MyContracts?.detail ?
+                                      <p>{MyContracts?.detail}</p>
+                                      :
+                                      <Row id="printSection" style={{ padding: "30px" }}>
+                                        <Col lg={8}>
+                                          <div className="add-contact justify-content-between flex-wrap">
+                                            <p>Contract Details</p>
+                                          </div>
+                                        </Col>
+                                        <Col lg={4}>
+                                          <div className="add-contact" style={{ float: "right" }}>
+                                            <p className="date-add">Date : {moment(MyContractDetail?.createdAt).format("DD/MM/YYYY")}</p>
+                                          </div>
+                                        </Col>
+                                        <Col lg={8}>
+                                          <Form>
+                                            <Row>
+                                              <Col lg={12}>
+                                                <Form.Group
+                                                  className="mb-3 align-items-center"
+                                                  controlId="">
+                                                  <Form.Label column sm="5">
+                                                    Contract Name
+                                                    <span className="require-star">*</span>
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="name"
+                                                    placeholder="Bill"
+                                                    readOnly
+                                                    value={MyContractDetail?.contract_name}
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group className="mb-3">
+                                                  <Form.Label column sm="5" >
+                                                    Contract Type
+                                                    <span className="require-star">*</span>
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="name"
+                                                    placeholder="Service Provider"
+                                                    readOnly
+                                                    value={MyContractDetail?.contract_type}
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={6}>
+                                                <Form.Group className="mb-3" controlId="">
+                                                  <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
+                                                  <Form.Control type="date" placeholder="Set Start Date" readOnly value={MyContractDetail?.start_date} />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={6}>
+                                                <Form.Group className="mb-3" controlId="">
+                                                  <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
+                                                  <Form.Control type="date" placeholder="Set End Date" readOnly value={MyContractDetail?.end_date} />
+                                                </Form.Group>
+                                              </Col>
                                               <Col lg={12}>
                                                 <Form.Group className="mb-3" controlId="">
-                                                  <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
-                                                  {AllServices?.results?.map((data) => {
-                                                    if (MyContractDetail?.services.indexOf(data.id) !== -1) {
-                                                      return (
-                                                        <div className="services-agreement-box">
-                                                          <div className="services-agreement-box-left">
-                                                            <div className="services-image">
-                                                              <img src={serviceIcon} alt="" />
-                                                            </div>
-                                                            <div className="services-text">
-                                                              <h3 className="active">{data.name}</h3>
-                                                              <p>Use images to enhance your post flow</p>
-                                                            </div>
+                                                  <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
+                                                  <div className="select-zone-number">
+                                                    <a href="#">
+                                                      <div className="zone-number-box active">
+                                                        <p>{MyContractDetail?.number_of_zones}</p>
+                                                      </div>
+                                                    </a>
+                                                  </div>
+                                                  <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group className="mb-5" controlId="">
+                                                  <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
+                                                  <div className="select-zone-number">
+                                                    <a href="#">
+                                                      <div className="zone-number-box active">
+                                                        <p>{MyContractDetail?.number_of_cities}</p>
+                                                      </div>
+                                                    </a>
+                                                  </div>
+                                                </Form.Group>
+                                              </Col >
+                                              <Col lg={12}>
+                                                <Form.Group className="mb-5" controlId="">
+                                                  <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
+                                                  <div className="select-zone-number">
+                                                    <a href="#">
+                                                      <div className="zone-number-box active">
+                                                        <p>{MyContractDetail?.vehicles}</p>
+                                                      </div>
+                                                    </a>
+                                                  </div>
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={12}>
+                                                <Form.Group className="mb-5 services-box" controlId="">
+                                                  <Form.Label>Service Level AGREEMENT (Single selection)<span className="require-star">*</span></Form.Label>
+                                                  {ServiceLevelAgreements?.results?.map((data) => {
+                                                    if (data.id === MyContractDetail?.service_level_agreement?.id) {
+                                                      return (<div className="services-agreement-box">
+                                                        <div className="services-agreement-box-left">
+                                                          <div className="services-image">
+                                                            <img src={serviceIcon} alt="" />
                                                           </div>
-                                                          <div className="services-agreement-box-right multiple">
-                                                            <Form.Check
-                                                              name="group3"
-                                                              type="checkbox"
-                                                              id="service"
-                                                              value={data.id}
-                                                              checked={MyContractDetail?.services.indexOf(data.id) !== -1}
-                                                            />
+                                                          <div className="services-text">
+                                                            <h3 className="active" >{data.name}</h3>
+                                                            <p>Use images to enhance your post flow</p>
                                                           </div>
-                                                        </div>)
+                                                        </div>
+                                                        <div className="services-agreement-box-right single">
+                                                          <Form.Check
+                                                            name="group1"
+                                                            type="radio"
+                                                            id="service"
+                                                            value={data.id}
+                                                            checked={MyContractDetail?.service_level_agreement?.id === data.id}
+                                                          />
+                                                        </div>
+                                                      </div>)
                                                     }
                                                   })}
                                                 </Form.Group>
-                                              </Col>}
-                                            <Col lg={10}>
-                                              <Form className="review-contact-form">
-                                                <Row>
-                                                  <Col lg={12}>
-                                                    <Form.Label column sm="4">
-                                                      Contact Member Email
-                                                    </Form.Label>
-                                                  </Col>
-                                                </Row>
-                                                {(allInvitedCustomerAdmin && allInvitedCustomerAdmin?.id) &&
-                                                  <>
-                                                    <Row style={{ marginBottom: "8px" }}>
-                                                      <Col lg={5}>
-                                                        <Form.Group
-                                                          className=" align-items-center"
-                                                          controlId="">
+                                              </Col>
+                                              {MyContractDetail?.services?.length > 0 &&
+                                                <Col lg={12}>
+                                                  <Form.Group className="mb-3" controlId="">
+                                                    <Form.Label>Select Services (multiple selection)<span className="require-star">*</span></Form.Label>
+                                                    {AllServices?.results?.map((data) => {
+                                                      if (MyContractDetail?.services.indexOf(data.id) !== -1) {
+                                                        return (
+                                                          <div className="services-agreement-box">
+                                                            <div className="services-agreement-box-left">
+                                                              <div className="services-image">
+                                                                <img src={serviceIcon} alt="" />
+                                                              </div>
+                                                              <div className="services-text">
+                                                                <h3 className="active">{data.name}</h3>
+                                                                <p>Use images to enhance your post flow</p>
+                                                              </div>
+                                                            </div>
+                                                            <div className="services-agreement-box-right multiple">
+                                                              <Form.Check
+                                                                name="group3"
+                                                                type="checkbox"
+                                                                id="service"
+                                                                value={data.id}
+                                                                checked={MyContractDetail?.services.indexOf(data.id) !== -1}
+                                                              />
+                                                            </div>
+                                                          </div>)
+                                                      }
+                                                    })}
+                                                  </Form.Group>
+                                                </Col>}
+                                              <Col lg={10}>
+                                                <Form className="review-contact-form">
+                                                  <Row>
+                                                    <Col lg={12}>
+                                                      <Form.Label column sm="4">
+                                                        Contact Member Email
+                                                      </Form.Label>
+                                                    </Col>
+                                                  </Row>
+                                                  {(allInvitedCustomerAdmin && allInvitedCustomerAdmin?.id) &&
+                                                    <>
+                                                      <Row style={{ marginBottom: "8px" }}>
+                                                        <Col lg={5}>
+                                                          <Form.Group
+                                                            className=" align-items-center"
+                                                            controlId="">
+                                                            <Form.Control
+                                                              type="email"
+                                                              placeholder="email" readOnly value={allInvitedCustomerAdmin?.user?.email} />
+                                                          </Form.Group>
+                                                        </Col>
+                                                        <Col lg={5}>
+                                                          <Form.Control
+                                                            type="text"
+                                                            placeholder="role" readOnly value="Admin" />
+                                                        </Col>
+                                                        <Col lg={2}>
+                                                          <div className="invite-btn">
+                                                            <Button className="btn" variant="" disabled>Invited</Button>
+                                                          </div>
+                                                        </Col>
+                                                      </Row></>}
+                                                  {(allInvitedCustomerUser && allInvitedCustomerUser.length > 0) &&
+                                                    allInvitedCustomerUser.map((data) => (
+                                                      <Row style={{ marginBottom: "8px" }}>
+                                                        <Col lg={5}>
+                                                          <Form.Group
+                                                            className=" align-items-center"
+                                                            controlId="">
+                                                            <Form.Control
+                                                              type="email"
+                                                              placeholder="email" readOnly value={data.email} />
+                                                          </Form.Group>
+                                                        </Col>
+                                                        <Col lg={5}>
                                                           <Form.Control
                                                             type="email"
-                                                            placeholder="email" readOnly value={allInvitedCustomerAdmin?.user?.email} />
-                                                        </Form.Group>
-                                                      </Col>
-                                                      <Col lg={5}>
-                                                        <Form.Control
-                                                          type="text"
-                                                          placeholder="role" readOnly value="Admin" />
-                                                      </Col>
-                                                      <Col lg={2}>
-                                                        <div className="invite-btn">
-                                                          <Button className="btn" variant="" disabled>Invited</Button>
-                                                        </div>
-                                                      </Col>
-                                                    </Row></>}
-                                                {(allInvitedCustomerUser && allInvitedCustomerUser.length > 0) &&
-                                                  allInvitedCustomerUser.map((data) => (
-                                                    <Row style={{ marginBottom: "8px" }}>
-                                                      <Col lg={5}>
-                                                        <Form.Group
-                                                          className=" align-items-center"
-                                                          controlId="">
-                                                          <Form.Control
-                                                            type="email"
-                                                            placeholder="email" readOnly value={data.email} />
-                                                        </Form.Group>
-                                                      </Col>
-                                                      <Col lg={5}>
-                                                        <Form.Control
-                                                          type="email"
-                                                          placeholder="email" readOnly value={data.role.name} />
-                                                      </Col>
-                                                      <Col lg={2}>
-                                                        <div className="invite-btn">
-                                                          <Button className="btn" variant="" disabled>Invited</Button>
-                                                        </div>
-                                                      </Col>
-                                                    </Row>))}
-                                              </Form>
-                                            </Col>
-                                            <Col lg={7}>
-                                              <div className="account-info">
-                                                <h3>General Settings</h3>
-                                              </div>
-                                            </Col>
-                                            <Col lg={12}>
-                                              <Form>
-                                                <Row className="general-border">
-                                                  <Col lg={6}>
-                                                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
-                                                      <Form.Label column sm={4}>
-                                                        Country <span className="require-star">*</span>
-                                                      </Form.Label>
-                                                      <Col sm={8}>
-                                                        <Form.Control
-                                                          type="text"
-                                                          placeholder="country" readOnly value={GeneralSettingByContract?.country} />
-                                                      </Col>
-                                                    </Form.Group>
-                                                  </Col>
-                                                  <Col lg={6}>
-                                                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                                      <Form.Label column sm={4}>
-                                                        Timezone <span className="require-star">*</span>
-                                                      </Form.Label>
-                                                      <Col sm={8}>
-                                                        <Form.Control
-                                                          type="text"
-                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.timezone} />
-                                                      </Col>
-                                                    </Form.Group>
-                                                  </Col>
-                                                  <Col lg={6}>
-                                                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                                      <Form.Label column sm={4}>
-                                                        Hour Format <span className="require-star">*</span>
-                                                      </Form.Label>
-                                                      <Col sm={8}>
-                                                        <Form.Control
-                                                          type="text"
-                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.hour_format} />
-                                                      </Col>
-                                                    </Form.Group>
-                                                  </Col>
-                                                  <Col lg={6}>
-                                                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                                      <Form.Label column sm={4}>
-                                                        Distance <span className="require-star">*</span>
-                                                      </Form.Label>
-                                                      <Col sm={8}>
-                                                        <Form.Control
-                                                          type="text"
-                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.distance} />
-                                                      </Col>
-                                                    </Form.Group>
-                                                  </Col>
-                                                  <Col lg={6}>
-                                                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                                      <Form.Label column sm={4}>
-                                                        Weight <span className="require-star">*</span>
-                                                      </Form.Label>
-                                                      <Col sm={8}>
-                                                        <Form.Control
-                                                          type="text"
-                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.weight} />
-                                                      </Col>
-                                                    </Form.Group>
-                                                  </Col>
-                                                  <Col lg={6}>
-                                                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                                      <Form.Label column sm={4}>
-                                                        Volume <span className="require-star">*</span>
-                                                      </Form.Label>
-                                                      <Col sm={8}>
-                                                        <Form.Control
-                                                          type="text"
-                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.volume} />
-                                                      </Col>
-                                                    </Form.Group>
-                                                  </Col>
-                                                  <Col lg={6}>
-                                                    <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
-                                                      <Form.Label column sm={4}>
-                                                        Currency<span className="require-star">*</span>
-                                                      </Form.Label>
-                                                      <Col sm={8}>
-                                                        <Form.Control
-                                                          type="text"
-                                                          placeholder="timezone" readOnly value={GeneralSettingByContract?.currency} />
-                                                      </Col>
-                                                    </Form.Group>
-                                                  </Col>
-                                                </Row>
-                                              </Form>
-                                            </Col>
-                                            <Col lg={10}>
+                                                            placeholder="email" readOnly value={data.role.name} />
+                                                        </Col>
+                                                        <Col lg={2}>
+                                                          <div className="invite-btn">
+                                                            <Button className="btn" variant="" disabled>Invited</Button>
+                                                          </div>
+                                                        </Col>
+                                                      </Row>))}
+                                                </Form>
+                                              </Col>
                                               <Col lg={7}>
                                                 <div className="account-info">
-                                                  <h3>Geofence Radius</h3>
+                                                  <h3>General Settings</h3>
                                                 </div>
                                               </Col>
-                                              <Form className="contract-map-coverage-form">
-                                                <Col lg={12}>
-                                                  <Form.Group
-                                                    className="mb-4 align-items-center"
-                                                    controlId="">
-                                                    <Form.Label column sm="4">
-                                                      Enter Adress
-                                                      <span className="require-star">*</span>
-                                                    </Form.Label>
-                                                    <Form.Control
-                                                      type="name"
-                                                      placeholder="Address 01, Area, City" value={MapCoverageByContract?.address} disabled />
-                                                    {/* <span className="error-msg">
-                                                  This field is require
-                                                </span> */}
-                                                  </Form.Group>
+                                              <Col lg={12}>
+                                                <Form>
+                                                  <Row className="general-border">
+                                                    <Col lg={6}>
+                                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalEmail">
+                                                        <Form.Label column sm={4}>
+                                                          Country <span className="require-star">*</span>
+                                                        </Form.Label>
+                                                        <Col sm={8}>
+                                                          <Form.Control
+                                                            type="text"
+                                                            placeholder="country" readOnly value={GeneralSettingByContract?.country} />
+                                                        </Col>
+                                                      </Form.Group>
+                                                    </Col>
+                                                    <Col lg={6}>
+                                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                                        <Form.Label column sm={4}>
+                                                          Timezone <span className="require-star">*</span>
+                                                        </Form.Label>
+                                                        <Col sm={8}>
+                                                          <Form.Control
+                                                            type="text"
+                                                            placeholder="timezone" readOnly value={GeneralSettingByContract?.timezone} />
+                                                        </Col>
+                                                      </Form.Group>
+                                                    </Col>
+                                                    <Col lg={6}>
+                                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                                        <Form.Label column sm={4}>
+                                                          Hour Format <span className="require-star">*</span>
+                                                        </Form.Label>
+                                                        <Col sm={8}>
+                                                          <Form.Control
+                                                            type="text"
+                                                            placeholder="timezone" readOnly value={GeneralSettingByContract?.hour_format} />
+                                                        </Col>
+                                                      </Form.Group>
+                                                    </Col>
+                                                    <Col lg={6}>
+                                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                                        <Form.Label column sm={4}>
+                                                          Distance <span className="require-star">*</span>
+                                                        </Form.Label>
+                                                        <Col sm={8}>
+                                                          <Form.Control
+                                                            type="text"
+                                                            placeholder="timezone" readOnly value={GeneralSettingByContract?.distance} />
+                                                        </Col>
+                                                      </Form.Group>
+                                                    </Col>
+                                                    <Col lg={6}>
+                                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                                        <Form.Label column sm={4}>
+                                                          Weight <span className="require-star">*</span>
+                                                        </Form.Label>
+                                                        <Col sm={8}>
+                                                          <Form.Control
+                                                            type="text"
+                                                            placeholder="timezone" readOnly value={GeneralSettingByContract?.weight} />
+                                                        </Col>
+                                                      </Form.Group>
+                                                    </Col>
+                                                    <Col lg={6}>
+                                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                                        <Form.Label column sm={4}>
+                                                          Volume <span className="require-star">*</span>
+                                                        </Form.Label>
+                                                        <Col sm={8}>
+                                                          <Form.Control
+                                                            type="text"
+                                                            placeholder="timezone" readOnly value={GeneralSettingByContract?.volume} />
+                                                        </Col>
+                                                      </Form.Group>
+                                                    </Col>
+                                                    <Col lg={6}>
+                                                      <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
+                                                        <Form.Label column sm={4}>
+                                                          Currency<span className="require-star">*</span>
+                                                        </Form.Label>
+                                                        <Col sm={8}>
+                                                          <Form.Control
+                                                            type="text"
+                                                            placeholder="timezone" readOnly value={GeneralSettingByContract?.currency} />
+                                                        </Col>
+                                                      </Form.Group>
+                                                    </Col>
+                                                  </Row>
+                                                </Form>
+                                              </Col>
+                                              <Col lg={10}>
+                                                <Col lg={7}>
+                                                  <div className="account-info">
+                                                    <h3>Geofence Radius</h3>
+                                                  </div>
                                                 </Col>
-                                                <Col lg={12}>
-                                                  <Form.Group
-                                                    className="align-items-center"
-                                                    controlId="">
-                                                    <Form.Label column sm="3">
-                                                      Location on Map
-                                                      <span className="require-star">*</span>
-                                                    </Form.Label>
-                                                  </Form.Group>
-                                                </Col>
-                                                <Form.Group
-                                                  as={Row}
-                                                  className="mb-2"
-                                                  controlId=""
-                                                >
-                                                  <Col sm="12">
-                                                    <div className="map-box">
-                                                      {/* Here  Map Component */}
-                                                      <div className="map-view">
-                                                        <div className="map-control">
-                                                          <GoogleCustomMap type="location" coords={MapCoverageByContract?.coordinates} address={MapCoverageByContract?.address} geofenceRadius={MapCoverageByContract?.geofence_radius} />
-                                                        </div>
-                                                      </div>
-                                                    </div>
-                                                  </Col>
-                                                </Form.Group>
-                                                <Row>
-                                                  <Col lg={5}>
+                                                <Form className="contract-map-coverage-form">
+                                                  <Col lg={12}>
                                                     <Form.Group
                                                       className="mb-4 align-items-center"
                                                       controlId="">
-                                                      <Form.Label column sm="4" className="w-100">
-                                                        Geofence Radius
+                                                      <Form.Label column sm="4">
+                                                        Enter Adress
                                                         <span className="require-star">*</span>
                                                       </Form.Label>
                                                       <Form.Control
-                                                        type="text"
-                                                        placeholder="timezone" readOnly value={MapCoverageByContract?.geofence_radius} />
+                                                        type="name"
+                                                        placeholder="Address 01, Area, City" value={MapCoverageByContract?.address} disabled />
+                                                      {/* <span className="error-msg">
+                                                  This field is require
+                                                </span> */}
                                                     </Form.Group>
                                                   </Col>
-                                                  <Col lg={7}>
-                                                    <p className="form-sub-text">The geofence radius is used to determine the location entries that are associated to this place.</p>
+                                                  <Col lg={12}>
+                                                    <Form.Group
+                                                      className="align-items-center"
+                                                      controlId="">
+                                                      <Form.Label column sm="3">
+                                                        Location on Map
+                                                        <span className="require-star">*</span>
+                                                      </Form.Label>
+                                                    </Form.Group>
                                                   </Col>
-                                                </Row>
-                                              </Form>
-                                            </Col>
-                                            <Col lg={12} data-html2canvas-ignore="true">
-                                              <Button className="btn-null btn pdf-btn" variant="" style={{ color: "white" }} onClick={() => printDocument()}>
-                                                Download as PDF
-                                              </Button>
-                                            </Col>
-                                          </Row>
-                                        </Form>
-                                      </Col>
-                                    </Row>
+                                                  <Form.Group
+                                                    as={Row}
+                                                    className="mb-2"
+                                                    controlId=""
+                                                  >
+                                                    <Col sm="12">
+                                                      <div className="map-box">
+                                                        {/* Here  Map Component */}
+                                                        <div className="map-view">
+                                                          <div className="map-control">
+                                                            <GoogleCustomMap type="location" coords={MapCoverageByContract?.coordinates} address={MapCoverageByContract?.address} geofenceRadius={MapCoverageByContract?.geofence_radius} />
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    </Col>
+                                                  </Form.Group>
+                                                  <Row>
+                                                    <Col lg={5}>
+                                                      <Form.Group
+                                                        className="mb-4 align-items-center"
+                                                        controlId="">
+                                                        <Form.Label column sm="4" className="w-100">
+                                                          Geofence Radius
+                                                          <span className="require-star">*</span>
+                                                        </Form.Label>
+                                                        <Form.Control
+                                                          type="text"
+                                                          placeholder="timezone" readOnly value={MapCoverageByContract?.geofence_radius} />
+                                                      </Form.Group>
+                                                    </Col>
+                                                    <Col lg={7}>
+                                                      <p className="form-sub-text">The geofence radius is used to determine the location entries that are associated to this place.</p>
+                                                    </Col>
+                                                  </Row>
+                                                </Form>
+                                              </Col>
+                                              <Col lg={12} data-html2canvas-ignore="true">
+                                                <Button className="btn-null btn pdf-btn" variant="" style={{ color: "white" }} onClick={() => printDocument()}>
+                                                  Download as PDF
+                                                </Button>
+                                              </Col>
+                                            </Row>
+                                          </Form>
+                                        </Col>
+                                      </Row>}
                                   </Container>
                                 </div>
                               </Col>
