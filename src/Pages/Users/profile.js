@@ -673,7 +673,7 @@ const Profile = (props) => {
                                                           controlId="">
                                                           <Form.Control
                                                             type="email"
-                                                            placeholder="email" readOnly value={allInvitedCustomerAdmin?.email} />
+                                                            placeholder="email" readOnly value={allInvitedCustomerAdmin?.user?.email} />
                                                         </Form.Group>
                                                       </Col>
                                                       <Col lg={5}>
