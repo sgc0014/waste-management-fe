@@ -33,7 +33,8 @@ import {
   GET_EVENT_LOGS,
   UPDATE_PROFILE_PICTURE,
   GET_COMPANY_DETAILS,
-  SUCCESS_UPDATE_COMPANY_SETTING
+  SUCCESS_UPDATE_COMPANY_SETTING,
+  POST_ADD_COMPANY_DETAILS
 } from "./types.js";
 
 // Get all customers
@@ -425,14 +426,24 @@ export const CompanyDetailsResponse = (response) => {
   return { type: GET_COMPANY_DETAILS, payload: response };
 };
 
-// update company details
-export const UpdateCompanyDetails = (id, data) => (dispatch) =>
+// add company details
+export const addCompanyDetails = (data) => (dispatch) =>
   axios
-    .patch(`user/updateCompanyDetail/${id}`, data)
+    .post(`user/addCompanyDetail/`, data)
+    .then((response) => dispatch(addCompanyDetailsResponse(response)))
+
+export const addCompanyDetailsResponse = (addCompanyRes) => {
+  return { type: POST_ADD_COMPANY_DETAILS, payload: addCompanyRes };
+};
+
+// update company details
+export const UpdateCompanyDetails = (data) => (dispatch) =>
+  axios
+    .patch(`user/updateCompanyDetail/`, data)
     .then((response) => dispatch(UpdateCompanyDetailsResponse(response)))
 
-export const UpdateCompanyDetailsResponse = (response) => {
-  return { type: SUCCESS_UPDATE_COMPANY_SETTING, payload: response };
+export const UpdateCompanyDetailsResponse = (updatCompanyRes) => {
+  return { type: SUCCESS_UPDATE_COMPANY_SETTING, payload: updatCompanyRes };
 };
 
 export const setInitialVal = () => (dispatch) => {
@@ -452,6 +463,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_UPDATE_SINGLE_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_DELETE_SINGLE_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} }),
-    dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {}})
+    dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {} })
   ]);
 };

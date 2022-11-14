@@ -31,7 +31,8 @@ import {
   GET_EVENT_LOGS,
   UPDATE_PROFILE_PICTURE,
   GET_COMPANY_DETAILS,
-  SUCCESS_UPDATE_COMPANY_SETTING
+  SUCCESS_UPDATE_COMPANY_SETTING,
+  POST_ADD_COMPANY_DETAILS
 } from "../Action/types.js";
 
 const initialState = {
@@ -294,12 +295,21 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         companyDetails: action.payload,
+        currentAction: action.type
       } 
     
     case SUCCESS_UPDATE_COMPANY_SETTING:
       return {
         ...state,
         successUpdateCompanyDetails: action.payload,
+        currentAction: action.type
+      }   
+      
+    case POST_ADD_COMPANY_DETAILS:
+      return {
+        ...state,
+        addedCompanyDetails: action.payload,
+        currentAction: action.type
       }   
 
     default:
