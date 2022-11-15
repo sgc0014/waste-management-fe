@@ -328,7 +328,7 @@ const SideBar = (props) => {
                                     </div>
                                   </div>
                                   <div className="contract-detail-mouse-icon">
-                                    <button onClick={() => dispatch(setContractActionType('edit'))}><img src={settings_sidebar} alt="settings_sidebar" /> </button>
+                                    <button onClick={() => {dispatch(setContractActionType('edit')); dispatch(GetContract(data.id)); dispatch(ShowCurrentContract(true))}}><img src={settings_sidebar} alt="settings_sidebar" /> </button>
                                     <button onClick={() => handleDeleteContract(data?.id)}><img src={delete_sidebar} alt="delete_sidebar" /> </button>
                                   </div>
                                 </div>)
