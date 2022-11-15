@@ -94,6 +94,7 @@ import VehicleGroups from "../../Pages/VehicleGroups";
 import Dashboard from "../../Pages/Dashboard";
 import Setup from "../../Pages/AdminDashboard/setup";
 import General from "../../Pages/AdminDashboard/general";
+import SLA from "../../Pages/AdminDashboard/sla";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { useDispatch, useSelector } from "react-redux";
@@ -1185,7 +1186,6 @@ const SideBar = (props) => {
                 />
               )
             }
-
             {
               path === "/admin/general" && (
                 <General
@@ -1195,7 +1195,15 @@ const SideBar = (props) => {
                 />
               )
             }
-
+            {
+              path === "/admin/sla" && (
+                <SLA
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
             {/* <Routes/> */}
           </div >
         </div >

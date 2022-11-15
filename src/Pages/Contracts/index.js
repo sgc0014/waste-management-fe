@@ -1033,7 +1033,7 @@ function Contracts(props) {
                                             </span> */}
                                           </Form.Group>
                                         </Col>
-                                        <Col lg={5}>
+                                        <Col lg={3}>
                                           {/* {index > 0 ? */}
                                           <Form.Select className="members-role-select" aria-label="Default select example" value={data.role} disabled={data.invited} onChange={(e) => {
                                             var newVal = ContactMembers;
