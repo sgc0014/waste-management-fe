@@ -108,6 +108,8 @@ function Contracts(props) {
   const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
   const [SeviceLevelChecked, setSeviceLevelChecked] = useState(false);
 
+  let ContractReadOnly = contractActionType === "view"
+
   useEffect(() => {
     setPath(location?.pathname);
     setgeofenceRadius(500);
@@ -459,7 +461,7 @@ function Contracts(props) {
   // }, [successInvitedContract]);
   // console.log("contract_type", currentlySelectedContract.contract_type)
   useEffect(() => {
-    if (currentlySelectedContract && contractActionType === 'edit') {
+    if (currentlySelectedContract && (contractActionType === "view" || contractActionType === 'edit')) {
       let { id, contract_name,
         contract_type,
         start_date,
@@ -665,6 +667,15 @@ function Contracts(props) {
     setPolygonCoordinates(coords);
   };
 
+  const handleChangeNumberOfZones = (value) => {
+    if (ContractReadOnly) return
+    setNumberOfZones(value)
+  }
+  const handleChangeNumberOfCities = (value) => {
+    if (ContractReadOnly) return
+    setNumberOfCities(value)
+  }
+
   return (
     <>
       <div className="getting-started-wrp">
@@ -760,7 +771,7 @@ function Contracts(props) {
                                           Contract Name
                                           <span className="require-star">*</span>
                                         </Form.Label>
-                                        <Form.Control
+                                        <Form.Control readOnly={ContractReadOnly}
                                           type="name"
                                           placeholder="Name Here" value={ContractName} onChange={(e) => setContractName(e.target.value)} />
                                         {/* <span className="error-msg">
@@ -774,7 +785,7 @@ function Contracts(props) {
                                           Contract Type
                                           <span className="require-star">*</span>
                                         </Form.Label>
-                                        <Form.Select aria-label="Default select example" value={ContractType} onChange={(e) => setContractType(e.target.value)}>
+                                        <Form.Select aria-label="Default select example" disabled={ContractReadOnly} value={ContractType} onChange={(e) => setContractType(e.target.value)}>
                                           <option value="">Select Type</option>
                                           {localStorage.getItem("role") != 'serviceProvider' &&
                                             <option value="service_provider">Service Provider</option>}
@@ -785,39 +796,39 @@ function Contracts(props) {
                                     <Col lg={6}>
                                       <Form.Group className="mb-3" controlId="">
                                         <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
-                                        <Form.Control type="date" placeholder="Set Start Date" value={ContractStartDate} onChange={(e) => setContractStartDate(e.target.value)} />
+                                        <Form.Control readOnly={ContractReadOnly} type="date" placeholder="Set Start Date" value={ContractStartDate} onChange={(e) => setContractStartDate(e.target.value)} />
                                       </Form.Group>
                                     </Col>
                                     <Col lg={6}>
                                       <Form.Group className="mb-3" controlId="">
                                         <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
-                                        <Form.Control type="date" placeholder="Set End Date" value={ContractEndDate} onChange={(e) => setContractEndDate(e.target.value)} />
+                                        <Form.Control readOnly={ContractReadOnly} type="date" placeholder="Set End Date" value={ContractEndDate} onChange={(e) => setContractEndDate(e.target.value)} />
                                       </Form.Group>
                                     </Col>
                                     <Col lg={12}>
                                       <Form.Group className="mb-3" controlId="">
                                         <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
                                         <div className="select-zone-number">
-                                          <a href="javascript:void(0)" onClick={() => setNumberOfZones("1-3")}>
+                                          <button type="button" onClick={() => handleChangeNumberOfZones("1-3")}>
                                             <div className={NumberOfZones === '1-3' ? "zone-number-box active" : "zone-number-box"}>
                                               <p>1-3</p>
                                             </div>
-                                          </a>
-                                          <a href="javascript:void(0)" onClick={() => setNumberOfZones("3-10")}>
+                                          </button>
+                                          <button type="button" onClick={() => handleChangeNumberOfZones("3-10")}>
                                             <div className={NumberOfZones === '3-10' ? "zone-number-box active" : "zone-number-box"}>
                                               <p>3-10</p>
                                             </div>
-                                          </a>
-                                          <a href="javascript:void(0)" onClick={() => setNumberOfZones("10-50")}>
+                                          </button>
+                                          <button type="button" onClick={() => handleChangeNumberOfZones("10-50")}>
                                             <div className={NumberOfZones === '10-50' ? "zone-number-box active" : "zone-number-box"}>
                                               <p>10-50</p>
                                             </div>
-                                          </a>
-                                          <a href="javascript:void(0)" onClick={() => setNumberOfZones("50+")}>
+                                          </button>
+                                          <button type="button" onClick={() => handleChangeNumberOfZones("50+")}>
                                             <div className={NumberOfZones === '50+' ? "zone-number-box active" : "zone-number-box"}>
                                               <p>50+</p>
                                             </div>
-                                          </a>
+                                          </button>
                                         </div>
                                         <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
                                       </Form.Group>
@@ -826,26 +837,26 @@ function Contracts(props) {
                                       <Form.Group className="mb-3" controlId="">
                                         <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
                                         <div className="select-zone-number">
-                                          <a href="javascript:void(0)" onClick={() => setNumberOfCities("1-3")}>
+                                          <button type="button" onClick={() => handleChangeNumberOfCities("1-3")}>
                                             <div className={NumberOfCities === '1-3' ? "zone-number-box active" : "zone-number-box"}>
                                               <p>1-3</p>
                                             </div>
-                                          </a>
-                                          <a href="javascript:void(0)" onClick={() => setNumberOfCities("3-10")}>
+                                          </button>
+                                          <button type="button" onClick={() => handleChangeNumberOfCities("3-10")}>
                                             <div className={NumberOfCities === '3-10' ? "zone-number-box active" : "zone-number-box"}>
                                               <p>3-10</p>
                                             </div>
-                                          </a>
-                                          <a href="javascript:void(0)" onClick={() => setNumberOfCities("10-50")}>
+                                          </button>
+                                          <button type="button" onClick={() => handleChangeNumberOfCities("10-50")}>
                                             <div className={NumberOfCities === '10-50' ? "zone-number-box active" : "zone-number-box"}>
                                               <p>10-50</p>
                                             </div>
-                                          </a>
-                                          <a href="javascript:void(0)" onClick={() => setNumberOfCities("50+")}>
+                                          </button>
+                                          <button type="button" onClick={() => handleChangeNumberOfCities("50+")}>
                                             <div className={NumberOfCities === '50+' ? "zone-number-box active" : "zone-number-box"}>
                                               <p>50+</p>
                                             </div>
-                                          </a>
+                                          </button>
                                         </div>
                                         <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
                                       </Form.Group>
@@ -853,7 +864,7 @@ function Contracts(props) {
                                     <Col lg={8}>
                                       <Form.Group className="mb-3" controlId="">
                                         <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
-                                        <Form.Control className="custom-input vehicles-number" type="number" placeholder="" value={NumberOfVehicles} onChange={(e) => setNumberOfVehicles(e.target.value)} />
+                                        <Form.Control readOnly={ContractReadOnly} className="custom-input vehicles-number" type="number" placeholder="" value={NumberOfVehicles} onChange={(e) => setNumberOfVehicles(e.target.value)} />
                                       </Form.Group>
                                       <p className="form-sub-text">Set the accurate number of vehicles</p>
                                     </Col>
@@ -879,6 +890,7 @@ function Contracts(props) {
                                                 value={data.id}
                                                 onChange={(e) => { setServiceLever(e.target.value); setSeviceLevelChecked(!SeviceLevelChecked); }}
                                                 checked={parseInt(ServiceLever) === parseInt(data.id) && SeviceLevelChecked}
+                                                disabled={ContractReadOnly}
                                               />
                                             </div>
                                           </div>))}
@@ -904,6 +916,7 @@ function Contracts(props) {
                                                 type="checkbox"
                                                 id="service"
                                                 value={data.id}
+                                                disabled={ContractReadOnly}
                                                 onChange={(e) => handleCheckboxChange(e)}
                                                 checked={Services.indexOf(data.id) !== -1}
                                               />
@@ -947,14 +960,14 @@ function Contracts(props) {
                                       </Form.Label>
                                     </Col>
                                   </Row>
-                                  {(contractActionType === 'edit' && allInvitedCustomerAdmin?.id) &&
+                                  {((contractActionType === 'edit' || contractActionType === 'view') && allInvitedCustomerAdmin?.id) &&
                                     <>
                                       <Row style={{ marginBottom: "8px" }}>
                                         <Col lg={5}>
                                           <Form.Group
                                             className=" align-items-center"
                                             controlId="">
-                                            <Form.Control
+                                            <Form.Control disabled={ContractReadOnly}
                                               type="email"
                                               placeholder="email"
                                               value={allInvitedCustomerAdmin?.user?.email}
@@ -963,7 +976,7 @@ function Contracts(props) {
                                           </Form.Group>
                                         </Col>
                                         <Col lg={5}>
-                                          <Form.Control
+                                          <Form.Control disabled={ContractReadOnly}
                                             type="role"
                                             placeholder="role"
                                             value="Admin"
@@ -979,14 +992,14 @@ function Contracts(props) {
                                       </Row>
                                     </>
                                   }
-                                  {contractActionType === 'edit' && allInvitedCustomerUser?.map((data, index) => {
+                                  {(contractActionType === 'edit' || contractActionType === 'view') && allInvitedCustomerUser?.map((data, index) => {
                                     return (
                                       <Row style={{ marginBottom: "8px" }}>
                                         <Col lg={5}>
                                           <Form.Group
                                             className=" align-items-center"
                                             controlId="">
-                                            <Form.Control
+                                            <Form.Control disabled={ContractReadOnly}
                                               type="email"
                                               placeholder="email"
                                               value={data.email}
@@ -1023,7 +1036,7 @@ function Contracts(props) {
                                           <Form.Group
                                             className=" align-items-center"
                                             controlId="">
-                                            <Form.Control
+                                            <Form.Control disabled={ContractReadOnly}
                                               type="email"
                                               placeholder="email"
                                               value={data.email}
@@ -1052,7 +1065,7 @@ function Contracts(props) {
                                             ))}
                                           </Form.Select>
                                           {/* : 
-                                            <Form.Control
+                                            <Form.Control disabled={ContractReadOnly}
                                               type="role"
                                               placeholder="role"
                                               value="Admin"
@@ -1114,6 +1127,7 @@ function Contracts(props) {
                                     </Form.Label>
                                     <Col sm={6}>
                                       <Form.Select aria-label="Default select example"
+                                        disabled={ContractReadOnly}
                                         value={Country} onChange={(e) => setCountry(e.target.value)}
                                       >
                                         <option value="">Open this select menu</option>
@@ -1135,7 +1149,7 @@ function Contracts(props) {
                                       Timezone <span className="require-star">*</span>
                                     </Form.Label>
                                     <Col sm={6}>
-                                      <Form.Select aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)}>
+                                      <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={TimeZone} onChange={(e) => setTimeZone(e.target.value)}>
                                         <option value="">Open this select menu</option>
                                         {timezoneOptions?.map((timezone) => (
                                           <option value={timezone}>{timezone}</option>
@@ -1151,7 +1165,7 @@ function Contracts(props) {
                                       Hour Format <span className="require-star">*</span>
                                     </Form.Label>
                                     <Col sm={6}>
-                                      <Form.Select aria-label="Default select example" value={HourFormat} onChange={(e) => setHourFormat(e.target.value)}>
+                                      <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={HourFormat} onChange={(e) => setHourFormat(e.target.value)}>
                                         <option value="">Open this select menu</option>
                                         <option>24-hour clock</option>
                                         <option>12-hour clock</option>
@@ -1163,7 +1177,7 @@ function Contracts(props) {
                                       Distance <span className="require-star">*</span>
                                     </Form.Label>
                                     <Col sm={6}>
-                                      <Form.Select aria-label="Default select example" value={Distance} onChange={(e) => setDistance(e.target.value)}>
+                                      <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={Distance} onChange={(e) => setDistance(e.target.value)}>
                                         <option value="">Open this select menu</option>
                                         <option>Meters (m)</option>
                                         <option>Millimeters (mm)</option>
@@ -1177,7 +1191,7 @@ function Contracts(props) {
                                       Weight <span className="require-star">*</span>
                                     </Form.Label>
                                     <Col sm={6}>
-                                      <Form.Select aria-label="Default select example" value={Weight} onChange={(e) => setWeight(e.target.value)}>
+                                      <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={Weight} onChange={(e) => setWeight(e.target.value)}>
                                         <option value="">Open this select menu</option>
                                         <option>Kilograms (Kg)</option>
                                         <option>Milligram(mg)</option>
@@ -1193,7 +1207,7 @@ function Contracts(props) {
                                       Volume <span className="require-star">*</span>
                                     </Form.Label>
                                     <Col sm={6}>
-                                      <Form.Select aria-label="Default select example" value={Volume} onChange={(e) => setVolume(e.target.value)}>
+                                      <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={Volume} onChange={(e) => setVolume(e.target.value)}>
                                         <option value="">Open this select menu</option>
                                         <option>Liter (L)</option>
                                         <option>Gallon (gal)</option>
@@ -1207,7 +1221,7 @@ function Contracts(props) {
                                       Currency<span className="require-star">*</span>
                                     </Form.Label>
                                     <Col sm={6}>
-                                      <Form.Select aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)}>
+                                      <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={Currency} onChange={(e) => setCurrency(e.target.value)}>
                                         <option value="">Open this select menu</option>
                                         {currencyOptions?.map((currency) => (
                                           <option value={currency.name}>{currency?.name} ({currency?.symbol})</option>
@@ -1250,7 +1264,7 @@ function Contracts(props) {
                                         Enter Adress
                                         <span className="require-star">*</span>
                                       </Form.Label>
-                                      <Form.Control
+                                      <Form.Control readOnly={ContractReadOnly}
                                         type="name"
                                         placeholder="Address 01, Area" value={Address} onChange={(e) => autosuggest(e.target.value)} />
                                       {AutocompleteList.length > 0 ? (
@@ -1274,7 +1288,7 @@ function Contracts(props) {
                                       <Form.Label>
                                         City / Region <span className="require-star">*</span>{" "}
                                       </Form.Label>
-                                      <Form.Control
+                                      <Form.Control readOnly={ContractReadOnly}
                                         type="name"
                                         placeholder="Seach city or region"
                                         onChange={(e) => handleSearchCityRegion(e)}
@@ -1340,7 +1354,7 @@ function Contracts(props) {
                                           Geofence Radius
                                           <span className="require-star">*</span>
                                         </Form.Label>
-                                        <Form.Select aria-label="Default select example" value={geofenceRadius} onChange={(e) => setgeofenceRadius(parseInt(e.target.value))}>
+                                        <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={geofenceRadius} onChange={(e) => setgeofenceRadius(parseInt(e.target.value))}>
                                           <option value={500} selected>500 meters</option>
                                           <option value={1000}>1000 meters</option>
                                           <option value={1500}>1500 meters</option>
@@ -1460,11 +1474,11 @@ function Contracts(props) {
                                       <Form.Group className="mb-3" controlId="">
                                         <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
                                         <div className="select-zone-number">
-                                          <a href="#">
+                                          <button type="button">
                                             <div className="zone-number-box active">
                                               <p>{NumberOfZones}</p>
                                             </div>
-                                          </a>
+                                          </button>
                                         </div>
                                         <p className="form-sub-text">Customers will see this shortened version of your statement descriptor</p>
                                       </Form.Group>
@@ -1473,11 +1487,11 @@ function Contracts(props) {
                                       <Form.Group className="mb-5" controlId="">
                                         <Form.Label>Select Number of Cities<span className="require-star">*</span></Form.Label>
                                         <div className="select-zone-number">
-                                          <a href="#">
+                                          <button type="button">
                                             <div className="zone-number-box active">
                                               <p>{NumberOfCities}</p>
                                             </div>
-                                          </a>
+                                          </button>
                                         </div>
 
                                       </Form.Group>
@@ -1486,11 +1500,11 @@ function Contracts(props) {
                                       <Form.Group className="mb-5" controlId="">
                                         <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
                                         <div className="select-zone-number">
-                                          <a href="#">
+                                          <button type="button">
                                             <div className="zone-number-box active">
                                               <p>{NumberOfVehicles}</p>
                                             </div>
-                                          </a>
+                                          </button>
                                         </div>
 
                                       </Form.Group>
@@ -1516,6 +1530,7 @@ function Contracts(props) {
                                                   type="radio"
                                                   id="service"
                                                   checked={ServiceLever === data.id}
+                                                  disabled
                                                 />
                                               </div>
                                             </div>)
@@ -1568,7 +1583,7 @@ function Contracts(props) {
                                                 <Form.Group
                                                   className=" align-items-center"
                                                   controlId="">
-                                                  <Form.Control
+                                                  <Form.Control disabled={ContractReadOnly}
                                                     type="email"
                                                     placeholder="email"
                                                     value={data.email}
@@ -1595,7 +1610,7 @@ function Contracts(props) {
                                                     {allRoles?.results?.map((val) => (
                                                       <option value={val.id}>{val.name}</option>
                                                     ))}
-                                                  </Form.Select> : <Form.Control
+                                                  </Form.Select> : <Form.Control disabled={ContractReadOnly}
                                                     type="role"
                                                     placeholder="role"
                                                     value="Admin"

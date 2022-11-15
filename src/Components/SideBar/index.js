@@ -132,7 +132,7 @@ const SideBar = (props) => {
   const location = useLocation();
   const myPorfileRef = useRef(null)
   const { userProfile } = useSelector((state) => state.userReducer);
-  const { allContracts, deletedContractDetails, currentAction } = useSelector((state) => state.contractReducer);
+  const { showAddNewContract, allContracts, deletedContractDetails, currentAction, currentlySelectedContract } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);
@@ -317,17 +317,18 @@ const SideBar = (props) => {
                                 </Button>
                               </div>
                               {allContracts?.results?.map((data) => {
-                                return (<div className="contract-main d-flex align-items-center mt-4" role="button" onClick={() => { dispatch(setContractActionType('edit')); dispatch(GetContract(data.id)); dispatch(ShowCurrentContract(true)); }}>
-
-                                  <div className="contract-sidebar-icon">
-                                    <img src={contractsIcon} alt="" />
+                                return (<div className={`${showAddNewContract && currentlySelectedContract?.id === data?.id ? "active" : ""} contract-main d-flex align-items-center mt-4`}>
+                                  <div className="d-flex" role="button" onClick={() => { dispatch(setContractActionType('view')); dispatch(GetContract(data.id)); dispatch(ShowCurrentContract(true)); }}>
+                                    <div className="contract-sidebar-icon">
+                                      <img src={contractsIcon} alt="" />
+                                    </div>
+                                    <div className="contract-detail">
+                                      <h5>{data.contract_name}</h5>
+                                      <p>By {data?.created_by?.username}</p>
+                                    </div>
                                   </div>
-                                  <div className="contract-detail ">
-                                    <h5>{data.contract_name}</h5>
-                                    <p>By {data?.created_by?.username}</p>
-                                  </div>
-                                  <div className="contract-detail-mouse-icon">
-                                    <button><img src={settings_sidebar} alt="settings_sidebar" /> </button>
+                                  <div className={showAddNewContract && currentlySelectedContract?.id === data?.id ? "contract-detail-mouse-icon active" : "contract-detail-mouse-icon"}>
+                                    <button onClick={() => dispatch(setContractActionType('edit'))}><img src={settings_sidebar} alt="settings_sidebar" /> </button>
                                     <button onClick={() => handleDeleteContract(data?.id)}><img src={delete_sidebar} alt="delete_sidebar" /> </button>
                                   </div>
                                 </div>)
