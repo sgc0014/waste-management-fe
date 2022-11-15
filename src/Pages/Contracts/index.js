@@ -19,7 +19,7 @@ import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { DataTable } from "../../Components";
-import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+// import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import Header from "../../Components/Header";
 import { RiBarChartLine } from "react-icons/ri";
 import { IoNotificationsSharp } from "react-icons/io5";
@@ -1797,7 +1797,14 @@ function Contracts(props) {
                                               {/* Here  Map Component */}
                                               <div className="map-view">
                                                 <div className="map-control">
-                                                  <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} />
+                                                  {/* <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} /> */}
+                                                  <GoogleCityPolygonMap
+                                                    option={selectedOption}
+                                                    handleCordinateVal={handleCordinateVal}
+                                                    coords={coords}
+                                                    address={Address}
+                                                    geofenceRadius={geofenceRadius}
+                                                  />
                                                 </div>
                                               </div>
                                             </div>
