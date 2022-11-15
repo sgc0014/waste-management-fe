@@ -457,7 +457,7 @@ function Contracts(props) {
   //     setContactMembers([...newVal]);
   //   }
   // }, [successInvitedContract]);
-// console.log("contract_type", currentlySelectedContract.contract_type)
+  // console.log("contract_type", currentlySelectedContract.contract_type)
   useEffect(() => {
     if (currentlySelectedContract && contractActionType === 'edit') {
       let { id, contract_name,
@@ -873,7 +873,7 @@ function Contracts(props) {
                                                 id="service"
                                                 value={data.id}
                                                 onChange={(e) => { console.log("check selected or not ==> ", ServiceLever == data.id, SeviceLevelChecked); setServiceLever(e.target.value); setSeviceLevelChecked(e.target.checked); }}
-                                                checked={ServiceLever === data.id && SeviceLevelChecked}
+                                              // checked={ServiceLever === data.id && SeviceLevelChecked}
                                               />
                                             </div>
                                           </div>))}
