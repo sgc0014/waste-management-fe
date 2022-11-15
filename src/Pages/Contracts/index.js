@@ -476,7 +476,12 @@ function Contracts(props) {
       setNumberOfZones(number_of_zones)
       setNumberOfCities(number_of_cities)
       setNumberOfVehicles(vehicles)
-      setServiceLever(service_level_agreement?.id)
+      setServiceLever(service_level_agreement?.id);
+      var serviceLevelChecked = false;
+      if (service_level_agreement?.id) {
+        serviceLevelChecked = true;
+        setSeviceLevelChecked(serviceLevelChecked);
+      }
       let tempServs = [];
       services.forEach((service) => tempServs.push(service.id));
       setServices(tempServs);
@@ -872,8 +877,8 @@ function Contracts(props) {
                                                 type="checkbox"
                                                 id="service"
                                                 value={data.id}
-                                                onChange={(e) => { console.log("check selected or not ==> ", ServiceLever == data.id, SeviceLevelChecked); setServiceLever(e.target.value); setSeviceLevelChecked(e.target.checked); }}
-                                              // checked={ServiceLever === data.id && SeviceLevelChecked}
+                                                onChange={(e) => { setServiceLever(e.target.value); setSeviceLevelChecked(!SeviceLevelChecked); }}
+                                                checked={parseInt(ServiceLever) === parseInt(data.id) && SeviceLevelChecked}
                                               />
                                             </div>
                                           </div>))}
