@@ -363,7 +363,9 @@ function Contracts(props) {
       const mapData = {
         "address": Address,
         "geofence_radius": geofenceRadius,
-        "contract": successAddedContract?.data?.id
+        "contract": successAddedContract?.data?.id,
+        "coordinates": { address: coords, polygon: PolygonCoordinates },
+        "city": CityRegion
       };
       dispatch(AddContractMapCoverage(mapData));
       dispatch(setInitialVal());
@@ -910,9 +912,9 @@ function Contracts(props) {
                                                 <p>Use images to enhance your post flow</p>
                                               </div>
                                             </div>
-                                            <div className="services-agreement-box-right multiple">
+                                            <div className="services-agreement-box-right single single-selection-radio">
                                               <Form.Check
-                                                name="group3"
+                                                name="group1"
                                                 type="checkbox"
                                                 id="service"
                                                 value={data.id}
@@ -1053,25 +1055,24 @@ function Contracts(props) {
                                           </Form.Group>
                                         </Col>
                                         <Col lg={3}>
-                                          {/* {index > 0 ? */}
-                                          <Form.Select className="members-role-select" aria-label="Default select example" value={data.role} disabled={data.invited} onChange={(e) => {
-                                            var newVal = ContactMembers;
-                                            newVal[index].role = e.target.value;
-                                            setContactMembers([...newVal]);
-                                          }}>
-                                            <option value="">Select Role</option>
-                                            {allRoles?.results?.map((val) => (
-                                              <option value={val.id}>{val.name}</option>
-                                            ))}
-                                          </Form.Select>
-                                          {/* : 
+                                          {index === 0 && contractActionType === 'add' ?
                                             <Form.Control disabled={ContractReadOnly}
                                               type="role"
                                               placeholder="role"
                                               value="Admin"
                                               readOnly={true}
                                             />
-                                             } */}
+                                            :
+                                            <Form.Select className="members-role-select" aria-label="Default select example" value={data.role} disabled={data.invited} onChange={(e) => {
+                                              var newVal = ContactMembers;
+                                              newVal[index].role = e.target.value;
+                                              setContactMembers([...newVal]);
+                                            }}>
+                                              <option value="">Select Role</option>
+                                              {allRoles?.results?.map((val) => (
+                                                <option value={val.id}>{val.name}</option>
+                                              ))}
+                                            </Form.Select>}
                                         </Col>
                                         <Col lg={2}>
                                           <div className="invite-btn">
@@ -1286,7 +1287,7 @@ function Contracts(props) {
                                   <Col lg={12}>
                                     <Form.Group className="mb-3" controlId="">
                                       <Form.Label>
-                                        City / Region <span className="require-star">*</span>{" "}
+                                        Cities and zone coverage <span className="require-star">*</span>{" "}
                                       </Form.Label>
                                       <Form.Control readOnly={ContractReadOnly}
                                         type="name"
@@ -1524,7 +1525,7 @@ function Contracts(props) {
                                                   <p>Use images to enhance your post flow</p>
                                                 </div>
                                               </div>
-                                              <div className="services-agreement-box-right">
+                                              <div className="services-agreement-box-right single-selection-radio">
                                                 <Form.Check
                                                   name="group1"
                                                   type="radio"
@@ -1553,7 +1554,7 @@ function Contracts(props) {
                                                   <p>Use images to enhance your post flow</p>
                                                 </div>
                                               </div>
-                                              <div className="services-agreement-box-right ">
+                                              <div className="services-agreement-box-right single-selection-radio">
                                                 <Form.Check
                                                   name="group3"
                                                   type="checkbox"
@@ -1796,15 +1797,15 @@ function Contracts(props) {
                                             <div className="map-box">
                                               {/* Here  Map Component */}
                                               <div className="map-view">
-                                                <div className="map-control">
-                                                  {/* <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} /> */}
-                                                  <GoogleCityPolygonMap
+                                                <div className="map-control" style={{ height: "350px" }}>
+                                                  {selectedOption && <GoogleCityPolygonMap
                                                     option={selectedOption}
                                                     handleCordinateVal={handleCordinateVal}
                                                     coords={coords}
                                                     address={Address}
                                                     geofenceRadius={geofenceRadius}
-                                                  />
+                                                    id="2"
+                                                  />}
                                                 </div>
                                               </div>
                                             </div>
