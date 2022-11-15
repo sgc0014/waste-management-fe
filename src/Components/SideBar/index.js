@@ -132,7 +132,7 @@ const SideBar = (props) => {
   const location = useLocation();
   const myPorfileRef = useRef(null)
   const { userProfile } = useSelector((state) => state.userReducer);
-  const { showAddNewContract, allContracts, deletedContractDetails, currentAction, currentlySelectedContract } = useSelector((state) => state.contractReducer);
+  const { showAddNewContract, contractActionType, allContracts, deletedContractDetails, currentAction, currentlySelectedContract } = useSelector((state) => state.contractReducer);
   const [show, setShow] = useState(false);
   const [path, setPath] = useState("");
   const [showUserDetail, setshowUserDetail] = useState(false);

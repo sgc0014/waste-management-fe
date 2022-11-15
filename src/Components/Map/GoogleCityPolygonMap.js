@@ -32,28 +32,15 @@ const GoogleCityPolygonMap = (props) => {
     renderToMaps(props.option);
   }, [props.option]);
 
-  // useEffect(() => {
-  //   setData({
-  //     id: 1,
-  //     name: address,
-  //     latitude: coords?.lat ? coords?.lat : -34,
-  //     longitude: coords?.lng ? coords?.lng : 151,
-  //     circle: {
-  //       radius: geofenceRadius,
-  //       options: {
-  //         strokeColor: "#ff0000",
-  //       },
-  //     },
-  //   });
-  // }, [props]);
-
+  
   const initMap = () => {
-    // var point = new window.google.maps.LatLng(
-    // 	parseFloat(lat),
-    // 	parseFloat(lon)
-    //     );
+    var divid = "cityPolygonmap";
+    if(props?.id)
+    {
+      divid += props.id;
+    }
     map = new window.google.maps.Map(
-      document.getElementById("cityPolygonmap"),
+      document.getElementById(divid),
       {
         // name: address,
         center: { lat: -6.226996, lng: 106.819894 },
@@ -66,26 +53,33 @@ const GoogleCityPolygonMap = (props) => {
         streetViewControl: false,
         mapTypeControl: false,
         mapTypeId: "roadmap",
-        // circle: {
-        //   radius: geofenceRadius,
-        //   options: {
-        //     strokeColor: "#ff0000",
-        //   },
-        // },
       }
     );
 
-    // const marker = new window.google.maps.Marker({
-    //   position: { lat: (coords?.lat ? coords?.lat : -6.226996), lng: (coords?.lng ? coords?.lng : 106.819894) },
-    //   map: map,
-    // });
+    if(coords?.lat)
+    {
+      const marker = new window.google.maps.Marker({
+        position: { lat: (coords?.lat ? coords?.lat : -6.226996), lng: (coords?.lng ? coords?.lng : 106.819894) },
+        map: map,
+      });
+
+      var center = new window.google.maps.LatLng(coords?.lat ? coords?.lat : -6.226996, coords?.lng ? coords?.lng : 106.819894);  
+
+      var circle = new window.google.maps.Circle({
+        center: center,
+        map: map,
+        radius: geofenceRadius,          // IN METERS.
+        // fillOpacity: 0.3,
+        strokeColor: "#ff0000",
+        // strokeWeight: 0         // DON'T SHOW CIRCLE BORDER.
+      });
+    }  
   };
 
   const renderCoordinate = (paths) => {
     coordinates = [];
     let position = 0;
     paths?.map((location) => {
-      console.log("check location value ==> ", location);
       if (location?.length > 0) {
         if (position % 10 === 0) {
           coordinates.push({ lat: location[1], lng: location[0] });
@@ -122,20 +116,6 @@ const GoogleCityPolygonMap = (props) => {
         });
 
         sub_area.setMap(map);
-        // var marker = new window.google.maps.Marker({
-        //   position: point,
-        //   map: ItemMap.map
-        //     });
-
-        //     var circle = new window.google.maps.Circle({
-        //   radius: 70*1000, 
-        //   center: point,
-        //   map: ItemMap.map,
-        //   fillColor: '#FF0000',
-        //   fillOpacity: 0.2,
-        //   strokeColor: '#FF0000',
-        //   strokeOpacity: 0.6
-        //     }); 
         map.setOptions({ maxZoom: 10 });
         map.fitBounds(bounds);
 
@@ -154,7 +134,7 @@ const GoogleCityPolygonMap = (props) => {
     <>
       <div
         className="maps"
-        id="cityPolygonmap"
+        id={props?.id ? "cityPolygonmap"+props?.id : "cityPolygonmap"}
         style={{ height: "100%" }}
       ></div>
     </>
