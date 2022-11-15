@@ -346,8 +346,14 @@ span.error-msg {
     color: #181C32;
 }
 
-.select-zone-number a {
+/* .select-zone-number a {
     text-decoration: none;
+} */
+
+.select-zone-number button {
+    background: transparent;
+    border: none;
+    padding: 0px;
 }
 
 p.form-sub-text {
@@ -420,9 +426,9 @@ p.form-sub-text {
     color: #A1A5B7;
 }
 
-.form-check-input:checked {
+/* .form-check-input:checked { */
     /* background-color: #7239EA; */
-}
+/* } */
 
 .form-check-input[type='radio']:checked {
     background-color: #7239EA !important;

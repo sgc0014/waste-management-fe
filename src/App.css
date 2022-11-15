@@ -224,16 +224,18 @@
 .contract-detail-mouse-icon button:first-child img{
   margin-right: 20px;
 }
-.contract-main:hover .contract-sidebar-icon img{  
+.contract-main:hover .contract-sidebar-icon img, .contract-main.active .contract-sidebar-icon img{  
   filter: inherit;
   opacity: 1;
 }
-.contract-main:hover .contract-detail h5{
+.contract-main:hover .contract-detail h5, .contract-main.active .contract-detail h5 {
   color: #7239EA;
 }
-.contract-main:hover .contract-detail p{
+
+.contract-main:hover .contract-detail p, .contract-main.active .contract-detail p{
   color: #AD8BF5;
 }
+
 .contract-main:hover .contract-detail-mouse-icon{
   opacity: 1;
   display: block;
@@ -242,9 +244,12 @@
 .contract-main:hover .contract-detail-mouse-icon button img{
   filter: invert(80%) sepia(9%) saturate(279%) hue-rotate(201deg) brightness(89%) contrast(92%);
 }
-.contract-detail-mouse-icon button:focus:not(:focus-visible) img{
+.contract-main:hover .contract-detail-mouse-icon button img:hover{
   filter: inherit;
 }
+/* .contract-detail-mouse-icon button:focus:not(:focus-visible) img{
+  filter: inherit;
+} */
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
