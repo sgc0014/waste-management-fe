@@ -277,6 +277,8 @@ function Vehicles(props) {
       dispatch(setInitialVal());
     } else if (successAddedVehicle?.status === 403) {
       toast.error(successAddedVehicle.data);
+    } else if (successAddedVehicle.data) {
+      toast.error(successAddedVehicle.data)
     }
   }, [successAddedVehicle]);
 

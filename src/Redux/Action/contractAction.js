@@ -37,10 +37,12 @@ export const getAllContractsResponse = (allZoneTypes) => {
 export const AddContract = (data) => (dispatch) =>
   axios
     .post("/contract/addContract/", data)
-    .then((response) => dispatch(getContractAddedResponse(response)));
+    .then((response) => dispatch(getContractAddedResponse(response)))
+    .catch((error) => dispatch(getContractAddedResponse(error.response)))
 
 export const getContractAddedResponse = (ContractAddedResponse) => {
-  return { type: GET_SUCCESS_ADD_CONTRACT, payload: { status: ContractAddedResponse.status, data: ContractAddedResponse.data } };
+  return { type: GET_SUCCESS_ADD_CONTRACT, payload: ContractAddedResponse };
+  // return { type: GET_SUCCESS_ADD_CONTRACT, payload: { status: ContractAddedResponse.status, data: ContractAddedResponse.data } };
 };
 
 // Get single contract
@@ -67,10 +69,12 @@ export const getServiceLeveResponse = (ContractAddedResponse) => {
 export const UpdateContract = (id, data) => (dispatch) =>
   axios
     .put(`/contract/accessSingleContract/${id}`, data)
-    .then((response) => dispatch(getUpdateContractResponse(response)));
+    .then((response) => dispatch(getUpdateContractResponse(response)))
+    .catch((error) => dispatch(getUpdateContractResponse(error.response)))
 
 export const getUpdateContractResponse = (ContractUpdatedResponse) => {
-  return { type: GET_SUCCESS_UPDATE_CONTRACT, payload: ContractUpdatedResponse.status };
+  // return { type: GET_SUCCESS_UPDATE_CONTRACT, payload: ContractUpdatedResponse.status };
+  return { type: GET_SUCCESS_UPDATE_CONTRACT, payload: ContractUpdatedResponse };
 };
 
 // Get contract

@@ -153,11 +153,13 @@ function Cities(props) {
   };
 
   useEffect(() => {
-    if (successAddedCities === 201) {
+    if (successAddedCities.status === 201) {
       toast.success("City created successfully");
       dispatch(getAllCities());
       dispatch(setInitialVal());
       addCityHandleClose();
+    } else if (successAddedCities?.data?.detail){
+      toast.error(successAddedCities?.data?.detail)
     }
   }, [successAddedCities]);
 
