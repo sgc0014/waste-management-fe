@@ -482,6 +482,7 @@ p.form-sub-text {
     border-bottom: 1px solid #EFF2F5;
 }
 
+
 @media (max-width: 1366px) {
 
     .search-box input {
@@ -495,3 +496,19 @@ p.form-sub-text {
     }
 
 }
+@media (max-width: 1199px) {}
+@media (max-width: 991px) {
+    .contract-data ul li.nav-item button{
+        padding: 10px 0 18px 0;
+    }
+    .contract-data ul{
+        width: calc(100% - 55px);
+        gap: 0 15px;
+        justify-content: flex-start;
+    }
+}
+@media (max-width: 767px) {
+ 
+}
+@media (max-width: 575px) {}
+@media (max-width: 479px) {}
