@@ -106,6 +106,7 @@ function Contracts(props) {
   const [CitiesAutocompleteList, setCitiesAutocompleteList] = useState([]);
   const [selectedOption, setselectedOption] = useState({});
   const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
+  const [SeviceLevelChecked, setSeviceLevelChecked] = useState(false);
 
   useEffect(() => {
     setPath(location?.pathname);
@@ -612,7 +613,7 @@ function Contracts(props) {
         pdf.save("download.pdf");
       });
   }
-  
+
   const [showCancelContract, setShow] = useState(false);
   const handleCloseCancelContract = () => setShow(false);
   const handleShowCancelContract = () => setShow(true);
@@ -855,14 +856,14 @@ function Contracts(props) {
                                                 <p>Use images to enhance your post flow</p>
                                               </div>
                                             </div>
-                                            <div className="services-agreement-box-right single">
+                                            <div className="services-agreement-box-right single single-selection-radio">
                                               <Form.Check
                                                 name="group1"
-                                                type="radio"
+                                                type="checkbox"
                                                 id="service"
                                                 value={data.id}
-                                                onChange={(e) => setServiceLever(e.target.value)}
-                                                checked={ServiceLever === data.id}
+                                                onChange={(e) => { console.log("check selected or not ==> ", ServiceLever == data.id, SeviceLevelChecked); setServiceLever(e.target.value); setSeviceLevelChecked(e.target.checked); }}
+                                                checked={ServiceLever === data.id && SeviceLevelChecked}
                                               />
                                             </div>
                                           </div>))}
