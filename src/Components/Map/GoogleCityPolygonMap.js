@@ -32,31 +32,31 @@ const GoogleCityPolygonMap = (props) => {
     renderToMaps(props.option);
   }, [props.option]);
 
-  useEffect(() => {
-    setData({
-      id: 1,
-      name: address,
-      latitude: coords?.lat ? coords?.lat : -34,
-      longitude: coords?.lng ? coords?.lng : 151,
-      circle: {
-        radius: geofenceRadius,
-        options: {
-          strokeColor: "#ff0000",
-        },
-      },
-    });
-  }, [props]);
+  // useEffect(() => {
+  //   setData({
+  //     id: 1,
+  //     name: address,
+  //     latitude: coords?.lat ? coords?.lat : -34,
+  //     longitude: coords?.lng ? coords?.lng : 151,
+  //     circle: {
+  //       radius: geofenceRadius,
+  //       options: {
+  //         strokeColor: "#ff0000",
+  //       },
+  //     },
+  //   });
+  // }, [props]);
 
   const initMap = () => {
     // var point = new window.google.maps.LatLng(
-		// 	parseFloat(lat),
-		// 	parseFloat(lon)
-		//     );
+    // 	parseFloat(lat),
+    // 	parseFloat(lon)
+    //     );
     map = new window.google.maps.Map(
       document.getElementById("cityPolygonmap"),
       {
         // name: address,
-        center: { lat: (coords?.lat ? coords?.lat : -6.226996), lng: (coords?.lng ? coords?.lng : 106.819894) },
+        center: { lat: -6.226996, lng: 106.819894 },
         zoom: 10,
         zoomControl: true,
         zoomControlOptions: {
@@ -75,25 +75,24 @@ const GoogleCityPolygonMap = (props) => {
       }
     );
 
-    const marker = new window.google.maps.Marker({
-      position: { lat: (coords?.lat ? coords?.lat : -6.226996), lng: (coords?.lng ? coords?.lng : 106.819894) },
-      map: map,
-    });
+    // const marker = new window.google.maps.Marker({
+    //   position: { lat: (coords?.lat ? coords?.lat : -6.226996), lng: (coords?.lng ? coords?.lng : 106.819894) },
+    //   map: map,
+    // });
   };
 
   const renderCoordinate = (paths) => {
     coordinates = [];
     let position = 0;
-    paths.map((location) => {
+    paths?.map((location) => {
       console.log("check location value ==> ", location);
-      if(location.length > 0)
-      {
+      if (location?.length > 0) {
         if (position % 10 === 0) {
           coordinates.push({ lat: location[1], lng: location[0] });
           bounds.extend({ lat: location[1], lng: location[0] });
         }
         position++;
-      }  
+      }
       return true;
     });
   };
@@ -127,7 +126,7 @@ const GoogleCityPolygonMap = (props) => {
         //   position: point,
         //   map: ItemMap.map
         //     });
-            
+
         //     var circle = new window.google.maps.Circle({
         //   radius: 70*1000, 
         //   center: point,
