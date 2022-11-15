@@ -379,7 +379,7 @@ function ZoneGroup(props) {
   };
 
   useEffect(() => {
-    if (SuccessAddZoneGroup === 201) {
+    if (SuccessAddZoneGroup?.status === 201) {
       dispatch(getZoneGroupList());
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -394,6 +394,8 @@ function ZoneGroup(props) {
         setLocationTypeGroupLocation([]);
         addZoneHandleClose();
       }
+    } else if (SuccessAddZoneGroup?.data?.detail) {
+      toast.error(SuccessAddZoneGroup?.data?.detail)
     }
   }, [SuccessAddZoneGroup]);
 

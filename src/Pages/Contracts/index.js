@@ -205,7 +205,7 @@ function Contracts(props) {
   }
 
   const handleSaveContract = (type) => {
-    setcontractTab(type);
+    // setcontractTab(type);
     if (type === 'accountInfo') {
       let requiredCheck = false;
       if (ContractName === "") {
@@ -307,7 +307,7 @@ function Contracts(props) {
         "end_date": ContractEndDate,
         "number_of_zones": NumberOfZones,
         "number_of_cities": NumberOfCities,
-        "vehicles": NumberOfVehicles,
+        "vehicles": Number(NumberOfVehicles),
         "service_level_agreement": ServiceLever,
         "services": Services
       };
@@ -368,6 +368,11 @@ function Contracts(props) {
       printDocument();
       dispatch(getAllContracts());
       dispatch(AddNewContract(false));
+    } else if (successAddedContract?.status === 400) {
+      if (successAddedContract?.data?.detail) {
+        toast.error(successAddedContract?.data?.detail)
+        return
+      }
     }
   }, [successAddedContract]);
 
@@ -413,6 +418,11 @@ function Contracts(props) {
       toast.success("Contract updated successfully");
       dispatch(getAllContracts());
       dispatch(AddNewContract(false));
+    } else if (successUpdateContract?.status === 400) {
+      if (successUpdateContract?.data?.detail) {
+        toast.error(successUpdateContract?.data?.detail)
+        return
+      }
     }
   }, [successUpdateContract]);
 
@@ -446,7 +456,7 @@ function Contracts(props) {
   //     setContactMembers([...newVal]);
   //   }
   // }, [successInvitedContract]);
-
+// console.log("contract_type", currentlySelectedContract.contract_type)
   useEffect(() => {
     if (currentlySelectedContract && contractActionType === 'edit') {
       let { id, contract_name,
@@ -459,7 +469,7 @@ function Contracts(props) {
         service_level_agreement,
         services, customer } = currentlySelectedContract || {}
       setContractName(contract_name)
-      setContractType(contract_type === "Customer" ? "customer" : "service_provider")
+      setContractType(contract_type.toLowerCase() === "customer" ? "customer" : "service_provider")
       setContractStartDate(start_date)
       setContractEndDate(end_date)
       setNumberOfZones(number_of_zones)
@@ -612,7 +622,7 @@ function Contracts(props) {
         pdf.save("download.pdf");
       });
   }
-  
+
   const [showCancelContract, setShow] = useState(false);
   const handleCloseCancelContract = () => setShow(false);
   const handleShowCancelContract = () => setShow(true);
@@ -837,7 +847,7 @@ function Contracts(props) {
                                     <Col lg={8}>
                                       <Form.Group className="mb-3" controlId="">
                                         <Form.Label>Number of Vehicles<span className="require-star">*</span></Form.Label>
-                                        <Form.Control className="custom-input vehicles-number" type="text" placeholder="" value={NumberOfVehicles} onChange={(e) => setNumberOfVehicles(e.target.value)} />
+                                        <Form.Control className="custom-input vehicles-number" type="number" placeholder="" value={NumberOfVehicles} onChange={(e) => setNumberOfVehicles(e.target.value)} />
                                       </Form.Group>
                                       <p className="form-sub-text">Set the accurate number of vehicles</p>
                                     </Col>
