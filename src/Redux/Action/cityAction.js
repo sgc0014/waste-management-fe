@@ -61,7 +61,8 @@ export const getAllCitiesResponse = (allCities) => {
 export const addCity = (data) => (dispatch) =>
   axios
     .post("/city/addCity/", data)
-    .then((response) => dispatch(getAddedCitiesResponse(response.status)));
+    .then((response) => dispatch(getAddedCitiesResponse(response)))
+    .catch((error) => dispatch(getAddedCitiesResponse(error.response)))
 
 export const getAddedCitiesResponse = (addedCities) => {
   return { type: GET_ADDED_CITIES_RESPONSE, payload: addedCities };

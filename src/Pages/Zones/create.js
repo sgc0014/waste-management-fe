@@ -367,12 +367,16 @@ const AddZone = (props) => {
   };
 
   useEffect(() => {
-    if (SuccessAddZone === 201) {
+    if (SuccessAddZone.status === 201) {
       toast.success("Zone created sucessfully.");
       handleClose();
       dispatch(getZoneList());
       dispatch(setInitialVal());
-    }  // eslint-disable-next-line react-hooks/exhaustive-deps
+    } else if (SuccessAddZone?.data?.detail){
+      toast.error(SuccessAddZone?.data?.detail)
+    }  
+    
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessAddZone]);
 
   //const handleCoordinates = (val) => {

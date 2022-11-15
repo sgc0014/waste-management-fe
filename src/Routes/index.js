@@ -24,6 +24,7 @@ import GeneralSettings from "../Pages/Users/generalSettings";
 import Profile from "../Pages/Users/profile";
 import Setup from "../Pages/AdminDashboard/setup";
 import General from "../Pages/AdminDashboard/general";
+import SLA from "../Pages/AdminDashboard/sla";
 import Dashboard from "../Pages/Dashboard";
 import { Routes } from "react-router-dom";
 import LayoutContainer from "../Containers/LayoutContainer";
@@ -60,6 +61,7 @@ export default function RoutesWrapper() {
             <Route path="/generalSettings" element={<GeneralSettings />} />
             <Route path="/admin/setup" element={<Setup />} />
             <Route path="/admin/general" element={<General />} />
+            <Route path="/admin/sla" element={<SLA />} />
           </Route>
         </Route>
         <Route element={<PublicRoute />}>
