@@ -43,13 +43,13 @@
 
 .contract-detail {
   min-width: 130px;
-  width: 100%;
+  width: 70%;
 }
 
 .contract-check-box {
   margin-right: 16px;
 }
- 
+
 
 .contract-detail p {
   font-size: 13px !important;
@@ -62,7 +62,8 @@
   width: 40px;
   height: 40px;
 }
-.contract-main{
+
+.contract-main {
   position: relative;
 }
 
@@ -150,13 +151,15 @@
   padding: 4px 5px;
 }
 
-.user-image-detail{
+.user-image-detail {
   height: 40px;
   width: 40px;
 }
-.user-detail>div{
+
+.user-detail>div {
   gap: 10px;
 }
+
 .user-image-detail img {
   object-fit: cover;
   margin-right: 16px;
@@ -216,35 +219,54 @@
   opacity: 0;
   display: none;
 }
-.contract-detail-mouse-icon button{
+
+.contract-detail-mouse-icon button {
   border: none;
   background-color: transparent;
   padding: 0;
 }
-.contract-detail-mouse-icon button:first-child img{
+
+.contract-detail-mouse-icon button:first-child img {
   margin-right: 20px;
 }
-.contract-main:hover .contract-sidebar-icon img{  
+
+.contract-main:hover .contract-sidebar-icon img,
+.contract-main.active .contract-sidebar-icon img {
   filter: inherit;
   opacity: 1;
 }
-.contract-main:hover .contract-detail h5{
+
+.contract-main:hover .contract-detail h5,
+.contract-main.active .contract-detail h5 {
   color: #7239EA;
 }
-.contract-main:hover .contract-detail p{
+
+.contract-main:hover .contract-detail p,
+.contract-main.active .contract-detail p {
   color: #AD8BF5;
 }
-.contract-main:hover .contract-detail-mouse-icon{
+
+.contract-main:hover .contract-detail-mouse-icon {
   opacity: 1;
   display: block;
 }
 
-.contract-main:hover .contract-detail-mouse-icon button img{
+.contract-main .contract-detail-mouse-icon.active {
+  opacity: 1;
+  display: block;
+}
+
+.contract-main:hover .contract-detail-mouse-icon button img {
   filter: invert(80%) sepia(9%) saturate(279%) hue-rotate(201deg) brightness(89%) contrast(92%);
 }
-.contract-detail-mouse-icon button:focus:not(:focus-visible) img{
+
+.contract-main:hover .contract-detail-mouse-icon button img:hover {
   filter: inherit;
 }
+
+/* .contract-detail-mouse-icon button:focus:not(:focus-visible) img{
+  filter: inherit;
+} */
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
