@@ -251,9 +251,21 @@
   display: block;
 }
 
-.contract-main .contract-detail-mouse-icon.active {
-  opacity: 1;
+/* .contract-main .contract-detail-mouse-icon.active {
+  opacity: 0.5;
   display: block;
+} */
+.active.contract-main .contract-detail-mouse-icon {
+  opacity: 0.5;
+  display: block;
+}
+
+.active.contract-main .contract-detail-mouse-icon.active {
+  opacity: 1;
+}
+
+.active.contract-main .contract-detail-mouse-icon.active button:focus:not(:focus-visible) img {
+  filter: inherit !important;
 }
 
 .contract-main:hover .contract-detail-mouse-icon button img {
