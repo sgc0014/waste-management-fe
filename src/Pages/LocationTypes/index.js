@@ -42,9 +42,9 @@ function LocationTypes(props) {
   } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
   let SERVER_URL = "http://132.145.149.69:8000";
-  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
-  const baseLocationTypeurl = "https://api.genio.co.il/api/" + `location/addLocationType/`;
-  const allLocationTypesUrl = "https://api.genio.co.il/api/" + `location/allLocationTypes/`;
+  const baseURL = process.env.REACT_APP_BASE_API_URL + `user/login/`;
+  const baseLocationTypeurl = process.env.REACT_APP_BASE_API_URL + `location/addLocationType/`;
+  const allLocationTypesUrl = process.env.REACT_APP_BASE_API_URL + `location/allLocationTypes/`;
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
     useState(false);
   const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
@@ -215,7 +215,7 @@ function LocationTypes(props) {
     setLocationTypeEditId(editId);
     axios
       .get(
-        "https://api.genio.co.il/api/" + `location/accessSingleLocationType/${editId}/`,
+        process.env.REACT_APP_BASE_API_URL + `location/accessSingleLocationType/${editId}/`,
         {
           headers: {
             Accept: "application/json",
@@ -273,7 +273,7 @@ function LocationTypes(props) {
 
     axios
       .put(
-        "https://api.genio.co.il/api/" + `location/accessSingleLocationType/${locationTypeEditId}/`,
+        process.env.REACT_APP_BASE_API_URL + `location/accessSingleLocationType/${locationTypeEditId}/`,
         {
           name: nameLocationTypeEdit,
           description: descriptionLocationTypeEdit,
