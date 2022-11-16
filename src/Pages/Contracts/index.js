@@ -13,6 +13,7 @@ import {
 } from "react-bootstrap";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
+import moment from "moment";
 import { useLocation, useNavigate } from "react-router-dom";
 import addIcon from "../../../src/assets/images/add.svg";
 import Tab from "react-bootstrap/Tab";
@@ -107,6 +108,7 @@ function Contracts(props) {
   const [selectedOption, setselectedOption] = useState({});
   const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
   const [SeviceLevelChecked, setSeviceLevelChecked] = useState(false);
+  const [ContractCreatedAt, setContractCreatedAt] = useState("");
 
   let ContractReadOnly = contractActionType === "view"
 
@@ -251,7 +253,7 @@ function Contracts(props) {
     else if (type === "contractMembers") {
       let requiredCheck = false;
       var invitedMembers = ContactMembers[0]?.invited;
-      if (!invitedMembers) {
+      if (!invitedMembers && contractActionType === 'add') {
         toast.error("Please invite atleast one contract member");
         requiredCheck = true;
       }
@@ -315,6 +317,7 @@ function Contracts(props) {
         "services": Services
       };
       if (contractActionType === 'edit') {
+        console.log("edit method ==> ");
         dispatch(UpdateContract(ContractId, contractData));
       }
       else {
@@ -472,8 +475,9 @@ function Contracts(props) {
         number_of_cities,
         vehicles,
         service_level_agreement,
-        services, customer } = currentlySelectedContract || {}
+        services, customer, createdAt } = currentlySelectedContract || {}
       setContractName(contract_name)
+      setContractCreatedAt(createdAt);
       setContractType(contract_type.toLowerCase() === "customer" ? "customer" : "service_provider")
       setContractStartDate(start_date)
       setContractEndDate(end_date)
@@ -1415,14 +1419,9 @@ function Contracts(props) {
                               <Col lg={10}>
                                 <div className="account-info d-flex flex-wrap align-items-baseline justify-content-between">
                                   <h3>Contract Details</h3>
-                                  <p className="date-add">Date : { }</p>
+                                  <p className="date-add">Date : {contractActionType === 'edit' || contractActionType === 'view' ? moment(ContractCreatedAt).format("DD/MM/YYYY") : moment().format("DD/MM/YYYY")}</p>
                                 </div>
                               </Col>
-                              {/* <Col lg={4}>
-                                <div className="add-contact" style={{ float: "right" }}>
-                                  <p className="date-add">Date : 23/11/2022</p>
-                                </div>
-                              </Col> */}
                               <Col lg={10}>
                                 <Form>
                                   <Row>
@@ -1440,9 +1439,6 @@ function Contracts(props) {
                                           value={ContractName}
                                           disabled
                                         />
-                                        {/* <span className="error-msg">
-                                      This field is require
-                                    </span> */}
                                       </Form.Group>
                                     </Col>
                                     <Col lg={12}>
@@ -1554,9 +1550,9 @@ function Contracts(props) {
                                                   <p>Use images to enhance your post flow</p>
                                                 </div>
                                               </div>
-                                              <div className="services-agreement-box-right single-selection-radio">
+                                              <div className="services-agreement-box-right single single-selection-radio">
                                                 <Form.Check
-                                                  name="group3"
+                                                  name="group1"
                                                   type="checkbox"
                                                   id="service"
                                                   checked={Services.indexOf(data.id) !== -1}
@@ -1838,10 +1834,10 @@ function Contracts(props) {
                                         <Button className="btn-null btn " variant="" onClick={() => setcontractTab("contractMapCoverage")}>
                                           Back
                                         </Button>
-                                        <Button className="btn-null btn pdf-btn mx-3" variant="" style={{ color: "white" }} onClick={() => printDocument()}>
+                                        <Button className="btn-null btn pdf-btn mx-3" variant="" style={{ color: "white" }} onClick={() => printDocument()} disabled={contractActionType === 'view'}>
                                           Download as PDF
                                         </Button>
-                                        <Button className="btn-fill btn save-btn" variant="" onClick={() => handleSaveContract('save')}>
+                                        <Button className="btn-fill btn save-btn" variant="" onClick={() => handleSaveContract('save')} disabled={contractActionType === 'view'} >
                                           Save {">"}
                                         </Button>
                                       </div>
