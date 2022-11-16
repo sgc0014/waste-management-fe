@@ -81,8 +81,6 @@ function Login() {
     setIPinfo(res.data)
   }
 
-  console.log("get base url of react ==> ", process.env.REACT_APP_SERVER_URL);
-
   useEffect(() => {
     getIPData()
     // eslint-disable-next-line react-hooks/exhaustive-deps

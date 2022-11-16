@@ -25,7 +25,7 @@ import { getLocationTypesList, getLocationDetail, getLocationGroupsList, saveLoc
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
-const locationUrl = "https://api.genio.co.il/api/" + `location/addLocation/`;
+const locationUrl = process.env.REACT_APP_BASE_API_URL + `location/addLocation/`;
 let id = 10;
 
 let PageSize = 10;
@@ -168,7 +168,7 @@ function Location(props) {
 
   var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-  const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
+  const baseURL = process.env.REACT_APP_BASE_API_URL + `user/login/`;
 
   let config = {
     headers: {
@@ -178,7 +178,7 @@ function Location(props) {
   };
 
   // ======================Start Add Location Type Handle==================================
-  const baseLocationTypeurl = "https://api.genio.co.il/api/" + `location/addLocationType/`;
+  const baseLocationTypeurl = process.env.REACT_APP_BASE_API_URL + `location/addLocationType/`;
 
   const locationtypeData = {
     name: nameLocationType,
@@ -190,14 +190,14 @@ function Location(props) {
 
   // ===========================Start Location Type Group====================================
   let tempLocation = [];
-  const locationTypeGroupUrl = "https://api.genio.co.il/api/" + `location/addLocationGroup/`;
+  const locationTypeGroupUrl = process.env.REACT_APP_BASE_API_URL + `location/addLocationGroup/`;
 
   // ===========================End Location Type Group====================================
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
     dispatch(getLocationDetail());
     getLocation();
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -333,7 +333,7 @@ function Location(props) {
     setEditId(id);
     setshowEditModal(true);
     axios
-      .get("https://api.genio.co.il/api/" + `location/accessSingleLocation/${id}/`, {
+      .get(process.env.REACT_APP_BASE_API_URL + `location/accessSingleLocation/${id}/`, {
         headers: {
           Accept: "application/json",
           Authorization: `Bearer ${getAccessToken}`,
@@ -410,7 +410,7 @@ function Location(props) {
       EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
     axios
       .put(
-        "https://api.genio.co.il/api/" + `location/accessSingleLocation/${editId}/`,
+        process.env.REACT_APP_BASE_API_URL + `location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -537,7 +537,7 @@ function Location(props) {
     dispatch(getLocationGroupsList());
     dispatch(getLocationTypesList());
     dispatch(getAllCustomers())
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

@@ -55,8 +55,8 @@ const AddZone = (props) => {
   const { allVehicle, allVehicleGroup } = useSelector((state) => state.fleetReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
-  // const baseURL = "https://api.genio.co.il/api/" + `user/login/`;
-  const allZoneTypesUrl = "https://api.genio.co.il/api/zone/allZones/";
+  // const baseURL = process.env.REACT_APP_BASE_API_URL + `user/login/`;
+  const allZoneTypesUrl = process.env.REACT_APP_BASE_API_URL + "zone/allZones/";
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
   // const [coordinates, setCoordinates] = useState([]);
   const [allZoneTypes, setallZoneTypes] = useState([]);
@@ -138,7 +138,7 @@ const AddZone = (props) => {
       "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
     setMapBoxToken(accessToken);
     config.accessToken = accessToken;
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // const handleRetrieve = useCallback(
   //   (res) => {
@@ -230,7 +230,7 @@ const AddZone = (props) => {
         setallZoneTypes([...response.data.results]);
       });
     // getLocation();
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zone]);
 
   useEffect(() => {
@@ -265,7 +265,7 @@ const AddZone = (props) => {
     dispatch(getAllCustomers());
     dispatch(getAllVehicles());
     dispatch(getAllVehicleGroups());
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
   const handledeleteZone = (deleteId) => {
@@ -291,7 +291,7 @@ const AddZone = (props) => {
   };
 
   // ===============================Start Zone Add================================
-  // const baseZoneTypesurl = "https://api.genio.co.il/api/" + `zone/addZone/`;
+  // const baseZoneTypesurl = process.env.REACT_APP_BASE_API_URL + `zone/addZone/`;
 
   let config = {
     headers: {
@@ -372,16 +372,16 @@ const AddZone = (props) => {
       handleClose();
       dispatch(getZoneList());
       dispatch(setInitialVal());
-    } else if (SuccessAddZone?.data?.detail){
+    } else if (SuccessAddZone?.data?.detail) {
       toast.error(SuccessAddZone?.data?.detail)
-    }  
-    
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessAddZone]);
 
   //const handleCoordinates = (val) => {
-    //setCoordinates(val);
-    // setPolygonFeature(val);
+  //setCoordinates(val);
+  // setPolygonFeature(val);
   //};
 
   const handleEditZone = (id) => {
@@ -501,7 +501,7 @@ const AddZone = (props) => {
     const firstPageIndex = (CurrentPageZone - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
     return allZone?.results?.slice(firstPageIndex, lastPageIndex);
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [CurrentPageZone, allZone?.results]);
 
   useEffect(() => {
@@ -510,7 +510,7 @@ const AddZone = (props) => {
       temp.push({ id: data.id, name: data.vehicle_name });
     });
     setMultipleVehicle(temp);
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicle]);
 
   useEffect(() => {
@@ -519,7 +519,7 @@ const AddZone = (props) => {
       temp.push({ id: data.id, name: data.vehicle_group_name });
     });
     setVehicleGroupOptions(temp);
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicleGroup]);
 
   // ===============================End Zone Add================================
