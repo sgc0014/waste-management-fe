@@ -44,15 +44,15 @@ function Login() {
     e.preventDefault();
     if (handleValidation()) {
       const loginData = {
-        email: email, 
+        email: email,
         password: password,
-        browser_name:  browserName,
+        browser_name: browserName,
         browser_version: browserVersion,
         country_name: IPinfo?.country_name,
         device_type: deviceType,
         IP: IPinfo?.IPv4,
         os_name: osName,
-        os_version:osVersion,
+        os_version: osVersion,
       };
       dispatch(login(loginData));
     }
@@ -80,10 +80,12 @@ function Login() {
     const res = await axios.get('https://geolocation-db.com/json/')
     setIPinfo(res.data)
   }
-  
+
+  console.log("get base url of react ==> ", process.env.REACT_APP_SERVER_URL);
+
   useEffect(() => {
     getIPData()
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
