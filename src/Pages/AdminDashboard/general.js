@@ -13,7 +13,10 @@ import ContractRates from "../../assets/images/Contract-Rates.png";
 import Contracts from "../../assets/images/Contracts.png";
 import CustomFields from "../../assets/images/Custom-Fields.png";
 import Header from "../../Components/Header";
+import Roles from "../../assets/images/Roles.png";
 import "../../Css/AdminDashboard.css";
+import WhiteLabel from "../../assets/images/White-Label.png";
+import subscription from "../../assets/images/subscription.svg";
 
 import { ToastContainer, toast } from "react-toastify";
 
@@ -38,7 +41,7 @@ const Setup = (props) => {
                                 label={
                                     <div className="setup-box">
                                         <div className="setup-icon">
-                                            <img src={Agreements} alt="" />
+                                            <img src={WhiteLabel} alt="" />
                                         </div>
                                         <h3>Service Lever Agreements (SLAs)</h3>
                                     </div>
@@ -54,7 +57,7 @@ const Setup = (props) => {
                                 label={
                                     <div className="setup-box">
                                         <div className="setup-icon">
-                                            <img src={Contracts} alt="" />
+                                            <img src={Roles} alt="" />
                                         </div>
                                         <h3>Contracts</h3>
                                     </div>
@@ -63,25 +66,13 @@ const Setup = (props) => {
                         <Col lg={3}>
                             <Form.Check
                                 type="checkbox"
-                                id="CustomFields"
+                                id="Subscription"
                                 label={
                                     <div className="setup-box">
                                         <div className="setup-icon">
-                                            <img src={CustomFields} alt="" />
+                                            <img src={subscription} alt="" />
                                         </div>
-                                        <h3>Custom Fields</h3>
-                                    </div>} />
-                        </Col>
-                        <Col lg={3}>
-                            <Form.Check
-                                type="checkbox"
-                                id="ContractRates"
-                                label={
-                                    <div className="setup-box">
-                                        <div className="setup-icon">
-                                            <img src={ContractRates} alt="" />
-                                        </div>
-                                        <h3>Contract Rates</h3>
+                                        <h3>Subscription</h3>
                                     </div>
                                 } />
                         </Col>

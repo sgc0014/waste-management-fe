@@ -18,6 +18,8 @@ import LocationTypeGroup from "../Pages/LocationTypeGroup";
 import ZoneTypes from "../Pages/ZoneTypes";
 import ZoneGroups from "../Pages/ZoneGroups";
 import Objects from "../Pages/Objects";
+import ObjectsProperties from "../Pages/Objects/ObjectsProperties";
+import ObjectsTypes from "../Pages/Objects/ObjectsTypes";
 import Roles from "../Pages/Roles";
 import UserDetails from "../Pages/Users/userdetails";
 import GeneralSettings from "../Pages/Users/generalSettings";
@@ -25,6 +27,7 @@ import Profile from "../Pages/Users/profile";
 import Setup from "../Pages/AdminDashboard/setup";
 import General from "../Pages/AdminDashboard/general";
 import SLA from "../Pages/AdminDashboard/sla";
+import AdminContract from "../Pages/AdminDashboard/contract";
 import Dashboard from "../Pages/Dashboard";
 import { Routes } from "react-router-dom";
 import LayoutContainer from "../Containers/LayoutContainer";
@@ -54,6 +57,8 @@ export default function RoutesWrapper() {
             <Route path="/bins" element={<Bins />} />
             <Route path="/cities" element={<Cities />} />
             <Route path="/objects" element={<Objects />} />
+            <Route path="/object/properties" element={<ObjectsProperties />} />
+            <Route path="/object/types" element={<ObjectsTypes />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/drivers" element={<Drivers />} />
             <Route path="/userdetails/:id" element={<UserDetails />} />
@@ -61,7 +66,9 @@ export default function RoutesWrapper() {
             <Route path="/generalSettings" element={<GeneralSettings />} />
             <Route path="/admin/setup" element={<Setup />} />
             <Route path="/admin/general" element={<General />} />
-            <Route path="/admin/sla" element={<SLA />} />
+            <Route path="/admin/sla" element={<SLA />} /> 
+            <Route path="/admin/contract" element={<AdminContract />} />
+            {/* <Route path="/admin/sla" element={<Contract/>} /> */}
           </Route>
         </Route>
         <Route element={<PublicRoute />}>
