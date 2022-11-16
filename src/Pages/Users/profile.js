@@ -94,7 +94,6 @@ const Profile = (props) => {
   }, []);
 
   useEffect(() => {
-    console.log("check details ==> ", MyContracts);
     if (MyContracts && MyContracts?.id) {
       setMyContractDetail({ ...MyContracts });
       dispatch(GetInvitedCustomerAdmin(MyContracts.id));
@@ -192,7 +191,7 @@ const Profile = (props) => {
       toast.error("Please Enter Current Password");
       return
     }
-    if (!complexPassRegex.test(newPassword)) {
+    if (!complexPassRegex.test(newPassword) && userProfile?.password_info?.password_complexity) {
       toast.error("Password must contain at least 8 characters, 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character");
       return
     }
@@ -206,6 +205,10 @@ const Profile = (props) => {
     }
     if (newPassword !== confPassowrd) {
       toast.error("Password and Confirm password did not match")
+      return
+    }
+    if (newPassword.trim().length < 6) {
+      toast.error("Password must contain at least 6 characters")
       return
     }
     let changePasswordPayload = {
@@ -333,9 +336,10 @@ const Profile = (props) => {
                           <Nav.Item>
                             <Nav.Link eventKey="overview">Details</Nav.Link>
                           </Nav.Item>
-                          <Nav.Item>
-                            <Nav.Link eventKey="security">Security</Nav.Link>
-                          </Nav.Item>
+                          {userProfile?.password_info?.change_password &&
+                            <Nav.Item>
+                              <Nav.Link eventKey="security">Security</Nav.Link>
+                            </Nav.Item>}
                           {(localStorage.getItem("role") === 'serviceProvider' || localStorage.getItem("role") === 'customerAdmin') &&
                             <Nav.Item>
                               <Nav.Link eventKey="MyContract">My Contract</Nav.Link>
@@ -436,7 +440,6 @@ const Profile = (props) => {
                                       </div >
                                     </Col >
                                     <Col lg={6}>
-
                                       {/* <div className="city-location-right text-right">
                                         {ActionType === 'view' && <a onClick={() => deleteModaSetShow(true)} style={{ cursor: "pointer" }}><img src={deleteicon} alt="" /></a>}
                                         <Button className="city-location-btn-delete ms-3" variant="" onClick={() => setActionType('edit')} disabled={ActionType === 'edit'} >Edit</Button>

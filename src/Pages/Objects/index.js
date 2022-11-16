@@ -76,7 +76,7 @@ function Objects(props) {
                   <Form>
                     <Row>
                       <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
+                        <Form.Group className="mb-4" controlId="">
                           <Form.Label>
                             Object Name<span className="require-star">*</span>{" "}
                           </Form.Label>
@@ -84,7 +84,7 @@ function Objects(props) {
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
+                        <Form.Group className="mb-4" controlId="">
                           <Form.Label>Object Type</Form.Label>
                           <Form.Select className="custom-select">
                             <option>Search Object Type</option>
@@ -232,7 +232,7 @@ function Objects(props) {
                         <th>Name</th>
                         <th>OBJECT TYPE</th>
                         <th>Serial Number</th>
-                        <th>Serial Number</th>
+                        <th>linked vehicle</th>
                         <th>status</th>
                         <th>CREATED BY</th>
                         <th>Action</th>
@@ -291,7 +291,7 @@ function Objects(props) {
                                           <Row>
                                             <Col lg={6}>
                                               <Form.Group
-                                                className="mb-3"
+                                                className="mb-4"
                                                 controlId=""
                                               >
                                                 <Form.Label>

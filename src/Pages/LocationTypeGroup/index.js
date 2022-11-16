@@ -835,7 +835,7 @@ function LocationTypeGroup(props) {
                   </div>
                 </div>
                 <div className="dashboard-table location-type">
-                  <Table responsive>
+                  <Table>
                     <thead>
                       <tr>
                         <th>

@@ -46,3 +46,47 @@
     cursor: pointer;
     margin-left: 5px;
 }
+
+/* Object Properties List */
+
+.dashboard-table.object-properties-table .table thead tr th:first-child {
+    width: 5%;
+}
+
+.dashboard-table.object-properties-table .table thead tr th:nth-child(2) {
+    width: 20%;
+}
+
+.dashboard-table.object-properties-table .table thead tr th:nth-child(3) {
+    width: 45%;
+}
+
+.dashboard-table.object-properties-table .table thead tr th:nth-child(4) {
+    width: 10%;
+}
+
+.dashboard-table.object-properties-table .table thead tr th:nth-child(5) {
+    width: 10%;
+}
+
+/* Object Properties List */
+
+.dashboard-table.object-type-table .table thead tr th:first-child {
+    width: 5%;
+}
+
+.dashboard-table.object-type-table .table thead tr th:nth-child(2) {
+    width: 20%;
+}
+
+.dashboard-table.object-type-table .table thead tr th:nth-child(3) {
+    width: 45%;
+}
+
+.dashboard-table.object-type-table .table thead tr th:nth-child(4) {
+    width: 10%;
+}
+
+.dashboard-table.object-type-table .table thead tr th:nth-child(5) {
+    width: 10%;
+}

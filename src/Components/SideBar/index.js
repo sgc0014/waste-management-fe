@@ -42,7 +42,6 @@ import contractsIcon from "../../assets/images/Contracts.svg";
 import tune from "../../assets/images/tune.png";
 import settings_sidebar from "../../assets/images/settings-sidebar.svg";
 import delete_sidebar from "../../assets/images/delete-sidebar.svg";
-
 import userImage from "../../../src/assets/images/user.png";
 import userIcon from "../../../src/assets/images/userIcon.svg";
 import chevronRight from "../../../src/assets/images/chevron_right.svg";
@@ -52,6 +51,9 @@ import { MdOutlineWork, MdDashboard } from "react-icons/md";
 import { RiBarChartLine } from "react-icons/ri";
 import { useNavigate, useLocation } from "react-router-dom";
 import GeneralSettings from "../../Pages/Users/generalSettings";
+import ObjectsProperties from "../../Pages/Objects/ObjectsProperties";
+import ObjectsTypes from "../../Pages/Objects/ObjectsTypes";
+import AdminContract from "../../Pages/AdminDashboard/contract";
 
 // sidebar-view
 import Accordion from "react-bootstrap/Accordion";
@@ -327,7 +329,7 @@ const SideBar = (props) => {
                                       <p>By {data?.created_by?.username}</p>
                                     </div>
                                   </div>
-                                  <div className={showAddNewContract && currentlySelectedContract?.id === data?.id ? "contract-detail-mouse-icon active" : "contract-detail-mouse-icon"}>
+                                  <div className={showAddNewContract && currentlySelectedContract?.id === data?.id && contractActionType === 'edit' ? "contract-detail-mouse-icon active" : "contract-detail-mouse-icon"}>
                                     <button onClick={() => { dispatch(setContractActionType('edit')); dispatch(GetContract(data.id)); dispatch(ShowCurrentContract(true)); }}>
                                       <img src={settings_sidebar} alt="settings_sidebar" />
                                     </button>
@@ -700,7 +702,7 @@ const SideBar = (props) => {
                                                 "menu",
                                                 "object_property"
                                               ) ? (
-                                                <Nav.Link>
+                                                <Nav.Link onClick={() => navigate("/object/properties")}>
                                                   Objects Properties
                                                 </Nav.Link>
                                               ) : (
@@ -710,7 +712,7 @@ const SideBar = (props) => {
                                                 "menu",
                                                 "object_type"
                                               ) ? (
-                                                <Nav.Link>Objects Types</Nav.Link>
+                                                <Nav.Link onClick={() => navigate("/object/types")}>Objects Types</Nav.Link>
                                               ) : (
                                                 ""
                                               )}
@@ -1025,6 +1027,30 @@ const SideBar = (props) => {
             }
 
             {
+              path === "/object/properties" && (
+                <div className="dashboard-details-wrp">
+                  <ObjectsProperties
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
+
+            {
+              path === "/object/types" && (
+                <div className="dashboard-details-wrp">
+                  <ObjectsTypes
+                    show={show}
+                    handleClose={handleClose}
+                    handleShow={handleShow}
+                  />
+                </div>
+              )
+            }
+
+            {
               path === "/customers" && (
                 <div className="dashboard-details-wrp">
                   <Customers
@@ -1206,7 +1232,16 @@ const SideBar = (props) => {
                   handleShow={handleShow}
                 />
               )
-            }
+            } 
+            {
+              path === "/admin/contract" && (
+                <AdminContract
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            } 
             {/* <Routes/> */}
           </div >
         </div >

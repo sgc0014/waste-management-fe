@@ -981,7 +981,7 @@ function Contracts(props) {
                                             />
                                           </Form.Group>
                                         </Col>
-                                        <Col lg={5}>
+                                        <Col lg={3}>
                                           <Form.Control disabled={ContractReadOnly}
                                             type="role"
                                             placeholder="role"
@@ -1003,7 +1003,7 @@ function Contracts(props) {
                                       <Row style={{ marginBottom: "8px" }}>
                                         <Col lg={5}>
                                           <Form.Group
-                                            className=" align-items-center"
+                                            className="align-items-center"
                                             controlId="">
                                             <Form.Control disabled={ContractReadOnly}
                                               type="email"
@@ -1016,7 +1016,7 @@ function Contracts(props) {
                                             </span> */}
                                           </Form.Group>
                                         </Col>
-                                        <Col lg={5}>
+                                        <Col lg={3}>
                                           {
                                             <Form.Select className="members-role-select" aria-label="Default select example" value={data.role.id} disabled >
                                               <option value="">Select Role</option>
@@ -1031,7 +1031,6 @@ function Contracts(props) {
                                             <Button className="btn" variant="" disabled>{'Invited'}</Button>
                                           </div>
                                         </Col>
-
                                       </Row>
                                     );
                                   })}

@@ -1307,7 +1307,7 @@ function Location(props) {
       {/* START DELETE MODAL */}
       <Modal className="delete-location" show={showDeleteModal} onHide={handleDeleteModalClose}        >
         <Modal.Header closeButton><Modal.Title>Delete Location</Modal.Title>  </Modal.Header>
-        <Modal.Body>Are you sure you want to delete this Location?  </Modal.Body>
+        <Modal.Body> <h6>Are you sure you want to delete this Location?</h6>  </Modal.Body>
         <Modal.Footer>
           <Button variant="" className="btn-null" onClick={handleDeleteModalClose} >   Cancel </Button>
           <Button variant="" className="delete" onClick={deleteLocation}>  Delete  </Button>
