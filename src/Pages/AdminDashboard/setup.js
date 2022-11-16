@@ -8,7 +8,7 @@ import {
 
 } from "react-bootstrap";
 
-
+import { useLocation, useNavigate } from "react-router-dom";
 import WhiteLabel from "../../assets/images/White-Label.png";
 import Roles from "../../assets/images/Roles.png";
 
@@ -23,7 +23,7 @@ import { ToastContainer, toast } from "react-toastify";
 
 
 const Setup = (props) => {
-
+    const navigate = useNavigate();
     return (
         <div className="dashboard-view">
             <Container fluid>
@@ -34,17 +34,17 @@ const Setup = (props) => {
                 </Row >
 
                 <div className="basic-setup-list">
-                    <Row> 
+                    <Row>
                         <Col lg={3}>
                             <Form.Check
                                 type="checkbox"
                                 id="ServiceLever"
                                 label={
-                                    <div className="setup-box">
+                                    <div className="setup-box" onClick={() => navigate("/admin/sla")}>
                                         <div className="setup-icon">
                                             <img src={Agreements} alt="" />
                                         </div>
-                                        <h3>Service Lever Agreements (SLAs)</h3>
+                                        <h3>Service Level Agreements (SLAs)</h3>
                                     </div>
 
                                 }

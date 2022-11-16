@@ -1031,7 +1031,6 @@ function Contracts(props) {
                                             <Button className="btn" variant="" disabled>{'Invited'}</Button>
                                           </div>
                                         </Col>
-
                                       </Row>
                                     );
                                   })}

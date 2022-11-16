@@ -66,7 +66,7 @@ export default function RoutesWrapper() {
             <Route path="/generalSettings" element={<GeneralSettings />} />
             <Route path="/admin/setup" element={<Setup />} />
             <Route path="/admin/general" element={<General />} />
-            <Route path="/admin/sla" element={<SLA />} /> 
+            <Route path="/admin/sla" element={<SLA />} />
             <Route path="/admin/contract" element={<AdminContract />} />
             {/* <Route path="/admin/sla" element={<Contract/>} /> */}
           </Route>
