@@ -30,20 +30,19 @@ const GoogleCityPolygonMap = (props) => {
   useEffect(() => {
     initMap();
     renderToMaps(props.option);
-  }, [props.option]);
+  }, [props.option, address]);
 
-  
+
   const initMap = () => {
     var divid = "cityPolygonmap";
-    if(props?.id)
-    {
+    if (props?.id) {
       divid += props.id;
     }
     map = new window.google.maps.Map(
       document.getElementById(divid),
       {
         // name: address,
-        center: { lat: -6.226996, lng: 106.819894 },
+        center: { lat: (coords?.lat ? coords?.lat : -6.226996), lng: (coords?.lng ? coords?.lng : 106.819894) },
         zoom: 10,
         zoomControl: true,
         zoomControlOptions: {
@@ -56,14 +55,13 @@ const GoogleCityPolygonMap = (props) => {
       }
     );
 
-    if(coords?.lat)
-    {
+    if (coords?.lat) {
+      var center = new window.google.maps.LatLng(coords?.lat ? coords?.lat : -6.226996, coords?.lng ? coords?.lng : 106.819894);
+
       const marker = new window.google.maps.Marker({
         position: { lat: (coords?.lat ? coords?.lat : -6.226996), lng: (coords?.lng ? coords?.lng : 106.819894) },
         map: map,
       });
-
-      var center = new window.google.maps.LatLng(coords?.lat ? coords?.lat : -6.226996, coords?.lng ? coords?.lng : 106.819894);  
 
       var circle = new window.google.maps.Circle({
         center: center,
@@ -73,7 +71,7 @@ const GoogleCityPolygonMap = (props) => {
         strokeColor: "#ff0000",
         // strokeWeight: 0         // DON'T SHOW CIRCLE BORDER.
       });
-    }  
+    }
   };
 
   const renderCoordinate = (paths) => {
@@ -134,7 +132,7 @@ const GoogleCityPolygonMap = (props) => {
     <>
       <div
         className="maps"
-        id={props?.id ? "cityPolygonmap"+props?.id : "cityPolygonmap"}
+        id={props?.id ? "cityPolygonmap" + props?.id : "cityPolygonmap"}
         style={{ height: "100%" }}
       ></div>
     </>
