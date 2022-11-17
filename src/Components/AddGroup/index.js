@@ -77,7 +77,7 @@ const AddGroup = (props) => {
   useEffect(() => {
     dispatch(getLocationDetail());
     dispatch(getAllCustomers());
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const createLocationTypeGroup = (e) => {
@@ -224,7 +224,9 @@ const AddGroup = (props) => {
                   />
                   <div className="position-relative">
                     <a href="#" className="add-location-icon">
-                      <img src={addLocation} className alt="" /> </a></div>
+                      <img src={addLocation} className alt="" />
+                    </a>
+                  </div>
                 </Col>
               )}
             </Row>

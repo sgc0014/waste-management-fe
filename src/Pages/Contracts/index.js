@@ -812,6 +812,31 @@ function Contracts(props) {
                                       </Form.Group>
                                     </Col>
                                     <Col lg={12}>
+                                      <Form.Group className="mb-3">
+                                        <Form.Label column sm="5" >
+                                          Subscription
+                                          <span className="require-star">*</span>
+                                        </Form.Label>
+                                        <Form.Select aria-label="Default select example" >
+                                          <option value="">Select Type</option>
+                                        </Form.Select>
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group className="mb-5">
+                                        <Form.Label column sm="5" >
+                                          Contract Rate
+                                          <span className="require-star">*</span>
+                                        </Form.Label>
+                                        <Form.Select aria-label="Default select example">
+                                          <option value="">Select Type</option>
+
+                                          <option value="service_provider">Service Provider</option>
+                                          <option value="customer">Customer</option>
+                                        </Form.Select>
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={12}>
                                       <Form.Group className="mb-3" controlId="">
                                         <Form.Label>Select Number of Zones<span className="require-star">*</span></Form.Label>
                                         <div className="select-zone-number">
@@ -1260,149 +1285,156 @@ function Contracts(props) {
                             <Row className="justify-content-center">
                               <Col lg={10}>
                                 <Form className="contract-map-coverage-form">
-                                  <Col lg={12}>
-                                    <Form.Group
-                                      className="mb-4 align-items-center"
-                                      controlId="">
-                                      <Form.Label column sm="4">
-                                        Enter Adress
-                                        <span className="require-star">*</span>
-                                      </Form.Label>
-                                      <Form.Control readOnly={ContractReadOnly}
-                                        type="name"
-                                        placeholder="Address 01, Area" value={Address} onChange={(e) => autosuggest(e.target.value)} />
-                                      {AutocompleteList.length > 0 ? (
-                                        <div class="dropdowndiv">
-                                          <ul className="dropdowndivul" style={{ width: "100%" }}>
-                                            {AutocompleteList?.map((todo) => {
-                                              return (<li onClick={() => addMarkerToMap(todo.lat, todo.lng, `${todo.title}`)}>{todo.title}</li>)
-                                            })}
-                                          </ul>
-                                        </div>
-                                      ) : (
-                                        ""
-                                      )}
-                                      {/* <span className="error-msg">
-                                    This field is require
-                                  </span> */}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>
-                                        Cities and zone coverage <span className="require-star">*</span>{" "}
-                                      </Form.Label>
-                                      <Form.Control readOnly={ContractReadOnly}
-                                        type="name"
-                                        placeholder="Seach city or region"
-                                        onChange={(e) => handleSearchCityRegion(e)}
-                                        value={CityRegion}
-                                      />
-                                      {CitiesAutocompleteList.length > 0 ? (
-                                        <div class="dropdowndiv">
-                                          <ul className="dropdowndivul" style={{ width: "100%" }}>
-                                            {CitiesAutocompleteList?.map((todo) => {
-                                              return (
-                                                <li onClick={() => addCitiesMarkerToMap(todo)}>
-                                                  {todo.display_name}
-                                                </li>
-                                              );
-                                            })}
-                                          </ul>
-                                        </div>
-                                      ) : (
-                                        ""
-                                      )}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group
-                                      className="align-items-center"
-                                      controlId="">
-                                      <Form.Label column sm="3">
-                                        Location on Map
-                                        <span className="require-star">*</span>
-                                      </Form.Label>
-                                    </Form.Group>
-                                  </Col>
-
-                                  <Form.Group
-                                    as={Row}
-                                    className="mb-2"
-                                    controlId=""
-                                  >
-                                    <Col sm="12">
-                                      <div className="map-box">
-                                        {/* Here  Map Component */}
-                                        <div className="map-view">
-                                          <div className="map-control" style={{ height: "350px" }}>
-                                            {/* <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} /> */}
-                                            <GoogleCityPolygonMap
-                                              option={selectedOption}
-                                              handleCordinateVal={handleCordinateVal}
-                                              coords={coords}
-                                              address={Address}
-                                              geofenceRadius={geofenceRadius}
-                                            />
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </Col>
-                                  </Form.Group>
                                   <Row>
-                                    <Col lg={4}>
+                                    <Col lg={8}>
                                       <Form.Group
                                         className="mb-4 align-items-center"
                                         controlId="">
-                                        <Form.Label column sm="4" className="w-100">
-                                          Geofence Radius
-                                          <span className="require-star">*</span>
+                                        <Form.Label column sm="4">
+                                          Address
                                         </Form.Label>
-                                        <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={geofenceRadius} onChange={(e) => setgeofenceRadius(parseInt(e.target.value))}>
-                                          <option value={500} selected>500 meters</option>
-                                          <option value={1000}>1000 meters</option>
-                                          <option value={1500}>1500 meters</option>
-                                        </Form.Select>
+                                        <Form.Control readOnly={ContractReadOnly}
+                                          type="name"
+                                          placeholder="Adress here" value={Address} onChange={(e) => autosuggest(e.target.value)} />
+                                        {AutocompleteList.length > 0 ? (
+                                          <div class="dropdowndiv">
+                                            <ul className="dropdowndivul" style={{ width: "100%" }}>
+                                              {AutocompleteList?.map((todo) => {
+                                                return (<li onClick={() => addMarkerToMap(todo.lat, todo.lng, `${todo.title}`)}>{todo.title}</li>)
+                                              })}
+                                            </ul>
+                                          </div>
+                                        ) : (
+                                          ""
+                                        )}
+                                        {/* <span className="error-msg">
+                                    This field is require
+                                  </span> */}
                                       </Form.Group>
                                     </Col>
-                                    <Col lg={5}>
-                                      <p className="form-sub-text">The geofence radius is used to determine the location entries that are associated to this place.</p>
+                                    <Col lg={4}>
+                                      <p class="form-sub-text">Please enter the point of interest</p>
+
+                                    </Col>
+                                    <Col lg={8}>
+                                      <Form.Group className="mb-3" controlId="">
+                                        <Form.Label>
+                                          Coverage
+                                        </Form.Label>
+                                        <Form.Control readOnly={ContractReadOnly}
+                                          type="name"
+                                          placeholder="enter coverage area"
+                                          onChange={(e) => handleSearchCityRegion(e)}
+                                          value={CityRegion}
+                                        />
+                                        {CitiesAutocompleteList.length > 0 ? (
+                                          <div class="dropdowndiv">
+                                            <ul className="dropdowndivul" style={{ width: "100%" }}>
+                                              {CitiesAutocompleteList?.map((todo) => {
+                                                return (
+                                                  <li onClick={() => addCitiesMarkerToMap(todo)}>
+                                                    {todo.display_name}
+                                                  </li>
+                                                );
+                                              })}
+                                            </ul>
+                                          </div>
+                                        ) : (
+                                          ""
+                                        )}
+                                      </Form.Group>
+                                    </Col>
+                                    <Col lg={4}>
+                                      <p class="form-sub-text">Olease enter the  area you would like to cover under this contract</p>
+                                    </Col>
+                                    <Col lg={12}>
+                                      <Form.Group
+                                        className="align-items-center"
+                                        controlId="">
+                                        <Form.Label column sm="3">
+                                          Location on Map
+                                          <span className="require-star">*</span>
+                                        </Form.Label>
+                                      </Form.Group>
+                                    </Col>
+                                    <Form.Group
+                                      as={Row}
+                                      className="mb-2"
+                                      controlId=""
+                                    >
+                                      <Col sm="12">
+                                        <div className="map-box">
+                                          {/* Here  Map Component */}
+                                          <div className="map-view">
+                                            <div className="map-control" style={{ height: "350px" }}>
+                                              {/* <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} /> */}
+                                              <GoogleCityPolygonMap
+                                                option={selectedOption}
+                                                handleCordinateVal={handleCordinateVal}
+                                                coords={coords}
+                                                address={Address}
+                                                geofenceRadius={geofenceRadius}
+                                              />
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </Col>
+                                    </Form.Group>
+                                    <Row>
+                                      <Col lg={4}>
+                                        <Form.Group
+                                          className="mb-4 align-items-center"
+                                          controlId="">
+                                          <Form.Label column sm="4" className="w-100">
+                                            Geofence Radius
+                                            <span className="require-star">*</span>
+                                          </Form.Label>
+                                          <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={geofenceRadius} onChange={(e) => setgeofenceRadius(parseInt(e.target.value))}>
+                                            <option value={500} selected>500 meters</option>
+                                            <option value={1000}>1000 meters</option>
+                                            <option value={1500}>1500 meters</option>
+                                          </Form.Select>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={5}>
+                                        <p className="form-sub-text">The geofence radius is used to determine the location entries that are associated to this place.</p>
+                                      </Col>
+                                    </Row>
+                                    <Col lg={12}>
+                                      <div className="tab-bottom-btn">
+
+                                        {/* <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}> */}
+                                        <Button className="btn-null btn" variant="" onClick={handleShowCancelContract}>
+                                          Cancel
+                                        </Button>
+                                        <Modal
+                                          className="delete-location"
+                                          show={showCancelContract}
+                                          onHide={handleCloseCancelContract}
+                                        >
+                                          <Modal.Header closeButton>
+                                            <Modal.Title>Cancel Customer Contract Creation</Modal.Title>
+                                          </Modal.Header>
+                                          <Modal.Body>Do you want to cancel Customer Contract Creation?</Modal.Body>
+                                          <Modal.Footer>
+                                            <Button
+                                              variant=""
+                                              className="btn-null"
+                                              onClick={handleCloseCancelContract}
+                                            >
+                                              No
+                                            </Button>
+                                            <Button variant="" className="btn-fill btn" onClick={handleCloseCancelContract}>
+                                              Yes
+                                            </Button>
+                                          </Modal.Footer>
+                                        </Modal>
+                                        <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMapCoverage")}>
+                                          Continue {">"}
+                                        </Button>
+                                      </div>
                                     </Col>
                                   </Row>
-                                  <Col lg={12}>
-                                    <div className="tab-bottom-btn">
-
-                                      {/* <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}> */}
-                                      <Button className="btn-null btn" variant="" onClick={handleShowCancelContract}>
-                                        Cancel
-                                      </Button>
-                                      <Modal
-                                        className="delete-location"
-                                        show={showCancelContract}
-                                        onHide={handleCloseCancelContract}
-                                      >
-                                        <Modal.Header closeButton>
-                                          <Modal.Title>Cancel Customer Contract Creation</Modal.Title>
-                                        </Modal.Header>
-                                        <Modal.Body>Do you want to cancel Customer Contract Creation?</Modal.Body>
-                                        <Modal.Footer>
-                                          <Button
-                                            variant=""
-                                            className="btn-null"
-                                            onClick={handleCloseCancelContract}
-                                          >
-                                            No
-                                          </Button>
-                                          <Button variant="" className="btn-fill btn" onClick={handleCloseCancelContract}>
-                                            Yes
-                                          </Button>
-                                        </Modal.Footer>
-                                      </Modal>
-                                      <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMapCoverage")}>
-                                        Continue {">"}
-                                      </Button>
-                                    </div>
-                                  </Col>
                                 </Form>
                               </Col>
 
@@ -1837,7 +1869,7 @@ function Contracts(props) {
                                           Download as PDF
                                         </Button>
                                         <Button className="btn-fill btn save-btn" variant="" onClick={() => handleSaveContract('save')} disabled={contractActionType === 'view'} >
-                                          Save {">"}
+                                          Save
                                         </Button>
                                       </div>
                                     </Col>

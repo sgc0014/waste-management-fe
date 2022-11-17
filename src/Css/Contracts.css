@@ -122,9 +122,6 @@ tr {
     color: #3F4254;
     font-weight: 500;
 }
-
-
-
 .contract-data ul li.nav-item .nav-link.active {
     border: none;
     color: #713ce6;
@@ -139,9 +136,12 @@ span.require-star {
 /* tab-1 */
 .tab-view input {
     background-color: #f1f8fb;
-    /* border: 1px solid #7239EA; */
+    border: none;
     padding: 11px;
     font-size: 14px;
+}
+.tab-view input:focus{
+    background-color: #f1f8fb;
 }
 
 .tab-view input:focus {
