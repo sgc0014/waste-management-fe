@@ -14,6 +14,7 @@ import {
 } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { useDispatch, useSelector } from "react-redux";
+import addLocation from "../../assets/images/add_location.svg";
 import {
   getAllRoles,
   getAllCustomers,
@@ -240,7 +241,7 @@ const Roles = (props) => {
         <Modal.Header closeButton>
           <Modal.Title>Update Role</Modal.Title>
         </Modal.Header>
-        <Modal.Body>
+        <Modal.Body className="update-role-model-body">
           <Form>
             <Form.Group className="mb-3" controlId="">
               <Form.Label>Role Name <span class="require-star">*</span></Form.Label>
@@ -315,6 +316,11 @@ const Roles = (props) => {
                 onSelect={(data) => setAssignCustomer(data)}
                 onRemove={(data) => setAssignCustomer(data)}
               />
+              <div className="position-relative">
+                <a href="#" className="add-location-icon">
+                  <img src={addLocation} className alt="" />
+                </a>
+              </div>
             </Form.Group>
             <Form.Group className="mb-3" controlId="formBasicEmail">
               <Form.Label>Assign to Contract</Form.Label>
@@ -323,14 +329,17 @@ const Roles = (props) => {
                 displayValue="name"
                 selectedValues={Contract}
                 onSelect={(data) => setContract(data)}
-                onRemove={(data) => setContract(data)}
-              />
+                onRemove={(data) => setContract(data)} />
+              <div className="position-relative">
+                <a href="#" className="add-location-icon">
+                  <img src={addLocation} className alt="" />
+                </a>
+              </div>
             </Form.Group>
           </Form>
         </Modal.Body>
         <Modal.Footer>
           <div className="model-footer-left">
-
           </div>
           <div className="model-footer-right">
             <Button className="btn-null" variant="" onClick={roleHandleClose}>

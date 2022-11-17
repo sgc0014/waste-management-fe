@@ -276,7 +276,7 @@ ul.pagination li a {
 
 .delete-location .modal-body {
     border-bottom: 1px solid #dee2e6;
-    padding-bottom: 52px;
+    padding: 1.75rem;
 }
 
 @-webkit-keyframes spin {
@@ -465,12 +465,12 @@ a.dropdown-item {
 }
 
 .delete:hover {
-    background: #F1416C;
-    color: #fff;
+    background-color: #F1416C !important;
+    color: #fff !important;
 }
 
 .delete:focus {
-    background: #F1416C;
+    background-color: #F1416C !important;
     color: #fff;
 }
 
