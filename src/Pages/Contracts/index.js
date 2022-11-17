@@ -374,6 +374,7 @@ function Contracts(props) {
         "coordinates": { address: coords, polygon: PolygonCoordinates },
         "city": CityRegion
       };
+      console.log("check geofence data => ", mapData);
       dispatch(AddContractMapCoverage(mapData));
       dispatch(setInitialVal());
       toast.success("Contract created successfully");
@@ -1290,103 +1291,18 @@ function Contracts(props) {
                             <Row className="justify-content-center">
                               <Col lg={10}>
                                 <Form className="contract-map-coverage-form">
-                                  <Col lg={12}>
-                                    <Form.Group
-                                      className="mb-4 align-items-center"
-                                      controlId="">
-                                      <Form.Label column sm="4">
-                                        Enter Adress
-                                        <span className="require-star">*</span>
-                                      </Form.Label>
-                                      <Form.Control readOnly={ContractReadOnly}
-                                        type="name"
-                                        placeholder="Address 01, Area" value={Address} onChange={(e) => autosuggest(e.target.value)} />
-                                      {AutocompleteList.length > 0 ? (
-                                        <div class="dropdowndiv">
-                                          <ul className="dropdowndivul" style={{ width: "100%" }}>
-                                            {AutocompleteList?.map((todo) => {
-                                              return (<li onClick={() => addMarkerToMap(todo.lat, todo.lng, `${todo.title}`)}>{todo.title}</li>)
-                                            })}
-                                          </ul>
-                                        </div>
-                                      ) : (
-                                        ""
-                                      )}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group className="mb-3" controlId="">
-                                      <Form.Label>
-                                        Cities and zone coverage <span className="require-star">*</span>{" "}
-                                      </Form.Label>
-                                      <Form.Control readOnly={ContractReadOnly}
-                                        type="name"
-                                        placeholder="Seach city or region"
-                                        onChange={(e) => handleSearchCityRegion(e)}
-                                        value={CityRegion}
-                                      />
-                                      {CitiesAutocompleteList.length > 0 ? (
-                                        <div class="dropdowndiv">
-                                          <ul className="dropdowndivul" style={{ width: "100%" }}>
-                                            {CitiesAutocompleteList?.map((todo) => {
-                                              return (
-                                                <li onClick={() => addCitiesMarkerToMap(todo)}>
-                                                  {todo.display_name}
-                                                </li>
-                                              );
-                                            })}
-                                          </ul>
-                                        </div>
-                                      ) : (
-                                        ""
-                                      )}
-                                    </Form.Group>
-                                  </Col>
-                                  <Col lg={12}>
-                                    <Form.Group
-                                      className="align-items-center"
-                                      controlId="">
-                                      <Form.Label column sm="3">
-                                        Location on Map
-                                        <span className="require-star">*</span>
-                                      </Form.Label>
-                                    </Form.Group>
-                                  </Col>
-
-                                  <Form.Group
-                                    as={Row}
-                                    className="mb-2"
-                                    controlId=""
-                                  >
-                                    <Col sm="12">
-                                      <div className="map-box">
-                                        {/* Here  Map Component */}
-                                        <div className="map-view">
-                                          <div className="map-control" style={{ height: "350px" }}>
-                                            {/* <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} /> */}
-                                            <GoogleCityPolygonMap
-                                              option={selectedOption}
-                                              handleCordinateVal={handleCordinateVal}
-                                              coords={coords}
-                                              address={Address}
-                                              geofenceRadius={geofenceRadius}
-                                            />
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </Col>
-                                  </Form.Group>
                                   <Row>
                                     <Col lg={8}>
                                       <Form.Group
                                         className="mb-4 align-items-center"
                                         controlId="">
                                         <Form.Label column sm="4">
-                                          Address
+                                          Enter Adress
+                                          <span className="require-star">*</span>
                                         </Form.Label>
                                         <Form.Control readOnly={ContractReadOnly}
                                           type="name"
-                                          placeholder="Adress here" value={Address} onChange={(e) => autosuggest(e.target.value)} />
+                                          placeholder="Address 01, Area" value={Address} onChange={(e) => autosuggest(e.target.value)} />
                                         {AutocompleteList.length > 0 ? (
                                           <div class="dropdowndiv">
                                             <ul className="dropdowndivul" style={{ width: "100%" }}>
@@ -1398,23 +1314,19 @@ function Contracts(props) {
                                         ) : (
                                           ""
                                         )}
-                                        {/* <span className="error-msg">
-                                    This field is require
-                                  </span> */}
                                       </Form.Group>
                                     </Col>
                                     <Col lg={4}>
                                       <p class="form-sub-text">Please enter the point of interest</p>
-
                                     </Col>
                                     <Col lg={8}>
                                       <Form.Group className="mb-3" controlId="">
                                         <Form.Label>
-                                          Coverage
+                                          Cities and zone coverage <span className="require-star">*</span>{" "}
                                         </Form.Label>
                                         <Form.Control readOnly={ContractReadOnly}
                                           type="name"
-                                          placeholder="enter coverage area"
+                                          placeholder="Seach city or region"
                                           onChange={(e) => handleSearchCityRegion(e)}
                                           value={CityRegion}
                                         />
@@ -1436,7 +1348,7 @@ function Contracts(props) {
                                       </Form.Group>
                                     </Col>
                                     <Col lg={4}>
-                                      <p class="form-sub-text">Olease enter the  area you would like to cover under this contract</p>
+                                      <p class="form-sub-text">Please enter the area you would like to cover under this contract</p>
                                     </Col>
                                     <Col lg={12}>
                                       <Form.Group
@@ -1448,6 +1360,7 @@ function Contracts(props) {
                                         </Form.Label>
                                       </Form.Group>
                                     </Col>
+
                                     <Form.Group
                                       as={Row}
                                       className="mb-2"
@@ -1471,6 +1384,7 @@ function Contracts(props) {
                                         </div>
                                       </Col>
                                     </Form.Group>
+
                                     <Row>
                                       <Col lg={4}>
                                         <Form.Group
@@ -1478,10 +1392,10 @@ function Contracts(props) {
                                           controlId="">
                                           <Form.Label column sm="4" className="w-100">
                                             Geofence Radius
-                                            <span className="require-star">*</span>
                                           </Form.Label>
                                           <Form.Select disabled={ContractReadOnly} aria-label="Default select example" value={geofenceRadius} onChange={(e) => setgeofenceRadius(parseInt(e.target.value))}>
-                                            <option value={500} selected>500 meters</option>
+                                            <option value="">Select radius</option>
+                                            <option value={500}>500 meters</option>
                                             <option value={1000}>1000 meters</option>
                                             <option value={1500}>1500 meters</option>
                                           </Form.Select>
@@ -1493,7 +1407,6 @@ function Contracts(props) {
                                     </Row>
                                     <Col lg={12}>
                                       <div className="tab-bottom-btn">
-
                                         {/* <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}> */}
                                         <Button className="btn-null btn" variant="" onClick={handleShowCancelContract}>
                                           Cancel
@@ -1528,7 +1441,6 @@ function Contracts(props) {
                                   </Row>
                                 </Form>
                               </Col>
-
                             </Row>}
                         </div>
                       </Tab>
@@ -1952,9 +1864,35 @@ function Contracts(props) {
                                             <Form.Control
                                               type="name"
                                               placeholder="Address 01, Area, City" disabled value={Address} />
-                                            {/* <span className="error-msg">
-                                            This field is require
-                                          </span> */}
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={12}>
+                                          <Form.Group className="mb-3" controlId="">
+                                            <Form.Label>
+                                              Cities and zone coverage <span className="require-star">*</span>{" "}
+                                            </Form.Label>
+                                            <Form.Control
+                                              type="name"
+                                              placeholder="Search city or region"
+                                              onChange={(e) => handleSearchCityRegion(e)}
+                                              value={CityRegion}
+                                              disabled
+                                            />
+                                            {CitiesAutocompleteList.length > 0 ? (
+                                              <div class="dropdowndiv">
+                                                <ul className="dropdowndivul" style={{ width: "100%" }}>
+                                                  {CitiesAutocompleteList?.map((todo) => {
+                                                    return (
+                                                      <li onClick={() => addCitiesMarkerToMap(todo)}>
+                                                        {todo.display_name}
+                                                      </li>
+                                                    );
+                                                  })}
+                                                </ul>
+                                              </div>
+                                            ) : (
+                                              ""
+                                            )}
                                           </Form.Group>
                                         </Col>
                                         <Col lg={12}>
