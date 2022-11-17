@@ -28,6 +28,7 @@ import Setup from "../Pages/AdminDashboard/setup";
 import General from "../Pages/AdminDashboard/general";
 import SLA from "../Pages/AdminDashboard/sla";
 import AdminContract from "../Pages/AdminDashboard/contract";
+import CustomFields from "../Pages/AdminDashboard/customfields";
 import Dashboard from "../Pages/Dashboard";
 import { Routes } from "react-router-dom";
 import LayoutContainer from "../Containers/LayoutContainer";
@@ -68,7 +69,7 @@ export default function RoutesWrapper() {
             <Route path="/admin/general" element={<General />} />
             <Route path="/admin/sla" element={<SLA />} />
             <Route path="/admin/contract" element={<AdminContract />} />
-            {/* <Route path="/admin/sla" element={<Contract/>} /> */}
+            <Route path="/admin/customFields" element={<CustomFields />} />
           </Route>
         </Route>
         <Route element={<PublicRoute />}>

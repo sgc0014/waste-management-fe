@@ -272,8 +272,35 @@ a.reset-time.nav-link {
     color: #7239EA;
 }
 
-.contract-data-box .row {
+.contract-data-box .contract-box-one>.row,
+.contact-box-two>.row,
+.contact-box-three>.row,
+.contact-box-four > .row,
+.contact-box-five > .row{
     justify-content: center;
+}
+
+.contact-box-four{
+    padding: 16px 0 53px 0;
+}
+.contact-box-five{
+    padding: 28px 0 88px 0;
+    border-top: 1px solid #EFF2F5;
+}
+.contact-box-six{
+    padding: 37px 0 54px 0;
+    border-top: 1px solid #EFF2F5;
+}
+.contact-box-six > .row{
+    justify-content: flex-end;
+    margin-right: 39px;
+}
+.contract-data-box label {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #181C32;
 }
 
 .contract-title h3 {
@@ -289,9 +316,94 @@ a.reset-time.nav-link {
     margin: 76px 0 32px;
 }
 
-.edit-contract-box input {
+.contract-details-title {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #181C32;
+}
+
+.edit-contract-box input,
+.edit-contract-box textarea {
     background-color: #F5F8FA;
     border: none;
     padding: 11px;
     font-size: 14px;
+}
+
+.contract-status-box .form-check-input[type=checkbox]:checked {
+    background-color: #41C76D;
+}
+
+.contract-data-box .form-check-input[type=checkbox] {
+    border-radius: 6.28875px;
+    background-size: 16px;
+}
+
+.contract-data-box .form-control:focus {
+    background-color: #F5F8FA;
+}
+
+.contract-status-box label,
+.contract-tax-box label {
+    margin-left: 10px;
+}
+
+.contract-tax-box {
+    display: flex;
+    align-items: center;
+}
+
+.contract-tax-box .form-check {
+    display: inline-flex;
+}
+
+.contract-box-one {
+    border-bottom: 1px solid #EFF2F5;
+    padding-bottom: 39px;
+}
+
+.contact-box-two {
+    margin-top: 32px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid #EFF2F5;
+}
+
+.contact-box-three {
+    padding: 12px 0 65px 0;
+    border-bottom: 1px solid #EFF2F5;
+}
+
+.password-btn-box button {
+    border-radius: 6.175px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    padding: 11px 7px;
+    min-width: 105px;
+    text-align: center;
+}
+
+.password-btn-box .resent {
+    background-color: #108ED5;
+    color: #FFFFFF;
+    margin-right: 10px;
+}
+.password-btn-box .resent:focus{
+    background-color: #108ED5;
+    color: #fff;
+
+}
+.password-btn-box .reset-password{
+    border: 1px solid #009EF7;
+    color: #009EF7;
+}
+.password-btn-box button.btn.reset-password.btn:focus{
+    border-color: #108ED5 !important;
+    color: #108ED5 !important;
+}
+
+.edit-contract-box .form-sub-text{
+    margin-top: 37px;
 }

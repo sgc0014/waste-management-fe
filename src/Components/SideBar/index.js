@@ -96,6 +96,7 @@ import VehicleGroups from "../../Pages/VehicleGroups";
 import Dashboard from "../../Pages/Dashboard";
 import Setup from "../../Pages/AdminDashboard/setup";
 import General from "../../Pages/AdminDashboard/general";
+import CustomFields from "../../Pages/AdminDashboard/customfields";
 import SLA from "../../Pages/AdminDashboard/sla";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -1241,7 +1242,16 @@ const SideBar = (props) => {
                   handleShow={handleShow}
                 />
               )
-            } 
+            }
+            {
+              path === "/admin/customFields" && (
+                <CustomFields
+                  show={show}
+                  handleClose={handleClose}
+                  handleShow={handleShow}
+                />
+              )
+            }
             {/* <Routes/> */}
           </div >
         </div >
