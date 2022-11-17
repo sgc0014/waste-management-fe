@@ -81,10 +81,20 @@ function Dashboard(props) {
   const deleteModalhandleShow = () => deleteModaSetShow(true);
   const schedule = () => setShowText(!false);
 
+  const filter = {
+    $schema: "http://powerbi.com/product/schema#basic",
+    target: {
+      table: "waste-management-csv",
+      column: "user_id"
+    },
+    operator: "In",
+    values: ["user::0ac04791-46bd-4c53-b5d0-66ba13f653ea"]
+  };
+
   useEffect(() => {
     dispatch(getPowerAPIToken());
     console.log("Base url =======> ", process.env.BASE_API_URL);
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -999,6 +1009,7 @@ function Dashboard(props) {
                   "https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&groupId=bf32a6c6-e386-4548-ba89-895170a4644f&pageName=ReportSection23e78651ef2b2f1a9db5&navContentPaneEnabled=false",
                 accessToken: PowerBIToken?.data?.access_token,
                 tokenType: models.TokenType.Aad,
+                filters: [filter],
                 settings: {
                   panes: {
                     filters: {
