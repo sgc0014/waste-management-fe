@@ -66,7 +66,7 @@ function Contracts(props) {
   const { successAddedContract, allContracts, successInvitedContract, showAddNewContract,
     contractActionType, successContractGeneralSetting, currentlySelectedContract, ServiceLevelAgreements, AllServices,
     successContractMapCoverage, allInvitedCustomerUser = [], allInvitedCustomerAdmin, GeneralSettingByContract, MapCoverageByContract,
-    successUpdateContract, currentAction, countryData } = useSelector((state) => state.contractReducer);
+    successUpdateContract, currentAction, countryData, loadingSingleCotnract, loadingDeleteSingleCotnract } = useSelector((state) => state.contractReducer);
   const [path, setPath] = useState("");
   const [ContractName, setContractName] = useState("");
   const [ContractType, setContractType] = useState("");
@@ -109,7 +109,7 @@ function Contracts(props) {
   const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
   const [SeviceLevelChecked, setSeviceLevelChecked] = useState(false);
   const [ContractCreatedAt, setContractCreatedAt] = useState("");
-
+  const isLoading = loadingDeleteSingleCotnract || loadingSingleCotnract
   let ContractReadOnly = contractActionType === "view"
 
   useEffect(() => {
@@ -689,6 +689,11 @@ function Contracts(props) {
   return (
     <>
       <div className="getting-started-wrp">
+        {isLoading ?
+          <div className="loader-box">
+            <div className="loader"></div>
+          </div> : null
+        }
         <div className="dashboard-view">
           <Container fluid>
             <Row>
