@@ -158,7 +158,7 @@ function Cities(props) {
       dispatch(getAllCities());
       dispatch(setInitialVal());
       addCityHandleClose();
-    } else if (successAddedCities?.data?.detail){
+    } else if (successAddedCities?.data?.detail) {
       toast.error(successAddedCities?.data?.detail)
     }
   }, [successAddedCities]);
@@ -324,7 +324,7 @@ function Cities(props) {
         toast.success("City Contact Updated Successfully")
         let currentContacts = [...selectedCityContacts['results']]
         let editedIndex = currentContacts.findIndex((x) => x.id === updatedContactResponse.data.id)
-        if(editedIndex > -1) {
+        if (editedIndex > -1) {
           currentContacts[editedIndex] = updatedContactResponse.data
           selectedCityContacts['results'] = currentContacts
         }
@@ -336,7 +336,7 @@ function Cities(props) {
         setShowConfirmModal(false)
         let currentContacts = [...selectedCityContacts['results']]
         let deletedIndex = currentContacts.findIndex((x) => x.id === cityContactEditID)
-        if(deletedIndex > -1){
+        if (deletedIndex > -1) {
           currentContacts.splice(deletedIndex, 1)
           selectedCityContacts['results'] = currentContacts
           selectedCityContacts['count'] = selectedCityContacts?.count ? (selectedCityContacts?.count - 1) : 0
@@ -404,7 +404,34 @@ function Cities(props) {
                           </tr>
                         </thead>
                         <tbody>
-                          <tr>
+                          {
+                            allCustomer?.results?.map((customer, index) => {
+                              return (
+                                <tr key={index}>
+                                  <td>
+                                    <Form.Check
+                                      className="table-check-box"
+                                      aria-label="option 1"
+                                    />
+                                  </td>
+                                  <td>{customer?.customer_name}</td>
+                                  <td>{customer?.customer_type?.name}</td>
+                                  <td>{customer?.city?.map((item, index) => (
+                                    <><span key={index}>{item?.name}</span><br /></>
+                                  ))}
+                                  </td>
+                                  <td>
+                                    {customer?.zones?.map((item, index) => (
+                                      <span class="table-badge" key={index}>{item?.name}</span>
+                                    ))}
+                                  </td>
+                                  <td></td>
+                                  <td>{customer?.created_by?.username}</td>
+                                </tr>
+                              )
+                            })
+                          }
+                          {/* <tr>
                             <td>
                               <Form.Check
                                 className="table-check-box"
@@ -469,7 +496,7 @@ function Cities(props) {
                             </td>
                             <td>Jhone | 23, street London +30 5678 445 454</td>
                             <td>Supervisor</td>
-                          </tr>
+                          </tr> */}
                         </tbody>
                       </Table>
                     </div>
