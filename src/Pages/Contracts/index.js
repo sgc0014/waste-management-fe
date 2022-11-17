@@ -303,6 +303,10 @@ function Contracts(props) {
         toast.error("Please enter cities and zone coverage");
         requiredCheck = true;
       }
+      if (geofenceRadius === "") {
+        toast.error("Please select radius");
+        requiredCheck = true;
+      }
       if (requiredCheck) {
         return false;
       }
@@ -321,7 +325,6 @@ function Contracts(props) {
         "services": Services
       };
       if (contractActionType === 'edit') {
-        console.log("edit method ==> ");
         dispatch(UpdateContract(ContractId, contractData));
       }
       else {
@@ -547,12 +550,11 @@ function Contracts(props) {
   //   }
   // }, [allInvitedCustomerUser]);
 
-  console.log('ContactMembers', ContactMembers)
-  console.log('allInvitedCustomerAdmin', allInvitedCustomerAdmin)
-  console.log('allInvitedCustomerUser', allInvitedCustomerUser)
+  console.log('GeneralSettingByContract ==>', GeneralSettingByContract)
+  console.log('MapCoverageByContract ==>', MapCoverageByContract)
 
   useEffect(() => {
-    if (GeneralSettingByContract && contractActionType == 'edit') {
+    if (GeneralSettingByContract && (contractActionType === 'edit' || contractActionType === 'view')) {
       setGeneralSettingId(GeneralSettingByContract.id);
       setCountry(GeneralSettingByContract.country);
       setTimeZone(GeneralSettingByContract.timezone);
@@ -565,11 +567,13 @@ function Contracts(props) {
   }, [GeneralSettingByContract]);
 
   useEffect(() => {
-    if (MapCoverageByContract && contractActionType == 'edit') {
+    if (MapCoverageByContract && (contractActionType === 'edit' || contractActionType === 'view')) {
       setMapCoverageId(MapCoverageByContract.id);
       setAddress(MapCoverageByContract.address);
       setgeofenceRadius(MapCoverageByContract.geofence_radius);
-      // autosuggest(MapCoverageByContract.address);
+      setPolygonCoordinates(MapCoverageByContract?.coordinates?.polygon);
+      setcoords(MapCoverageByContract?.coordinates?.address);
+      setCityRegion(MapCoverageByContract.city);
     }
   }, [MapCoverageByContract]);
 
@@ -1378,6 +1382,7 @@ function Contracts(props) {
                                                 coords={coords}
                                                 address={Address}
                                                 geofenceRadius={geofenceRadius}
+                                                polygonCoordinate={PolygonCoordinates}
                                               />
                                             </div>
                                           </div>
@@ -1922,6 +1927,7 @@ function Contracts(props) {
                                                     coords={coords}
                                                     address={Address}
                                                     geofenceRadius={geofenceRadius}
+                                                    polygonCoordinate={PolygonCoordinates}
                                                     id="2"
                                                   />}
                                                 </div>
