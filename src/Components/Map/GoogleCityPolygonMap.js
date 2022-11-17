@@ -22,6 +22,7 @@ const GoogleCityPolygonMap = (props) => {
   const [selectedOptions, setselectedOptions] = useState([]);
   const [options, setoptions] = useState([]);
   const [data, setData] = useState({});
+  // const [coordinates, setcoordinates] = useState([]);
 
   useEffect(() => {
     initMap();
@@ -32,6 +33,11 @@ const GoogleCityPolygonMap = (props) => {
     renderToMaps(props.option);
   }, [props.option, address]);
 
+  // useEffect(() => {
+  //   if (props?.polygonCoordinate) {
+  //     setcoordinates([...props.polygonCoordinate]);
+  //   }
+  // }, [props.polygonCoordinate]);
 
   const initMap = () => {
     var divid = "cityPolygonmap";
@@ -93,9 +99,19 @@ const GoogleCityPolygonMap = (props) => {
     // selectedOptions.forEach((option) => {
     if (option?.geojson) {
       if (option.geojson.type === "MultiPolygon") {
+        // if (props?.polygonCoordinate) {
+        //   renderCoordinate(props?.polygonCoordinate);
+        // }
+        // else {
         renderCoordinate(option.geojson.coordinates[0][0]);
+        // }
       } else if (option.geojson.type === "Polygon") {
+        // if (props?.polygonCoordinate) {
+        //   renderCoordinate(props?.polygonCoordinate);
+        // }
+        // else {
         renderCoordinate(option.geojson.coordinates[0]);
+        // }
       } else {
         alert("option.geojson.type: MultiPolygon & Polygon");
       }
