@@ -92,7 +92,6 @@ const GoogleCityPolygonMap = (props) => {
   const renderToMaps = (option) => {
     // selectedOptions.forEach((option) => {
     if (option?.geojson) {
-      console.log("check render map value ==> ");
       if (option.geojson.type === "MultiPolygon") {
         renderCoordinate(option.geojson.coordinates[0][0]);
       } else if (option.geojson.type === "Polygon") {

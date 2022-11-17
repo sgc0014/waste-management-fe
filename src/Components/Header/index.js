@@ -136,10 +136,11 @@ const Header = () => {
                 {window.location.pathname != "/myprofile" &&
                   window.location.pathname != "/generalSettings"
                   ? <>
-                    <li>
-                      <Nav.Link>{(ObjectsArray.indexOf(placesType) !== -1 || CitiesArray.indexOf(placesType) !== -1) ? "Objects & Fields Properties" : (UsersArray.indexOf(placesType) !== -1 ? "Users Management" : (AdminDashArray.indexOf(placesType) !== -1 ? "Admin Dashboard" : "Fleet & Customers Management"))}</Nav.Link>
-                    </li>
-                    {CitiesArray.indexOf(placesType) === -1 && ObjectsArray.indexOf(placesType) === -1 && UsersArray.indexOf(placesType) === -1 && AdminDashArray.indexOf(placesType) === -1 ?
+                    {placesType !== "Dashboard" &&
+                      <li>
+                        <Nav.Link>{(ObjectsArray.indexOf(placesType) !== -1 || CitiesArray.indexOf(placesType) !== -1) ? "Objects & Fields Properties" : (UsersArray.indexOf(placesType) !== -1 ? "Users Management" : (AdminDashArray.indexOf(placesType) !== -1 ? "Admin Dashboard" : "Fleet & Customers Management"))}</Nav.Link>
+                      </li>}
+                    {CitiesArray.indexOf(placesType) === -1 && ObjectsArray.indexOf(placesType) === -1 && UsersArray.indexOf(placesType) === -1 && AdminDashArray.indexOf(placesType) === -1 && placesType !== "Dashboard" ?
                       <><li>/</li>
                         <li>
                           <Nav.Link>{(PlacesArray.indexOf(placesType) !== -1) ? 'Places' : (CustomersArray.indexOf(placesType) !== -1 ? 'Customers' : (FleetsArray.indexOf(placesType) !== -1 ? 'Fleet' : (ObjectsArray.indexOf(placesType) !== -1 ? 'Objects' : (CitiesArray.indexOf(placesType) !== -1 ? 'Cities' : ''))))}</Nav.Link>
@@ -147,7 +148,7 @@ const Header = () => {
                   </> : <li>
                     <Nav.Link>User Account</Nav.Link>
                   </li>}
-                <li>/</li>
+                {placesType !== "Dashboard" && <li>/</li>}
                 <li>
                   <Nav.Link>{placesType}</Nav.Link>
                 </li>
