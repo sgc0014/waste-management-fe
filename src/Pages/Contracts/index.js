@@ -173,7 +173,7 @@ function Contracts(props) {
 
   useEffect(() => {
     var totalInvitedMembers = 0;
-    ContactMembers.map((data, index) => {
+    ContactMembers?.map((data, index) => {
       if (data.invited) {
         totalInvitedMembers += 1;
       }
@@ -299,6 +299,10 @@ function Contracts(props) {
         toast.error("Please enter address");
         requiredCheck = true;
       }
+      if (CityRegion === "") {
+        toast.error("Please enter cities and zone coverage");
+        requiredCheck = true;
+      }
       if (requiredCheck) {
         return false;
       }
@@ -335,7 +339,7 @@ function Contracts(props) {
 
       /* second step */
       var newVal = ContactMembers;
-      newVal.map((row, inx) => {
+      newVal?.map((row, inx) => {
         if (row.invited && row.added === false) {
           var InviteData = {
             email: row.email,
@@ -388,7 +392,7 @@ function Contracts(props) {
     if (successUpdateContract?.status === 200) {
       /* second step */
       var newVal = ContactMembers;
-      newVal.map((row, inx) => {
+      newVal?.map((row, inx) => {
         if (row.invited && row.added === false) {
           var InviteData = {
             email: row.email,
@@ -586,7 +590,7 @@ function Contracts(props) {
           var innerHTML = [];
           var innerHTMLEdit = [];
           if (json.length != 0) {
-            let dropData = json.items.map((item) => {
+            let dropData = json?.items?.map((item) => {
               if ((item.position != undefined) & (item.position != ""))
                 innerHTML.push({
                   lat: item.position.lat,
@@ -989,9 +993,10 @@ function Contracts(props) {
                                             readOnly={true}
                                           />
                                         </Col>
-                                        <Col lg={2}>
-                                          <div className="invite-btn">
-                                            <Button className="btn" variant="" disabled> Invited </Button>
+                                        <Col lg={4}>
+                                          <div className="password-btn-box">
+                                            <Button className="btn resent" variant="" disabled> Resend </Button>
+                                            <Button className="btn reset-password" variant="" disabled> Reset Password </Button>
                                           </div>
                                         </Col>
 
@@ -1011,9 +1016,6 @@ function Contracts(props) {
                                               value={data.email}
                                               readOnly
                                             />
-                                            {/* <span className="error-msg">
-                                              This field is require
-                                            </span> */}
                                           </Form.Group>
                                         </Col>
                                         <Col lg={3}>
@@ -1026,15 +1028,16 @@ function Contracts(props) {
                                             </Form.Select>
                                           }
                                         </Col>
-                                        <Col lg={2}>
-                                          <div className="invite-btn">
-                                            <Button className="btn" variant="" disabled>{'Invited'}</Button>
+                                        <Col lg={4}>
+                                          <div className="password-btn-box">
+                                            <Button className="btn resent" variant="" disabled> Resend </Button>
+                                            <Button className="btn reset-password" variant="" disabled> Reset Password </Button>
                                           </div>
                                         </Col>
                                       </Row>
                                     );
                                   })}
-                                  {ContactMembers.map((data, index) => {
+                                  {ContactMembers?.map((data, index) => {
                                     return (
                                       <Row style={{ marginBottom: "8px" }}>
                                         <Col lg={5}>
@@ -1052,9 +1055,6 @@ function Contracts(props) {
                                                 setContactMembers([...newVal]);
                                               }}
                                             />
-                                            {/* <span className="error-msg">
-                                              This field is require
-                                            </span> */}
                                           </Form.Group>
                                         </Col>
                                         <Col lg={3}>
@@ -1085,7 +1085,7 @@ function Contracts(props) {
                                       </Row>
                                     );
                                   })}
-                                  {
+                                  {ContactMembers[0]?.invited &&
                                     <Col lg={12}>
                                       <Form.Text className="text-muted my-2 d-block">
                                         <Nav.Link onClick={() => InviteAnotherMember()} >+invite another member</Nav.Link>
@@ -1282,9 +1282,6 @@ function Contracts(props) {
                                       ) : (
                                         ""
                                       )}
-                                      {/* <span className="error-msg">
-                                    This field is require
-                                  </span> */}
                                     </Form.Group>
                                   </Col>
                                   <Col lg={12}>
@@ -1568,10 +1565,75 @@ function Contracts(props) {
                                         <Row>
                                           <Col lg={12}>
                                             <Form.Label column sm="4">
-                                              Contact Member E mail
+                                              Contact Member Email
                                             </Form.Label>
                                           </Col>
                                         </Row>
+                                        {((contractActionType === 'edit' || contractActionType === 'view') && allInvitedCustomerAdmin?.id) &&
+                                          <>
+                                            <Row style={{ marginBottom: "8px" }}>
+                                              <Col lg={5}>
+                                                <Form.Group
+                                                  className=" align-items-center"
+                                                  controlId="">
+                                                  <Form.Control disabled={ContractReadOnly}
+                                                    type="email"
+                                                    placeholder="email"
+                                                    value={allInvitedCustomerAdmin?.user?.email}
+                                                    readOnly
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={3}>
+                                                <Form.Control disabled={ContractReadOnly}
+                                                  type="role"
+                                                  placeholder="role"
+                                                  value="Admin"
+                                                  readOnly={true}
+                                                />
+                                              </Col>
+                                              <Col lg={2}>
+                                                <div className="invite-btn">
+                                                  <Button className="btn" variant="" disabled> Invited </Button>
+                                                </div>
+                                              </Col>
+
+                                            </Row>
+                                          </>
+                                        }
+                                        {(contractActionType === 'edit' || contractActionType === 'view') && allInvitedCustomerUser?.map((data, index) => {
+                                          return (
+                                            <Row style={{ marginBottom: "8px" }}>
+                                              <Col lg={5}>
+                                                <Form.Group
+                                                  className="align-items-center"
+                                                  controlId="">
+                                                  <Form.Control disabled={ContractReadOnly}
+                                                    type="email"
+                                                    placeholder="email"
+                                                    value={data.email}
+                                                    readOnly
+                                                  />
+                                                </Form.Group>
+                                              </Col>
+                                              <Col lg={3}>
+                                                {
+                                                  <Form.Select className="members-role-select" aria-label="Default select example" value={data.role.id} disabled >
+                                                    <option value="">Select Role</option>
+                                                    {allRoles?.results?.map((val) => (
+                                                      <option value={val.id}>{val.name}</option>
+                                                    ))}
+                                                  </Form.Select>
+                                                }
+                                              </Col>
+                                              <Col lg={2}>
+                                                <div className="invite-btn">
+                                                  <Button className="btn" variant="" disabled>{'Invited'}</Button>
+                                                </div>
+                                              </Col>
+                                            </Row>
+                                          );
+                                        })}
                                         {ContactMembers?.map((data, index) => {
                                           return (
                                             <Row style={{ marginBottom: "8px" }}>
@@ -1590,9 +1652,6 @@ function Contracts(props) {
                                                       setContactMembers([...newVal]);
                                                     }}
                                                   />
-                                                  {/* <span className="error-msg">
-                                                This field is require
-                                              </span> */}
                                                 </Form.Group>
                                               </Col>
                                               <Col lg={5}>
@@ -1618,16 +1677,16 @@ function Contracts(props) {
                                                   <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
                                                 </div>
                                               </Col>
-                                              {(ContactMembers.length - 1) === index ?
-                                                <Col lg={12}>
-                                                  <Form.Text className="text-muted my-2 d-block">
-                                                    <Nav.Link onClick={() => setcontractTab("contractMembers")} disabled={!ContactMembers[0]?.invited}>+invite another member</Nav.Link>
-                                                  </Form.Text>
-                                                </Col> : ''}
                                             </Row>
                                           );
                                         })}
-
+                                        <Row>
+                                          <Col lg={12}>
+                                            <Form.Text className="text-muted my-2 d-block">
+                                              <Nav.Link onClick={() => setcontractTab("contractMembers")}>+invite another member</Nav.Link>
+                                            </Form.Text>
+                                          </Col>
+                                        </Row>
                                       </Form>
                                     </Col>
                                     <Col lg={7}>

@@ -428,7 +428,7 @@ p.form-sub-text {
 }
 
 /* .form-check-input:checked { */
-    /* background-color: #7239EA; */
+/* background-color: #7239EA; */
 /* } */
 
 .form-check-input[type='radio']:checked {
@@ -459,6 +459,7 @@ p.form-sub-text {
     color: #FFFFFF;
     padding: 8px 23px;
     height: 43px;
+    min-width: 98px;
 }
 
 .invite-btn button:hover {
@@ -512,6 +513,38 @@ p.form-sub-text {
 
 .single-selection-radio .form-check-input:checked[type=checkbox] {
     position: relative;
+}
+
+.password-btn-box button {
+    border-radius: 6.175px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    padding: 11px 7px;
+    min-width: 105px;
+    text-align: center;
+}
+
+.password-btn-box .resent {
+    background-color: #108ED5;
+    color: #FFFFFF;
+    margin-right: 10px;
+}
+
+.password-btn-box .resent:focus {
+    background-color: #108ED5;
+    color: #fff;
+
+}
+
+.password-btn-box .reset-password {
+    border: 1px solid #009EF7;
+    color: #009EF7;
+}
+
+.password-btn-box button.btn.reset-password.btn:focus {
+    border-color: #108ED5 !important;
+    color: #108ED5 !important;
 }
 
 @media (max-width: 1366px) {
