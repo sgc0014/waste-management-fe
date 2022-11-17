@@ -18,7 +18,9 @@ import {
   GET_SUCCESS_UPDATE_MAP_COVERAGE,
   GET_MY_CONTRACT_DETAILS,
   GET_COUNTRY_DATA,
-  DELETE_SINGLE_CONTRACT
+  DELETE_SINGLE_CONTRACT,
+  GET_REQUEST_GET_CONTRACT,
+  DELETE_SINGLE_CONTRACT_REQUEST
 } from "../Action/types.js";
 
 const initialState = {
@@ -55,9 +57,16 @@ const contractReducer = (state = initialState, action) => {
         successAddedContract: action.payload,
         currentAction: action.type
       };
+    case GET_REQUEST_GET_CONTRACT:
+      return {
+        ...state,
+        loadingSingleCotnract: true,
+        currentAction: action.type
+      }
     case GET_SUCCESS_GET_CONTRACT:
       return {
         ...state,
+        loadingSingleCotnract: false,
         currentlySelectedContract: action.payload,
         currentAction: action.type
       };
@@ -164,11 +173,18 @@ const contractReducer = (state = initialState, action) => {
         countryData: action.payload,
         currentAction: action.type
       };
-  
+
+      case DELETE_SINGLE_CONTRACT_REQUEST:
+        return {
+          ...state,
+          loadingDeleteSingleCotnract:true,
+          currentAction: action.type
+        }
     case DELETE_SINGLE_CONTRACT:
       return {
         ...state,
         deletedContractDetails: action.payload,
+        loadingDeleteSingleCotnract:false,
         currentAction: action.type
       }
 

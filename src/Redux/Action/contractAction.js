@@ -20,7 +20,9 @@ import {
   GET_SUCCESS_UPDATE_MAP_COVERAGE,
   GET_MY_CONTRACT_DETAILS,
   GET_COUNTRY_DATA,
-  DELETE_SINGLE_CONTRACT
+  DELETE_SINGLE_CONTRACT,
+  GET_REQUEST_GET_CONTRACT,
+  DELETE_SINGLE_CONTRACT_REQUEST
 } from "./types.js";
 
 // Get zone types
@@ -46,10 +48,16 @@ export const getContractAddedResponse = (ContractAddedResponse) => {
 };
 
 // Get single contract
-export const GetContract = (id) => (dispatch) =>
-  axios
-    .get(`/contract/accessSingleContract/${id}`)
+
+const getContractRequest = () => ({
+  type: GET_REQUEST_GET_CONTRACT,
+})
+
+export const GetContract = (id) => (dispatch) => {
+  dispatch(getContractRequest())
+  axios.get(`/contract/accessSingleContract/${id}`)
     .then((response) => dispatch(getContractResponse(response)));
+}
 
 export const getContractResponse = (ContractAddedResponse) => {
   return { type: GET_SUCCESS_GET_CONTRACT, payload: ContractAddedResponse.data };
@@ -210,10 +218,15 @@ export const getCountryInfoResponse = (countryData) => {
 };
 
 // Delete Single Contract
-export const deleteSingleContract = (id) => (dispatch) =>
-  axios
-    .delete(`/contract/accessSingleContract/${id}`)
+const deleteSingleContractRequest = () => ({
+  type: DELETE_SINGLE_CONTRACT_REQUEST,
+})
+
+export const deleteSingleContract = (id) => (dispatch) => {
+  dispatch(deleteSingleContractRequest())
+  axios.delete(`/contract/accessSingleContract/${id}`)
     .then((response) => dispatch(deleteSingleContractResponse(response)));
+}
 
 export const deleteSingleContractResponse = (response) => {
   return { type: DELETE_SINGLE_CONTRACT, payload: response };
