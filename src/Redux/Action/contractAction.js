@@ -134,7 +134,7 @@ export const setContractActionType = (type) => (dispatch) =>
 // Get single contract invite customer admin
 export const GetInvitedCustomerAdmin = (id) => (dispatch) =>
   axios
-    .get(`/contract/getInvitedCustomerAdminByContract/${id}`)
+    .get(`/contract/getInvitedCustomerAdminByContract/${id}/`)
     .then((response) => dispatch(getInvitedCustomerAdminResponse(response.data)));
 
 export const getInvitedCustomerAdminResponse = (ContractInvitedCustomerAdminResponse) => {
@@ -144,7 +144,7 @@ export const getInvitedCustomerAdminResponse = (ContractInvitedCustomerAdminResp
 // Get single contract invite customer user
 export const GetInvitedCustomerUser = (id) => (dispatch) =>
   axios
-    .get(`/contract/getInvitedCustomerUserByContract/${id}`)
+    .get(`/contract/getInvitedCustomerUserByContract/${id}/`)
     .then((response) => dispatch(getInvitedCustomerUserResponse(response.data)))
     .catch(() => dispatch(getInvitedCustomerUserResponse([])));
 
@@ -156,7 +156,7 @@ export const getInvitedCustomerUserResponse = (ContractInvitedCustomerUserRespon
 // Get single contract general settings
 export const GetContractGeneralSetting = (id) => (dispatch) =>
   axios
-    .get(`/contract/getGeneralSettingsByContract/${id}`)
+    .get(`/contract/getGeneralSettingsByContract/${id}/`)
     .then((response) => dispatch(getGeneralSettingsResponse(response.data)));
 
 export const getGeneralSettingsResponse = (ContractGeneralSettingResponse) => {
@@ -166,7 +166,7 @@ export const getGeneralSettingsResponse = (ContractGeneralSettingResponse) => {
 // update single contract general settings
 export const UpdateContractGeneralSetting = (id, data) => (dispatch) =>
   axios
-    .put(`/contract/accessSingleGeneralSetting/${id}`, data)
+    .put(`/contract/accessSingleGeneralSetting/${id}/`, data)
     .then((response) => dispatch(getUpdatedGeneralSettingsResponse(response.status)));
 
 export const getUpdatedGeneralSettingsResponse = (ContractGeneralSettingResponse) => {
@@ -176,7 +176,7 @@ export const getUpdatedGeneralSettingsResponse = (ContractGeneralSettingResponse
 // get contract address coverage
 export const GetContractMapCoverage = (id) => (dispatch) =>
   axios
-    .get(`/contract/getMapCoverageByContract/${id}`)
+    .get(`/contract/getMapCoverageByContract/${id}/`)
     .then((response) => dispatch(getMapCoverageResponse(response.data)));
 
 export const getMapCoverageResponse = (ContractMapCoverageResponse) => {
@@ -186,7 +186,7 @@ export const getMapCoverageResponse = (ContractMapCoverageResponse) => {
 // update single contract map coverage
 export const UpdateContractMapCoverage = (id, data) => (dispatch) =>
   axios
-    .put(`/contract/accessSingleMapCoverage/${id}`, data)
+    .put(`/contract/accessSingleMapCoverage/${id}/`, data)
     .then((response) => dispatch(getUpdatedMapCoverageResponse(response.status)));
 
 export const getUpdatedMapCoverageResponse = (ContractMapCoverageResponse) => {

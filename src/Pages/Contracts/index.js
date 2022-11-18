@@ -374,10 +374,9 @@ function Contracts(props) {
         "address": Address,
         "geofence_radius": geofenceRadius,
         "contract": successAddedContract?.data?.id,
-        "coordinates": { address: coords, polygon: PolygonCoordinates },
+        "coordinates": { address: coords, polygon: selectedOption },
         "city": CityRegion
       };
-      console.log("check geofence data => ", mapData);
       dispatch(AddContractMapCoverage(mapData));
       dispatch(setInitialVal());
       toast.success("Contract created successfully");
@@ -427,7 +426,9 @@ function Contracts(props) {
       const mapData = {
         "address": Address,
         "geofence_radius": geofenceRadius,
-        "contract": ContractId
+        "contract": ContractId,
+        "coordinates": { address: coords, polygon: selectedOption },
+        "city": CityRegion
       };
       dispatch(UpdateContractMapCoverage(MapCoverageId, mapData));
       dispatch(setInitialVal());
@@ -464,15 +465,37 @@ function Contracts(props) {
     setContactMembers([...newVal]);
   }
 
-  // useEffect(() => {
-  //   if (successInvitedContract === 200) {
-  //     toast.success("User invited successfully");
-  //     var newVal = ContactMembers;
-  //     newVal[CurrentIndex].invited = true;
-  //     setContactMembers([...newVal]);
-  //   }
-  // }, [successInvitedContract]);
-  // console.log("contract_type", currentlySelectedContract.contract_type)
+  const handleResendMemberInvitation = (email, role) => {
+    if (contractActionType === 'edit') {
+      let requiredCheck = false;
+      let inx = 0;
+      if (email === "") {
+        toast.error("Please enter email");
+        requiredCheck = true;
+      }
+      if (requiredCheck) {
+        return false;
+      }
+      var InviteData = {
+        email: email,
+        contract: ContractId,
+        customer: CustomerId
+      };
+      if (role !== "") {
+        InviteData.role = role;
+        inx++;
+      }
+      dispatch(InviteContractMember(InviteData, inx));
+    }
+  }
+
+  useEffect(() => {
+    if (successInvitedContract === 200 && contractActionType === "edit") {
+      toast.success("Invitation resend successfully to contact member");
+      dispatch(setInitialVal());
+    }
+  }, [successInvitedContract]);
+
   useEffect(() => {
     if (currentlySelectedContract && (contractActionType === "view" || contractActionType === 'edit')) {
       let { id, contract_name,
@@ -510,49 +533,6 @@ function Contracts(props) {
     }
   }, [currentlySelectedContract]);
 
-  // useEffect(() => {
-  //   console.count("we are in useeff")
-  //   var contractMemberArray = [...ContactMembers];
-  //   if (allInvitedCustomerAdmin && contractActionType == 'edit') {
-  //     var newVal = {};
-  //     newVal.role = "";
-  //     newVal.email = allInvitedCustomerAdmin?.user?.email;
-  //     newVal.invited = true;
-  //     newVal.added = true;
-  //     console.log("new val ===> ", newVal);
-  //     if (!contractMemberArray.includes(newVal)) {
-  //       contractMemberArray.push(newVal);
-  //     }
-  //   }
-  //   setContactMembers([...contractMemberArray]);
-  // }, [allInvitedCustomerAdmin]);
-
-  // useEffect(() => {
-  //   if (allInvitedCustomerUser.length > 0) {
-  //     // if (ContactMembers.length > 0) {
-  //     //   var contractMemberArray = ContactMembers;
-  //     // }
-  //     // else {
-  //     // }
-  //     var contractMemberArray = [...ContactMembers];
-  //     allInvitedCustomerUser && allInvitedCustomerUser.map((data) => {
-  //       var newVall = {};
-  //       newVall.email = data?.email;
-  //       newVall.role = data?.role?.id;
-  //       newVall.invited = true;
-  //       newVall.added = true;
-  //       if (!contractMemberArray.includes(newVall)) {
-  //         contractMemberArray.push(newVall);
-  //       }
-  //     });
-  //     setContactMembers([...contractMemberArray]);
-  //     dispatch(setInitialVal());
-  //   }
-  // }, [allInvitedCustomerUser]);
-
-  console.log('GeneralSettingByContract ==>', GeneralSettingByContract)
-  console.log('MapCoverageByContract ==>', MapCoverageByContract)
-
   useEffect(() => {
     if (GeneralSettingByContract && (contractActionType === 'edit' || contractActionType === 'view')) {
       setGeneralSettingId(GeneralSettingByContract.id);
@@ -571,9 +551,10 @@ function Contracts(props) {
       setMapCoverageId(MapCoverageByContract.id);
       setAddress(MapCoverageByContract.address);
       setgeofenceRadius(MapCoverageByContract.geofence_radius);
-      setPolygonCoordinates(MapCoverageByContract?.coordinates?.polygon);
+      addCitiesMarkerToMap(MapCoverageByContract?.coordinates?.polygon);
       setcoords(MapCoverageByContract?.coordinates?.address);
-      setCityRegion(MapCoverageByContract.city);
+      // setPolygonCoordinates(MapCoverageByContract?.coordinates?.polygon);
+      // setCityRegion(MapCoverageByContract.city);
     }
   }, [MapCoverageByContract]);
 
@@ -674,7 +655,6 @@ function Contracts(props) {
     setCityRegion(data.display_name);
     setCitiesAutocompleteList([]);
     // setCityCoords(coords);
-    console.log("check sleected option val ==> ", data);
     setselectedOption(data);
   };
 
@@ -970,22 +950,18 @@ function Contracts(props) {
                                       </Form.Group>
                                     </Col>
                                     <Col lg={12}>
-                                      <div className="tab-bottom-btn">
-
-                                        <Button className="btn-null btn invisible" variant="">
-                                          Cancel
-                                        </Button>
+                                      <div className="tab-bottom-btn" style={{ float: "right" }}>
                                         <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract('accountInfo')}>
                                           Continue {">"}
                                         </Button>
                                       </div>
                                     </Col>
-                                  </Row >
-                                </Form >
-                              </Col >
-                            </Row >}
+                                  </Row>
+                                </Form>
+                              </Col>
+                            </Row>}
                         </div>
-                      </Tab >
+                      </Tab>
                       <Tab eventKey="contractMembers" title="Contract Members">
                         <div className="contract-members-tab p-4">
                           {showAddNewContract &&
@@ -1008,7 +984,7 @@ function Contracts(props) {
                                   {((contractActionType === 'edit' || contractActionType === 'view') && allInvitedCustomerAdmin?.id) &&
                                     <>
                                       <Row style={{ marginBottom: "8px" }}>
-                                        <Col lg={5}>
+                                        <Col lg={4}>
                                           <Form.Group
                                             className=" align-items-center"
                                             controlId="">
@@ -1028,20 +1004,19 @@ function Contracts(props) {
                                             readOnly={true}
                                           />
                                         </Col>
-                                        <Col lg={4}>
+                                        <Col lg={5}>
                                           <div className="password-btn-box">
-                                            <Button className="btn resent" variant="" disabled> Resend </Button>
-                                            <Button className="btn reset-password" variant="" disabled> Reset Password </Button>
+                                            <Button className="btn resent" variant="" disabled={contractActionType === 'view'} onClick={() => handleResendMemberInvitation(allInvitedCustomerAdmin?.user?.email, "")}> Resend </Button>
+                                            <Button className="btn reset-password" variant="" disabled={contractActionType === 'view'}> Reset Password </Button>
                                           </div>
                                         </Col>
-
                                       </Row>
                                     </>
                                   }
                                   {(contractActionType === 'edit' || contractActionType === 'view') && allInvitedCustomerUser?.map((data, index) => {
                                     return (
                                       <Row style={{ marginBottom: "8px" }}>
-                                        <Col lg={5}>
+                                        <Col lg={4}>
                                           <Form.Group
                                             className="align-items-center"
                                             controlId="">
@@ -1063,10 +1038,10 @@ function Contracts(props) {
                                             </Form.Select>
                                           }
                                         </Col>
-                                        <Col lg={4}>
+                                        <Col lg={5}>
                                           <div className="password-btn-box">
-                                            <Button className="btn resent" variant="" disabled> Resend </Button>
-                                            <Button className="btn reset-password" variant="" disabled> Reset Password </Button>
+                                            <Button className="btn resent" variant="" disabled={contractActionType === 'view'} onClick={() => handleResendMemberInvitation(data.email, data.role)}> Resend </Button>
+                                            <Button className="btn reset-password" variant="" disabled={contractActionType === 'view'}> Reset Password </Button>
                                           </div>
                                         </Col>
                                       </Row>
@@ -1075,7 +1050,7 @@ function Contracts(props) {
                                   {ContactMembers?.map((data, index) => {
                                     return (
                                       <Row style={{ marginBottom: "8px" }}>
-                                        <Col lg={5}>
+                                        <Col lg={4}>
                                           <Form.Group
                                             className=" align-items-center"
                                             controlId="">
@@ -1112,7 +1087,7 @@ function Contracts(props) {
                                               ))}
                                             </Form.Select>}
                                         </Col>
-                                        <Col lg={2}>
+                                        <Col lg={5}>
                                           <div className="invite-btn">
                                             <Button className="btn" variant="" disabled={data.invited} onClick={() => handleMemberInvitation(index)}>{data.invited ? 'Invited' : 'Invite'}</Button>
                                           </div>
@@ -1120,7 +1095,7 @@ function Contracts(props) {
                                       </Row>
                                     );
                                   })}
-                                  {ContactMembers[0]?.invited &&
+                                  {((ContactMembers[0]?.invited && contractActionType === 'add') || contractActionType === 'edit' || contractActionType === 'view') &&
                                     <Col lg={12}>
                                       <Form.Text className="text-muted my-2 d-block">
                                         <Nav.Link onClick={() => InviteAnotherMember()} >+invite another member</Nav.Link>
@@ -1130,10 +1105,8 @@ function Contracts(props) {
                                   <Row>
                                     <Col lg={12}>
                                       <div className="tab-bottom-btn">
-
-                                        {/* <Button className="btn-null btn" variant="" onClick={() => setcontractTab("accountInfo")}> */}
-                                        <Button className="btn-null btn" variant="" onClick={handleShowCancelContract}>
-                                          Cancel
+                                        <Button className="btn-null btn" variant="" onClick={() => setcontractTab("accountInfo")}>
+                                          Back
                                         </Button>
                                         <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("contractMembers")}>
                                           Continue {">"}
@@ -1175,14 +1148,9 @@ function Contracts(props) {
                                             <option value={country?.name}>{country?.name} ({country?.alpha2Code})</option>
                                           ))
                                         }
-                                        {/* <option>American Samoa(AS)</option>
-                                        <option>Australia (AU)</option>
-                                        <option>Greece (GR)</option>
-                                        <option>India (IN)</option> */}
                                       </Form.Select>
                                     </Col>
                                   </Form.Group>
-
                                   <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
                                     <Form.Label column sm={4}>
                                       Timezone <span className="require-star">*</span>
@@ -1193,9 +1161,6 @@ function Contracts(props) {
                                         {timezoneOptions?.map((timezone) => (
                                           <option value={timezone}>{timezone}</option>
                                         ))}
-                                        {/* <option>(GMT+2:00) Athens</option>
-                                        <option>(UTC-04:00) Atlantic</option>
-                                        <option>(UTC−08:00) Pacific</option> */}
                                       </Form.Select>
                                     </Col>
                                   </Form.Group>
@@ -1269,11 +1234,10 @@ function Contracts(props) {
                                     </Col>
                                   </Form.Group>
                                   <Row>
-                                    <Col lg={12}>
+                                    <Col lg={10}>
                                       <div className="tab-bottom-btn">
-                                        {/* <Button className="btn-null btn" variant="" onClick={() => setcontractTab("contractMembers")}> */}
-                                        <Button className="btn-null btn" variant="" onClick={handleShowCancelContract}>
-                                          Cancel
+                                        <Button className="btn-null btn" variant="" onClick={() => setcontractTab("contractMembers")}>
+                                          Back
                                         </Button>
                                         <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract("generalSettings")}>
                                           Continue {">"}
@@ -1382,7 +1346,6 @@ function Contracts(props) {
                                                 coords={coords}
                                                 address={Address}
                                                 geofenceRadius={geofenceRadius}
-                                                polygonCoordinate={PolygonCoordinates}
                                               />
                                             </div>
                                           </div>
@@ -1412,9 +1375,8 @@ function Contracts(props) {
                                     </Row>
                                     <Col lg={12}>
                                       <div className="tab-bottom-btn">
-                                        {/* <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}> */}
-                                        <Button className="btn-null btn" variant="" onClick={handleShowCancelContract}>
-                                          Cancel
+                                        <Button className="btn-null btn" variant="" onClick={() => setcontractTab("generalSettings")}>
+                                          Back
                                         </Button>
                                         <Modal
                                           className="delete-location"
@@ -1927,7 +1889,6 @@ function Contracts(props) {
                                                     coords={coords}
                                                     address={Address}
                                                     geofenceRadius={geofenceRadius}
-                                                    polygonCoordinate={PolygonCoordinates}
                                                     id="2"
                                                   />}
                                                 </div>
