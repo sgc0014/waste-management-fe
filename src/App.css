@@ -339,7 +339,7 @@
 .search-box input {
   background-color: #F5F8FA;
   border: none;
-  padding: 11px 11px 11px 25px;
+  padding: 11px 11px 11px 30px;
   font-size: 14px;
 }
 
@@ -846,9 +846,9 @@ button.btn.btn-filter:focus {
   color: #7239EA;
 }
 
-button:focus:not(:focus-visible) img {
+/* button:focus:not(:focus-visible) img {
   filter: brightness(9);
-}
+} */
 
 button.btn.btn-opacity.btn {
   background: #E6DCFC;
