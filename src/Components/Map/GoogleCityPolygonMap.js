@@ -31,7 +31,7 @@ const GoogleCityPolygonMap = (props) => {
   useEffect(() => {
     initMap();
     renderToMaps(props.option);
-  }, [props.option, address]);
+  }, [props.option, address, coords]);
 
   // useEffect(() => {
   //   if (props?.polygonCoordinate) {
@@ -78,11 +78,12 @@ const GoogleCityPolygonMap = (props) => {
         // strokeWeight: 0         // DON'T SHOW CIRCLE BORDER.
       });
     }
-    // const latitude = coords?.lat ? coords?.lat : -6.226996;
-    //     const longitude = coords?.lng ? coords?.lng : 106.819894;
-    //     var center = new window.google.maps.LatLng(latitude, longitude);
-    //     bounds.extend(center);
-    //     map.fitBounds(bounds);
+    const latitude = coords?.lat ? coords?.lat : -6.226996;
+    const longitude = coords?.lng ? coords?.lng : 106.819894;
+    var center = new window.google.maps.LatLng(latitude, longitude);
+    bounds.extend(center);
+    map.fitBounds(bounds);
+    map.setCenter(center);
   };
 
   const renderCoordinate = (paths) => {
@@ -135,7 +136,7 @@ const GoogleCityPolygonMap = (props) => {
         var center = new window.google.maps.LatLng(latitude, longitude);
         bounds.extend(center);
         map.fitBounds(bounds);
-        map.setCenter(center);
+        // map.setCenter(center);
 
         coordinates = [];
       }
