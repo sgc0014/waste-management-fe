@@ -40,6 +40,8 @@ import {
   postAddCityContact,
   putUpdateCityContact,
   deleteCityContact,
+  postAddCustomerToCity,
+  postAddVehicleToCity,
 } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
@@ -48,6 +50,7 @@ import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import "../../Css/Cities.css";
 import { useLocation } from "react-router-dom";
 import ConfrimModal from "../../Components/ConfirmModal/ConfirmModal";
+import { getAllVehicles } from "../../Redux/Action/fleetAction";
 let PageSize = 10;
 
 function Cities(props) {
@@ -57,10 +60,11 @@ function Cities(props) {
   const dispatch = useDispatch();
   const { allCity, successAddedCities, successDeletedCity, selectedCityDetails,
     selectedCityContacts, selectedCityVehicles, addedContactResponse, updatedContactResponse,
-    deletedContactResponse,
+    deletedContactResponse, addCustomerToCityResponse, addVehicleToCityResponse,
     currentAction } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
-
+  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  // console.log("selectedCityDetails => ", selectedCityDetails)
   const [addCiteyshow, setaddCiteyshow] = useState(false);
   const [editCityshow, seteditCityshow] = useState(false);
   const [addCityContactshow, setaddCityContactshow] = useState(false);
@@ -96,6 +100,11 @@ function Cities(props) {
   const [confrimModalMsg, setConfirmModalMsg] = useState("")
 
   //
+  const [selectedCustomers, setSelectedCustomers] = useState([])
+  const [selectedVehicles, setSelectedVehicles] = useState([])
+  const [cityCustomerID, setCityCustomerID] = useState(null)
+  const [cityVehicleID, setCityVehicleID] = useState(null)
+
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
   const addCityHandleShow = () => setaddCiteyshow(true);
@@ -166,6 +175,7 @@ function Cities(props) {
   useEffect(() => {
     dispatch(getAllCities());
     dispatch(getAllCustomers());
+    dispatch(getAllVehicles());
   }, [browserLocation]);
 
   useEffect(() => {
@@ -178,8 +188,6 @@ function Cities(props) {
 
   useEffect(() => {
     let vehicles = 0
-
-
     selectedCityVehicles?.results.forEach((item) => {
       item?.vehicle?.forEach((vehicle) => {
         vehicles += 1
@@ -291,7 +299,6 @@ function Cities(props) {
 
   const handleEditCityContact = (contact) => {
     seteditCityContactshow(true)
-    console.log("contact", contact)
     let { name, email, position, phone, mobile, id } = contact
     setCityContactEditID(id)
     setCityContactName(name)
@@ -306,6 +313,20 @@ function Cities(props) {
     setConfirmModalMsg("Are you sure you want to delete this Contact?")
     setShowConfirmModal(true)
     setCityContactEditID(id)
+  }
+
+  const handleDeleteCityCustomer = (id) => {
+    setConfirmModalTitle("Delete City Customer")
+    setConfirmModalMsg("Are you sure you want to delete this Customer?")
+    setShowConfirmModal(true)
+    setCityCustomerID(id)
+  }
+
+  const handleDeleteCityVehicle = (id) => {
+    setConfirmModalTitle("Delete City Vehicle")
+    setConfirmModalMsg("Are you sure you want to delete this Vehicle?")
+    setShowConfirmModal(true)
+    setCityVehicleID(id)
   }
 
   useEffect(() => {
@@ -347,13 +368,116 @@ function Cities(props) {
       //let currentContacts = [...selectedCityContacts['results']]
       //let editedIndex = currentContacts.findIndex((x) => x.id === deletedContactResponse.data.id)
     }
+
+    if (currentAction === "ADD_CUSTOMER_TO_CITY_SUCCESS") {
+      setSelectedCustomers([])
+      handleClose()
+      toast.success("Customers list updated successfully")
+      selectedCityDetails['customer'] = addCustomerToCityResponse['customer']
+      onConfrimModalCancel()
+    }
+    if (currentAction === "ADD_VEHICLE_TO_CITY_SUCCESS") {
+      setSelectedVehicles([])
+      handleClose()
+      toast.success("Vehicles list updated successfully")
+      // need to update data here
+      dispatch(getCityVehicles(selectedCityDetails.id))
+      onConfrimModalCancel()
+    }
   }, [currentAction])
+
+  useEffect(() => {
+    let currentCustomerIDs = []
+    selectedCityDetails?.customer?.forEach((customer) => {
+      if (!currentCustomerIDs.includes(customer.id)) {
+        currentCustomerIDs.push(customer.id)
+      }
+      setSelectedCustomers(currentCustomerIDs)
+    })
+  }, [selectedCityDetails?.customer])
+
+  useEffect(() => {
+    let currentVehicleIDs = []
+    selectedCityVehicles?.results?.forEach((result) => {
+      result?.vehicle?.forEach((vehicle) => {
+        if (!currentVehicleIDs.includes(vehicle.id)) {
+          currentVehicleIDs.push(vehicle.id)
+        }
+      })
+      setSelectedVehicles(currentVehicleIDs)
+    })
+  }, [selectedCityVehicles])
 
   const onConfrimModalCancel = () => { setShowConfirmModal(false) }
   const onConfrimModalOkay = () => {
     if (confrimModalTitle === "Delete City Contact") {
       dispatch(deleteCityContact(cityContactEditID))
     }
+    if (confrimModalTitle === "Delete City Customer") {
+      let allCurrentCustomer = [...selectedCustomers]
+      let index = allCurrentCustomer.findIndex((x) => x === cityCustomerID)
+      if (index > -1) {
+        allCurrentCustomer.splice(index, 1)
+        let payload = {
+          "city": selectedCityDetails.id,
+          "customer": allCurrentCustomer
+        }
+        dispatch(postAddCustomerToCity(payload))
+      }
+    }
+
+    if (confrimModalTitle === "Delete City Vehicle") {
+      let allCurrentVehicle = [...selectedVehicles]
+      let index = allCurrentVehicle.findIndex((x) => x === cityVehicleID)
+      if (index > -1) {
+        allCurrentVehicle.splice(index, 1)
+        let payload = {
+          "city": selectedCityDetails.id,
+          "vehicle": allCurrentVehicle
+        }
+        dispatch(postAddVehicleToCity(payload))
+      }
+    }
+
+    else onConfrimModalCancel()
+  }
+
+  function handleChecked(e, selectedValues, allValues, setState) {
+    let check = selectedValues;
+    let idCheck = e.target.value;
+
+    if (idCheck === "all") {
+      if (check.length === allValues.length) {
+        check = [];
+      } else {
+        check = [];
+        allValues.map((member) => check.push(member.id));
+      }
+    } else if (check.includes(Number(idCheck))) {
+      var index = selectedValues.indexOf(Number(idCheck));
+      if (index > -1) {
+        check.splice(index, 1);
+      }
+    } else {
+      check.push(Number(idCheck));
+    }
+    setState([...check]);
+  }
+
+  const handleAddCustomerToCity = () => {
+    let payload = {
+      "city": selectedCityDetails.id,
+      "customer": selectedCustomers
+    }
+    dispatch(postAddCustomerToCity(payload))
+  }
+
+  const handleAddVehicleToCity = () => {
+    let payload = {
+      "city": selectedCityDetails.id,
+      "vehicle": selectedVehicles
+    }
+    dispatch(postAddVehicleToCity(payload))
   }
 
   return (
@@ -380,7 +504,7 @@ function Cities(props) {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
-                    Add Customer(s) to <span>London</span>
+                    Add Customer(s) to <span>{selectedCityDetails?.name}</span>
                   </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
@@ -393,13 +517,16 @@ function Cities(props) {
                               <Form.Check
                                 className="table-check-box"
                                 aria-label="option 1"
+                                value="all"
+                                checked={(allCustomer?.results?.length === selectedCustomers.length) && selectedCustomers.length > 0}
+                                onChange={(e) => handleChecked(e, selectedCustomers, allCustomer?.results, setSelectedCustomers)}
                               />
                             </th>
                             <th>CUSTOMER Name</th>
                             <th>Type</th>
                             <th>City</th>
                             <th>ZONE</th>
-                            <th>CONTACT INFORMATION</th>
+                            {/* <th>CONTACT INFORMATION</th> */}
                             <th>CREATED BY</th>
                           </tr>
                         </thead>
@@ -412,6 +539,9 @@ function Cities(props) {
                                     <Form.Check
                                       className="table-check-box"
                                       aria-label="option 1"
+                                      value={customer.id}
+                                      checked={selectedCustomers.includes(customer.id)}
+                                      onChange={(e) => handleChecked(e, selectedCustomers, allCustomer?.results, setSelectedCustomers)}
                                     />
                                   </td>
                                   <td>{customer?.customer_name}</td>
@@ -425,78 +555,12 @@ function Cities(props) {
                                       <span class="table-badge" key={index}>{item?.name}</span>
                                     ))}
                                   </td>
-                                  <td></td>
+                                  {/* <td></td> */}
                                   <td>{customer?.created_by?.username}</td>
                                 </tr>
                               )
                             })
                           }
-                          {/* <tr>
-                            <td>
-                              <Form.Check
-                                className="table-check-box"
-                                aria-label="option 1"
-                              />
-                            </td>
-                            <td>London 41</td>
-                            <td>Sub-Contractor</td>
-                            <td>London</td>
-                            <td>
-                              <span class="table-badge">Zone A</span>
-                            </td>
-                            <td>Jhone | 23, street London +30 5678 445 454</td>
-                            <td>Supervisor</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Form.Check
-                                className="table-check-box"
-                                aria-label="option 1"
-                              />
-                            </td>
-                            <td>Customer 2</td>
-                            <td>Contractor</td>
-                            <td>London</td>
-                            <td>
-                              <span class="table-badge">Zone A</span>
-                            </td>
-                            <td>Jhone | 23, street London +30 5678 445 454</td>
-                            <td>Supervisor</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Form.Check
-                                className="table-check-box"
-                                aria-label="option 1"
-                                checked
-                              />
-                            </td>
-                            <td>Customer</td>
-                            <td>Contractor</td>
-                            <td>London</td>
-                            <td>
-                              <span class="table-badge">Zone A</span>
-                            </td>
-                            <td>Jhone | 23, street London +30 5678 445 454</td>
-                            <td>Supervisor</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Form.Check
-                                className="table-check-box"
-                                aria-label="option 1"
-                                checked
-                              />
-                            </td>
-                            <td>Customer</td>
-                            <td>Contractor</td>
-                            <td>London</td>
-                            <td>
-                              <span class="table-badge">Zone A</span>
-                            </td>
-                            <td>Jhone | 23, street London +30 5678 445 454</td>
-                            <td>Supervisor</td>
-                          </tr> */}
                         </tbody>
                       </Table>
                     </div>
@@ -507,10 +571,12 @@ function Cities(props) {
                     <Button
                       className="london-btn btn-null me-3"
                       variant="#fff"
+                      onClick={() => handleAddCustomerToCity()}
+                      disabled={selectedCustomers?.length === 0}
                     >
                       <img src={addicon} alt="" />
 
-                      Add Selected (2)
+                      Add Selected ({selectedCustomers?.length})
                     </Button>
                   </div>
 
@@ -526,7 +592,7 @@ function Cities(props) {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
-                    Add Vehicle (s) to <span>London</span>
+                    Add Vehicle (s) to <span>{selectedCityDetails?.name}</span>
                   </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
@@ -539,6 +605,9 @@ function Cities(props) {
                               <Form.Check
                                 className="table-check-box"
                                 aria-label="option 1"
+                                value="all"
+                                checked={(allVehicle?.results?.length === selectedVehicles.length) && selectedVehicles.length > 0}
+                                onChange={(e) => handleChecked(e, selectedVehicles, allVehicle?.results, setSelectedVehicles)}
                               />
                             </th>
                             <th>Name</th>
@@ -550,54 +619,33 @@ function Cities(props) {
                           </tr>
                         </thead>
                         <tbody>
-                          <tr>
-                            <td>
-                              <Form.Check
-                                className="table-check-box"
-                                aria-label="option 1"
-                              />
-                            </td>
-                            <td className="add-vechicle-active">as-dfg45</td>
-                            <td>Cybertruck</td>
-                            <td>London Sub-Contractor</td>
-                            <td>
-                              <span class="table-badge city-badge">See Schedule   </span>
-                            </td>
-                            <td><span className="driver-name">Panos Karafskl</span></td>
-                            <td>Supervisor</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Form.Check
-                                className="table-check-box"
-                                aria-label="option 1"
-                              />
-                            </td>
-                            <td className="add-vechicle-active">Customer 2</td>
-                            <td>Contractor</td>
-                            <td>London</td>
-                            <td>
-                              <span class="table-badge city-badge">See Schedule   </span>
-                            </td>
-                            <td><span className="driver-name">Panos Karafskl</span></td>
-                            <td>Supervisor</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Form.Check
-                                className="table-check-box"
-                                aria-label="option 1"
-                              />
-                            </td>
-                            <td className="add-vechicle-active">Customer 2</td>
-                            <td>Contractor</td>
-                            <td>London</td>
-                            <td>
-                              <span class="table-badge city-badge">See Schedule</span>
-                            </td>
-                            <td><span className="driver-name">Panos Karafskl</span></td>
-                            <td>Supervisor</td>
-                          </tr>
+                          {
+                            allVehicle?.results?.map((vehicle, index) => {
+                              return (
+                                <tr key={index}>
+                                  <td>
+                                    <Form.Check
+                                      className="table-check-box"
+                                      aria-label="option 1"
+                                      value={vehicle.id}
+                                      checked={selectedVehicles.includes(vehicle.id)}
+                                      onChange={(e) => handleChecked(e, selectedVehicles, allVehicle?.results, setSelectedVehicles)}
+                                    />
+                                  </td>
+                                  <td className="add-vechicle-active">{vehicle?.vehicle_name}</td>
+                                  <td>{vehicle?.vehicle_type?.name}</td>
+                                  <td>{vehicle?.customer?.map((customer, key) => (<span key={key}>{customer?.name}</span>))}</td>
+                                  <td>
+                                    <span class="table-badge city-badge">See Schedule   </span>
+                                  </td>
+                                  <td>
+                                    {vehicle?.driver?.map((driver, key) => (<span className="driver-name" key={key}>{driver?.name}</span>))}
+                                  </td>
+                                  <td>{vehicle?.created_by?.email}</td>
+                                </tr>
+                              )
+                            })
+                          }
                         </tbody>
                       </Table>
                     </div>
@@ -606,6 +654,7 @@ function Cities(props) {
                 <Modal.Footer>
                   <div className="model-footer-left">
                     <Button
+                      onClick={() => handleAddVehicleToCity()}
                       className="london-btn btn-null"
                       variant="#fff"
                     >
@@ -1508,7 +1557,7 @@ function Cities(props) {
 
                                                           customer?.zone?.map((zone, index) => (
                                                             <span key={index} className="table-badge">
-                                                              {zone}
+                                                              {zone?.name}
                                                             </span>
                                                           ))
                                                         }
@@ -1516,7 +1565,7 @@ function Cities(props) {
                                                       <td>{customer?.created_by}</td>
                                                       <td>
                                                         <div className="deleteAction">
-                                                          <img src={deleteicon} alt="deleteIcon" />
+                                                          <img src={deleteicon} alt="deleteIcon" onClick={() => handleDeleteCityCustomer(customer.id)} />
                                                         </div>
                                                       </td>
                                                     </tr>
@@ -1663,7 +1712,7 @@ function Cities(props) {
                                                       <td>{item?.created_by?.username}</td>
                                                       <td>
                                                         <div className="deleteAction">
-                                                          <img src={deleteicon} />
+                                                          <img src={deleteicon} alt="deleteIcon" onClick={() => handleDeleteCityVehicle(vehicle.id)} />
                                                         </div>
                                                       </td>
                                                     </tr>)
