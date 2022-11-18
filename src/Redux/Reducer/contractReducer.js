@@ -174,17 +174,17 @@ const contractReducer = (state = initialState, action) => {
         currentAction: action.type
       };
 
-      case DELETE_SINGLE_CONTRACT_REQUEST:
-        return {
-          ...state,
-          loadingDeleteSingleCotnract:true,
-          currentAction: action.type
-        }
+    case DELETE_SINGLE_CONTRACT_REQUEST:
+      return {
+        ...state,
+        loadingDeleteSingleCotnract: true,
+        currentAction: action.type
+      }
     case DELETE_SINGLE_CONTRACT:
       return {
         ...state,
         deletedContractDetails: action.payload,
-        loadingDeleteSingleCotnract:false,
+        loadingDeleteSingleCotnract: false,
         currentAction: action.type
       }
 
