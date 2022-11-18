@@ -78,6 +78,11 @@ const GoogleCityPolygonMap = (props) => {
         // strokeWeight: 0         // DON'T SHOW CIRCLE BORDER.
       });
     }
+    // const latitude = coords?.lat ? coords?.lat : -6.226996;
+    //     const longitude = coords?.lng ? coords?.lng : 106.819894;
+    //     var center = new window.google.maps.LatLng(latitude, longitude);
+    //     bounds.extend(center);
+    //     map.fitBounds(bounds);
   };
 
   const renderCoordinate = (paths) => {
@@ -125,10 +130,11 @@ const GoogleCityPolygonMap = (props) => {
             position: window.google.maps.ControlPosition.RIGHT_CENTER,
           }
         });
-        map.fitBounds(bounds);
         const latitude = coords?.lat ? coords?.lat : -6.226996;
         const longitude = coords?.lng ? coords?.lng : 106.819894;
         var center = new window.google.maps.LatLng(latitude, longitude);
+        bounds.extend(center);
+        map.fitBounds(bounds);
         map.setCenter(center);
 
         coordinates = [];
