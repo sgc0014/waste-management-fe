@@ -9,6 +9,12 @@ import {
   POST_ADD_CITY_CONTACT,
   PUT_UPDATE_CITY_CONTACT,
   DELETE_CITY_CONTACT,
+  ADD_CUSTOMER_TO_CITY_REQUEST,
+  ADD_CUSTOMER_TO_CITY_ERROR,
+  ADD_CUSTOMER_TO_CITY_SUCCESS,
+  ADD_VEHICLE_TO_CITY_REQUEST,
+  ADD_VEHICLE_TO_CITY_SUCCESS,
+  ADD_VEHICLE_TO_CITY_ERROR,
 } from "./types.js";
 
 // Get one city details
@@ -107,6 +113,65 @@ export const deleteCityContact = (id) => (dispatch) =>
 const deleteCityContactResponse = (deletedContactRes) => {
   return { type: DELETE_CITY_CONTACT, payload: deletedContactRes };
 };
+
+// ADD Customer to city
+const addCustomerToCityRequest = () => ({
+  type: ADD_CUSTOMER_TO_CITY_REQUEST,
+})
+
+const addCustomerToCityError = (error) => ({
+  type: ADD_CUSTOMER_TO_CITY_ERROR,
+  addCustomerToCityError: error
+})
+
+const addCustomerToCitySuccess = (response) => ({
+  type: ADD_CUSTOMER_TO_CITY_SUCCESS,
+  addCustomerToCityResponse: response
+})
+
+export const postAddCustomerToCity = (data) => dispatch => {
+  dispatch(addCustomerToCityRequest())
+  axios
+    .post(`city/AddCustomerToCity/`, data)
+    .then((response) => {
+      if (response.status == 200) {
+        dispatch(addCustomerToCitySuccess(response?.data))
+      } else dispatch(addCustomerToCityError(response))
+    })
+    .catch((error) => {
+      dispatch(addCustomerToCityError(error.response))
+    })
+}
+
+
+// ADD Vehicle to city
+const addVehicleToCityRequest = () => ({
+  type: ADD_VEHICLE_TO_CITY_REQUEST,
+})
+
+const addVehicleToCityError = (error) => ({
+  type: ADD_VEHICLE_TO_CITY_ERROR,
+  addVehicleToCityError: error
+})
+
+const addVehicleToCitySuccess = (response) => ({
+  type: ADD_VEHICLE_TO_CITY_SUCCESS,
+  addVehicleToCityResponse: response
+})
+
+export const postAddVehicleToCity = (data) => dispatch => {
+  dispatch(addVehicleToCityRequest())
+  axios
+    .post(`city/AddVehicleToCity/`, data)
+    .then((response) => {
+      if (response.status == 200) {
+        dispatch(addVehicleToCitySuccess(response?.data))
+      } else dispatch(addVehicleToCityError(response))
+    })
+    .catch((error) => {
+      dispatch(addVehicleToCityError(error.response))
+    })
+}
 
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
