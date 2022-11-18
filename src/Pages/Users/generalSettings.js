@@ -40,13 +40,21 @@ import {
   updateSingleUser,
   getCompanyDetail,
   UpdateCompanyDetails,
-  addCompanyDetails
+  addCompanyDetails,
+  getProfileDetails
 } from "../../Redux/Action/userAction.js";
+import {
+  getMyContractDetails,
+  getCountryInfo,
+  GetContractMapCoverage,
+  GetContractGeneralSetting
+} from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
 
 const GeneralSettings = (props) => {
   const { show, handleClose, handleShow } = props;
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser, companyDetails, successUpdateCompanyDetails, addedCompanyDetails, currentAction } = useSelector((state) => state.userReducer);
+  const { singleUser, userProfile, allRoles, successDeleteUser, successUpdateUser, companyDetails, successUpdateCompanyDetails, addedCompanyDetails, currentAction } = useSelector((state) => state.userReducer);
+  const { MyContracts, countryData, GeneralSettingByContract, MapCoverageByContract } = useSelector((state) => state.contractReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [InviteUserShow, setShow] = useState(false);
@@ -62,7 +70,9 @@ const GeneralSettings = (props) => {
   const [CompanyState, setCompanyState] = useState("");
   const [CompanyCity, setCompanyCity] = useState("");
   const [CompanyAddress, setCompanyAddress] = useState("");
+  const [countryOptions, setCountryOptions] = useState([]);
   const [CompanyTimezone, setCompanyTimezone] = useState("");
+  const [timezoneOptions, setTimezoneOptions] = useState([]);
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const InviteUserHandleClose = () => setShow(false);
@@ -74,20 +84,50 @@ const GeneralSettings = (props) => {
     let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
     const User_Id = decodedData?.user_id;
     setuserId(User_Id);
-    dispatch(getSingleUser(User_Id));
     dispatch(getAllRoles());
+    dispatch(getProfileDetails(User_Id));
     dispatch(getCompanyDetail(User_Id));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    dispatch(getMyContractDetails());
+    dispatch(getCountryInfo());
   }, []);
 
   useEffect(() => {
-    if (singleUser) {
-      setFirstName(singleUser.first_name);
-      setLastName(singleUser.last_name);
-      setEmail(singleUser.email);
-      setRole(singleUser?.role?.id);
+    setCountryOptions(countryData)
+  }, [countryData])
+
+  useEffect(() => {
+    if (userProfile) {
+      setCompanyName(userProfile.first_name + ' ' + userProfile.last_name);
     }
-  }, [singleUser]);
+  }, [userProfile]);
+
+  useEffect(() => {
+    let selectedCity = countryData?.find((x) => x.name === CompanyCountry)
+    if (selectedCity) {
+      setTimezoneOptions(selectedCity?.timezones)
+    }
+  }, [CompanyCountry])
+
+  useEffect(() => {
+    if (MyContracts && MyContracts?.id) {
+      setCompanyName(MyContracts.contract_name);
+      dispatch(GetContractGeneralSetting(MyContracts.id));
+      dispatch(GetContractMapCoverage(MyContracts.id));
+    }
+  }, [MyContracts]);
+
+  useEffect(() => {
+    if (GeneralSettingByContract) {
+      setCompanyCountry(GeneralSettingByContract.country);
+      setCompanyTimezone(GeneralSettingByContract.timezone);
+    }
+  }, [GeneralSettingByContract]);
+
+  useEffect(() => {
+    if (MapCoverageByContract) {
+      setCompanyAddress(MapCoverageByContract.address);
+    }
+  }, [MapCoverageByContract]);
 
   useEffect(() => {
     if (companyDetails) {
@@ -189,7 +229,7 @@ const GeneralSettings = (props) => {
       "user": userId
     }
 
-    if(companyDetails?.id){
+    if (companyDetails?.id) {
       dispatch(UpdateCompanyDetails(apiPayload));
       return
     }
@@ -244,10 +284,15 @@ const GeneralSettings = (props) => {
                           Country
                         </Form.Label>
                         <Col sm={9}>
-                          <Form.Select aria-label="company name" value={CompanyCountry} onChange={(e) => setCompanyCountry(e.target.value)}>
-                            <option>Select Country</option>
-                            <option value="3">India(in)</option>
-                            <option value="1">Usa</option>
+                          <Form.Select aria-label="Default select example"
+                            value={CompanyCountry} onChange={(e) => setCompanyCountry(e.target.value)}
+                          >
+                            <option value="">Open this select menu</option>
+                            {
+                              countryOptions?.map((country) => (
+                                <option value={country?.name}>{country?.name} ({country?.alpha2Code})</option>
+                              ))
+                            }
                           </Form.Select>
                         </Col>
                       </Col>
@@ -301,10 +346,11 @@ const GeneralSettings = (props) => {
                           Time Zone
                         </Form.Label>
                         <Col sm={9}>
-                          <Form.Select aria-label="company name" value={CompanyTimezone} onChange={(e) => setCompanyTimezone(e.target.value)}>
-                            <option value="0">UTC -10:00 (Hawaii)</option>
-                            <option value="1">UTC -11:00 (Hawaii)</option>
-                            <option value="2">UTC -12:00 (Hawaii)</option>
+                          <Form.Select aria-label="Default select example" value={CompanyTimezone} onChange={(e) => setCompanyTimezone(e.target.value)}>
+                            <option value="">Open this select menu</option>
+                            {timezoneOptions?.map((timezone) => (
+                              <option value={timezone}>{timezone}</option>
+                            ))}
                           </Form.Select>
                         </Col>
                       </Col>

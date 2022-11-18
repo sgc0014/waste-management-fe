@@ -81,7 +81,7 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
 // Get single user
 export const getSingleUser = (id) => (dispatch) =>
   axios
-    .get(`/contract/operateSingleCustomerUser/${id}`)
+    .get(`/contract/operateSingleCustomerUser/${id}/`)
     .then((response) => dispatch(getSingleUserResponse(response.data)));
 
 export const getSingleUserResponse = (AddedCustomer) => {
@@ -276,6 +276,7 @@ export const getLoginResponse = (res) => {
     localStorage.setItem("email", res.data.email)
     localStorage.setItem("token", res.data.token.access);
     localStorage.setItem("profileImage", res.data.profile_image);
+    localStorage.setItem("licence_plate", JSON.stringify(res.data.liscense_plate));
     var role = "customer";
     if (res.data.is_admin) {
       role = "admin";
@@ -421,7 +422,7 @@ export const postUpdateProfilePictureResponse = (response) => {
 // Get company details 
 export const getCompanyDetail = (id) => (dispatch) =>
   axios
-    .get(`user/getCompanyDetail/${id}`)
+    .get(`user/getCompanyDetail/${id}/`)
     .then((response) => dispatch(CompanyDetailsResponse(response.data)))
 
 export const CompanyDetailsResponse = (response) => {

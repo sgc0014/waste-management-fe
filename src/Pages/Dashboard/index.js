@@ -89,6 +89,11 @@ function Dashboard(props) {
     let base64 = base64Url.replace('-', '+').replace('_', '/');
     let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
     const User_Id = decodedData?.user_id;
+    var retrievedData = localStorage.getItem("licence_plate");
+    var valuearray = [];
+    if (retrievedData) {
+      valuearray = JSON.parse(retrievedData);
+    }
     const filter = {
       $schema: "http://powerbi.com/product/schema#basic",
       target: {
@@ -96,11 +101,13 @@ function Dashboard(props) {
         column: "user_id"
       },
       operator: "In",
-      values: [User_Id.toString()]
+      values: valuearray
       // values: ["user::0ac04791-46bd-4c53-b5d0-66ba13f653ea"]
     };
     setFilter({ ...filter });
   }, []);
+
+  console.log("fileter ==> ", Filter);
 
   return (
     <>

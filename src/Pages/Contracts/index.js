@@ -254,7 +254,7 @@ function Contracts(props) {
       let requiredCheck = false;
       var invitedMembers = ContactMembers[0]?.invited;
       if (!invitedMembers && contractActionType === 'add') {
-        toast.error("Please invite atleast one contract member");
+        toast.error("Please invite atleast one contact member");
         requiredCheck = true;
       }
       if (requiredCheck) {

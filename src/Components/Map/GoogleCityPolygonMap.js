@@ -3,7 +3,6 @@ import { render } from "react-dom";
 // import Map from "./Map";
 
 let map;
-let bounds = new window.google.maps.LatLngBounds();
 let sub_area;
 let coordinates = [];
 let color = [
@@ -18,6 +17,7 @@ let color = [
 ];
 
 const GoogleCityPolygonMap = (props) => {
+  let bounds = new window.google.maps.LatLngBounds();
   const { address, coords, geofenceRadius, type } = props;
   const [selectedOptions, setselectedOptions] = useState([]);
   const [options, setoptions] = useState([]);
