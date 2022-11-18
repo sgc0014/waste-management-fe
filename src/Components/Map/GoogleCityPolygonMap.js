@@ -31,7 +31,7 @@ const GoogleCityPolygonMap = (props) => {
   useEffect(() => {
     initMap();
     renderToMaps(props.option);
-  }, [props.option, address]);
+  }, [props.option, address, coords]);
 
   // useEffect(() => {
   //   if (props?.polygonCoordinate) {
@@ -78,6 +78,12 @@ const GoogleCityPolygonMap = (props) => {
         // strokeWeight: 0         // DON'T SHOW CIRCLE BORDER.
       });
     }
+    const latitude = coords?.lat ? coords?.lat : -6.226996;
+    const longitude = coords?.lng ? coords?.lng : 106.819894;
+    var center = new window.google.maps.LatLng(latitude, longitude);
+    bounds.extend(center);
+    map.fitBounds(bounds);
+    map.setCenter(center);
   };
 
   const renderCoordinate = (paths) => {
@@ -99,19 +105,9 @@ const GoogleCityPolygonMap = (props) => {
     // selectedOptions.forEach((option) => {
     if (option?.geojson) {
       if (option.geojson.type === "MultiPolygon") {
-        // if (props?.polygonCoordinate) {
-        //   renderCoordinate(props?.polygonCoordinate);
-        // }
-        // else {
         renderCoordinate(option.geojson.coordinates[0][0]);
-        // }
       } else if (option.geojson.type === "Polygon") {
-        // if (props?.polygonCoordinate) {
-        //   renderCoordinate(props?.polygonCoordinate);
-        // }
-        // else {
         renderCoordinate(option.geojson.coordinates[0]);
-        // }
       } else {
         alert("option.geojson.type: MultiPolygon & Polygon");
       }
@@ -129,8 +125,18 @@ const GoogleCityPolygonMap = (props) => {
         });
 
         sub_area.setMap(map);
-        map.setOptions({ maxZoom: 10 });
+        map.setOptions({
+          maxZoom: 10,
+          zoomControlOptions: {
+            position: window.google.maps.ControlPosition.RIGHT_CENTER,
+          }
+        });
+        const latitude = coords?.lat ? coords?.lat : -6.226996;
+        const longitude = coords?.lng ? coords?.lng : 106.819894;
+        var center = new window.google.maps.LatLng(latitude, longitude);
+        bounds.extend(center);
         map.fitBounds(bounds);
+        // map.setCenter(center);
 
         coordinates = [];
       }

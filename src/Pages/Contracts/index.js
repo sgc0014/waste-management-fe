@@ -374,10 +374,9 @@ function Contracts(props) {
         "address": Address,
         "geofence_radius": geofenceRadius,
         "contract": successAddedContract?.data?.id,
-        "coordinates": { address: coords, polygon: PolygonCoordinates },
+        "coordinates": { address: coords, polygon: selectedOption },
         "city": CityRegion
       };
-      console.log("check geofence data => ", mapData);
       dispatch(AddContractMapCoverage(mapData));
       dispatch(setInitialVal());
       toast.success("Contract created successfully");
@@ -427,7 +426,9 @@ function Contracts(props) {
       const mapData = {
         "address": Address,
         "geofence_radius": geofenceRadius,
-        "contract": ContractId
+        "contract": ContractId,
+        "coordinates": { address: coords, polygon: selectedOption },
+        "city": CityRegion
       };
       dispatch(UpdateContractMapCoverage(MapCoverageId, mapData));
       dispatch(setInitialVal());
@@ -550,9 +551,10 @@ function Contracts(props) {
       setMapCoverageId(MapCoverageByContract.id);
       setAddress(MapCoverageByContract.address);
       setgeofenceRadius(MapCoverageByContract.geofence_radius);
-      setPolygonCoordinates(MapCoverageByContract?.coordinates?.polygon);
+      addCitiesMarkerToMap(MapCoverageByContract?.coordinates?.polygon);
       setcoords(MapCoverageByContract?.coordinates?.address);
-      setCityRegion(MapCoverageByContract.city);
+      // setPolygonCoordinates(MapCoverageByContract?.coordinates?.polygon);
+      // setCityRegion(MapCoverageByContract.city);
     }
   }, [MapCoverageByContract]);
 
@@ -653,7 +655,6 @@ function Contracts(props) {
     setCityRegion(data.display_name);
     setCitiesAutocompleteList([]);
     // setCityCoords(coords);
-    console.log("check sleected option val ==> ", data);
     setselectedOption(data);
   };
 
@@ -949,7 +950,7 @@ function Contracts(props) {
                                       </Form.Group>
                                     </Col>
                                     <Col lg={12}>
-                                      <div className="tab-bottom-btn">
+                                      <div className="tab-bottom-btn" style={{ float: "right" }}>
                                         <Button className="btn-fill btn" variant="" onClick={() => handleSaveContract('accountInfo')}>
                                           Continue {">"}
                                         </Button>
@@ -1147,14 +1148,9 @@ function Contracts(props) {
                                             <option value={country?.name}>{country?.name} ({country?.alpha2Code})</option>
                                           ))
                                         }
-                                        {/* <option>American Samoa(AS)</option>
-                                        <option>Australia (AU)</option>
-                                        <option>Greece (GR)</option>
-                                        <option>India (IN)</option> */}
                                       </Form.Select>
                                     </Col>
                                   </Form.Group>
-
                                   <Form.Group as={Row} className="mb-3" controlId="formHorizontalPassword">
                                     <Form.Label column sm={4}>
                                       Timezone <span className="require-star">*</span>
@@ -1165,9 +1161,6 @@ function Contracts(props) {
                                         {timezoneOptions?.map((timezone) => (
                                           <option value={timezone}>{timezone}</option>
                                         ))}
-                                        {/* <option>(GMT+2:00) Athens</option>
-                                        <option>(UTC-04:00) Atlantic</option>
-                                        <option>(UTC−08:00) Pacific</option> */}
                                       </Form.Select>
                                     </Col>
                                   </Form.Group>
@@ -1353,7 +1346,6 @@ function Contracts(props) {
                                                 coords={coords}
                                                 address={Address}
                                                 geofenceRadius={geofenceRadius}
-                                                polygonCoordinate={PolygonCoordinates}
                                               />
                                             </div>
                                           </div>
@@ -1897,7 +1889,6 @@ function Contracts(props) {
                                                     coords={coords}
                                                     address={Address}
                                                     geofenceRadius={geofenceRadius}
-                                                    polygonCoordinate={PolygonCoordinates}
                                                     id="2"
                                                   />}
                                                 </div>

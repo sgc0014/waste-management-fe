@@ -12,7 +12,7 @@ import {
   Dropdown,
   SplitButton,
 } from "react-bootstrap";
-
+import { Buffer } from 'buffer';
 import type from "react-bootstrap/Form";
 import bellIcon from "../../assets/images/bell.svg";
 import chart from "../../../src/assets/images/chart.svg";
@@ -74,6 +74,7 @@ function Dashboard(props) {
   const [viewVehicleShow, setViewShow] = useState(false);
   const [showText, setShowText] = useState(false);
   const [EmbedUrl, setEmbedUrl] = useState("");
+  const [Filter, setFilter] = useState({});
 
   const viewVehicleHandleClose = () => setViewShow(false);
   const viewVehicleHandleShow = () => setViewShow(true);
@@ -81,20 +82,24 @@ function Dashboard(props) {
   const deleteModalhandleShow = () => deleteModaSetShow(true);
   const schedule = () => setShowText(!false);
 
-  const filter = {
-    $schema: "http://powerbi.com/product/schema#basic",
-    target: {
-      table: "waste-management-csv",
-      column: "user_id"
-    },
-    operator: "In",
-    values: ["user::0ac04791-46bd-4c53-b5d0-66ba13f653ea"]
-  };
-
   useEffect(() => {
     dispatch(getPowerAPIToken());
-    console.log("Base url =======> ", process.env.BASE_API_URL);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
+    let base64Url = localStorage.getItem("token").split('.')[1]; // token you get
+    let base64 = base64Url.replace('-', '+').replace('_', '/');
+    let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
+    const User_Id = decodedData?.user_id;
+    const filter = {
+      $schema: "http://powerbi.com/product/schema#basic",
+      target: {
+        table: "waste-management-csv",
+        column: "user_id"
+      },
+      operator: "In",
+      values: [User_Id.toString()]
+      // values: ["user::0ac04791-46bd-4c53-b5d0-66ba13f653ea"]
+    };
+    setFilter({ ...filter });
   }, []);
 
   return (
@@ -1009,7 +1014,7 @@ function Dashboard(props) {
                   "https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&groupId=bf32a6c6-e386-4548-ba89-895170a4644f&pageName=ReportSection23e78651ef2b2f1a9db5&navContentPaneEnabled=false",
                 accessToken: PowerBIToken?.data?.access_token,
                 tokenType: models.TokenType.Aad,
-                filters: [filter],
+                filters: [Filter],
                 settings: {
                   panes: {
                     filters: {
