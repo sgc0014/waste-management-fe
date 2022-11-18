@@ -360,6 +360,9 @@ const GeneralSettings = (props) => {
                 <div className="profile_page_button setting-page-btn">
                   <button type="button" class="zone-btn-save btn" onClick={() => handleUpdateCompanyDetails()}>Save</button>
                   {/* <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
+                  <Button variant="" className="btn-delete-settings">
+                  Delete
+                  </Button>
                   <Button variant="" className="btn-null" onClick={() => setActionType('view')}>
                     Cancel
                   </Button>

@@ -275,26 +275,30 @@ a.reset-time.nav-link {
 .contract-data-box .contract-box-one>.row,
 .contact-box-two>.row,
 .contact-box-three>.row,
-.contact-box-four > .row,
-.contact-box-five > .row{
+.contact-box-four>.row,
+.contact-box-five>.row {
     justify-content: center;
 }
 
-.contact-box-four{
+.contact-box-four {
     padding: 16px 0 53px 0;
 }
-.contact-box-five{
+
+.contact-box-five {
     padding: 28px 0 88px 0;
     border-top: 1px solid #EFF2F5;
 }
-.contact-box-six{
+
+.contact-box-six {
     padding: 37px 0 54px 0;
     border-top: 1px solid #EFF2F5;
 }
-.contact-box-six > .row{
+
+.contact-box-six>.row {
     justify-content: flex-end;
     margin-right: 39px;
 }
+
 .contract-data-box label {
     font-style: normal;
     font-weight: 400;
@@ -390,20 +394,105 @@ a.reset-time.nav-link {
     color: #FFFFFF;
     margin-right: 10px;
 }
-.password-btn-box .resent:focus{
+
+.password-btn-box .resent:focus {
     background-color: #108ED5;
     color: #fff;
 
 }
-.password-btn-box .reset-password{
+
+.password-btn-box .reset-password {
     border: 1px solid #009EF7;
     color: #009EF7;
 }
-.password-btn-box button.btn.reset-password.btn:focus{
+
+.password-btn-box button.btn.reset-password.btn:focus {
     border-color: #108ED5 !important;
     color: #108ED5 !important;
 }
 
-.edit-contract-box .form-sub-text{
+.edit-contract-box .form-sub-text {
     margin-top: 37px;
+}
+
+
+/* Custom Fields */
+.custom-fields-tabs {
+    background: #FFFFFF;
+    padding: 14px 0;
+    box-shadow: 0px 10px 35px rgba(56, 71, 109, 0.075);
+    border-radius: 11.05px;
+    margin-top: 30px;
+}
+
+.custom-fields-tabs .btn.btn-fill {
+    margin-right: 36px;
+    margin-bottom: 43px;
+}
+
+.custom-fields-tabs ul.nav-tabs li.nav-item button {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 19px;
+    text-transform: uppercase;
+    color: #3F4254;
+    display: unset;
+    width: 189px;
+    border: none;
+    padding-bottom: 19px;
+    border-bottom: none;
+}
+
+.custom-fields-tabs ul.nav-tabs li.nav-item .nav-link.active {
+    border-bottom: 1px solid #7239EA;
+}
+
+.custom-fields-tab-detail-box {
+    padding: 0 15px;
+}
+
+.custom-fields-tab-detail-box form>.row {
+    justify-content: center;
+}
+
+.add-new-field input,
+.add-new-field input:focus {
+    background-color: #F5F8FA;
+    border: none;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #82828b;
+}
+
+.add-new-field .modal-footer {
+    border-top: 1px solid #EFF2F5;
+}
+.add-new-field .modal-footer button{
+    min-width: 80px;
+    text-align: center;
+    justify-content: center;
+}
+.add-new-field .form-check-input[type='checkbox']{
+    padding: 0;
+    margin-left: 10px;
+    border-radius: 6.28875px;
+}
+.btn-fill-red{
+    background-color: #EF0C1A;
+    padding: 11px 17px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;   
+    color: #fff;
+    border: none;
+}
+.btn-fill-red:hover{
+    background-color: #EF0C1A;
+}
+.custom-fields-delete-model .modal-footer{
+    justify-content: flex-end;
+    border-top: 1px solid #EFF2F5;
 }

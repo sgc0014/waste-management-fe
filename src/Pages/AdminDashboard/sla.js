@@ -49,16 +49,14 @@ const SLA = (props) => {
                             <div className="table-top-left">
                                 <Form.Group className="search-box" controlId="formBasicEmail">
                                     <BiSearch />
-                                    <Form.Control type="search" placeholder="Search" />
+                                    <Form.Control type="search" placeholder="Search SLAs" />
                                 </Form.Group>
                             </div>
                             <div className="table-top-right">
                                 <Nav.Link href="/zones/add">
                                     <Button
                                         variant=""
-                                        className="btn btn-fill"
-
-                                    >
+                                        className="btn btn-fill">
                                         <img src={addIconColor} alt="" /> Add New SLA
                                     </Button>
                                 </Nav.Link>
@@ -92,9 +90,7 @@ const SLA = (props) => {
                                             />
                                         </td>
                                         <td>Default SLA</td>
-                                        <td>
-                                            Default
-                                        </td>
+                                        <td>Default</td>
                                         <td>3 days ago</td>
                                         <td>10 Mar 2022, 22:00</td>
                                         <td>
