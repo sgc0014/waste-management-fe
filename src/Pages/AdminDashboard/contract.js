@@ -353,7 +353,7 @@ const AdminContract = (props) => {
                                                     <Col lg={6}>
                                                         <Form.Group as={Row} className="mb-4" controlId="formHorizontalEmail">
                                                             <Form.Label column sm={4}>
-                                                                Country <span className="require-star">*</span>
+                                                                Country<span className="require-star">*</span>
                                                             </Form.Label>
                                                             <Col sm={8}>
                                                                 <Form.Control

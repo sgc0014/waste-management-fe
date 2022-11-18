@@ -8,6 +8,12 @@ import {
   POST_ADD_CITY_CONTACT,
   PUT_UPDATE_CITY_CONTACT,
   DELETE_CITY_CONTACT,
+  ADD_CUSTOMER_TO_CITY_SUCCESS,
+  ADD_CUSTOMER_TO_CITY_REQUEST,
+  ADD_CUSTOMER_TO_CITY_ERROR,
+  ADD_VEHICLE_TO_CITY_REQUEST,
+  ADD_VEHICLE_TO_CITY_ERROR,
+  ADD_VEHICLE_TO_CITY_SUCCESS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -84,7 +90,55 @@ const cityReducer = (state = initialState, action) => {
         deletedContactResponse: action.payload,
         currentAction: action.type
       }
-      
+
+    case ADD_CUSTOMER_TO_CITY_REQUEST:
+      return {
+        ...state,
+        addCustomerToCityLoading: true,
+        currentAction: action.type
+      }
+
+    case ADD_CUSTOMER_TO_CITY_ERROR:
+      return {
+        ...state,
+        addCustomerToCityLoading: false,
+        addCustomerToCityError: action.addCustomerToCityError,
+        currentAction: action.type
+      }
+
+    case ADD_CUSTOMER_TO_CITY_SUCCESS:
+      return {
+        ...state,
+        addCustomerToCityLoading: false,
+        addCustomerToCityError: null,
+        addCustomerToCityResponse: action.addCustomerToCityResponse,
+        currentAction: action.type
+      }
+
+    case ADD_VEHICLE_TO_CITY_REQUEST:
+      return {
+        ...state,
+        addVehicleToCityLoading: true,
+        currentAction: action.type
+      }
+
+    case ADD_VEHICLE_TO_CITY_ERROR:
+      return {
+        ...state,
+        addVehicleToCityLoading: false,
+        addVehicleToCityError: action.addVehicleToCityError,
+        currentAction: action.type
+      }
+
+    case ADD_VEHICLE_TO_CITY_SUCCESS:
+      return {
+        ...state,
+        addVehicleToCityLoading: false,
+        addVehicleToCityError: null,
+        addVehicleToCityResponse: action.addVehicleToCityResponse,
+        currentAction: action.type
+      }
+
     default:
       return state;
   }

@@ -43,7 +43,7 @@ const Setup = (props) => {
                                         <div className="setup-icon">
                                             <img src={WhiteLabel} alt="" />
                                         </div>
-                                        <h3>Service Lever Agreements (SLAs)</h3>
+                                        <h3>White Label</h3>
                                     </div>
 
                                 }
@@ -59,7 +59,7 @@ const Setup = (props) => {
                                         <div className="setup-icon">
                                             <img src={Roles} alt="" />
                                         </div>
-                                        <h3>Contracts</h3>
+                                        <h3>Roles</h3>
                                     </div>
                                 } />
                         </Col>
