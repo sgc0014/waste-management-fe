@@ -2,7 +2,6 @@ import axios from "../../axiosConfig.js";
 import {
   GET_ALL_VEHICLES,
   GET_ALL_VEHICLE_TYPES,
-  GET_SUCCESS_ADDED_VEHICLE,
   GET_ALL_VEHICLE_GROUPS,
   GET_SINGLE_VEHICLE,
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE,
@@ -12,7 +11,10 @@ import {
   GET_SINGLE_VEHICLE_GROUP,
   GET_SUCCESS_SINGLE_VEHICLE_GROUP,
   DELETE_SINGLE_VEHICLE_GROUPS,
-  DELETE_MULTIPLE_VEHICLE_GROUPS
+  DELETE_MULTIPLE_VEHICLE_GROUPS,
+  ADD_NEW_VEHICLE_REQUEST,
+  ADD_NEW_VEHICLE_ERROR,
+  ADD_NEW_VEHICLE_SUCCESS,
 } from "./types.js";
 
 // Get all vehicles
@@ -60,7 +62,9 @@ export const getAddVehicleGroupErrorResponse = (AddedVehicle) => {
 export const getSingleVehicleGroup = (id) => (dispatch) =>
   axios
     .get(`/fleet/accessSingleVehicleGroup/${id}`)
-    .then((response) => dispatch(getSingleVehicleGroupsResponse(response.data)));
+    .then((response) =>
+      dispatch(getSingleVehicleGroupsResponse(response.data))
+    );
 
 export const getSingleVehicleGroupsResponse = (singleVehicleGroup) => {
   return { type: GET_SINGLE_VEHICLE_GROUP, payload: singleVehicleGroup };
@@ -70,10 +74,15 @@ export const getSingleVehicleGroupsResponse = (singleVehicleGroup) => {
 export const updateSingleVehicleGroup = (data, id) => (dispatch) =>
   axios
     .put(`/fleet/accessSingleVehicleGroup/${id}`, data)
-    .then((response) => dispatch(getSingleUpdatedVehicleResponse(response.status)));
+    .then((response) =>
+      dispatch(getSingleUpdatedVehicleResponse(response.status))
+    );
 
 export const getSingleUpdatedVehicleResponse = (SingleVehicleGroup) => {
-  return { type: GET_SUCCESS_SINGLE_VEHICLE_GROUP, payload: SingleVehicleGroup };
+  return {
+    type: GET_SUCCESS_SINGLE_VEHICLE_GROUP,
+    payload: SingleVehicleGroup,
+  };
 };
 
 //delete single vehicle group
@@ -90,10 +99,15 @@ export const deletedSingleVehicleGroupResponse = (deletedVehicle) => {
 export const deleteSelectedVehicleGroups = (ids) => (dispatch) =>
   axios
     .delete(`/fleet/deleteSelectedVehicleGroup/${ids}/`)
-    .then((response) => dispatch(deletedSelectedVehicleGroups(response.status)));
+    .then((response) =>
+      dispatch(deletedSelectedVehicleGroups(response.status))
+    );
 
 export const deletedSelectedVehicleGroups = (deleteSelectedVehicles) => {
-  return { type: DELETE_MULTIPLE_VEHICLE_GROUPS, payload: deleteSelectedVehicles };
+  return {
+    type: DELETE_MULTIPLE_VEHICLE_GROUPS,
+    payload: deleteSelectedVehicles,
+  };
 };
 
 // Get single vehicle
@@ -105,7 +119,6 @@ export const getSingleVehicle = (id) => (dispatch) =>
 export const getSingleVehicleResponse = (SingleVehicle) => {
   return { type: GET_SINGLE_VEHICLE, payload: SingleVehicle };
 };
-
 
 // Update single vehicle
 export const updateVehicle = (data, id) => (dispatch) =>
@@ -130,24 +143,31 @@ export const getAllVehicleTypesResponse = (allVehicles) => {
 };
 
 // Add vehcile
-export const AddVehicle = (data) => (dispatch) =>
+
+const addNewVehicleRequest = () => ({
+  type: ADD_NEW_VEHICLE_REQUEST,
+});
+
+const addNewVehicleError = (error) => ({
+  type: ADD_NEW_VEHICLE_ERROR,
+  addNewVehicleError: error,
+});
+
+const addNewVehicleSucess = (response) => ({
+  type: ADD_NEW_VEHICLE_SUCCESS,
+  addNewVehicleSucess: response,
+});
+
+export const AddVehicle = (data) => (dispatch) => {
+  dispatch(addNewVehicleRequest());
   axios
     .post("/fleet/addVehicle/", data)
-    .then((response) => dispatch(getAddVehicleResponse(response)))
-    .catch((e) => dispatch(getAddVehicleErrorResponse(e.response)));
-
-export const getAddVehicleErrorResponse = (AddedVehicle) => {
-  return {
-    type: GET_SUCCESS_ADDED_VEHICLE,
-    payload: { status: AddedVehicle.status, data: AddedVehicle.data?.detail },
-  };
-};
-
-export const getAddVehicleResponse = (AddedVehicle) => {
-  return {
-    type: GET_SUCCESS_ADDED_VEHICLE,
-    payload: { status: AddedVehicle.status, data: AddedVehicle.data },
-  };
+    .then((response) => {
+      if (response.status === 201 || response.status === 200) {
+        dispatch(addNewVehicleSucess(response));
+      } else dispatch(addNewVehicleError(response));
+    })
+    .catch((e) => dispatch(addNewVehicleError(e.response)));
 };
 
 //delete single vehicle
@@ -172,13 +192,13 @@ export const deletedSelectedVehicles = (deleteSelectedVehicles) => {
 
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
-    dispatch({ type: GET_SUCCESS_ADDED_VEHICLE, payload: {} }),
+    // dispatch({ type: GET_SUCCESS_ADDED_VEHICLE, payload: {} }),
     dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE, payload: {} }),
     dispatch({ type: DELETE_SINGLE_VEHICLES, payload: {} }),
     dispatch({ type: DELETE_MULTIPLE_VEHICLES, payload: {} }),
     dispatch({ type: GET_ADDED_VEHICLE_GROUP_SUCCESS, payload: {} }),
     dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_GROUP, payload: {} }),
     dispatch({ type: DELETE_SINGLE_VEHICLE_GROUPS, payload: {} }),
-    dispatch({ type: DELETE_MULTIPLE_VEHICLE_GROUPS, payload: {} })
+    dispatch({ type: DELETE_MULTIPLE_VEHICLE_GROUPS, payload: {} }),
   ]);
 };

@@ -768,7 +768,7 @@ button.btn-fill:hover img {
     .delete,
     .invite-user-btn {
         gap: 5px;
-        height: auto;
+        /* height: auto; */
         width: auto;
         min-width: auto;
         font-size: 14px;

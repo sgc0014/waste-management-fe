@@ -1,22 +1,39 @@
 import axios from "../../axiosConfig.js";
 
 import {
-  ADD_DRIVER,
   UPDATE_DRIVER,
   DELETE_DRIVER,
   GET_ALL_DRIVER,
   GET_SINGLE_DRIVER,
   DELETE_SELECTED_DRIVER,
+  ADD_DRIVER_REQUEST,
+  ADD_DRIVER_ERROR,
+  ADD_DRIVER_SUCCESS,
 } from "../Action/types";
 
 //ADD NEW DRIVER
-export const saveDriver = (data) => (dispatch) =>
-  axios.post("/fleet/AddDriver/", data).then((response) => {
-    return dispatch(getSavedDriver(response.status));
-  });
 
-export const getSavedDriver = (AddedDriver) => {
-  return { type: ADD_DRIVER, payload: AddedDriver };
+const addNewDriverRequest = () => ({
+  type: ADD_DRIVER_REQUEST,
+});
+
+const addNewDriverError = (error) => ({
+  type: ADD_DRIVER_ERROR,
+  addNewDriverError: error,
+});
+
+const addNewVehicleSucess = (response) => ({
+  type: ADD_DRIVER_SUCCESS,
+  addNewVehicleSucess: response,
+});
+
+export const saveDriver = (data) => (dispatch) => {
+  dispatch(addNewDriverRequest())
+  axios.post("/fleet/AddDriver/", data).then((response) => {
+    if(response.status === 200 || response.status === 201){
+      dispatch(addNewVehicleSucess(response));
+    } else dispatch(addNewDriverError(response))
+  }).catch((error) => dispatch(addNewDriverError(error.response)))
 };
 
 //GET ALL DRIVERS
@@ -75,7 +92,6 @@ export const updateSingleDriverData = (updatedDriver) => {
 //Initial Values
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
-    dispatch({ type: ADD_DRIVER, payload: {} }),
     dispatch({ type: GET_ALL_DRIVER, payload: {} }),
     dispatch({ type: GET_SINGLE_DRIVER, payload: {} }),
     dispatch({ type: UPDATE_DRIVER, payload: {} }),

@@ -1,10 +1,12 @@
 import {
-  ADD_DRIVER,
   GET_ALL_DRIVER,
   UPDATE_DRIVER,
   GET_SINGLE_DRIVER,
   DELETE_DRIVER,
   DELETE_SELECTED_DRIVER,
+  ADD_DRIVER_REQUEST,
+  ADD_DRIVER_ERROR,
+  ADD_DRIVER_SUCCESS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -18,23 +20,68 @@ const initialState = {
 
 const driverReducer = (state = initialState, action) => {
   switch (action.type) {
-    case ADD_DRIVER:
-      return { ...state, AddedDriver: action.payload };
+    case ADD_DRIVER_REQUEST:
+      return {
+        ...state,
+        loading: true,
+        addDriverLoading: true,
+        currentAction: action.type,
+      };
+
+    case ADD_DRIVER_ERROR:
+      return {
+        ...state,
+        loading: false,
+        addDriverLoading: false,
+        addNewDriverError: action.addNewDriverError,
+        currentAction: action.type,
+      };
+
+    case ADD_DRIVER_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        addDriverLoading: false,
+        addNewDriverError: null,
+        addNewVehicleSucess: action.addNewVehicleSucess,
+        currentAction: action.type,
+      };
 
     case GET_ALL_DRIVER:
-      return { ...state, allDrivers: action.payload };
+      return {
+        ...state,
+        allDrivers: action.payload,
+        currentAction: action.type,
+      };
 
     case GET_SINGLE_DRIVER:
-      return { ...state, singleDriver: action.payload };
+      return {
+        ...state,
+        singleDriver: action.payload,
+        currentAction: action.type,
+      };
 
     case DELETE_DRIVER:
-      return { ...state, deletedDriver: action.payload };
+      return {
+        ...state,
+        deletedDriver: action.payload,
+        currentAction: action.type,
+      };
 
     case UPDATE_DRIVER:
-      return { ...state, updatedDriver: action.payload };
+      return {
+        ...state,
+        updatedDriver: action.payload,
+        currentAction: action.type,
+      };
 
     case DELETE_SELECTED_DRIVER:
-      return { ...state, SuccessDeleteDriver: action.payload };
+      return {
+        ...state,
+        SuccessDeleteDriver: action.payload,
+        currentAction: action.type,
+      };
+
     default:
       return state;
   }
