@@ -1,5 +1,4 @@
 import axios from "../../axiosConfig.js";
-import axios1 from "axios";
 import {
   GET_ALL_CUSTOMERS,
   GET_DELETE_CUSTOMER_RESPONSE,
@@ -8,9 +7,6 @@ import {
   GET_SUCCESS_ADDED_CUSTOMER,
   GET_SINGLE_CUSTOMER,
   GET_UPDATED_SELECTED_CUSTOMER_RESPONSE,
-  LOGIN,
-  LOGIN_FAIL,
-  LOGOUT,
   GET_ALL_CUSTOMER_USERS,
   GET_SUCCESS_ADD_CUSTOMER_TYPE,
   GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE,
@@ -261,56 +257,6 @@ export const getPowerAPITokenResponse = (PowerBIData) => {
   };
 };
 
-// login action 
-export const login = (data) => (dispatch) => {
-  axios1
-    .post(`https://api.genio.co.il/api/user/login/`, data)
-    .then((response) => dispatch(getLoginResponse(response)))
-    .catch((e) => dispatch(getLoginErrorResponse(e.response)));
-};
-
-export const getLoginResponse = (res) => {
-  if (res.status === 200) {
-    localStorage.setItem("first_name", res.data.first_name)
-    localStorage.setItem("last_name", res.data.last_name)
-    localStorage.setItem("email", res.data.email)
-    localStorage.setItem("token", res.data.token.access);
-    localStorage.setItem("profileImage", res.data.profile_image);
-    var role = "customer";
-    if (res.data.is_admin) {
-      role = "admin";
-    } else if (res.data.is_customer_admin) {
-      role = "customerAdmin";
-    } else if (res.data.is_service_provider) {
-      role = "serviceProvider";
-    }
-    localStorage.setItem("role", role);
-    localStorage.setItem("userrole", res.data.role);
-    localStorage.setItem("permissions", JSON.stringify(res.data.permissions));
-    return {
-      type: LOGIN,
-      payload: res.data,
-    };
-  } else {
-    return {
-      type: LOGIN,
-      payload: res.data,
-    };
-  }
-};
-
-export const getLoginErrorResponse = (res) => {
-  return {
-    type: LOGIN_FAIL,
-    payload: res?.data,
-  };
-};
-
-export const logout = () => {
-  localStorage.clear();
-  return { type: LOGOUT, payload: 200 };
-};
-
 // Get all roles
 export const getAllRoles = () => (dispatch) =>
   axios
@@ -458,7 +404,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE, payload: {} }),
     dispatch({ type: GET_DELETE_CUSTOMER_TYPE_RESPONSE, payload: {} }),
     dispatch({ type: GET_UPDATED_SINGLE_CUSTOMER_TYPE, payload: {} }),
-    dispatch({ type: LOGIN_FAIL, payload: {} }),
     dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: {} }),
     dispatch({ type: SUCCESS_SINGLE_ROLE_UPDATE, payload: {} }),

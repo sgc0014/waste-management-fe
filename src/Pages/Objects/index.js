@@ -5,18 +5,13 @@ import {
   Form,
   Container,
   Button,
-  Nav,
   Modal,
   Table,
-  Badge,
   Dropdown,
 } from "react-bootstrap";
 
 import Header from "../../Components/Header";
-import { MdOutlineAdd } from "react-icons/md";
 import { BiSearch } from "react-icons/bi";
-import { FiChevronRight } from "react-icons/fi";
-import { MdChevronLeft } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import closeIcon from "../../assets/images/close.svg";
 import { HiFilter } from "react-icons/hi";
@@ -25,18 +20,20 @@ import { useState } from "react";
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
+import LayoutContainer from "../../Containers/LayoutContainer";
 
 let PageSize = 10;
-function Objects(props) {
+function Objects() {
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allObject } = useSelector((state) => state.objectReducer);
-  const { show, handleClose, handleShow } = props;
-
+  const [show, setShow] = useState(false);
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
   const [showDeleteModal, deleteModelSetShow] = useState(false);
   const [objectViewShow, objectViewSetShow] = useState(false);
   const [objectEditShow, objectEditSetShow] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage] = useState(1);
 
   const deleteModelHandleClose = () => deleteModelSetShow(false);
   const deleteModelHandleShow = () => deleteModelSetShow(true);
@@ -47,6 +44,7 @@ function Objects(props) {
 
   useEffect(() => {
     dispatch(getAllObjects());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
   const currentTableData = useMemo(() => {
@@ -56,7 +54,7 @@ function Objects(props) {
   }, [currentPage, allObject?.results]);
 
   return (
-    <>
+    <LayoutContainer>
       <div className="dashboard-view">
         <Container fluid>
           <Row>
@@ -787,7 +785,7 @@ function Objects(props) {
           </Row>
         </Container>
       </div>
-    </>
+    </LayoutContainer>
   );
 }
 

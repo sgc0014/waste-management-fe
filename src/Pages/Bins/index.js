@@ -1,30 +1,26 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Col,
   Row,
   Form,
   Container,
   Button,
-  Nav,
   Modal,
   Table,
 } from "react-bootstrap";
-
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
-
 import Header from "../../Components/Header";
-
+import LayoutContainer from "../../Containers/LayoutContainer";
 import "../../Css/Bins.css";
 
-function Bins(props) {
-  const { show, handleClose, handleShow } = props;
-
+function Bins() {
+  const [show, setShow] = useState(false);
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
   return (
-    <>
+    <LayoutContainer>
       <div className="dashboard-view">
         <Container fluid>
           <Row>
@@ -241,7 +237,7 @@ function Bins(props) {
           </Row>
         </Container>
       </div>
-    </>
+    </LayoutContainer>
   );
 }
 
