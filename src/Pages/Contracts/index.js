@@ -832,10 +832,10 @@ function Contracts() {
                                             </option>
                                             {localStorage.getItem("role") !==
                                               "serviceProvider" && (
-                                              <option value="service_provider">
-                                                Service Provider
-                                              </option>
-                                            )}
+                                                <option value="service_provider">
+                                                  Service Provider
+                                                </option>
+                                              )}
                                             <option value="customer">
                                               Customer
                                             </option>
@@ -1179,7 +1179,7 @@ function Contracts() {
                                                     }}
                                                     checked={
                                                       parseInt(ServiceLever) ===
-                                                        parseInt(data.id) &&
+                                                      parseInt(data.id) &&
                                                       SeviceLevelChecked
                                                     }
                                                     disabled={ContractReadOnly}
@@ -1474,7 +1474,7 @@ function Contracts() {
                                           </Col>
                                           <Col lg={3}>
                                             {index === 0 &&
-                                            contractActionType === "add" ? (
+                                              contractActionType === "add" ? (
                                               <Form.Control
                                                 disabled={ContractReadOnly}
                                                 type="role"
@@ -1533,18 +1533,18 @@ function Contracts() {
                                       contractActionType === "add") ||
                                       contractActionType === "edit" ||
                                       contractActionType === "view") && (
-                                      <Col lg={12}>
-                                        <Form.Text className="text-muted my-2 d-block">
-                                          <Nav.Link
-                                            onClick={() =>
-                                              InviteAnotherMember()
-                                            }
-                                          >
-                                            +invite another member
-                                          </Nav.Link>
-                                        </Form.Text>
-                                      </Col>
-                                    )}
+                                        <Col lg={12}>
+                                          <Form.Text className="text-muted my-2 d-block">
+                                            <Nav.Link
+                                              onClick={() =>
+                                                InviteAnotherMember()
+                                              }
+                                            >
+                                              +invite another member
+                                            </Nav.Link>
+                                          </Form.Text>
+                                        </Col>
+                                      )}
                                     <Row>
                                       <Col lg={12}>
                                         <div className="tab-bottom-btn">
@@ -2118,10 +2118,10 @@ function Contracts() {
                                     <p className="date-add">
                                       Date :{" "}
                                       {contractActionType === "edit" ||
-                                      contractActionType === "view"
+                                        contractActionType === "view"
                                         ? moment(ContractCreatedAt).format(
-                                            "DD/MM/YYYY"
-                                          )
+                                          "DD/MM/YYYY"
+                                        )
                                         : moment().format("DD/MM/YYYY")}
                                     </p>
                                   </div>
@@ -2637,22 +2637,17 @@ function Contracts() {
                                                   <Form.Select
                                                     aria-label="Default select example"
                                                     value={Country}
-                                                    onChange={(e) =>
-                                                      setCountry(e.target.value)
-                                                    }
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Country
+                                                      Open this select menu
                                                     </option>
-                                                    <option>
-                                                      American Samoa(AS)
-                                                    </option>
-                                                    <option>
-                                                      Australia (AU)
-                                                    </option>
-                                                    <option>Greece (GR)</option>
-                                                    <option>India (IN)</option>
+                                                    {countryOptions?.map((country) => (
+                                                      <option value={country?.name}>
+                                                        {country?.name} (
+                                                        {country?.alpha2Code})
+                                                      </option>
+                                                    ))}
                                                   </Form.Select>
                                                 </Col>
                                               </Form.Group>
@@ -2931,7 +2926,7 @@ function Contracts() {
                                                 disabled
                                               />
                                               {CitiesAutocompleteList.length >
-                                              0 ? (
+                                                0 ? (
                                                 <div class="dropdowndiv">
                                                   <ul
                                                     className="dropdowndivul"
