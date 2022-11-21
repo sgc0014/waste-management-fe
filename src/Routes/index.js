@@ -34,12 +34,14 @@ import { Routes } from "react-router-dom";
 import { PrivateRoute } from "./PrivateRoutes";
 import { PublicRoute } from "./PublicRoutes";
 import Users from "../Pages/Users";
+import { useSelector } from "react-redux";
 
 export default function RoutesWrapper() {
+  const { isLoggedIn } = useSelector((state) => state.authReducer);
   return (
     <div className="App">
       <Routes>
-        <Route element={<PrivateRoute />}>
+        <Route element={<PrivateRoute isLoggedIn={isLoggedIn} />}>
           <Route path="/roles" element={<Roles />} />
           <Route path="/location" element={<Location />} />
           <Route path="/locationtypes" element={<LocationTypes />} />
@@ -71,7 +73,7 @@ export default function RoutesWrapper() {
           <Route path="/admin/customFields" element={<CustomFields />} />
           <Route path="/users" element={<Users />} />
         </Route>
-        <Route element={<PublicRoute />}>
+        <Route element={<PublicRoute isLoggedIn={isLoggedIn} />}>
           <Route index path="/" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />

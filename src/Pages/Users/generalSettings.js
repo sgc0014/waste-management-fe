@@ -49,15 +49,13 @@ const Users = () => {
     successDeleteUser,
     successDeleteSelectedUser,
   } = useSelector((state) => state.userReducer);
-  const [InviteUserShow, setShow] = useState(false);
+
   const [addUserShow, setAddShow] = useState(false);
-  const [userView, userSetShow] = useState(false);
   const [CheckboxList, setCheckboxList] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage] = useState(1);
   const [selectAllUsers, setselectAllUsers] = useState(false);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
-  const [editUserShow, editUserSetShow] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [CurrentPageZone, setCurrentPageZone] = useState(1);
   const [FirstName, setFirstName] = useState("");
@@ -73,16 +71,8 @@ const Users = () => {
   const [SelectedUsers, setSelectedUsers] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [RoleVal, setRoleVal] = useState("");
-
-  // const editUserHandleClose = () => editUserSetShow(false);
-  // const editUserHandleShow = () => editUserSetShow(true);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
-  const deleteModalhandleShow = () => deleteModaSetShow(true);
-  // const InviteUserHandleClose = () => setShow(false);
-  // const InviteUserHandleShow = () => setShow(true);
   const addUserHandleClose = () => setAddShow(false);
-  // const userViewHandleClose = () => userSetShow(false);
-  // const userViewHandleShow = () => userSetShow(true);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
 
@@ -96,15 +86,16 @@ const Users = () => {
     dispatch(getAllCustomerUsers());
     var roleVal = localStorage.getItem("role").trim();
     setRoleVal(roleVal);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
     setselectAllUsers(e.target.checked);
     let newDatas = [];
-    currentTableData?.map((data) => {
+    currentTableData?.forEach((data) => {
       if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.map((Checkbox) => {
+        newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
         });
       } else {
@@ -123,7 +114,7 @@ const Users = () => {
     if (CheckboxList) {
       let checkeduserList = 0;
       let selectedLocation = [];
-      Object.keys(CheckboxList).map((key, i) => {
+      Object.keys(CheckboxList).forEach((key, i) => {
         if (CheckboxList[key]) {
           selectedLocation.push(key);
           checkeduserList++;
@@ -146,29 +137,6 @@ const Users = () => {
     setbuttonVisible(false);
   };
   /* end checkbox */
-
-  const allUsers = {
-    results: [
-      {
-        id: 1,
-        username: "Emma Smith",
-        email: "emma@email.com",
-        role: "Account Admin",
-        status: "Active",
-        lastlogin: "3 days ago",
-        joinedDate: "10 Mar 2022, 22:00",
-      },
-      {
-        id: 2,
-        username: "Emma Smith",
-        email: "emma@email.com",
-        role: "Account Admin",
-        status: "Invited",
-        lastlogin: "3 days ago",
-        joinedDate: "10 Mar 2022, 22:00",
-      },
-    ],
-  };
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
@@ -228,7 +196,7 @@ const Users = () => {
       if (successAddCustomerUser?.data?.detail) {
         toast.error(successAddCustomerUser?.data?.detail);
       }
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerUser]);
 
   useEffect(() => {
@@ -241,7 +209,7 @@ const Users = () => {
       if (successInviteCustomerUser?.data?.detail) {
         toast.error(successAddCustomerUser?.data?.detail);
       }
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successInviteCustomerUser]);
 
   const handleUserUpdate = (id) => {
@@ -301,7 +269,7 @@ const Users = () => {
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateUser]);
 
   const handleDeleteUser = () => {
@@ -314,7 +282,7 @@ const Users = () => {
       deleteModalHandleClose();
       dispatch(setInitialVal());
       toast.success("User deleted successfully.");
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteUser]);
 
   const handleDeleteUserModal = (id) => {
@@ -335,7 +303,7 @@ const Users = () => {
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedUser]);
 
   //END DELETE SELECTED  VEHICLE
@@ -423,9 +391,9 @@ const Users = () => {
                   <div className="table-top-right">
                     {buttonVisible ? (
                       <div className="delete-items">
-                        <a href="#">
+                        <div>
                           <span>{CheckboxListCount}</span> Selected
-                        </a>
+                        </div>
                         <Button
                           className="btn-delete"
                           variant=""
@@ -667,7 +635,7 @@ const Users = () => {
                       />
                     </Form.Group>
                   </Col>
-                  {ActionType != "invite" && ActionType != "edit" ? (
+                  {ActionType !== "invite" && ActionType !== "edit" ? (
                     <Col lg={6}>
                       <Form.Group className="mb-3" controlId="">
                         <Form.Label>

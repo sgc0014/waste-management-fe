@@ -1,7 +1,6 @@
-import React from 'react'
-import { Navigate, Outlet } from "react-router-dom"
+import React from "react";
+import { Navigate, Outlet } from "react-router-dom";
 
-export const PublicRoute = () => {
-    const token = localStorage.getItem('token');
-    return !token ? <Outlet /> : <Navigate to="/dashboard" />
-}
+export const PublicRoute = ({ isLoggedIn }) => {
+  return !isLoggedIn ? <Outlet /> : <Navigate to="/dashboard" />;
+};
