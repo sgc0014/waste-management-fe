@@ -22,7 +22,8 @@ import {
   GET_COUNTRY_DATA,
   DELETE_SINGLE_CONTRACT,
   GET_REQUEST_GET_CONTRACT,
-  DELETE_SINGLE_CONTRACT_REQUEST
+  DELETE_SINGLE_CONTRACT_REQUEST,
+  SHOW_LOADER
 } from "./types.js";
 
 // Get zone types
@@ -149,7 +150,6 @@ export const GetInvitedCustomerUser = (id) => (dispatch) =>
     .catch(() => dispatch(getInvitedCustomerUserResponse([])));
 
 export const getInvitedCustomerUserResponse = (ContractInvitedCustomerUserResponse) => {
-  console.log("ContractInvitedCustomerUserResponse", ContractInvitedCustomerUserResponse)
   return { type: GET_INVITED_CUSTOMER_USER_BY_CONTRACT, payload: ContractInvitedCustomerUserResponse };
 };
 
@@ -231,6 +231,11 @@ export const deleteSingleContract = (id) => (dispatch) => {
 export const deleteSingleContractResponse = (response) => {
   return { type: DELETE_SINGLE_CONTRACT, payload: response };
 };
+
+export const handleShowLoader = (data) => {
+  return { type: SHOW_LOADER, payload: data };
+};
+
 
 //Initial Values
 export const setInitialVal = () => (dispatch) => {
