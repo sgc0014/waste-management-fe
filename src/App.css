@@ -1054,7 +1054,7 @@ button.navigation-btn.btn {
 
   button.btn.btn-opacity.btn {
     gap: 5px;
-    height: auto;
+    /* height: auto; */
     width: auto;
     min-width: auto;
     font-size: 11px;
