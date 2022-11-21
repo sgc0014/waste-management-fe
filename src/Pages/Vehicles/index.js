@@ -71,11 +71,12 @@ function Vehicles() {
   const {
     allVehicle,
     allVehicleType,
-    successAddedVehicle,
     singleVehicle,
     successUpdatedVehicle,
     deletedSingleVehicle,
     deletedSelectedVehicles,
+    addNewVehicleError,
+    currentAction,
   } = useSelector((state) => state.fleetReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [showText, setShowText] = useState(false);
@@ -210,7 +211,7 @@ function Vehicles() {
     // }
     if (
       CheckIsItAccessible("assignCustomer", "zone_group") &&
-      VehicleCustomer === ""
+      VehicleCustomer.length === 0
     ) {
       toast.error("Please select customer");
       requiredCheck = true;
@@ -267,7 +268,7 @@ function Vehicles() {
   };
 
   useEffect(() => {
-    if (successAddedVehicle?.status === 201) {
+    if (currentAction === "ADD_NEW_VEHICLE_SUCCESS") {
       toast.success("Vehicle created successfully");
       dispatch(getAllVehicles());
       dispatch(setInitialVal());
@@ -292,15 +293,18 @@ function Vehicles() {
         setScheduleName("");
         setAddVehicleWorkingHours(DefaultscheValue);
       }
-    } else if (successAddedVehicle?.status === 409) {
-      toast.error(successAddedVehicle.data);
-      dispatch(setInitialVal());
-    } else if (successAddedVehicle?.status === 403) {
-      toast.error(successAddedVehicle.data);
-    } else if (successAddedVehicle.data) {
-      toast.error(successAddedVehicle.data);
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successAddedVehicle]);
+    }
+    if (currentAction === "ADD_NEW_VEHICLE_ERROR") {
+      if (addNewVehicleError?.data?.hasOwnProperty("detail")) {
+        toast.error(addNewVehicleError.data.detail);
+      } else if (Object.keys(addNewVehicleError?.data).length > 0) {
+        Object.values(addNewVehicleError?.data).forEach((item) => {
+          if (Array.isArray(item)) toast.error(item.at(0));
+        });
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentAction]);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageVehicles - 1) * PageSize;

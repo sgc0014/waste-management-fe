@@ -611,7 +611,7 @@ a.nav-link.active img {
   border: none;
   color: #82828b;
   gap: 13px;
-  font-size: 14px;
+  /* font-size: 14px; */
 }
 
 .subMenu-List .accordion-header button.accordion-button img {
@@ -1097,9 +1097,9 @@ button.navigation-btn.btn {
     font-size: 15px;
   }
 
-  .subMenu-List .accordion-header button.accordion-button {
+  /* .subMenu-List .accordion-header button.accordion-button {
     font-size: 12px;
-  }
+  } */
 
   .sidebar-view {
     width: 250px;
