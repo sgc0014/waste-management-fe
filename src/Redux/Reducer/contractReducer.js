@@ -75,7 +75,6 @@ const contractReducer = (state = initialState, action) => {
     case GET_SUCCESS_INVITED_CONTRACT:
       return {
         ...state,
-        loadingSingleCotnract: true,
         successInvitedContract: action.payload,
         currentAction: action.type
       };

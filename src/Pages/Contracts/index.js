@@ -338,7 +338,12 @@ function Contracts() {
     if (successAddedContract?.status === 201) {
       if (successAddedContract?.data?.id) {
         setContractId(successAddedContract?.data?.id);
-        setCustomerId(successAddedContract?.data?.customer?.id);
+        if (successAddedContract?.data?.customer) {
+          setCustomerId(successAddedContract.data.customer.id);
+        }
+        else {
+          setCustomerId(successAddedContract.data.service_provider.id);
+        }
       }
 
       /* second step */
@@ -348,8 +353,15 @@ function Contracts() {
           var InviteData = {
             email: row.email,
             contract: successAddedContract?.data?.id,
-            customer: successAddedContract?.data?.customer?.id,
           };
+          if (successAddedContract?.data?.customer) {
+            InviteData.customer = successAddedContract?.data?.customer?.id;
+            InviteData.service_provider = "";
+          }
+          else {
+            InviteData.service_provider = successAddedContract?.data?.service_provider?.id;
+            InviteData.customer = "";
+          }
           if (inx > 0) {
             InviteData.role = row.role;
           }
@@ -401,8 +413,16 @@ function Contracts() {
           var InviteData = {
             email: row.email,
             contract: ContractId,
-            customer: CustomerId,
+            // customer: CustomerId,
           };
+          if (ContractType === 'customer') {
+            InviteData.customer = CustomerId;
+            InviteData.service_provider = "";
+          }
+          else {
+            InviteData.service_provider = CustomerId;
+            InviteData.customer = "";
+          }
           if (inx > 0) {
             InviteData.role = row.role;
           }
@@ -480,8 +500,16 @@ function Contracts() {
       var InviteData = {
         email: email,
         contract: ContractId,
-        customer: CustomerId,
+        // customer: CustomerId,
       };
+      if (ContractType === 'customer') {
+        InviteData.customer = CustomerId;
+        InviteData.service_provider = "";
+      }
+      else {
+        InviteData.service_provider = CustomerId;
+        InviteData.customer = "";
+      }
       if (role !== "") {
         InviteData.role = role;
         inx++;
