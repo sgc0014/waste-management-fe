@@ -16,7 +16,7 @@ const getLoginResponse = (res) => {
     localStorage.setItem("email", res.data.email);
     localStorage.setItem("token", res.data.token.access);
     localStorage.setItem("profileImage", res.data.profile_image);
-
+    localStorage.setItem("licence_plate", JSON.stringify(res.data.liscense_plate));
     let base64Url = res.data.token.access.split(".")[1]; // token you get
     let base64 = base64Url.replace("-", "+").replace("_", "/");
     let decodedData = JSON.parse(
