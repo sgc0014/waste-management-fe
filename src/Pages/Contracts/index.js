@@ -43,6 +43,7 @@ import {
   UpdateContractMapCoverage,
   getCountryInfo,
   ShowCurrentContract,
+  handleShowLoader
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -70,6 +71,7 @@ function Contracts() {
     countryData,
     loadingSingleCotnract,
     loadingDeleteSingleCotnract,
+    showLoader
   } = useSelector((state) => state.contractReducer);
 
   const [ContractName, setContractName] = useState("");
@@ -113,7 +115,7 @@ function Contracts() {
   // const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
   const [SeviceLevelChecked, setSeviceLevelChecked] = useState(false);
   const [ContractCreatedAt, setContractCreatedAt] = useState("");
-  const isLoading = loadingDeleteSingleCotnract || loadingSingleCotnract;
+  const isLoading = loadingDeleteSingleCotnract || loadingSingleCotnract || showLoader;
   let ContractReadOnly = contractActionType === "view";
 
   useEffect(() => {
@@ -484,6 +486,7 @@ function Contracts() {
         InviteData.role = role;
         inx++;
       }
+      dispatch(handleShowLoader(true));
       dispatch(InviteContractMember(InviteData, inx));
     }
   };
@@ -492,6 +495,7 @@ function Contracts() {
     if (successInvitedContract === 200 && contractActionType === "edit") {
       toast.success("Invitation resend successfully to contact member");
       dispatch(setInitialVal());
+      dispatch(handleShowLoader(false));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successInvitedContract]);
 
