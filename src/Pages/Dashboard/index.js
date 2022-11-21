@@ -28,36 +28,59 @@ function Dashboard() {
   const [show, setShow] = useState(false);
 
   const handleClose = () => setShow(false);
-  // const handleShow = () => setShow(true);
-
   const { PowerBIToken } = useSelector((state) => state.userReducer);
-  const { AuthData } = useSelector((state) => state.authReducer);
-  const { user_id } = AuthData || {};
-  // const [showDeleteModal, deleteModaSetShow] = useState(false);
-  // const [viewVehicleShow, setViewShow] = useState(false);
-  // const [showText, setShowText] = useState(false);
-  // const [EmbedUrl, setEmbedUrl] = useState("");
-  // const [Filter, setFilter] = useState({});
 
-  // const viewVehicleHandleClose = () => setViewShow(false);
-  // const viewVehicleHandleShow = () => setViewShow(true);
-  // const deleteModalHandleClose = () => deleteModaSetShow(false);
-  // const deleteModalhandleShow = () => deleteModaSetShow(true);
-  // const schedule = () => setShowText(!false);
-  let Filter = {
+  const [EmbedData, setEmbedData] = useState({});
+
+  let retrievedData = localStorage.getItem("licence_plate");
+  let valuearray = [];
+  if (retrievedData) {
+    valuearray = JSON.parse(retrievedData);
+  }
+  const Filter = {
     $schema: "http://powerbi.com/product/schema#basic",
     target: {
       table: "waste-management-csv",
-      column: "user_id",
+      column: "license_plate_id",
     },
     operator: "In",
-    values: [user_id.toString()],
+    values: valuearray,
   };
 
   useEffect(() => {
     dispatch(getPowerAPIToken());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (PowerBIToken?.data) {
+      console.log("powerBI data ==> ", PowerBIToken);
+      let embedData = {
+        type: "report", // Supported types: report, dashboard, tile, visual and qna
+        id: "1b0c79ae-35f2-474a-81bb-150bd23b4971",
+        embedUrl:
+          "https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&groupId=bf32a6c6-e386-4548-ba89-895170a4644f&pageName=ReportSection23e78651ef2b2f1a9db5&navContentPaneEnabled=false",
+        accessToken: PowerBIToken?.data?.access_token,
+        tokenType: models.TokenType.Aad,
+        settings: {
+          panes: {
+            filters: {
+              expanded: false,
+              visible: true,
+            },
+          },
+        },
+      };
+
+      if (localStorage.getItem("role") !== "admin" && Filter?.values) {
+        embedData.filters = [Filter];
+      }
+
+      setEmbedData({ ...embedData });
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [PowerBIToken]);
+
+  console.log("embed Data ==> ", EmbedData);
 
   return (
     <LayoutContainer>
@@ -537,52 +560,38 @@ function Dashboard() {
             </Col>
           </Row>
           <div className="PowerBiContainer">
-            <PowerBIEmbed
-              className="PowerBiContainer"
-              embedConfig={{
-                type: "report", // Supported types: report, dashboard, tile, visual and qna
-                id: "1b0c79ae-35f2-474a-81bb-150bd23b4971",
-                embedUrl:
-                  "https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&groupId=bf32a6c6-e386-4548-ba89-895170a4644f&pageName=ReportSection23e78651ef2b2f1a9db5&navContentPaneEnabled=false",
-                accessToken: PowerBIToken?.data?.access_token,
-                tokenType: models.TokenType.Aad,
-                filters: [Filter],
-                settings: {
-                  panes: {
-                    filters: {
-                      expanded: false,
-                      visible: true,
-                    },
-                  },
-                },
-              }}
-              eventHandlers={
-                new Map([
-                  [
-                    "loaded",
-                    function () {
-                      console.log("Report loaded");
-                    },
-                  ],
-                  [
-                    "rendered",
-                    function () {
-                      console.log("Report rendered");
-                    },
-                  ],
-                  [
-                    "error",
-                    function (event) {
-                      console.log(event.detail);
-                    },
-                  ],
-                ])
-              }
-              cssClassName={"Embed-container"}
-              getEmbeddedComponent={(embeddedReport) => {
-                window.report = embeddedReport;
-              }}
-            />
+            {EmbedData?.id && (
+              <PowerBIEmbed
+                className="PowerBiContainer"
+                embedConfig={EmbedData}
+                eventHandlers={
+                  new Map([
+                    [
+                      "loaded",
+                      function () {
+                        console.log("Report loaded");
+                      },
+                    ],
+                    [
+                      "rendered",
+                      function () {
+                        console.log("Report rendered");
+                      },
+                    ],
+                    [
+                      "error",
+                      function (event) {
+                        console.log(event.detail);
+                      },
+                    ],
+                  ])
+                }
+                cssClassName={"Embed-container"}
+                getEmbeddedComponent={(embeddedReport) => {
+                  window.report = embeddedReport;
+                }}
+              />
+            )}
           </div>
           {/* dashboard-search */}
           <div className="dashboard-header my-3 d-none">
