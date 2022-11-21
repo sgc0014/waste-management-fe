@@ -88,11 +88,12 @@ function Drivers() {
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const {
     allDrivers,
-    AddedDriver,
     singleDriver,
     deletedDriver,
     updatedDriver,
     SuccessDeleteDriver,
+    addNewDriverError,
+    currentAction,
   } = useSelector((state) => state.driverReducer);
 
   useEffect(() => {
@@ -282,26 +283,26 @@ function Drivers() {
 
   const createDriver = (ButtonType) => {
     let requiredCheck = false;
-    if (DriverData.first_name === "") {
+    if (DriverData.first_name === "" || !DriverData.first_name) {
       toast.error("Please Enter First Name!");
       return;
     }
-    if (DriverData.last_name === "") {
+    if (DriverData.last_name === "" || !DriverData.last_name) {
       toast.error("Please Enter Last Name!");
       return;
     }
-    if (DriverData.email === "") {
+    if (DriverData.email === "" || !DriverData.email) {
       toast.error("Please Enter Email!");
       return;
     }
-    if (DriverData.phone === "") {
+    if (DriverData.phone === "" || !DriverData.phone) {
       toast.error("Please Enter Phone!");
       return;
     }
-    // if (DriverData.work_status === "") {
-    //   toast.error("Please Select Work Statu!");
-    //   requiredCheck = true;
-    // }
+    if (DriverData.work_status === "" || !DriverData.work_status) {
+      toast.error("Please Select Work Status!");
+      requiredCheck = true;
+    }
     if (requiredCheck) {
       return false;
     }
@@ -328,25 +329,36 @@ function Drivers() {
   };
 
   useEffect(() => {
-    if (AddedDriver === 201) {
+    if (currentAction === "ADD_DRIVER_SUCCESS") {
       toast.success("Driver Added Sucessfully.");
       if (buttonType === "saveandadd") {
+        setDriverVehicle([]);
+        setDriverData({
+          email: "",
+          first_name: "",
+          last_name: "",
+          phone: "",
+          work_status: "Off Work",
+          vehicle: [],
+          customer: [],
+        });
       } else {
         addDriverHandleClose();
       }
-      DriverData.email = "";
-      DriverData.first_name = "";
-      DriverData.last_name = "";
-      DriverData.phone = "";
-      DriverData.work_status = "";
-      DriverData.vehicle = [];
-      DriverData.customer = [];
-      setDriverVehicle([]);
-      setDriverData({ ...DriverData });
       dispatch(getDrivers());
       dispatch(setInitialVal());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [AddedDriver]);
+    }
+    if (currentAction === "ADD_DRIVER_ERROR") {
+      if (addNewDriverError?.data?.hasOwnProperty("detail")) {
+        toast.error(addNewDriverError.data.detail);
+      } else if (Object.keys(addNewDriverError?.data).length > 0) {
+        Object.values(addNewDriverError?.data).forEach((item) => {
+          if (Array.isArray(item)) toast.error(item.at(0));
+        });
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentAction]);
 
   useEffect(() => {
     if (CheckboxList) {
@@ -655,7 +667,7 @@ function Drivers() {
                                 <Form.Control
                                   type="name"
                                   placeholder="First Name Here"
-                                  value={DriverData.first_name}
+                                  value={DriverData.first_name || ""}
                                   onChange={(e) =>
                                     setDriverData({
                                       ...DriverData,
@@ -671,7 +683,7 @@ function Drivers() {
                                 <Form.Control
                                   type="name"
                                   placeholder="Last Name Here"
-                                  value={DriverData.last_name}
+                                  value={DriverData.last_name || ""}
                                   onChange={(e) =>
                                     setDriverData({
                                       ...DriverData,
@@ -687,7 +699,7 @@ function Drivers() {
                                 <Form.Control
                                   type="name"
                                   placeholder="Email  Here"
-                                  value={DriverData.email}
+                                  value={DriverData.email || ""}
                                   onChange={(e) =>
                                     setDriverData({
                                       ...DriverData,
@@ -703,7 +715,7 @@ function Drivers() {
                                 <Form.Control
                                   type="name"
                                   placeholder="Phone Here"
-                                  value={DriverData.phone}
+                                  value={DriverData.phone || ""}
                                   onChange={(e) =>
                                     setDriverData({
                                       ...DriverData,
@@ -723,7 +735,7 @@ function Drivers() {
                                       work_status: e.target.value,
                                     })
                                   }
-                                  value={DriverData?.work_status}
+                                  value={DriverData?.work_status || ""}
                                 >
                                   <option disabled value="">
                                     Select status

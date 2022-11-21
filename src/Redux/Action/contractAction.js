@@ -133,9 +133,9 @@ export const setContractActionType = (type) => (dispatch) =>
   dispatch({ type: CONTRACT_ACTION_TYPE, payload: type });
 
 // Get single contract invite customer admin
-export const GetInvitedCustomerAdmin = (id) => (dispatch) =>
+export const GetInvitedCustomerAdmin = (id, type) => (dispatch) =>
   axios
-    .get(`/contract/getInvitedCustomerAdminByContract/${id}/`)
+    .get(`/contract/getInvitedCustomerAdminByContract/${id}/${type}/`)
     .then((response) => dispatch(getInvitedCustomerAdminResponse(response.data)));
 
 export const getInvitedCustomerAdminResponse = (ContractInvitedCustomerAdminResponse) => {
