@@ -62,13 +62,11 @@ const SLA = (props) => {
                                 </Nav.Link>
                             </div>
                         </div>
-
                         <div className="dashboard-table sla-table">
-                            <Table>
+                            <Table responsive>
                                 <thead>
                                     <tr>
                                         <th>
-                                            {" "}
                                             <Form.Check
                                                 className="table-check-box"
                                                 aria-label="option 1"
@@ -86,8 +84,7 @@ const SLA = (props) => {
                                         <td>
                                             <Form.Check
                                                 className="table-check-box"
-                                                aria-label="option 1"
-                                            />
+                                                aria-label="option 1"/>
                                         </td>
                                         <td>Default SLA</td>
                                         <td>Default</td>
@@ -174,10 +171,8 @@ const SLA = (props) => {
                         </div>
                     </div>
                 </Row>
-
-
             </Container >
-            <Modal show={showEditModal} className="new-wastemgmt-model sla-model" onHide={handleEditModalClose}              >
+            <Modal show={showEditModal} className="new-wastemgmt-model sla-model" onHide={handleEditModalClose}>
                 <Modal.Header closeButton>
                     <Modal.Title>Edit <span> Default SLA </span></Modal.Title>
                 </Modal.Header>
@@ -780,7 +775,7 @@ const SLA = (props) => {
                     </div>
                 </Modal.Footer>
             </Modal>
-            <Modal show={showViewModal} className="new-wastemgmt-model sla-model" onHide={handleViewModalClose}              >
+            <Modal show={showViewModal} className="new-wastemgmt-model sla-model" onHide={handleViewModalClose}>
                 <Modal.Header closeButton>
                     <Modal.Title>View <span> Default SLA </span></Modal.Title>
                 </Modal.Header>
@@ -1383,7 +1378,7 @@ const SLA = (props) => {
                     </div>
                 </Modal.Footer>
             </Modal>
-            <ToastContainer />
+            <ToastContainer/>
         </div >
     );
 };

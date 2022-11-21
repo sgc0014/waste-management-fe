@@ -157,7 +157,7 @@ function ObjectsTypes(props) {
                                     </div>
                                 </div>
                                 <div className="dashboard-table object-type-table">
-                                    <Table>
+                                    <Table responsive>
                                         <thead>
                                             <tr>
                                                 <th>
@@ -220,8 +220,7 @@ function ObjectsTypes(props) {
                                                                                                 <Form.Label>
                                                                                                     Object Type Name<span className="require-star">*</span>{" "}
                                                                                                 </Form.Label>
-                                                                                                <Form.Control type="name" placeholder="Name Here" />
-                                              
+                                                                                                <Form.Control type="name" placeholder="Name Here"/>
                                                                                             </Form.Group>
                                                                                         </Col>
                                                                                         <Col lg={12}>
@@ -257,7 +256,7 @@ function ObjectsTypes(props) {
                                                                                 </Form>
                                                                             </Modal.Body>
                                                                             <Modal.Footer>
-                                                                                <div className="model-footer-left">
+                                                                            <div className="model-footer-left">
                                                                                     <Button
                                                                                         className="btn-null"
                                                                                         variant=""

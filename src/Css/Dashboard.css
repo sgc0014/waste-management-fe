@@ -75,7 +75,7 @@
     height: 12px;
     position: absolute;
     top: 50%;
-    right: 4%;
+    right: -10px;
     transform: translateY(-50%);
 }
 

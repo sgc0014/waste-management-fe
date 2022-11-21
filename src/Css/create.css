@@ -2,7 +2,7 @@
 
 .zone-list-wrp {
   background-color: #fff;
-  /* margin-top: 30px; */
+  margin-top: 30px;
   border-radius: 20px;
 }
 
@@ -100,7 +100,6 @@ ul.zone-list-data li:hover .left-items p {
   margin-top: 30px;
   border-radius: 20px;
   position: relative;
-  height: 100%;
 }
 
 .right-items a svg {
@@ -134,6 +133,7 @@ ul.zone-list-data li:hover .left-items p {
   top: 17px;
   border: 1px solid #e9e9ed;
   border-radius: 10px;
+  overflow: hidden;
   z-index: 1;
 }
 
@@ -144,6 +144,7 @@ ul.zone-list-data li:hover .left-items p {
 .map-control-view button {
   padding: 14px 11px;
   border: none;
+  cursor: pointer;
 }
 
 .map-control-view button:first-child {

@@ -438,7 +438,6 @@ function Cities(props) {
         dispatch(postAddVehicleToCity(payload))
       }
     }
-
     else onConfrimModalCancel()
   }
 

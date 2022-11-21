@@ -531,8 +531,8 @@ const AddZone = (props) => {
             <Header />
           </Col>
         </Row>
-        <Row className="mt-3">
-          <Col lg={5}>
+        <Row>
+          <Col xl={4} lg={12} md={4}>
             <div className="zone-list-wrp">
               <div className="zone-top">
                 <Form.Group className="search-box" controlId="">
@@ -893,7 +893,7 @@ const AddZone = (props) => {
               </div>
             </div>
           </Col>
-          <Col lg={7}>
+          <Col xl={8} lg={12} md={8}>
             {ZoneEdit ? (
               <div className="zone-map">
                 <div className="zone-map-top">
@@ -1133,12 +1133,12 @@ const AddZone = (props) => {
             )}
           </Col>
         </Row>
-        <Row>
+        <Row className="d-inlines">
           <Col lg={12}>
             <div class="footer">
               <div class="footer-left">
                 <p>
-                  Created by <button>Projaix</button>{" "}
+                  Created by <button>Projaix</button>
                 </p>
               </div>
               <div class="footer-right">
@@ -1171,11 +1171,8 @@ const AddZone = (props) => {
             <Button
               variant=""
               className="btn-null"
-              onClick={handleDeleteModalClose}
-            >
-              Cancel
-            </Button>
-
+              onClick={handleDeleteModalClose}>
+              Cancel</Button>
             <Button
               variant=""
               className="delete"

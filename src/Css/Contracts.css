@@ -52,6 +52,9 @@ tr {
 .save-btn {
     background-color: #009EF7 !important;
 }
+.save-btn:hover, .save-btn:focus, .btn.btn-fill.save-btn:focus:hover{
+    color: #fff !important;
+}
 
 /* alert-box */
 
@@ -575,7 +578,14 @@ p.form-sub-text {
     }
 }
 
-@media (max-width: 767px) {}
+@media (max-width: 767px) {
+    .tab-bottom-btn{
+        justify-content: center;
+    }
+    .contact-box-six>.row{
+        margin-right: 0;
+    }
+}
 
 @media (max-width: 575px) {}
 

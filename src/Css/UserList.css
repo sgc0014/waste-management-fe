@@ -431,7 +431,10 @@ button.delete_profile_button.btn:hover {
     border-radius: 5.525px;
     padding: 9px 8px;
 }
-
+.Download_Report_button:hover, .Download_Report_button:focus{
+    color: #009EF7 !important;
+    background-color: #F1FAFF !important;
+}
 .viewUser {
     margin-top: 28px;
 }
@@ -487,6 +490,7 @@ button.delete_profile_button.btn:hover {
     width: 342px;
     position: absolute;
     z-index: 9;
+    left: 0;
 }
 
 .filter-header {
@@ -524,4 +528,38 @@ button.delete_profile_button.btn:hover {
 }
 .btn-delete-settings:hover{
     background-color: #B5B5C3;
+}
+
+
+
+
+
+@media (max-width: 1366px) {}
+
+@media (max-width: 1199px) {}
+
+@media (max-width: 991px) {
+
+}
+
+@media (max-width: 767px) {
+    .filter-model{
+        right: 0;
+        left: inherit;
+    }
+}
+
+@media (max-width: 575px) {
+  
+}
+
+@media (max-width: 479px) {
+}
+
+@media (max-width: 375px) {
+    .filter-model{
+        right: inherit;
+        left: 0;
+        width: 282px;
+    }
 }

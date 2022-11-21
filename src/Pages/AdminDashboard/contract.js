@@ -55,9 +55,9 @@ const AdminContract = (props) => {
                                 <Nav.Link href="#">Contract 1</Nav.Link>
                             </div>
                             <div className="contract-data-box">
-                                <div className="contract-box-one">
+                                <div className="contract-box-one px-4">
                                     <Row>
-                                        <Col lg={8}>
+                                        <Col lg={8} md={10}>
                                             <Form>
                                                 <Row>
                                                     <Col lg={8}>
@@ -78,7 +78,7 @@ const AdminContract = (props) => {
                                                                 placeholder="Name Here" />
                                                         </Form.Group>
                                                     </Col>
-                                                    <Col lg={8}>
+                                                    <Col lg={8} gap={3}>
                                                         <Form.Group className="mb-3">
                                                             <Form.Label column sm="5" >
                                                                 Contract Type
@@ -91,20 +91,19 @@ const AdminContract = (props) => {
                                                             </Form.Select>
                                                         </Form.Group>
                                                     </Col>
-                                                    <Row>
-                                                        <Col lg={4}>
-                                                            <Form.Group className="mb-3" controlId="">
-                                                                <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
-                                                                <Form.Control type="date" placeholder="Set Start Date" />
-                                                            </Form.Group>
-                                                        </Col>
-                                                        <Col lg={4}>
-                                                            <Form.Group className="mb-3" controlId="">
-                                                                <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
-                                                                <Form.Control type="date" placeholder="Set End Date" />
-                                                            </Form.Group>
-                                                        </Col>
-                                                    </Row>
+                                                    <Col lg={4}></Col>
+                                                    <Col lg={4}>
+                                                        <Form.Group className="mb-3" controlId="">
+                                                            <Form.Label>Contract Start Date <span className="require-star">*</span></Form.Label>
+                                                            <Form.Control type="date" placeholder="Set Start Date" />
+                                                        </Form.Group>
+                                                    </Col>
+                                                    <Col lg={4}>
+                                                        <Form.Group className="mb-3" controlId="">
+                                                            <Form.Label>Contract End Date <span className="require-star">*</span></Form.Label>
+                                                            <Form.Control type="date" placeholder="Set End Date" />
+                                                        </Form.Group>
+                                                    </Col>
                                                     <Col lg={8}>
                                                         <p className="contract-details-title">Status <span className="require-star">*</span></p>
                                                         <div className="mb-3 contract-status-box">
@@ -179,9 +178,9 @@ const AdminContract = (props) => {
                                         </Col>
                                     </Row>
                                 </div>
-                                <div className="contact-box-two">
+                                <div className="contact-box-two px-4">
                                     <Row>
-                                        <Col lg={8}>
+                                        <Col lg={8} md={10}>
                                             <Form>
                                                 <Row>
                                                     <Col lg={8}>
@@ -298,9 +297,9 @@ const AdminContract = (props) => {
                                         </Col>
                                     </Row>
                                 </div>
-                                <div className="contact-box-three">
+                                <div className="contact-box-three px-4">
                                     <Row>
-                                        <Col lg={8}>
+                                        <Col lg={10} md={11}>
                                             <Form>
                                                 <Row>
                                                     <Col lg={10}>
@@ -308,12 +307,11 @@ const AdminContract = (props) => {
                                                             <h3>Invite Contract Members <span>(1 invited)</span> </h3>
                                                             <p>If you need more info, please check out <a href="#">Help Page</a> </p>
                                                         </div>
-                                                        <Form.Group className="mb-1" controlId="formBasicEmail">
+                                                        <Form.Group className="mb-3" controlId="formBasicEmail">
                                                             <Form.Label>Contact Member E mail</Form.Label>
                                                         </Form.Group>
                                                     </Col>
-
-                                                    <Col lg={4}>
+                                                    <Col lg={4} md={11} className="mb-3">
                                                         <Form.Group
                                                             className=" align-items-center"
                                                             controlId="">
@@ -322,7 +320,7 @@ const AdminContract = (props) => {
                                                                 placeholder="info@email.com" />
                                                         </Form.Group>
                                                     </Col>
-                                                    <Col lg={4}>
+                                                    <Col lg={4} md={11} className="mb-3">
                                                         <Form.Control
                                                             type="text"
                                                             placeholder="role" value="Admin" />
@@ -333,15 +331,14 @@ const AdminContract = (props) => {
                                                             <Button className="btn reset-password" variant="" >Reset Password</Button>
                                                         </div>
                                                     </Col>
-
                                                 </Row>
                                             </Form>
                                         </Col>
                                     </Row>
                                 </div>
-                                <div className="contact-box-four">
+                                <div className="contact-box-four px-4">
                                     <Row>
-                                        <Col lg={8}>
+                                        <Col lg={8} md={10}>
                                             <Form>
                                                 <Row>
                                                     <Col lg={10}>
@@ -439,9 +436,9 @@ const AdminContract = (props) => {
                                         </Col>
                                     </Row>
                                 </div>
-                                <div className="contact-box-five">
+                                <div className="contact-box-five px-4">
                                     <Row>
-                                        <Col lg={8}>
+                                        <Col lg={8} md={10}>
                                             <Form>
                                                 <Row>
                                                     <Col lg={10}>
@@ -515,12 +512,12 @@ const AdminContract = (props) => {
                                         </Col>
                                     </Row>
                                 </div>
-                                <div className="contact-box-six">
+                                <div className="contact-box-six px-4">
                                     <Row>
-                                        <Col lg={10}>
+                                        <Col lg={10} md={11}>
                                             <Form>
                                                 <Row>
-                                                    <Col lg={4}>
+                                                    <Col md={4} sm={12}>
                                                         <Form.Group>
                                                             <Form.Label>Last Modified by</Form.Label>
                                                             <Form.Control
@@ -529,7 +526,7 @@ const AdminContract = (props) => {
                                                                 placeholder="Admin     23-08-2022" />
                                                         </Form.Group>
                                                     </Col>
-                                                    <Col lg={8} data-html2canvas-ignore="true">
+                                                    <Col md={8} sm={12} data-html2canvas-ignore="true">
                                                         <div className="tab-bottom-btn justify-content-end">
                                                             <Button className="btn-null btn " variant="">
                                                                 Back
