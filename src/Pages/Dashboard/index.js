@@ -1,35 +1,6 @@
 import React, { useEffect, useState } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Modal,
-  Table,
-  Badge,
-  Dropdown,
-  SplitButton,
-} from "react-bootstrap";
-import { Buffer } from 'buffer';
-import type from "react-bootstrap/Form";
-import bellIcon from "../../assets/images/bell.svg";
-import chart from "../../../src/assets/images/chart.svg";
-import addIcon from "../../../src/assets/images/add.svg";
+import { Col, Row, Form, Container, Button, Nav, Modal } from "react-bootstrap";
 import mapFilter from "../../assets/images/map-filter.svg";
-import avtimer from "../../assets/images/avtimer.svg";
-import mapImage from "../../assets/images/map-img.png";
-import widgets from "../../assets/images/widgets.svg";
-import insert from "../../assets/images/insert_charts.png";
-import colorimg from "../../assets/images/color-img.png";
-import position from "../../assets/images/position-img.png";
-import capacity from "../../assets/images/capacity-img.png";
-import bookmarks from "../../assets/images/bookmarks.svg";
-import bookmarkadd from "../../assets/images/bookmarkadd.svg";
-import workingChart from "../../assets/images/working-hours.png";
-import upArrow from "../../assets/images/up-arrow.svg";
-import moreView from "../../assets/images/more_vert.svg";
 import searchIcon from "../../assets/images/search_icon.svg";
 import taskNav from "../../assets/images/dashboard-task-nav.svg";
 import taskGroup from "../../assets/images/task-groups.svg";
@@ -39,71 +10,46 @@ import taskClock from "../../assets/images/task-clock.svg";
 import rightArrow from "../../assets/images/right-arrow.svg";
 import statusChart from "../../assets/images/status-chart.svg";
 import workingHoursChart from "../../assets/images/Working-hours-chart.svg";
-import chartIcon from "../../assets/images/chart-icon.svg";
-import settingIcon from "../../assets/images/settings.svg";
-
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { DataTable } from "../../Components";
 import Header from "../../Components/Header";
-import { IoNotificationsSharp } from "react-icons/io5";
 import { MdOutlineAdd } from "react-icons/md";
-import { RiBarChartLine } from "react-icons/ri";
-import { BiSearch } from "react-icons/bi";
-import { AiOutlineSetting } from "react-icons/ai";
-import { RiDeleteBin6Line } from "react-icons/ri";
-import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
-import ImportCSV from "../../assets/images/Import-CSV.svg";
 import { PowerBIEmbed } from "powerbi-client-react";
 import { models } from "powerbi-client";
-import axios from "axios";
 import "../../Css/Dashboard.css";
-import { colors } from "@material-ui/core";
 import { getPowerAPIToken } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
+import LayoutContainer from "../../Containers/LayoutContainer";
 
-const ReportId = "1b0c79ae-35f2-474a-81bb-150bd23b4971";
+// const ReportId = "1b0c79ae-35f2-474a-81bb-150bd23b4971";
 
-function Dashboard(props) {
+function Dashboard() {
   const dispatch = useDispatch();
-  const { show, handleClose, handleShow } = props;
+  const [show, setShow] = useState(false);
+
+  const handleClose = () => setShow(false);
   const { PowerBIToken } = useSelector((state) => state.userReducer);
 
-  const [showDeleteModal, deleteModaSetShow] = useState(false);
-  const [viewVehicleShow, setViewShow] = useState(false);
-  const [showText, setShowText] = useState(false);
-  const [EmbedUrl, setEmbedUrl] = useState("");
   const [EmbedData, setEmbedData] = useState({});
-  const [Filter, setFilter] = useState({});
 
-  const viewVehicleHandleClose = () => setViewShow(false);
-  const viewVehicleHandleShow = () => setViewShow(true);
-  const deleteModalHandleClose = () => deleteModaSetShow(false);
-  const deleteModalhandleShow = () => deleteModaSetShow(true);
-  const schedule = () => setShowText(!false);
+  let retrievedData = localStorage.getItem("licence_plate");
+  let valuearray = [];
+  if (retrievedData) {
+    valuearray = JSON.parse(retrievedData);
+  }
+  const Filter = {
+    $schema: "http://powerbi.com/product/schema#basic",
+    target: {
+      table: "waste-management-csv",
+      column: "license_plate_id",
+    },
+    operator: "In",
+    values: valuearray,
+  };
 
   useEffect(() => {
     dispatch(getPowerAPIToken());
-    let base64Url = localStorage.getItem("token").split('.')[1]; // token you get
-    let base64 = base64Url.replace('-', '+').replace('_', '/');
-    let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
-    const User_Id = decodedData?.user_id;
-    var retrievedData = localStorage.getItem("licence_plate");
-    var valuearray = [];
-    if (retrievedData) {
-      valuearray = JSON.parse(retrievedData);
-    }
-    const filter = {
-      $schema: "http://powerbi.com/product/schema#basic",
-      target: {
-        table: "waste-management-csv",
-        column: "license_plate_id"
-      },
-      operator: "In",
-      values: valuearray
-    };
-    setFilter({ ...filter });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -126,18 +72,18 @@ function Dashboard(props) {
         },
       };
 
-      if (localStorage.getItem("role") !== 'admin' && Filter?.values) {
+      if (localStorage.getItem("role") !== "admin" && Filter?.values) {
         embedData.filters = [Filter];
       }
 
       setEmbedData({ ...embedData });
-    }
-  }, [PowerBIToken, Filter]);
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [PowerBIToken]);
 
   console.log("embed Data ==> ", EmbedData);
 
   return (
-    <>
+    <LayoutContainer>
       <div className="dashboard-view">
         <Container fluid>
           <Row>
@@ -614,7 +560,7 @@ function Dashboard(props) {
             </Col>
           </Row>
           <div className="PowerBiContainer">
-            {EmbedData?.id &&
+            {EmbedData?.id && (
               <PowerBIEmbed
                 className="PowerBiContainer"
                 embedConfig={EmbedData}
@@ -644,7 +590,8 @@ function Dashboard(props) {
                 getEmbeddedComponent={(embeddedReport) => {
                   window.report = embeddedReport;
                 }}
-              />}
+              />
+            )}
           </div>
           {/* dashboard-search */}
           <div className="dashboard-header my-3 d-none">
@@ -689,7 +636,7 @@ function Dashboard(props) {
                 </div>
                 <h4>Hello, Tyler</h4>
                 <p>
-                  You have <a href="#">4 tasks</a> to comlete
+                  You have <button>4 tasks</button> to comlete
                 </p>
               </div>
               <div className="task-card-box">
@@ -723,7 +670,7 @@ function Dashboard(props) {
                       <h6>Vehicle Status</h6>
                       <div className="status-box-header-left">
                         <Form.Select aria-label="Default select example">
-                          <option selected>Last Week</option>
+                          <option value="0">Last Week</option>
                           <option value="1">One</option>
                           <option value="2">Two</option>
                           <option value="3">Three</option>
@@ -774,7 +721,7 @@ function Dashboard(props) {
                       <h6>Bin Status</h6>
                       <div className="status-box-header-left">
                         <Form.Select aria-label="Default select example">
-                          <option selected>Last Week</option>
+                          <option value="0">Last Week</option>
                           <option value="1">One</option>
                           <option value="2">Two</option>
                           <option value="3">Three</option>
@@ -814,7 +761,7 @@ function Dashboard(props) {
                       <h6>Active Vehicles</h6>
                       <div className="status-box-header-left">
                         <Form.Select aria-label="Default select example">
-                          <option selected>Last Week</option>
+                          <option value="0">Last Week</option>
                           <option value="1">One</option>
                           <option value="2">Two</option>
                           <option value="3">Three</option>
@@ -840,7 +787,7 @@ function Dashboard(props) {
                       <h6>Total Lifts</h6>
                       <div className="status-box-header-left">
                         <Form.Select aria-label="Default select example">
-                          <option selected>Last Week</option>
+                          <option value="0">Last Week</option>
                           <option value="1">One</option>
                           <option value="2">Two</option>
                           <option value="3">Three</option>
@@ -859,7 +806,7 @@ function Dashboard(props) {
                       <h6>Total Collected Lifts</h6>
                       <div className="status-box-header-left">
                         <Form.Select aria-label="Default select example">
-                          <option selected>Last Week</option>
+                          <option value="0">Last Week</option>
                           <option value="1">One</option>
                           <option value="2">Two</option>
                           <option value="3">Three</option>
@@ -891,7 +838,7 @@ function Dashboard(props) {
                   <h6>Total Working Hours</h6>
                   <div className="status-box-header-left">
                     <Form.Select aria-label="Default select example">
-                      <option selected>Last Week</option>
+                      <option value="0">Last Week</option>
                       <option value="1">One</option>
                       <option value="2">Two</option>
                       <option value="3">Three</option>
@@ -912,7 +859,7 @@ function Dashboard(props) {
           {/* 15 01 dashboard seach over */}
         </Container>
       </div>
-    </>
+    </LayoutContainer>
   );
 }
 

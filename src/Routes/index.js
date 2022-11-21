@@ -31,48 +31,49 @@ import AdminContract from "../Pages/AdminDashboard/contract";
 import CustomFields from "../Pages/AdminDashboard/customfields";
 import Dashboard from "../Pages/Dashboard";
 import { Routes } from "react-router-dom";
-import LayoutContainer from "../Containers/LayoutContainer";
 import { PrivateRoute } from "./PrivateRoutes";
 import { PublicRoute } from "./PublicRoutes";
+import Users from "../Pages/Users";
+import { useSelector } from "react-redux";
 
 export default function RoutesWrapper() {
+  const { isLoggedIn } = useSelector((state) => state.authReducer);
   return (
     <div className="App">
       <Routes>
-        <Route element={<PrivateRoute />}>
-          <Route element={<LayoutContainer />}>
-            <Route path="/roles" element={<Roles />} />
-            <Route path="/location" element={<Location />} />
-            <Route path="/locationtypes" element={<LocationTypes />} />
-            <Route path="/locationtypegroup" element={<LocationTypeGroup />} />
-            <Route path="/zonetypes" element={<ZoneTypes />} />
-            <Route path="/zonegroups" element={<ZoneGroups />} />
-            <Route path="/zones" element={<AddZone />} />
-            <Route path="/zones/add" element={<AddZone />} />
-            <Route path="/places" element={<Places />} />
-            <Route path="/customers" element={<Customers />} />
-            <Route path="/customertypes" element={<Customertypes />} />
-            <Route path="/vehicles" element={<Vehicles />} />
-            <Route path="/vehicleGroups" element={<VehicleGroups />} />
-            <Route path="/contracts" element={<Contracts />} />
-            <Route path="/bins" element={<Bins />} />
-            <Route path="/cities" element={<Cities />} />
-            <Route path="/objects" element={<Objects />} />
-            <Route path="/object/properties" element={<ObjectsProperties />} />
-            <Route path="/object/types" element={<ObjectsTypes />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/drivers" element={<Drivers />} />
-            <Route path="/userdetails/:id" element={<UserDetails />} />
-            <Route path="/myprofile" element={<Profile />} />
-            <Route path="/generalSettings" element={<GeneralSettings />} />
-            <Route path="/admin/setup" element={<Setup />} />
-            <Route path="/admin/general" element={<General />} />
-            <Route path="/admin/sla" element={<SLA />} />
-            <Route path="/admin/contract" element={<AdminContract />} />
-            <Route path="/admin/customFields" element={<CustomFields />} />
-          </Route>
+        <Route element={<PrivateRoute isLoggedIn={isLoggedIn} />}>
+          <Route path="/roles" element={<Roles />} />
+          <Route path="/location" element={<Location />} />
+          <Route path="/locationtypes" element={<LocationTypes />} />
+          <Route path="/locationtypegroup" element={<LocationTypeGroup />} />
+          <Route path="/zonetypes" element={<ZoneTypes />} />
+          <Route path="/zonegroups" element={<ZoneGroups />} />
+          <Route path="/zones" element={<AddZone />} />
+          <Route path="/zones/add" element={<AddZone />} />
+          <Route path="/places" element={<Places />} />
+          <Route path="/customers" element={<Customers />} />
+          <Route path="/customertypes" element={<Customertypes />} />
+          <Route path="/vehicles" element={<Vehicles />} />
+          <Route path="/vehicleGroups" element={<VehicleGroups />} />
+          <Route path="/contracts" element={<Contracts />} />
+          <Route path="/bins" element={<Bins />} />
+          <Route path="/cities" element={<Cities />} />
+          <Route path="/objects" element={<Objects />} />
+          <Route path="/object/properties" element={<ObjectsProperties />} />
+          <Route path="/object/types" element={<ObjectsTypes />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/drivers" element={<Drivers />} />
+          <Route path="/userdetails/:id" element={<UserDetails />} />
+          <Route path="/myprofile" element={<Profile />} />
+          <Route path="/generalSettings" element={<GeneralSettings />} />
+          <Route path="/admin/setup" element={<Setup />} />
+          <Route path="/admin/general" element={<General />} />
+          <Route path="/admin/sla" element={<SLA />} />
+          <Route path="/admin/contract" element={<AdminContract />} />
+          <Route path="/admin/customFields" element={<CustomFields />} />
+          <Route path="/users" element={<Users />} />
         </Route>
-        <Route element={<PublicRoute />}>
+        <Route element={<PublicRoute isLoggedIn={isLoggedIn} />}>
           <Route index path="/" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />

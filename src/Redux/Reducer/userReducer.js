@@ -6,9 +6,6 @@ import {
   GET_SUCCESS_ADDED_CUSTOMER,
   GET_SINGLE_CUSTOMER,
   GET_UPDATED_SELECTED_CUSTOMER_RESPONSE,
-  LOGIN,
-  LOGOUT,
-  LOGIN_FAIL,
   GET_ALL_CUSTOMER_USERS,
   GET_SUCCESS_ADD_CUSTOMER_TYPE,
   GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE,
@@ -68,22 +65,6 @@ const initialState = {
 
 const userReducer = (state = initialState, action) => {
   switch (action.type) {
-    case LOGIN:
-      return {
-        ...state,
-        AuthData: action.payload,
-        isLoggedIn: true, // after update user formsubmition reset
-        currentAction: action.type
-      };
-
-    case LOGIN_FAIL:
-      return {
-        ...state,
-        LoginError: action.payload,
-        isLoggedIn: false, // after update user formsubmition reset
-        currentAction: action.type
-      };
-
     case GET_ALL_CUSTOMERS:
       return {
         ...state,
@@ -140,13 +121,6 @@ const userReducer = (state = initialState, action) => {
         currentAction: action.type
       };
 
-    case LOGOUT:
-      return {
-        ...state,
-        isLoggedIn: false,
-        AuthData: {},
-        currentAction: action.type
-      };
     case GET_SUCCESS_ADD_CUSTOMER_TYPE:
       return {
         ...state,

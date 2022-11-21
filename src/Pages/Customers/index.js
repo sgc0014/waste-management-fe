@@ -1,12 +1,19 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Col, Row, Form, Container, Button, Nav, Modal, Table, Dropdown } from "react-bootstrap";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
+import {
+  Col,
+  Row,
+  Form,
+  Container,
+  Button,
+  Nav,
+  Modal,
+  Table,
+  Dropdown,
+} from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { BiSearch } from "react-icons/bi";
 import moment from "moment";
-import axios from "axios";
 import { HiFilter } from "react-icons/hi";
-import { MdOutlineAdd } from "react-icons/md";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import addLocation from "../../assets/images/add_location.svg";
 import Header from "../../Components/Header";
@@ -14,7 +21,6 @@ import "../../Css/Customers.css";
 import { CustomerType } from "../../Components";
 import {
   getAllCustomers,
-  getAllCustomerUsers,
   deleteSingleCustomer,
   setInitialVal,
   deleteSelectedCustomers,
@@ -33,16 +39,18 @@ import CustomPagination from "../../CustomPagination";
 import { ToastContainer, toast } from "react-toastify";
 import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
+import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 
 let PageSize = 10;
-function Customers(props) {
+function Customers() {
   const browserLocation = useLocation();
-  const { show, handleClose, handleShow } = props;
+  const [show, setShow] = useState(false);
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
   const dispatch = useDispatch();
   const { allZone, allZoneGroups } = useSelector((state) => state.zoneReducer);
   const {
     allCustomer,
-    allCustomerUsers,
     successDeleteCustomer,
     successDeleteSelectedCustomer,
     successAddCustomer,
@@ -53,8 +61,8 @@ function Customers(props) {
   } = useSelector((state) => state.userReducer);
   const { allCity } = useSelector((state) => state.cityReducer);
 
-  const [showFilterModal, setshowFilterModal] = useState(false);
-  const [modalIsOpen, setModalIsOpen] = useState(false);
+  // const [showFilterModal, setshowFilterModal] = useState(false);
+  // const [modalIsOpen, setModalIsOpen] = useState(false);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [CheckboxList, setCheckboxList] = useState([]);
@@ -77,11 +85,9 @@ function Customers(props) {
   const [EditId, setEditId] = useState("");
   const [showCustomerType, setshowCustomerType] = useState(false);
   const [CustomerTypeFrom, setCustomerTypeFrom] = useState("");
-  const [CitiesOptions, setCitiesOptions] = useState([]);
   const [TypeCreatedBy, setTypeCreatedBy] = useState("");
-  const [AddButtonType, setAddButtonType] = useState("");
-  const [FilterModal, setFilterModal] = useState(false)
-  const handleFilterModalClose = () => setshowFilterModal(false);
+  const [FilterModal, setFilterModal] = useState(false);
+  // const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
   const handleMultipleDeleteModalClose = () =>
@@ -113,8 +119,8 @@ function Customers(props) {
       let tempZoneGroups = [];
       if (SingleCustomer?.city?.length > 0) {
         SingleCustomer?.city &&
-          SingleCustomer?.city.map((custdata) => {
-            allCity?.results?.map((data) => {
+          SingleCustomer?.city.forEach((custdata) => {
+            allCity?.results?.forEach((data) => {
               if (data.id === custdata.id) {
                 tempCities.push({
                   id: data.id,
@@ -127,8 +133,8 @@ function Customers(props) {
       setCustCity(tempCities);
       if (SingleCustomer?.zones?.length > 0) {
         SingleCustomer?.zones &&
-          SingleCustomer?.zones.map((custdata) => {
-            allZone?.results?.map((data) => {
+          SingleCustomer?.zones.forEach((custdata) => {
+            allZone?.results?.forEach((data) => {
               if (data.id === custdata.id) {
                 tempZones.push({
                   id: data.id,
@@ -141,8 +147,8 @@ function Customers(props) {
       setCustZone(tempZones);
       if (SingleCustomer?.zone_group?.length > 0) {
         SingleCustomer?.zone_group &&
-          SingleCustomer?.zone_group.map((custdata) => {
-            allZoneGroups?.results?.map((data) => {
+          SingleCustomer?.zone_group.forEach((custdata) => {
+            allZoneGroups?.results?.forEach((data) => {
               if (data.id === custdata.id) {
                 tempZoneGroups.push({
                   id: data.id,
@@ -157,17 +163,17 @@ function Customers(props) {
       setCustMobile(SingleCustomer.mobile);
       setCustEmail(SingleCustomer.email);
       setCustUserName(SingleCustomer.name);
-      var createdByVal = SingleCustomer?.created_by?.username + ' ' + moment(SingleCustomer.createdAt).format(
-        "DD-MM-YYYY"
-      );
+      var createdByVal =
+        SingleCustomer?.created_by?.username +
+        " " +
+        moment(SingleCustomer.createdAt).format("DD-MM-YYYY");
       setTypeCreatedBy(createdByVal);
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SingleCustomer]);
 
-
-  const editCustomerOpenClose = () => {
-    setModalIsOpen(false);
-  };
+  // const editCustomerOpenClose = () => {
+  //   setModalIsOpen(false);
+  // };
 
   const handleDeleteCustomer = (id) => {
     deleteModalhandleShow();
@@ -180,13 +186,12 @@ function Customers(props) {
     return allCustomer?.results?.slice(firstPageIndex, lastPageIndex);
   }, [currentPage, allCustomer?.results]);
 
-
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    currentTableData?.map((data) => {
+    currentTableData?.forEach((data) => {
       if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.map((Checkbox) => {
+        newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
         });
       } else {
@@ -209,7 +214,7 @@ function Customers(props) {
     if (CheckboxList) {
       let checkeduserList = 0;
       let selectedLocation = [];
-      Object.keys(CheckboxList).map((key, i) => {
+      Object.keys(CheckboxList).forEach((key, i) => {
         if (CheckboxList[key]) {
           selectedLocation.push(key);
           checkeduserList++;
@@ -255,12 +260,10 @@ function Customers(props) {
     setCustZoneGroup([]);
   };
 
-
-
-  const [showFilterModal1, setShowFilterModal1] = useState(false);
-  const [LocationTypeFilter, setLocationTypeFilter] = useState("")
-  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([])
-  const [CreatedByFilter, setCreatedByFilter] = useState("")
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
+  // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
+  //   useState([]);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
 
   useEffect(() => {
     if (successDeleteSelectedCustomer === 204) {
@@ -269,7 +272,7 @@ function Customers(props) {
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedCustomer]);
 
   useEffect(() => {
@@ -280,11 +283,12 @@ function Customers(props) {
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteCustomer]);
 
   useEffect(() => {
     dispatch(getAllCustomers());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
   const handleSaveCustomer = (buttonType) => {
@@ -359,7 +363,7 @@ function Customers(props) {
     } else if (successAddCustomer?.status === 403) {
       toast.error(successAddCustomer.data);
       // dispatch(setInitialVal());
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomer]);
 
   const handleUpdateCustomer = () => {
@@ -414,7 +418,7 @@ function Customers(props) {
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdatedCustomer]);
 
   useEffect(() => {
@@ -422,7 +426,7 @@ function Customers(props) {
       toast.success("Customer type created successfully");
       dispatch(getAllCustomerTypes());
       dispatch(setInitialVal());
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerType]);
 
   const handleAddNewCustomerType = () => {
@@ -432,7 +436,7 @@ function Customers(props) {
   };
 
   return (
-    <>
+    <LayoutContainer>
       <div className="dashboard-view">
         <Container fluid>
           <Row>
@@ -450,8 +454,8 @@ function Customers(props) {
                     {ActionType === "add"
                       ? "Add New"
                       : ActionType === "edit"
-                        ? "Edit"
-                        : "View"}{" "}
+                      ? "Edit"
+                      : "View"}{" "}
                     Customer
                   </Modal.Title>
                 </Modal.Header>
@@ -529,7 +533,13 @@ function Customers(props) {
                             // disablePreSelectedValues={ActionType === "view"}
                             disable={ActionType === "view"}
                           />
-                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          <div className="position-relative">
+                            {" "}
+                            <button className="add-location-icon">
+                              {" "}
+                              <img src={addLocation} className alt="" />{" "}
+                            </button>{" "}
+                          </div>
                           {/* <Form.Select
                             onChange={(e) => setCustCity(e.target.value)}
                             value={CustCity}
@@ -560,7 +570,13 @@ function Customers(props) {
                             // disablePreSelectedValues={ActionType === "view"}
                             disable={ActionType === "view"}
                           />
-                          <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                          <div className="position-relative">
+                            {" "}
+                            <button className="add-location-icon">
+                              {" "}
+                              <img src={addLocation} className alt="" />{" "}
+                            </button>{" "}
+                          </div>
                         </Form.Group>
                       </Col>
 
@@ -620,7 +636,7 @@ function Customers(props) {
                           />
                         </Form.Group>
                       </Col>
-                      {ActionType === "view" || ActionType === "edit" ?
+                      {ActionType === "view" || ActionType === "edit" ? (
                         <Col lg={6}>
                           <Form.Group className="mb-3" controlId="">
                             <Form.Label>Created by</Form.Label>
@@ -632,7 +648,10 @@ function Customers(props) {
                               value={TypeCreatedBy}
                             />
                           </Form.Group>
-                        </Col> : ''}
+                        </Col>
+                      ) : (
+                        ""
+                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -658,7 +677,8 @@ function Customers(props) {
                     ) : (
                       ""
                     )}
-                    {(ActionType === "edit" || ActionType === "view") && CheckIsItAccessible("delete", "customer") ? (
+                    {(ActionType === "edit" || ActionType === "view") &&
+                    CheckIsItAccessible("delete", "customer") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -692,7 +712,8 @@ function Customers(props) {
                           onClick={() => editCustomerOpen("edit", EditId)}
                         >
                           Edit
-                        </Button>)
+                        </Button>
+                      )
                     )}
                   </div>
                 </Modal.Footer>
@@ -782,7 +803,10 @@ function Customers(props) {
                         <HiFilter /> Filter
                       </Button>
                       {FilterModal ? (
-                        <div className="filter-model filter-model-detail" show={FilterModal}>
+                        <div
+                          className="filter-model filter-model-detail"
+                          show={FilterModal}
+                        >
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
@@ -790,16 +814,38 @@ function Customers(props) {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example" defaultValue={LocationTypeFilter} onChange={(e) => setLocationTypeFilter(e.target.value)}>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={LocationTypeFilter}
+                                  onChange={(e) =>
+                                    setLocationTypeFilter(e.target.value)
+                                  }
+                                >
                                   <option value="">Select Type</option>
-                                  {LocationTypeAndCreatedByFilter?.results?.map((data) => (<option value={data?.type?.id}>{data?.type?.name}</option>))}
+                                  {/* {LocationTypeAndCreatedByFilter?.results?.map(
+                                    (data) => (
+                                      <option value={data?.type?.id}>
+                                        {data?.type?.name}
+                                      </option>
+                                    )
+                                  )} */}
                                 </Form.Select>
                               </Col>
                               <Col lg={12} className="my-3">
                                 <Form.Label>Created By</Form.Label>
-                                <Form.Select aria-label="Default select example" defaultValue={CreatedByFilter} onChange={(e) => setCreatedByFilter(e.target.value)}>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={CreatedByFilter}
+                                  onChange={(e) =>
+                                    setCreatedByFilter(e.target.value)
+                                  }
+                                >
                                   <option value="">Select Created By</option>
-                                  {allCustomer?.results?.map((data) => (<option value={data?.created_by?.id}>{data?.created_by?.email}</option>))}
+                                  {allCustomer?.results?.map((data) => (
+                                    <option value={data?.created_by?.id}>
+                                      {data?.created_by?.email}
+                                    </option>
+                                  ))}
                                 </Form.Select>
                               </Col>
                             </Row>
@@ -807,21 +853,33 @@ function Customers(props) {
                           <div className="filter-footer modal-footer">
                             <div className="model-footer-left"></div>
                             <div className="model-footer-right">
-                              <button type="button" class="btn-null btn" onClick={() => setFilterModal(false)}> Cancel </button>
-                              <button type="button" class="btn-fill btn" onClick={() => setFilterModal(false)}>Save Place</button>
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setFilterModal(false)}
+                              >
+                                {" "}
+                                Cancel{" "}
+                              </button>
+                              <button
+                                type="button"
+                                class="btn-fill btn"
+                                onClick={() => setFilterModal(false)}
+                              >
+                                Save Place
+                              </button>
                             </div>
                           </div>
                         </div>
                       ) : null}
                     </div>
-
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
                       <div className="delete-items">
-                        <a href="#">
+                        <div>
                           <span>{CheckboxListCount}</span> Selected
-                        </a>
+                        </div>
                         {CheckIsItAccessible("delete", "customer") && (
                           <Button
                             className="btn-delete"
@@ -829,7 +887,8 @@ function Customers(props) {
                             onClick={() => setShowMultipleDeleteModal(true)}
                           >
                             Delete Selected
-                          </Button>)}
+                          </Button>
+                        )}
                       </div>
                     ) : (
                       <>
@@ -840,19 +899,24 @@ function Customers(props) {
                             onClick={() => {
                               setCustomerTypeFrom("");
                               setshowCustomerType(true);
-                              setFilterModal(false)
+                              setFilterModal(false);
                             }}
                           >
                             <img src={addIconColor} alt="" /> Add Customer Type
-                          </Button>)}
+                          </Button>
+                        )}
                         {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
                             className="btn btn-fill"
-                            onClick={() => { setFilterModal(false); handleAddCustomer() }}
+                            onClick={() => {
+                              setFilterModal(false);
+                              handleAddCustomer();
+                            }}
                           >
                             <img src={addIconColor} alt="" /> Add Customer
-                          </Button>)}
+                          </Button>
+                        )}
                       </>
                     )}
                   </div>
@@ -957,7 +1021,10 @@ function Customers(props) {
                                     Action
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible("view", "customer") && (
+                                    {CheckIsItAccessible(
+                                      "view",
+                                      "customer"
+                                    ) && (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() =>
@@ -965,8 +1032,12 @@ function Customers(props) {
                                         }
                                       >
                                         View
-                                      </Dropdown.Item>)}
-                                    {CheckIsItAccessible("edit", "customer") && (
+                                      </Dropdown.Item>
+                                    )}
+                                    {CheckIsItAccessible(
+                                      "edit",
+                                      "customer"
+                                    ) && (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() =>
@@ -974,8 +1045,12 @@ function Customers(props) {
                                         }
                                       >
                                         Edit
-                                      </Dropdown.Item>)}
-                                    {CheckIsItAccessible("delete", "customer") && (
+                                      </Dropdown.Item>
+                                    )}
+                                    {CheckIsItAccessible(
+                                      "delete",
+                                      "customer"
+                                    ) && (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() =>
@@ -983,7 +1058,8 @@ function Customers(props) {
                                         }
                                       >
                                         Delete
-                                      </Dropdown.Item>)}
+                                      </Dropdown.Item>
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1072,7 +1148,7 @@ function Customers(props) {
         ""
       )}
       <ToastContainer />
-    </>
+    </LayoutContainer>
   );
 }
 

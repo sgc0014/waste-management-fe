@@ -1,5 +1,4 @@
 import React from "react";
-import classnames from "classnames";
 import { usePagination, DOTS } from "./usePagination";
 import { Pagination } from "react-bootstrap";
 
@@ -10,7 +9,6 @@ function CustomPagination(props) {
     siblingCount = 1,
     currentPage,
     pageSize,
-    className,
   } = props;
 
   const paginationRange = usePagination({
@@ -34,22 +32,32 @@ function CustomPagination(props) {
 
   return (
     <Pagination>
-      <Pagination.Item onClick={onPrevious} disabled={currentPage==1}>Previous</Pagination.Item>
-      {paginationRange?.map((pageNumber) => {
+      <Pagination.Item onClick={onPrevious} disabled={currentPage === 1}>
+        Previous
+      </Pagination.Item>
+      {paginationRange?.map((pageNumber, index) => {
         if (pageNumber === DOTS) {
-          return <Pagination.Item>&#8230;</Pagination.Item>;
+          return <Pagination.Item key={index}>&#8230;</Pagination.Item>;
         }
 
         return (
-          <Pagination.Item onClick={() => onPageChange(pageNumber)} active={currentPage==pageNumber}>
+          <Pagination.Item
+            key={index}
+            onClick={() => onPageChange(pageNumber)}
+            active={currentPage === pageNumber}
+          >
             {pageNumber}
           </Pagination.Item>
         );
       })}
-      <Pagination.Item onClick={onNext} disabled={currentPage==paginationRange?.length}>Next</Pagination.Item>
+      <Pagination.Item
+        onClick={onNext}
+        disabled={currentPage === paginationRange?.length}
+      >
+        Next
+      </Pagination.Item>
     </Pagination>
   );
 }
-
 
 export default CustomPagination;
