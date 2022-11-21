@@ -98,7 +98,7 @@ function Dashboard(props) {
       $schema: "http://powerbi.com/product/schema#basic",
       target: {
         table: "waste-management-csv",
-        column: "user_id"
+        column: "license_plate_id"
       },
       operator: "In",
       values: valuearray
@@ -106,8 +106,6 @@ function Dashboard(props) {
     };
     setFilter({ ...filter });
   }, []);
-
-  console.log("fileter ==> ", Filter);
 
   return (
     <>
