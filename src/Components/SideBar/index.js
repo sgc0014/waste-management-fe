@@ -1233,7 +1233,7 @@ const SideBar = (props) => {
                   handleShow={handleShow}
                 />
               )
-            } 
+            }
             {
               path === "/admin/contract" && (
                 <AdminContract

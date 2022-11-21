@@ -74,6 +74,7 @@ function Dashboard(props) {
   const [viewVehicleShow, setViewShow] = useState(false);
   const [showText, setShowText] = useState(false);
   const [EmbedUrl, setEmbedUrl] = useState("");
+  const [EmbedData, setEmbedData] = useState({});
   const [Filter, setFilter] = useState({});
 
   const viewVehicleHandleClose = () => setViewShow(false);
@@ -84,7 +85,6 @@ function Dashboard(props) {
 
   useEffect(() => {
     dispatch(getPowerAPIToken());
-
     let base64Url = localStorage.getItem("token").split('.')[1]; // token you get
     let base64 = base64Url.replace('-', '+').replace('_', '/');
     let decodedData = JSON.parse(Buffer.from(base64, 'base64').toString('binary'));
@@ -102,10 +102,39 @@ function Dashboard(props) {
       },
       operator: "In",
       values: valuearray
-      // values: ["user::0ac04791-46bd-4c53-b5d0-66ba13f653ea"]
     };
     setFilter({ ...filter });
   }, []);
+
+  useEffect(() => {
+    if (PowerBIToken?.data) {
+      console.log("powerBI data ==> ", PowerBIToken);
+      let embedData = {
+        type: "report", // Supported types: report, dashboard, tile, visual and qna
+        id: "1b0c79ae-35f2-474a-81bb-150bd23b4971",
+        embedUrl:
+          "https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&groupId=bf32a6c6-e386-4548-ba89-895170a4644f&pageName=ReportSection23e78651ef2b2f1a9db5&navContentPaneEnabled=false",
+        accessToken: PowerBIToken?.data?.access_token,
+        tokenType: models.TokenType.Aad,
+        settings: {
+          panes: {
+            filters: {
+              expanded: false,
+              visible: true,
+            },
+          },
+        },
+      };
+
+      if (localStorage.getItem("role") !== 'admin' && Filter?.values) {
+        embedData.filters = [Filter];
+      }
+
+      setEmbedData({ ...embedData });
+    }
+  }, [PowerBIToken, Filter]);
+
+  console.log("embed Data ==> ", EmbedData);
 
   return (
     <>
@@ -584,478 +613,38 @@ function Dashboard(props) {
               </Modal>
             </Col>
           </Row>
-
-          {/* <div className="dashboard-header">
-              <div className="overview-box">
-                <div className="overview-box-title"></div>
-                <div className="left-dropdown">
-                  <Dropdown>
-                    <Dropdown.Toggle variant="" id="dropdown-basic">
-                      <span>Total Collected Bins</span>
-                      <p>Updated 21/9/2022</p>
-                    </Dropdown.Toggle>
-
-                    <Dropdown.Menu>
-                      <Dropdown.Item href="#/action-1">Action</Dropdown.Item>
-                      <Dropdown.Item href="#/action-2">
-                        Another action
-                      </Dropdown.Item>
-                      <Dropdown.Item href="#/action-3">
-                        Something else
-                      </Dropdown.Item>
-                    </Dropdown.Menu>
-                  </Dropdown>
-                  <Dropdown>
-                    <Dropdown.Toggle variant="" id="dropdown-basic">
-                      <span>Dashboard </span>
-                      <p>Default </p>
-                    </Dropdown.Toggle>
-
-                    <Dropdown.Menu>
-                      <Dropdown.Item href="#/action-1">Action</Dropdown.Item>
-                      <Dropdown.Item href="#/action-2">
-                        Another action
-                      </Dropdown.Item>
-                      <Dropdown.Item href="#/action-3">
-                        Something else
-                      </Dropdown.Item>
-                    </Dropdown.Menu>
-                  </Dropdown>
-
-                  <Dropdown className="favorite">
-                    <Dropdown.Toggle variant="" id="dropdown-basic">
-                      <img src={bookmarks} alt="" />
-                    </Dropdown.Toggle>
-                    <Dropdown.Menu>
-                      <Dropdown.Item href="#/action-1">
-                        <h3>Favorite Dashboard</h3>
-                      </Dropdown.Item>
-                      <Dropdown.Item href="#/action-3">
-                        <img src={bookmarkadd} alt="" className="me-2" />
-                        <input placeholder="My Dashboard"></input>
-                        <div className="d-flex align-items-center">
-                          <input type="radio" value="view" name="view" />
-                          <span className="pe-3">Make Default View</span>
-                          <Button variant="primary" className="favorite-btn">
-                            Save
-                          </Button>{" "}
-                        </div>
-                      </Dropdown.Item>
-                      <div className="my-dropdown sub-dropdown d-flex align-items-center">
-                        <img src={insert} alt="" className="me-3" />
-                        {["."].map((direction) => (
-                          <SplitButton
-                            key={direction}
-                            id={`dropdown-button-drop-${direction}`}
-                            drop={direction}
-                            variant={bookmarks}
-                            title={`My Dashboard ${direction}`}
-                          >
-                            <Dropdown.Item className="under">
-                              <Dropdown.Item eventKey="1">
-                                Clear Default
-                              </Dropdown.Item>
-                              <Dropdown.Item eventKey="2">Rename</Dropdown.Item>
-                              <Dropdown.Item eventKey="3">Delete</Dropdown.Item>
-                            </Dropdown.Item>
-                          </SplitButton>
-                        ))}
-                      </div>
-
-                      <Dropdown.Item href="#/action-3">
-                        <img src={bookmarkadd} alt="" className="me-2" />
-                        Add to Favorite Dashboard
-                        <span></span>
-                      </Dropdown.Item>
-
-                      <div className="sub-dropdown d-flex align-item-center">
-                        <img src={bookmarks} alt="" className="me-3" />
-                        {["."].map((direction) => (
-                          <SplitButton
-                            key={direction}
-                            id={`dropdown-button-drop-${direction}`}
-                            drop={direction}
-                            variant={bookmarks}
-                            title={`Show Favorite Dashboards ${direction}`}
-                          >
-                            <Dropdown.Item className="under">
-                              <Dropdown.Item eventKey="1">
-                                <img src={bookmarks} alt="" className="me-3" />
-                                Dashboard 1
-                              </Dropdown.Item>
-                              <Dropdown.Item eventKey="2">
-                                <img src={bookmarks} alt="" className="me-3" />
-                                Dashboard 2
-                              </Dropdown.Item>
-                              <Dropdown.Item eventKey="3">
-                                <img src={bookmarks} alt="" className="me-3" />
-                                Dashboard 3
-                              </Dropdown.Item>
-                            </Dropdown.Item>
-                          </SplitButton>
-                        ))}
-                      </div>
-                    </Dropdown.Menu>
-                  </Dropdown>
-                </div>
-              </div>
-            </div> */}
-          {/* 
-            <div className="right-sidebar">
-              <div className="sidebar-top">
-                <img src={chartIcon} />
-                <h6>Select Dashboards</h6>
-              </div>
-              <div className="dashboard-type">
-                <div className="dashboard-type-radio">
-                  <Form.Check
-                    type="radio"
-                    name="dashboardType"
-                    label="General Dashboard"
-                    id="generalDashboard"
-                    aria-label="radio1"
-                  />
-
-                  <img src={moreView} alt="" />
-                </div>
-                <div className="dashboard-type-radio">
-                  <Form.Check
-                    type="radio"
-                    name="dashboardType"
-                    label="Dashboard 1"
-                    id="dashboardOne"
-                    aria-label="radio1"
-                  />
-                  <img src={moreView} alt="" />
-                </div>
-                <div className="dashboard-type-radio">
-                  <Form.Check
-                    type="radio"
-                    name="dashboardType"
-                    label="Dashboard 1"
-                    id="dashboardTwo"
-                    aria-label="radio1"
-                  />
-                  <img src={moreView} alt="" />
-                </div>
-                <div className="manage-dashboards">
-                  <a href="#">
-                    <img src={settingIcon} alt="" />
-                    <p>Manage Dashboards</p>
-                  </a>
-                </div>
-                <div className="add-dashboards">
-                  <button className="btn-outline-green">+ New Dashboard</button>
-                </div>
-                <div className="update-box">
-                  <button className="btn btn-blue">Update</button>
-                </div>
-              </div>
-                </div> */}
-          {/* <Row className="mt-3">
-              <Col lg={12}>
-                <div className="map-filter-box">
-                  <div className="map-box">
-                    <div className="map-box-header">
-                      <div className="d-sm-flex align-items-center">
-                        <h3>Map</h3>
-                        <Dropdown>
-                          <Dropdown.Toggle variant="" id="dropdown-basic">
-                            <span>City</span>
-                          </Dropdown.Toggle>
-
-                          <Dropdown.Menu>
-                            <Dropdown.Item href="#/action-1">City</Dropdown.Item>
-                            <Dropdown.Item href="#/action-2">City</Dropdown.Item>
-                            <Dropdown.Item href="#/action-3">City</Dropdown.Item>
-                          </Dropdown.Menu>
-                        </Dropdown>
-                        <Dropdown>
-                          <Dropdown.Toggle variant="" id="dropdown-basic">
-                            <span>Zone</span>
-                          </Dropdown.Toggle>
-
-                          <Dropdown.Menu>
-                            <Dropdown.Item href="#/action-1">Zone</Dropdown.Item>
-                            <Dropdown.Item href="#/action-2">Zone</Dropdown.Item>
-                            <Dropdown.Item href="#/action-3">Zone</Dropdown.Item>
-                          </Dropdown.Menu>
-                        </Dropdown>
-                        <Dropdown>
-                          <Dropdown.Toggle variant="" id="dropdown-basic">
-                            <span>Location</span>
-                          </Dropdown.Toggle>
-
-                          <Dropdown.Menu>
-                            <Dropdown.Item href="#/action-1">
-                              Location
-                            </Dropdown.Item>
-                            <Dropdown.Item href="#/action-2">
-                              Location
-                            </Dropdown.Item>
-                            <Dropdown.Item href="#/action-3">
-                              Location
-                            </Dropdown.Item>
-                          </Dropdown.Menu>
-                        </Dropdown>
-
-                        <button className="map-filter-btn">
-                          <img src={mapFilter} alt="" />
-                        </button>
-                      </div>
-
-                      <button className="widgets-btn">
-                        <img src={widgets} alt="" />
-                      </button>
-                    </div>
-
-                    <div className="map-view text-center">
-                      <img src={mapImage} className="img-fluid" alt="" />
-                    </div>
-                  </div>
-                </div>
-              </Col>
-              <Col lg={6}>
-                <div className="dashboard-right-box">
-                  <div className="bottom-number-boxes">
-                    <div className="number-boxes">
-                      <h6>Total Bins</h6>
-                      <h3>3407</h3>
-                    </div>
-                    <div className="number-boxes">
-                      <h6>Total Lifts</h6>
-                      <h3>3407</h3>
-                    </div>
-                    <div className="number-boxes">
-                      <h6>Total Lifts</h6>
-                      <h3>3407</h3>
-                    </div>
-                  </div>
-                  <div className="d-sm-flex">
-                    <div className="">
-                      <div className="first-lift">
-                        <h6>First Lift</h6>
-                        <h3>2022-09-21 21:30:56</h3>
-                      </div>
-                      <div className="first-lift">
-                        <h6>Last Lift</h6>
-                        <h3>2022-09-21 21:30:56</h3>
-                      </div>
-                    </div>
-                    <div className="first-lift average-time">
-                      <img src={avtimer} alt="" />
-                      <h6>Average Lift Time</h6>
-                      <h3>34 : 07</h3>
-                    </div>
-                  </div>
-                </div>
-              </Col>
-              <Col lg={6}>
-                <div className="d-flex my-3">
-                  <div className="bin me-3">
-                    <div className="color-box d-flex align-items-center justify-content-between">
-                      <h5>Bin Color</h5>
-                      <Dropdown>
-                        <Dropdown.Toggle variant="" id="dropdown-basic">
-                          <button className="map-filter-btn">
-                            <img src={mapFilter} alt="" />
-                          </button>
-                        </Dropdown.Toggle>
-
-                        <Dropdown.Menu>
-                          <Dropdown.Item href="#/action-1">
-                            <h6>Filter Options</h6>
-                          </Dropdown.Item>
-                          <hr></hr>
-                          <h6 className="ms-3">Color</h6>
-                          <Form.Select>
-                            <option>Select Color</option>
-                            <option value="1">Red</option>
-                            <option value="2">Green</option>
-                            <option value="3">Blue</option>
-                          </Form.Select>
-                          <div className="text-end mt-5">
-                            <Button variant="primary reset-btn me-2">
-                              Reset
-                            </Button>{" "}
-                            <Button variant="primary apply-btn me-2">
-                              Apply
-                            </Button>{" "}
-                          </div>
-                          <Dropdown.Item href="#/action-2"></Dropdown.Item>
-                        </Dropdown.Menu>
-                      </Dropdown>
-                    </div>
-                    <div className="color-img">
-                      <img src={capacity} alt="" />
-                    </div>
-                  </div>
-                  <div className="bin">
-                    <div className="color-box d-flex align-items-center justify-content-between">
-                      <h5>Bin Color</h5>
-                      <Dropdown>
-                        <Dropdown.Toggle variant="" id="dropdown-basic">
-                          <button className="map-filter-btn">
-                            <img src={mapFilter} alt="" />
-                          </button>
-                        </Dropdown.Toggle>
-
-                        <Dropdown.Menu>
-                          <Dropdown.Item href="#/action-1">
-                            <h6>Filter Options</h6>
-                          </Dropdown.Item>
-                          <hr></hr>
-                          <h6 className="ms-3">Color</h6>
-                          <Form.Select>
-                            <option>Select Color</option>
-                            <option value="1">Red</option>
-                            <option value="2">Green</option>
-                            <option value="3">Blue</option>
-                          </Form.Select>
-                          <div className="text-end mt-5">
-                            <Button variant="primary reset-btn me-2">
-                              Reset
-                            </Button>{" "}
-                            <Button variant="primary apply-btn me-2">
-                              Apply
-                            </Button>{" "}
-                          </div>
-                          <Dropdown.Item href="#/action-2"></Dropdown.Item>
-                        </Dropdown.Menu>
-                      </Dropdown>
-                    </div>
-                    <div className="color-img">
-                      <img src={capacity} alt="" />
-                    </div>
-                  </div>
-                </div>
-                <div className="d-flex">
-                  <div className="bin me-3">
-                    <div className="color-box d-flex align-items-center justify-content-between">
-                      <h5>Bin Color</h5>
-                      <Dropdown>
-                        <Dropdown.Toggle variant="" id="dropdown-basic">
-                          <button className="map-filter-btn">
-                            <img src={mapFilter} alt="" />
-                          </button>
-                        </Dropdown.Toggle>
-
-                        <Dropdown.Menu>
-                          <Dropdown.Item href="#/action-1">
-                            <h6>Filter Options</h6>
-                          </Dropdown.Item>
-                          <hr></hr>
-                          <h6 className="ms-3">Color</h6>
-                          <Form.Select>
-                            <option>Select Color</option>
-                            <option value="1">Red</option>
-                            <option value="2">Green</option>
-                            <option value="3">Blue</option>
-                          </Form.Select>
-                          <div className="text-end mt-5">
-                            <Button variant="primary reset-btn me-2">
-                              Reset
-                            </Button>{" "}
-                            <Button variant="primary apply-btn me-2">
-                              Apply
-                            </Button>{" "}
-                          </div>
-                          <Dropdown.Item href="#/action-2"></Dropdown.Item>
-                        </Dropdown.Menu>
-                      </Dropdown>
-                    </div>
-                    <div className="color-img">
-                      <img src={capacity} alt="" />
-                    </div>
-                  </div>
-                  <div className="bin">
-                    <div className="color-box d-flex align-items-center justify-content-between">
-                      <h5>Bin Color</h5>
-                      <Dropdown>
-                        <Dropdown.Toggle variant="" id="dropdown-basic">
-                          <button className="map-filter-btn">
-                            <img src={mapFilter} alt="" />
-                          </button>
-                        </Dropdown.Toggle>
-
-                        <Dropdown.Menu>
-                          <Dropdown.Item href="#/action-1">
-                            <h6>Filter Options</h6>
-                          </Dropdown.Item>
-                          <hr></hr>
-                          <h6 className="ms-3">Color</h6>
-                          <Form.Select>
-                            <option>Select Color</option>
-                            <option value="1">Red</option>
-                            <option value="2">Green</option>
-                            <option value="3">Blue</option>
-                          </Form.Select>
-                          <div className="text-end mt-5">
-                            <Button variant="primary reset-btn me-2">
-                              Reset
-                            </Button>{" "}
-                            <Button variant="primary apply-btn me-2">
-                              Apply
-                            </Button>{" "}
-                          </div>
-                          <Dropdown.Item href="#/action-2"></Dropdown.Item>
-                        </Dropdown.Menu>
-                      </Dropdown>
-                    </div>
-                    <div className="color-img">
-                      <img src={capacity} alt="" />
-                    </div>
-                  </div>
-                </div>
-              </Col>
-            </Row> */}
           <div className="PowerBiContainer">
-            <PowerBIEmbed
-              className="PowerBiContainer"
-              embedConfig={{
-                type: "report", // Supported types: report, dashboard, tile, visual and qna
-                id: "1b0c79ae-35f2-474a-81bb-150bd23b4971",
-                embedUrl:
-                  "https://app.powerbi.com/reportEmbed?reportId=1b0c79ae-35f2-474a-81bb-150bd23b4971&groupId=bf32a6c6-e386-4548-ba89-895170a4644f&pageName=ReportSection23e78651ef2b2f1a9db5&navContentPaneEnabled=false",
-                accessToken: PowerBIToken?.data?.access_token,
-                tokenType: models.TokenType.Aad,
-                filters: [Filter],
-                settings: {
-                  panes: {
-                    filters: {
-                      expanded: false,
-                      visible: true,
-                    },
-                  },
-                },
-              }}
-              eventHandlers={
-                new Map([
-                  [
-                    "loaded",
-                    function () {
-                      console.log("Report loaded");
-                    },
-                  ],
-                  [
-                    "rendered",
-                    function () {
-                      console.log("Report rendered");
-                    },
-                  ],
-                  [
-                    "error",
-                    function (event) {
-                      console.log(event.detail);
-                    },
-                  ],
-                ])
-              }
-              cssClassName={"Embed-container"}
-              getEmbeddedComponent={(embeddedReport) => {
-                window.report = embeddedReport;
-              }}
-            />
+            {EmbedData?.id &&
+              <PowerBIEmbed
+                className="PowerBiContainer"
+                embedConfig={EmbedData}
+                eventHandlers={
+                  new Map([
+                    [
+                      "loaded",
+                      function () {
+                        console.log("Report loaded");
+                      },
+                    ],
+                    [
+                      "rendered",
+                      function () {
+                        console.log("Report rendered");
+                      },
+                    ],
+                    [
+                      "error",
+                      function (event) {
+                        console.log(event.detail);
+                      },
+                    ],
+                  ])
+                }
+                cssClassName={"Embed-container"}
+                getEmbeddedComponent={(embeddedReport) => {
+                  window.report = embeddedReport;
+                }}
+              />}
           </div>
           {/* dashboard-search */}
           <div className="dashboard-header my-3 d-none">
