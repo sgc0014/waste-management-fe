@@ -49,6 +49,7 @@ import {
 } from "../../Redux/Action/zoneAction.js";
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import "../../Css/Vehicles.css";
+import "../../Css/HomeScreen.css";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 
@@ -961,7 +962,7 @@ function Vehicles() {
                               />
                               <div className="position-relative">
                                 {" "}
-                                <button>
+                                <button className="add-location-icon">
                                   {" "}
                                   <img
                                     src={addLocation}

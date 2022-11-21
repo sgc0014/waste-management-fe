@@ -75,10 +75,11 @@
     align-items: center;
     margin-top: 27px;
 }
+
 .model-footer-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
 }
 
 .btn.btn-null {
@@ -98,12 +99,13 @@
 .modal-footer {
     justify-content: space-between;
 }
+
 .btn.btn-outline {
-    border: 1px solid #713ce6;
+    border: 1px solid #713ce6 !important;
     padding: 8px 20px;
     height: 44px;
     font-size: 14px;
-    color: #713ce6;
+    color: #713ce6 !important;
 }
 .btn.btn-outline:focus{
     border: 1px solid #713ce6;

@@ -1,312 +1,249 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Col,
   Row,
   Form,
   Container,
   Button,
-  Table,
-  Nav,
-  Dropdown,
   Modal,
 } from "react-bootstrap";
-import { BiSearch } from "react-icons/bi";
-import CustomPagination from "../../CustomPagination";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import addInviteUser from "../../assets/images/add-Invite-User.svg";
-import { HiFilter } from "react-icons/hi";
-import Header from "../../Components/Header";
 import { useDispatch, useSelector } from "react-redux";
-import { ToastContainer, toast } from "react-toastify";
-import moment from "moment";
+import Header from "../../Components/Header";
 import "../../Css/UserList.css";
+import { ToastContainer, toast } from "react-toastify";
 import {
-  getAllCustomerUsers,
-  setInitialVal,
   getAllRoles,
-  AddCustomerUser,
-  InviteCustomerUser,
-  getSingleUser,
-  updateSingleUser,
   deleteSingleUser,
-  deleteSelectedUsers,
+  setInitialVal,
+  getCompanyDetail,
+  UpdateCompanyDetails,
+  addCompanyDetails,
+  getProfileDetails,
 } from "../../Redux/Action/userAction.js";
-import { useLocation } from "react-router-dom";
+import {
+  getMyContractDetails,
+  getCountryInfo,
+  GetContractMapCoverage,
+  GetContractGeneralSetting,
+} from "../../Redux/Action/contractAction.js";
+import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 
-let PageSize = 10;
-
-const Users = () => {
-  const dispatch = useDispatch();
-  const browserLocation = useLocation();
+const GeneralSettings = () => {
   const {
-    allCustomerUsers,
-    allRoles,
-    successAddCustomerUser,
-    successInviteCustomerUser,
-    singleUser,
-    successUpdateUser,
+    userProfile,
     successDeleteUser,
-    successDeleteSelectedUser,
+    successUpdateUser,
+    companyDetails,
+    successUpdateCompanyDetails,
+    addedCompanyDetails,
+    currentAction,
   } = useSelector((state) => state.userReducer);
-
-  const [addUserShow, setAddShow] = useState(false);
-  const [CheckboxList, setCheckboxList] = useState([]);
-  const [currentPage] = useState(1);
-  const [selectAllUsers, setselectAllUsers] = useState(false);
-  const [buttonVisible, setbuttonVisible] = useState(false);
+  const {
+    MyContracts,
+    countryData,
+    GeneralSettingByContract,
+    MapCoverageByContract,
+  } = useSelector((state) => state.contractReducer);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { AuthData } = useSelector((state) => state.authReducer);
+  const { user_id } = AuthData;
+  // const [InviteUserShow, setShow] = useState(false);
+  // const [FirstName, setFirstName] = useState("");
+  // const [LastName, setLastName] = useState("");
+  // const [Email, setEmail] = useState("");
+  // const [Role, setRole] = useState("");
+  // const [ActionType, setActionType] = useState("edit");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
-  const [showFilterModal, setShowFilterModal] = useState(false);
-  const [CurrentPageZone, setCurrentPageZone] = useState(1);
-  const [FirstName, setFirstName] = useState("");
-  const [LastName, setLastName] = useState("");
-  const [Email, setEmail] = useState("");
-  const [Password, setPassword] = useState("");
-  const [Role, setRole] = useState("");
-  const [ChangePassword, setChangePassword] = useState(false);
-  const [PasswordComplexity, setPasswordComplexity] = useState(false);
-  const [ActionType, setActionType] = useState("");
-  const [ActionId, setActionId] = useState("");
-  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
-  const [SelectedUsers, setSelectedUsers] = useState([]);
-  const [CheckboxListCount, setCheckboxListCount] = useState(0);
-  const [RoleVal, setRoleVal] = useState("");
+  const [userId, setuserId] = useState("");
+  const [CompanyName, setCompanyName] = useState("");
+  const [CompanyCountry, setCompanyCountry] = useState("");
+  const [CompanyState, setCompanyState] = useState("");
+  const [CompanyCity, setCompanyCity] = useState("");
+  const [CompanyAddress, setCompanyAddress] = useState("");
+  const [countryOptions, setCountryOptions] = useState([]);
+  const [CompanyTimezone, setCompanyTimezone] = useState("");
+  const [timezoneOptions, setTimezoneOptions] = useState([]);
+
   const deleteModalHandleClose = () => deleteModaSetShow(false);
-  const addUserHandleClose = () => setAddShow(false);
-  const handleMultipleDeleteModalClose = () =>
-    setShowMultipleDeleteModal(false);
-
-  const addUserHandleShow = (type) => {
-    setActionType(type);
-    setAddShow(true);
-    dispatch(getAllRoles());
-  };
 
   useEffect(() => {
-    dispatch(getAllCustomerUsers());
-    var roleVal = localStorage.getItem("role").trim();
-    setRoleVal(roleVal);
+    setuserId(user_id);
+    dispatch(getAllRoles());
+    dispatch(getProfileDetails(user_id));
+    dispatch(getCompanyDetail(user_id));
+    dispatch(getMyContractDetails());
+    dispatch(getCountryInfo());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
-
-  /* start checkbox */
-  const handleAllChange = (e) => {
-    setselectAllUsers(e.target.checked);
-    let newDatas = [];
-    currentTableData?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
-      }
-    });
-    setCheckboxList(newDatas);
-  };
-
-  const handleSingleChecked = (e, id) => {
-    setselectAllUsers(false);
-    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
-  };
+  }, []);
 
   useEffect(() => {
-    if (CheckboxList) {
-      let checkeduserList = 0;
-      let selectedLocation = [];
-      Object.keys(CheckboxList).forEach((key, i) => {
-        if (CheckboxList[key]) {
-          selectedLocation.push(key);
-          checkeduserList++;
-        }
-      });
-      if (checkeduserList > 0) {
-        setCheckboxListCount(checkeduserList);
-        setSelectedUsers(selectedLocation);
-        setbuttonVisible(true);
-      } else {
-        setbuttonVisible(false);
-      }
-    } else {
-      setbuttonVisible(false);
-    }
-  }, [CheckboxList]);
-
-  const clearAllCheckbox = () => {
-    setCheckboxList([]);
-    setbuttonVisible(false);
-  };
-  /* end checkbox */
-
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return allCustomerUsers?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allCustomerUsers?.results]);
-
-  const handleCreateUser = () => {
-    let requiredCheck = false;
-    if (!FirstName) {
-      toast.error("Please Enter First Name");
-      requiredCheck = true;
-    }
-    if (!LastName) {
-      toast.error("Please Enter Last Name");
-      requiredCheck = true;
-    }
-    if (!Email) {
-      toast.error("Please Enter Email");
-      requiredCheck = true;
-    }
-    if (ActionType === "add" && !Password) {
-      toast.error("Please Enter Password");
-      requiredCheck = true;
-    }
-    if (!Role) {
-      toast.error("Please select role");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
-    const createData = {
-      first_name: FirstName,
-      last_name: LastName,
-      email: Email,
-      password: Password,
-      role: Role,
-      change_password: ChangePassword ? true : false,
-      password_complexity: PasswordComplexity ? true : false,
-    };
-
-    if (ActionType === "invite") {
-      dispatch(InviteCustomerUser(createData));
-    } else {
-      dispatch(AddCustomerUser(createData));
-    }
-  };
+    setCountryOptions(countryData);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [countryData]);
 
   useEffect(() => {
-    if (successAddCustomerUser?.status === 201) {
-      dispatch(getAllCustomerUsers());
-      addUserHandleClose();
-      dispatch(setInitialVal());
-      toast.success("User Created Successfully.");
-    } else {
-      if (successAddCustomerUser?.data?.detail) {
-        toast.error(successAddCustomerUser?.data?.detail);
-      }
+    if (userProfile) {
+      setCompanyName(userProfile.first_name + " " + userProfile.last_name);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successAddCustomerUser]);
+  }, [userProfile]);
 
   useEffect(() => {
-    if (successInviteCustomerUser?.status === 201) {
-      dispatch(getAllCustomerUsers());
-      addUserHandleClose();
-      dispatch(setInitialVal());
-      toast.success("An invitation was successfully sent to this user.");
-    } else {
-      if (successInviteCustomerUser?.data?.detail) {
-        toast.error(successAddCustomerUser?.data?.detail);
-      }
+    let selectedCity = countryData?.find((x) => x.name === CompanyCountry);
+    if (selectedCity) {
+      setTimezoneOptions(selectedCity?.timezones);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successInviteCustomerUser]);
+  }, [CompanyCountry]);
 
-  const handleUserUpdate = (id) => {
-    setAddShow(true);
-    setActionId(id);
-    setActionType("edit");
-    dispatch(getAllRoles());
-    dispatch(getSingleUser(id));
+  useEffect(() => {
+    if (MyContracts && MyContracts?.id) {
+      setCompanyName(MyContracts.contract_name);
+      dispatch(GetContractGeneralSetting(MyContracts.id));
+      dispatch(GetContractMapCoverage(MyContracts.id));
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [MyContracts]);
+
+  useEffect(() => {
+    if (GeneralSettingByContract) {
+      setCompanyCountry(GeneralSettingByContract.country);
+      setCompanyTimezone(GeneralSettingByContract.timezone);
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [GeneralSettingByContract]);
+
+  useEffect(() => {
+    if (MapCoverageByContract) {
+      setCompanyAddress(MapCoverageByContract.address);
+    }
+  }, [MapCoverageByContract]);
+
+  useEffect(() => {
+    if (companyDetails) {
+      let { address, city, company_name, country, state, time_zone } =
+        companyDetails || {};
+      setCompanyAddress(address);
+      setCompanyCity(city);
+      setCompanyName(company_name);
+      setCompanyCountry(country);
+      setCompanyState(state);
+      setCompanyTimezone(time_zone);
+    }
+  }, [companyDetails]);
+
+  const handleDeleteUser = () => {
+    dispatch(deleteSingleUser(userId));
   };
 
   useEffect(() => {
-    if (singleUser) {
-      setFirstName(singleUser.first_name);
-      setLastName(singleUser.last_name);
-      setEmail(singleUser.email);
-      setRole(singleUser?.role?.id);
-      setPasswordComplexity(singleUser.password_complexity);
-      setChangePassword(singleUser.change_password);
-    }
-  }, [singleUser]);
+    if (successDeleteUser === 204) {
+      deleteModalHandleClose();
+      dispatch(setInitialVal());
+      toast.success("User deleted successfully.");
+      navigate("/users");
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [successDeleteUser]);
 
-  const handleUpdateUser = () => {
-    let requiredCheck = false;
-    if (!FirstName) {
-      toast.error("Please Enter First Name");
-      requiredCheck = true;
-    }
-    if (!LastName) {
-      toast.error("Please Enter Last Name");
-      requiredCheck = true;
-    }
-    if (!Email) {
-      toast.error("Please Enter Email");
-      requiredCheck = true;
-    }
-    if (!Role) {
-      toast.error("Please select role");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
-    const createData = {
-      first_name: FirstName,
-      last_name: LastName,
-      email: Email,
-      role: Role,
-      change_password: ChangePassword,
-      password_complexity: PasswordComplexity,
-    };
-    dispatch(updateSingleUser(ActionId, createData));
-  };
+  // const handleUpdateUser = () => {
+  //   let requiredCheck = false;
+  //   if (FirstName === "") {
+  //     toast.error("Please Enter First Name");
+  //     requiredCheck = true;
+  //   }
+  //   if (LastName === "") {
+  //     toast.error("Please Enter Last Name");
+  //     requiredCheck = true;
+  //   }
+  //   if (Email === "") {
+  //     toast.error("Please Enter Email");
+  //     requiredCheck = true;
+  //   }
+  //   if (Role === "") {
+  //     toast.error("Please select role");
+  //     requiredCheck = true;
+  //   }
+  //   if (requiredCheck) {
+  //     return false;
+  //   }
+  //   const createData = {
+  //     first_name: FirstName,
+  //     last_name: LastName,
+  //     email: Email,
+  //     role: Role,
+  //     change_password: singleUser.change_password,
+  //     password_complexity: singleUser.password_complexity,
+  //   };
+  //   dispatch(updateSingleUser(userId, createData));
+  // };
 
   useEffect(() => {
     if (successUpdateUser === 200) {
-      dispatch(getAllCustomerUsers());
-      addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateUser]);
 
-  const handleDeleteUser = () => {
-    dispatch(deleteSingleUser(ActionId));
+  const handleUpdateCompanyDetails = () => {
+    if (CompanyName === "") {
+      toast.error("Please Enter Company Name");
+      return;
+    }
+    if (CompanyCountry === "") {
+      toast.error("Please Enter Company Name");
+      return;
+    }
+    if (CompanyState === "") {
+      toast.error("Please Enter Company Name");
+      return;
+    }
+    if (CompanyCity === "") {
+      toast.error("Please Enter Company Name");
+      return;
+    }
+    if (CompanyAddress === "") {
+      toast.error("Please Enter Company Name");
+      return;
+    }
+    if (CompanyTimezone === "") {
+      toast.error("Please Enter Company Name");
+      return;
+    }
+
+    let apiPayload = {
+      company_name: CompanyName,
+      country: CompanyCountry,
+      state: CompanyState,
+      city: CompanyCity,
+      address: CompanyAddress,
+      time_zone: CompanyTimezone,
+      user: userId,
+    };
+
+    if (companyDetails?.id) {
+      dispatch(UpdateCompanyDetails(apiPayload));
+      return;
+    }
+
+    dispatch(addCompanyDetails(apiPayload));
   };
 
   useEffect(() => {
-    if (successDeleteUser === 204) {
-      dispatch(getAllCustomerUsers());
-      deleteModalHandleClose();
-      dispatch(setInitialVal());
-      toast.success("User deleted successfully.");
+    if (currentAction === "POST_ADD_COMPANY_DETAILS") {
+      if (
+        addedCompanyDetails.status === 201 ||
+        addedCompanyDetails.status === 200
+      ) {
+        toast.success("Company Details Added Successfully");
+      }
+    }
+    if (currentAction === "SUCCESS_UPDATE_COMPANY_SETTING") {
+      if (
+        successUpdateCompanyDetails.status === 201 ||
+        successUpdateCompanyDetails.status === 200
+      ) {
+        toast.success("Company Details Updated Successfully");
+      }
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successDeleteUser]);
-
-  const handleDeleteUserModal = (id) => {
-    setActionId(id);
-    deleteModaSetShow(true);
-  };
-
-  // START DELETE SELECTED  User
-  const handledeleteSelectedUsers = () => {
-    const Ids = SelectedUsers.join(",");
-    dispatch(deleteSelectedUsers(Ids));
-  };
-
-  useEffect(() => {
-    if (successDeleteSelectedUser === 204) {
-      toast.success("Selected users Deleted Successfully!");
-      dispatch(getAllCustomerUsers());
-      dispatch(setInitialVal());
-      clearAllCheckbox();
-      handleMultipleDeleteModalClose();
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successDeleteSelectedUser]);
-
-  //END DELETE SELECTED  VEHICLE
+  }, [currentAction]);
 
   return (
     <LayoutContainer>
@@ -316,466 +253,205 @@ const Users = () => {
             <Col lg={12}>
               <Header />
             </Col>
-            <Col lg={12}>
-              <div className="dashboard-table-box">
-                <div className="table-top">
-                  <div className="table-top-left">
-                    <Form.Group
-                      className="search-box"
-                      controlId="formBasicEmail"
-                    >
-                      <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
-                    </Form.Group>
-                    <div className="filter-box">
-                      <Button
-                        variant=""
-                        className="btn btn-filter"
-                        onClick={() => setShowFilterModal(!false)}
-                      >
-                        <HiFilter /> Filter
-                      </Button>
-                      {showFilterModal === true ? (
-                        <div
-                          className="filter-model filter-model-detail"
-                          show={showFilterModal}
-                        >
-                          <div className="filter-header">
-                            <h3>Filter Options</h3>
-                          </div>
-                          <div className="filter-body">
-                            <Row>
-                              <Col lg={12}>
-                                <Form.Group className=" " controlId="">
-                                  <Form.Label>
-                                    Role
-                                    <span className="require-star">*</span>{" "}
-                                  </Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Attribute </option>
-                                  </Form.Select>
-                                </Form.Group>
-                              </Col>
-                              <Col lg={12}>
-                                <Form.Group className=" " controlId="">
-                                  <Form.Label>
-                                    Status
-                                    <span className="require-star">*</span>{" "}
-                                  </Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Attribute </option>
-                                  </Form.Select>
-                                </Form.Group>
-                              </Col>
-                            </Row>
-                          </div>
-                          <div className="filter-footer modal-footer">
-                            <div className="model-footer-left"></div>
-                            <div className="model-footer-right">
-                              <button
-                                type="button"
-                                class="btn-null btn"
-                                onClick={() => setShowFilterModal(false)}
-                              >
-                                Cancel
-                              </button>
-                              <button type="button" class="btn-fill btn">
-                                Save Place
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-                  <div className="table-top-right">
-                    {buttonVisible ? (
-                      <div className="delete-items">
-                        <div>
-                          <span>{CheckboxListCount}</span> Selected
-                        </div>
-                        <Button
-                          className="btn-delete"
-                          variant=""
-                          onClick={() => setShowMultipleDeleteModal(true)}
-                        >
-                          Delete Selected
-                        </Button>
-                      </div>
-                    ) : (
-                      <Button
-                        variant=""
-                        className="btn invite-user-btn"
-                        onClick={() => addUserHandleShow("invite")}
-                      >
-                        <img src={addInviteUser} alt="" /> Invite User
-                      </Button>
-                    )}
-
-                    {!buttonVisible ? (
-                      <Button
-                        variant=""
-                        className="btn btn-fill"
-                        onClick={() => addUserHandleShow("add")}
-                      >
-                        <img src={addIconColor} alt="" /> Create User
-                      </Button>
-                    ) : (
-                      ""
-                    )}
-                  </div>
+            <Row>
+              <Col lg={6}>
+                <div className="add-contact my-4">
+                  <p className="tab-title">Company Details</p>
                 </div>
-                <div className="dashboard-table user-list-table">
-                  <Table responsive>
-                    <thead>
-                      <tr>
-                        <th>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                            checked={selectAllUsers}
-                            onChange={(e) => handleAllChange(e)}
+              </Col>
+            </Row>
+            <Row>
+              <Col lg={12}>
+                <div className="dashboard-table-box mt-0 setting-control ">
+                  <Form>
+                    <Row>
+                      <Col sm={6}>
+                        <Form.Label column sm={4}>
+                          Company Name
+                        </Form.Label>
+                        <Col sm={9}>
+                          <Form.Control
+                            type="text"
+                            placeholder=""
+                            value={CompanyName}
+                            onChange={(e) => setCompanyName(e.target.value)}
                           />
-                        </th>
-                        <th>User Name</th>
-                        <th>ROLE</th>
-                        <th>status</th>
-                        <th>lAST LOGIN</th>
-                        <th>Joined date</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {currentTableData?.map((data) => (
-                        <tr>
-                          <td>
-                            <Form.Check
-                              className="table-check-box"
-                              aria-label="option 1"
-                              onChange={(e) => handleSingleChecked(e, data.id)}
-                              checked={CheckboxList[data.id]}
-                            />
-                          </td>
-                          <td>
-                            {data.first_name} {data.last_name} <br />
-                            {data.email}
-                          </td>
-                          <td>{data?.role?.name}</td>
-                          <td>
-                            <span className="active-status">{data.status}</span>
-                          </td>
-                          <td>{data.lastlogin}</td>
-                          <td>
-                            {moment(data.created_at).format(
-                              "DD-MM-YYYY hh:mm:ss"
-                            )}
-                          </td>
-                          <td>
-                            <Nav.Link href="/contracts">
-                              {/* <MdOutlineWork /> */}{" "}
-                            </Nav.Link>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                Action
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                <Dropdown.Item
-                                  href={"/userdetails/" + data.id}
-                                  // onClick={userViewHandleShow}
-                                >
-                                  View
-                                </Dropdown.Item>
+                        </Col>
+                      </Col>
 
-                                <Dropdown.Item
-                                  href=""
-                                  onClick={() => handleUserUpdate(data.id)}
-                                >
-                                  Edit
-                                </Dropdown.Item>
-                                <Dropdown.Item
-                                  href=""
-                                  onClick={() => handleDeleteUserModal(data.id)}
-                                >
-                                  Delete
-                                </Dropdown.Item>
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </Table>
-                  <Row>
-                    <Col lg={12}>
-                      <CustomPagination
-                        className="pagination-bar"
-                        currentPage={CurrentPageZone}
-                        totalCount={allCustomerUsers?.results?.length}
-                        pageSize={PageSize}
-                        onPageChange={(page) => setCurrentPageZone(page)}
-                      />
-                    </Col>
-                  </Row>
+                      <Form.Group
+                        as={Row}
+                        className="mb-0"
+                        controlId="formHorizontalEmail"
+                      >
+                        <Col sm={6}>
+                          <Form.Label column sm={4}>
+                            Country
+                          </Form.Label>
+                          <Col sm={9}>
+                            <Form.Select
+                              aria-label="Default select example"
+                              value={CompanyCountry}
+                              onChange={(e) =>
+                                setCompanyCountry(e.target.value)
+                              }
+                            >
+                              <option value="">Open this select menu</option>
+                              {countryOptions?.map((country) => (
+                                <option value={country?.name}>
+                                  {country?.name} ({country?.alpha2Code})
+                                </option>
+                              ))}
+                            </Form.Select>
+                          </Col>
+                        </Col>
+                      </Form.Group>
+                      <Form.Group
+                        as={Row}
+                        className="mb-0"
+                        controlId="formHorizontalEmail"
+                      >
+                        <Col sm={6}>
+                          <Form.Label column sm={4}>
+                            State/Province
+                          </Form.Label>
+                          <Col sm={9}>
+                            <Form.Select
+                              aria-label="company name"
+                              value={CompanyState}
+                              onChange={(e) => setCompanyState(e.target.value)}
+                            >
+                              <option>Select State/Province</option>
+                              <option value="Gujarat">Gujarat</option>
+                              <option value="Maharashtra">Maharashtra</option>
+                            </Form.Select>
+                          </Col>
+                        </Col>
+                      </Form.Group>
+                      <Form.Group
+                        as={Row}
+                        className="mb-0"
+                        controlId="formHorizontalEmail"
+                      >
+                        <Col sm={6}>
+                          <Form.Label column sm={4}>
+                            City
+                          </Form.Label>
+                          <Col sm={9}>
+                            <Form.Select
+                              aria-label="company name"
+                              value={CompanyCity}
+                              onChange={(e) => setCompanyCity(e.target.value)}
+                            >
+                              <option>Select City</option>
+                              <option value="3">Surat</option>
+                              <option value="1">Mumbai</option>
+                            </Form.Select>
+                          </Col>
+                        </Col>
+                      </Form.Group>
+
+                      <Form.Group
+                        as={Row}
+                        className="mb-3 "
+                        controlId="formHorizontalEmail"
+                      >
+                        <Col sm={6}>
+                          <Form.Label column sm={4}>
+                            Address
+                          </Form.Label>
+                          <Col sm={9}>
+                            <Form.Control
+                              type="name"
+                              value={CompanyAddress}
+                              onChange={(e) =>
+                                setCompanyAddress(e.target.value)
+                              }
+                              placeholder=""
+                            />
+                          </Col>
+                        </Col>
+                      </Form.Group>
+                      <Form.Group
+                        as={Row}
+                        className="mb-4"
+                        controlId="formHorizontalEmail"
+                      >
+                        <Col sm={6}>
+                          <Form.Label column sm={4}>
+                            Time Zone
+                          </Form.Label>
+                          <Col sm={9}>
+                            <Form.Select
+                              aria-label="Default select example"
+                              value={CompanyTimezone}
+                              onChange={(e) =>
+                                setCompanyTimezone(e.target.value)
+                              }
+                            >
+                              <option value="">Open this select menu</option>
+                              {timezoneOptions?.map((timezone) => (
+                                <option value={timezone}>{timezone}</option>
+                              ))}
+                            </Form.Select>
+                          </Col>
+                        </Col>
+                      </Form.Group>
+                    </Row>
+                  </Form>
+                  <div className="profile_page_button setting-page-btn">
+                    <button
+                      type="button"
+                      class="zone-btn-save btn"
+                      onClick={() => handleUpdateCompanyDetails()}
+                    >
+                      Save
+                    </button>
+                    {/* <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
+                    <Button variant="" className="btn-delete-settings">
+                      Delete
+                    </Button>
+                    <Button
+                      variant=""
+                      className="btn-null"
+                      // onClick={() => setActionType("view")}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            </Col>
+              </Col>
+            </Row>
           </Row>
           <Row className="mt-3">{/* <DataTable /> */}</Row>
-          <Modal
-            className="delete-location"
-            show={showDeleteModal}
-            onHide={deleteModalHandleClose}
-          >
-            <Modal.Header closeButton>
-              <Modal.Title>Delete User</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>Are you sure you want to delete this User?</Modal.Body>
-            <Modal.Footer>
-              <Button
-                variant=""
-                className="btn-null"
-                onClick={deleteModalHandleClose}
-              >
-                Cancel
-              </Button>
-
-              <Button variant="" className="delete" onClick={handleDeleteUser}>
-                Delete
-              </Button>
-            </Modal.Footer>
-          </Modal>
-          <Modal
-            className="delete-location"
-            show={ShowMultipleDeleteModal}
-            onHide={handleMultipleDeleteModalClose}
-          >
-            <Modal.Header closeButton>
-              {" "}
-              <Modal.Title>Delete Users</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-              {" "}
-              Are you sure you want to delete all selected Users?
-            </Modal.Body>
-            <Modal.Footer>
-              <Button
-                variant=""
-                className="btn-null"
-                onClick={handleMultipleDeleteModalClose}
-              >
-                Cancel
-              </Button>
-              <Button
-                variant=""
-                className="delete"
-                onClick={handledeleteSelectedUsers}
-              >
-                Delete{" "}
-              </Button>
-            </Modal.Footer>
-          </Modal>
-          {/* Add User model  */}
-          <Modal
-            show={addUserShow}
-            className="invite-new-user-model"
-            onHide={addUserHandleClose}
-          >
-            <Modal.Header closeButton>
-              <Modal.Title>
-                {ActionType === "invite"
-                  ? "Invite New User"
-                  : ActionType === "edit"
-                  ? "Edit User"
-                  : "Add New User"}
-              </Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-              <Form className="model-user-fild">
-                <Row>
-                  <Col lg={6}>
-                    <Form.Group className="mb-3" controlId="">
-                      <Form.Label>
-                        First Name <span className="require-star">*</span>{" "}
-                      </Form.Label>
-                      <Form.Control
-                        type="text"
-                        name="nameLocationType"
-                        placeholder="First Name Here"
-                        value={FirstName}
-                        onChange={(e) => setFirstName(e.target.value)}
-                      />
-                    </Form.Group>
-                  </Col>
-                  <Col lg={6}>
-                    <Form.Group className="mb-3" controlId="">
-                      <Form.Label>
-                        Last Name <span className="require-star">*</span>{" "}
-                      </Form.Label>
-                      <Form.Control
-                        type="text"
-                        name="nameLocationType"
-                        placeholder="Last Name Here"
-                        value={LastName}
-                        onChange={(e) => setLastName(e.target.value)}
-                      />
-                    </Form.Group>
-                  </Col>
-
-                  <Col lg={6}>
-                    <Form.Group className="mb-3" controlId="">
-                      <Form.Label>
-                        Email <span className="require-star">*</span>
-                      </Form.Label>
-                      <Form.Control
-                        type="text"
-                        name="nameLocationType"
-                        placeholder="Email Here"
-                        value={Email}
-                        onChange={(e) => setEmail(e.target.value)}
-                      />
-                    </Form.Group>
-                  </Col>
-                  {ActionType !== "invite" && ActionType !== "edit" ? (
-                    <Col lg={6}>
-                      <Form.Group className="mb-3" controlId="">
-                        <Form.Label>
-                          Password <span className="require-star">*</span>
-                        </Form.Label>
-                        <Form.Control
-                          type="password"
-                          name="nameLocationType"
-                          placeholder="Password Here"
-                          value={Password}
-                          onChange={(e) => setPassword(e.target.value)}
-                        />
-                      </Form.Group>
-                    </Col>
-                  ) : (
-                    ""
-                  )}
-                  {(RoleVal === "admin" ||
-                    RoleVal === "customerAdmin" ||
-                    RoleVal === "serviceProvider") && (
-                    <>
-                      <Col lg={12}>
-                        <Form.Group className="" controlId="">
-                          <Form.Label>
-                            Role <span className="require-star">*</span>
-                          </Form.Label>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12}>
-                        <div className="new-user-role-list-box">
-                          {allRoles?.results?.map((data) => {
-                            return (
-                              <div className="new-user-role-list">
-                                <div className="new-user-role-check">
-                                  <Form.Check
-                                    inline
-                                    type="checkbox"
-                                    id="accountAdmin"
-                                    checked={Role === data.id}
-                                    onChange={() => setRole(data.id)}
-                                  />
-                                </div>
-                                <div className="new-user-role-title">
-                                  <Form.Group>
-                                    <Form.Label htmlFor="accountAdmin">
-                                      {data.name}
-                                    </Form.Label>
-                                    <p>
-                                      Best for business owners and company
-                                      administrators
-                                    </p>
-                                  </Form.Group>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </Col>
-                    </>
-                  )}
-                  <Col lg={12}>
-                    <Form.Group
-                      className="security-options-heading"
-                      controlId=""
-                    >
-                      <Form.Label>Security Options </Form.Label>
-                    </Form.Group>
-                  </Col>
-                  <Col lg={12}>
-                    <div className="security_options">
-                      <div className="table-check-box">
-                        <Form.Check
-                          inline
-                          label="User can change password on first time login"
-                          type="checkbox"
-                          id="changePassword"
-                          checked={ChangePassword}
-                          onChange={(e) => setChangePassword(e.target.checked)}
-                        />
-                      </div>
-                    </div>
-                    <div className="security_options">
-                      <div className="table-check-box">
-                        <Form.Check
-                          inline
-                          label="Password complexity"
-                          type="checkbox"
-                          id="complexity"
-                          checked={PasswordComplexity}
-                          onChange={(e) =>
-                            setPasswordComplexity(e.target.checked)
-                          }
-                        />
-                      </div>
-                    </div>
-                  </Col>
-                </Row>
-              </Form>
-            </Modal.Body>
-            <Modal.Footer>
-              <div className="model-footer-left">
-                <Button
-                  variant=""
-                  className="btn-null"
-                  onClick={addUserHandleClose}
-                >
-                  Cancel
-                </Button>
-              </div>
-              <div className="model-footer-right">
-                <button
-                  type="button"
-                  class="zone-btn-save btn"
-                  onClick={() => {
-                    if (
-                      ActionType === "add" ||
-                      ActionType === "" ||
-                      ActionType === "invite"
-                    ) {
-                      handleCreateUser();
-                    } else if (ActionType === "edit") {
-                      handleUpdateUser();
-                    }
-                  }}
-                >
-                  {ActionType === "invite"
-                    ? "Invite"
-                    : ActionType === "edit"
-                    ? "Update"
-                    : "Create"}
-                </button>
-              </div>
-            </Modal.Footer>
-          </Modal>
-          {/* Add User model  over */}
         </Container>
+        <Modal
+          className="delete-location"
+          show={showDeleteModal}
+          onHide={deleteModalHandleClose}
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Delete User</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>Are you sure you want to delete this User?</Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant=""
+              className="btn-null"
+              onClick={deleteModalHandleClose}
+            >
+              Cancel
+            </Button>
+
+            <Button variant="" className="delete" onClick={handleDeleteUser}>
+              Delete
+            </Button>
+          </Modal.Footer>
+        </Modal>
         <ToastContainer />
       </div>
     </LayoutContainer>
   );
 };
 
-export default Users;
+export default GeneralSettings;
