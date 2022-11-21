@@ -512,8 +512,8 @@ a.nav-link.active img {
 
 
 .modal-footer {
-  border-top: none;
-  justify-content: space-between;
+  border-top: none !important;
+  justify-content: space-between !important;
 }
 
 /* sidebar-view */
