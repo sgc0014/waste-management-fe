@@ -120,7 +120,7 @@ function Contracts() {
     setgeofenceRadius(500);
     dispatch(getAllContracts());
     dispatch(ShowCurrentContract(false));
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -172,7 +172,7 @@ function Contracts() {
     if (selectedCity) {
       setTimezoneOptions(selectedCity?.timezones);
       setCurrencyOptions(selectedCity?.currencies);
-    }  // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [Country]);
 
   useEffect(() => {
@@ -189,7 +189,7 @@ function Contracts() {
     dispatch(getAllRoles());
     dispatch(GetServiceLevel());
     dispatch(GetServices());
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location]);
 
   const handleCheckboxChange = (e) => {
@@ -257,7 +257,7 @@ function Contracts() {
       let requiredCheck = false;
       var invitedMembers = ContactMembers[0]?.invited;
       if (!invitedMembers && contractActionType === "add") {
-        toast.error("Please invite atleast one contract member");
+        toast.error("Please invite atleast one contact member");
         requiredCheck = true;
       }
       if (requiredCheck) {
@@ -387,7 +387,7 @@ function Contracts() {
         toast.error(successAddedContract?.data?.detail);
         return;
       }
-    }  // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddedContract]);
 
   useEffect(() => {
@@ -439,7 +439,7 @@ function Contracts() {
         toast.error(successUpdateContract?.data?.detail);
         return;
       }
-    }  // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateContract]);
 
   const handleMemberInvitation = (indx) => {
@@ -492,7 +492,7 @@ function Contracts() {
     if (successInvitedContract === 200 && contractActionType === "edit") {
       toast.success("Invitation resend successfully to contact member");
       dispatch(setInitialVal());
-    }  // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successInvitedContract]);
 
   useEffect(() => {
@@ -541,7 +541,7 @@ function Contracts() {
       dispatch(GetContractMapCoverage(id));
       dispatch(GetInvitedCustomerAdmin(id));
       dispatch(GetInvitedCustomerUser(id));
-    }  // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentlySelectedContract]);
 
   useEffect(() => {
@@ -557,7 +557,7 @@ function Contracts() {
       setWeight(GeneralSettingByContract.weight);
       setVolume(GeneralSettingByContract.volume);
       setCurrency(GeneralSettingByContract.currency);
-    }  // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [GeneralSettingByContract]);
 
   useEffect(() => {
@@ -572,7 +572,7 @@ function Contracts() {
       setcoords(MapCoverageByContract?.coordinates?.address);
       // setPolygonCoordinates(MapCoverageByContract?.coordinates?.polygon);
       // setCityRegion(MapCoverageByContract.city);
-    }  // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [MapCoverageByContract]);
 
   const handleLogout = () => {
@@ -592,7 +592,7 @@ function Contracts() {
         .then((json) => {
           var innerHTML = [];
           if (json.length !== 0) {
-           json?.items?.forEach((item) => {
+            json?.items?.forEach((item) => {
               if ((item.position !== undefined) & (item.position !== ""))
                 innerHTML.push({
                   lat: item.position.lat,
@@ -2314,7 +2314,7 @@ function Contracts() {
                                                     </div>
                                                   </div>
                                                 );
-                                              } else return null
+                                              } else return null;
                                             }
                                           )}
                                         </Form.Group>
@@ -2368,7 +2368,7 @@ function Contracts() {
                                                   </div>
                                                 </div>
                                               );
-                                            } else return null
+                                            } else return null;
                                           })}
                                         </Form.Group>
                                       </Col>

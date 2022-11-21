@@ -512,3 +512,18 @@ button.delete_profile_button.btn:hover {
 .filter-footer {
     padding: 12px 13px;
 }
+
+.btn-delete-settings {
+    background-color: #B5B5C3;
+    border-radius: 6.175px;
+    color: #fff;
+    border: none;
+    padding: 11px 17px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+}
+.btn-delete-settings:hover{
+    background-color: #B5B5C3;
+}

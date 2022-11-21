@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import{
+import {
   Col,
   Row,
   Form,
@@ -12,13 +12,13 @@ import{
   Modal,
   FloatingLabel,
 } from "react-bootstrap";
-
 import Header from "../../Components/Header";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import "../../Css/AdminDashboard.css";
 import { BiSearch } from "react-icons/bi";
 import { ToastContainer } from "react-toastify";
 import LayoutContainer from "../../Containers/LayoutContainer";
+
 const SLA = () => {
   const [showEditModal, setshowEditModal] = useState(false);
   const handleEditModalClose = () => setshowEditModal(false);
@@ -40,7 +40,7 @@ const SLA = () => {
                 <div className="table-top-left">
                   <Form.Group className="search-box" controlId="formBasicEmail">
                     <BiSearch />
-                    <Form.Control type="search" placeholder="Search" />
+                    <Form.Control type="search" placeholder="Search SLAs" />
                   </Form.Group>
                 </div>
                 <div className="table-top-right">

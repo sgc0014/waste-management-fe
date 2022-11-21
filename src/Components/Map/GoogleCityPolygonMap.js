@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 // import Map from "./Map";
 let map;
-let bounds = new window.google.maps.LatLngBounds();
 let sub_area;
 let coordinates = [];
 let color = [
@@ -20,6 +19,8 @@ const GoogleCityPolygonMap = (props) => {
   // const [selectedOptions, setselectedOptions] = useState([]);
   // const [options, setoptions] = useState([]);
   // const [data, setData] = useState({});
+  let bounds = new window.google.maps.LatLngBounds();
+
   // const [coordinates, setcoordinates] = useState([]);
 
   useEffect(() => {

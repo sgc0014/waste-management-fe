@@ -77,7 +77,7 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
 // Get single user
 export const getSingleUser = (id) => (dispatch) =>
   axios
-    .get(`/contract/operateSingleCustomerUser/${id}`)
+    .get(`/contract/operateSingleCustomerUser/${id}/`)
     .then((response) => dispatch(getSingleUserResponse(response.data)));
 
 export const getSingleUserResponse = (AddedCustomer) => {
@@ -367,7 +367,7 @@ export const postUpdateProfilePictureResponse = (response) => {
 // Get company details 
 export const getCompanyDetail = (id) => (dispatch) =>
   axios
-    .get(`user/getCompanyDetail/${id}`)
+    .get(`user/getCompanyDetail/${id}/`)
     .then((response) => dispatch(CompanyDetailsResponse(response.data)))
 
 export const CompanyDetailsResponse = (response) => {
