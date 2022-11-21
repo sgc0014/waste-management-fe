@@ -571,7 +571,7 @@ function Contracts() {
       setCustomerId(customer?.id);
       dispatch(GetContractGeneralSetting(id));
       dispatch(GetContractMapCoverage(id));
-      dispatch(GetInvitedCustomerAdmin(id));
+      dispatch(GetInvitedCustomerAdmin(id, contract_type));
       dispatch(GetInvitedCustomerUser(id));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentlySelectedContract]);
