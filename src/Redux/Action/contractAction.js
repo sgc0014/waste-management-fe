@@ -97,9 +97,9 @@ export const getServicesResponse = (ContractAddedResponse) => {
 };
 
 // Invite user member
-export const InviteContractMember = (data, index) => (dispatch) =>
+export const InviteContractMember = (data, index, type) => (dispatch) =>
   axios
-    .post(index === 0 ? "/contract/inviteContractCustomerAdmin/" : "/contract/inviteContractUsers/", data)
+    .post(index === 0 ? "/contract/inviteContractCustomerAdmin/" + type + "/" : "/contract/inviteContractUsers/", data)
     .then((response) => dispatch(getContractInvitedResponse(response.status)));
 
 export const getContractInvitedResponse = (ContractInvitedResponse) => {
