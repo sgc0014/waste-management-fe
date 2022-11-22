@@ -109,7 +109,7 @@ const Profile = (props) => {
   useEffect(() => {
     if (MyContracts && MyContracts?.id) {
       setMyContractDetail({ ...MyContracts });
-      dispatch(GetInvitedCustomerAdmin(MyContracts.id));
+      dispatch(GetInvitedCustomerAdmin(MyContracts.id, MyContracts.contract_type));
       dispatch(GetInvitedCustomerUser(MyContracts.id));
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
@@ -241,7 +241,7 @@ const Profile = (props) => {
       toast.error(changePasswordMessage);
     }
     dispatch(postChangePasswordeDetailsResponse({}));
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [changePasswordStatus]);
 
   useEffect(() => {
@@ -316,7 +316,7 @@ const Profile = (props) => {
                         {/* <img src ={avatar}/> */}
                         <div className="profile_edit_img">
                           <label for="edit">
-                            <img src={pencil} alt="pencilIcon"/>
+                            <img src={pencil} alt="pencilIcon" />
                           </label>
                           <Form.Check
                             accept="image/*"
@@ -375,13 +375,13 @@ const Profile = (props) => {
                             {(localStorage.getItem("role") ===
                               "serviceProvider" ||
                               localStorage.getItem("role") ===
-                                "customerAdmin") && (
-                              <Nav.Item>
-                                <Nav.Link eventKey="MyContract">
-                                  My Contract
-                                </Nav.Link>
-                              </Nav.Item>
-                            )}
+                              "customerAdmin") && (
+                                <Nav.Item>
+                                  <Nav.Link eventKey="MyContract">
+                                    My Contract
+                                  </Nav.Link>
+                                </Nav.Item>
+                              )}
                             <Nav.Item>
                               <Nav.Link eventKey="EventsLogs">
                                 Events & Logs
@@ -917,10 +917,10 @@ const Profile = (props) => {
                                                                   </p>
                                                                 </div>
                                                               </div>
-                                                              <div className="services-agreement-box-right single">
+                                                              <div className="services-agreement-box-right single single-selection-radio">
                                                                 <Form.Check
                                                                   name="group1"
-                                                                  type="radio"
+                                                                  type="checkbox"
                                                                   id="service"
                                                                   value={
                                                                     data.id
@@ -943,73 +943,69 @@ const Profile = (props) => {
                                                 </Col>
                                                 {MyContractDetail?.services
                                                   ?.length > 0 && (
-                                                  <Col lg={12}>
-                                                    <Form.Group
-                                                      className="mb-3"
-                                                      controlId=""
-                                                    >
-                                                      <Form.Label>
-                                                        Select Services
-                                                        (multiple selection)
-                                                        <span className="require-star">
-                                                          *
-                                                        </span>
-                                                      </Form.Label>
-                                                      {AllServices?.results?.map(
-                                                        (data) => {
-                                                          if (
-                                                            MyContractDetail?.services.indexOf(
-                                                              data.id
-                                                            ) !== -1
-                                                          ) {
-                                                            return (
-                                                              <div className="services-agreement-box">
-                                                                <div className="services-agreement-box-left">
-                                                                  <div className="services-image">
-                                                                    <img
-                                                                      src={
-                                                                        serviceIcon
+                                                    <Col lg={12}>
+                                                      <Form.Group
+                                                        className="mb-3"
+                                                        controlId=""
+                                                      >
+                                                        <Form.Label>
+                                                          Select Services
+                                                          (multiple selection)
+                                                          <span className="require-star">
+                                                            *
+                                                          </span>
+                                                        </Form.Label>{console.log("all services lists ==> ", AllServices?.results)}
+                                                        {AllServices?.results?.map(
+                                                          (data) => {
+                                                            let IsVisible = false;
+                                                            MyContractDetail?.services?.map((serviceData) => {
+                                                              if (serviceData.id === data.id) { IsVisible = true; }
+                                                            });
+                                                            if (IsVisible) {
+                                                              return (
+                                                                <div className="services-agreement-box">
+                                                                  <div className="services-agreement-box-left">
+                                                                    <div className="services-image">
+                                                                      <img
+                                                                        src={
+                                                                          serviceIcon
+                                                                        }
+                                                                        alt=""
+                                                                      />
+                                                                    </div>
+                                                                    <div className="services-text">
+                                                                      <h3 className="active">
+                                                                        {
+                                                                          data.name
+                                                                        }
+                                                                      </h3>
+                                                                      <p>
+                                                                        Use images
+                                                                        to enhance
+                                                                        your post
+                                                                        flow
+                                                                      </p>
+                                                                    </div>
+                                                                  </div>
+                                                                  <div className="services-agreement-box-right single single-selection-radio">
+                                                                    <Form.Check
+                                                                      name="group1"
+                                                                      type="checkbox"
+                                                                      id="service"
+                                                                      value={
+                                                                        data.id
                                                                       }
-                                                                      alt=""
+                                                                      checked={IsVisible}
                                                                     />
                                                                   </div>
-                                                                  <div className="services-text">
-                                                                    <h3 className="active">
-                                                                      {
-                                                                        data.name
-                                                                      }
-                                                                    </h3>
-                                                                    <p>
-                                                                      Use images
-                                                                      to enhance
-                                                                      your post
-                                                                      flow
-                                                                    </p>
-                                                                  </div>
                                                                 </div>
-                                                                <div className="services-agreement-box-right multiple">
-                                                                  <Form.Check
-                                                                    name="group3"
-                                                                    type="checkbox"
-                                                                    id="service"
-                                                                    value={
-                                                                      data.id
-                                                                    }
-                                                                    checked={
-                                                                      MyContractDetail?.services.indexOf(
-                                                                        data.id
-                                                                      ) !== -1
-                                                                    }
-                                                                  />
-                                                                </div>
-                                                              </div>
-                                                            );
-                                                          } else return null
-                                                        }
-                                                      )}
-                                                    </Form.Group>
-                                                  </Col>
-                                                )}
+                                                              );
+                                                            } else return null
+                                                          }
+                                                        )}
+                                                      </Form.Group>
+                                                    </Col>
+                                                  )}
                                                 <Col lg={10}>
                                                   <Form className="review-contact-form">
                                                     <Row>
@@ -1072,7 +1068,7 @@ const Profile = (props) => {
                                                       )}
                                                     {allInvitedCustomerUser &&
                                                       allInvitedCustomerUser.length >
-                                                        0 &&
+                                                      0 &&
                                                       allInvitedCustomerUser.map(
                                                         (data) => (
                                                           <Row
@@ -1351,9 +1347,30 @@ const Profile = (props) => {
                                                           }
                                                           disabled
                                                         />
-                                                        {/* <span className="error-msg">
-                                                  This field is require
-                                                </span> */}
+                                                      </Form.Group>
+                                                    </Col>
+                                                    <Col lg={12}>
+                                                      <Form.Group
+                                                        className="mb-4 align-items-center"
+                                                        controlId=""
+                                                      >
+                                                        <Form.Label
+                                                          column
+                                                          sm="6"
+                                                        >
+                                                          Cities and zone coverage{" "}
+                                                          <span className="require-star">
+                                                            *
+                                                          </span>
+                                                        </Form.Label>
+                                                        <Form.Control
+                                                          type="name"
+                                                          placeholder=""
+                                                          value={
+                                                            MapCoverageByContract?.city
+                                                          }
+                                                          disabled
+                                                        />
                                                       </Form.Group>
                                                     </Col>
                                                     <Col lg={12}>
@@ -1417,7 +1434,7 @@ const Profile = (props) => {
                                                           </Form.Label>
                                                           <Form.Control
                                                             type="text"
-                                                            placeholder="timezone"
+                                                            placeholder=""
                                                             readOnly
                                                             value={
                                                               MapCoverageByContract?.geofence_radius

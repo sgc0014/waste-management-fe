@@ -544,6 +544,7 @@ function Contracts() {
         service_level_agreement,
         services,
         customer,
+        service_provider,
         createdAt,
       } = currentlySelectedContract || {};
       setContractName(contract_name);
@@ -568,7 +569,12 @@ function Contracts() {
       services.forEach((service) => tempServs.push(service.id));
       setServices(tempServs);
       setContractId(id);
-      setCustomerId(customer?.id);
+      if (contract_type === 'customer') {
+        setCustomerId(customer?.id);
+      }
+      else {
+        setCustomerId(service_provider?.id);
+      }
       dispatch(GetContractGeneralSetting(id));
       dispatch(GetContractMapCoverage(id));
       dispatch(GetInvitedCustomerAdmin(id, contract_type));
