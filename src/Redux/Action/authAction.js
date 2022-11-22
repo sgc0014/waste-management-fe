@@ -49,10 +49,9 @@ const getLoginResponse = (res) => {
 };
 
 const getLoginErrorResponse = (res) => {
-  console.log("getLoginErrorResponse res => ", res);
   return {
     type: LOGIN_FAIL,
-    payload: res,
+    payload: res?.data,
   };
 };
 

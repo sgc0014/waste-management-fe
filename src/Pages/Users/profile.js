@@ -165,10 +165,10 @@ const Profile = (props) => {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (Role === "") {
-      toast.error("Please select role");
-      requiredCheck = true;
-    }
+    // if (Role === "") {
+    //   toast.error("Please select role");
+    //   requiredCheck = true;
+    // }
     if (requiredCheck) {
       return false;
     }
