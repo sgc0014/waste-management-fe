@@ -365,7 +365,7 @@ function Contracts() {
           if (inx > 0) {
             InviteData.role = row.role;
           }
-          dispatch(InviteContractMember(InviteData, inx));
+          dispatch(InviteContractMember(InviteData, inx, 'add'));
         }
       });
 
@@ -426,7 +426,7 @@ function Contracts() {
           if (inx > 0) {
             InviteData.role = row.role;
           }
-          dispatch(InviteContractMember(InviteData, inx));
+          dispatch(InviteContractMember(InviteData, inx, 'update'));
         }
       });
 
@@ -515,7 +515,7 @@ function Contracts() {
         inx++;
       }
       dispatch(handleShowLoader(true));
-      dispatch(InviteContractMember(InviteData, inx));
+      dispatch(InviteContractMember(InviteData, inx, 'update'));
     }
   };
 
@@ -705,7 +705,7 @@ function Contracts() {
   };
 
   const addCitiesMarkerToMap = (data) => {
-    setCityRegion(data.display_name);
+    setCityRegion(data?.display_name);
     setCitiesAutocompleteList([]);
     // setCityCoords(coords);
     setselectedOption(data);
