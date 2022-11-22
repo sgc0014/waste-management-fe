@@ -3023,9 +3023,6 @@ function Contracts() {
                                                     {selectedOption && (
                                                       <GoogleCityPolygonMap
                                                         option={selectedOption}
-                                                        // handleCordinateVal={
-                                                        //   handleCordinateVal
-                                                        // }
                                                         coords={coords}
                                                         address={Address}
                                                         geofenceRadius={
