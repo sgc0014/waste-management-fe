@@ -314,6 +314,7 @@ const Users = () => {
       dispatch(getAllCustomerUsers());
       deleteModalHandleClose();
       dispatch(setInitialVal());
+      clearAllCheckbox()
       toast.success("User deleted successfully.");
     }     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteUser]);
