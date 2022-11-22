@@ -1357,7 +1357,7 @@ function Contracts() {
                                                     allInvitedCustomerAdmin
                                                       ?.user?.email
                                                   }
-                                                  readOnly
+                                                  readOnly={contractActionType === "view"}
                                                 />
                                               </Form.Group>
                                             </Col>
@@ -1424,7 +1424,7 @@ function Contracts() {
                                                     type="email"
                                                     placeholder="email"
                                                     value={data.email}
-                                                    readOnly
+                                                    readOnly={contractActionType === "view"}
                                                   />
                                                 </Form.Group>
                                               </Col>
@@ -1434,7 +1434,7 @@ function Contracts() {
                                                     className="members-role-select"
                                                     aria-label="Default select example"
                                                     value={data.role.id}
-                                                    disabled
+                                                    disabled={contractActionType === "view"}
                                                   >
                                                     <option value="">
                                                       Select Role
