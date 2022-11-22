@@ -421,11 +421,6 @@ a.under.dropdown-item {
     border: none !important;
 }
 
-.favorite.dropdown button {
-    /* padding: 12px 15px; */
-    /* background-color: #E4E6EF !important; */
-}
-
 .dropdown .map-filter-btn {
     border: none;
     background: #F5F8FA;
@@ -961,7 +956,9 @@ button.btn-outline-green {
     color: #7E8299;
 
 }
-
+.model-footer-left{
+    display: flex;
+}
 
 @media (max-width: 1366px) {}
 
@@ -990,10 +987,6 @@ button.btn-outline-green {
 
     .map-box-header {
         display: block !important;
-    }
-
-    .bottom-number-boxes {
-        /* display: block !; */
     }
 
     .average-time {

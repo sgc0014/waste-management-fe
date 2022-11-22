@@ -461,9 +461,11 @@ button.delete_profile_button.btn:hover {
     align-items: center;
 }
 
-.delete-items a {
+.delete-items button {
     color: #181C32;
     text-decoration: none;
+    background: transparent;
+    border: none;
 }
 
 .btn-delete {

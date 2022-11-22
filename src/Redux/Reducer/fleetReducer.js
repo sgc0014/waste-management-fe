@@ -1,7 +1,6 @@
 import {
   GET_ALL_VEHICLES,
   GET_ALL_VEHICLE_TYPES,
-  GET_SUCCESS_ADDED_VEHICLE,
   GET_ALL_VEHICLE_GROUPS,
   GET_SINGLE_VEHICLE,
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE,
@@ -11,7 +10,10 @@ import {
   GET_SINGLE_VEHICLE_GROUP,
   GET_SUCCESS_SINGLE_VEHICLE_GROUP,
   DELETE_SINGLE_VEHICLE_GROUPS,
-  DELETE_MULTIPLE_VEHICLE_GROUPS
+  DELETE_MULTIPLE_VEHICLE_GROUPS,
+  ADD_NEW_VEHICLE_REQUEST,
+  ADD_NEW_VEHICLE_ERROR,
+  ADD_NEW_VEHICLE_SUCCESS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -33,43 +35,118 @@ const initialState = {
 const fleetReducer = (state = initialState, action) => {
   switch (action.type) {
     case GET_ALL_VEHICLES:
-      return { ...state, allVehicle: action.payload };
+      return {
+        ...state,
+        allVehicle: action.payload,
+        currentAction: action.type,
+      };
 
     case GET_ALL_VEHICLE_TYPES:
-      return { ...state, allVehicleType: action.payload };
+      return {
+        ...state,
+        allVehicleType: action.payload,
+        currentAction: action.type,
+      };
 
-    case GET_SUCCESS_ADDED_VEHICLE:
-      return { ...state, successAddedVehicle: action.payload };
+    case ADD_NEW_VEHICLE_REQUEST: {
+      return {
+        ...state,
+        loading: true,
+        addNewVehicleLoading: true,
+        currentAction: action.type,
+      };
+    }
+
+    case ADD_NEW_VEHICLE_ERROR: {
+      return {
+        ...state,
+        loading: false,
+        addNewVehicleLoading: false,
+        addNewVehicleError: action.addNewVehicleError,
+        currentAction: action.type,
+      };
+    }
+
+    case ADD_NEW_VEHICLE_SUCCESS: {
+      return {
+        ...state,
+        loading: false,
+        addNewVehicleLoading: false,
+        addNewVehicleError: null,
+        addNewVehicleSucess: action.addNewVehicleSucess,
+        currentAction: action.type,
+      };
+    }
 
     case GET_ALL_VEHICLE_GROUPS:
-      return { ...state, allVehicleGroup: action.payload };
+      return {
+        ...state,
+        allVehicleGroup: action.payload,
+        currentAction: action.type,
+      };
 
     case GET_SINGLE_VEHICLE:
-      return { ...state, singleVehicle: action.payload };
+      return {
+        ...state,
+        singleVehicle: action.payload,
+        currentAction: action.type,
+      };
 
     case GET_SUCCESS_SINGLE_VEHICLE_UPDATE:
-      return { ...state, successUpdatedVehicle: action.payload };
+      return {
+        ...state,
+        successUpdatedVehicle: action.payload,
+        currentAction: action.type,
+      };
 
     case DELETE_SINGLE_VEHICLES:
-      return { ...state, deletedSingleVehicle: action.payload };
+      return {
+        ...state,
+        deletedSingleVehicle: action.payload,
+        currentAction: action.type,
+      };
 
     case DELETE_MULTIPLE_VEHICLES:
-      return { ...state, deletedSelectedVehicles: action.payload };
+      return {
+        ...state,
+        deletedSelectedVehicles: action.payload,
+        currentAction: action.type,
+      };
 
     case GET_ADDED_VEHICLE_GROUP_SUCCESS:
-      return { ...state, successAddedVehicleGroup: action.payload };
-    
+      return {
+        ...state,
+        successAddedVehicleGroup: action.payload,
+        currentAction: action.type,
+      };
+
     case GET_SINGLE_VEHICLE_GROUP:
-      return { ...state, singleVehicleGroup: action.payload };
-    
+      return {
+        ...state,
+        singleVehicleGroup: action.payload,
+        currentAction: action.type,
+      };
+
     case GET_SUCCESS_SINGLE_VEHICLE_GROUP:
-      return { ...state, successUpdatedVehicleGroup: action.payload };  
+      return {
+        ...state,
+        successUpdatedVehicleGroup: action.payload,
+        currentAction: action.type,
+      };
 
     case DELETE_SINGLE_VEHICLE_GROUPS:
-      return { ...state, deletedSingleVehicleGroup: action.payload };  
+      return {
+        ...state,
+        deletedSingleVehicleGroup: action.payload,
+        currentAction: action.type,
+      };
 
     case DELETE_MULTIPLE_VEHICLE_GROUPS:
-      return { ...state, deletedSelectedVehicleGroup: action.payload };  
+      return {
+        ...state,
+        deletedSelectedVehicleGroup: action.payload,
+        currentAction: action.type,
+      };
 
     default:
       return state;

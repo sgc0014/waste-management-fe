@@ -20,7 +20,8 @@ import {
   GET_COUNTRY_DATA,
   DELETE_SINGLE_CONTRACT,
   GET_REQUEST_GET_CONTRACT,
-  DELETE_SINGLE_CONTRACT_REQUEST
+  DELETE_SINGLE_CONTRACT_REQUEST,
+  SHOW_LOADER
 } from "../Action/types.js";
 
 const initialState = {
@@ -40,7 +41,8 @@ const initialState = {
   successUpdateContract: {},
   successUpdateContractGeneralSetting: {},
   successUpdateMapCoverage: {},
-  MyContracts: {}
+  MyContracts: {},
+  showLoader: false
 }
 
 const contractReducer = (state = initialState, action) => {
@@ -187,7 +189,11 @@ const contractReducer = (state = initialState, action) => {
         loadingDeleteSingleCotnract: false,
         currentAction: action.type
       }
-
+    case SHOW_LOADER:
+      return {
+        ...state,
+        showLoader: action.payload,
+      }
     default:
       return state;
   }

@@ -125,6 +125,7 @@ tr {
     color: #3F4254;
     font-weight: 500;
 }
+
 .contract-data ul li.nav-item .nav-link.active {
     border: none;
     color: #713ce6;
@@ -143,7 +144,8 @@ span.require-star {
     padding: 11px;
     font-size: 14px;
 }
-.tab-view input:focus{
+
+.tab-view input:focus {
     background-color: #f1f8fb;
 }
 
@@ -273,6 +275,11 @@ span.error-msg {
     top: 22px;
 }
 
+.close-icon button {
+    background: transparent;
+    border: none
+}
+
 .getting-started-wrp {
     display: flex;
 }
@@ -302,10 +309,12 @@ span.error-msg {
     color: #B5B5C3;
 }
 
-.account-info p a {
+.account-info p button {
     font-weight: 500;
     color: #AD8BF5;
     text-decoration: none;
+    background: transparent;
+    border: none;
 }
 
 .zone-number-box {
@@ -553,7 +562,7 @@ p.form-sub-text {
 @media (max-width: 1366px) {
 
     .search-box input {
-        height: auto;
+        /* height: auto; */
         padding: 7px 11px 7px 25px;
     }
 
