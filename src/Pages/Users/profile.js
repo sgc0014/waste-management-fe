@@ -14,7 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import avatar from "../../assets/images/Frame.svg";
 import pencil from "../../assets/images/pen-to-square-regular.svg";
 import serviceIcon from "../../assets/images/service.svg";
-import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import Header from "../../Components/Header";
 import "../../Css/UserList.css";
 import html2canvas from "html2canvas";
@@ -1318,7 +1318,7 @@ const Profile = (props) => {
                                                     </Row>
                                                   </Form>
                                                 </Col>
-                                                <Col lg={10}>
+                                                <Col lg={12}>
                                                   <Col lg={7}>
                                                     <div className="account-info">
                                                       <h3>Geofence Radius</h3>
@@ -1398,15 +1398,11 @@ const Profile = (props) => {
                                                         <div className="map-box">
                                                           {/* Here  Map Component */}
                                                           <div className="map-view">
-                                                            <div className="map-control">
-                                                              <GoogleCustomMap
-                                                                type="location"
-                                                                coords={
-                                                                  MapCoverageByContract?.coordinates
-                                                                }
-                                                                address={
-                                                                  MapCoverageByContract?.address
-                                                                }
+                                                            <div className="map-control" style={{ height: "350px" }}>
+                                                              <GoogleCityPolygonMap
+                                                                option={MapCoverageByContract?.coordinates?.polygon}
+                                                                coords={MapCoverageByContract?.coordinates?.address}
+                                                                address={MapCoverageByContract?.address}
                                                                 geofenceRadius={
                                                                   MapCoverageByContract?.geofence_radius
                                                                 }
