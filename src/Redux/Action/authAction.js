@@ -1,5 +1,6 @@
 import axios1 from "axios";
-import { LOGIN, LOGIN_FAIL, LOGOUT } from "./types";
+import axios from "../../axiosConfig.js";
+import { GET_PROFILE_DETAILS, LOGIN, LOGIN_FAIL, LOGOUT, POST_UPDATE_PROFILE_DETAILS, UPDATE_PROFILE_PICTURE } from "./types";
 import { Buffer } from "buffer";
 // login action
 export const login = (data) => (dispatch) => {
@@ -58,4 +59,36 @@ const getLoginErrorResponse = (res) => {
 export const logout = () => {
   localStorage.clear();
   return { type: LOGOUT, payload: 200 };
+};
+
+// Get profile detials
+export const getProfileDetails = (id) => (dispatch) =>
+  axios
+    .get(`user/getProfile/${id}/`)
+    .then((response) => dispatch(getProfileDetailsResponse(response.data)));
+
+export const getProfileDetailsResponse = (profile) => {
+  return { type: GET_PROFILE_DETAILS, payload: profile };
+};
+
+// Post update profile detials
+export const postUpdateProfileDetails = (data) => (dispatch) =>
+  axios
+    .post(`user/updateProfile/`, data)
+    .then((response) => dispatch(postUpdateProfileDetailsResponse(response)));
+
+export const postUpdateProfileDetailsResponse = (profile) => {
+  return { type: POST_UPDATE_PROFILE_DETAILS, payload: { profile: profile?.data, status: profile?.status } };
+};
+
+
+// Post update profile picture detials
+export const postUpdateProfilePicture = (data) => (dispatch) =>
+  axios
+    .post(`user/updateProfileImage/`, data)
+    .then((response) => dispatch(postUpdateProfilePictureResponse(response)))
+
+export const postUpdateProfilePictureResponse = (response) => {
+  console.log("response", response)
+  return { type: UPDATE_PROFILE_PICTURE, payload: response };
 };
