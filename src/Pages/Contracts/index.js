@@ -2015,9 +2015,6 @@ function Contracts() {
                                                 {/* <GoogleCustomMap type="location" coords={coords} address={Address} geofenceRadius={geofenceRadius} /> */}
                                                 <GoogleCityPolygonMap
                                                   option={selectedOption}
-                                                  // handleCordinateVal={
-                                                  //   handleCordinateVal
-                                                  // }
                                                   coords={coords}
                                                   address={Address}
                                                   geofenceRadius={
@@ -3026,9 +3023,6 @@ function Contracts() {
                                                     {selectedOption && (
                                                       <GoogleCityPolygonMap
                                                         option={selectedOption}
-                                                        // handleCordinateVal={
-                                                        //   handleCordinateVal
-                                                        // }
                                                         coords={coords}
                                                         address={Address}
                                                         geofenceRadius={
