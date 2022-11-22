@@ -23,11 +23,8 @@ import {
   GET_SUCCESS_UPDATE_SINGLE_USER,
   GET_SUCCESS_DELETE_SINGLE_USER,
   GET_SUCCESS_DELETE_SELECTED_USER,
-  GET_PROFILE_DETAILS,
-  POST_UPDATE_PROFILE_DETAILS,
   POST_CHANGE_PASSWORD,
   GET_EVENT_LOGS,
-  UPDATE_PROFILE_PICTURE,
   GET_COMPANY_DETAILS,
   SUCCESS_UPDATE_COMPANY_SETTING,
   POST_ADD_COMPANY_DETAILS
@@ -310,28 +307,6 @@ export const getInvitedCustomerResponse = (allCustomerUser) => {
 };
 
 
-
-// Get profile detials
-export const getProfileDetails = (id) => (dispatch) =>
-  axios
-    .get(`user/getProfile/${id}/`)
-    .then((response) => dispatch(getProfileDetailsResponse(response.data)));
-
-export const getProfileDetailsResponse = (profile) => {
-  return { type: GET_PROFILE_DETAILS, payload: profile };
-};
-
-
-// Post update profile detials
-export const postUpdateProfileDetails = (data) => (dispatch) =>
-  axios
-    .post(`user/updateProfile/`, data)
-    .then((response) => dispatch(postUpdateProfileDetailsResponse(response)));
-
-export const postUpdateProfileDetailsResponse = (profile) => {
-  return { type: POST_UPDATE_PROFILE_DETAILS, payload: { profile: profile?.data, status: profile?.status } };
-};
-
 // Post change password
 export const postChangePasswordeDetails = (data) => (dispatch) =>
   axios
@@ -351,17 +326,6 @@ export const getEventLogs = (id) => (dispatch) =>
 
 export const getEventLogsResponse = (response) => {
   return { type: GET_EVENT_LOGS, payload: response };
-};
-
-// Get event logs 
-export const postUpdateProfilePicture = (data) => (dispatch) =>
-  axios
-    .post(`user/updateProfileImage/`, data)
-    .then((response) => dispatch(postUpdateProfilePictureResponse(response)))
-
-export const postUpdateProfilePictureResponse = (response) => {
-  console.log("response", response)
-  return { type: UPDATE_PROFILE_PICTURE, payload: response };
 };
 
 // Get company details 

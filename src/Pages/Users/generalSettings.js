@@ -18,7 +18,6 @@ import {
   getCompanyDetail,
   UpdateCompanyDetails,
   addCompanyDetails,
-  getProfileDetails,
 } from "../../Redux/Action/userAction.js";
 import {
   getMyContractDetails,
@@ -28,10 +27,10 @@ import {
 } from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import { getProfileDetails } from "../../Redux/Action/authAction";
 
 const GeneralSettings = () => {
   const {
-    userProfile,
     successDeleteUser,
     successUpdateUser,
     companyDetails,
@@ -47,7 +46,7 @@ const GeneralSettings = () => {
   } = useSelector((state) => state.contractReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { AuthData } = useSelector((state) => state.authReducer);
+  const { AuthData, userProfile } = useSelector((state) => state.authReducer);
   const { user_id } = AuthData;
   // const [InviteUserShow, setShow] = useState(false);
   // const [FirstName, setFirstName] = useState("");
