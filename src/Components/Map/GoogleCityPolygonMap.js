@@ -31,8 +31,9 @@ const GoogleCityPolygonMap = (props) => {
   useEffect(() => {
     initMap();
     renderToMaps(props.option);
+    renderMarkerToMap(coords);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.option, address, coords]);
+  }, [props.option, address, coords, geofenceRadius]);
 
   // useEffect(() => {
   //   if (props?.polygonCoordinate) {
@@ -52,39 +53,16 @@ const GoogleCityPolygonMap = (props) => {
         lng: coords?.lng ? coords?.lng : 106.819894,
       },
       zoom: 10,
+      maxZoom: 10,
       zoomControl: true,
-      zoomControlOptions: {
-        position: window.google.maps.ControlPosition.RIGHT_CENTER,
-      },
+      // zoomControlOptions: {
+      //   position: window.google.maps.ControlPosition.RIGHT_CENTER,
+      // },
       scrollwheel: false,
       streetViewControl: false,
       mapTypeControl: false,
       mapTypeId: "roadmap",
     });
-
-    const latitude = coords?.lat ? coords?.lat : -6.226996;
-    const longitude = coords?.lng ? coords?.lng : 106.819894;
-    let center = new window.google.maps.LatLng(latitude, longitude);
-    if (coords?.lat) {
-      const marker = new window.google.maps.Marker({
-        position: {
-          lat: coords?.lat ? coords?.lat : -6.226996,
-          lng: coords?.lng ? coords?.lng : 106.819894,
-        },
-        map: map,
-      });
-      var circle = new window.google.maps.Circle({
-        center: center,
-        map: map,
-        radius: geofenceRadius, // IN METERS.
-        // fillOpacity: 0.3,
-        strokeColor: "#ff0000",
-        // strokeWeight: 0         // DON'T SHOW CIRCLE BORDER.
-      });
-    }
-    bounds.extend(center);
-    map.fitBounds(bounds);
-    // map.setCenter(center);
   };
 
   const renderCoordinate = (paths) => {
@@ -128,9 +106,9 @@ const GoogleCityPolygonMap = (props) => {
         sub_area.setMap(map);
         map.setOptions({
           maxZoom: 10,
-          zoomControlOptions: {
-            position: window.google.maps.ControlPosition.RIGHT_CENTER,
-          },
+          // zoomControlOptions: {
+          //   position: window.google.maps.ControlPosition.RIGHT_CENTER,
+          // },
         });
         const latitude = coords?.lat ? coords?.lat : -6.226996;
         const longitude = coords?.lng ? coords?.lng : 106.819894;
@@ -144,6 +122,41 @@ const GoogleCityPolygonMap = (props) => {
     }
     // });
   };
+
+  const renderMarkerToMap = (coordinate) => {
+    if (coordinate?.lat) {
+      const latitude = coordinate?.lat ? coordinate?.lat : -6.226996;
+      const longitude = coordinate?.lng ? coordinate?.lng : 106.819894;
+      let center = new window.google.maps.LatLng(latitude, longitude);
+      if (coordinate?.lat) {
+        const marker = new window.google.maps.Marker({
+          position: {
+            lat: coordinate?.lat ? coordinate?.lat : -6.226996,
+            lng: coordinate?.lng ? coordinate?.lng : 106.819894,
+          },
+          map: map,
+        });
+        map.setOptions({
+          maxZoom: 10,
+          // zoomControlOptions: {
+          //   position: window.google.maps.ControlPosition.RIGHT_CENTER,
+          // },
+        });
+        if (geofenceRadius != "") {
+          var circle = new window.google.maps.Circle({
+            center: center,
+            map: map,
+            radius: geofenceRadius, // IN METERS.
+            // fillOpacity: 0.3,
+            strokeColor: "#ff0000",
+            // strokeWeight: 0         // DON'T SHOW CIRCLE BORDER.
+          });
+        }
+      }
+      bounds.extend(center);
+      map.fitBounds(bounds);
+    }
+  }
 
   return (
     <>
