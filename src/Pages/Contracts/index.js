@@ -2714,17 +2714,13 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      (GMT+2:00) Athens
+                                                      Open this select menu
                                                     </option>
-                                                    <option>
-                                                      (GMT+2:00) Athens
-                                                    </option>
-                                                    <option>
-                                                      (UTC-04:00) Atlantic
-                                                    </option>
-                                                    <option>
-                                                      (UTC−08:00) Pacific
-                                                    </option>
+                                                    {timezoneOptions?.map((timezone) => (
+                                                      <option value={timezone}>
+                                                        {timezone}
+                                                      </option>
+                                                    ))}
                                                   </Form.Select>
                                                 </Col>
                                               </Form.Group>
@@ -2753,7 +2749,7 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      24- hour clock
+                                                      Open this select menu
                                                     </option>
                                                     <option>
                                                       24-hour clock
@@ -2789,6 +2785,9 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
+                                                      Open this select menu
+                                                    </option>
+                                                    <option>
                                                       Meters (m)
                                                     </option>
                                                     <option>Meters (m)</option>
@@ -2827,7 +2826,7 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Kilograms (Kg)
+                                                      Open this select menu
                                                     </option>
                                                     <option>
                                                       Kilograms (Kg)
@@ -2871,7 +2870,7 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Liter (L)
+                                                      Open this select menu
                                                     </option>
                                                     <option>Liter (L)</option>
                                                     <option>
@@ -2907,9 +2906,14 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Dollars ($)
+                                                      Open this select menu
                                                     </option>
-                                                    <option>Dollars ($)</option>
+                                                    {currencyOptions?.map((currency) => (
+                                                      <option value={currency.name}>
+                                                        {currency?.name} (
+                                                        {currency?.symbol})
+                                                      </option>
+                                                    ))}
                                                   </Form.Select>
                                                 </Col>
                                               </Form.Group>
