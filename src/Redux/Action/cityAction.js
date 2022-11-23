@@ -15,6 +15,7 @@ import {
   ADD_VEHICLE_TO_CITY_REQUEST,
   ADD_VEHICLE_TO_CITY_SUCCESS,
   ADD_VEHICLE_TO_CITY_ERROR,
+  GET_UPDATED_CITY_DETAILS
 } from "./types.js";
 
 // Get one city details
@@ -24,6 +25,15 @@ export const getCityDetails = (id) => dispatch =>
 
 export const getCityDetailsResponse = (city) => {
   return { type: GET_CITY_DETAILS, payload: city };
+};
+
+// Update city details
+export const updateCityDetails = (id, data) => dispatch =>
+  axios.put(`city/accessSingleCity/${id}`, data)
+    .then((response) => dispatch(getUpdatedCityDetailsResponse(response.status)))
+
+export const getUpdatedCityDetailsResponse = (city) => {
+  return { type: GET_UPDATED_CITY_DETAILS, payload: city };
 };
 
 // Get one city contacts
