@@ -130,7 +130,7 @@ function Location() {
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocation, setSelectedLocation] = useState([]);
-  const [CustomerGroups, setCustomerGroups] = useState("");
+  const [CustomerGroups, setCustomerGroups] = useState([]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
   const [EditCustomerGroups, setEditCustomerGroups] = useState([]);
@@ -305,6 +305,7 @@ function Location() {
     setlocationType("");
     setDescription("");
     setgeofenceRadius(500);
+    setCustomerGroups([])
     dispatch(getLocationTypesList());
     dispatch(getAllCustomers());
     seteditAction(false);
@@ -355,6 +356,7 @@ function Location() {
         setlocationType("");
         setDescription("");
         setgeofenceRadius(500);
+        setCustomerGroups([])
       } else {
         handleClose();
       }
