@@ -14,7 +14,9 @@ import {
   ADD_VEHICLE_TO_CITY_REQUEST,
   ADD_VEHICLE_TO_CITY_ERROR,
   ADD_VEHICLE_TO_CITY_SUCCESS,
-  GET_UPDATED_CITY_DETAILS
+  GET_UPDATED_CITY_DETAILS,
+  GET_CITY_DETAILS_REQUEST,
+  GET_CITY_DETAILS_ERROR,
 } from "../Action/types.js";
 
 const initialState = {
@@ -30,36 +32,57 @@ const cityReducer = (state = initialState, action) => {
       return {
         ...state,
         allCity: action.payload,
-        currentAction: action.type
+        currentAction: action.type,
       };
 
     case GET_ADDED_CITIES_RESPONSE:
       return {
         ...state,
         successAddedCities: action.payload,
-        currentAction: action.type
+        currentAction: action.type,
       };
 
     case GET_DELETED_CITY_RESPONSE:
       return {
         ...state,
         successDeletedCity: action.payload,
-        currentAction: action.type
+        currentAction: action.type,
+      };
+
+    case GET_CITY_DETAILS_REQUEST:
+      return {
+        ...state,
+        loading: true,
+        singleCityLoading: true,
+        selectedCityDetails: null,
+        currentAction: action.type,
+      };
+
+    case GET_CITY_DETAILS_ERROR:
+      return {
+        ...state,
+        loading: false,
+        singleCityLoading: false,
+        getCityDetailsError: action.getCityDetailsError,
+        currentAction: action.type,
       };
 
     case GET_CITY_DETAILS:
       return {
         ...state,
+        loading: false,
+        singleCityLoading: false,
+        getCityDetailsError: null,
         selectedCityDetails: action.payload,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case GET_CITY_CONTACTS:
       return {
         ...state,
         selectedCityContacts: action.payload,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
     // case GET_CITY_CUSTOMERS:
     //   return {
     //     ...state,
@@ -69,44 +92,44 @@ const cityReducer = (state = initialState, action) => {
       return {
         ...state,
         selectedCityVehicles: action.payload,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case POST_ADD_CITY_CONTACT:
       return {
         ...state,
         addedContactResponse: action.payload,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case PUT_UPDATE_CITY_CONTACT:
       return {
         ...state,
         updatedContactResponse: action.payload,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case DELETE_CITY_CONTACT:
       return {
         ...state,
         deletedContactResponse: action.payload,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case ADD_CUSTOMER_TO_CITY_REQUEST:
       return {
         ...state,
         addCustomerToCityLoading: true,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case ADD_CUSTOMER_TO_CITY_ERROR:
       return {
         ...state,
         addCustomerToCityLoading: false,
         addCustomerToCityError: action.addCustomerToCityError,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case ADD_CUSTOMER_TO_CITY_SUCCESS:
       return {
@@ -114,23 +137,23 @@ const cityReducer = (state = initialState, action) => {
         addCustomerToCityLoading: false,
         addCustomerToCityError: null,
         addCustomerToCityResponse: action.addCustomerToCityResponse,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case ADD_VEHICLE_TO_CITY_REQUEST:
       return {
         ...state,
         addVehicleToCityLoading: true,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case ADD_VEHICLE_TO_CITY_ERROR:
       return {
         ...state,
         addVehicleToCityLoading: false,
         addVehicleToCityError: action.addVehicleToCityError,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case ADD_VEHICLE_TO_CITY_SUCCESS:
       return {
@@ -138,14 +161,14 @@ const cityReducer = (state = initialState, action) => {
         addVehicleToCityLoading: false,
         addVehicleToCityError: null,
         addVehicleToCityResponse: action.addVehicleToCityResponse,
-        currentAction: action.type
-      }
+        currentAction: action.type,
+      };
 
     case GET_UPDATED_CITY_DETAILS:
       return {
         ...state,
         successUpdatedCity: action.payload,
-        currentAction: action.type
+        currentAction: action.type,
       };
 
     default:
