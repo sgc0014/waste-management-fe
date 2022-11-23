@@ -38,7 +38,7 @@ export const getUpdatedCityDetailsResponse = (city) => {
 
 // Get one city contacts
 export const getCityContacts = (id) => dispatch =>
-  axios.get(`city/allContactsByCity/${id}`)
+  axios.get(`city/allContactsByCity/${id}/`)
     .then((response) => dispatch(getCityContactsResponse(response.data)))
 
 export const getCityContactsResponse = (contacts) => {
@@ -56,7 +56,7 @@ export const getCityContactsResponse = (contacts) => {
 
 // Get one city Vehicle
 export const getCityVehicles = (id) => dispatch =>
-  axios.get(`city/allVehiclesByCity/${id}`)
+  axios.get(`city/allVehiclesByCity/${id}/`)
     .then((response) => dispatch(getCityVehiclesResponse(response.data)))
 
 export const getCityVehiclesResponse = (Vehicles) => {
