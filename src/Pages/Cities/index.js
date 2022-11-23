@@ -1115,11 +1115,11 @@ function Cities() {
                     {currentTableData?.map((data, index) => {
                       return (
                         <>
-                          <li
-                            onClick={() => handleGetCityChange(data.id)}
-                            style={{ cursor: "pointer" }}
-                          >
-                            <div className="left-items">
+                          <li>
+                            <div role="button"
+                              className="left-items"
+                              onClick={() => handleGetCityChange(data.id)}
+                            >
                               <p>{data.name}</p>
                             </div>
                             <div className="right-items">
