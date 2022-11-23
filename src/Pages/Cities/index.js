@@ -869,7 +869,8 @@ function Cities() {
           }
 
           <Row className="mt-3">
-            <Col md={4}>
+           
+            <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   {CheckIsItAccessible("add", "city") && (
@@ -1074,7 +1075,7 @@ function Cities() {
                 </div>
               </div>
             </Col>
-            <Col md={8}>
+            <Col xl={8} lg={12} md={8}>
               <Row>
                 <Col lg={12}>
                   {selectedCityDetails && (
@@ -1170,11 +1171,11 @@ function Cities() {
                               <Tab.Content className="city-details-tabs-data">
                                 <Tab.Pane eventKey="overview" id="overview">
                                   <Row className="overview-row">
-                                    <Col lg={6}>
+                                    <Col sm={6}>
                                       <h3 className="tab-title">Show on Map</h3>
                                     </Col>
                                     <Col
-                                      lg={6}
+                                      sm={6}
                                       className="justify-content-end d-flex"
                                     >
                                       <Button
@@ -1192,7 +1193,7 @@ function Cities() {
                                     </Col>
                                   </Row>
                                   <Row className="mt-3">
-                                    <Col lg={4}>
+                                    <Col lg={4} md={4}>
                                       <ul className="show-location-list">
                                         <li>
                                           <span className="blue"></span>{" "}
@@ -1238,7 +1239,7 @@ function Cities() {
                                         </li>
                                       </ul>
                                     </Col>
-                                    <Col lg={8}>
+                                    <Col lg={8} md={8}>
                                       <div className="city-map-box">
                                         <img
                                           src={mapImage}

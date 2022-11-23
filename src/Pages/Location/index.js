@@ -381,7 +381,7 @@ function Location() {
     axios
       .get(
         process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${id}/`,
+        `location/accessSingleLocation/${id}/`,
         {
           headers: {
             Accept: "application/json",
@@ -461,7 +461,7 @@ function Location() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${editId}/`,
+        `location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -803,24 +803,26 @@ function Location() {
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
-                        <Form.Label>
-                          Address <span className="require-star">*</span>
-                        </Form.Label>
-                        <Form.Control
-                          type="name"
-                          placeholder=""
-                          value={Address}
-                          onChange={(e) => autosuggest(e)}
-                        />
-                        <Button
-                          text="Allow access"
-                          tone=""
-                          onClick={requestLocation}
-                          className="locationicon"
-                        >
-                          {" "}
-                          <img src={locationicon} alt="" />
-                        </Button>
+                        <div className="address-field">
+                          <Form.Label>
+                            Address <span className="require-star">*</span>
+                          </Form.Label>
+                          <Form.Control
+                            type="name"
+                            placeholder=""
+                            value={Address}
+                            onChange={(e) => autosuggest(e)}
+                          />
+                          <Button
+                            text="Allow access"
+                            tone=""
+                            onClick={requestLocation}
+                            className="locationicon"
+                          >
+                            {" "}
+                            <img src={locationicon} alt="" />
+                          </Button>
+                        </div>
                         <p className="location-sub-text">
                           Drag the map marker to point location. Address field
                           given above can be used to search location.
@@ -1449,7 +1451,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1521,7 +1523,11 @@ function Location() {
                               </td>
                               <td>{data.name}</td>
                               <td>{data?.type?.["name"]}</td>
-                              <td>{data.address}</td>
+                              <td>
+                                <p className="address-data">
+                                  {data.address}
+                                </p>
+                              </td>
                               <td>
                                 <div className="customer-box">
                                   <span
@@ -1540,7 +1546,7 @@ function Location() {
                                     })}
                                   </span>
                                   {showPopup === index &&
-                                  data.customers.length > 4 ? (
+                                    data.customers.length > 4 ? (
                                     <div>
                                       <ul className="customer-list-box">
                                         {data.customers.map((cust) => {
@@ -1561,14 +1567,16 @@ function Location() {
                                   )}
                                 </div>
                               </td>
-                              <td>
-                                <p>{data.description}</p>
+                              <td>  
+                              <p className="description-data">{data.description}</p>
                               </td>
                               <td>{data.created_by.username}</td>
                               <td>
+                                <p className="date-data">
                                 {moment(data.createdAt).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
+                                </p>
                               </td>
                               <td>
                                 <Dropdown className="action-dropdown">

@@ -65,8 +65,10 @@ const Places = () => {
                         </td>
                         <td>Zone A</td>
                         <td>
+                        <p className="description-data">
                           A description of the area can go here and of the
                           trucks that work there…
+                          </p>
                         </td>
                         <td>22 July 2021</td>
                         <td>

@@ -591,12 +591,14 @@ img.open-arrow {
 .fade.new-wastemgmt-model.filter.modal .modal-footer {
     justify-content: flex-end;
 }
-
+.address-field{
+    position: relative;
+}
 .locationicon {
     position: absolute;
-    top: 388px;
-    left: 88%;
-    background-color: #f5f8fa;
+    top: 28px;
+    right: 0;
+    background-color: transparent !important;
     border: none;
 }
 
@@ -761,6 +763,7 @@ button.btn-fill:hover img {
     z-index: 99;
 }
 
+
 @media (max-width: 1366px) {
 
     .btn-null,
@@ -769,13 +772,14 @@ button.btn-fill:hover img {
     button.btn.btn-filter,
     .btn.btn-outline,
     .btn.btn-null,
+    .invite-user-btn,
     .delete,
     .invite-user-btn {
         gap: 5px;
         /* height: auto; */
         width: auto;
         min-width: auto;
-        font-size: 14px;
+        font-size: 11px;
         padding: 6px 12px;
     }
 

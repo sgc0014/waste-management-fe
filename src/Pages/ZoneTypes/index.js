@@ -176,7 +176,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-          `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
+        `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -242,7 +242,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-          `zone/accessSingleZoneTypes/${editId}/`,
+        `zone/accessSingleZoneTypes/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
@@ -507,19 +507,19 @@ function Zones() {
                               "assignCustomer",
                               "zone_type"
                             ) && (
-                              <Col lg={12}>
-                                <Form.Label>
-                                  Assign Cutomer(s) to Zone(s)
-                                </Form.Label>
-                                <Multiselect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={Customers}
-                                  onSelect={(data) => setCustomers(data)}
-                                  onRemove={(data) => setCustomers(data)}
-                                />
-                              </Col>
-                            )}
+                                <Col lg={12}>
+                                  <Form.Label>
+                                    Assign Cutomer(s) to Zone(s)
+                                  </Form.Label>
+                                  <Multiselect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={Customers}
+                                    onSelect={(data) => setCustomers(data)}
+                                    onRemove={(data) => setCustomers(data)}
+                                  />
+                                </Col>
+                              )}
                           </Row>
                         </Form>
                       </Modal.Body>
@@ -589,12 +589,18 @@ function Zones() {
                                 />
                               </td>
                               <td>{data.name}</td>
-                              <td>{data.description}</td>
+                              <td>
+                                <p className="description-data">
+                                  {data.description}
+                                </p>
+                              </td>
                               <td>{data.created_by.username}</td>
                               <td>
-                                {moment(data.createdAt).format(
-                                  "DD-MM-YYYY hh:mm:ss"
-                                )}
+                                <p className="date-data">
+                                  {moment(data.createdAt).format(
+                                    "DD-MM-YYYY hh:mm:ss"
+                                  )}
+                                </p>
                               </td>
                               <td>
                                 <Dropdown className="action-dropdown">
@@ -609,42 +615,42 @@ function Zones() {
                                       "view",
                                       "zone_type"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationEdit(data.id, "View");
-                                        }}
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationEdit(data.id, "View");
+                                          }}
+                                        >
+                                          View
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "edit",
                                       "zone_type"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationEdit(data.id, "Edit");
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationEdit(data.id, "Edit");
+                                          }}
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "zone_type"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeDelete(data.id);
-                                        }}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeDelete(data.id);
+                                          }}
                                         // onClick={setshowDeleteModal}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    )}
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

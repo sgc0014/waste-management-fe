@@ -21,6 +21,7 @@ import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomPagination from "../../CustomPagination";
 
 let PageSize = 10;
 function Objects() {
@@ -779,6 +780,13 @@ function Objects() {
                       })}
                     </tbody>
                   </Table>
+                  <Row>
+                    <Col lg={12}>
+                      <CustomPagination
+                        className="pagination-bar"
+                      />
+                    </Col>
+                  </Row>
                 </div>
               </div>
             </Col>

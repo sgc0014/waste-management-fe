@@ -532,11 +532,12 @@ button.delete_profile_button.btn:hover {
     background-color: #B5B5C3;
 }
 
-
-
-
-
-@media (max-width: 1366px) {}
+@media (max-width: 1366px) {
+    .invite-user-btn {
+        gap: 5px;
+        font-size: 11px;
+    }
+}
 
 @media (max-width: 1199px) {}
 

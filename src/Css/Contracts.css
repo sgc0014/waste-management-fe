@@ -94,6 +94,7 @@ tr {
     flex: 0 0 auto;
     width: 83.33333333%;
     margin: 0 auto;
+    
 }
 
 .tab-view.Review .account-info {
@@ -561,16 +562,22 @@ p.form-sub-text {
 
 @media (max-width: 1366px) {
 
-    .search-box input {
-        /* height: auto; */
-        padding: 7px 11px 7px 25px;
-    }
+   
 
     .selected-zone input,
     .zone-map-left select {
         height: auto;
     }
 
+}
+@media (max-width: 1279px) {
+    .contract-data ul{
+        gap: 5px;
+    }
+    .contract-data ul li.nav-item button{
+        padding: 5px 0;
+         
+    }
 }
 
 @media (max-width: 1199px) {}
@@ -589,7 +596,7 @@ p.form-sub-text {
 
 @media (max-width: 767px) {
     .tab-bottom-btn{
-        justify-content: center;
+        /* justify-content: center; */
     }
     .contact-box-six>.row{
         margin-right: 0;

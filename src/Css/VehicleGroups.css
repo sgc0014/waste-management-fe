@@ -21,9 +21,7 @@
 .dashboard-table.vehicleGroups-list-table .table thead tr th:nth-child(6) {
     width: 20%;
 }
-.vehicleGroups-list-table .table-responsive{
-    overflow-x: unset;
-}  
+ 
 
 .dashboard-table.vehicleGroups-list-table .table thead tr th:nth-child(7) {
     width: 15%;

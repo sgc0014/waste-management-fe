@@ -806,7 +806,11 @@ function LocationTypeGroup() {
                                 />
                               </td>
                               <td>{data.name}</td>
-                              <td>{data.description}</td>
+                              <td>
+                                <p className="description-data">
+                                  {data.description}
+                                </p>
+                              </td>
                               <td>
                                 {data.location.length > 0 ? (
                                   <span className="table-badge">
@@ -823,9 +827,11 @@ function LocationTypeGroup() {
                               </td>
                               <td>{data.created_by.username}</td>
                               <td>
-                                {moment(data.createdAt).format(
-                                  "DD-MM-YYYY hh:mm:ss"
-                                )}
+                                <p className="date-data">
+                                  {moment(data.createdAt).format(
+                                    "DD-MM-YYYY hh:mm:ss"
+                                  )}
+                                </p>
                               </td>
                               <td>
                                 <Dropdown className="action-dropdown">
@@ -840,53 +846,53 @@ function LocationTypeGroup() {
                                       "view",
                                       "location_group"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupEdit(
-                                            "view",
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        {" "}
-                                        View
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeGroupEdit(
+                                              "view",
+                                              data.id
+                                            );
+                                          }}
+                                        >
+                                          {" "}
+                                          View
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "edit",
                                       "location_group"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupEdit(
-                                            "edit",
-                                            data.id
-                                          );
-                                          setCustomers([]);
-                                          // setCustomersOptions([]);
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeGroupEdit(
+                                              "edit",
+                                              data.id
+                                            );
+                                            setCustomers([]);
+                                            // setCustomersOptions([]);
+                                          }}
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "location_group"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupDelete(
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        {" "}
-                                        Delete{" "}
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeGroupDelete(
+                                              data.id
+                                            );
+                                          }}
+                                        >
+                                          {" "}
+                                          Delete{" "}
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
