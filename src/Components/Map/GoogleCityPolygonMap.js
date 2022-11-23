@@ -15,7 +15,12 @@ let color = [
 ];
 
 const GoogleCityPolygonMap = (props) => {
-  const { address, coords, handleCordinateVal = () => { }, geofenceRadius } = props;
+  const {
+    address,
+    coords,
+    handleCordinateVal = () => {},
+    geofenceRadius,
+  } = props;
   // const [selectedOptions, setselectedOptions] = useState([]);
   // const [options, setoptions] = useState([]);
   // const [data, setData] = useState({});
@@ -126,7 +131,7 @@ const GoogleCityPolygonMap = (props) => {
       const longitude = coordinate?.lng ? coordinate?.lng : 106.819894;
       let center = new window.google.maps.LatLng(latitude, longitude);
       if (coordinate?.lat) {
-        const marker = new window.google.maps.Marker({
+        new window.google.maps.Marker({
           position: {
             lat: coordinate?.lat ? coordinate?.lat : -6.226996,
             lng: coordinate?.lng ? coordinate?.lng : 106.819894,
@@ -134,10 +139,10 @@ const GoogleCityPolygonMap = (props) => {
           map: map,
         });
         map.setOptions({
-          maxZoom: 10
+          maxZoom: 10,
         });
-        if (geofenceRadius != "") {
-          var circle = new window.google.maps.Circle({
+        if (geofenceRadius !== "") {
+          new window.google.maps.Circle({
             center: center,
             map: map,
             radius: geofenceRadius, // IN METERS.
@@ -150,7 +155,7 @@ const GoogleCityPolygonMap = (props) => {
       bounds.extend(center);
       map.fitBounds(bounds);
     }
-  }
+  };
 
   return (
     <>
