@@ -307,6 +307,7 @@ function Location() {
     setgeofenceRadius(500);
     dispatch(getLocationTypesList());
     dispatch(getAllCustomers());
+    seteditAction(false);
     handleShow();
   }
 
@@ -381,7 +382,7 @@ function Location() {
     axios
       .get(
         process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${id}/`,
+        `location/accessSingleLocation/${id}/`,
         {
           headers: {
             Accept: "application/json",
@@ -461,7 +462,7 @@ function Location() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${editId}/`,
+        `location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -1449,7 +1450,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1540,7 +1541,7 @@ function Location() {
                                     })}
                                   </span>
                                   {showPopup === index &&
-                                  data.customers.length > 4 ? (
+                                    data.customers.length > 4 ? (
                                     <div>
                                       <ul className="customer-list-box">
                                         {data.customers.map((cust) => {

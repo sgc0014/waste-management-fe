@@ -848,6 +848,34 @@ function Cities() {
                         )}
                       </Form.Group>
                     </Col>
+                    <Col lg={12}>
+                      <Form.Group className="mb-3" controlId="">
+                        <Form.Label>
+                          Location <span className="require-star">*</span>{" "}
+                        </Form.Label>
+                        <Form.Control
+                          type="name"
+                          placeholder="Seach location"
+                          onChange={(e) => handleCityName(e)}
+                          value={CityLocation}
+                        />
+                        {AutocompleteList.length > 0 ? (
+                          <div class="dropdowndiv">
+                            <ul className="dropdowndivul">
+                              {AutocompleteList.map((todo) => {
+                                return (
+                                  <li onClick={() => addMarkerToMap(todo)}>
+                                    {todo.display_name}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        ) : (
+                          ""
+                        )}
+                      </Form.Group>
+                    </Col>
                     <Row>
                       <Col lg={12}>
                         <div
