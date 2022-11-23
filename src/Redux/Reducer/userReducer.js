@@ -22,11 +22,8 @@ import {
   GET_SUCCESS_UPDATE_SINGLE_USER,
   GET_SUCCESS_DELETE_SINGLE_USER,
   GET_SUCCESS_DELETE_SELECTED_USER,
-  GET_PROFILE_DETAILS,
-  POST_UPDATE_PROFILE_DETAILS,
   POST_CHANGE_PASSWORD,
   GET_EVENT_LOGS,
-  UPDATE_PROFILE_PICTURE,
   GET_COMPANY_DETAILS,
   SUCCESS_UPDATE_COMPANY_SETTING,
   POST_ADD_COMPANY_DETAILS
@@ -226,22 +223,6 @@ const userReducer = (state = initialState, action) => {
         currentAction: action.type
       };
 
-
-    case GET_PROFILE_DETAILS:
-      return {
-        ...state,
-        userProfile: action.payload,
-        currentAction: action.type
-      }
-
-    case POST_UPDATE_PROFILE_DETAILS:
-      return {
-        ...state,
-        userProfile: action.payload.profile,
-        successUpdateUser: action.payload.status,
-        currentAction: action.type
-      }
-
     case POST_CHANGE_PASSWORD:
       return {
         ...state,
@@ -254,14 +235,6 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         eventLogs: action.payload,
-        currentAction: action.type
-      }
-
-    case UPDATE_PROFILE_PICTURE:
-      return {
-        ...state,
-        profileImageUpdateStatus: action.payload?.status,
-        userProfile: { ...state.userProfile, profile_image: action.payload?.data?.profile_image },
         currentAction: action.type
       }
 

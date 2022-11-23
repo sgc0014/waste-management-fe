@@ -14,7 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import avatar from "../../assets/images/Frame.svg";
 import pencil from "../../assets/images/pen-to-square-regular.svg";
 import serviceIcon from "../../assets/images/service.svg";
-import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import Header from "../../Components/Header";
 import "../../Css/UserList.css";
 import html2canvas from "html2canvas";
@@ -24,12 +24,9 @@ import {
   getAllRoles,
   deleteSingleUser,
   setInitialVal,
-  getProfileDetails,
-  postUpdateProfileDetails,
   postChangePasswordeDetails,
   postChangePasswordeDetailsResponse,
   getEventLogs,
-  postUpdateProfilePicture,
 } from "../../Redux/Action/userAction.js";
 import {
   getMyContractDetails,
@@ -43,12 +40,13 @@ import {
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import { getProfileDetails, postUpdateProfileDetails, postUpdateProfilePicture } from "../../Redux/Action/authAction";
 
 const Profile = (props) => {
   const {
     successDeleteUser,
-    successUpdateUser,
-    userProfile,
+    // successUpdateUser,
+    // userProfile,
     changePasswordStatus,
     changePasswordMessage,
     eventLogs,
@@ -63,7 +61,7 @@ const Profile = (props) => {
     GeneralSettingByContract,
     MapCoverageByContract,
   } = useSelector((state) => state.contractReducer);
-  const { AuthData } = useSelector((state) => state.authReducer);
+  const { AuthData, userProfile, successUpdateProfile } = useSelector((state) => state.authReducer);
   const { user_id } = AuthData || {};
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -227,11 +225,11 @@ const Profile = (props) => {
   };
 
   useEffect(() => {
-    if (successUpdateUser === 200) {
+    if (successUpdateProfile === 200) {
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
     }     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successUpdateUser]);
+  }, [successUpdateProfile]);
 
   useEffect(() => {
     if (changePasswordStatus === 200) {
@@ -1318,7 +1316,7 @@ const Profile = (props) => {
                                                     </Row>
                                                   </Form>
                                                 </Col>
-                                                <Col lg={10}>
+                                                <Col lg={12}>
                                                   <Col lg={7}>
                                                     <div className="account-info">
                                                       <h3>Geofence Radius</h3>
@@ -1398,15 +1396,11 @@ const Profile = (props) => {
                                                         <div className="map-box">
                                                           {/* Here  Map Component */}
                                                           <div className="map-view">
-                                                            <div className="map-control">
-                                                              <GoogleCustomMap
-                                                                type="location"
-                                                                coords={
-                                                                  MapCoverageByContract?.coordinates
-                                                                }
-                                                                address={
-                                                                  MapCoverageByContract?.address
-                                                                }
+                                                            <div className="map-control" style={{ height: "350px" }}>
+                                                              <GoogleCityPolygonMap
+                                                                option={MapCoverageByContract?.coordinates?.polygon}
+                                                                coords={MapCoverageByContract?.coordinates?.address}
+                                                                address={MapCoverageByContract?.address}
                                                                 geofenceRadius={
                                                                   MapCoverageByContract?.geofence_radius
                                                                 }

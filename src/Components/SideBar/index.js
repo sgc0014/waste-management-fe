@@ -76,10 +76,9 @@ const SideBar = () => {
   const location = useLocation();
   let path = location.pathname;
   const myPorfileRef = useRef(null);
-  const { userProfile } = useSelector((state) => state.userReducer);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
-  const { AuthData } = useSelector((state) => state.authReducer);
-  const { user_id } = AuthData || {};
+  const { AuthData, userProfile } = useSelector((state) => state.authReducer);
+  const { user_id, profile_image } = AuthData || {};
   const {
     showAddNewContract,
     contractActionType,
@@ -96,11 +95,11 @@ const SideBar = () => {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [confrimModalTitle, setConfirmModalTitle] = useState("");
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
-
-  var profile_image = userProfile?.profile_image
+  console.log("profileImage => ", userProfile, profile_image)
+  var profileImage = userProfile?.profile_image
     ? "https://api.genio.co.il" + userProfile?.profile_image
-    : localStorage.getItem("profileImage")
-      ? "https://api.genio.co.il" + localStorage.getItem("profileImage")
+    : profile_image
+      ? "https://api.genio.co.il" + profile_image
       : avatar;
 
   useOutsideAlerter(myPorfileRef, setshowUserDetail);
@@ -431,7 +430,7 @@ const SideBar = () => {
                         <div className="account-box">
                           <div className="user-image">
                             <div onClick={() => handleShowPopup()}>
-                              <img src={profile_image} alt="profile_image" />
+                              <img src={profileImage} alt="profile_image" />
                             </div>
                           </div>
                           {localStorage.getItem("role") === "admin" ? (
@@ -462,7 +461,7 @@ const SideBar = () => {
                           <div className="user-detail">
                             <div className="d-flex align-items-center p-4 pb-0">
                               <div className="user-image-detail">
-                                <img src={profile_image} alt="" />
+                                <img src={profileImage} alt="" />
                               </div>
                               <div className="user-detail-txt">
                                 <h5>

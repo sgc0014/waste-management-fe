@@ -48,20 +48,20 @@ function Login() {
   const loginSubmit = (e) => {
     e.preventDefault();
     if (handleValidation()) {
-      if (IPinfo?.IPv4) {
-        const loginData = {
-          email: email,
-          password: password,
-          browser_name: browserName,
-          browser_version: browserVersion,
-          country_name: IPinfo?.country_name,
-          device_type: deviceType,
-          IP: IPinfo?.IPv4,
-          os_name: osName,
-          os_version: osVersion,
-        };
-        dispatch(login(loginData));
-      }
+      // if (IPinfo?.IPv4) {
+      const loginData = {
+        email: email,
+        password: password,
+        browser_name: browserName,
+        browser_version: browserVersion,
+        country_name: IPinfo?.country_name,
+        device_type: deviceType,
+        IP: IPinfo?.IPv4,
+        os_name: osName,
+        os_version: osVersion,
+      };
+      dispatch(login(loginData));
+      // }
     }
   };
 
