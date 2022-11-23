@@ -14,12 +14,14 @@ import {
   ADD_VEHICLE_TO_CITY_REQUEST,
   ADD_VEHICLE_TO_CITY_ERROR,
   ADD_VEHICLE_TO_CITY_SUCCESS,
+  GET_UPDATED_CITY_DETAILS
 } from "../Action/types.js";
 
 const initialState = {
   allCity: {},
   successAddedCities: {},
   successDeletedCity: {},
+  successUpdatedCity: {},
 };
 
 const cityReducer = (state = initialState, action) => {
@@ -138,6 +140,13 @@ const cityReducer = (state = initialState, action) => {
         addVehicleToCityResponse: action.addVehicleToCityResponse,
         currentAction: action.type
       }
+
+    case GET_UPDATED_CITY_DETAILS:
+      return {
+        ...state,
+        successUpdatedCity: action.payload,
+        currentAction: action.type
+      };
 
     default:
       return state;

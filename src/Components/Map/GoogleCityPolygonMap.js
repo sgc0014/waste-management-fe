@@ -53,11 +53,8 @@ const GoogleCityPolygonMap = (props) => {
         lng: coords?.lng ? coords?.lng : 106.819894,
       },
       zoom: 10,
-      maxZoom: 10,
+      // maxZoom: 10,
       zoomControl: true,
-      // zoomControlOptions: {
-      //   position: window.google.maps.ControlPosition.RIGHT_CENTER,
-      // },
       scrollwheel: false,
       streetViewControl: false,
       mapTypeControl: false,
@@ -110,10 +107,10 @@ const GoogleCityPolygonMap = (props) => {
           //   position: window.google.maps.ControlPosition.RIGHT_CENTER,
           // },
         });
-        const latitude = coords?.lat ? coords?.lat : -6.226996;
-        const longitude = coords?.lng ? coords?.lng : 106.819894;
-        var center = new window.google.maps.LatLng(latitude, longitude);
-        bounds.extend(center);
+        // const latitude = coords?.lat ? coords?.lat : -6.226996;
+        // const longitude = coords?.lng ? coords?.lng : 106.819894;
+        // var center = new window.google.maps.LatLng(latitude, longitude);
+        // bounds.extend(center);
         map.fitBounds(bounds);
         // map.setCenter(center);
 
@@ -137,10 +134,7 @@ const GoogleCityPolygonMap = (props) => {
           map: map,
         });
         map.setOptions({
-          maxZoom: 10,
-          // zoomControlOptions: {
-          //   position: window.google.maps.ControlPosition.RIGHT_CENTER,
-          // },
+          maxZoom: 10
         });
         if (geofenceRadius != "") {
           var circle = new window.google.maps.Circle({

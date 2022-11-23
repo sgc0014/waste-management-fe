@@ -48,7 +48,6 @@ function Login() {
   const loginSubmit = (e) => {
     e.preventDefault();
     if (handleValidation()) {
-      // if (IPinfo?.IPv4) {
       const loginData = {
         email: email,
         password: password,
@@ -61,7 +60,6 @@ function Login() {
         os_version: osVersion,
       };
       dispatch(login(loginData));
-      // }
     }
   };
 
