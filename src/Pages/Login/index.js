@@ -54,9 +54,9 @@ function Login() {
         password: password,
         browser_name: browserName,
         browser_version: browserVersion,
-        country_name: IPinfo?.country_name,
+        country_name: IPinfo ? IPinfo?.country_name : "",
         device_type: deviceType,
-        IP: IPinfo?.IPv4,
+        IP: IPinfo ? IPinfo?.IPv4 : "",
         os_name: osName,
         os_version: osVersion,
       };
