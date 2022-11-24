@@ -117,7 +117,7 @@ export const InviteContractMember = (data, index, ContractType) => (dispatch) =>
       index === 0
         ? ContractType === "customer"
           ? "/contract/inviteContractCustomerAdmin/"
-          : "/contract/inviteServiceProviderAdmin"
+          : "/contract/inviteServiceProviderAdmin/"
         : "/contract/inviteContractUsers/",
       data
     )
