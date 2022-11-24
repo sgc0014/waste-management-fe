@@ -15,22 +15,45 @@ import {
   ADD_VEHICLE_TO_CITY_REQUEST,
   ADD_VEHICLE_TO_CITY_SUCCESS,
   ADD_VEHICLE_TO_CITY_ERROR,
-  GET_UPDATED_CITY_DETAILS
+  GET_UPDATED_CITY_DETAILS,
+  GET_CITY_DETAILS_REQUEST,
+  GET_CITY_DETAILS_ERROR,
 } from "./types.js";
 
 // Get one city details
-export const getCityDetails = (id) => dispatch =>
-  axios.get(`city/accessSingleCity/${id}`)
-    .then((response) => dispatch(getCityDetailsResponse(response.data)))
+
+const getCityDetailsRequest = () => ({ type: GET_CITY_DETAILS_REQUEST });
+
+const getCityDetailsError = (error) => ({
+  type: GET_CITY_DETAILS_ERROR,
+  getCityDetailsError: error,
+});
 
 export const getCityDetailsResponse = (city) => {
   return { type: GET_CITY_DETAILS, payload: city };
 };
 
+export const getCityDetails = (id) => (dispatch) => {
+  dispatch(getCityDetailsRequest());
+  axios
+    .get(`city/accessSingleCity/${id}`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getCityDetailsResponse(response.data));
+      } else dispatch(getCityDetailsError(response));
+    })
+    .catch((e) => {
+      dispatch(getCityDetailsError(e.response));
+    });
+};
+
 // Update city details
-export const updateCityDetails = (id, data) => dispatch =>
-  axios.put(`city/accessSingleCity/${id}`, data)
-    .then((response) => dispatch(getUpdatedCityDetailsResponse(response.status)))
+export const updateCityDetails = (id, data) => (dispatch) =>
+  axios
+    .put(`city/accessSingleCity/${id}`, data)
+    .then((response) =>
+      dispatch(getUpdatedCityDetailsResponse(response.status))
+    );
 
 export const getUpdatedCityDetailsResponse = (city) => {
   return { type: GET_UPDATED_CITY_DETAILS, payload: city };
@@ -38,7 +61,7 @@ export const getUpdatedCityDetailsResponse = (city) => {
 
 // Get one city contacts
 export const getCityContacts = (id) => dispatch =>
-  axios.get(`city/allContactsByCity/${id}`)
+  axios.get(`city/allContactsByCity/${id}/`)
     .then((response) => dispatch(getCityContactsResponse(response.data)))
 
 export const getCityContactsResponse = (contacts) => {
@@ -56,7 +79,7 @@ export const getCityContactsResponse = (contacts) => {
 
 // Get one city Vehicle
 export const getCityVehicles = (id) => dispatch =>
-  axios.get(`city/allVehiclesByCity/${id}`)
+  axios.get(`city/allVehiclesByCity/${id}/`)
     .then((response) => dispatch(getCityVehiclesResponse(response.data)))
 
 export const getCityVehiclesResponse = (Vehicles) => {
@@ -78,7 +101,7 @@ export const addCity = (data) => (dispatch) =>
   axios
     .post("/city/addCity/", data)
     .then((response) => dispatch(getAddedCitiesResponse(response)))
-    .catch((error) => dispatch(getAddedCitiesResponse(error.response)))
+    .catch((error) => dispatch(getAddedCitiesResponse(error.response)));
 
 export const getAddedCitiesResponse = (addedCities) => {
   return { type: GET_ADDED_CITIES_RESPONSE, payload: addedCities };
@@ -127,61 +150,60 @@ const deleteCityContactResponse = (deletedContactRes) => {
 // ADD Customer to city
 const addCustomerToCityRequest = () => ({
   type: ADD_CUSTOMER_TO_CITY_REQUEST,
-})
+});
 
 const addCustomerToCityError = (error) => ({
   type: ADD_CUSTOMER_TO_CITY_ERROR,
-  addCustomerToCityError: error
-})
+  addCustomerToCityError: error,
+});
 
 const addCustomerToCitySuccess = (response) => ({
   type: ADD_CUSTOMER_TO_CITY_SUCCESS,
-  addCustomerToCityResponse: response
-})
+  addCustomerToCityResponse: response,
+});
 
-export const postAddCustomerToCity = (data) => dispatch => {
-  dispatch(addCustomerToCityRequest())
+export const postAddCustomerToCity = (data) => (dispatch) => {
+  dispatch(addCustomerToCityRequest());
   axios
     .post(`city/AddCustomerToCity/`, data)
     .then((response) => {
-      if (response.status == 200) {
-        dispatch(addCustomerToCitySuccess(response?.data))
-      } else dispatch(addCustomerToCityError(response))
+      if (response.status === 200) {
+        dispatch(addCustomerToCitySuccess(response?.data));
+      } else dispatch(addCustomerToCityError(response));
     })
     .catch((error) => {
-      dispatch(addCustomerToCityError(error.response))
-    })
-}
-
+      dispatch(addCustomerToCityError(error.response));
+    });
+};
 
 // ADD Vehicle to city
 const addVehicleToCityRequest = () => ({
   type: ADD_VEHICLE_TO_CITY_REQUEST,
-})
+});
 
 const addVehicleToCityError = (error) => ({
   type: ADD_VEHICLE_TO_CITY_ERROR,
-  addVehicleToCityError: error
-})
+  addVehicleToCityError: error,
+});
 
 const addVehicleToCitySuccess = (response) => ({
   type: ADD_VEHICLE_TO_CITY_SUCCESS,
-  addVehicleToCityResponse: response
-})
+  addVehicleToCityResponse: response,
+});
 
-export const postAddVehicleToCity = (data) => dispatch => {
-  dispatch(addVehicleToCityRequest())
+export const postAddVehicleToCity = (data) => (dispatch) => {
+  dispatch(addVehicleToCityRequest());
   axios
     .post(`city/AddVehicleToCity/`, data)
     .then((response) => {
-      if (response.status == 200) {
-        dispatch(addVehicleToCitySuccess(response?.data))
-      } else dispatch(addVehicleToCityError(response))
+      if (response.status === 200) {
+        dispatch(addVehicleToCitySuccess(response?.data));
+      } else dispatch(addVehicleToCityError(response));
     })
     .catch((error) => {
-      dispatch(addVehicleToCityError(error.response))
-    })
-}
+      dispatch(addVehicleToCityError(error.response));
+    });
+};
 
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
