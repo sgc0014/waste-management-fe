@@ -41,7 +41,7 @@ import {
   deleteCityContact,
   postAddCustomerToCity,
   postAddVehicleToCity,
-  updateCityDetails
+  updateCityDetails,
 } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
@@ -75,7 +75,8 @@ function Cities() {
     addCustomerToCityResponse,
     //addVehicleToCityResponse,
     currentAction,
-    successUpdatedCity
+    successUpdatedCity,
+    singleCityLoading,
   } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
@@ -164,7 +165,7 @@ function Cities() {
         });
       setCityCustomer(temp);
     }
-  }, [selectedCityDetails]);
+  }, [selectedCityDetails, allCustomer]);
 
   const handleSaveCity = () => {
     let requiredCheck = false;
@@ -242,7 +243,7 @@ function Cities() {
       dispatch(getCityDetails(ActionId));
       dispatch(setInitialVal());
       editCityHandleClose();
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdatedCity]);
 
   useEffect(() => {
@@ -580,6 +581,11 @@ function Cities() {
         okButtonTitle="Delete"
       />
       <div className="dashboard-view">
+        {singleCityLoading ? (
+          <div className="loader-box">
+            <div className="loader"></div>
+          </div>
+        ) : null}
         <Container fluid>
           <Row>
             <Col lg={12}>
@@ -831,21 +837,6 @@ function Cities() {
                           onChange={(e) => setCityName(e.target.value)}
                           value={CityName}
                         />
-                        {AutocompleteList.length > 0 ? (
-                          <div class="dropdowndiv">
-                            <ul className="dropdowndivul">
-                              {AutocompleteList.map((todo) => {
-                                return (
-                                  <li onClick={() => addMarkerToMap(todo)}>
-                                    {todo.display_name}
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          </div>
-                        ) : (
-                          ""
-                        )}
                       </Form.Group>
                     </Col>
                     <Col lg={12}>
@@ -1110,11 +1101,11 @@ function Cities() {
                     {currentTableData?.map((data, index) => {
                       return (
                         <>
-                          <li
-                            onClick={() => handleGetCityChange(data.id)}
-                            style={{ cursor: "pointer" }}
-                          >
-                            <div className="left-items">
+                          <li>
+                            <div role="button"
+                              className="left-items"
+                              onClick={() => handleGetCityChange(data.id)}
+                            >
                               <p>{data.name}</p>
                             </div>
                             <div className="right-items">
