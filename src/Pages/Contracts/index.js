@@ -2964,33 +2964,6 @@ function Contracts() {
                                                 value={CityRegion}
                                                 disabled
                                               />
-                                              {CitiesAutocompleteList.length >
-                                                0 ? (
-                                                <div class="dropdowndiv">
-                                                  <ul
-                                                    className="dropdowndivul"
-                                                    style={{ width: "100%" }}
-                                                  >
-                                                    {CitiesAutocompleteList?.map(
-                                                      (todo) => {
-                                                        return (
-                                                          <li
-                                                            onClick={() =>
-                                                              addCitiesMarkerToMap(
-                                                                todo
-                                                              )
-                                                            }
-                                                          >
-                                                            {todo.display_name}
-                                                          </li>
-                                                        );
-                                                      }
-                                                    )}
-                                                  </ul>
-                                                </div>
-                                              ) : (
-                                                ""
-                                              )}
                                             </Form.Group>
                                           </Col>
                                           <Col lg={12}>
