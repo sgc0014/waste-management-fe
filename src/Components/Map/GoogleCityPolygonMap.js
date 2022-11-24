@@ -18,7 +18,7 @@ const GoogleCityPolygonMap = (props) => {
   const {
     address,
     coords,
-    handleCordinateVal = () => {},
+    handleCordinateVal = () => { },
     geofenceRadius,
   } = props;
   // const [selectedOptions, setselectedOptions] = useState([]);

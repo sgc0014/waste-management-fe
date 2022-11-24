@@ -1460,11 +1460,9 @@ const SLA = () => {
             </div>
             <div className="model-footer-right">
               <Button className="btn-outline" variant="">
-                {" "}
                 Delete
               </Button>
               <Button className="btn-fill" variant="">
-                {" "}
                 Save
               </Button>
             </div>

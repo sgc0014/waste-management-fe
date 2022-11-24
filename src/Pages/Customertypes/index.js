@@ -570,7 +570,11 @@ function Customertypes() {
                               />
                             </td>
                             <td>{data.name}</td>
-                            <td>{data.description}</td>
+                            <td>
+                            <p className="description-data">
+                              {data.description}
+                              </p>
+                              </td>
                             <td>{data.created_by.email}</td>
                             <td>
                               <Dropdown className="action-dropdown">

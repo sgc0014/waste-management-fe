@@ -774,6 +774,11 @@ const SideBar = () => {
                                                 onClick={() =>
                                                   navigate("/vehicles")
                                                 }
+                                                className={
+                                                  path === "/vehicles"
+                                                    ? "active"
+                                                    : ""
+                                                }
                                               >
                                                 Vehicles
                                               </Nav.Link>
@@ -788,6 +793,11 @@ const SideBar = () => {
                                                 onClick={() =>
                                                   navigate("/vehicleGroups")
                                                 }
+                                                className={
+                                                  path === "/vehicleGroups"
+                                                    ? "active"
+                                                    : ""
+                                                }
                                               >
                                                 Vehicle Groups
                                               </Nav.Link>
@@ -801,6 +811,11 @@ const SideBar = () => {
                                               <Nav.Link
                                                 onClick={() =>
                                                   navigate("/drivers")
+                                                }
+                                                className={
+                                                  path === "/drivers"
+                                                    ? "active"
+                                                    : ""
                                                 }
                                               >
                                                 Drivers
@@ -858,6 +873,11 @@ const SideBar = () => {
                                                 onClick={() =>
                                                   navigate("/objects")
                                                 }
+                                                className={
+                                                  path === "/objects"
+                                                    ? "active"
+                                                    : ""
+                                                }
                                               >
                                                 Objects
                                               </Nav.Link>
@@ -871,6 +891,11 @@ const SideBar = () => {
                                               <Nav.Link
                                                 onClick={() =>
                                                   navigate("/object/properties")
+                                                }
+                                                className={
+                                                  path === "/object/properties"
+                                                    ? "active"
+                                                    : ""
                                                 }
                                               >
                                                 Objects Properties
@@ -886,6 +911,11 @@ const SideBar = () => {
                                                 onClick={() =>
                                                   navigate("/object/types")
                                                 }
+                                                className={
+                                                  path === "/object/types"
+                                                    ? "active"
+                                                    : ""
+                                                }
                                               >
                                                 Objects Types
                                               </Nav.Link>
@@ -899,7 +929,7 @@ const SideBar = () => {
                                       ""
                                     )}
                                     {CheckIsItAccessible("menu", "city") ? (
-                                      <Accordion.Item eventKey="4">
+                                      <Accordion.Item eventKey="4" className="citiesAccordion">
                                         <Accordion.Header
                                           onClick={() => navigate("/cities")}
                                         >

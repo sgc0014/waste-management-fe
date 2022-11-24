@@ -274,12 +274,13 @@ a.reset-time.nav-link {
 
 .contract-data-box .contract-box-one>.row,
 .contact-box-two>.row,
-.contact-box-three>.row,
 .contact-box-four>.row,
 .contact-box-five>.row {
     justify-content: center;
 }
-
+.contact-box-three>.row{
+    justify-content: flex-end;
+}
 .contact-box-four {
     padding: 16px 0 53px 0;
 }
@@ -375,7 +376,7 @@ a.reset-time.nav-link {
 }
 
 .contact-box-three {
-    padding: 12px 0 65px 0;
+    padding: 12px 0 49px 0;
     border-bottom: 1px solid #EFF2F5;
 }
 
@@ -387,6 +388,7 @@ a.reset-time.nav-link {
     padding: 11px 7px;
     min-width: 105px;
     text-align: center;
+    margin-bottom: 10px;
 }
 
 .password-btn-box .resent {
@@ -496,3 +498,25 @@ a.reset-time.nav-link {
     justify-content: flex-end;
     border-top: 1px solid #EFF2F5;
 }
+
+
+ 
+
+@media (max-width: 1366px) {
+    
+}
+
+@media (max-width: 1199px) {}
+
+@media (max-width: 991px) {
+}
+
+@media (max-width: 767px) {
+ 
+}
+
+@media (max-width: 575px) {
+    
+}
+
+@media (max-width: 479px) {}

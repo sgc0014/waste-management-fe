@@ -21,6 +21,7 @@ import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomPagination from "../../CustomPagination";
 
 let PageSize = 10;
 function ObjectsTypes() {
@@ -155,7 +156,7 @@ function ObjectsTypes() {
                   </div>
                 </div>
                 <div className="dashboard-table object-type-table">
-                  <Table>
+                  <Table responsive>
                     <thead>
                       <tr>
                         <th>
@@ -186,7 +187,9 @@ function ObjectsTypes() {
                                 <p className="name-key">Property 1</p>
                               </td>
                               <td>
+                              <p className="description-data">
                                 Please add here your description of the type
+                                </p>
                               </td>
                               <td>Supervisor</td>
                               <td>
@@ -443,6 +446,13 @@ function ObjectsTypes() {
                       })}
                     </tbody>
                   </Table>
+                  <Row>
+                    <Col lg={12}>
+                      <CustomPagination
+                        className="pagination-bar" 
+                      />
+                    </Col>
+                  </Row>
                 </div>
               </div>
             </Col>
