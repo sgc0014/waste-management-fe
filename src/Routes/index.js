@@ -13,6 +13,7 @@ import Cities from "../Pages/Cities";
 import AddZone from "../Pages/Zones/create";
 import Login from "../Pages/Login";
 import Register from "../Pages/Register";
+import UserVerify from "../Pages/UserVerify";
 import LocationTypes from "../Pages/LocationTypes";
 import LocationTypeGroup from "../Pages/LocationTypeGroup";
 import ZoneTypes from "../Pages/ZoneTypes";
@@ -77,6 +78,7 @@ export default function RoutesWrapper() {
           <Route index path="/" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/user/verify" element={<UserVerify />} />
         </Route>
       </Routes>
     </div>
