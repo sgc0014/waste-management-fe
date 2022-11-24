@@ -116,6 +116,7 @@
     box-shadow: 0px 10px 35px rgb(56 71 109 / 8%);
     border-radius: 11.005px 11.005px 0 0;
     padding: 15px 29px 17px 29px;
+    margin-top: 30px;
 }
 
 .city-details-text {
@@ -361,14 +362,19 @@ p.contact-email-id {
     margin-bottom: 39px;
 }
 
-/* .city-image {
+.city-image {
     height: 160px;
     width: 160px;
-} */
+    border-radius: 6.175px;
+    overflow: hidden;
+}
 
 .city-image img {
-    border-radius: 6.175px;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
 }
+
 
 /* 
 .city-details-tabs-data .dashboard-table-box {
@@ -449,22 +455,27 @@ ul.show-location-list li h5 {
     font-size: 14px;
     line-height: 21px;
     max-width: 95px;
+    margin: 0;
     width: 100%;
 }
 
 ul.show-location-list li {
     display: flex;
-    justify-content: space-between;
     margin-bottom: 15px;
 }
 
 ul.show-location-list li span {
     width: 18px;
     height: 18px;
-
+    flex: 0 0 auto;
     border-radius: 100px;
 }
-
+ul.show-location-list li span{
+    margin-right: 15px;
+}
+ul.show-location-list .form-switch{
+    margin-left: 15px;
+}
 ul.show-location-list li span.blue {
     background: #3292EB;
 }
@@ -508,6 +519,7 @@ ul.show-location-list li span.light-orange {
 @media (max-width: 1366px) {
     .city-details-tabs-list .nav-item a {
         font-size: 14px;
+        padding: 10px;
     }
 
     button.city-location-btn-clear {
@@ -524,6 +536,23 @@ ul.show-location-list li span.light-orange {
 @media (max-width: 991px) {
     .city-map-box {
         text-align: center;
+    }
+    .city-data-box{
+        gap: 5px;
+    }
+    .data-box{
+        padding: 10px;
+    max-width: 100px;
+    }
+    .city-details-text{
+        margin-left: 10px;
+    }
+    .btn.city-location-btn-delete{
+        padding: 11px 20px;
+    }
+    .city-details-wrp{
+        padding: 15px;
+        flex-wrap: wrap;
     }
 }
 

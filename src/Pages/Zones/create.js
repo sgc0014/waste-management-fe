@@ -527,7 +527,7 @@ const AddZone = () => {
             </Col>
           </Row>
           <Row className="mt-3">
-            <Col lg={5}>
+            <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp">
                 <div className="zone-top">
                   <Form.Group className="search-box" controlId="">
@@ -918,7 +918,7 @@ const AddZone = () => {
                 </div>
               </div>
             </Col>
-            <Col lg={7}>
+            <Col xl={8} lg={12} md={8}>
               {ZoneEdit ? (
                 <div className="zone-map">
                   <div className="zone-map-top">
