@@ -59,11 +59,12 @@ const GoogleCityPolygonMap = (props) => {
       },
       zoom: 10,
       // maxZoom: 10,
-      zoomControl: true,
+      zoomControl: props?.type === 'view' ? false : true,
       scrollwheel: false,
       streetViewControl: false,
       mapTypeControl: false,
       mapTypeId: "roadmap",
+      disableDefaultUI: props?.type === 'view' ? true : false
     });
   };
 
