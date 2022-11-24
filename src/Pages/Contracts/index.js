@@ -269,8 +269,7 @@ function Contracts() {
       var invitedMembers = ContactMembers[0]?.invited;
       if (!ContractAdminInvitation?.email) {
         toast.error(
-          `Please invite ${
-            ContractType === "customer" ? "Customer " : "Service Provider " 
+          `Please invite ${ContractType === "customer" ? "Customer " : "Service Provider "
           }`
         );
         requiredCheck = true;
@@ -918,10 +917,10 @@ function Contracts() {
                                             </option>
                                             {localStorage.getItem("role") !==
                                               "serviceProvider" && (
-                                              <option value="service_provider">
-                                                Service Provider
-                                              </option>
-                                            )}
+                                                <option value="service_provider">
+                                                  Service Provider
+                                                </option>
+                                              )}
                                             <option value="customer">
                                               Customer
                                             </option>
@@ -1265,7 +1264,7 @@ function Contracts() {
                                                     }}
                                                     checked={
                                                       parseInt(ServiceLever) ===
-                                                        parseInt(data.id) &&
+                                                      parseInt(data.id) &&
                                                       SeviceLevelChecked
                                                     }
                                                     disabled={ContractReadOnly}
@@ -1456,7 +1455,7 @@ function Contracts() {
                                     <Row>
                                       <Col lg={12}>
                                         <Form.Label column sm="4">
-                                        {ContractType === "customer"
+                                          {ContractType === "customer"
                                             ? "Customer "
                                             : "Service Provider "} Admin Email
                                         </Form.Label>
@@ -1652,7 +1651,7 @@ function Contracts() {
                                           </Col>
                                           <Col xl={3} lg={6} md={6}>
                                             {index === 0 &&
-                                            contractActionType === "add" ? (
+                                              contractActionType === "add" ? (
                                               <Form.Control
                                                 disabled={ContractReadOnly}
                                                 type="role"
@@ -1711,18 +1710,18 @@ function Contracts() {
                                       contractActionType === "add") ||
                                       contractActionType === "edit" ||
                                       contractActionType === "view") && (
-                                      <Col lg={12}>
-                                        <Form.Text className="text-muted my-2 d-block">
-                                          <Nav.Link
-                                            onClick={() =>
-                                              InviteAnotherMember()
-                                            }
-                                          >
-                                            +invite another member
-                                          </Nav.Link>
-                                        </Form.Text>
-                                      </Col>
-                                    )}
+                                        <Col lg={12}>
+                                          <Form.Text className="text-muted my-2 d-block">
+                                            <Nav.Link
+                                              onClick={() =>
+                                                InviteAnotherMember()
+                                              }
+                                            >
+                                              +invite another member
+                                            </Nav.Link>
+                                          </Form.Text>
+                                        </Col>
+                                      )}
                                     <Row>
                                       <Col lg={12}>
                                         <div className="tab-bottom-btn">
@@ -2293,10 +2292,10 @@ function Contracts() {
                                     <p className="date-add">
                                       Date :{" "}
                                       {contractActionType === "edit" ||
-                                      contractActionType === "view"
+                                        contractActionType === "view"
                                         ? moment(ContractCreatedAt).format(
-                                            "DD/MM/YYYY"
-                                          )
+                                          "DD/MM/YYYY"
+                                        )
                                         : moment().format("DD/MM/YYYY")}
                                     </p>
                                   </div>
