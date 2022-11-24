@@ -1407,6 +1407,13 @@ function Contracts() {
                                                     contractActionType ===
                                                     "view"
                                                   }
+                                                  onClick={() =>
+                                                    handleResendMemberInvitation(
+                                                      allInvitedCustomerAdmin
+                                                        ?.user?.email,
+                                                      ""
+                                                    )
+                                                  }
                                                 >
                                                   {" "}
                                                   Reset Password{" "}

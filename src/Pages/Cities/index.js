@@ -940,7 +940,7 @@ function Cities() {
           }
 
           <Row className="mt-3">
-           
+
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
@@ -1153,7 +1153,10 @@ function Cities() {
                     <div className="city-details-box">
                       <div className="city-details-wrp">
                         <div className="city-image">
-                          <img src={mapImage} className="img-fluid" alt="" />
+                          {/* <img src={mapImage} className="img-fluid" alt="" /> */}
+                          <GoogleCityPolygonMap
+                            option={selectedOption}
+                          />
                         </div>
                         <div className="city-details-text">
                           <div className="city-location align-items-center">
@@ -1428,7 +1431,7 @@ function Cities() {
                                                       Phone
                                                       <span className="require-star">
                                                         *
-                                                      </span> 
+                                                      </span>
                                                     </Form.Label>
                                                     <Form.Control
                                                       type="tel"
