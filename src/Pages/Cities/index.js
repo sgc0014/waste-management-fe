@@ -122,7 +122,13 @@ function Cities() {
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
-  const addCityHandleShow = () => setaddCiteyshow(true);
+  const addCityHandleShow = () => {
+    setCityName("");
+    setCityLocation("");
+    setAutocompleteList([]);
+    setCityCustomer([]);
+    setaddCiteyshow(true);
+  }
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
   const editCityContactHandleClose = () => seteditCityContactshow(false);
@@ -1156,6 +1162,7 @@ function Cities() {
                           {/* <img src={mapImage} className="img-fluid" alt="" /> */}
                           <GoogleCityPolygonMap
                             option={selectedOption}
+                            type="view"
                           />
                         </div>
                         <div className="city-details-text">
@@ -1167,12 +1174,6 @@ function Cities() {
                               </p>
                             </div>
                             <div className="city-location-right mb-2">
-                              {/* <Button
-                              className="city-location-btn-delete me-3"
-                              variant=""
-                            >
-                              View
-                            </Button> */}
                               <Button
                                 className="city-location-btn-delete"
                                 variant=""
