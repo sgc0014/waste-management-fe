@@ -498,7 +498,14 @@ a.reset-time.nav-link {
     justify-content: flex-end;
     border-top: 1px solid #EFF2F5;
 }
+.basic-setup-list-custom .row > div{
+    margin-bottom: 20px;
+}
 
+.edit-delete-btn .btn.btn.btn-link {
+    padding-left: 5px;
+    padding-right: 5px;
+}
 
  
 
@@ -509,14 +516,76 @@ a.reset-time.nav-link {
 @media (max-width: 1199px) {}
 
 @media (max-width: 991px) {
+    .contract-data-box{
+        padding-left: 25px;
+        padding-right: 25px;
+    }
 }
 
 @media (max-width: 767px) {
+    .custom-fields-tabs ul.nav-tabs li.nav-item button{
+       width: 100%;
+    }
+    .custom-fields-tabs ul.nav-tabs li.nav-item{
+        width: 50%;
+    }
+    .contract-data-box .contact-box-six>.row {
+        margin-right: 0;
+    }
+    .contract-data-box .contact-box-five {
+        padding: 28px 0 30px 0;
+    }
+    .custom-fields-tab-detail-box select.form-select{
+        margin-bottom: 0;
+    }
  
 }
 
 @media (max-width: 575px) {
+    .tab-bottom-btn-custom{
+        gap: 5px;
+    }
+    .tab-bottom-btn.tab-bottom-btn-custom .btn-fill {
+        padding: 11px 18px;
+    }
+    .account-info-custom {
+        margin-bottom: 0;
+    }
+    .edit-delete-btn .btn.btn.btn-link {
+        padding: 4px 5px;
+    }
     
 }
 
-@media (max-width: 479px) {}
+@media (max-width: 374px) {
+    .custom-fields-tabs ul.nav-tabs li.nav-item button {
+        padding-left: 5px;
+        padding-right: 5px;
+        font-size: 11px;
+    }
+    .edit-delete-btn .btn.btn.btn-link img{
+        width: 15px;
+    }
+    .edit-delete-btn .btn.btn.btn-link {
+        padding: 4px 3px;
+    }
+}
+
+.location-group-view-model-new.new-wastemgmt-model .modal-body input {
+    background-color: transparent;
+    border: 1px solid #E9E9ED;
+}
+.new-wastemgmt-model .form-floating textarea{
+    padding-top: 11px;
+}
+.new-wastemgmt-model .form-control:disabled {
+    background-color: transparent;
+    border: 1px solid #E9E9ED;
+}
+.location-group-view-model-new.new-wastemgmt-model .zone-type-created .grouped-locations-box{
+    padding-left: 0;
+    padding-right: 0;
+}
+.location-group-view-model-new.new-wastemgmt-model .grouped-locations-list {
+    padding: 0 22px 10px;
+}
