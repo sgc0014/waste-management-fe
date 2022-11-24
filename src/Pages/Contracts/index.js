@@ -270,7 +270,7 @@ function Contracts() {
       if (!ContractAdminInvitation?.email) {
         toast.error(
           `Please invite ${
-            ContractType === "customer" ? "Customer " : "Service Provider " 
+            ContractType === "customer" ? "Customer " : "Service Provider "
           }`
         );
         requiredCheck = true;
@@ -364,7 +364,15 @@ function Contracts() {
 
       /* second step */
 
-      dispatch(InviteContractAdmin(ContractAdminInvitation, ContractType));
+      dispatch(
+        InviteContractAdmin(
+          {
+            ...ContractAdminInvitation,
+            contract: successAddedContract?.data?.id,
+          },
+          ContractType
+        )
+      );
 
       var newVal = ContactMembers;
       newVal?.forEach((row, inx) => {
@@ -1456,9 +1464,7 @@ function Contracts() {
                                     <Row>
                                       <Col lg={12}>
                                         <Form.Label column sm="4">
-                                        {ContractType === "customer"
-                                            ? "Customer "
-                                            : "Service Provider "} Admin Email
+                                          Contact Member Email
                                         </Form.Label>
                                       </Col>
                                     </Row>
@@ -1523,13 +1529,6 @@ function Contracts() {
                                                   disabled={
                                                     contractActionType ===
                                                     "view"
-                                                  }
-                                                  onClick={() =>
-                                                    handleResendMemberInvitation(
-                                                      allInvitedCustomerAdmin
-                                                        ?.user?.email,
-                                                      ""
-                                                    )
                                                   }
                                                 >
                                                   {" "}
