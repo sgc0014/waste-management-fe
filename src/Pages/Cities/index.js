@@ -882,6 +882,7 @@ function Cities() {
                           <GoogleCityPolygonMap
                             option={selectedOption}
                             handleCordinateVal={handleCordinateVal}
+                            id="4"
                           />
                           <div className="map-icon">
                             <img src={mapicon} className="" alt="MapIcon" />
@@ -1163,6 +1164,7 @@ function Cities() {
                           <GoogleCityPolygonMap
                             option={selectedOption}
                             type="view"
+                            id="3"
                           />
                         </div>
                         <div className="city-details-text">
@@ -1315,11 +1317,18 @@ function Cities() {
                                       </ul>
                                     </Col>
                                     <Col lg={8} md={8}>
-                                      <div className="city-map-box">
-                                        <img
+                                      <div className="city-map-box"
+                                        style={{ height: "440px" }}
+                                      >
+                                        {/* <img
                                           src={mapImage}
                                           alt=""
                                           className="img-fluid"
+                                        /> */}
+                                        <GoogleCityPolygonMap
+                                          option={selectedOption}
+                                          handleCordinateVal={handleCordinateVal}
+                                          id="5"
                                         />
                                       </div>
                                     </Col>
