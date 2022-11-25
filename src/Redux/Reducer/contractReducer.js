@@ -22,7 +22,9 @@ import {
   GET_REQUEST_GET_CONTRACT,
   DELETE_SINGLE_CONTRACT_REQUEST,
   SHOW_LOADER,
-  GET_SUCCESS_INVITED_CONTRACT_ADMIN
+  GET_SUCCESS_INVITED_CONTRACT_ADMIN,
+  GET_INVITED_SERVICE_PROVIDER_BY_CONTRACT,
+  GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT
 } from "../Action/types.js";
 
 const initialState = {
@@ -43,7 +45,8 @@ const initialState = {
   successUpdateContractGeneralSetting: {},
   successUpdateMapCoverage: {},
   MyContracts: {},
-  showLoader: false
+  showLoader: false,
+  singleInvitedServicreProvider: []
 }
 
 const contractReducer = (state = initialState, action) => {
@@ -137,6 +140,18 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         allInvitedCustomerUser: action.payload,
+        currentAction: action.type
+      };
+    case GET_INVITED_SERVICE_PROVIDER_BY_CONTRACT:
+      return {
+        ...state,
+        singleInvitedServicreProvider: action.payload,
+        currentAction: action.type
+      };
+    case GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT:
+      return {
+        ...state,
+        allInvitedCustomerAdmin: action.payload,
         currentAction: action.type
       };
     case GET_GENERAL_SETTINGS_BY_CONTRACT:
