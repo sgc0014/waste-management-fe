@@ -98,9 +98,9 @@ const SideBar = () => {
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
 
   var profileImage = userProfile?.profile_image
-    ? "https://api.genio.co.il" + userProfile?.profile_image
+    ? process.env.REACT_APP_FILE_URL + userProfile?.profile_image
     : profile_image
-      ? "https://api.genio.co.il" + profile_image
+      ? process.env.REACT_APP_FILE_URL + profile_image
       : avatar;
 
   useOutsideAlerter(myPorfileRef, setshowUserDetail);

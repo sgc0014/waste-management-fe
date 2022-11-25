@@ -5,7 +5,7 @@ import { Buffer } from "buffer";
 // login action
 export const login = (data) => (dispatch) => {
   axios1
-    .post(`https://api.genio.co.il/api/user/login/`, data)
+    .post(process.env.REACT_APP_BASE_API_URL + `user/login/`, data)
     .then((response) => dispatch(getLoginResponse(response)))
     .catch((e) => dispatch(getLoginErrorResponse(e.response)));
 };
