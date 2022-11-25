@@ -35,7 +35,7 @@ import {
   GetServiceLevel,
   GetServices,
   AddContractMapCoverage,
-  GetInvitedCustomerAdmin,
+  // GetInvitedCustomerAdmin,
   GetInvitedCustomerUser,
   GetContractGeneralSetting,
   GetContractMapCoverage,
@@ -46,6 +46,8 @@ import {
   ShowCurrentContract,
   handleShowLoader,
   InviteContractAdmin,
+  GetInvitedServiceProvider,
+  GetInvitedServiceProviderAdmin
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -74,6 +76,7 @@ function Contracts() {
     loadingSingleCotnract,
     loadingDeleteSingleCotnract,
     showLoader,
+    singleInvitedServicreProvider,
     // successInvitedContractAdmin,
   } = useSelector((state) => state.contractReducer);
 
@@ -559,13 +562,6 @@ function Contracts() {
     }
   };
 
-  // useEffect(() => {
-  //   if(successInvitedContractAdmin === 200) {
-  //     setContractAdminInvitation({})
-  //     setContractAdminEmail("")
-  //   }
-  // },[successInvitedContractAdmin])
-
   useEffect(() => {
     if (successInvitedContract === 200 && contractActionType === "edit") {
       toast.success("Invitation resend successfully to contact member");
@@ -623,9 +619,11 @@ function Contracts() {
       }
       dispatch(GetContractGeneralSetting(id));
       dispatch(GetContractMapCoverage(id));
-      dispatch(GetInvitedCustomerAdmin(id, contract_type));
+      // dispatch(GetInvitedCustomerAdmin(id, contract_type));
       dispatch(GetInvitedCustomerUser(id));
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+      dispatch(GetInvitedServiceProvider(id, contract_type));
+      dispatch(GetInvitedServiceProviderAdmin(id, contract_type));
+    }
   }, [currentlySelectedContract]);
 
   useEffect(() => {
@@ -641,7 +639,7 @@ function Contracts() {
       setWeight(GeneralSettingByContract.weight);
       setVolume(GeneralSettingByContract.volume);
       setCurrency(GeneralSettingByContract.currency);
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    }
   }, [GeneralSettingByContract]);
 
   useEffect(() => {
@@ -656,8 +654,14 @@ function Contracts() {
       setcoords(MapCoverageByContract?.coordinates?.address);
       // setPolygonCoordinates(MapCoverageByContract?.coordinates?.polygon);
       // setCityRegion(MapCoverageByContract.city);
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    }
   }, [MapCoverageByContract]);
+
+  useEffect(() => {
+    if (singleInvitedServicreProvider.length > 0) {
+      setContractAdminEmail(singleInvitedServicreProvider[0]?.user?.email);
+    }
+  }, [singleInvitedServicreProvider]);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -1413,9 +1417,7 @@ function Contracts() {
                                                 }
                                                 type="email"
                                                 placeholder="email"
-                                                readOnly={
-                                                  contractActionType === "view"
-                                                }
+                                                readOnly={contractActionType === "view"}
                                                 value={ContractAdminEmail}
                                                 onChange={(e) =>
                                                   setContractAdminEmail(
@@ -1434,24 +1436,58 @@ function Contracts() {
                                               readOnly={true}
                                             />
                                           </Col>
-                                          <Col lg={2}>
-                                            <div className="invite-btn">
-                                              <Button
-                                                className="btn"
-                                                variant=""
-                                                onClick={() =>
-                                                  handleAdminInvitation()
-                                                }
-                                                disabled={
-                                                  ContractAdminInvitation?.email
-                                                }
-                                              >
-                                                {ContractAdminInvitation?.email
-                                                  ? "Invited"
-                                                  : "Invite"}
-                                              </Button>
-                                            </div>
-                                          </Col>
+                                          {contractActionType === "add" ?
+                                            <Col lg={2}>
+                                              <div className="invite-btn">
+                                                <Button
+                                                  className="btn"
+                                                  variant=""
+                                                  onClick={() =>
+                                                    handleAdminInvitation()
+                                                  }
+                                                  disabled={
+                                                    ContractAdminInvitation?.email
+                                                  }
+                                                >
+                                                  {ContractAdminInvitation?.email
+                                                    ? "Invited"
+                                                    : "Invite"}
+                                                </Button>
+                                              </div>
+                                            </Col>
+                                            :
+                                            (<>
+                                              <Col lg={5}>
+                                                <div className="password-btn-box ">
+                                                  <Button
+                                                    className="btn resent"
+                                                    variant=""
+                                                    disabled={
+                                                      contractActionType ===
+                                                      "view"
+                                                    }
+                                                    onClick={() =>
+                                                      handleResendMemberInvitation(
+                                                        ContractAdminEmail,
+                                                        ""
+                                                      )
+                                                    }
+                                                  >
+                                                    {" "}
+                                                    Resend{" "}
+                                                  </Button>
+                                                  <Button
+                                                    className="btn reset-password"
+                                                    variant=""
+                                                    disabled={
+                                                      contractActionType ===
+                                                      "view"
+                                                    }
+                                                  >
+                                                    {" "}
+                                                    Reset Password{" "}
+                                                  </Button></div>
+                                              </Col></>)}
                                         </Row>
                                       </>
                                     }
