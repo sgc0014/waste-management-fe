@@ -122,7 +122,13 @@ function Cities() {
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
-  const addCityHandleShow = () => setaddCiteyshow(true);
+  const addCityHandleShow = () => {
+    setCityName("");
+    setCityLocation("");
+    setAutocompleteList([]);
+    setCityCustomer([]);
+    setaddCiteyshow(true);
+  }
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
   const editCityContactHandleClose = () => seteditCityContactshow(false);
@@ -876,6 +882,7 @@ function Cities() {
                           <GoogleCityPolygonMap
                             option={selectedOption}
                             handleCordinateVal={handleCordinateVal}
+                            id="4"
                           />
                           <div className="map-icon">
                             <img src={mapicon} className="" alt="MapIcon" />
@@ -940,7 +947,7 @@ function Cities() {
           }
 
           <Row className="mt-3">
-           
+
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
@@ -1153,7 +1160,12 @@ function Cities() {
                     <div className="city-details-box">
                       <div className="city-details-wrp">
                         <div className="city-image">
-                          <img src={mapImage} className="img-fluid" alt="" />
+                          {/* <img src={mapImage} className="img-fluid" alt="" /> */}
+                          <GoogleCityPolygonMap
+                            option={selectedOption}
+                            type="view"
+                            id="3"
+                          />
                         </div>
                         <div className="city-details-text">
                           <div className="city-location align-items-center">
@@ -1164,12 +1176,6 @@ function Cities() {
                               </p>
                             </div>
                             <div className="city-location-right mb-2">
-                              {/* <Button
-                              className="city-location-btn-delete me-3"
-                              variant=""
-                            >
-                              View
-                            </Button> */}
                               <Button
                                 className="city-location-btn-delete"
                                 variant=""
@@ -1311,11 +1317,18 @@ function Cities() {
                                       </ul>
                                     </Col>
                                     <Col lg={8} md={8}>
-                                      <div className="city-map-box">
-                                        <img
+                                      <div className="city-map-box"
+                                        style={{ height: "440px" }}
+                                      >
+                                        {/* <img
                                           src={mapImage}
                                           alt=""
                                           className="img-fluid"
+                                        /> */}
+                                        <GoogleCityPolygonMap
+                                          option={selectedOption}
+                                          handleCordinateVal={handleCordinateVal}
+                                          id="5"
                                         />
                                       </div>
                                     </Col>
@@ -1428,7 +1441,7 @@ function Cities() {
                                                       Phone
                                                       <span className="require-star">
                                                         *
-                                                      </span> 
+                                                      </span>
                                                     </Form.Label>
                                                     <Form.Control
                                                       type="tel"

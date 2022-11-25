@@ -21,7 +21,8 @@ import {
   DELETE_SINGLE_CONTRACT,
   GET_REQUEST_GET_CONTRACT,
   DELETE_SINGLE_CONTRACT_REQUEST,
-  SHOW_LOADER
+  SHOW_LOADER,
+  GET_SUCCESS_INVITED_CONTRACT_ADMIN
 } from "../Action/types.js";
 
 const initialState = {
@@ -76,6 +77,12 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         successInvitedContract: action.payload,
+        currentAction: action.type
+      };
+    case GET_SUCCESS_INVITED_CONTRACT_ADMIN:
+      return {
+        ...state,
+        successInvitedContractAdmin: action.payload,
         currentAction: action.type
       };
     case SHOW_ADD_NEW_CONTRACT:

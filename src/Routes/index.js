@@ -13,6 +13,7 @@ import Cities from "../Pages/Cities";
 import AddZone from "../Pages/Zones/create";
 import Login from "../Pages/Login";
 import Register from "../Pages/Register";
+import UserVerify from "../Pages/UserVerify";
 import LocationTypes from "../Pages/LocationTypes";
 import LocationTypeGroup from "../Pages/LocationTypeGroup";
 import ZoneTypes from "../Pages/ZoneTypes";
@@ -52,7 +53,7 @@ export default function RoutesWrapper() {
           <Route path="/zones/add" element={<AddZone />} />
           <Route path="/places" element={<Places />} />
           <Route path="/customers" element={<Customers />} />
-          <Route path="/customertypes" element={<Customertypes />} />
+          <Route path="/customertypes" element={<Customertypes />}/>
           <Route path="/vehicles" element={<Vehicles />} />
           <Route path="/vehicleGroups" element={<VehicleGroups />} />
           <Route path="/contracts" element={<Contracts />} />
@@ -65,7 +66,7 @@ export default function RoutesWrapper() {
           <Route path="/drivers" element={<Drivers />} />
           <Route path="/userdetails/:id" element={<UserDetails />} />
           <Route path="/myprofile" element={<Profile />} />
-          <Route path="/generalSettings" element={<GeneralSettings />} />
+          <Route path="/generalSettings" element={<GeneralSettings />}/>
           <Route path="/admin/setup" element={<Setup />} />
           <Route path="/admin/general" element={<General />} />
           <Route path="/admin/sla" element={<SLA />} />
@@ -77,6 +78,7 @@ export default function RoutesWrapper() {
           <Route index path="/" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/user/verify" element={<UserVerify />} />
         </Route>
       </Routes>
     </div>

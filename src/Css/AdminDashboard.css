@@ -520,3 +520,45 @@ a.reset-time.nav-link {
 }
 
 @media (max-width: 479px) {}
+
+
+
+
+.basic-setup-list {
+    margin-bottom: 40px;
+}
+
+.dashboard-table * {
+    white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+    .profile_page_button {
+        flex-wrap: wrap;
+    }
+
+    .basic-setup-list {
+        margin: 30px 0 30px 0;
+    }
+
+    .basic-setup-list .form-check {
+        margin-bottom: 30px;
+    }
+
+    .fade.new-wastemgmt-model.sla-model .modal-body .sla-model-box-top {
+        padding: 18px 20px 30px 20px;
+    }
+
+    .sla-ticket-title-box {
+        padding: 18px 20px 30px 20px;
+    }
+
+    .sla-ticket-list {
+        padding: 18px 20px 30px 20px;
+        margin-bottom: 20px;
+    }
+
+    .sla-assigned-customer-list {
+        padding: 0 20px;
+    }
+}

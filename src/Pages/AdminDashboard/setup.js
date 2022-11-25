@@ -25,7 +25,7 @@ const Setup = () => {
 
           <div className="basic-setup-list">
             <Row>
-              <Col lg={3}>
+              <Col md={3} sm={6}>
                 <Form.Check
                   type="checkbox"
                   id="ServiceLever"
@@ -42,7 +42,7 @@ const Setup = () => {
                   }
                 />
               </Col>
-              <Col lg={3}>
+              <Col md={3} sm={6}>
                 <Form.Check
                   type="checkbox"
                   id="Contracts"
@@ -56,7 +56,7 @@ const Setup = () => {
                   }
                 />
               </Col>
-              <Col lg={3}>
+              <Col md={3} sm={6}>
                 <Form.Check
                   type="checkbox"
                   id="CustomFields"
@@ -70,7 +70,7 @@ const Setup = () => {
                   }
                 />
               </Col>
-              <Col lg={3}>
+              <Col md={3} sm={6}>
                 <Form.Check
                   type="checkbox"
                   id="ContractRates"
