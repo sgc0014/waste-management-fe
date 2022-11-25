@@ -49,7 +49,7 @@ export default function RoutesWrapper() {
           <Route path="/locationtypegroup" element={<LocationTypeGroup />} />
           <Route path="/zonetypes" element={<ZoneTypes />} />
           <Route path="/zonegroups" element={<ZoneGroups />} />
-          <Route path="/zones" element={<AddZone />} />
+          <Route path="/zones" element={<AddZone />} /> 
           <Route path="/zones/add" element={<AddZone />} />
           <Route path="/places" element={<Places />} />
           <Route path="/customers" element={<Customers />} />

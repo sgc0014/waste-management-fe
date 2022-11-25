@@ -214,14 +214,8 @@ const SideBar = () => {
                       <Navbar bg="" variant=" " className="sidebar-nav">
                         <Navbar.Brand
                           className="logoImage"
-                          onClick={() => navigate("/dashboard")}
-                        >
-                             <Tooltip id="button-tooltip">Simple tooltip</Tooltip>
-                          <OverlayTrigger
-                            placement="right"
-                            delay={{ show: 250, hide: 400 }} >
+                          onClick={() => navigate("/dashboard")}>
                             <img src={SidebarlogoImage} alt="" />
-                          </OverlayTrigger>
                         </Navbar.Brand>
                         <Nav className="">
                           <Nav.Link
@@ -252,8 +246,7 @@ const SideBar = () => {
                                   location.pathname.includes("contracts")
                                     ? "active"
                                     : ""
-                                }
-                              >
+                                }>
                                 <img
                                   src={
                                     location.pathname.includes("contracts")
@@ -267,8 +260,8 @@ const SideBar = () => {
                             )}
 
                           <Nav.Link
-                            onClick={() => navigate("/dashboard")}
-                            className={location.pathname.includes("dashboard") ? "active" : ""}
+                            // onClick={() => navigate("/dashboard")}
+                            // className={location.pathname.includes("dashboard") ? "active" : ""}
                           >
                             <img
                               src={
