@@ -89,6 +89,5 @@ export const postUpdateProfilePicture = (data) => (dispatch) =>
     .then((response) => dispatch(postUpdateProfilePictureResponse(response)))
 
 export const postUpdateProfilePictureResponse = (response) => {
-  console.log("response", response)
   return { type: UPDATE_PROFILE_PICTURE, payload: response };
 };

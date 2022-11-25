@@ -357,7 +357,6 @@ function Customers() {
         setCustZoneGroup([]);
       }
     } else if (successAddCustomer?.status === 409) {
-      console.log("error msg ==> ", successAddCustomer.data);
       toast.error(successAddCustomer.data);
       dispatch(setInitialVal());
     } else if (successAddCustomer?.status === 403) {

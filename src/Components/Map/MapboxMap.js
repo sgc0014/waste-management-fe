@@ -20,7 +20,7 @@ const MapboxMap = (props) => {
   };
 
   const onDrawUpdate = ({ features }) => {
-    console.log("Hiiii", features);
+    // console.log("Hiiii", features);
   };
 
   const [data, setData] = useState([
@@ -97,7 +97,6 @@ const MapboxMap = (props) => {
           {/* <img src={MarkerImg} style={{width:"6%"}} /> */}
         </Marker>
         {/* {(props.edit && props.editMode) || !props.edit ? ( */}
-        {console.log("check polygon value ==> ", props.polygons)}
         <DrawControl
           data={props?.polygons}
           onDrawCreate={onDrawCreate}

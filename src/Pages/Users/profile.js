@@ -72,7 +72,7 @@ const Profile = (props) => {
   const [LastName, setLastName] = useState("");
   const [Email, setEmail] = useState("");
   // const [Country, setCountry] = useState("");
-  const [Role, setRole] = useState("");
+  // const [Role, setRole] = useState("");
   const [Phone, setPhone] = useState("");
   const [ActionType] = useState("edit");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -125,13 +125,13 @@ const Profile = (props) => {
 
   useEffect(() => {
     if (userProfile) {
-      let { first_name, last_name, email, phone, role, profile_image } =
+      let { first_name, last_name, email, phone, profile_image } =
         userProfile || {};
       setFirstName(first_name);
       setLastName(last_name);
       setEmail(email);
       setPhone(phone);
-      setRole(role);
+      // setRole(role);
       setUserProfileImage(profile_image);
     }     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userProfile]);
@@ -956,7 +956,8 @@ const Profile = (props) => {
                                                         {AllServices?.results?.map(
                                                           (data) => {
                                                             let IsVisible = false;
-                                                            MyContractDetail?.services?.map((serviceData) => {
+                                                            MyContractDetail?.services?.forEach((serviceData) => {
+                                                              console.log("serviceData -=-=-= > ", serviceData)
                                                               if (serviceData.id === data.id) { IsVisible = true; }
                                                             });
                                                             if (IsVisible) {

@@ -17,7 +17,6 @@ import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { CheckIsItAccessible } from "../../Helper.js";
 import locationIcon from "../../assets/images/location-icon.svg";
-import mapImage from "../../assets/images/zone-demo-map.png";
 import delete_icon from "../../assets/images/delete.svg";
 import settings_icon from "../../assets/images/settings.svg";
 import addicon from "../../assets/images/add-icon.svg";
@@ -80,7 +79,6 @@ function Cities() {
   } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
-  // console.log("selectedCityDetails => ", selectedCityDetails)
   const [addCiteyshow, setaddCiteyshow] = useState(false);
   const [editCityshow, seteditCityshow] = useState(false);
   const [addCityContactshow, setaddCityContactshow] = useState(false);
@@ -299,7 +297,6 @@ function Cities() {
               data.geojson.type === "Polygon"
             );
           });
-          console.log("check option values ==> ", filterGeoJsonType);
           setAutocompleteList(filterGeoJsonType);
         });
     }

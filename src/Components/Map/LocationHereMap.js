@@ -80,8 +80,6 @@ function LocationHereMap(props) {
         }}
       >
         <HMapLayer mapLayerType="terrain.traffic" />
-        {/* <HMapPolyLine points={points} /> */}
-        {/* {console.log("get coords ==> ", props.coords, coordsData)} */}
         <HMapMarker
           coords={props?.coords?.lat != "" ? props.coords : coordsData}
           icon={icon}
