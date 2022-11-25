@@ -121,3 +121,8 @@
 .update-role-model-body .add-location-icon{
     top: -30px;
 }
+
+
+.update-role {
+    padding-left: 0 !important;
+}

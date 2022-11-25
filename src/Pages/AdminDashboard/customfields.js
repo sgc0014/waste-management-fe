@@ -61,7 +61,7 @@ const CustomFields = () => {
                     <div className="custom-fields-tab-detail-box">
                       <Form>
                         <Row>
-                          <Col lg={8}>
+                          <Col lg={9} md={12}>
                             <Row>
                               <Col lg={6}>
                                 <div className="account-info">
@@ -75,16 +75,16 @@ const CustomFields = () => {
                                   className="mb-3"
                                   controlId="formHorizontalEmail"
                                 >
-                                  <Form.Label column sm={3}>
+                                  <Form.Label column md={3}>
                                     Object Type{" "}
                                     <span className="require-star">*</span>
                                   </Form.Label>
-                                  <Col sm={7}>
+                                  <Col md={7} xs={9}>
                                     <Form.Select aria-label="Default select example">
                                       <option value="">Type</option>
                                     </Form.Select>
                                   </Col>
-                                  <Col lg={2}>
+                                  <Col md={2} xs={3}>
                                     <div className="edit-delete-btn">
                                       <Button
                                         className="btn"
@@ -110,16 +110,16 @@ const CustomFields = () => {
                                   className="mb-3"
                                   controlId="formHorizontalEmail"
                                 >
-                                  <Form.Label column sm={3}>
+                                  <Form.Label column md={3}>
                                     Object Type Value
                                     <span className="require-star">*</span>
                                   </Form.Label>
-                                  <Col sm={7}>
+                                  <Col md={7} xs={9}>
                                     <Form.Select aria-label="Default select example">
                                       <option value="">Type value</option>
                                     </Form.Select>
                                   </Col>
-                                  <Col lg={2}>
+                                  <Col md={2} xs={3}>
                                     <div className="edit-delete-btn">
                                       <Button
                                         className="btn"
@@ -141,16 +141,16 @@ const CustomFields = () => {
                                   className="mb-3"
                                   controlId="formHorizontalEmail"
                                 >
-                                  <Form.Label column sm={3}>
+                                  <Form.Label column md={3}>
                                     Created by
                                     <span className="require-star">*</span>
                                   </Form.Label>
-                                  <Col sm={7}>
+                                  <Col md={7} xs={9}>
                                     <Form.Select aria-label="Default select example">
                                       <option value="">Name</option>
                                     </Form.Select>
                                   </Col>
-                                  <Col lg={2}>
+                                  <Col md={2} xs={3}>
                                     <div className="edit-delete-btn">
                                       <Button
                                         className="btn"
@@ -172,16 +172,16 @@ const CustomFields = () => {
                                   className="mb-3"
                                   controlId="formHorizontalEmail"
                                 >
-                                  <Form.Label column sm={3}>
+                                  <Form.Label column md={3}>
                                     Customers
                                     <span className="require-star">*</span>
                                   </Form.Label>
-                                  <Col sm={7}>
+                                  <Col md={7} xs={9}>
                                     <Form.Select aria-label="Default select example">
                                       <option value="">customer name</option>
                                     </Form.Select>
                                   </Col>
-                                  <Col lg={2}>
+                                  <Col md={2} xs={3}>
                                     <div className="edit-delete-btn">
                                       <Button
                                         className="btn"
@@ -203,16 +203,16 @@ const CustomFields = () => {
                                   className="mb-3"
                                   controlId="formHorizontalEmail"
                                 >
-                                  <Form.Label column sm={3}>
+                                  <Form.Label column md={3}>
                                     Location
                                     <span className="require-star">*</span>
                                   </Form.Label>
-                                  <Col sm={7}>
+                                  <Col md={7} xs={9}>
                                     <Form.Select aria-label="Default select example">
                                       <option value="">Location name</option>
                                     </Form.Select>
                                   </Col>
-                                  <Col lg={2}>
+                                  <Col md={2} xs={3}>
                                     <div className="edit-delete-btn">
                                       <Button
                                         className="btn"
@@ -234,15 +234,15 @@ const CustomFields = () => {
                                   className="mb-3"
                                   controlId="formHorizontalEmail"
                                 >
-                                  <Form.Label column sm={3}>
+                                  <Form.Label column md={3}>
                                     Zone<span className="require-star">*</span>
                                   </Form.Label>
-                                  <Col sm={7}>
+                                  <Col md={7} xs={9}>
                                     <Form.Select aria-label="Default select example">
                                       <option value="">Zone name</option>
                                     </Form.Select>
                                   </Col>
-                                  <Col lg={2}>
+                                  <Col md={2} xs={3}>
                                     <div className="edit-delete-btn">
                                       <Button
                                         className="btn"

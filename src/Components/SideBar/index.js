@@ -9,6 +9,8 @@ import {
   Nav,
   Navbar,
   Offcanvas,
+  OverlayTrigger,
+  Tooltip,
 } from "react-bootstrap";
 import SidebarlogoImage from "../../../src/assets/images/Sidebarlogo.png";
 import listicon1 from "../../../src/assets/images/fin006.svg";
@@ -206,9 +208,8 @@ const SideBar = () => {
                       <Navbar bg="" variant=" " className="sidebar-nav">
                         <Navbar.Brand
                           className="logoImage"
-                          onClick={() => navigate("/dashboard")}
-                        >
-                          <img src={SidebarlogoImage} alt="" />
+                          onClick={() => navigate("/dashboard")}>
+                            <img src={SidebarlogoImage} alt="" />
                         </Navbar.Brand>
                         <Nav className="">
                           <Nav.Link
@@ -239,8 +240,7 @@ const SideBar = () => {
                                   location.pathname.includes("contracts")
                                     ? "active"
                                     : ""
-                                }
-                              >
+                                }>
                                 <img
                                   src={
                                     location.pathname.includes("contracts")
@@ -254,12 +254,12 @@ const SideBar = () => {
                             )}
 
                           <Nav.Link
-                          // onClick={() => navigate("/roles")}
-                          // className={location.pathname.includes("roles") ? "active" : ""}
+                            // onClick={() => navigate("/dashboard")}
+                            // className={location.pathname.includes("dashboard") ? "active" : ""}
                           >
                             <img
                               src={
-                                location.pathname.includes("roles")
+                                location.pathname.includes("dashboard")
                                   ? listicon3
                                   : listicon3_inactive
                               }
@@ -272,11 +272,9 @@ const SideBar = () => {
                             <Nav.Link
                               onClick={() => navigate("/users")}
                               className={
-                                location.pathname.includes("users")
+                                (location.pathname.includes("users") || location.pathname.includes("roles"))
                                   ? "active"
-                                  : ""
-                              }
-                            >
+                                  : ""}>
                               <img
                                 src={
                                   location.pathname.includes("users")
@@ -974,9 +972,7 @@ const SideBar = () => {
                                         <Nav.Link
                                           onClick={() => navigate("/roles")}
                                           className={
-                                            path === "/roles" ? "active" : ""
-                                          }
-                                        >
+                                            path === "/roles" ? "active" : ""}>
                                           Roles List
                                         </Nav.Link>
                                       </Nav>

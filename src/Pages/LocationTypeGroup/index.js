@@ -470,7 +470,7 @@ function LocationTypeGroup() {
 
               <Modal
                 show={showViewModal}
-                className="new-wastemgmt-model location-group-view-model"
+                className="new-wastemgmt-model location-group-view-model location-group-view-model-new"
                 onHide={handleViewModalClose}
               >
                 <Modal.Header closeButton>
