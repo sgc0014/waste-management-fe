@@ -84,7 +84,7 @@ tr {
 .contract-data {
     margin-top: 30px;
     background-color: #fff;
-    padding: 18px 0;
+    padding: 18px 0 45px 0;
     border-radius: 20px;
 }
 
@@ -563,6 +563,17 @@ p.form-sub-text {
 .password-btn-box button.btn.reset-password.btn:focus {
     border-color: #108ED5 !important;
     color: #108ED5 !important;
+}
+.contract-account-info-top {
+    padding-bottom: 43px;
+    border-bottom: 1px solid #EFF2F5;
+    margin-bottom: 43px;
+}
+.contract-account-info-bottom{
+    padding-bottom: 36px;
+}
+.contract-button-top-border{
+    border-top: 1px solid #EFF2F5;
 }
 
 @media (max-width: 1366px) {

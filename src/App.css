@@ -1016,7 +1016,7 @@ p.address-data, p.description-data {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
-  width: 180px;
+  width: 90%;
 }
 .dashboard-table p{
   margin: 0;
