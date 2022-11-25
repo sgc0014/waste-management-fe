@@ -51,6 +51,7 @@ tr {
 
 .save-btn {
     background-color: #009EF7 !important;
+    color: #fff !important;
 }
 .save-btn:hover, .save-btn:focus, .btn.btn-fill.save-btn:focus:hover{
     color: #fff !important;
@@ -83,7 +84,7 @@ tr {
 .contract-data {
     margin-top: 30px;
     background-color: #fff;
-    padding: 18px 0;
+    padding: 18px 0 45px 0;
     border-radius: 20px;
 }
 
@@ -170,6 +171,9 @@ span.require-star {
     border: none;
     padding: 10px;
     color: #82828b;
+    height: 43px;
+}
+.contract-data .form-control{
     height: 43px;
 }
 
@@ -458,6 +462,7 @@ p.form-sub-text {
 }
 
 .form-text a {
+    width: fit-content;
     color: #009EF7;
 }
 
@@ -559,6 +564,17 @@ p.form-sub-text {
     border-color: #108ED5 !important;
     color: #108ED5 !important;
 }
+.contract-account-info-top {
+    padding-bottom: 43px;
+    border-bottom: 1px solid #EFF2F5;
+    margin-bottom: 43px;
+}
+.contract-account-info-bottom{
+    padding-bottom: 36px;
+}
+.contract-button-top-border{
+    border-top: 1px solid #EFF2F5;
+}
 
 @media (max-width: 1366px) {
 
@@ -586,18 +602,24 @@ p.form-sub-text {
     .contract-data ul li.nav-item button {
         padding: 10px 0 18px 0;
     }
-
     .contract-data ul {
         width: calc(100% - 55px);
         gap: 0 15px;
         justify-content: flex-start;
     }
+    .contract-map-coverage p.form-sub-text, .Review .form-sub-text{
+        margin-top: 0;
+    }
+    .tab-bottom-btn{
+        /* justify-content: center; */
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
 }
 
 @media (max-width: 767px) {
-    .tab-bottom-btn{
-        /* justify-content: center; */
-    }
+    
     .contact-box-six>.row{
         margin-right: 0;
     }

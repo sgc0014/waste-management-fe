@@ -140,7 +140,6 @@ const AddLocation = (props) => {
       )
         .then((res) => res.json())
         .then((json) => {
-          console.log("marker list ==> ", json);
           var innerHTML = [];
           var innerHTMLEdit = [];
           if (json.length !== 0) {

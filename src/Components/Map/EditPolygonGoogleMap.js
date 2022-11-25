@@ -1,27 +1,18 @@
-import React, { useState } from "react";
-import ReactMapboxGl, { Layer, Feature, Marker, Source } from "react-mapbox-gl";
+import React from "react";
 import { Button } from "react-bootstrap";
-import DrawControl from "react-mapbox-gl-draw";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import "../../Css/PolygonGoogleMap.css";
-import MarkerImg from "../../assets/images/Marker.png";
 import { useEffect } from "react";
-
-const Map = ReactMapboxGl({
-  accessToken:
-    "pk.eyJ1IjoiZGFpbWsiLCJhIjoiY2ttbmt2dzc2MXZ1bjJwcGZsZndoaGdkbiJ9.KzEXKpaGb0yYkV8Npdg65g",
-});
 
 var drawingManager;
 var selectedShape;
 var colors = ["#1E90FF", "#FF1493", "#32CD32", "#FF8C00", "#4B0082"];
-var selectedColor;
+// var selectedColor;
 var colorButtons = {};
 var drawnPolygon = [];
 
 const EditPolygonGoogleMap = (props) => {
   const google = window.google;
-  console.log("edit polygon data ====> ");
   const clearSelection = () => {
     if (selectedShape) {
       if (selectedShape.type !== "marker") {
@@ -45,8 +36,8 @@ const EditPolygonGoogleMap = (props) => {
     if (selectedShape) {
       var selectedShapeCoords = selectedShape.getPath().getArray();
       var checkExist = drawnPolygon.indexOf(selectedShapeCoords);
-      if (checkExist != -1) {
-        var NewdrawnPolygon = drawnPolygon.splice(checkExist, 1);
+      if (checkExist !== -1) {
+        drawnPolygon.splice(checkExist, 1);
       }
       selectedShape.setMap(null);
       props.onChange(drawnPolygon);
@@ -54,7 +45,7 @@ const EditPolygonGoogleMap = (props) => {
   };
 
   const selectColor = (color) => {
-    selectedColor = color;
+    // selectedColor = color;
     for (var i = 0; i < colors.length; ++i) {
       var currColor = colors[i];
       colorButtons[currColor].style.border =
@@ -175,7 +166,7 @@ const EditPolygonGoogleMap = (props) => {
 
     // Creates a drawing manager attached to the map that allows the user to draw
     // markers, lines, and shapes.
-    var existingPolygon = null;
+    // var existingPolygon = null;
     if (typeof props.coordinates?.polygon_latlng !== "undefined") {
       if (!google.maps.Polygon.prototype.getBounds) {
         google.maps.Polygon.prototype.getBounds = function () {
@@ -227,15 +218,15 @@ const EditPolygonGoogleMap = (props) => {
           });
         };
 
-      function extractPolygonPoints(data) {
-        var MVCarray = data.getPath().getArray();
-        return MVCarray;
-        var to_return = MVCarray.map(function (point) {
-          return `(${point.lat()},${point.lng()})`;
-        });
-        // first and last must be same
-        return to_return.concat(to_return[0]).join(",");
-      }
+      // function extractPolygonPoints(data) {
+      //   var MVCarray = data.getPath().getArray();
+      //   return MVCarray;
+      //   var to_return = MVCarray.map(function (point) {
+      //     return `(${point.lat()},${point.lng()})`;
+      //   });
+      //   // first and last must be same
+      //   return to_return.concat(to_return[0]).join(",");
+      // }
 
       // existingPolygon = new google.maps.Polygon({
       //     paths: points,
@@ -275,14 +266,13 @@ const EditPolygonGoogleMap = (props) => {
 
         polygonsArray[polygonsArray.length - 1].setMap(map);
       }
-      console.log("length of polygon ==> ", polygonsArray?.length);
       for (var k = 0; k < polygonsArray?.length; k++) {
         polygonsArray[k].enableCoordinatesChangedEvent();
         google.maps.event.addListener(
           polygonsArray[k],
           "coordinates_changed",
           function () {
-            var coords = polygonsArray[k];
+            // var coords = polygonsArray[k];
             // var coords = polygonsArray[k]["latLngs"]["Rd"][0]["Rd"];
             //  drawnPolygon.push(coords);
             //  props.onChange(drawnPolygon);
@@ -323,17 +313,17 @@ const EditPolygonGoogleMap = (props) => {
           // Add an event listener that selects the newly-drawn shape when the user
           // mouses down on it.
           google.maps.event.addListener(newShape, "click", function (e) {
-            console.log("chekc 0 ");
+            let path;
             if (e.vertex !== undefined) {
               if (newShape.type === google.maps.drawing.OverlayType.POLYGON) {
-                var path = newShape.getPaths().getAt(e.path);
+                path = newShape.getPaths().getAt(e.path);
                 path.removeAt(e.vertex);
                 if (path.length < 3) {
                   newShape.setMap(null);
                 }
               }
               if (newShape.type === google.maps.drawing.OverlayType.POLYLINE) {
-                var path = newShape.getPath();
+                path = newShape.getPath();
                 path.removeAt(e.vertex);
                 if (path.length < 2) {
                   newShape.setMap(null);
@@ -437,6 +427,7 @@ const EditPolygonGoogleMap = (props) => {
 
   useEffect(() => {
     initialize();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.coordinates, props.editMode]);
 
   return (

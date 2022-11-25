@@ -18,8 +18,6 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 // };
 
 function AddLocationTypeN(props) {
-  console.log("Props : ", props);
-  console.log("Props : ", props.locationType);
   const [showDeleteModalLTN, setshowDeleteModalLTN] = useState(false);
   const handleDeleteModalCloseLTN = () => setshowDeleteModalLTN(false);
   if (props.locationType === "addtype") {

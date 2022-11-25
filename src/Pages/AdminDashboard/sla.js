@@ -53,7 +53,7 @@ const SLA = () => {
               </div>
 
               <div className="dashboard-table sla-table">
-                <Table>
+                <Table responsive>
                   <thead>
                     <tr>
                       <th>

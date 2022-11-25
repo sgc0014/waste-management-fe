@@ -100,7 +100,7 @@ ul.optionContainer .highlight::before {
 
 .dashboard-table .table thead tr th:first-child,
 .dashboard-table .table tbody tr td:first-child {
-    padding: 15px 0;
+    padding: 15px 10px 15px 0;
 }
 
 .dashboard-table .table thead tr th:first-child {
@@ -124,11 +124,11 @@ ul.optionContainer .highlight::before {
 }
 
 .dashboard-table .table thead tr th:nth-child(6) {
-    width: 15%;
+    width: 10%;
 }
 
 .dashboard-table .table thead tr th:nth-child(7) {
-    width: 15%;
+    width: 10%;
 }
 
 .dashboard-table .table thead tr th:nth-child(8) {
@@ -849,7 +849,7 @@ button.btn-fill:hover img {
         width: 70px;
     } */
     .sidebar-view {
-        width: 235px;
+        width: calc(100vw - 120px);
     }
 
     .logoImage img {
@@ -874,3 +874,23 @@ button.btn-fill:hover img {
 
 
 @media (max-width: 479px) {}
+
+
+
+
+
+@media (max-width: 991px) {
+    .account-box {
+        left: 28px;
+    }
+}
+
+@media (max-width: 575px) {
+    .account-box {
+        left: 10px;
+    }
+
+    .modal-body {
+        padding: 22px 24px;
+    }
+}

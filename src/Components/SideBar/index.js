@@ -9,6 +9,8 @@ import {
   Nav,
   Navbar,
   Offcanvas,
+  OverlayTrigger,
+  Tooltip,
 } from "react-bootstrap";
 import SidebarlogoImage from "../../../src/assets/images/Sidebarlogo.png";
 import listicon1 from "../../../src/assets/images/fin006.svg";
@@ -77,7 +79,7 @@ const SideBar = () => {
   const myPorfileRef = useRef(null);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
-  const { user_id, profile_image } = AuthData || {};
+  const { profile_image } = AuthData || {};
   const {
     showAddNewContract,
     contractActionType,
@@ -94,7 +96,7 @@ const SideBar = () => {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [confrimModalTitle, setConfirmModalTitle] = useState("");
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
-  console.log("profileImage => ", userProfile, profile_image)
+
   var profileImage = userProfile?.profile_image
     ? "https://api.genio.co.il" + userProfile?.profile_image
     : profile_image
@@ -139,7 +141,6 @@ const SideBar = () => {
 
   useEffect(() => {
     if (currentAction === "DELETE_SINGLE_CONTRACT") {
-      console.log("deletedContractDetails", deletedContractDetails);
       if (deletedContractDetails.status === 204) {
         setShowConfirmModal(false);
         toast.success("Contract deleted successfully");
@@ -168,7 +169,26 @@ const SideBar = () => {
       else return null;
     } else return null;
   };
+  const DashboardTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Configuration
+    </Tooltip>
+  );
+  const ContractTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      My Contract
+    </Tooltip>
+  );
+  const RoleTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
 
+    </Tooltip>
+  );
+  const UserTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Users & Roles
+    </Tooltip>
+  );
   return (
     <>
       <ConfrimModal
@@ -206,60 +226,69 @@ const SideBar = () => {
                       <Navbar bg="" variant=" " className="sidebar-nav">
                         <Navbar.Brand
                           className="logoImage"
-                          onClick={() => navigate("/dashboard")}
-                        >
+                          onClick={() => navigate("/dashboard")}>
                           <img src={SidebarlogoImage} alt="" />
                         </Navbar.Brand>
                         <Nav className="">
-                          <Nav.Link
-                            onClick={() => navigate("/location")}
-                            className={
-                              location.pathname.includes("location")
-                                ? "active"
-                                : ""
-                            }
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={DashboardTooltip}
                           >
-                            <img
-                              src={
+                            <Nav.Link
+                              onClick={() => navigate("/location")}
+                              className={
                                 location.pathname.includes("location")
-                                  ? listicon2
-                                  : listicon2_inactive
-                              }
-                              alt=""
-                            />
-                            {/* <MdOutlineWork /> */}
-                          </Nav.Link>
+                                  ? "active"
+                                  : ""}>
+                              <img
+                                src={
+                                  location.pathname.includes("location")
+                                    ? listicon2
+                                    : listicon2_inactive} alt="" />
+                              {/* <MdOutlineWork /> */}
+                            </Nav.Link>
+                          </OverlayTrigger>
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
                             localStorage.getItem("role") === "admin") && (
                               // {CheckIsItAccessible("menu", "contract") ? (
-                              <Nav.Link
-                                onClick={() => navigate("/contracts")}
-                                className={
-                                  location.pathname.includes("contracts")
-                                    ? "active"
-                                    : ""
-                                }
+                              <OverlayTrigger
+                                placement="right"
+                                delay={{ show: 250, hide: 400 }}
+                                overlay={ContractTooltip}
                               >
-                                <img
-                                  src={
+                                <Nav.Link
+                                  onClick={() => navigate("/contracts")}
+                                  className={
                                     location.pathname.includes("contracts")
-                                      ? listicon1
-                                      : listicon1_inactive
-                                  }
-                                  alt=""
-                                />
-                                {/* <MdDashboard />{" "} */}
-                              </Nav.Link>
+                                      ? "active"
+                                      : ""
+                                  }>
+                                  <img
+                                    src={
+                                      location.pathname.includes("contracts")
+                                        ? listicon1
+                                        : listicon1_inactive
+                                    }
+                                    alt=""
+                                  />
+                                  {/* <MdDashboard />{" "} */}
+                                </Nav.Link>
+                              </OverlayTrigger>
                             )}
-
+                          {/* <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={RoleTooltip}
+                          > */}
                           <Nav.Link
-                          // onClick={() => navigate("/roles")}
-                          // className={location.pathname.includes("roles") ? "active" : ""}
+                          // onClick={() => navigate("/dashboard")}
+                          // className={location.pathname.includes("dashboard") ? "active" : ""}
                           >
                             <img
                               src={
-                                location.pathname.includes("roles")
+                                location.pathname.includes("dashboard")
                                   ? listicon3
                                   : listicon3_inactive
                               }
@@ -267,26 +296,30 @@ const SideBar = () => {
                             />
                             {/* <RiBarChartLine />{" "} */}
                           </Nav.Link>
-
+                          {/* </OverlayTrigger> */}
                           {CheckIsItAccessible("menu", "user") ? (
-                            <Nav.Link
-                              onClick={() => navigate("/users")}
-                              className={
-                                location.pathname.includes("users")
-                                  ? "active"
-                                  : ""
-                              }
+                            <OverlayTrigger
+                              placement="right"
+                              delay={{ show: 250, hide: 400 }}
+                              overlay={UserTooltip}
                             >
-                              <img
-                                src={
-                                  location.pathname.includes("users")
-                                    ? listicon4
-                                    : listicon4_inactive
-                                }
-                                alt=""
-                              />
-                              {/* <RiBarChartLine />{" "} */}
-                            </Nav.Link>
+                              <Nav.Link
+                                onClick={() => navigate("/users")}
+                                className={
+                                  (location.pathname.includes("users") || location.pathname.includes("roles"))
+                                    ? "active"
+                                    : ""}>
+                                <img
+                                  src={
+                                    location.pathname.includes("users")
+                                      ? listicon4
+                                      : listicon4_inactive
+                                  }
+                                  alt=""
+                                />
+                                {/* <RiBarChartLine />{" "} */}
+                              </Nav.Link>
+                            </OverlayTrigger>
                           ) : (
                             ""
                           )}
@@ -348,9 +381,9 @@ const SideBar = () => {
                                   <HiFilter />
                                 </Button>
                               </div>
-                              {allContracts?.results?.map((data) => {
+                              {allContracts?.results?.map((data, index) => {
                                 return (
-                                  <div
+                                  <div key={index}
                                     className={`${showAddNewContract &&
                                       currentlySelectedContract?.id === data?.id
                                       ? "active"
@@ -923,7 +956,10 @@ const SideBar = () => {
                                       ""
                                     )}
                                     {CheckIsItAccessible("menu", "city") ? (
-                                      <Accordion.Item eventKey="4" className="citiesAccordion">
+                                      <Accordion.Item
+                                        eventKey="4"
+                                        className="citiesAccordion"
+                                      >
                                         <Accordion.Header
                                           onClick={() => navigate("/cities")}
                                         >
@@ -974,9 +1010,7 @@ const SideBar = () => {
                                         <Nav.Link
                                           onClick={() => navigate("/roles")}
                                           className={
-                                            path === "/roles" ? "active" : ""
-                                          }
-                                        >
+                                            path === "/roles" ? "active" : ""}>
                                           Roles List
                                         </Nav.Link>
                                       </Nav>

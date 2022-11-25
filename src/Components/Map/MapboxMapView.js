@@ -13,14 +13,11 @@ const Map = ReactMapboxGl({
 // function MapboxMap() {
 const MapboxMapView = () => {
   const onDrawCreate = ({ features }) => {
-    console.log(features);
-    console.log(features[0].geometry.coordinates);
     let k = features[0].geometry.coordinates;
-    console.log(k[0]);
   };
 
   const onDrawUpdate = ({ features }) => {
-    console.log(features);
+    // console.log(features);
   };
 
   return (

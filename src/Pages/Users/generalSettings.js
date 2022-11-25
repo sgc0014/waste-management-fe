@@ -263,12 +263,12 @@ const GeneralSettings = () => {
               <Col lg={12}>
                 <div className="dashboard-table-box mt-0 setting-control ">
                   <Form>
-                    <Row>
-                      <Col sm={6}>
+                    <Row className="mb-3">
+                      <Col lg={6} xs={12}>
                         <Form.Label column sm={4}>
                           Company Name
                         </Form.Label>
-                        <Col sm={9}>
+                        <Col xl={9} xs={12}>
                           <Form.Control
                             type="text"
                             placeholder=""
@@ -277,126 +277,125 @@ const GeneralSettings = () => {
                           />
                         </Col>
                       </Col>
-
-                      <Form.Group
-                        as={Row}
-                        className="mb-0"
-                        controlId="formHorizontalEmail"
-                      >
-                        <Col sm={6}>
-                          <Form.Label column sm={4}>
-                            Country
-                          </Form.Label>
-                          <Col sm={9}>
-                            <Form.Select
-                              aria-label="Default select example"
-                              value={CompanyCountry}
-                              onChange={(e) =>
-                                setCompanyCountry(e.target.value)
-                              }
-                            >
-                              <option value="">Open this select menu</option>
-                              {countryOptions?.map((country) => (
-                                <option value={country?.name}>
-                                  {country?.name} ({country?.alpha2Code})
-                                </option>
-                              ))}
-                            </Form.Select>
-                          </Col>
-                        </Col>
-                      </Form.Group>
-                      <Form.Group
-                        as={Row}
-                        className="mb-0"
-                        controlId="formHorizontalEmail"
-                      >
-                        <Col sm={6}>
-                          <Form.Label column sm={4}>
-                            State/Province
-                          </Form.Label>
-                          <Col sm={9}>
-                            <Form.Select
-                              aria-label="company name"
-                              value={CompanyState}
-                              onChange={(e) => setCompanyState(e.target.value)}
-                            >
-                              <option>Select State/Province</option>
-                              <option value="Gujarat">Gujarat</option>
-                              <option value="Maharashtra">Maharashtra</option>
-                            </Form.Select>
-                          </Col>
-                        </Col>
-                      </Form.Group>
-                      <Form.Group
-                        as={Row}
-                        className="mb-0"
-                        controlId="formHorizontalEmail"
-                      >
-                        <Col sm={6}>
-                          <Form.Label column sm={4}>
-                            City
-                          </Form.Label>
-                          <Col sm={9}>
-                            <Form.Select
-                              aria-label="company name"
-                              value={CompanyCity}
-                              onChange={(e) => setCompanyCity(e.target.value)}
-                            >
-                              <option>Select City</option>
-                              <option value="3">Surat</option>
-                              <option value="1">Mumbai</option>
-                            </Form.Select>
-                          </Col>
-                        </Col>
-                      </Form.Group>
-
-                      <Form.Group
-                        as={Row}
-                        className="mb-3 "
-                        controlId="formHorizontalEmail"
-                      >
-                        <Col sm={6}>
-                          <Form.Label column sm={4}>
-                            Address
-                          </Form.Label>
-                          <Col sm={9}>
-                            <Form.Control
-                              type="name"
-                              value={CompanyAddress}
-                              onChange={(e) =>
-                                setCompanyAddress(e.target.value)
-                              }
-                              placeholder=""
-                            />
-                          </Col>
-                        </Col>
-                      </Form.Group>
-                      <Form.Group
-                        as={Row}
-                        className="mb-4"
-                        controlId="formHorizontalEmail"
-                      >
-                        <Col sm={6}>
-                          <Form.Label column sm={4}>
-                            Time Zone
-                          </Form.Label>
-                          <Col sm={9}>
-                            <Form.Select
-                              aria-label="Default select example"
-                              value={CompanyTimezone}
-                              onChange={(e) =>
-                                setCompanyTimezone(e.target.value)
-                              }
-                            >
-                              <option value="">Open this select menu</option>
-                              {timezoneOptions?.map((timezone) => (
-                                <option value={timezone}>{timezone}</option>
-                              ))}
-                            </Form.Select>
-                          </Col>
-                        </Col>
-                      </Form.Group>
                     </Row>
+                    <Form.Group
+                      as={Row}
+                      className="mb-0"
+                      controlId="formHorizontalEmail"
+                    >
+                      <Col lg={6} xs={12}>
+                        <Form.Label column sm={4}>
+                          Country
+                        </Form.Label>
+                        <Col xl={9} xs={12}>
+                          <Form.Select
+                            aria-label="Default select example"
+                            value={CompanyCountry}
+                            onChange={(e) =>
+                              setCompanyCountry(e.target.value)
+                            }
+                          >
+                            <option value="">Open this select menu</option>
+                            {countryOptions?.map((country) => (
+                              <option value={country?.name}>
+                                {country?.name} ({country?.alpha2Code})
+                              </option>
+                            ))}
+                          </Form.Select>
+                        </Col>
+                      </Col>
+                    </Form.Group>
+                    <Form.Group
+                      as={Row}
+                      className="mb-0"
+                      controlId="formHorizontalEmail"
+                    >
+                      <Col lg={6} xs={12}>
+                        <Form.Label column sm={4}>
+                          State/Province
+                        </Form.Label>
+                        <Col xl={9} xs={12}>
+                          <Form.Select
+                            aria-label="company name"
+                            value={CompanyState}
+                            onChange={(e) => setCompanyState(e.target.value)}
+                          >
+                            <option>Select State/Province</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                          </Form.Select>
+                        </Col>
+                      </Col>
+                    </Form.Group>
+                    <Form.Group
+                      as={Row}
+                      className="mb-0"
+                      controlId="formHorizontalEmail"
+                    >
+                      <Col lg={6} xs={12}>
+                        <Form.Label column sm={4}>
+                          City
+                        </Form.Label>
+                        <Col xl={9} xs={12}>
+                          <Form.Select
+                            aria-label="company name"
+                            value={CompanyCity}
+                            onChange={(e) => setCompanyCity(e.target.value)}
+                          >
+                            <option>Select City</option>
+                            <option value="3">Surat</option>
+                            <option value="1">Mumbai</option>
+                          </Form.Select>
+                        </Col>
+                      </Col>
+                    </Form.Group>
+
+                    <Form.Group
+                      as={Row}
+                      className="mb-3 "
+                      controlId="formHorizontalEmail"
+                    >
+                      <Col lg={6} xs={12}>
+                        <Form.Label column sm={4}>
+                          Address
+                        </Form.Label>
+                        <Col xl={9} xs={12}>
+                          <Form.Control
+                            type="name"
+                            value={CompanyAddress}
+                            onChange={(e) =>
+                              setCompanyAddress(e.target.value)
+                            }
+                            placeholder=""
+                          />
+                        </Col>
+                      </Col>
+                    </Form.Group>
+                    <Form.Group
+                      as={Row}
+                      className="mb-4"
+                      controlId="formHorizontalEmail"
+                    >
+                      <Col lg={6} xs={12}>
+                        <Form.Label column sm={4}>
+                          Time Zone
+                        </Form.Label>
+                        <Col xl={9} xs={12}>
+                          <Form.Select
+                            aria-label="Default select example"
+                            value={CompanyTimezone}
+                            onChange={(e) =>
+                              setCompanyTimezone(e.target.value)
+                            }
+                          >
+                            <option value="">Open this select menu</option>
+                            {timezoneOptions?.map((timezone) => (
+                              <option value={timezone}>{timezone}</option>
+                            ))}
+                          </Form.Select>
+                        </Col>
+                      </Col>
+                    </Form.Group>
                   </Form>
                   <div className="profile_page_button setting-page-btn">
                     <button
@@ -413,7 +412,7 @@ const GeneralSettings = () => {
                     <Button
                       variant=""
                       className="btn-null"
-                      // onClick={() => setActionType("view")}
+                    // onClick={() => setActionType("view")}
                     >
                       Cancel
                     </Button>

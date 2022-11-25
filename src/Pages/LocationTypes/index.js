@@ -188,7 +188,6 @@ function LocationTypes() {
     });
     setCustomersOptions(temp);
   }, [allCustomer]);
-  console.log("allCustomer in types", allCustomer);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
@@ -1042,7 +1041,6 @@ function LocationTypes() {
                       </tr>
                     </thead>
                     <tbody>
-                      {console.log("check  ===> ", currentTableData)}
                       {currentTableData
                         ? currentTableData?.map((data, index) => {
                           return (
@@ -1058,7 +1056,6 @@ function LocationTypes() {
                                     checked={CheckboxList[data.id]}
                                   />
                                 </td>
-                                {console.log("Data In Table : ", data)}
                                 <td>{data.name}</td>
                                 <td>{data.attribute}</td>
                                 <td>

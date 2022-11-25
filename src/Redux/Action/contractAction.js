@@ -27,6 +27,8 @@ import {
   DELETE_SINGLE_CONTRACT_REQUEST,
   SHOW_LOADER,
   GET_SUCCESS_INVITED_CONTRACT_ADMIN,
+  SUCCESS_UPDATED_INVITED_SERVICE_PROVIDER_BY_CONTRACT,
+  SUCCESS_UPDATED_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT
 } from "./types.js";
 
 // Get zone types
@@ -266,6 +268,56 @@ export const getInvitedServiceProviderAdminResponse = (
 ) => {
   return {
     type: GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
+    payload: ContractInvitedServiceProviderAdminResponse,
+  };
+};
+
+// update single service provider / customer  contract 
+export const updateInvitedServiceProvider = (id, type, data) => (dispatch) => {
+  let endpoint = "";
+  if (type === 'service_provider') {
+    endpoint = "getInvitedServiceProviderByContract";
+  }
+  else {
+    endpoint = "getInvitedCustomerByContract";
+  }
+
+  axios
+    .post(`/contract/${endpoint}/${id}/`, data)
+    .then((response) => dispatch(getUpdatedInvitedServiceProviderResponse(response.status)))
+    .catch(() => dispatch(getUpdatedInvitedServiceProviderResponse([])));
+}
+
+export const getUpdatedInvitedServiceProviderResponse = (
+  ContractInvitedServiceProviderResponse
+) => {
+  return {
+    type: SUCCESS_UPDATED_INVITED_SERVICE_PROVIDER_BY_CONTRACT,
+    payload: ContractInvitedServiceProviderResponse,
+  };
+};
+
+// update single service provider / customer admin contract 
+export const updateInvitedServiceProviderAdmin = (id, type, data) => (dispatch) => {
+  let endpoint = "";
+  if (type === 'service_provider') {
+    endpoint = "getInvitedServiceProviderAdminByContract";
+  }
+  else {
+    endpoint = "getInvitedCustomerAdminByContract";
+  }
+
+  axios
+    .post(`/contract/${endpoint}/${id}/`, data)
+    .then((response) => dispatch(getUpdatedInvitedServiceProviderAdminResponse(response.data)))
+    .catch(() => dispatch(getUpdatedInvitedServiceProviderAdminResponse([])));
+}
+
+export const getUpdatedInvitedServiceProviderAdminResponse = (
+  ContractInvitedServiceProviderAdminResponse
+) => {
+  return {
+    type: SUCCESS_UPDATED_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
     payload: ContractInvitedServiceProviderAdminResponse,
   };
 };

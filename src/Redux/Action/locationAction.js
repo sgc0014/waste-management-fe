@@ -24,7 +24,6 @@ export const getLocationDetail = (filter = {}, search = "") => (dispatch) => {
     baseurl += '?q=' + search;
   }
   else if (filter !== {}) {
-    console.log("filter json ==> ", filter);
     if (filter.location_type) {
       baseurl += '?location_type=' + filter.location_type;
     }

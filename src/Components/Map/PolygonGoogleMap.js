@@ -1,27 +1,25 @@
-import React, { useState } from "react";
-import ReactMapboxGl, { Layer, Feature, Marker, Source } from "react-mapbox-gl";
+import React from "react";
+// import ReactMapboxGl from "react-mapbox-gl";
 import { Button } from "react-bootstrap";
-import DrawControl from "react-mapbox-gl-draw";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import "../../Css/PolygonGoogleMap.css";
-import MarkerImg from "../../assets/images/Marker.png";
 import { useEffect } from "react";
 
-const Map = ReactMapboxGl({
-  accessToken:
-    "pk.eyJ1IjoiZGFpbWsiLCJhIjoiY2ttbmt2dzc2MXZ1bjJwcGZsZndoaGdkbiJ9.KzEXKpaGb0yYkV8Npdg65g",
-});
+// const Map = ReactMapboxGl({
+//   accessToken:
+//     "pk.eyJ1IjoiZGFpbWsiLCJhIjoiY2ttbmt2dzc2MXZ1bjJwcGZsZndoaGdkbiJ9.KzEXKpaGb0yYkV8Npdg65g",
+// });
 
 var drawingManager;
 var selectedShape;
 var colors = ["#1E90FF", "#FF1493", "#32CD32", "#FF8C00", "#4B0082"];
-var selectedColor;
+// var selectedColor;
 var colorButtons = {};
 var drawnPolygon = [];
 
 const PolygonGoogleMap = (props) => {
   const googleM = window.google;
-  const [polygonMap, setpolygonMap] = useState("");
+  // const [polygonMap, setpolygonMap] = useState("");
 
   const clearSelection = () => {
     if (selectedShape) {
@@ -46,8 +44,8 @@ const PolygonGoogleMap = (props) => {
     if (selectedShape) {
       var selectedShapeCoords = selectedShape.getPath().getArray();
       var checkExist = drawnPolygon.indexOf(selectedShapeCoords);
-      if (checkExist != -1) {
-        var NewdrawnPolygon = drawnPolygon.splice(checkExist, 1);
+      if (checkExist !== -1) {
+         drawnPolygon.splice(checkExist, 1);
       }
       selectedShape.setMap(null);
       props.onChange(drawnPolygon);
@@ -55,7 +53,7 @@ const PolygonGoogleMap = (props) => {
   };
 
   const selectColor = (color) => {
-    selectedColor = color;
+    // selectedColor = color;
     for (var i = 0; i < colors.length; ++i) {
       var currColor = colors[i];
       colorButtons[currColor].style.border =
@@ -126,7 +124,7 @@ const PolygonGoogleMap = (props) => {
       disableDefaultUI: true,
       zoomControl: false,
     });
-    setpolygonMap(map);
+    // setpolygonMap(map);
 
     var polyOptions = {
       strokeWeight: 0,
@@ -166,16 +164,17 @@ const PolygonGoogleMap = (props) => {
           // Add an event listener that selects the newly-drawn shape when the user
           // mouses down on it.
           googleM.maps.event.addListener(newShape, "click", function (e) {
+            let path
             if (e.vertex !== undefined) {
               if (newShape.type === googleM.maps.drawing.OverlayType.POLYGON) {
-                var path = newShape.getPaths().getAt(e.path);
+                 path = newShape.getPaths().getAt(e.path);
                 path.removeAt(e.vertex);
                 if (path.length < 3) {
                   newShape.setMap(null);
                 }
               }
               if (newShape.type === googleM.maps.drawing.OverlayType.POLYLINE) {
-                var path = newShape.getPath();
+                 path = newShape.getPath();
                 path.removeAt(e.vertex);
                 if (path.length < 2) {
                   newShape.setMap(null);
@@ -241,9 +240,7 @@ const PolygonGoogleMap = (props) => {
       // For each place, get the icon, name and location.
       var bounds = new googleM.maps.LatLngBounds();
       places.forEach(function (place) {
-        console.log("check map single place val ===> ", place);
         if (!place.geometry) {
-          console.log("Returned place contains no geometry");
           return;
         }
         var icon = {

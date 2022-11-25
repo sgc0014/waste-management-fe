@@ -431,10 +431,13 @@ button.delete_profile_button.btn:hover {
     border-radius: 5.525px;
     padding: 9px 8px;
 }
-.Download_Report_button:hover, .Download_Report_button:focus{
+
+.Download_Report_button:hover,
+.Download_Report_button:focus {
     color: #009EF7 !important;
     background-color: #F1FAFF !important;
 }
+
 .viewUser {
     margin-top: 28px;
 }
@@ -528,7 +531,8 @@ button.delete_profile_button.btn:hover {
     line-height: 21px;
     text-align: center;
 }
-.btn-delete-settings:hover{
+
+.btn-delete-settings:hover {
     background-color: #B5B5C3;
 }
 
@@ -541,28 +545,84 @@ button.delete_profile_button.btn:hover {
 
 @media (max-width: 1199px) {}
 
-@media (max-width: 991px) {
-
-}
+@media (max-width: 991px) {}
 
 @media (max-width: 767px) {
-    .filter-model{
+    .filter-model {
         right: 0;
         left: inherit;
     }
 }
 
-@media (max-width: 575px) {
-  
-}
+@media (max-width: 575px) {}
 
-@media (max-width: 479px) {
-}
+@media (max-width: 479px) {}
 
 @media (max-width: 375px) {
-    .filter-model{
+    .filter-model {
         right: inherit;
         left: 0;
         width: 282px;
+    }
+}
+
+.profile_events * {
+    white-space: nowrap;
+}
+
+.e-details p span {
+    display: inline-block;
+}
+
+.profile_img .profile_edit_img img {
+    border-radius: 0 !important;
+}
+
+.profile_img {
+    overflow: inherit;
+}
+
+.profile_page_button {
+    flex-wrap: wrap;
+}
+
+.user-list-table .table-responsive {
+    overflow-x: auto;
+}
+
+.invite-new-user-model {
+    padding: 0 !important;
+}
+
+@media (max-width: 767px) {
+    .profile-details-text {
+        width: 100%;
+        margin: 20px 0 0 0;
+        text-align: left;
+    }
+
+    .profile-details-text * {
+        text-align: left;
+    }
+}
+
+@media (max-width: 575px) {
+    .profile_heading {
+        margin-left: 20px;
+    }
+
+
+    .profile_img {
+        width: 70px;
+        height: 70px;
+        flex: 0 0 70px;
+    }
+
+    .profile_img p {
+        line-height: 70px;
+    }
+
+    .city-location-left h3 {
+        font-size: 16px;
     }
 }

@@ -54,7 +54,6 @@ function Dashboard() {
 
   useEffect(() => {
     if (PowerBIToken?.data) {
-      console.log("powerBI data ==> ", PowerBIToken);
       let embedData = {
         type: "report", // Supported types: report, dashboard, tile, visual and qna
         id: "1b0c79ae-35f2-474a-81bb-150bd23b4971",
@@ -79,8 +78,6 @@ function Dashboard() {
       setEmbedData({ ...embedData });
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [PowerBIToken]);
-
-  console.log("embed Data ==> ", EmbedData);
 
   return (
     <LayoutContainer>

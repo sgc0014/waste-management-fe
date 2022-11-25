@@ -758,6 +758,7 @@ h2.accordion-header .accordion-button:hover {
   display: flex;
   align-items: center;
   gap: 5px;
+  margin: 0;
 }
 
 ul.header-pagination {
@@ -1015,9 +1016,11 @@ p.address-data, p.description-data {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
-  width: 180px;
+  width: 90%;
 }
-
+.dashboard-table p{
+  margin: 0;
+}
 
 @media (max-width: 1366px) {
   .header-right-items a.add.nav-link img {
@@ -1129,6 +1132,9 @@ p.address-data, p.description-data {
   .dashboard-view {
     padding: 20px 0;
   }
+  .sidebar-view {
+    width: 300px;
+  }
 
   button.btn.btn-filter {
     /* height: 33px; */
@@ -1173,3 +1179,15 @@ p.address-data, p.description-data {
 @media (max-width: 575px) {}
 
 @media (max-width: 479px) {}
+
+
+
+@media (max-width: 575px) {}
+
+@media (max-width: 479px) {}
+
+@media (max-width: 991px) {
+  .offcanvas-body {
+    padding-left: 0 !important;
+  }
+}
