@@ -43,7 +43,6 @@ import { Accordion } from "react-bootstrap";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { useDispatch, useSelector } from "react-redux";
-import { getSingleUser } from "../../Redux/Action/userAction.js";
 import { logout } from "../../Redux/Action/authAction";
 import {
   getAllContracts,
@@ -115,11 +114,6 @@ const SideBar = () => {
     dispatch(logout());
     navigate("/");
   };
-
-  useEffect(() => {
-    dispatch(getSingleUser(user_id));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const [sidebarShow, setSidebarShow] = useState(false);
   const sidebarHandleClose = () => setSidebarShow(false);

@@ -486,7 +486,7 @@ const UserDetails = () => {
                                       <Button
                                         variant=""
                                         className="btn-null"
-                                        onClick={() => {}}
+                                        onClick={() => { }}
                                       >
                                         Cancel
                                       </Button>

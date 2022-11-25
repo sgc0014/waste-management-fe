@@ -96,7 +96,7 @@ const Users = () => {
     dispatch(getAllCustomerUsers());
     var roleVal = localStorage.getItem("role").trim();
     setRoleVal(roleVal);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
   /* start checkbox */
@@ -515,7 +515,7 @@ const Users = () => {
                               <Dropdown.Menu>
                                 <Dropdown.Item
                                   href={"/userdetails/" + data.id}
-                                  // onClick={userViewHandleShow}
+                                // onClick={userViewHandleShow}
                                 >
                                   View
                                 </Dropdown.Item>
@@ -619,8 +619,8 @@ const Users = () => {
                 {ActionType === "invite"
                   ? "Invite New User"
                   : ActionType === "edit"
-                  ? "Edit User"
-                  : "Add New User"}
+                    ? "Edit User"
+                    : "Add New User"}
               </Modal.Title>
             </Modal.Header>
             <Modal.Body>
@@ -690,46 +690,46 @@ const Users = () => {
                   {(RoleVal === "admin" ||
                     RoleVal === "customerAdmin" ||
                     RoleVal === "serviceProvider") && (
-                    <>
-                      <Col lg={12}>
-                        <Form.Group className="" controlId="">
-                          <Form.Label>
-                            Role <span className="require-star">*</span>
-                          </Form.Label>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12}>
-                        <div className="new-user-role-list-box">
-                          {allRoles?.results?.map((data) => {
-                            return (
-                              <div className="new-user-role-list">
-                                <div className="new-user-role-check">
-                                  <Form.Check
-                                    inline
-                                    type="checkbox"
-                                    id="accountAdmin"
-                                    checked={Role === data.id}
-                                    onChange={() => setRole(data.id)}
-                                  />
+                      <>
+                        <Col lg={12}>
+                          <Form.Group className="" controlId="">
+                            <Form.Label>
+                              Role <span className="require-star">*</span>
+                            </Form.Label>
+                          </Form.Group>
+                        </Col>
+                        <Col lg={12}>
+                          <div className="new-user-role-list-box">
+                            {allRoles?.results?.map((data) => {
+                              return (
+                                <div className="new-user-role-list">
+                                  <div className="new-user-role-check">
+                                    <Form.Check
+                                      inline
+                                      type="checkbox"
+                                      id="accountAdmin"
+                                      checked={Role === data.id}
+                                      onChange={() => setRole(data.id)}
+                                    />
+                                  </div>
+                                  <div className="new-user-role-title">
+                                    <Form.Group>
+                                      <Form.Label htmlFor="accountAdmin">
+                                        {data.name}
+                                      </Form.Label>
+                                      <p>
+                                        Best for business owners and company
+                                        administrators
+                                      </p>
+                                    </Form.Group>
+                                  </div>
                                 </div>
-                                <div className="new-user-role-title">
-                                  <Form.Group>
-                                    <Form.Label htmlFor="accountAdmin">
-                                      {data.name}
-                                    </Form.Label>
-                                    <p>
-                                      Best for business owners and company
-                                      administrators
-                                    </p>
-                                  </Form.Group>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </Col>
-                    </>
-                  )}
+                              );
+                            })}
+                          </div>
+                        </Col>
+                      </>
+                    )}
                   <Col lg={12}>
                     <Form.Group
                       className="security-options-heading"
@@ -798,8 +798,8 @@ const Users = () => {
                   {ActionType === "invite"
                     ? "Invite"
                     : ActionType === "edit"
-                    ? "Update"
-                    : "Create"}
+                      ? "Update"
+                      : "Create"}
                 </button>
               </div>
             </Modal.Footer>

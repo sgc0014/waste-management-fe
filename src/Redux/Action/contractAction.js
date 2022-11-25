@@ -12,6 +12,8 @@ import {
   CONTRACT_ACTION_TYPE,
   GET_INVITED_CUSTOMER_ADMIN_BY_CONTRACT,
   GET_INVITED_CUSTOMER_USER_BY_CONTRACT,
+  GET_INVITED_SERVICE_PROVIDER_BY_CONTRACT,
+  GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
   GET_GENERAL_SETTINGS_BY_CONTRACT,
   GET_MAP_COVERAGE_BY_CONTRACT,
   GET_SUCCESS_UPDATE_CONTRACT,
@@ -215,6 +217,56 @@ export const getInvitedCustomerUserResponse = (
   return {
     type: GET_INVITED_CUSTOMER_USER_BY_CONTRACT,
     payload: ContractInvitedCustomerUserResponse,
+  };
+};
+
+// Get single service provider / customer  contract 
+export const GetInvitedServiceProvider = (id, type) => (dispatch) => {
+  let endpoint = "";
+  if (type === 'service_provider') {
+    endpoint = "getInvitedServiceProviderByContract";
+  }
+  else {
+    endpoint = "getInvitedCustomerByContract";
+  }
+
+  axios
+    .get(`/contract/${endpoint}/${id}/`)
+    .then((response) => dispatch(getInvitedServiceProviderResponse(response.data)))
+    .catch(() => dispatch(getInvitedServiceProviderResponse([])));
+}
+
+export const getInvitedServiceProviderResponse = (
+  ContractInvitedServiceProviderResponse
+) => {
+  return {
+    type: GET_INVITED_SERVICE_PROVIDER_BY_CONTRACT,
+    payload: ContractInvitedServiceProviderResponse,
+  };
+};
+
+// Get single service provider / customer admin contract 
+export const GetInvitedServiceProviderAdmin = (id, type) => (dispatch) => {
+  let endpoint = "";
+  if (type === 'service_provider') {
+    endpoint = "getInvitedServiceProviderAdminByContract";
+  }
+  else {
+    endpoint = "getInvitedCustomerAdminByContract";
+  }
+
+  axios
+    .get(`/contract/${endpoint}/${id}/`)
+    .then((response) => dispatch(getInvitedServiceProviderAdminResponse(response.data)))
+    .catch(() => dispatch(getInvitedServiceProviderAdminResponse([])));
+}
+
+export const getInvitedServiceProviderAdminResponse = (
+  ContractInvitedServiceProviderAdminResponse
+) => {
+  return {
+    type: GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
+    payload: ContractInvitedServiceProviderAdminResponse,
   };
 };
 
