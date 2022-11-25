@@ -347,9 +347,9 @@ const SideBar = () => {
                                   <HiFilter />
                                 </Button>
                               </div>
-                              {allContracts?.results?.map((data) => {
+                              {allContracts?.results?.map((data, index) => {
                                 return (
-                                  <div
+                                  <div key={index}
                                     className={`${
                                       showAddNewContract &&
                                       currentlySelectedContract?.id === data?.id

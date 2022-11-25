@@ -305,7 +305,7 @@ function Location() {
     setlocationType("");
     setDescription("");
     setgeofenceRadius(500);
-    setCustomerGroups([])
+    setCustomerGroups([]);
     dispatch(getLocationTypesList());
     dispatch(getAllCustomers());
     seteditAction(false);
@@ -356,7 +356,7 @@ function Location() {
         setlocationType("");
         setDescription("");
         setgeofenceRadius(500);
-        setCustomerGroups([])
+        setCustomerGroups([]);
       } else {
         handleClose();
       }
@@ -384,7 +384,7 @@ function Location() {
     axios
       .get(
         process.env.REACT_APP_BASE_API_URL +
-        `location/accessSingleLocation/${id}/`,
+          `location/accessSingleLocation/${id}/`,
         {
           headers: {
             Accept: "application/json",
@@ -464,7 +464,7 @@ function Location() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-        `location/accessSingleLocation/${editId}/`,
+          `location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -767,19 +767,15 @@ function Location() {
                             <option>Select Type</option>
                             {allLocationType?.results?.map((data, index) => {
                               return (
-                                <>
-                                  <option value={data.id}>{data.name}</option>
-                                  <br />
-                                </>
+                                <option key={index} value={data.id}>
+                                  {data.name}
+                                </option>
                               );
                             })}
                           </Form.Select>
                         </Form.Group>
                         {CheckIsItAccessible("add", "location_type") && (
-                          <Form.Text
-                            onClick={showEditModal}
-                            className="text-muted my-2 d-block"
-                          >
+                          <Form.Text className="text-muted my-2 d-block">
                             <Nav.Link
                               onClick={() => {
                                 cancelButtonLT("createnewtype", "add");
@@ -1133,7 +1129,8 @@ function Location() {
                             <ul className="dropdowndivul">
                               {AutocompleteListEdit.map((todo, key) => {
                                 return (
-                                  <li key={key}
+                                  <li
+                                    key={key}
                                     onClick={() =>
                                       addMarkerToMap(
                                         todo.lat,
@@ -1204,8 +1201,8 @@ function Location() {
                               <div className="model-customer-box">
                                 <ul>
                                   {CustomersEdit.length > 0 &&
-                                    CustomersEdit?.map((row) => (
-                                      <li>
+                                    CustomersEdit?.map((row, key) => (
+                                      <li key={key}>
                                         <span class="customer-list mb-1">
                                           {row.name}
                                         </span>
@@ -1362,8 +1359,8 @@ function Location() {
                                 >
                                   <option value="">Select Type</option>
                                   {LocationTypeAndCreatedByFilter?.results?.map(
-                                    (data) => (
-                                      <option value={data?.type?.id}>
+                                    (data, key) => (
+                                      <option key={key} value={data?.type?.id}>
                                         {data?.type?.name}
                                       </option>
                                     )
@@ -1380,8 +1377,11 @@ function Location() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {allCustomer?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
+                                  {allCustomer?.results?.map((data, key) => (
+                                    <option
+                                      key={key}
+                                      value={data?.created_by?.id}
+                                    >
                                       {data?.created_by?.email}
                                     </option>
                                   ))}
@@ -1454,7 +1454,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                          // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1464,11 +1464,11 @@ function Location() {
                             variant=""
                             className="btn btn-fill"
                             onClick={() => {
-                              handleAddLocation(true);
+                              handleAddLocation();
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
-                            name="Add Location" // onClick={setshowDeleteModalLT}
+                            name="Add Location"
                           />
                         ) : (
                           ""
@@ -1512,134 +1512,119 @@ function Location() {
                     <tbody>
                       {currentTableData?.map((data, index) => {
                         return (
-                          <>
-                            <tr>
-                              <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
-                              </td>
-                              <td>{data.name}</td>
-                              <td>{data?.type?.["name"]}</td>
-                              <td>
-                                <p className="address-data">
-                                  {data.address}
-                                </p>
-                              </td>
-                              <td>
-                                <div className="customer-box">
-                                  <span
-                                    className="customer-list mb-1"
-                                    onClick={() => visiblePopup(index)}
-                                  >
-                                    {data.customers.map((cust, index) => {
-                                      if (index < 4) {
+                          <tr key={index}>
+                            <td>
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                                onChange={(e) =>
+                                  handleSingleChecked(e, data.id)
+                                }
+                                checked={CheckboxList[data.id]}
+                              />
+                            </td>
+                            <td>{data.name}</td>
+                            <td>{data?.type?.["name"]}</td>
+                            <td>
+                              <p className="address-data">{data.address}</p>
+                            </td>
+                            <td>
+                              <div className="customer-box">
+                                <span
+                                  className="customer-list mb-1"
+                                  onClick={() => visiblePopup(index)}
+                                >
+                                  {data.customers.map((cust, index) => {
+                                    if (index < 4) {
+                                      return <span key={index}>{cust.name}</span>;
+                                    } else return null;
+                                  })}
+                                </span>
+                                {showPopup === index &&
+                                data.customers.length > 4 ? (
+                                  <div>
+                                    <ul className="customer-list-box">
+                                      {data.customers.map((cust, key) => {
                                         return (
-                                          <>
-                                            {cust.name}
-                                            <br />
-                                          </>
+                                          <li key={key}>
+                                            <span className="customer-list mb-1">
+                                              {cust.name}
+                                            </span>
+                                          </li>
                                         );
-                                      } else return null;
-                                    })}
-                                  </span>
-                                  {showPopup === index &&
-                                    data.customers.length > 4 ? (
-                                    <div>
-                                      <ul className="customer-list-box">
-                                        {data.customers.map((cust) => {
-                                          return (
-                                            <>
-                                              <li>
-                                                <span className="customer-list mb-1">
-                                                  {cust.name}
-                                                </span>
-                                              </li>
-                                            </>
-                                          );
-                                        })}
-                                      </ul>
-                                    </div>
-                                  ) : (
-                                    ""
-                                  )}
-                                </div>
-                              </td>
-                              <td>  
-                              <p className="description-data">{data.description}</p>
-                              </td>
-                              <td>{data.created_by.username}</td>
-                              <td>
-                                <p className="date-data">
+                                      })}
+                                    </ul>
+                                  </div>
+                                ) : (
+                                  ""
+                                )}
+                              </div>
+                            </td>
+                            <td>
+                              <p className="description-data">
+                                {data.description}
+                              </p>
+                            </td>
+                            <td>{data.created_by.username}</td>
+                            <td>
+                              <p className="date-data">
                                 {moment(data.createdAt).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
-                                </p>
-                              </td>
-                              <td>
-                                <Dropdown className="action-dropdown">
-                                  <Dropdown.Toggle
-                                    variant=""
-                                    id="dropdown-basic"
-                                  >
-                                    {" "}
-                                    Action{" "}
-                                  </Dropdown.Toggle>
-                                  <Dropdown.Menu>
-                                    {CheckIsItAccessible("view", "location") ? (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationEdit(data.id, "View");
-                                        }}
-                                      >
-                                        {" "}
-                                        View
-                                      </Dropdown.Item>
-                                    ) : (
-                                      ""
-                                    )}
-                                    {CheckIsItAccessible("edit", "location") ? (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationEdit(data.id, "Edit");
-                                          setEditCustomerGroups([]);
-                                          setCustomersOptions([]);
-                                        }}
-                                      >
-                                        Edit{" "}
-                                      </Dropdown.Item>
-                                    ) : (
-                                      ""
-                                    )}
-                                    {CheckIsItAccessible(
-                                      "delete",
-                                      "location"
-                                    ) ? (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          setDeleteIdByModel(data.id);
-                                          setshowDeleteModal(true);
-                                        }}
-                                      >
-                                        {" "}
-                                        Delete
-                                      </Dropdown.Item>
-                                    ) : (
-                                      ""
-                                    )}
-                                  </Dropdown.Menu>
-                                </Dropdown>
-                              </td>
-                            </tr>
-                          </>
+                              </p>
+                            </td>
+                            <td>
+                              <Dropdown className="action-dropdown">
+                                <Dropdown.Toggle variant="" id="dropdown-basic">
+                                  {" "}
+                                  Action{" "}
+                                </Dropdown.Toggle>
+                                <Dropdown.Menu>
+                                  {CheckIsItAccessible("view", "location") ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        handleLocationEdit(data.id, "View");
+                                      }}
+                                    >
+                                      {" "}
+                                      View
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                  {CheckIsItAccessible("edit", "location") ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        handleLocationEdit(data.id, "Edit");
+                                        setEditCustomerGroups([]);
+                                        setCustomersOptions([]);
+                                      }}
+                                    >
+                                      Edit{" "}
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                  {CheckIsItAccessible("delete", "location") ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        setDeleteIdByModel(data.id);
+                                        setshowDeleteModal(true);
+                                      }}
+                                    >
+                                      {" "}
+                                      Delete
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                </Dropdown.Menu>
+                              </Dropdown>
+                            </td>
+                          </tr>
                         );
                       })}
                     </tbody>
