@@ -250,7 +250,7 @@ const Users = () => {
     setActionId(id);
     setActionType("edit");
     dispatch(getAllRoles());
-    // dispatch(getSingleUser(id));
+    dispatch(getSingleUser(id));
   };
 
   useEffect(() => {

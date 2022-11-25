@@ -47,7 +47,7 @@ const UserDetails = () => {
   // const InviteUserHandleShow = () => setShow(true);
 
   useEffect(() => {
-    // dispatch(getSingleUser(userId));
+    dispatch(getSingleUser(userId));
     dispatch(getAllRoles());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
