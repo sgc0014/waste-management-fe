@@ -33,6 +33,7 @@
 .invited-status {
     color: #3292EB;
 }
+
 .user-list-table .table-responsive {
     overflow-x: unset;
 }
@@ -55,6 +56,13 @@
 .btn.invite-user-btn:hover {
     background-color: #E9E9ED;
     color: #3292EB;
+}
+
+.contract-bg {
+    background: #FFFFFF;
+    box-shadow: 0px 10px 35px rgba(56, 71, 109, 0.075);
+    border-radius: 11.05px;
+    padding: 25px;
 }
 
 .invite-user-btn:focus {
@@ -104,8 +112,8 @@
 }
 
 .profile_edit_img img {
-    width: 22px;
-    height: 22px;
+    width: 22px !important;
+    height: 22px !important;
     position: absolute;
     right: 3px;
     cursor: pointer;
@@ -186,6 +194,17 @@
     position: relative;
 }
 
+.profile_img img {
+    object-fit: cover;
+    border-radius: 50% !important;
+    height: 100%;
+    width: 100%;
+}
+
+.date-add {
+    font-size: 14px !important;
+}
+
 /* .profile_img img:last-child {
     max-width: 109px;
     width: 100%;
@@ -205,6 +224,10 @@
 .profile_location {
     display: block;
     text-align: right;
+}
+
+.filter-model-detail .form-label {
+    font-size: 14px;
 }
 
 .profile_img_details {
@@ -408,7 +431,10 @@ button.delete_profile_button.btn:hover {
     border-radius: 5.525px;
     padding: 9px 8px;
 }
-
+.Download_Report_button:hover, .Download_Report_button:focus{
+    color: #009EF7 !important;
+    background-color: #F1FAFF !important;
+}
 .viewUser {
     margin-top: 28px;
 }
@@ -435,9 +461,11 @@ button.delete_profile_button.btn:hover {
     align-items: center;
 }
 
-.delete-items a {
+.delete-items button {
     color: #181C32;
     text-decoration: none;
+    background: transparent;
+    border: none;
 }
 
 .btn-delete {
@@ -462,8 +490,9 @@ button.delete_profile_button.btn:hover {
     box-shadow: 0px 0px 40px rgba(82, 63, 105, 0.15);
     border-radius: 6.175px;
     width: 342px;
-    position: fixed;
+    position: absolute;
     z-index: 9;
+    left: 0;
 }
 
 .filter-header {
@@ -486,4 +515,54 @@ button.delete_profile_button.btn:hover {
 
 .filter-footer {
     padding: 12px 13px;
+}
+
+.btn-delete-settings {
+    background-color: #B5B5C3;
+    border-radius: 6.175px;
+    color: #fff;
+    border: none;
+    padding: 11px 17px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+}
+.btn-delete-settings:hover{
+    background-color: #B5B5C3;
+}
+
+@media (max-width: 1366px) {
+    .invite-user-btn {
+        gap: 5px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 1199px) {}
+
+@media (max-width: 991px) {
+
+}
+
+@media (max-width: 767px) {
+    .filter-model{
+        right: 0;
+        left: inherit;
+    }
+}
+
+@media (max-width: 575px) {
+  
+}
+
+@media (max-width: 479px) {
+}
+
+@media (max-width: 375px) {
+    .filter-model{
+        right: inherit;
+        left: 0;
+        width: 282px;
+    }
 }

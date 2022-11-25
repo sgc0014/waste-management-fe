@@ -37,79 +37,79 @@ const zoneReducer = (state = initialState, action) => {
         ...state,
         allZoneType: action.payload,
       };
-      break;
+
     case GET_ALL_ZONE_DETAIL:
       return {
         ...state,
         allZone: action.payload,
       };
-      break;
+
     case GET_ALL_ZONE_GROUP_DETAIL:
       return {
         ...state,
         allZoneGroups: action.payload,
       };
-      break;
+
     case SUCCESS_ADD_ZONE:
       return {
         ...state,
         SuccessAddZone: action.payload,
       };
-      break;
+
     case SUCCESS_DELETE_ZONE:
       return {
         ...state,
         SuccessDeleteZone: action.payload,
       };
-      break;
+
     case GET_SINGLE_ZONE_DETAIL:
       return {
         ...state,
         singleZone: action.payload,
       };
-      break;
+
     case UPDATE_SINGLE_ZONE_DETAIL:
       return {
         ...state,
         SuccessUpdateZone: action.payload,
       };
-      break;
+
     case SUCCESS_DELETE_SELECTED_ZONE_TYPE:
       return {
         ...state,
         SuccessDeleteSelectedZoneType: action.payload,
       };
-      break;
+
     case SUCCESS_DELETE_SELECTED_ZONE_GROUP:
       return {
         ...state,
         SuccessDeleteSelectedZoneGroup: action.payload,
       };
-      break;
+
     case SUCCESS_ADD_ZONE_GROUP:
       return {
         ...state,
         SuccessAddZoneGroup: action.payload,
       };
-      break;
+
     case GET_SINGLE_ZONE_GROUP_DETAIL:
       return {
         ...state,
         SingleZoneGroup: action.payload,
       };
-      break;
+
     case SUCCESS_UPDATE_ZONE_GROUP:
       return {
         ...state,
         SuccessUpdateZoneGroup: action.payload,
       };
-      break;
+
     case SUCCESS_DELETE_SINGLE_ZONE_GROUP:
       return {
         ...state,
         SuccessDeleteZoneGroup: action.payload,
       };
-      break;
+
     default:
       return state;
   }

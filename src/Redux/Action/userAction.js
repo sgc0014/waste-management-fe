@@ -1,5 +1,4 @@
 import axios from "../../axiosConfig.js";
-import axios1 from "axios";
 import {
   GET_ALL_CUSTOMERS,
   GET_DELETE_CUSTOMER_RESPONSE,
@@ -8,9 +7,6 @@ import {
   GET_SUCCESS_ADDED_CUSTOMER,
   GET_SINGLE_CUSTOMER,
   GET_UPDATED_SELECTED_CUSTOMER_RESPONSE,
-  LOGIN,
-  LOGIN_FAIL,
-  LOGOUT,
   GET_ALL_CUSTOMER_USERS,
   GET_SUCCESS_ADD_CUSTOMER_TYPE,
   GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE,
@@ -26,7 +22,12 @@ import {
   GET_SINGLE_USER,
   GET_SUCCESS_UPDATE_SINGLE_USER,
   GET_SUCCESS_DELETE_SINGLE_USER,
-  GET_SUCCESS_DELETE_SELECTED_USER
+  GET_SUCCESS_DELETE_SELECTED_USER,
+  POST_CHANGE_PASSWORD,
+  GET_EVENT_LOGS,
+  GET_COMPANY_DETAILS,
+  SUCCESS_UPDATE_COMPANY_SETTING,
+  POST_ADD_COMPANY_DETAILS
 } from "./types.js";
 
 // Get all customers
@@ -73,7 +74,7 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
 // Get single user
 export const getSingleUser = (id) => (dispatch) =>
   axios
-    .get(`/contract/operateSingleCustomerUser/${id}`)
+    .get(`/contract/operateSingleCustomerUser/${id}/`)
     .then((response) => dispatch(getSingleUserResponse(response.data)));
 
 export const getSingleUserResponse = (AddedCustomer) => {
@@ -253,56 +254,6 @@ export const getPowerAPITokenResponse = (PowerBIData) => {
   };
 };
 
-// login action
-export const login = (data) => (dispatch) => {
-  axios1
-    .post(`https://api.genio.co.il/api/user/login/`, data)
-    .then((response) => dispatch(getLoginResponse(response)))
-    .catch((e) => dispatch(getLoginErrorResponse(e.response)));
-};
-
-export const getLoginResponse = (res) => {
-  console.log("res login", res)
-  if (res.status == 200) {
-    localStorage.setItem("first_name", res.data.first_name)
-    localStorage.setItem("last_name", res.data.last_name)
-    localStorage.setItem("email", res.data.email)
-    localStorage.setItem("token", res.data.token.access);
-    var role = "customer";
-    if (res.data.is_admin) {
-      role = "admin";
-    } else if (res.data.is_customer_admin) {
-      role = "customerAdmin";
-    } else if (res.data.is_service_provider) {
-      role = "serviceProvider";
-    }
-    localStorage.setItem("role", role);
-    localStorage.setItem("userrole", res.data.role);
-    localStorage.setItem("permissions", JSON.stringify(res.data.permissions));
-    return {
-      type: LOGIN,
-      payload: res.data,
-    };
-  } else {
-    return {
-      type: LOGIN,
-      payload: res.data,
-    };
-  }
-};
-
-export const getLoginErrorResponse = (res) => {
-  return {
-    type: LOGIN_FAIL,
-    payload: res?.data,
-  };
-};
-
-export const logout = () => {
-  localStorage.clear();
-  return { type: LOGOUT, payload: 200 };
-};
-
 // Get all roles
 export const getAllRoles = () => (dispatch) =>
   axios
@@ -337,7 +288,8 @@ export const getSingleRoleUpdatedResponse = (singleCustomers) => {
 export const AddCustomerUser = (data) => (dispatch) =>
   axios
     .post("/contract/addCustomerUser/", data)
-    .then((response) => dispatch(getAddCustomerAddedResponse(response.status)));
+    .then((response) => dispatch(getAddCustomerAddedResponse(response)))
+    .catch((error) => dispatch(getAddCustomerAddedResponse(error.response)));
 
 export const getAddCustomerAddedResponse = (allCustomerUser) => {
   return { type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: allCustomerUser };
@@ -347,10 +299,63 @@ export const getAddCustomerAddedResponse = (allCustomerUser) => {
 export const InviteCustomerUser = (data) => (dispatch) =>
   axios
     .post("/contract/addUserInvitation/", data)
-    .then((response) => dispatch(getInvitedCustomerResponse(response.status)));
+    .then((response) => dispatch(getInvitedCustomerResponse(response)))
+    .catch((error) => dispatch(getInvitedCustomerResponse(error.response)))
 
 export const getInvitedCustomerResponse = (allCustomerUser) => {
   return { type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: allCustomerUser };
+};
+
+
+// Post change password
+export const postChangePasswordeDetails = (data) => (dispatch) =>
+  axios
+    .post(`user/changepassword/`, data)
+    .then((response) => dispatch(postChangePasswordeDetailsResponse(response)))
+    .catch((error) => dispatch(postChangePasswordeDetailsResponse(error.response)));
+
+export const postChangePasswordeDetailsResponse = (response) => {
+  return { type: POST_CHANGE_PASSWORD, payload: { status: response?.status, message: response?.data?.msg } };
+};
+
+// Get event logs 
+export const getEventLogs = (id) => (dispatch) =>
+  axios
+    .get(`user/eventlogs/${id}`)
+    .then((response) => dispatch(getEventLogsResponse(response?.data)))
+
+export const getEventLogsResponse = (response) => {
+  return { type: GET_EVENT_LOGS, payload: response };
+};
+
+// Get company details 
+export const getCompanyDetail = (id) => (dispatch) =>
+  axios
+    .get(`user/getCompanyDetail/${id}/`)
+    .then((response) => dispatch(CompanyDetailsResponse(response.data)))
+
+export const CompanyDetailsResponse = (response) => {
+  return { type: GET_COMPANY_DETAILS, payload: response };
+};
+
+// add company details
+export const addCompanyDetails = (data) => (dispatch) =>
+  axios
+    .post(`user/addCompanyDetail/`, data)
+    .then((response) => dispatch(addCompanyDetailsResponse(response)))
+
+export const addCompanyDetailsResponse = (addCompanyRes) => {
+  return { type: POST_ADD_COMPANY_DETAILS, payload: addCompanyRes };
+};
+
+// update company details
+export const UpdateCompanyDetails = (data) => (dispatch) =>
+  axios
+    .patch(`user/updateCompanyDetail/`, data)
+    .then((response) => dispatch(UpdateCompanyDetailsResponse(response)))
+
+export const UpdateCompanyDetailsResponse = (updatCompanyRes) => {
+  return { type: SUCCESS_UPDATE_COMPANY_SETTING, payload: updatCompanyRes };
 };
 
 export const setInitialVal = () => (dispatch) => {
@@ -363,12 +368,12 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_DELETE_SELECTED_CUSTOMER_TYPE_RESPONSE, payload: {} }),
     dispatch({ type: GET_DELETE_CUSTOMER_TYPE_RESPONSE, payload: {} }),
     dispatch({ type: GET_UPDATED_SINGLE_CUSTOMER_TYPE, payload: {} }),
-    dispatch({ type: LOGIN_FAIL, payload: {} }),
     dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: {} }),
     dispatch({ type: SUCCESS_SINGLE_ROLE_UPDATE, payload: {} }),
     dispatch({ type: GET_SUCCESS_UPDATE_SINGLE_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_DELETE_SINGLE_USER, payload: {} }),
-    dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} })
+    dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} }),
+    dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {} })
   ]);
 };

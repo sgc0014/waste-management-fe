@@ -11,7 +11,6 @@ import {
 
 const Map = (props) => {
   const { place, zoom, center, polygonCoordinates } = props;
-  console.log("map placess ==> ", place, center, polygonCoordinates);
   return (
     <GoogleMap defaultZoom={zoom} defaultCenter={center} center={center}>
       <Fragment key={place.id}>
@@ -21,7 +20,7 @@ const Map = (props) => {
             lng: parseFloat(place.longitude),
           }}
         />
-        {props.type == "location" ? (
+        {props.type === "location" ? (
           <Circle
             defaultCenter={{
               lat: parseFloat(place.latitude),
@@ -37,10 +36,10 @@ const Map = (props) => {
         ) : (
           ""
         )}
-        {polygonCoordinates && props.type == "city" ? (
+        {polygonCoordinates && props.type === "city" ? (
           <Polygon
             key="0"
-            paths={polygonCoordinates.center[0]}
+            paths={polygonCoordinates?.center[0]}
             options={{
               strokeWeight: 1,
               fillColor: "red",

@@ -7,15 +7,15 @@
 }
 
 .dashboard-table.zone-table .table thead tr th:nth-child(3) {
-    width: 55%;
+    width: 35%;
 }
 
 .dashboard-table.zone-table .table thead tr th:nth-child(4) {
-    width: 10%;
+    width: 20%;
 }
 
 .dashboard-table.zone-table .table thead tr th:nth-child(5) {
-    width: 10%;
+    width: 20%;
 }
 
 .location-select {
@@ -27,8 +27,7 @@
     right: 0;
 }
 .zone-map .add-location-icon{
-    bottom: 10%;
-    top: -35px;
+    bottom: 10px;
 }
 
 .add-vehicles-label {

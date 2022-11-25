@@ -1,11 +1,10 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import locationicon from "../../assets/images/locationicon.svg";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import addLocation from "../../assets/images/add_location.svg";
 import { toast } from "react-toastify";
-import axios from "axios";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { useDispatch, useSelector } from "react-redux";
 import { Multiselect } from "multiselect-react-dropdown";
@@ -15,14 +14,9 @@ import {
   setInitialVal,
   saveLocation,
 } from "../../Redux/Action/locationAction.js";
-import { AddType } from "../../Components";
-import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
 const AddLocation = (props) => {
-  var Token = "";
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-  const baseURL = `https://api.genio.co.il/api/user/login/`;
-  const locationUrl = `https://api.genio.co.il/api/location/addLocation/`;
 
   const { show, handleClose, handleAddType } = props;
   const { allLocationType, successAddLocation } = useSelector(
@@ -34,23 +28,16 @@ const AddLocation = (props) => {
   const [Address, setAddress] = useState("");
   const [Description, setDescription] = useState("");
   const [geofenceRadius, setgeofenceRadius] = useState(500);
-  const [selectAllLocation, setSelectAllLocation] = useState(false);
+  // const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [locationType, setLocationType] = useState("");
-  const [showEditModal, setshowEditModal] = useState(false);
+  const [showEditModal] = useState(false);
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [coords, setcoords] = useState({ lat: "", lng: "" });
-  const [getAccessToken, setAccessToken] = useState("");
-  const [post, setPost] = React.useState(null);
+  // const [getAccessToken, setAccessToken] = useState("");
+  const [post] = React.useState(null);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [CustomerGroups, setCustomerGroups] = useState("");
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
-
-  let config = {
-    headers: {
-      Accept: "application/json",
-      Authorization: `Bearer ${getAccessToken}`,
-    },
-  };
 
   useEffect(() => {
     // axios
@@ -65,11 +52,12 @@ const AddLocation = (props) => {
     //   });
     dispatch(getLocationDetail());
     getLocation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [post]);
 
   useEffect(() => {
     let temp = [];
-    allCustomer?.results?.map((data) => {
+    allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
         name: data.customer_name,
@@ -80,6 +68,7 @@ const AddLocation = (props) => {
 
   useEffect(() => {
     dispatch(getLocationTypesList());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props]);
 
   const handleAddNewType = () => {
@@ -96,18 +85,18 @@ const AddLocation = (props) => {
     }
   };
 
-  const cancelButtonLT = (value) => {
-    handleNewLocationType();
-    if (selectAllLocation) {
-      setSelectAllLocation(false);
-    } else {
-      setSelectAllLocation(true);
-    }
-  };
+  // const cancelButtonLT = (value) => {
+  //   handleNewLocationType();
+  //   if (selectAllLocation) {
+  //     setSelectAllLocation(false);
+  //   } else {
+  //     setSelectAllLocation(true);
+  //   }
+  // };
 
-  const handleNewLocationType = () => {
-    handleClose();
-  };
+  // const handleNewLocationType = () => {
+  //   handleClose();
+  // };
 
   const requestLocation = () => {
     if ("geolocation" in navigator) {
@@ -145,7 +134,7 @@ const AddLocation = (props) => {
   const autosuggest = (e) => {
     let searchString = e.target.value;
     setAddress(searchString);
-    if (searchString != "") {
+    if (searchString !== "") {
       fetch(
         `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
       )
@@ -154,9 +143,9 @@ const AddLocation = (props) => {
           console.log("marker list ==> ", json);
           var innerHTML = [];
           var innerHTMLEdit = [];
-          if (json.length != 0) {
-            let dropData = json.items.map((item) => {
-              if ((item.position != undefined) & (item.position != ""))
+          if (json.length !== 0) {
+            json.items.forEach((item) => {
+              if (item.position !== undefined && item.position !== "")
                 innerHTML.push({
                   lat: item.position.lat,
                   lng: item.position.lng,
@@ -223,7 +212,7 @@ const AddLocation = (props) => {
       }
       dispatch(getLocationDetail());
       dispatch(setInitialVal());
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
 
   return (
@@ -407,7 +396,13 @@ const AddLocation = (props) => {
                       onSelect={(data) => setCustomerGroups(data)}
                       onRemove={(data) => setCustomerGroups(data)}
                     />
-                    <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                    <div className="position-relative">
+                      {" "}
+                      <button className="add-location-icon">
+                        {" "}
+                        <img src={addLocation} className alt="" />{" "}
+                      </button>{" "}
+                    </div>
                   </Col>
                 )}
               </Row>
@@ -439,13 +434,13 @@ const AddLocation = (props) => {
                 className="btn-fill"
                 variant=""
                 onClick={() => createLocation("save")}
-              //   (() => { // {() =>
-              //     clearValue();
-              //   })()(() => {
-              //     createLocation("save");
-              //   })()
-              // }
-              // {() => createLocation("save")}
+                //   (() => { // {() =>
+                //     clearValue();
+                //   })()(() => {
+                //     createLocation("save");
+                //   })()
+                // }
+                // {() => createLocation("save")}
               >
                 Save Place
               </Button>

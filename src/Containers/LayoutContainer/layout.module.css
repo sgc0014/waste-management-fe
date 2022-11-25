@@ -1,0 +1,4 @@
+.layout_root{
+    display: flex;
+    flex-direction: row;
+}

@@ -18,9 +18,9 @@
 .zone-type-name {
   margin-bottom: 45px;
 }
-.location-type .table-responsive{
+/* .location-type .table-responsive{
   overflow-x: unset;
-}
+} */
 
 .location-label label {
   font-weight: 400;
@@ -76,10 +76,13 @@
 }
 
 .add-location-icon {
+  border: none !important;
   position: absolute;
   right: 5px;
   top: -35px;
+  background-color: #F5F8FA;
   pointer-events: none;
+  background-color: transparent;
 }
 
 

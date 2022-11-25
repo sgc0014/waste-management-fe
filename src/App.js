@@ -1,15 +1,20 @@
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Provider } from "react-redux";
-import LayoutContainer from "./Containers/LayoutContainer";
 import store from "./Redux/store.js";
+import RoutesWrapper from "./Routes";
+import { PersistGate } from "redux-persist/integration/react";
+import { persistStore } from "redux-persist";
 
-function App(props) {
+
+let persistor = persistStore(store);
+
+function App() {
   return (
     <Provider store={store}>
-      <div className="App">
-        <LayoutContainer />
-      </div>
+      <PersistGate persistor={persistor} loading={<>Loading...</>}>
+          <RoutesWrapper />
+      </PersistGate>
     </Provider>
   );
 }

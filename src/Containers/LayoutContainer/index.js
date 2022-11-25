@@ -1,14 +1,13 @@
 import React from "react";
-import { Header, SideBar } from "../../Components";
+import { SideBar } from "../../Components";
+import styles from "./layout.module.css";
 
-const LayoutContainer = (props) => {
-  const { children } = props;
+const LayoutContainer = ({ children }) => {
   return (
-    <>
-      {/* <Header /> */}
+    <div className={styles.layout_root}>
       <SideBar />
-      {/* {children} */}
-    </>
+      {children}
+    </div>
   );
 };
 

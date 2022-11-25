@@ -1,12 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 
-import { Button, Nav, Form, Dropdown } from "react-bootstrap";
+import { Button, Nav, Dropdown } from "react-bootstrap";
 import infoIcon from "../../assets/images/info.svg";
-import bellIcon from "../../assets/images/bell.svg";
-import chart from "../../../src/assets/images/chart.svg";
 import addIcon from "../../../src/assets/images/add.svg";
 import navigationBar from "../../../src/assets/images/global-navigation-bar.svg";
-import { logout } from "../../Redux/Action/userAction.js";
+import { logout } from "../../Redux/Action/authAction";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -16,18 +14,36 @@ const Header = () => {
   const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
   let windowsFullPath = window.location.pathname;
   String.prototype.count = function (s1) {
-    return (this.length - this.replace(new RegExp(s1, "g"), '').length) / s1.length;
-  }
-  const countSlashes = windowsFullPath.count('/');
+    return (
+      (this.length - this.replace(new RegExp(s1, "g"), "").length) / s1.length
+    );
+  };
+  const PlacesArray = [
+    "Location",
+    "Location Type",
+    "Location Group",
+    "zones",
+    "Zone Type",
+    "Zone Group",
+  ];
+  const CustomersArray = ["Customers", "Customertypes"];
+  const FleetsArray = ["Vehicles", "Vehiclegroups", "Drivers"];
+  const ObjectsArray = ["Objects", "Object"];
+  const CitiesArray = ["Cities"];
+  const UsersArray = ["Users", "Roles"];
+  const AdminDashArray = ["Admin"];
+
+  const countSlashes = windowsFullPath.count("/");
   if (countSlashes > 1) {
-    const delimiter = '/';
+    const delimiter = "/";
     windowsFullPath = windowsFullPath.trim();
     const sepratedStr = windowsFullPath.split(delimiter);
-    windowsFullPath = '/' + sepratedStr[1];
+    windowsFullPath = "/" + sepratedStr[1];
   }
 
   let searchPath = windowsFullPath.replace(/[\/\\]/g, "");
-  let placesType = searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
+  let placesType =
+    searchPath.charAt(0).toUpperCase() + searchPath.substr(1).toLowerCase();
   let FirstheaderButton = {};
   let SecondheaderButton = {};
   if (window.location.pathname === "/zones") {
@@ -102,7 +118,7 @@ const Header = () => {
     const token = localStorage.getItem("token");
     if (!token || token === null) {
       navigate("/");
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -121,23 +137,61 @@ const Header = () => {
             </Button>
             <div>
               <h3>
-                {placesType} {window.location.pathname != "/myprofile" && 'List'}
+                {placesType}{" "}
+                {window.location.pathname != "/myprofile" && "List"}
                 <img className="info-icon" src={infoIcon} alt="" />
               </h3>
               <ul className="header-pagination">
-              {window.location.pathname != "/myprofile" && 
-              window.location.pathname != "/generalSettings"
-              ? <>
-                <li>
-                  <Nav.Link>Fleet & Customers Management</Nav.Link>
-                </li>
-                <li>/</li>
-                <li>
-                  <Nav.Link>Places</Nav.Link>
-                </li></> : <li>
-                  <Nav.Link>User Account</Nav.Link>
-                </li>}
-                <li>/</li>
+                {window.location.pathname != "/myprofile" &&
+                window.location.pathname != "/generalSettings" ? (
+                  <>
+                    {placesType !== "Dashboard" && (
+                      <li>
+                        <Nav.Link>
+                          {ObjectsArray.indexOf(placesType) !== -1 ||
+                          CitiesArray.indexOf(placesType) !== -1
+                            ? "Objects & Fields Properties"
+                            : UsersArray.indexOf(placesType) !== -1
+                            ? "Users Management"
+                            : AdminDashArray.indexOf(placesType) !== -1
+                            ? "Admin Dashboard"
+                            : "Fleet & Customers Management"}
+                        </Nav.Link>
+                      </li>
+                    )}
+                    {CitiesArray.indexOf(placesType) === -1 &&
+                    ObjectsArray.indexOf(placesType) === -1 &&
+                    UsersArray.indexOf(placesType) === -1 &&
+                    AdminDashArray.indexOf(placesType) === -1 &&
+                    placesType !== "Dashboard" ? (
+                      <>
+                        <li>/</li>
+                        <li>
+                          <Nav.Link>
+                            {PlacesArray.indexOf(placesType) !== -1
+                              ? "Places"
+                              : CustomersArray.indexOf(placesType) !== -1
+                              ? "Customers"
+                              : FleetsArray.indexOf(placesType) !== -1
+                              ? "Fleet"
+                              : ObjectsArray.indexOf(placesType) !== -1
+                              ? "Objects"
+                              : CitiesArray.indexOf(placesType) !== -1
+                              ? "Cities"
+                              : ""}
+                          </Nav.Link>
+                        </li>
+                      </>
+                    ) : (
+                      ""
+                    )}
+                  </>
+                ) : (
+                  <li>
+                    <Nav.Link>User Account</Nav.Link>
+                  </li>
+                )}
+                {placesType !== "Dashboard" && <li>/</li>}
                 <li>
                   <Nav.Link>{placesType}</Nav.Link>
                 </li>
@@ -145,10 +199,10 @@ const Header = () => {
             </div>
           </div>
           {window.location.pathname != "/dashboard" &&
-            window.location.pathname != "/users" &&
-            window.location.pathname != "/roles" &&
-            window.location.pathname != "/cities" &&
-            FirstheaderButton?.title ? (
+          window.location.pathname != "/users" &&
+          window.location.pathname != "/roles" &&
+          window.location.pathname != "/cities" &&
+          FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">
@@ -171,24 +225,24 @@ const Header = () => {
         </div>
 
         <div className="header-right-items d-flex align-items-end">
-          {window.location.pathname == "/dashboard" ? (
+          {/* {window.location.pathname === "/dashboard" ? (
             <div className="dashboard-header-right me-2">
               <p>Show data for</p>
               <div className="dashboard-right">
-                <div className="select-time">
-                  {/* <Form.Select aria-label="Default select example">
+                <div className="select-time"> */}
+          {/* <Form.Select aria-label="Default select example">
                     <option selected>Last Week</option>
                     <option value="1">One</option>
                     <option value="2">Two</option>
                     <option value="3">Three</option>
                   </Form.Select> */}
-                </div>
+          {/* </div>
                 <div className="date-picker">
                   <Form.Group className="" controlId="">
                     <Form.Control type="date" placeholder="" />
                   </Form.Group>
-                </div>
-                {/* <div className="right-icons">
+                </div> */}
+          {/* <div className="right-icons">
                   <Nav.Link>
                     <img src={chart} atl="" />
                   </Nav.Link>
@@ -199,18 +253,18 @@ const Header = () => {
                     <img src={addIcon} atl="" />
                   </Nav.Link>
                 </div> */}
-              </div>
-            </div>
-          ) : (
-            ""
-          )}
+          {/* </div>
+      </div>
+      ) : (
+      ""
+          )} */}
           <div className="right-icons align-items-center">
-            <Nav.Link>
+            {/* <Nav.Link>
               <img src={chart} atl="" />
             </Nav.Link>
             <Nav.Link>
               <img src={bellIcon} atl="" />
-            </Nav.Link>
+            </Nav.Link> */}
             {/* <Nav.Link className="add">
               <img src={addIcon} atl="" />
             </Nav.Link> */}

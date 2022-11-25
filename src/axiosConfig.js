@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axios1 = axios.create({
-  baseURL: "https://api.genio.co.il/api/",
+  baseURL: process.env.REACT_APP_BASE_API_URL,
 });
 
 axios1.interceptors.request.use((config) => {
@@ -9,7 +9,7 @@ axios1.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   } else {
-    // localStorage.clear(); // use this if needed. this will remove all items from localstorage
+    localStorage.clear(); // use this if needed. this will remove all items from localstorage
     delete axios1.defaults.headers.common.Authorization;
   }
   return config;

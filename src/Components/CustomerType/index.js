@@ -44,7 +44,7 @@ const CustomerType = (props) => {
   useEffect(() => {
     setCustomerTypeName("");
     setCustomerTypeDesc("");
-    if (props.ActionType == "edit" || props.ActionType == "view") {
+    if (props.ActionType === "edit" || props.ActionType === "view") {
       setCustomerTypeName("");
       setCustomerTypeDesc("");
       dispatch(getSingleCustomerType(ActionId));
@@ -86,7 +86,7 @@ const CustomerType = (props) => {
     if (successAddCustomerType === 201) {
       setCustomerTypeName("");
       setCustomerTypeDesc("");
-      if (AddButtonType == "save") {
+      if (AddButtonType === "save") {
         handleClose();
       }
     }
@@ -117,9 +117,9 @@ const CustomerType = (props) => {
       <Modal className="new-wastemgmt-model" show={show} onHide={handleClose}>
         <Modal.Header closeButton>
           <Modal.Title>
-            {props.ActionType == "edit"
+            {props.ActionType === "edit"
               ? "Edit"
-              : props.ActionType == "add"
+              : props.ActionType === "add"
                 ? "Add New"
                 : "View"}{" "}
             Customer Type
@@ -139,7 +139,7 @@ const CustomerType = (props) => {
                     placeholder="Name Here"
                     value={CustomerTypeName}
                     onChange={(e) => setCustomerTypeName(e.target.value)}
-                    readOnly={props.ActionType == "view"}
+                    readOnly={props.ActionType === "view"}
                   />
                 </Form.Group>
               </Col>
@@ -153,11 +153,11 @@ const CustomerType = (props) => {
                     style={{ height: "150px" }}
                     value={CustomerTypeDesc}
                     onChange={(e) => setCustomerTypeDesc(e.target.value)}
-                    readOnly={props.ActionType == "view"}
+                    readOnly={props.ActionType === "view"}
                   />
                 </FloatingLabel>
               </Col>
-              {props.ActionType == "view" || props.ActionType == "edit" ? (
+              {props.ActionType === "view" || props.ActionType === "edit" ? (
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>Created by</Form.Label>
@@ -183,7 +183,7 @@ const CustomerType = (props) => {
             </Button>
           </div>
           <div className="model-footer-right">
-            {props.ActionType == "view" || props.ActionType == "edit" ? (
+            {props.ActionType === "view" || props.ActionType === "edit" ? (
               CheckIsItAccessible("delete", "customer_type") && (
                 <Button
                   className="btn-outline"
@@ -195,7 +195,7 @@ const CustomerType = (props) => {
             ) : (
               ""
             )}
-            {props.ActionType == "add" ? (
+            {props.ActionType === "add" ? (
               <Button
                 className="btn-outline"
                 variant=""
@@ -206,12 +206,12 @@ const CustomerType = (props) => {
             ) : (
               ""
             )}
-            {props.ActionType == "add" || props.ActionType == "edit" ? (
+            {props.ActionType === "add" || props.ActionType === "edit" ? (
               <Button
                 className="btn-fill"
                 variant=""
                 onClick={() =>
-                  props.ActionType == "add"
+                  props.ActionType === "add"
                     ? handleAddSave("save")
                     : handleEditSave()
                 }
@@ -221,7 +221,7 @@ const CustomerType = (props) => {
             ) : (
               ""
             )}
-            {props.ActionType == "view" && CheckIsItAccessible("edit", "customer_type") ? (
+            {props.ActionType === "view" && CheckIsItAccessible("edit", "customer_type") ? (
               <Button
                 className="btn-fill"
                 variant=""

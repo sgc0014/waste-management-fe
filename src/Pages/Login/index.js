@@ -5,29 +5,38 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "../../Css/Login.css";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
-import { login, setInitialVal } from "../../Redux/Action/userAction.js";
+import { setInitialVal } from "../../Redux/Action/userAction.js";
+import { login } from "../../Redux/Action/authAction";
 import { useDispatch, useSelector } from "react-redux";
-import { BiWindows } from "react-icons/bi";
+import axios from "axios";
+import {
+  browserName,
+  browserVersion,
+  osName,
+  osVersion,
+  deviceType,
+} from "react-device-detect";
 
 function Login() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
+  const { LoginError, isLoggedIn } = useSelector((state) => state.authReducer);
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
-  const [passwordError, setpasswordError] = useState("");
-  const [emailError, setemailError] = useState("");
+  // const [passwordError, setpasswordError] = useState("");
+  // const [emailError, setemailError] = useState("");
+  const [IPinfo, setIPinfo] = useState({});
 
   const handleValidation = () => {
     let formIsValid = true;
 
-    if (email == "") {
+    if (email === "") {
       formIsValid = false;
       toast.error("Please enter email.");
       return;
     }
 
-    if (password == "") {
+    if (password === "") {
       toast.error("Please enter password.");
       formIsValid = false;
       return false;
@@ -38,8 +47,18 @@ function Login() {
 
   const loginSubmit = (e) => {
     e.preventDefault();
-    if(handleValidation()){
-      const loginData = { email: email, password: password };
+    if (handleValidation()) {
+      const loginData = {
+        email: email,
+        password: password,
+        browser_name: browserName,
+        browser_version: browserVersion,
+        country_name: IPinfo ? IPinfo?.country_name : "",
+        device_type: deviceType,
+        IP: IPinfo ? IPinfo?.IPv4 : "",
+        os_name: osName,
+        os_version: osVersion,
+      };
       dispatch(login(loginData));
     }
   };
@@ -48,19 +67,29 @@ function Login() {
     if (isLoggedIn) {
       const token = localStorage.getItem("token");
       if (token && token != null) {
-        navigate("dashboard");
+        navigate("/dashboard");
       }
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoggedIn]);
 
   useEffect(() => {
     if (LoginError?.errors) {
-      LoginError?.errors.non_field_errors.map((data) => {
+      LoginError?.errors.non_field_errors.forEach((data) => {
         toast.error(data);
       });
       dispatch(setInitialVal());
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [LoginError]);
+
+  const getIPData = async () => {
+    const res = await axios.get("https://geolocation-db.com/json/");
+    setIPinfo(res.data);
+  };
+
+  useEffect(() => {
+    getIPData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>
@@ -68,12 +97,12 @@ function Login() {
         <Container>
           <Row className="justify-content-center">
             <Col lg={4} className="col-pagelogin">
-              <img src={Logo} style={{ width: "50%" }} />
+              <img src={Logo} alt="Logo" style={{ width: "50%" }} />
               <h1 className="page-title">Login</h1>
               <Form id="loginform" onSubmit={loginSubmit}>
-                <Form.Group as={Col} controlId="" className="mb-3">
+                <Form.Group as={Col} className="mb-3">
                   <Form.Label>
-                    Email <span class="require-star">*</span>
+                    Email <span className="require-star">*</span>
                   </Form.Label>
                   <Form.Control
                     type="email"
@@ -84,14 +113,14 @@ function Login() {
                     placeholder="Enter email"
                     onChange={(event) => setEmail(event.target.value)}
                   />
-                  <small id="emailHelp" className="text-danger form-text">
+                  {/* <small id="emailHelp" className="text-danger form-text">
                     {emailError}
-                  </small>
+                  </small> */}
                 </Form.Group>
 
-                <Form.Group as={Col} controlId="" className="mb-3">
+                <Form.Group as={Col} className="mb-3">
                   <Form.Label>
-                    Password <span class="require-star">*</span>
+                    Password <span className="require-star">*</span>
                   </Form.Label>
                   <Form.Control
                     type="password"
@@ -100,9 +129,9 @@ function Login() {
                     placeholder="Password"
                     onChange={(event) => setPassword(event.target.value)}
                   />
-                  <small id="passworderror" className="text-danger form-text">
+                  {/* <small id="passworderror" className="text-danger form-text">
                     {passwordError}
-                  </small>
+                  </small> */}
                 </Form.Group>
                 <div className="forgot-password my-3">
                   <Nav.Link>Forgot Password</Nav.Link>
@@ -128,77 +157,6 @@ function Login() {
         </Container>
         <ToastContainer />
       </div>
-      {/* <div className="signup-page">
-        <Container>
-          <Row className="justify-content-center">
-            <Col lg={6}>
-              <div className="text-center">
-                <img src={Logo} />
-                <h1 className="page-title">Sign Up</h1>
-              </div>
-              <Form>
-                <Row>
-                  <Col lg={12}>
-                    <Form.Group className="mb-3" controlId="">
-                      <Form.Label>
-                        Email
-                        <span className="require-star">*</span>{" "}
-                      </Form.Label>
-                      <Form.Control type="name" placeholder="" />
-                    </Form.Group>
-                  </Col>
-                  <Col lg={6}>
-                    <Form.Group className="mb-3" controlId="">
-                      <Form.Label>
-                        First Name <span className="require-star">*</span>{" "}
-                      </Form.Label>
-                      <Form.Control type="name" placeholder="" />
-                    </Form.Group>
-                  </Col>
-                  <Col lg={6}>
-                    <Form.Group className="mb-3" controlId="">
-                      <Form.Label>
-                        Last Name <span className="require-star">*</span>{" "}
-                      </Form.Label>
-                      <Form.Control type="name" placeholder="" />
-                    </Form.Group>
-                  </Col>
-                  <Col lg={6}>
-                    <Form.Group className="mb-3" controlId="">
-                      <Form.Label>
-                        Password <span className="require-star">*</span>{" "}
-                      </Form.Label>
-                      <Form.Control type="password" placeholder="" />
-                    </Form.Group>
-                  </Col>
-                  <Col lg={6}>
-                    <Form.Group className="mb-3" controlId="">
-                      <Form.Label>
-                        Confirm Password <span className="require-star">*</span>{" "}
-                      </Form.Label>
-                      <Form.Control type="password" placeholder="" />
-                    </Form.Group>
-                  </Col>
-                  <Col lg={12}>
-                    <Button
-                      type="submit"
-                      className="btn btn-fill btn-signup"
-                      variant=""
-                    >
-                      Sign Up
-                    </Button>
-                    <div className="forgot-password mt-3">
-                      <p>
-                        Already have an account <Nav.Link>login here</Nav.Link>
-                      </p>
-                    </div>
-                  </Col>
-                </Row>
-              </Form>
-            </Col>
-          </Row>
-        </Container>
-      </div> */}
     </>
   );
 }

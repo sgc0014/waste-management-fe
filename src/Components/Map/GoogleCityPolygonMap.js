@@ -1,9 +1,6 @@
-import React, { Component, useState, useEffect } from "react";
-import { render } from "react-dom";
-import Map from "./Map";
-
+import React, { useEffect } from "react";
+// import Map from "./Map";
 let map;
-let bounds = new window.google.maps.LatLngBounds();
 let sub_area;
 let coordinates = [];
 let color = [
@@ -18,45 +15,79 @@ let color = [
 ];
 
 const GoogleCityPolygonMap = (props) => {
-  const [selectedOptions, setselectedOptions] = useState([]);
-  const [options, setoptions] = useState([]);
+  const {
+    address,
+    coords,
+    handleCordinateVal = () => { },
+    geofenceRadius,
+  } = props;
+  // const [selectedOptions, setselectedOptions] = useState([]);
+  // const [options, setoptions] = useState([]);
+  // const [data, setData] = useState({});
+  let bounds = new window.google.maps.LatLngBounds();
+
+  // const [coordinates, setcoordinates] = useState([]);
 
   useEffect(() => {
     initMap();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     initMap();
     renderToMaps(props.option);
-  }, [props.option]);
+    renderMarkerToMap(coords);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.option, address, coords, geofenceRadius]);
+
+  // useEffect(() => {
+  //   if (props?.polygonCoordinate) {
+  //     setcoordinates([...props.polygonCoordinate]);
+  //   }
+  // }, [props.polygonCoordinate]);
 
   const initMap = () => {
-    map = new window.google.maps.Map(
-      document.getElementById("cityPolygonmap"),
-      {
-        center: { lat: -6.226996, lng: 106.819894 },
-        zoom: 10,
-        zoomControl: true,
-        zoomControlOptions: {
-          position: window.google.maps.ControlPosition.RIGHT_CENTER,
-        },
-        scrollwheel: false,
-        streetViewControl: false,
-        mapTypeControl: false,
-        mapTypeId: "roadmap",
-      }
-    );
+    var divid = "cityPolygonmap";
+    if (props?.id) {
+      divid += props.id;
+    }
+    map = new window.google.maps.Map(document.getElementById(divid), {
+      // name: address,
+      center: {
+        lat: coords?.lat ? coords?.lat : -6.226996,
+        lng: coords?.lng ? coords?.lng : 106.819894,
+      },
+      zoom: 10,
+      // maxZoom: 10,
+      scrollwheel: false,
+      streetViewControl: false,
+      mapTypeControl: false,
+      mapTypeId: "roadmap",
+    });
+    if (props?.type === 'view') {
+      map.setOptions({
+        disableDefaultUI: true,
+        zoomControl: false
+      });
+    }
+    else {
+      map.setOptions({
+        zoomControl: true
+      });
+    }
   };
 
   const renderCoordinate = (paths) => {
     coordinates = [];
     let position = 0;
-    paths.map((location) => {
-      if (position % 10 === 0) {
-        coordinates.push({ lat: location[1], lng: location[0] });
-        bounds.extend({ lat: location[1], lng: location[0] });
+    paths?.map((location) => {
+      if (location?.length > 0) {
+        if (position % 10 === 0) {
+          coordinates.push({ lat: location[1], lng: location[0] });
+          bounds.extend({ lat: location[1], lng: location[0] });
+        }
+        position++;
       }
-      position++;
       return true;
     });
   };
@@ -73,7 +104,7 @@ const GoogleCityPolygonMap = (props) => {
       }
 
       if (coordinates.length > 1) {
-        props.handleCordinateVal(coordinates);
+        handleCordinateVal(coordinates);
         sub_area = new window.google.maps.Polygon({
           paths: coordinates,
           strokeColor: color[1],
@@ -85,8 +116,18 @@ const GoogleCityPolygonMap = (props) => {
         });
 
         sub_area.setMap(map);
-        map.setOptions({ maxZoom: 15 });
+        map.setOptions({
+          maxZoom: 10,
+          // zoomControlOptions: {
+          //   position: window.google.maps.ControlPosition.RIGHT_CENTER,
+          // },
+        });
+        // const latitude = coords?.lat ? coords?.lat : -6.226996;
+        // const longitude = coords?.lng ? coords?.lng : 106.819894;
+        // var center = new window.google.maps.LatLng(latitude, longitude);
+        // bounds.extend(center);
         map.fitBounds(bounds);
+        // map.setCenter(center);
 
         coordinates = [];
       }
@@ -94,16 +135,43 @@ const GoogleCityPolygonMap = (props) => {
     // });
   };
 
-  const handleChange = (option) => {
-    initMap();
-    renderToMaps(option);
+  const renderMarkerToMap = (coordinate) => {
+    if (coordinate?.lat) {
+      const latitude = coordinate?.lat ? coordinate?.lat : -6.226996;
+      const longitude = coordinate?.lng ? coordinate?.lng : 106.819894;
+      let center = new window.google.maps.LatLng(latitude, longitude);
+      if (coordinate?.lat) {
+        new window.google.maps.Marker({
+          position: {
+            lat: coordinate?.lat ? coordinate?.lat : -6.226996,
+            lng: coordinate?.lng ? coordinate?.lng : 106.819894,
+          },
+          map: map,
+        });
+        map.setOptions({
+          maxZoom: 10,
+        });
+        if (geofenceRadius !== "") {
+          new window.google.maps.Circle({
+            center: center,
+            map: map,
+            radius: geofenceRadius, // IN METERS.
+            // fillOpacity: 0.3,
+            strokeColor: "#ff0000",
+            // strokeWeight: 0         // DON'T SHOW CIRCLE BORDER.
+          });
+        }
+      }
+      bounds.extend(center);
+      map.fitBounds(bounds);
+    }
   };
 
   return (
     <>
       <div
         className="maps"
-        id="cityPolygonmap"
+        id={props?.id ? "cityPolygonmap" + props?.id : "cityPolygonmap"}
         style={{ height: "100%" }}
       ></div>
     </>

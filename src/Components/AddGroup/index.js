@@ -1,22 +1,19 @@
-import React, { useState, useMemo, useEffect } from "react";
-import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
+import React, { useState, useEffect } from "react";
+import { Col, Row, Form, Button, Modal } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { Multiselect } from "multiselect-react-dropdown";
-import closeIcon from "../../assets/images/close.svg";
 import addLocation from "../../assets/images/add_location.svg";
-
 import {
   getLocationDetail,
   saveLocationGroup,
   setInitialVal,
   getLocationGroupsList,
 } from "../../Redux/Action/locationAction.js";
-import Tooltip from "@material-ui/core/Tooltip";
+
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
-import AddLocation from "../AddLocation";
 
 const AddGroup = (props) => {
   const { show, handleClose } = props;
@@ -39,7 +36,7 @@ const AddGroup = (props) => {
 
   useEffect(() => {
     let temp = [];
-    allLocation?.results?.map((data) => {
+    allLocation?.results?.forEach((data) => {
       temp.push({ id: data.id, name: data.name, address: data.address });
     });
     setLocation(temp);
@@ -47,7 +44,7 @@ const AddGroup = (props) => {
 
   useEffect(() => {
     let temp = [];
-    allCustomer?.results?.map((data) => {
+    allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
         name: data.customer_name,
@@ -71,19 +68,20 @@ const AddGroup = (props) => {
       }
       dispatch(getLocationGroupsList());
       dispatch(setInitialVal());
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocationGroup]);
 
   useEffect(() => {
     dispatch(getLocationDetail());
     dispatch(getAllCustomers());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const createLocationTypeGroup = (e) => {
     setbuttonType(e.target.name);
     let tempLocation = [];
     locationTypeGroupLocation &&
-      locationTypeGroupLocation?.map((data) => tempLocation.push(data.id));
+      locationTypeGroupLocation?.forEach((data) => tempLocation.push(data.id));
     let requiredCheck = false;
     if (locationTypeGroupName === "") {
       toast.error("Please Enter Name");
@@ -97,24 +95,23 @@ const AddGroup = (props) => {
       return false;
     }
     let tempCustomers = [];
-    Customers &&
-      Customers?.map((data) => tempCustomers.push(data.id));
+    Customers && Customers?.map((data) => tempCustomers.push(data.id));
     const requestData = {
       name: locationTypeGroupName,
       description: locationTypeGroupDescription,
       location: tempLocation,
-      customer: tempCustomers
+      customer: tempCustomers,
     };
     dispatch(saveLocationGroup(requestData));
   };
 
-  const handleRemoveGroupedLocation = (id) => {
-    setLocationTypeGroupLocation((locationTypeGroupLocation) =>
-      locationTypeGroupLocation.filter((locationGroupLoc) => {
-        return locationGroupLoc.id !== id;
-      })
-    );
-  };
+  // const handleRemoveGroupedLocation = (id) => {
+  //   setLocationTypeGroupLocation((locationTypeGroupLocation) =>
+  //     locationTypeGroupLocation.filter((locationGroupLoc) => {
+  //       return locationGroupLoc.id !== id;
+  //     })
+  //   );
+  // };
 
   return (
     <>
@@ -169,48 +166,19 @@ const AddGroup = (props) => {
                     options={location}
                     displayValue="name"
                     selectedValues={locationTypeGroupLocation}
-                    onSelect={(data) =>
-                      setLocationTypeGroupLocation(data)
-                    }
-                    onRemove={(data) =>
-                      setLocationTypeGroupLocation(data)
-                    }
-                    
+                    onSelect={(data) => setLocationTypeGroupLocation(data)}
+                    onRemove={(data) => setLocationTypeGroupLocation(data)}
                   />
-                   <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
+                  <div className="position-relative">
+                    {" "}
+                    <button className="add-location-icon">
+                      {" "}
+                      <img src={addLocation} className alt="" />{" "}
+                    </button>{" "}
+                  </div>
                 </Form.Group>
               </Col>
 
-              {/* <Col lg={6}>
-                <Form.Group className="mb-3 zone-type-created" controlId="">
-                  <Form.Label>Grouped Locations</Form.Label>
-                  <div className="grouped-locations-box">
-                    {locationTypeGroupLocation.length > 0 &&
-                      locationTypeGroupLocation.map((locadata, index) => (
-                        <div className="grouped-locations-list">
-                          <h3>{locadata.name}</h3>
-                          <Tooltip
-                            title={locadata.address}
-                            className="mytooltip"
-                          >
-                            <div className="grouped-address-cite">
-                              <span>{locadata.address.substr(0, 10)}</span>
-                            </div>
-                          </Tooltip>
-                          <a
-                            href="#"
-                            className="location-list-close-icon"
-                            onClick={() =>
-                              handleRemoveGroupedLocation(locadata.id)
-                            }
-                          >
-                            <img src={closeIcon} alt="remove" />
-                          </a>
-                        </div>
-                      ))}
-                  </div>
-                </Form.Group>
-              </Col> */}
               {CheckIsItAccessible("assignCustomer", "location_group") && (
                 <Col lg={12} className="my-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
@@ -222,8 +190,10 @@ const AddGroup = (props) => {
                     onRemove={(data) => setCustomers(data)}
                   />
                   <div className="position-relative">
-                    <a href="#" className="add-location-icon">
-                      <img src={addLocation} className alt="" /> </a></div>
+                    <button className="add-location-icon">
+                      <img src={addLocation} className alt="" />
+                    </button>
+                  </div>
                 </Col>
               )}
             </Row>

@@ -39,7 +39,8 @@ export const getAllZones = (allZones) => {
 export const saveZone = (data) => (dispatch) =>
   axios
     .post("/zone/addZone/", data)
-    .then((response) => dispatch(getZoneCreatedSuccess(response.status)));
+    .then((response) => dispatch(getZoneCreatedSuccess(response)))
+    .catch((error) => dispatch(getZoneCreatedSuccess(error.response)))
 
 export const getZoneCreatedSuccess = (AddedZone) => {
   return { type: SUCCESS_ADD_ZONE, payload: AddedZone };
@@ -112,7 +113,8 @@ export const getAllZoneGroups = (allZoneGroups) => {
 export const saveZoneGroup = (data) => (dispatch) =>
   axios
     .post("/zone/addZoneGroup/", data)
-    .then((response) => dispatch(getZoneGroupCreatedSuccess(response.status)));
+    .then((response) => dispatch(getZoneGroupCreatedSuccess(response)))
+    .catch((error) => dispatch(getZoneGroupCreatedSuccess(error.response)))
 
 export const getZoneGroupCreatedSuccess = (AddedZoneGroup) => {
   return { type: SUCCESS_ADD_ZONE_GROUP, payload: AddedZoneGroup };

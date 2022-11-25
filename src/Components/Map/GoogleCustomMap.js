@@ -5,7 +5,6 @@ import Map from "./Map";
 
 const GoogleCustomMap = (props) => {
   const { address, coords, geofenceRadius, type } = props;
-  console.log("check coords ===> ", coords);
   const [data, setData] = useState({
     id: 1,
     name: "",
@@ -23,8 +22,8 @@ const GoogleCustomMap = (props) => {
     setData({
       id: 1,
       name: address,
-      latitude: coords?.lat,
-      longitude: coords?.lng,
+      latitude: coords?.lat ? coords?.lat : -34,
+      longitude: coords?.lng ? coords?.lng : 151,
       circle: {
         radius: geofenceRadius,
         options: {
@@ -34,13 +33,15 @@ const GoogleCustomMap = (props) => {
     });
   }, [props]);
 
+  console.log("check let long  ==> ", data?.latitude, data?.longitude, data);
+
   return (
     <Map
       type={props.type}
       center={{ lat: data?.latitude, lng: data?.longitude }}
       zoom={12}
       place={data}
-      googleMapURL="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtlbx-qwXcC0WrPsF7tPuWUgv1OQABCc4"
+      googleMapURL="https://maps.googleapis.com/maps/api/js?key=AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU"
       loadingElement={<div style={{ height: `100%` }} />}
       containerElement={<div style={{ height: `300px` }} />}
       mapElement={<div style={{ height: `100%` }} />}
