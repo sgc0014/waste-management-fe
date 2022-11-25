@@ -218,7 +218,6 @@ function ZoneGroup() {
   //End Location Type Delete
 
   function deleteLocationTypeGroup() {
-    console.log("Delete Button Activated : ");
     dispatch(deleteSingleZoneGroup(locationTypeGroupDeleteId));
   }
 

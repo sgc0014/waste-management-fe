@@ -77,7 +77,7 @@ const SideBar = () => {
   const myPorfileRef = useRef(null);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
-  const { user_id, profile_image } = AuthData || {};
+  const { profile_image } = AuthData || {};
   const {
     showAddNewContract,
     contractActionType,
@@ -94,12 +94,12 @@ const SideBar = () => {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [confrimModalTitle, setConfirmModalTitle] = useState("");
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
-  console.log("profileImage => ", userProfile, profile_image)
+
   var profileImage = userProfile?.profile_image
     ? "https://api.genio.co.il" + userProfile?.profile_image
     : profile_image
-      ? "https://api.genio.co.il" + profile_image
-      : avatar;
+    ? "https://api.genio.co.il" + profile_image
+    : avatar;
 
   useOutsideAlerter(myPorfileRef, setshowUserDetail);
 
@@ -139,7 +139,6 @@ const SideBar = () => {
 
   useEffect(() => {
     if (currentAction === "DELETE_SINGLE_CONTRACT") {
-      console.log("deletedContractDetails", deletedContractDetails);
       if (deletedContractDetails.status === 204) {
         setShowConfirmModal(false);
         toast.success("Contract deleted successfully");
@@ -232,26 +231,26 @@ const SideBar = () => {
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
                             localStorage.getItem("role") === "admin") && (
-                              // {CheckIsItAccessible("menu", "contract") ? (
-                              <Nav.Link
-                                onClick={() => navigate("/contracts")}
-                                className={
+                            // {CheckIsItAccessible("menu", "contract") ? (
+                            <Nav.Link
+                              onClick={() => navigate("/contracts")}
+                              className={
+                                location.pathname.includes("contracts")
+                                  ? "active"
+                                  : ""
+                              }
+                            >
+                              <img
+                                src={
                                   location.pathname.includes("contracts")
-                                    ? "active"
-                                    : ""
+                                    ? listicon1
+                                    : listicon1_inactive
                                 }
-                              >
-                                <img
-                                  src={
-                                    location.pathname.includes("contracts")
-                                      ? listicon1
-                                      : listicon1_inactive
-                                  }
-                                  alt=""
-                                />
-                                {/* <MdDashboard />{" "} */}
-                              </Nav.Link>
-                            )}
+                                alt=""
+                              />
+                              {/* <MdDashboard />{" "} */}
+                            </Nav.Link>
+                          )}
 
                           <Nav.Link
                           // onClick={() => navigate("/roles")}
@@ -351,11 +350,12 @@ const SideBar = () => {
                               {allContracts?.results?.map((data) => {
                                 return (
                                   <div
-                                    className={`${showAddNewContract &&
+                                    className={`${
+                                      showAddNewContract &&
                                       currentlySelectedContract?.id === data?.id
-                                      ? "active"
-                                      : ""
-                                      } contract-main d-flex align-items-center mt-4`}
+                                        ? "active"
+                                        : ""
+                                    } contract-main d-flex align-items-center mt-4`}
                                   >
                                     <div
                                       className="d-flex"
@@ -377,9 +377,9 @@ const SideBar = () => {
                                     <div
                                       className={
                                         showAddNewContract &&
-                                          currentlySelectedContract?.id ===
+                                        currentlySelectedContract?.id ===
                                           data?.id &&
-                                          contractActionType === "edit"
+                                        contractActionType === "edit"
                                           ? "contract-detail-mouse-icon active"
                                           : "contract-detail-mouse-icon"
                                       }
@@ -516,14 +516,14 @@ const SideBar = () => {
                       ""
                     )}
                     {path !== "/" &&
-                      path !== "/register" &&
-                      path !== "/users" &&
-                      path !== "/roles" &&
-                      path !== "/myprofile" &&
-                      path !== "/generalSettings" &&
-                      path !== "/admin/setup" &&
-                      path !== "/admin/general" &&
-                      path.indexOf("userdetail") === -1 ? (
+                    path !== "/register" &&
+                    path !== "/users" &&
+                    path !== "/roles" &&
+                    path !== "/myprofile" &&
+                    path !== "/generalSettings" &&
+                    path !== "/admin/setup" &&
+                    path !== "/admin/general" &&
+                    path.indexOf("userdetail") === -1 ? (
                       <div>
                         {path !== "/contracts" && (
                           <>
@@ -547,7 +547,7 @@ const SideBar = () => {
                                         <Nav.Link
                                           className={
                                             path === "/location" ||
-                                              path === "/zones"
+                                            path === "/zones"
                                               ? "active"
                                               : ""
                                           }
@@ -677,13 +677,13 @@ const SideBar = () => {
                                     </Accordion.Item>
                                     {localStorage.getItem("role") !==
                                       "customerAdmin" &&
-                                      localStorage.getItem("role") !==
+                                    localStorage.getItem("role") !==
                                       "customer" &&
-                                      (CheckIsItAccessible("menu", "customer") ||
-                                        CheckIsItAccessible(
-                                          "menu",
-                                          "customer_type"
-                                        )) ? (
+                                    (CheckIsItAccessible("menu", "customer") ||
+                                      CheckIsItAccessible(
+                                        "menu",
+                                        "customer_type"
+                                      )) ? (
                                       <Accordion.Item eventKey="1">
                                         <Accordion.Header>
                                           {/* <TiGroup /> */}
@@ -748,11 +748,11 @@ const SideBar = () => {
                                       ""
                                     )}
                                     {CheckIsItAccessible("menu", "vehicle") ||
-                                      CheckIsItAccessible(
-                                        "menu",
-                                        "vehicle_group"
-                                      ) ||
-                                      CheckIsItAccessible("menu", "driver") ? (
+                                    CheckIsItAccessible(
+                                      "menu",
+                                      "vehicle_group"
+                                    ) ||
+                                    CheckIsItAccessible("menu", "driver") ? (
                                       <Accordion.Item eventKey="2">
                                         <Accordion.Header>
                                           <img src={listicon7} alt="" />
@@ -827,7 +827,7 @@ const SideBar = () => {
                                 </div>
                                 {(CheckIsItAccessible("menu", "object") ||
                                   CheckIsItAccessible("menu", "city")) &&
-                                  localStorage.getItem("role") === "admin" ? (
+                                localStorage.getItem("role") === "admin" ? (
                                   <p>Objects & Fields Properties</p>
                                 ) : (
                                   ""
@@ -839,15 +839,15 @@ const SideBar = () => {
                                     )}
                                   >
                                     {localStorage.getItem("role") === "admin" &&
-                                      (CheckIsItAccessible("menu", "object") ||
-                                        CheckIsItAccessible(
-                                          "menu",
-                                          "object_property"
-                                        ) ||
-                                        CheckIsItAccessible(
-                                          "menu",
-                                          "object_type"
-                                        )) ? (
+                                    (CheckIsItAccessible("menu", "object") ||
+                                      CheckIsItAccessible(
+                                        "menu",
+                                        "object_property"
+                                      ) ||
+                                      CheckIsItAccessible(
+                                        "menu",
+                                        "object_type"
+                                      )) ? (
                                       <Accordion.Item eventKey="0">
                                         <Accordion.Header
                                           onClick={() => navigate("/objects")}
@@ -923,7 +923,10 @@ const SideBar = () => {
                                       ""
                                     )}
                                     {CheckIsItAccessible("menu", "city") ? (
-                                      <Accordion.Item eventKey="4" className="citiesAccordion">
+                                      <Accordion.Item
+                                        eventKey="4"
+                                        className="citiesAccordion"
+                                      >
                                         <Accordion.Header
                                           onClick={() => navigate("/cities")}
                                         >
