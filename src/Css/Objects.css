@@ -7,9 +7,11 @@
     border-radius: 6.175px;
     padding: 5px 14px;
 }
-.two-field-model input:first-child{
+
+.two-field-model input:first-child {
     padding: 0;
 }
+
 .view-object-input-box {
     background: #FFFFFF;
     border: 1px solid #E9E9ED;
@@ -40,6 +42,7 @@
     justify-content: space-between;
     width: fit-content;
 }
+
 .view-object-input-box ul li span img {
     width: 19px;
     opacity: 0.5;
@@ -89,4 +92,11 @@
 
 .dashboard-table.object-type-table .table thead tr th:nth-child(5) {
     width: 10%;
+}
+
+.new-wastemgmt-model.new-object .custom-input {
+    background-color: #FFFFFF;
+    border: 1px solid #E9E9ED;
+    border-radius: 6.175px;
+    width: 50%;
 }

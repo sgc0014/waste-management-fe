@@ -12,6 +12,7 @@
     margin-top: 32px;
     /* min-height: 406px; */
     min-height: 296px;
+    height: 100%;
 }
 
 .role-cards p {

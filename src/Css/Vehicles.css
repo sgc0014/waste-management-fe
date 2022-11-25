@@ -269,3 +269,11 @@ select.custom-select.form-select {
 .form-check-inline {
   display: inline-flex;
 }
+.model-link{
+  font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+color: #A1A5B7;
+text-decoration: none;
+}

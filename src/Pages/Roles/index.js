@@ -205,7 +205,7 @@ const Roles = () => {
                   });
                   return (
                     <>
-                      <Col xl={5} lg={6}>
+                      <Col xl={5} lg={6} className="mb-3">
                         <div className="role-cards">
                           <div className="role-name-edit">
                             <h3>{data.name}</h3>

@@ -736,7 +736,7 @@ function VehicleGroups() {
                 <Modal.Body>
                   <Form>
                     <Row>
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Vehicle Group Name
@@ -755,7 +755,7 @@ function VehicleGroups() {
                       </Col>
                       <div className="">
                         <Row>
-                          <Col lg={12}>
+                          <Col lg={6}>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
                               controlId=""
@@ -806,7 +806,7 @@ function VehicleGroups() {
                           </Col> */}
                         </Row>
                       </div>
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link City</Form.Label>
                           <Multiselect
@@ -827,7 +827,7 @@ function VehicleGroups() {
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
                         <>
-                          <Col lg={12}>
+                          <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
                                 Assign to Customer
@@ -852,7 +852,7 @@ function VehicleGroups() {
                           </Col>
                         </>
                       )}
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Status</Form.Label>
                           <Form.Select
@@ -867,7 +867,7 @@ function VehicleGroups() {
                           </Form.Select>
                         </Form.Group>
                       </Col>
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Object</Form.Label>
                           <Multiselect
@@ -885,7 +885,7 @@ function VehicleGroups() {
                           </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Location Type</Form.Label>
                           <Multiselect
@@ -902,7 +902,7 @@ function VehicleGroups() {
                           </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Location</Form.Label>
                           <Multiselect
@@ -919,7 +919,7 @@ function VehicleGroups() {
                           </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Zone</Form.Label>
                           <Multiselect

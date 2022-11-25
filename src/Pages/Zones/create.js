@@ -678,7 +678,7 @@ const AddZone = () => {
                           </Col>
 
                           <Col lg={12}>
-                            <div className="new-zone-map">
+                            <div className="new-zone-map mb-3">
                               {/* <MapboxMap
                                 onChange={handleCoordinates}
                                 coords={coords}
@@ -702,22 +702,18 @@ const AddZone = () => {
                           </Col> */}
 
                           <Row>
-                            <h6 className="add-vehicles-label">
-                              Add Vehicles to Zone
-                            </h6>
+                       
                             <Col lg={12}>
                               <Form.Group
                                 className="mb-3 zone-type-created add-location-field"
-                                controlId=""
-                              >
-                                <Form.Label>Add Vehicle(s)</Form.Label>
+                                controlId="">
+                                <Form.Label>Add Vehicles to Zone</Form.Label>
                                 <Multiselect
                                   options={MultipleVehicle}
                                   displayValue="name"
                                   selectedValues={SelectedVehicles}
                                   onSelect={(data) => setSelectedVehicles(data)}
-                                  onRemove={(data) => setSelectedVehicles(data)}
-                                />
+                                  onRemove={(data) => setSelectedVehicles(data)}/>
                                 <div className="position-relative">
                                   <button className="add-location-icon">
                                     <img src={addLocation} className alt="" />
@@ -1060,13 +1056,13 @@ const AddZone = () => {
                     ></Wrapper>
                   </div>
                   <Row>
-                    <h6 className="add-vehicles-label">Add Vehicles to Zone</h6>
+                    {/* <h6 className="add-vehicles-label">Add Vehicles to Zone</h6> */}
                     <Col lg={12}>
                       <Form.Group
-                        className="mb-3 zone-type-created add-location-field vehicle-label"
+                        className="my-3 zone-type-created add-location-field vehicle-label"
                         controlId=""
                       >
-                        <Form.Label>Add Vehicle</Form.Label>
+                        <Form.Label>Add Vehicles to Zone</Form.Label>
                         <Multiselect
                           options={MultipleVehicle}
                           displayValue="name"

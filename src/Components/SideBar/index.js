@@ -170,7 +170,26 @@ const SideBar = () => {
       else return null;
     } else return null;
   };
-
+  const DashboardTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Dashboard
+    </Tooltip>
+  );
+  const ContractTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Contract 
+    </Tooltip>
+  );
+  const RoleTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Role
+    </Tooltip>
+  );
+  const UserTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      User
+    </Tooltip>
+  );
   return (
     <>
       <ConfrimModal
@@ -209,31 +228,37 @@ const SideBar = () => {
                         <Navbar.Brand
                           className="logoImage"
                           onClick={() => navigate("/dashboard")}>
-                            <img src={SidebarlogoImage} alt="" />
+                          <img src={SidebarlogoImage} alt="" />
                         </Navbar.Brand>
                         <Nav className="">
-                          <Nav.Link
-                            onClick={() => navigate("/location")}
-                            className={
-                              location.pathname.includes("location")
-                                ? "active"
-                                : ""
-                            }
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={DashboardTooltip}
                           >
-                            <img
-                              src={
+                            <Nav.Link
+                              onClick={() => navigate("/location")}
+                              className={
                                 location.pathname.includes("location")
-                                  ? listicon2
-                                  : listicon2_inactive
-                              }
-                              alt=""
-                            />
-                            {/* <MdOutlineWork /> */}
-                          </Nav.Link>
+                                  ? "active"
+                                  : ""}>
+                              <img
+                                src={
+                                  location.pathname.includes("location")
+                                    ? listicon2
+                                    : listicon2_inactive} alt="" />
+                              {/* <MdOutlineWork /> */}
+                            </Nav.Link>
+                          </OverlayTrigger>
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
                             localStorage.getItem("role") === "admin") && (
                               // {CheckIsItAccessible("menu", "contract") ? (
+                                <OverlayTrigger
+                                placement="right"
+                                delay={{ show: 250, hide: 400 }}
+                                overlay={ContractTooltip}
+                              >
                               <Nav.Link
                                 onClick={() => navigate("/contracts")}
                                 className={
@@ -251,11 +276,16 @@ const SideBar = () => {
                                 />
                                 {/* <MdDashboard />{" "} */}
                               </Nav.Link>
+                               </OverlayTrigger>
                             )}
-
+                             <OverlayTrigger
+                                placement="right"
+                                delay={{ show: 250, hide: 400 }}
+                                overlay={RoleTooltip}
+                              >
                           <Nav.Link
-                            // onClick={() => navigate("/dashboard")}
-                            // className={location.pathname.includes("dashboard") ? "active" : ""}
+                          // onClick={() => navigate("/dashboard")}
+                          // className={location.pathname.includes("dashboard") ? "active" : ""}
                           >
                             <img
                               src={
@@ -267,8 +297,13 @@ const SideBar = () => {
                             />
                             {/* <RiBarChartLine />{" "} */}
                           </Nav.Link>
-
+                          </OverlayTrigger>
                           {CheckIsItAccessible("menu", "user") ? (
+                              <OverlayTrigger
+                              placement="right"
+                              delay={{ show: 250, hide: 400 }}
+                              overlay={UserTooltip}
+                            >
                             <Nav.Link
                               onClick={() => navigate("/users")}
                               className={
@@ -285,6 +320,7 @@ const SideBar = () => {
                               />
                               {/* <RiBarChartLine />{" "} */}
                             </Nav.Link>
+                            </OverlayTrigger>
                           ) : (
                             ""
                           )}
