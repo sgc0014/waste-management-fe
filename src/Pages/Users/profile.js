@@ -307,7 +307,7 @@ const Profile = (props) => {
                         <img alt="profileImage"
                           src={
                             userProfileImage
-                              ? "https://api.genio.co.il" + userProfileImage
+                              ? process.env.REACT_APP_FILE_URL + userProfileImage
                               : avatar
                           }
                         />
