@@ -346,107 +346,113 @@ const SideBar = () => {
                               </p>
                             </>
                           )}
-                          <Button
-                            className="btn btn-fill btn btn-left"
-                            variant=""
-                            onClick={() => {
-                              dispatch(setContractActionType("add"));
-                              dispatch(AddNewContract(true));
-                            }}
-                          >
-                            <span>+</span> <span>Add New Contract</span>
-                          </Button>
-                          {allContracts?.results?.length > 0 && (
-                            <>
-                              <div class="sidebar-view-page-title mt-4 txt-left">
-                                <h6>My Contracts</h6>
-                              </div>
-                              <div className="table-top-left mt-4 justify-content-start">
-                                <Form.Group
-                                  className="search-box"
-                                  controlId="formBasicEmail"
-                                >
-                                  <BiSearch />
-                                  <Form.Control
-                                    type="search"
-                                    placeholder="Search"
-                                    onKeyUp={(e) => e.target.value}
-                                  />
-                                </Form.Group>
-                                <Button
-                                  variant=""
-                                  className="btn btn-filter"
-                                  onClick={() => true}
-                                >
-                                  <HiFilter />
-                                </Button>
-                              </div>
-                              {allContracts?.results?.map((data, index) => {
-                                return (
-                                  <div key={index}
-                                    className={`${showAddNewContract &&
-                                      currentlySelectedContract?.id === data?.id
-                                      ? "active"
-                                      : ""
-                                      } contract-main d-flex align-items-center mt-4`}
-                                  >
-                                    <div
-                                      className="d-flex"
-                                      role="button"
-                                      onClick={() => {
-                                        dispatch(setContractActionType("view"));
-                                        dispatch(GetContract(data.id));
-                                        dispatch(ShowCurrentContract(true));
-                                      }}
+                          <div className="my-contracts-stiky">
+                            <div className="my-contracts-add">
+                              <Button
+                                className="btn btn-fill btn btn-left"
+                                variant=""
+                                onClick={() => {
+                                  dispatch(setContractActionType("add"));
+                                  dispatch(AddNewContract(true));
+                                }}
+                              >
+                                <span>+</span> <span>Add New Contract</span>
+                              </Button>
+                            </div>
+                            {allContracts?.results?.length > 0 && (
+                              <>
+                                <div className="my-contracts-stiky-inner">
+                                  <div class="sidebar-view-page-title pt-4 mt-0 txt-left">
+                                    <h6>My Contracts</h6>
+                                  </div>
+                                  <div className="table-top-left mt-4 justify-content-start">
+                                    <Form.Group
+                                      className="search-box"
+                                      controlId="formBasicEmail"
                                     >
-                                      <div className="contract-sidebar-icon">
-                                        <img src={contractsIcon} alt="" />
-                                      </div>
-                                      <div className="contract-detail">
-                                        <h5>{data.contract_name}</h5>
-                                        <p>By {data?.created_by?.username}</p>
-                                      </div>
-                                    </div>
-                                    <div
-                                      className={
-                                        showAddNewContract &&
-                                          currentlySelectedContract?.id ===
-                                          data?.id &&
-                                          contractActionType === "edit"
-                                          ? "contract-detail-mouse-icon active"
-                                          : "contract-detail-mouse-icon"
-                                      }
+                                      <BiSearch />
+                                      <Form.Control
+                                        type="search"
+                                        placeholder="Search"
+                                        onKeyUp={(e) => e.target.value}
+                                      />
+                                    </Form.Group>
+                                    <Button
+                                      variant=""
+                                      className="btn btn-filter"
+                                      onClick={() => true}
                                     >
-                                      <button
+                                      <HiFilter />
+                                    </Button>
+                                  </div>
+                                </div>
+                                {allContracts?.results?.map((data, index) => {
+                                  return (
+                                    <div key={index}
+                                      className={`${showAddNewContract &&
+                                        currentlySelectedContract?.id === data?.id
+                                        ? "active"
+                                        : ""
+                                        } contract-main d-flex align-items-center mt-4`}
+                                    >
+                                      <div
+                                        className="d-flex"
+                                        role="button"
                                         onClick={() => {
-                                          dispatch(
-                                            setContractActionType("edit")
-                                          );
+                                          dispatch(setContractActionType("view"));
                                           dispatch(GetContract(data.id));
                                           dispatch(ShowCurrentContract(true));
                                         }}
                                       >
-                                        <img
-                                          src={settings_sidebar}
-                                          alt="settings_sidebar"
-                                        />
-                                      </button>
-                                      <button
-                                        onClick={() =>
-                                          handleDeleteContract(data?.id)
+                                        <div className="contract-sidebar-icon">
+                                          <img src={contractsIcon} alt="" />
+                                        </div>
+                                        <div className="contract-detail">
+                                          <h5>{data.contract_name}</h5>
+                                          <p>By {data?.created_by?.username}</p>
+                                        </div>
+                                      </div>
+                                      <div
+                                        className={
+                                          showAddNewContract &&
+                                            currentlySelectedContract?.id ===
+                                            data?.id &&
+                                            contractActionType === "edit"
+                                            ? "contract-detail-mouse-icon active"
+                                            : "contract-detail-mouse-icon"
                                         }
                                       >
-                                        <img
-                                          src={delete_sidebar}
-                                          alt="delete_sidebar"
-                                        />{" "}
-                                      </button>
+                                        <button
+                                          onClick={() => {
+                                            dispatch(
+                                              setContractActionType("edit")
+                                            );
+                                            dispatch(GetContract(data.id));
+                                            dispatch(ShowCurrentContract(true));
+                                          }}
+                                        >
+                                          <img
+                                            src={settings_sidebar}
+                                            alt="settings_sidebar"
+                                          />
+                                        </button>
+                                        <button
+                                          onClick={() =>
+                                            handleDeleteContract(data?.id)
+                                          }
+                                        >
+                                          <img
+                                            src={delete_sidebar}
+                                            alt="delete_sidebar"
+                                          />{" "}
+                                        </button>
+                                      </div>
                                     </div>
-                                  </div>
-                                );
-                              })}
-                            </>
-                          )}
+                                  );
+                                })}
+                              </>
+                            )}
+                          </div>
                         </div>
                       </div>
                     ) : (

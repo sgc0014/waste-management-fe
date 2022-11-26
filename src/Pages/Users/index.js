@@ -611,7 +611,7 @@ const Users = () => {
           {/* Add User model  */}
           <Modal
             show={addUserShow}
-            className="invite-new-user-model"
+            className="invite-new-user-model invite-new-user-model-custom"
             onHide={addUserHandleClose}
           >
             <Modal.Header closeButton>

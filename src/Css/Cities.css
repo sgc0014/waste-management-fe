@@ -470,12 +470,15 @@ ul.show-location-list li span {
     flex: 0 0 auto;
     border-radius: 100px;
 }
-ul.show-location-list li span{
+
+ul.show-location-list li span {
     margin-right: 15px;
 }
-ul.show-location-list .form-switch{
+
+ul.show-location-list .form-switch {
     margin-left: 15px;
 }
+
 ul.show-location-list li span.blue {
     background: #3292EB;
 }
@@ -537,20 +540,25 @@ ul.show-location-list li span.light-orange {
     .city-map-box {
         text-align: center;
     }
-    .city-data-box{
+
+    .city-data-box {
         gap: 5px;
     }
-    .data-box{
+
+    .data-box {
         padding: 10px;
-    max-width: 100px;
+        max-width: 100px;
     }
-    .city-details-text{
+
+    .city-details-text {
         margin-left: 10px;
     }
-    .btn.city-location-btn-delete{
+
+    .btn.city-location-btn-delete {
         padding: 11px 20px;
     }
-    .city-details-wrp{
+
+    .city-details-wrp {
         padding: 15px;
         flex-wrap: wrap;
     }
@@ -563,3 +571,21 @@ ul.show-location-list li span.light-orange {
 }
 
 @media (max-width: 479px) {}
+
+.add-new-customer-modal-in {
+    color: #7239EA;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    padding: 11px 18px;
+    border: 1px solid #7239EA;
+    border-radius: 6.175px;
+    margin-left: 15px;
+    background-color: transparent;
+}
+
+.add-new-customer-modal-in:hover {
+    color: #7239EA;
+    border: 1px solid #7239EA;
+    background-color: transparent;
+}
