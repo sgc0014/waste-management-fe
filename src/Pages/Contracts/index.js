@@ -28,14 +28,13 @@ import { ToastContainer, toast } from "react-toastify";
 import {
   getAllContracts,
   AddContract,
-  InviteContractMember,
+  InviteContractUserMember,
   setInitialVal,
   AddContractGeneralSetting,
   AddNewContract,
   GetServiceLevel,
   GetServices,
   AddContractMapCoverage,
-  // GetInvitedCustomerAdmin,
   GetInvitedCustomerUser,
   GetContractGeneralSetting,
   GetContractMapCoverage,
@@ -47,7 +46,9 @@ import {
   handleShowLoader,
   InviteContractAdmin,
   GetInvitedServiceProvider,
-  GetInvitedServiceProviderAdmin
+  GetInvitedServiceProviderAdmin,
+  InviteServiceProvider,
+  InvitedServiceProviderAdmin,
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -77,7 +78,10 @@ function Contracts() {
     loadingDeleteSingleCotnract,
     showLoader,
     singleInvitedServicreProvider,
-    // successInvitedContractAdmin,
+    singleInvitedServiceProviderAdmin,
+    successInviteServiceProviderAdmin,
+    successInviteServiceProvider,
+    successInvitedContractAdmin
   } = useSelector((state) => state.contractReducer);
 
   const [ContractName, setContractName] = useState("");
@@ -92,6 +96,7 @@ function Contracts() {
   const [contractTab, setcontractTab] = useState("accountInfo");
   const [ContractId, setContractId] = useState("");
   const [CustomerId, setCustomerId] = useState("");
+  const [ContractUserId, setContractUserId] = useState("");
   // const [TotalContactMembersInvited, setTotalContactMembersInvited] =
   //   useState(0);
   const [Country, setCountry] = useState("");
@@ -121,9 +126,13 @@ function Contracts() {
   // const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
   const [SeviceLevelChecked, setSeviceLevelChecked] = useState(false);
   const [ContractCreatedAt, setContractCreatedAt] = useState("");
-
+  const [disableCutomerAdminResend, setdisableCutomerAdminResend] = useState(true);
+  const [disableCutomerResend, setdisableCutomerResend] = useState(true);
   const [ContractAdminEmail, setContractAdminEmail] = useState("");
   const [ContractAdminInvitation, setContractAdminInvitation] = useState({});
+  const [ContractCustomerInvitation, setContractCustomerInvitation] = useState({});
+  const [ContractCustomerEmail, setContractCustomerEmail] = useState("");
+  const [existContactActionType, setexistContactActionType] = useState("");
   const isLoading =
     loadingDeleteSingleCotnract || loadingSingleCotnract || showLoader;
   let ContractReadOnly = contractActionType === "view";
@@ -136,7 +145,7 @@ function Contracts() {
   }, []);
 
   useEffect(() => {
-    if (currentAction === "SHOW_ADD_NEW_CONTRACT") {
+    if (currentAction === "SHOW_ADD_NEW_CONTRACT" || currentAction === "SHOW_CURRENT_CONTRACT") {
       setContractName("");
       setContractEndDate("");
       setContractStartDate("");
@@ -146,7 +155,7 @@ function Contracts() {
       setAddress("");
       // setCurrentIndex("");
       setContactMembers([
-        { email: "", role: "", invited: false, added: false },
+        // { email: "", role: "", invited: false, added: false },
       ]);
       setTimeZone("");
       setHourFormat("");
@@ -164,7 +173,9 @@ function Contracts() {
       setNumberOfCities("");
       setNumberOfZones("");
       setContractAdminInvitation({});
+      setContractCustomerInvitation({});
       setContractAdminEmail("");
+      setContractCustomerEmail("");
     }
 
     if (currentAction === "SHOW_CURRENT_CONTRACT") {
@@ -270,15 +281,8 @@ function Contracts() {
     } else if (type === "contractMembers") {
       let requiredCheck = false;
       var invitedMembers = ContactMembers[0]?.invited;
-      if (!ContractAdminInvitation?.email) {
-        toast.error(
-          `Please invite ${ContractType === "customer" ? "Customer " : "Service Provider "
-          }`
-        );
-        requiredCheck = true;
-      }
-      if (!invitedMembers && contractActionType === "add") {
-        toast.error("Please invite atleast one contact member");
+      if ((!ContractAdminInvitation?.email || !ContractCustomerInvitation?.email) && contractActionType === "add") {
+        toast.error("Please invite contact member");
         requiredCheck = true;
       }
       if (requiredCheck) {
@@ -365,9 +369,20 @@ function Contracts() {
       }
 
       /* second step */
-
+      /* invite customer */
       dispatch(
-        InviteContractAdmin(
+        InviteServiceProvider(
+          {
+            ...ContractCustomerInvitation,
+            contract: successAddedContract?.data?.id,
+          },
+          ContractType
+        )
+      );
+
+      /* invite customer admin */
+      dispatch(
+        InvitedServiceProviderAdmin(
           {
             ...ContractAdminInvitation,
             contract: successAddedContract?.data?.id,
@@ -383,19 +398,15 @@ function Contracts() {
             email: row.email,
             contract: successAddedContract?.data?.id,
             process: "add",
+            role: row.role
           };
           if (successAddedContract?.data?.customer) {
             InviteData.customer = successAddedContract?.data?.customer?.id;
-            InviteData.service_provider = "";
           } else {
-            InviteData.service_provider =
+            InviteData.customer =
               successAddedContract?.data?.service_provider?.id;
-            InviteData.customer = "";
           }
-          if (inx > 0) {
-            InviteData.role = row.role;
-          }
-          dispatch(InviteContractMember(InviteData, inx, ContractType));
+          dispatch(InviteContractUserMember(InviteData));
         }
       });
 
@@ -437,25 +448,45 @@ function Contracts() {
   useEffect(() => {
     if (successUpdateContract?.status === 200) {
       /* second step */
+      /* invite customer */
+      dispatch(
+        InviteServiceProvider(
+          {
+            ...ContractCustomerInvitation,
+            contract: ContractId,
+          },
+          ContractType,
+        )
+      );
+
+      /* invite customer admin */
+      dispatch(
+        InvitedServiceProviderAdmin(
+          {
+            ...ContractAdminInvitation,
+            contract: ContractId,
+          },
+          ContractType,
+        )
+      );
+
       var newVal = ContactMembers;
       newVal?.forEach((row, inx) => {
-        if (row.invited && row.added === false) {
+        if (row.invited) {
           var InviteData = {
             email: row.email,
             contract: ContractId,
-            // customer: CustomerId,
+            customer: CustomerId,
+            role: row.role,
+            // process: "add"
           };
-          if (ContractType === "customer") {
-            InviteData.customer = CustomerId;
-            InviteData.service_provider = "";
+          if (row.added) {
+            InviteData.process = "update";
+            InviteData.user_id = row.user_id;
           } else {
-            InviteData.service_provider = CustomerId;
-            InviteData.customer = "";
+            InviteData.process = "add";
           }
-          if (inx > 0) {
-            InviteData.role = row.role;
-          }
-          dispatch(InviteContractMember(InviteData, inx, "update"));
+          dispatch(InviteContractUserMember(InviteData));
         }
       });
 
@@ -493,6 +524,16 @@ function Contracts() {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateContract]);
 
+  useEffect(() => {
+    if (allInvitedCustomerUser?.length > 0) {
+      var newmember = [];
+      allInvitedCustomerUser.map((customerData) => {
+        newmember.push({ email: customerData?.email, role: customerData?.role?.id, invited: true, added: true, user_id: customerData?.id, resend: false });
+      });
+      setContactMembers([...newmember]);
+    }
+  }, [allInvitedCustomerUser]);
+
   const handleAdminInvitation = () => {
     if (ContractAdminEmail === "" || !ContractAdminEmail) {
       toast.error(`Please Enter Email`);
@@ -506,6 +547,21 @@ function Contracts() {
     };
 
     setContractAdminInvitation(adminInvitation);
+  };
+
+  const handleCustomerInvitation = () => {
+    if (ContractCustomerEmail === "" || !ContractCustomerEmail) {
+      toast.error(`Please Enter Email`);
+      return;
+    }
+
+    let customerInvitation = {
+      email: ContractCustomerEmail,
+      contract: ContractId,
+      process: "add",
+    };
+
+    setContractCustomerInvitation(customerInvitation);
   };
 
   const handleMemberInvitation = (indx) => {
@@ -530,7 +586,7 @@ function Contracts() {
     setContactMembers([...newVal]);
   };
 
-  const handleResendMemberInvitation = (email, role, type) => {
+  const handleResendMemberInvitation = (email, role, type, user_id = "") => {
     if (contractActionType === "edit") {
       let requiredCheck = false;
       let inx = 0;
@@ -546,41 +602,73 @@ function Contracts() {
         contract: ContractId,
         // customer: CustomerId,
       };
-      if (ContractType === "customer") {
+      if (type === 'customerUser') {
         InviteData.customer = CustomerId;
-        InviteData.service_provider = "";
-      } else {
-        InviteData.service_provider = CustomerId;
-        InviteData.customer = "";
+        InviteData.user_id = user_id;
+        if (role !== "") {
+          InviteData.role = role;
+          inx++;
+        }
       }
-      if (role !== "") {
-        InviteData.role = role;
-        inx++;
-      }
+      InviteData.process = "update";
+      setexistContactActionType("resend");
       dispatch(handleShowLoader(true));
       if (type === 'customerUser') {
-        dispatch(InviteContractMember(InviteData, inx, "update"));
+        dispatch(InviteContractUserMember(InviteData));
       }
       else {
-        dispatch(InviteContractMember(InviteData, inx, "update"));
+        if (type === 'admin')
+          dispatch(InvitedServiceProviderAdmin(InviteData, ContractType));
+        else
+          dispatch(InviteServiceProvider(InviteData, ContractType));
       }
     }
   };
 
-  // useEffect(() => {
-  //   if(successInvitedContractAdmin === 200) {
-  //     setContractAdminInvitation({})
-  //     setContractAdminEmail("")
-  //   }
-  // },[successInvitedContractAdmin])
-
   useEffect(() => {
-    if (successInvitedContract === 200 && contractActionType === "edit") {
+    if ((successInviteServiceProvider === 200 || successInviteServiceProviderAdmin === 200) && contractActionType === "edit" && existContactActionType==='resend') {
       toast.success("Invitation resend successfully to contact member");
       dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+      setexistContactActionType("");
+    }
+  }, [successInviteServiceProvider, successInviteServiceProviderAdmin])
+
+  useEffect(() => {
+    if(successInvitedContract && existContactActionType==='resend')
+    {
+      if (successInvitedContract?.status === 200 && contractActionType === "edit") {
+        toast.success("Invitation resend successfully to contact member");
+        dispatch(setInitialVal());
+        dispatch(handleShowLoader(false));
+        setexistContactActionType("");
+      }
+      else if(successInvitedContract?.status === 400)
+      {
+        toast.error(successInvitedContract?.data?.detail);
+        dispatch(setInitialVal());
+        dispatch(handleShowLoader(false));
+        setexistContactActionType("");
+      }
+    }  
   }, [successInvitedContract]);
+
+  useEffect(() => {
+    if(successInvitedContractAdmin && existContactActionType==='resend')
+    {
+      if (successInvitedContractAdmin?.status === 200 && contractActionType === "edit") {
+        toast.success("Invitation resend successfully to contact member");
+        dispatch(setInitialVal());
+        dispatch(handleShowLoader(false));
+      }
+      else if(successInvitedContractAdmin?.status === 400)
+      {
+        toast.error(successInvitedContractAdmin?.data?.detail);
+        dispatch(setInitialVal());
+        dispatch(handleShowLoader(false));
+      }
+    }  
+  }, [successInvitedContractAdmin]);
 
   useEffect(() => {
     if (
@@ -631,7 +719,6 @@ function Contracts() {
       }
       dispatch(GetContractGeneralSetting(id));
       dispatch(GetContractMapCoverage(id));
-      // dispatch(GetInvitedCustomerAdmin(id, contract_type));
       dispatch(GetInvitedCustomerUser(id));
       dispatch(GetInvitedServiceProvider(id, contract_type));
       dispatch(GetInvitedServiceProviderAdmin(id, contract_type));
@@ -671,9 +758,38 @@ function Contracts() {
 
   useEffect(() => {
     if (singleInvitedServicreProvider.length > 0) {
-      setContractAdminEmail(singleInvitedServicreProvider[0]?.user?.email);
+      setContractCustomerEmail(singleInvitedServicreProvider[0]?.user?.email);
+      let customerInvitation = {
+        email: singleInvitedServicreProvider[0]?.user?.email,
+        contract: ContractId,
+        process: "update",
+      };
+
+      setContractCustomerInvitation(customerInvitation);
     }
   }, [singleInvitedServicreProvider]);
+
+  useEffect(() => {
+    if (singleInvitedServiceProviderAdmin) {
+      let emailVal = "";
+      if(ContractType === 'service_provider' && singleInvitedServiceProviderAdmin.length > 0)
+      {
+        emailVal = singleInvitedServiceProviderAdmin[0]?.user?.email
+      }
+      else
+      {
+        emailVal = singleInvitedServiceProviderAdmin?.user?.email
+      }
+      setContractAdminEmail(emailVal);
+      let customerInvitation = {
+        email: emailVal,
+        contract: ContractId,
+        process: "update",
+      };
+
+      setContractAdminInvitation(customerInvitation);
+    }
+  }, [singleInvitedServiceProviderAdmin]);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -1428,24 +1544,22 @@ function Contracts() {
                                       <>
                                         <Row style={{ marginBottom: "8px" }}>
                                           <Col lg={4}>
-                                            <Form.Group
+                                            <Form.Group 
                                               className=" align-items-center"
                                               controlId=""
                                             >
                                               <Form.Control
-                                                disabled={
-                                                  ContractReadOnly ||
-                                                  ContractAdminInvitation?.email
-                                                }
                                                 type="email"
                                                 placeholder="email"
-                                                readOnly={contractActionType === "view"}
-                                                value={ContractAdminEmail}
-                                                onChange={(e) =>
-                                                  setContractAdminEmail(
+                                                readOnly={contractActionType === "view" || ContractReadOnly ||
+                                                (ContractCustomerInvitation?.email && contractActionType === "add")}
+                                                value={ContractCustomerEmail}
+                                                onChange={(e) => {
+                                                  setContractCustomerEmail(
                                                     e.target.value
-                                                  )
-                                                }
+                                                  );
+                                                  setdisableCutomerResend(false);
+                                                }}
                                               />
                                             </Form.Group>
                                           </Col>
@@ -1465,13 +1579,13 @@ function Contracts() {
                                                   className="btn"
                                                   variant=""
                                                   onClick={() =>
-                                                    handleAdminInvitation()
+                                                    handleCustomerInvitation()
                                                   }
                                                   disabled={
-                                                    ContractAdminInvitation?.email
+                                                    ContractCustomerInvitation?.email
                                                   }
                                                 >
-                                                  {ContractAdminInvitation?.email
+                                                  {ContractCustomerInvitation?.email
                                                     ? "Invited"
                                                     : "Invite"}
                                                 </Button>
@@ -1486,11 +1600,11 @@ function Contracts() {
                                                     variant=""
                                                     disabled={
                                                       contractActionType ===
-                                                      "view"
+                                                      "view" || disableCutomerResend
                                                     }
                                                     onClick={() =>
                                                       handleResendMemberInvitation(
-                                                        ContractAdminEmail,
+                                                        ContractCustomerEmail,
                                                         "",
                                                         "customer"
                                                       )
@@ -1504,7 +1618,7 @@ function Contracts() {
                                                     variant=""
                                                     disabled={
                                                       contractActionType ===
-                                                      "view"
+                                                      "view" || disableCutomerResend
                                                     }
                                                   >
                                                     {" "}
@@ -1530,169 +1644,92 @@ function Contracts() {
                                         </Form.Label >
                                       </Col >
                                     </Row >
-                                    {(contractActionType === "edit" ||
-                                      contractActionType === "view") &&
-                                      allInvitedCustomerAdmin?.id && (
-                                        <>
-                                          <Row style={{ marginBottom: "8px" }}>
-                                            <Col xl={4} lg={6} md={6}>
-                                              <Form.Group
-                                                className="align-items-center mb-3"
-                                                controlId="">
-                                                <Form.Control
-                                                  disabled={ContractReadOnly}
-                                                  type="email"
-                                                  placeholder="email"
-                                                  value={
-                                                    allInvitedCustomerAdmin
-                                                      ?.user?.email
-                                                  }
-                                                  readOnly={
-                                                    contractActionType ===
-                                                    "view"
-                                                  }
-                                                />
-                                              </Form.Group>
-                                            </Col>
-                                            <Col xl={3} lg={6} md={6}>
-                                              <Form.Control
-                                                className="mb-3"
-                                                disabled={ContractReadOnly}
-                                                type="role"
-                                                placeholder="role"
-                                                value="Admin"
-                                                readOnly={true}
-                                              />
-                                            </Col>
-                                            <Col xl={5} lg={12}>
-                                              <div className="password-btn-box ">
-                                                <Button
-                                                  className="btn resent"
-                                                  variant=""
-                                                  disabled={
-                                                    contractActionType ===
-                                                    "view"
-                                                  }
-                                                  onClick={() =>
-                                                    handleResendMemberInvitation(
-                                                      allInvitedCustomerAdmin
-                                                        ?.user?.email,
-                                                      "",
-                                                      "admin"
-                                                    )
-                                                  }
-                                                >
-                                                  {" "}
-                                                  Resend{" "}
-                                                </Button>
-                                                <Button
-                                                  className="btn reset-password"
-                                                  variant=""
-                                                  disabled={
-                                                    contractActionType ===
-                                                    "view"
-                                                  }
-                                                >
-                                                  {" "}
-                                                  Reset Password{" "}
-                                                </Button>
-                                              </div>
-                                            </Col>
-                                          </Row>
-                                        </>
-                                      )
-                                    }
-                                    {
-                                      (contractActionType === "edit" ||
-                                        contractActionType === "view") &&
-                                      allInvitedCustomerUser?.map(
-                                        (data, index) => {
-                                          return (
-                                            <Row
-                                              style={{ marginBottom: "8px" }}
+                                    <Row style={{ marginBottom: "8px" }}>
+                                      <Col lg={4}>
+                                        <Form.Group
+                                          className=" align-items-center"
+                                          controlId=""
+                                        >
+                                          <Form.Control
+                                            type="email"
+                                            placeholder="email"
+                                            readOnly={contractActionType === "view" || ContractReadOnly ||
+                                              (ContractAdminInvitation?.email && contractActionType === "add")} 
+                                            value={ContractAdminEmail}
+                                            onChange={(e) => {
+                                              setContractAdminEmail(
+                                                e.target.value
+                                              );
+                                              setdisableCutomerAdminResend(false);
+                                            }}
+                                          />
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={3}>
+                                        <Form.Control
+                                          disabled={ContractReadOnly}
+                                          type="role"
+                                          placeholder="role"
+                                          value="Admin"
+                                          readOnly={true}
+                                        />
+                                      </Col>
+                                      {contractActionType === "add" ?
+                                        <Col lg={2}>
+                                          <div className="invite-btn">
+                                            <Button
+                                              className="btn"
+                                              variant=""
+                                              onClick={() =>
+                                                handleAdminInvitation()
+                                              }
+                                              disabled={
+                                                ContractAdminInvitation?.email
+                                              }
                                             >
-                                              <Col xl={4} lg={6} md={6}>
-                                                <Form.Group
-                                                  className="align-items-center mb-3"
-                                                  controlId=""
-                                                >
-                                                  <Form.Control
-                                                    disabled={ContractReadOnly}
-
-                                                    type="email"
-                                                    placeholder="email"
-                                                    value={data.email}
-                                                    readOnly={
-                                                      contractActionType ===
-                                                      "view"
-                                                    }
-                                                  />
-                                                </Form.Group>
-                                              </Col>
-                                              <Col xl={3} lg={6} md={6}>
-                                                {
-                                                  <Form.Select
-                                                    className="members-role-select mb-3"
-                                                    aria-label="Default select example"
-                                                    value={data.role.id}
-                                                    disabled={
-                                                      contractActionType ===
-                                                      "view"
-                                                    }
-                                                  >
-                                                    <option value="">
-                                                      Select Role
-                                                    </option>
-                                                    {allRoles?.results?.map(
-                                                      (val) => (
-                                                        <option value={val.id}>
-                                                          {val.name}
-                                                        </option>
-                                                      )
-                                                    )}
-                                                  </Form.Select>
+                                              {ContractAdminInvitation?.email
+                                                ? "Invited"
+                                                : "Invite"}
+                                            </Button>
+                                          </div>
+                                        </Col>
+                                        :
+                                        (<>
+                                          <Col lg={5}>
+                                            <div className="password-btn-box ">
+                                              <Button
+                                                className="btn resent"
+                                                variant=""
+                                                disabled={
+                                                  contractActionType ===
+                                                  "view" || disableCutomerAdminResend
                                                 }
-                                              </Col>
-                                              <Col xl={5} lg={12}>
-                                                <div className="password-btn-box">
-                                                  <Button
-                                                    className="btn resent"
-                                                    variant=""
-                                                    disabled={
-                                                      contractActionType ===
-                                                      "view"
-                                                    }
-                                                    onClick={() =>
-                                                      handleResendMemberInvitation(
-                                                        data.email,
-                                                        data.role,
-                                                        "customerUser"
-                                                      )
-                                                    }
-                                                  >
-                                                    {" "}
-                                                    Resend{" "}
-                                                  </Button>
-                                                  <Button
-                                                    className="btn reset-password"
-                                                    variant=""
-                                                    disabled={
-                                                      contractActionType ===
-                                                      "view"
-                                                    }
-                                                  >
-                                                    {" "}
-                                                    Reset Password{" "}
-                                                  </Button>
-                                                </div>
-                                              </Col>
-                                            </Row>
-                                          );
-                                        }
-                                      )
-                                    }
+                                                onClick={() =>
+                                                  handleResendMemberInvitation(
+                                                    ContractAdminEmail,
+                                                    "",
+                                                    "admin"
+                                                  )
+                                                }
+                                              >
+                                                {" "}
+                                                Resend{" "}
+                                              </Button>
+                                              <Button
+                                                className="btn reset-password"
+                                                variant=""
+                                                disabled={
+                                                  contractActionType ===
+                                                  "view" || disableCutomerAdminResend
+                                                }
+                                              >
+                                                {" "}
+                                                Reset Password{" "}
+                                              </Button></div>
+                                          </Col></>)}
+                                    </Row>
                                     {
-                                      ContactMembers?.map((data, index) => {
+                                      ContactMembers.length > 0 && ContactMembers?.map((data, index) => {
                                         return (
                                           <Row style={{ marginBottom: "8px" }}>
                                             <Col xl={4} lg={6} md={6}>
@@ -1705,11 +1742,15 @@ function Contracts() {
                                                   type="email"
                                                   placeholder="email"
                                                   value={data.email}
-                                                  readOnly={data.invited}
+                                                  readOnly={contractActionType ===
+                                                    "view" || (data.invited && contractActionType ===
+                                                      "add")}
                                                   onChange={(e) => {
                                                     var newVal = ContactMembers;
                                                     newVal[index].email =
                                                       e.target.value;
+                                                    newVal[index].resend =
+                                                    true;  
                                                     setContactMembers([
                                                       ...newVal,
                                                     ]);
@@ -1718,46 +1759,37 @@ function Contracts() {
                                               </Form.Group>
                                             </Col>
                                             <Col xl={3} lg={6} md={6}>
-                                              {index === 0 &&
-                                                contractActionType === "add" ? (
-                                                <Form.Control
-                                                  disabled={ContractReadOnly}
-                                                  type="role"
-                                                  placeholder="role"
-                                                  value="Admin"
-                                                  readOnly={true}
-                                                />
-                                              ) : (
-                                                <Form.Select
-                                                  className="members-role-select"
-                                                  aria-label="Default select example"
-                                                  value={data.role}
-                                                  disabled={data.invited}
-                                                  onChange={(e) => {
-                                                    var newVal = ContactMembers;
-                                                    newVal[index].role =
-                                                      e.target.value;
-                                                    setContactMembers([
-                                                      ...newVal,
-                                                    ]);
-                                                  }}
-                                                >
-                                                  <option value="">
-                                                    Select Role
-                                                  </option>
-                                                  {allRoles?.results?.map(
-                                                    (val) => (
-                                                      <option value={val.id}>
-                                                        {val.name}
-                                                      </option>
-                                                    )
-                                                  )}
-                                                </Form.Select>
-                                              )}
+                                              <Form.Select
+                                                className="members-role-select"
+                                                aria-label="Default select example"
+                                                value={data.role}
+                                                disabled={contractActionType ===
+                                                  "view" || (data.invited && contractActionType ===
+                                                    "add")}
+                                                onChange={(e) => {
+                                                  var newVal = ContactMembers;
+                                                  newVal[index].role =
+                                                    e.target.value;
+                                                  setContactMembers([
+                                                    ...newVal,
+                                                  ]);
+                                                }}
+                                              >
+                                                <option value="">
+                                                  Select Role
+                                                </option>
+                                                {allRoles?.results?.map(
+                                                  (val) => (
+                                                    <option value={val.id}>
+                                                      {val.name}
+                                                    </option>
+                                                  )
+                                                )}
+                                              </Form.Select>
                                             </Col>
                                             <Col xl={5} lg={12}>
-                                              <div className="invite-btn">
-                                                <Button
+                                              {!data.added ?
+                                                <div className="invite-btn"><Button
                                                   className="btn"
                                                   variant=""
                                                   disabled={data.invited}
@@ -1768,15 +1800,47 @@ function Contracts() {
                                                   {data.invited
                                                     ? "Invited"
                                                     : "Invite"}
-                                                </Button>
-                                              </div>
+                                                </Button></div> :
+                                                (<>
+                                                  <div className="password-btn-box ">
+                                                    <Button
+                                                      className="btn resent"
+                                                      variant=""
+                                                      disabled={
+                                                        contractActionType ===
+                                                        "view" || !data?.resend
+                                                      }
+                                                      onClick={() =>
+                                                        handleResendMemberInvitation(
+                                                          data.email,
+                                                          data.role,
+                                                          "customerUser", 
+                                                          data?.user_id
+                                                        )
+                                                      }
+                                                    >
+                                                      {" "}
+                                                      Resend{" "}
+                                                    </Button>
+                                                    <Button
+                                                      className="btn reset-password"
+                                                      variant=""
+                                                      disabled={
+                                                        contractActionType ===
+                                                        "view" || !data?.resend
+                                                      }
+                                                    >
+                                                      {" "}
+                                                      Reset Password{" "}
+                                                    </Button></div>
+                                                </>)}
                                             </Col>
                                           </Row>
                                         );
                                       })
                                     }
                                     {
-                                      ((ContactMembers[0]?.invited &&
+                                      ((ContractAdminInvitation?.email && ContractCustomerInvitation?.email &&
                                         contractActionType === "add") ||
                                         contractActionType === "edit" ||
                                         contractActionType === "view") && (
@@ -2092,7 +2156,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label column sm="4">
-                                            Enter Adress
+                                            Address
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2147,7 +2211,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Cities and zone coverage{" "}
+                                            Coverage{" "}
                                             <span className="require-star">
                                               *
                                             </span>{" "}
@@ -2521,50 +2585,51 @@ function Contracts() {
                                               *
                                             </span>
                                           </Form.Label>
-                                          {ServiceLevelAgreements?.results?.map(
-                                            (data) => {
-                                              if (data.id === ServiceLever) {
-                                                return (
-                                                  <div className="services-agreement-box">
-                                                    <div className="services-agreement-box-left">
-                                                      <div className="services-image">
-                                                        <img
-                                                          src={serviceIcon}
-                                                          alt=""
+                                          {
+                                            ServiceLevelAgreements?.results?.map(
+                                              (data) => {
+                                                if (data.id === parseInt(ServiceLever)) {
+                                                  return (
+                                                    <div className="services-agreement-box">
+                                                      <div className="services-agreement-box-left">
+                                                        <div className="services-image">
+                                                          <img
+                                                            src={serviceIcon}
+                                                            alt=""
+                                                          />
+                                                        </div>
+                                                        <div className="services-text">
+                                                          <h3 className="active">
+                                                            {data.name}
+                                                          </h3>
+                                                          <p>
+                                                            Use images to enhance
+                                                            your post flow
+                                                          </p>
+                                                        </div>
+                                                      </div>
+                                                      <div className="services-agreement-box-right single-selection-radio">
+                                                        <Form.Check
+                                                          name="group1"
+                                                          type="radio"
+                                                          id="service"
+                                                          checked={
+                                                            parseInt(ServiceLever) ===
+                                                            data.id
+                                                          }
+                                                          disabled
                                                         />
                                                       </div>
-                                                      <div className="services-text">
-                                                        <h3 className="active">
-                                                          {data.name}
-                                                        </h3>
-                                                        <p>
-                                                          Use images to enhance
-                                                          your post flow
-                                                        </p>
-                                                      </div>
                                                     </div>
-                                                    <div className="services-agreement-box-right single-selection-radio">
-                                                      <Form.Check
-                                                        name="group1"
-                                                        type="radio"
-                                                        id="service"
-                                                        checked={
-                                                          ServiceLever ===
-                                                          data.id
-                                                        }
-                                                        disabled
-                                                      />
-                                                    </div>
-                                                  </div>
-                                                );
-                                              } else return null;
-                                            }
-                                          )}
+                                                  );
+                                                } else return null;
+                                              }
+                                            )}
                                         </Form.Group>
                                       </Col>
                                       <Col lg={8}>
                                         <Form.Group
-                                          className="mb-3"
+                                          className="mb-5"
                                           controlId=""
                                         >
                                           <Form.Label>
@@ -2616,129 +2681,137 @@ function Contracts() {
                                         </Form.Group>
                                       </Col>
                                       <Col lg={10}>
-                                        <Form className="review-contact-form">
+                                        <Form>
                                           <Row>
                                             <Col lg={12}>
                                               <Form.Label column sm="4">
-                                                Contact Member Email
+                                                {ContractType === "customer"
+                                                  ? "Customer "
+                                                  : "Service Provider "}
+                                                Email
                                               </Form.Label>
                                             </Col>
                                           </Row>
-                                          {(contractActionType === "edit" ||
-                                            contractActionType === "view") &&
-                                            allInvitedCustomerAdmin?.id && (
-                                              <>
-                                                <Row style={{ marginBottom: "8px", }}>
-                                                  <Col lg={5}>
-                                                    <Form.Group
-                                                      className="mb-3 align-items-center"
-                                                      controlId=""
-                                                    >
-                                                      <Form.Control
-                                                        disabled={
-                                                          ContractReadOnly
-                                                        }
-                                                        type="email"
-                                                        placeholder="email"
-                                                        value={
-                                                          allInvitedCustomerAdmin
-                                                            ?.user?.email
-                                                        }
-                                                        readOnly
-                                                      />
-                                                    </Form.Group>
-                                                  </Col>
-                                                  <Col lg={5}>
-                                                    <Form.Control
-                                                      className="mb-3"
-                                                      disabled={
-                                                        ContractReadOnly
-                                                      }
-                                                      type="role"
-                                                      placeholder="role"
-                                                      value="Admin"
-                                                      readOnly={true}
-                                                    />
-                                                  </Col>
-                                                  <Col lg={2}>
-                                                    <div className="invite-btn">
-                                                      <Button
-                                                        className="btn mb-3"
-                                                        variant=""
-                                                        disabled
-                                                      >
-                                                        {" "}
-                                                        Invited{" "}
-                                                      </Button>
-                                                    </div>
-                                                  </Col>
-                                                </Row>
-                                              </>
-                                            )}
-                                          {(contractActionType === "edit" ||
-                                            contractActionType === "view") &&
-                                            allInvitedCustomerUser?.map(
-                                              (data, index) => {
-                                                return (
-                                                  <Row
-                                                    style={{
-                                                      marginBottom: "8px",
-                                                    }}
+                                          {
+                                            <>
+                                              <Row style={{ marginBottom: "8px" }}>
+                                                <Col lg={5}>
+                                                  <Form.Group
+                                                    className=" align-items-center"
+                                                    controlId=""
                                                   >
-                                                    <Col lg={5}>
-                                                      <Form.Group
-                                                        className="mb-3 align-items-center"
-                                                        controlId=""
-                                                      >
-                                                        <Form.Control
-                                                          disabled={
-                                                            ContractReadOnly
-                                                          }
-                                                          type="email"
-                                                          placeholder="email"
-                                                          value={data.email}
-                                                          readOnly
-                                                        />
-                                                      </Form.Group>
-                                                    </Col>
-                                                    <Col lg={5}>
-                                                      {
-                                                        <Form.Select
-                                                          className="mb-3 members-role-select"
-                                                          aria-label="Default select example"
-                                                          value={data.role.id}
-                                                          disabled
-                                                        >
-                                                          <option value="">
-                                                            Select Role
-                                                          </option>
-                                                          {allRoles?.results?.map(
-                                                            (val) => (
-                                                              <option
-                                                                value={val.id}
-                                                              >
-                                                                {val.name}
-                                                              </option>
-                                                            )
-                                                          )}
-                                                        </Form.Select>
+                                                    <Form.Control
+                                                      type="email"
+                                                      placeholder="email"
+                                                      readOnly={contractActionType === "view" || ContractReadOnly ||
+                                                        ContractAdminInvitation?.email}
+                                                      value={ContractCustomerEmail}
+                                                      onChange={(e) =>
+                                                        setContractCustomerEmail(
+                                                          e.target.value
+                                                        )
                                                       }
-                                                    </Col>
-                                                    <Col lg={2}>
-                                                      <div className="invite-btn">
-                                                        <Button
-                                                          className="btn mb-3"
-                                                          variant=""
-                                                          disabled
-                                                        >
-                                                          {"Invited"}
-                                                        </Button>
-                                                      </div>
-                                                    </Col>
-                                                  </Row>
-                                                );
-                                              }
-                                            )}
+                                                    />
+                                                  </Form.Group>
+                                                </Col>
+                                                <Col lg={5}>
+                                                  <Form.Control
+                                                    disabled={ContractReadOnly}
+                                                    type="role"
+                                                    placeholder="role"
+                                                    value="Admin"
+                                                    readOnly={true}
+                                                  />
+                                                </Col>
+                                                <Col lg={2}>
+                                                  <div className="invite-btn">
+                                                    <Button
+                                                      className="btn"
+                                                      variant=""
+                                                      onClick={() =>
+                                                        handleCustomerInvitation()
+                                                      }
+                                                      disabled={
+                                                        ContractCustomerInvitation?.email
+                                                      }
+                                                    >
+                                                      {ContractCustomerInvitation?.email
+                                                        ? "Invited"
+                                                        : "Invite"}
+                                                    </Button>
+                                                  </div>
+                                                </Col>
+                                              </Row>
+                                            </>
+                                          }
+                                        </Form>
+                                      </Col>
+
+                                      <Col lg={10}>
+                                        <Form>
+                                          <Row>
+                                            <Col lg={12}>
+                                              <Form.Label column sm="4">
+                                                {
+                                                  ContractType === "customer"
+                                                    ? "Customer "
+                                                    : "Service Provider "
+                                                } Admin Email
+                                              </Form.Label >
+                                            </Col >
+                                          </Row >
+                                          <Row style={{ marginBottom: "8px" }}>
+                                            <Col lg={5}>
+                                              <Form.Group
+                                                className=" align-items-center"
+                                                controlId=""
+                                              >
+                                                <Form.Control
+                                                  type="email"
+                                                  placeholder="email"
+                                                  readOnly={contractActionType === "view" || ContractReadOnly ||
+                                                    ContractAdminInvitation?.email}
+                                                  value={ContractAdminEmail}
+                                                  onChange={(e) =>
+                                                    setContractAdminEmail(
+                                                      e.target.value
+                                                    )
+                                                  }
+                                                />
+                                              </Form.Group>
+                                            </Col>
+                                            <Col lg={5}>
+                                              <Form.Control
+                                                disabled={ContractReadOnly}
+                                                type="role"
+                                                placeholder="role"
+                                                value="Admin"
+                                                readOnly={true}
+                                              />
+                                            </Col>
+                                            <Col lg={2}>
+                                              <div className="invite-btn">
+                                                <Button
+                                                  className="btn"
+                                                  variant=""
+                                                  onClick={() =>
+                                                    handleAdminInvitation()
+                                                  }
+                                                  disabled={
+                                                    ContractAdminInvitation?.email
+                                                  }
+                                                >
+                                                  {ContractAdminInvitation?.email
+                                                    ? "Invited"
+                                                    : "Invite"}
+                                                </Button>
+                                              </div>
+                                            </Col>
+                                          </Row>
+                                        </Form >
+                                      </Col >
+                                      <Col lg={10}>
+                                        <Form>
                                           {ContactMembers?.map(
                                             (data, index) => {
                                               return (
@@ -2769,47 +2842,35 @@ function Contracts() {
                                                     </Form.Group>
                                                   </Col>
                                                   <Col lg={5}>
-                                                    {index > 0 ? (
-                                                      <Form.Select
-                                                        className="mb-3 members-role-select"
-                                                        aria-label="Default select example"
-                                                        value={data.role}
-                                                        disabled={data.invited}
-                                                        onChange={(e) => {
-                                                          var newVal =
-                                                            ContactMembers;
-                                                          newVal[index].role =
-                                                            e.target.value;
-                                                          setContactMembers([
-                                                            ...newVal,
-                                                          ]);
-                                                        }}
-                                                      >
-                                                        <option value="">
-                                                          Select Role
-                                                        </option>
-                                                        {allRoles?.results?.map(
-                                                          (val) => (
-                                                            <option
-                                                              value={val.id}
-                                                            >
-                                                              {val.name}
-                                                            </option>
-                                                          )
-                                                        )}
-                                                      </Form.Select>
-                                                    ) : (
-                                                      <Form.Control
-                                                        disabled={
-                                                          ContractReadOnly
-                                                        }
-                                                        type="role"
-                                                        className="mb-3"
-                                                        placeholder="role"
-                                                        value="Admin"
-                                                        readOnly={true}
-                                                      />
-                                                    )}
+                                                    <Form.Select
+                                                      className="mb-3 members-role-select"
+                                                      aria-label="Default select example"
+                                                      value={data.role}
+                                                      disabled={data.invited}
+                                                      onChange={(e) => {
+                                                        var newVal =
+                                                          ContactMembers;
+                                                        newVal[index].role =
+                                                          e.target.value;
+                                                        setContactMembers([
+                                                          ...newVal,
+                                                        ]);
+                                                      }}
+                                                    >
+                                                      <option value="">
+                                                        Select Role
+                                                      </option>
+                                                      {allRoles?.results?.map(
+                                                        (val) => (
+                                                          <option
+                                                            value={val.id}
+                                                          >
+                                                            {val.name}
+                                                          </option>
+                                                        )
+                                                      )}
+                                                    </Form.Select>
+
                                                   </Col>
                                                   <Col lg={2}>
                                                     <div className="invite-btn">

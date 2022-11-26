@@ -24,7 +24,9 @@ import {
   SHOW_LOADER,
   GET_SUCCESS_INVITED_CONTRACT_ADMIN,
   GET_INVITED_SERVICE_PROVIDER_BY_CONTRACT,
-  GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT
+  GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
+  SUCCESS_INVITE_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
+  SUCCESS_INVITE_SERVICE_PROVIDER_BY_CONTRACT
 } from "../Action/types.js";
 
 const initialState = {
@@ -46,7 +48,10 @@ const initialState = {
   successUpdateMapCoverage: {},
   MyContracts: {},
   showLoader: false,
-  singleInvitedServicreProvider: []
+  singleInvitedServicreProvider: [],
+  successInviteServiceProviderAdmin: {},
+  successInviteServiceProvider: {},
+  singleInvitedServiceProviderAdmin: []
 }
 
 const contractReducer = (state = initialState, action) => {
@@ -60,6 +65,7 @@ const contractReducer = (state = initialState, action) => {
     case GET_SUCCESS_ADD_CONTRACT:
       return {
         ...state,
+        loadingSingleCotnract: false,
         successAddedContract: action.payload,
         currentAction: action.type
       };
@@ -151,7 +157,7 @@ const contractReducer = (state = initialState, action) => {
     case GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT:
       return {
         ...state,
-        allInvitedCustomerAdmin: action.payload,
+        singleInvitedServiceProviderAdmin: action.payload,
         currentAction: action.type
       };
     case GET_GENERAL_SETTINGS_BY_CONTRACT:
@@ -169,6 +175,7 @@ const contractReducer = (state = initialState, action) => {
     case GET_SUCCESS_UPDATE_CONTRACT:
       return {
         ...state,
+        loadingSingleCotnract: false,
         successUpdateContract: action.payload,
         currentAction: action.type
       };
@@ -178,6 +185,18 @@ const contractReducer = (state = initialState, action) => {
         successUpdateContractGeneralSetting: action.payload,
         currentAction: action.type
       };
+    case SUCCESS_INVITE_SERVICE_PROVIDER_ADMIN_BY_CONTRACT:
+      return {
+        ...state,
+        successInviteServiceProviderAdmin: action.payload,
+        currentAction: action.type
+      };
+    case SUCCESS_INVITE_SERVICE_PROVIDER_BY_CONTRACT:
+      return {
+        ...state,
+        successInviteServiceProvider: action.payload,
+        currentAction: action.type
+      };    
     case GET_SUCCESS_UPDATE_MAP_COVERAGE:
       return {
         ...state,

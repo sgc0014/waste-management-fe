@@ -312,7 +312,7 @@ const CustomFields = () => {
                     </Form.Select>
                   </Form.Group>
                 </Col>
-                <Col lg={7}>
+                <Col lg={8}>
                   <Form.Group className="mb-3 row">
                     <Form.Label>
                       Options <span className="require-star">*</span>
@@ -410,7 +410,7 @@ const CustomFields = () => {
                     </Form.Select>
                   </Form.Group>
                 </Col>
-                <Col lg={7}>
+                <Col lg={8}>
                   <Form.Group className="mb-3 row">
                     <Form.Label>
                       Options <span className="require-star">*</span>

@@ -27,9 +27,13 @@ import {
   DELETE_SINGLE_CONTRACT_REQUEST,
   SHOW_LOADER,
   GET_SUCCESS_INVITED_CONTRACT_ADMIN,
-  SUCCESS_UPDATED_INVITED_SERVICE_PROVIDER_BY_CONTRACT,
-  SUCCESS_UPDATED_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT
+  SUCCESS_INVITE_SERVICE_PROVIDER_BY_CONTRACT,
+  SUCCESS_INVITE_SERVICE_PROVIDER_ADMIN_BY_CONTRACT
 } from "./types.js";
+
+const getContractRequest = () => ({
+  type: GET_REQUEST_GET_CONTRACT,
+});
 
 // Get zone types
 export const getAllContracts = () => (dispatch) =>
@@ -42,11 +46,13 @@ export const getAllContractsResponse = (allZoneTypes) => {
 };
 
 // Add contract
-export const AddContract = (data) => (dispatch) =>
+export const AddContract = (data) => (dispatch) => {
+  dispatch(getContractRequest());
   axios
     .post("/contract/addContract/", data)
     .then((response) => dispatch(getContractAddedResponse(response)))
     .catch((error) => dispatch(getContractAddedResponse(error.response)));
+}    
 
 export const getContractAddedResponse = (ContractAddedResponse) => {
   return { type: GET_SUCCESS_ADD_CONTRACT, payload: ContractAddedResponse };
@@ -54,11 +60,6 @@ export const getContractAddedResponse = (ContractAddedResponse) => {
 };
 
 // Get single contract
-
-const getContractRequest = () => ({
-  type: GET_REQUEST_GET_CONTRACT,
-});
-
 export const GetContract = (id) => (dispatch) => {
   dispatch(getContractRequest());
   axios
@@ -87,11 +88,13 @@ export const getServiceLeveResponse = (ContractAddedResponse) => {
 };
 
 // Update contract
-export const UpdateContract = (id, data) => (dispatch) =>
+export const UpdateContract = (id, data) => (dispatch) => {
+  dispatch(getContractRequest());
   axios
     .put(`/contract/accessSingleContract/${id}`, data)
     .then((response) => dispatch(getUpdateContractResponse(response)))
     .catch((error) => dispatch(getUpdateContractResponse(error.response)));
+}    
 
 export const getUpdateContractResponse = (ContractUpdatedResponse) => {
   // return { type: GET_SUCCESS_UPDATE_CONTRACT, payload: ContractUpdatedResponse.status };
@@ -115,17 +118,12 @@ export const getServicesResponse = (ContractAddedResponse) => {
 };
 
 // Invite user member
-export const InviteContractMember = (data, index, ContractType) => (dispatch) =>
+export const InviteContractUserMember = (data) => (dispatch) => {
   axios
-    .post(
-      index === 0
-        ? ContractType === "customer"
-          ? "/contract/inviteContractCustomerAdmin/"
-          : "/contract/inviteServiceProviderAdmin/"
-        : "/contract/inviteContractUsers/",
-      data
-    )
-    .then((response) => dispatch(getContractInvitedResponse(response.status)));
+    .post("/contract/inviteContractUsers/",data)
+    .then((response) => dispatch(getContractInvitedResponse(response)))
+    .catch((error) => dispatch(getContractInvitedResponse(error.response)));
+}    
 
 export const getContractInvitedResponse = (ContractInvitedResponse) => {
   return {
@@ -134,7 +132,7 @@ export const getContractInvitedResponse = (ContractInvitedResponse) => {
   };
 };
 
-export const InviteContractAdmin = (data, type) => (dispatch) =>
+export const InviteServiceProvider = (data, type) => (dispatch) => {
   axios
     .post(
       type === "customer"
@@ -142,7 +140,9 @@ export const InviteContractAdmin = (data, type) => (dispatch) =>
         : "/contract/inviteServiceProvider/",
       data
     )
-    .then((response) => dispatch(InviteContractAdminResponse(response.status)));
+    .then((response) => dispatch(InviteContractAdminResponse(response)))
+    .catch((error) => dispatch(InviteContractAdminResponse(error.response)));
+}    
 
 export const InviteContractAdminResponse = (ContractInvitedResponse) => {
   return {
@@ -150,6 +150,32 @@ export const InviteContractAdminResponse = (ContractInvitedResponse) => {
     payload: ContractInvitedResponse,
   };
 };
+
+// update single service provider / customer admin contract 
+export const InvitedServiceProviderAdmin = (data, type) => (dispatch) => {
+  let endpoint = "";
+  if (type === 'service_provider') {
+    endpoint = "inviteServiceProviderAdmin";
+  }
+  else {
+    endpoint = "inviteContractCustomerAdmin";
+  }
+
+  axios
+    .post(`/contract/${endpoint}/`, data)
+    .then((response) => dispatch(getUpdatedInvitedServiceProviderAdminResponse(response.status)))
+    .catch(() => dispatch(getUpdatedInvitedServiceProviderAdminResponse([])));
+}
+
+export const getUpdatedInvitedServiceProviderAdminResponse = (
+  ContractInvitedServiceProviderAdminResponse
+) => {
+  return {
+    type: SUCCESS_INVITE_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
+    payload: ContractInvitedServiceProviderAdminResponse,
+  };
+};
+
 
 // Invite user member
 export const AddContractGeneralSetting = (data) => (dispatch) =>
@@ -188,23 +214,6 @@ export const AddNewContract = (show) => (dispatch) =>
 
 export const setContractActionType = (type) => (dispatch) =>
   dispatch({ type: CONTRACT_ACTION_TYPE, payload: type });
-
-// Get single contract invite customer admin
-export const GetInvitedCustomerAdmin = (id, type) => (dispatch) =>
-  axios
-    .get(`/contract/getInvitedCustomerAdminByContract/${id}/${type}/`)
-    .then((response) =>
-      dispatch(getInvitedCustomerAdminResponse(response.data))
-    );
-
-export const getInvitedCustomerAdminResponse = (
-  ContractInvitedCustomerAdminResponse
-) => {
-  return {
-    type: GET_INVITED_CUSTOMER_ADMIN_BY_CONTRACT,
-    payload: ContractInvitedCustomerAdminResponse,
-  };
-};
 
 // Get single contract invite customer user
 export const GetInvitedCustomerUser = (id) => (dispatch) =>
@@ -268,56 +277,6 @@ export const getInvitedServiceProviderAdminResponse = (
 ) => {
   return {
     type: GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
-    payload: ContractInvitedServiceProviderAdminResponse,
-  };
-};
-
-// update single service provider / customer  contract 
-export const updateInvitedServiceProvider = (id, type, data) => (dispatch) => {
-  let endpoint = "";
-  if (type === 'service_provider') {
-    endpoint = "getInvitedServiceProviderByContract";
-  }
-  else {
-    endpoint = "getInvitedCustomerByContract";
-  }
-
-  axios
-    .post(`/contract/${endpoint}/${id}/`, data)
-    .then((response) => dispatch(getUpdatedInvitedServiceProviderResponse(response.status)))
-    .catch(() => dispatch(getUpdatedInvitedServiceProviderResponse([])));
-}
-
-export const getUpdatedInvitedServiceProviderResponse = (
-  ContractInvitedServiceProviderResponse
-) => {
-  return {
-    type: SUCCESS_UPDATED_INVITED_SERVICE_PROVIDER_BY_CONTRACT,
-    payload: ContractInvitedServiceProviderResponse,
-  };
-};
-
-// update single service provider / customer admin contract 
-export const updateInvitedServiceProviderAdmin = (id, type, data) => (dispatch) => {
-  let endpoint = "";
-  if (type === 'service_provider') {
-    endpoint = "getInvitedServiceProviderAdminByContract";
-  }
-  else {
-    endpoint = "getInvitedCustomerAdminByContract";
-  }
-
-  axios
-    .post(`/contract/${endpoint}/${id}/`, data)
-    .then((response) => dispatch(getUpdatedInvitedServiceProviderAdminResponse(response.data)))
-    .catch(() => dispatch(getUpdatedInvitedServiceProviderAdminResponse([])));
-}
-
-export const getUpdatedInvitedServiceProviderAdminResponse = (
-  ContractInvitedServiceProviderAdminResponse
-) => {
-  return {
-    type: SUCCESS_UPDATED_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
     payload: ContractInvitedServiceProviderAdminResponse,
   };
 };

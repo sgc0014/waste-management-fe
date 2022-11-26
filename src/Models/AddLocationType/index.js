@@ -67,9 +67,13 @@ function AddLocationTypeN(props) {
                         // onChange={(e) => setlocationTypeAttribute(e.target.value)}
                       >
                         <option>Select Attribute </option>
-                        <option value="STARTING POINT">STARTING POINT</option>
-                        <option value="ENDING POINT">ENDING POINT</option>
-                        <option value="DUMPING STATION">DUMPING STATION</option>
+                        <option value="Starting Point">
+                              Starting Point
+                            </option>
+                            <option value="Ending Point">Ending Point</option>
+                            <option value="Dumping Station">
+                              Dumping Station
+                            </option>
                       </Form.Select>
                     </Form.Group>
                   </Col>
