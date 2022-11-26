@@ -53,7 +53,10 @@ tr {
     background-color: #009EF7 !important;
     color: #fff !important;
 }
-.save-btn:hover, .save-btn:focus, .btn.btn-fill.save-btn:focus:hover{
+
+.save-btn:hover,
+.save-btn:focus,
+.btn.btn-fill.save-btn:focus:hover {
     color: #fff !important;
 }
 
@@ -95,7 +98,7 @@ tr {
     flex: 0 0 auto;
     width: 83.33333333%;
     margin: 0 auto;
-    
+
 }
 
 .tab-view.Review .account-info {
@@ -173,7 +176,8 @@ span.require-star {
     color: #82828b;
     height: 43px;
 }
-.contract-data .form-control{
+
+.contract-data .form-control {
     height: 43px;
 }
 
@@ -564,21 +568,24 @@ p.form-sub-text {
     border-color: #108ED5 !important;
     color: #108ED5 !important;
 }
+
 .contract-account-info-top {
     padding-bottom: 43px;
     border-bottom: 1px solid #EFF2F5;
     margin-bottom: 43px;
 }
-.contract-account-info-bottom{
+
+.contract-account-info-bottom {
     padding-bottom: 36px;
 }
-.contract-button-top-border{
+
+.contract-button-top-border {
     border-top: 1px solid #EFF2F5;
 }
 
 @media (max-width: 1366px) {
 
-   
+
 
     .selected-zone input,
     .zone-map-left select {
@@ -586,13 +593,15 @@ p.form-sub-text {
     }
 
 }
+
 @media (max-width: 1279px) {
-    .contract-data ul{
+    .contract-data ul {
         gap: 5px;
     }
-    .contract-data ul li.nav-item button{
+
+    .contract-data ul li.nav-item button {
         padding: 5px 0;
-         
+
     }
 }
 
@@ -602,25 +611,29 @@ p.form-sub-text {
     .contract-data ul li.nav-item button {
         padding: 10px 0 18px 0;
     }
+
     .contract-data ul {
         width: calc(100% - 55px);
         gap: 0 15px;
         justify-content: flex-start;
     }
-    .contract-map-coverage p.form-sub-text, .Review .form-sub-text{
+
+    .contract-map-coverage p.form-sub-text,
+    .Review .form-sub-text {
         margin-top: 0;
     }
-    .tab-bottom-btn{
+
+    .tab-bottom-btn {
         /* justify-content: center; */
         gap: 10px;
         flex-wrap: wrap;
     }
-    
+
 }
 
 @media (max-width: 767px) {
-    
-    .contact-box-six>.row{
+
+    .contact-box-six>.row {
         margin-right: 0;
     }
 }
@@ -628,3 +641,15 @@ p.form-sub-text {
 @media (max-width: 575px) {}
 
 @media (max-width: 479px) {}
+
+
+
+
+.add-new-field .form-check-reverse {
+    text-align: left;
+    padding-left: 30px;
+}
+
+.add-new-field .form-check-reverse .form-check-input {
+    background-image: none;
+}

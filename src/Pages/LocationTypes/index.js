@@ -441,12 +441,12 @@ function LocationTypes() {
                             value={locationTypeAttribute}
                           >
                             <option>select attribute </option>
-                            <option value="STARTING POINT">
-                              STARTING POINT
+                            <option value="Starting Point">
+                              Starting Point
                             </option>
-                            <option value="ENDING POINT">ENDING POINT</option>
-                            <option value="DUMPING STATION">
-                              DUMPING STATION
+                            <option value="Ending Point">Ending Point</option>
+                            <option value="Dumping Station">
+                              Dumping Station
                             </option>
                           </Form.Select>
                         </Form.Group>
@@ -569,12 +569,12 @@ function LocationTypes() {
                           >
                             <option>Select Attribute </option>
 
-                            <option value="STARTING POINT">
-                              STARTING POINT
+                            <option value="Starting Point">
+                              Starting Point
                             </option>
-                            <option value="ENDING POINT">ENDING POINT</option>
-                            <option value="DUMPING STATION">
-                              DUMPING STATION
+                            <option value="Ending Point">Ending Point</option>
+                            <option value="Dumping Station">
+                              Dumping Station
                             </option>
                           </Form.Select>
                         </Form.Group>
@@ -713,12 +713,12 @@ function LocationTypes() {
                           >
                             <option>Select Attribute </option>
 
-                            <option value="STARTING POINT">
-                              STARTING POINT
+                            <option value="Starting Point">
+                              Starting Point
                             </option>
-                            <option value="ENDING POINT">ENDING POINT</option>
-                            <option value="DUMPING STATION">
-                              DUMPING STATION
+                            <option value="Ending Point">Ending Point</option>
+                            <option value="Dumping Station">
+                              Dumping Station
                             </option>
                           </Form.Select>
                         </Form.Group>

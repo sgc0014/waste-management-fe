@@ -5,8 +5,8 @@ const ConfrimModal = ({ show, onCancel, onOkay, title, message, okButtonTitle })
         <Modal className="delete-location" show={show} onHide={onCancel} >
             <Modal.Header closeButton><Modal.Title>{title}</Modal.Title>  </Modal.Header>
             <Modal.Body>{message} </Modal.Body>
-            <Modal.Footer>
-                <Button variant="" className="btn-null" onClick={onCancel} >   Cancel </Button>
+            <Modal.Footer className="justify-content-end">
+                <Button variant="" className="btn-null" onClick={onCancel} >   No </Button>
                 <Button variant="" className="delete" onClick={onOkay}>  {okButtonTitle}  </Button>
             </Modal.Footer>
         </Modal>

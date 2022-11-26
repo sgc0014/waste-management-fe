@@ -2092,7 +2092,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label column sm="4">
-                                            Enter Adress
+                                            Address
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2147,7 +2147,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Cities and zone coverage{" "}
+                                            Coverage{" "}
                                             <span className="require-star">
                                               *
                                             </span>{" "}

@@ -811,6 +811,9 @@ function Cities() {
                       <img src={addicon} alt="" />
                       Add Selected
                     </Button>
+                    <Button className="add-new-customer-modal-in">
+                      Αdd New Customer
+                    </Button>
                   </div>
                 </Modal.Footer>
               </Modal>
