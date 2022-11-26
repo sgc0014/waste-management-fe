@@ -107,7 +107,7 @@ const Profile = (props) => {
   useEffect(() => {
     if (MyContracts && MyContracts?.id) {
       setMyContractDetail({ ...MyContracts });
-      dispatch(GetInvitedCustomerAdmin(MyContracts.id, MyContracts.contract_type));
+      // dispatch(GetInvitedCustomerAdmin(MyContracts.id, MyContracts.contract_type));
       dispatch(GetInvitedCustomerUser(MyContracts.id));
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
