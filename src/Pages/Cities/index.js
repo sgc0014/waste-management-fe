@@ -76,6 +76,7 @@ function Cities() {
     currentAction,
     successUpdatedCity,
     singleCityLoading,
+    updateCityDetailsError,
   } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
@@ -241,14 +242,36 @@ function Cities() {
   };
 
   useEffect(() => {
-    if (successUpdatedCity === 200) {
+    if (currentAction === "GET_UPDATED_CITY_DETAILS") {
       toast.success("City updated successfully");
       dispatch(getAllCities());
       dispatch(getCityDetails(ActionId));
       dispatch(setInitialVal());
       editCityHandleClose();
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successUpdatedCity]);
+    }
+    if (currentAction === "GET_UPDATED_CITY_DETAILS_ERROR") {
+      if (typeof updateCityDetailsError.data.detail === "string") {
+        toast.error(updateCityDetailsError.data.detail)
+      } else toast.error("Something went wrong while updating city details.")
+
+      let temp = [];
+      selectedCityDetails.customer &&
+        selectedCityDetails.customer.forEach((custdata) => {
+          allCustomer?.results?.forEach((data) => {
+            if (data.id === custdata.id) {
+              temp.push({
+                id: data.id,
+                name: data.customer_name,
+              });
+            }
+          });
+        });
+      setCityCustomer(temp);
+    }
+
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentAction]);
 
   useEffect(() => {
     dispatch(getAllCities());

@@ -14,6 +14,8 @@ import {
   ADD_NEW_VEHICLE_REQUEST,
   ADD_NEW_VEHICLE_ERROR,
   ADD_NEW_VEHICLE_SUCCESS,
+  UPDATE_VEHICLE_ERROR,
+  UPDATE_VEHICLE_REQUEST,
 } from "../Action/types.js";
 
 const initialState = {
@@ -92,9 +94,24 @@ const fleetReducer = (state = initialState, action) => {
         currentAction: action.type,
       };
 
+    case UPDATE_VEHICLE_REQUEST:
+      return {
+        ...state,
+        updatingVehicle: true,
+        currentAction: action.type,
+      }
+    case UPDATE_VEHICLE_ERROR:
+      return {
+        ...state,
+        updatingVehicle: false,
+        updateVehicleError: action.updateVehicleError,
+        currentAction: action.type,
+      }
     case GET_SUCCESS_SINGLE_VEHICLE_UPDATE:
       return {
         ...state,
+        updatingVehicle: false,
+        updateVehicleError:null,
         successUpdatedVehicle: action.payload,
         currentAction: action.type,
       };

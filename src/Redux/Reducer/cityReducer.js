@@ -17,6 +17,9 @@ import {
   GET_UPDATED_CITY_DETAILS,
   GET_CITY_DETAILS_REQUEST,
   GET_CITY_DETAILS_ERROR,
+  GET_UPDATED_CITY_DETAILS_REQUEST,
+  GET_UPDATED_CITY_DETAILS_ERROR,
+  GET_ALL_CITIES_REQUEST,
 } from "../Action/types.js";
 
 const initialState = {
@@ -28,9 +31,15 @@ const initialState = {
 
 const cityReducer = (state = initialState, action) => {
   switch (action.type) {
+    case GET_ALL_CITIES_REQUEST:
+      return {
+        ...state,
+        allCityLoading: true
+      }
     case GET_ALL_CITIES:
       return {
         ...state,
+        allCityLoading: false,
         allCity: action.payload,
         currentAction: action.type,
       };
@@ -164,10 +173,28 @@ const cityReducer = (state = initialState, action) => {
         currentAction: action.type,
       };
 
+    case GET_UPDATED_CITY_DETAILS_REQUEST:
+      return {
+        ...state,
+        updatingCityDetails: true,
+        currentAction: action.type,
+      }
+
+    case GET_UPDATED_CITY_DETAILS_ERROR: {
+      return {
+        ...state,
+        updatingCityDetails: false,
+        updateCityDetailsError: action.updateCityDetailsError,
+        currentAction: action.type,
+      }
+    }
+
     case GET_UPDATED_CITY_DETAILS:
       return {
         ...state,
+        updatingCityDetails: false,
         successUpdatedCity: action.payload,
+        updateCityDetailsError: null,
         currentAction: action.type,
       };
 

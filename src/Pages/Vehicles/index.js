@@ -76,6 +76,7 @@ function Vehicles() {
     deletedSingleVehicle,
     deletedSelectedVehicles,
     addNewVehicleError,
+    updateVehicleError,
     currentAction,
   } = useSelector((state) => state.fleetReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -688,14 +689,32 @@ function Vehicles() {
   };
 
   useEffect(() => {
-    if (successUpdatedVehicle === 200) {
+    if (currentAction === "GET_SUCCESS_SINGLE_VEHICLE_UPDATE") {
       toast.success("Vehicle updated successfully");
       dispatch(getAllVehicles());
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
+    }
+    if (currentAction === "UPDATE_VEHICLE_ERROR") {
+      let tempcustomer = [];
+      singleVehicle?.customer &&
+        singleVehicle?.customer.forEach((cusdata) => {
+          allCustomer?.results?.forEach((data) => {
+            if (data.id === cusdata.id) {
+              tempcustomer.push({
+                id: data.id,
+                name: data.customer_name,
+              });
+            }
+          });
+        });
+      setVehicleCustomer(tempcustomer);
+      if (typeof updateVehicleError.data.detail === "string") {
+        toast.error(updateVehicleError.data.detail);
+      } else toast.error("Something went wrong while updating vehicle details.");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successUpdatedVehicle]);
+  }, [currentAction]);
 
   useEffect(() => {
     var tempObjects = [];
@@ -1053,7 +1072,7 @@ function Vehicles() {
                           </Form.Group>
                         </Col>
                       </Row>
-                      
+
                       <Row>
                         <Col lg={12}>
                           <div className="schedule-sheet">
