@@ -280,9 +280,9 @@ function Contracts() {
       setcontractTab("contractMembers");
     } else if (type === "contractMembers") {
       let requiredCheck = false;
-      var invitedMembers = ContactMembers[0]?.invited;
-      if ((!ContractAdminInvitation?.email || !ContractCustomerInvitation?.email) && contractActionType === "add") {
-        toast.error("Please invite contact member");
+      // var invitedMembers = ContactMembers[0]?.invited;
+      if ((!ContractCustomerInvitation?.email) && contractActionType === "add") {
+        toast.error("Please invite contract owner");
         requiredCheck = true;
       }
       if (requiredCheck) {
@@ -1536,7 +1536,7 @@ function Contracts() {
                                           {ContractType === "customer"
                                             ? "Customer "
                                             : "Service Provider "}
-                                          Email
+                                          Contract Owner Email
                                         </Form.Label>
                                       </Col>
                                     </Row>
@@ -1568,7 +1568,7 @@ function Contracts() {
                                               disabled={ContractReadOnly}
                                               type="role"
                                               placeholder="role"
-                                              value="Admin"
+                                              value="Contract Owner"
                                               readOnly={true}
                                             />
                                           </Col>
@@ -1640,7 +1640,7 @@ function Contracts() {
                                             ContractType === "customer"
                                               ? "Customer "
                                               : "Service Provider "
-                                          } Admin Email
+                                          } Administrator
                                         </Form.Label >
                                       </Col >
                                     </Row >
@@ -1670,7 +1670,7 @@ function Contracts() {
                                           disabled={ContractReadOnly}
                                           type="role"
                                           placeholder="role"
-                                          value="Admin"
+                                          value="Account Administrator"
                                           readOnly={true}
                                         />
                                       </Col>
