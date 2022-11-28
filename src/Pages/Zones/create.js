@@ -229,7 +229,7 @@ const AddZone = () => {
   // }, [zone]);
 
   useEffect(() => {
-    if (allCustomer?.results.length > 0) {
+    if (allCustomer?.results?.length > 0) {
       let temp = [];
       allCustomer?.results?.forEach((data) => {
         temp.push({
