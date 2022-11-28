@@ -44,7 +44,9 @@ const AddZone = () => {
     SuccessAddZone,
     SuccessDeleteZone,
     singleZone,
-    SuccessUpdateZone,
+    // SuccessUpdateZone,
+    updateSingleZoneError,
+    currentAction
   } = useSelector((state) => state.zoneReducer);
   const { allVehicle, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
@@ -188,14 +190,14 @@ const AddZone = () => {
   // };
 
   // const showPosition = (position) => {
-    // const coordsdata1 = {
-    //   lat: position.coords.latitude,
-    //   lng: position.coords.longitude,
-    // };
-    // setcoords((coordsData) => ({
-    //   ...coordsData,
-    //   ...coordsdata1,
-    // }));
+  // const coordsdata1 = {
+  //   lat: position.coords.latitude,
+  //   lng: position.coords.longitude,
+  // };
+  // setcoords((coordsData) => ({
+  //   ...coordsData,
+  //   ...coordsdata1,
+  // }));
   // };
 
   // const addMarkerToMap = (center, title) => {
@@ -481,15 +483,23 @@ const AddZone = () => {
   };
 
   useEffect(() => {
-    if (SuccessUpdateZone === 200) {
+    if (currentAction === "UPDATE_SINGLE_ZONE_DETAIL") {
       setUpdatedZone(true);
       saveModelHandleClose();
       dispatch(getZoneList());
       dispatch(setInitialVal());
       setMapEditMode(false);
       toast.success("Zone updated successfully.");
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SuccessUpdateZone]);
+    }
+
+    if (currentAction === "UPDATE_SINGLE_ZONE_DETAIL_ERROR") {
+      saveModelHandleClose();
+      if (typeof updateSingleZoneError.data.detail === "string") {
+        toast.error(updateSingleZoneError.data.detail);
+      } else toast.error("Something went wrong while updating zone details.");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentAction]);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageZone - 1) * PageSize;
@@ -702,7 +712,7 @@ const AddZone = () => {
                           </Col> */}
 
                           <Row>
-                       
+
                             <Col lg={12}>
                               <Form.Group
                                 className="mb-3 zone-type-created add-location-field"
@@ -713,7 +723,7 @@ const AddZone = () => {
                                   displayValue="name"
                                   selectedValues={SelectedVehicles}
                                   onSelect={(data) => setSelectedVehicles(data)}
-                                  onRemove={(data) => setSelectedVehicles(data)}/>
+                                  onRemove={(data) => setSelectedVehicles(data)} />
                                 <div className="position-relative">
                                   <button className="add-location-icon">
                                     <img src={addLocation} className alt="" />
@@ -748,33 +758,33 @@ const AddZone = () => {
                                 "assignCustomer",
                                 "zone"
                               ) && (
-                                <Form.Group
-                                  className="mb-6 zone-type-created add-location-field"
-                                  controlId=""
-                                >
-                                  <Form.Label>
-                                    Assign Cutomer(s) to Zone(s)
-                                  </Form.Label>
-                                  <Multiselect
-                                    options={CustomersOptions}
-                                    displayValue="name"
-                                    selectedValues={Customers}
-                                    onSelect={(data) => setCustomers(data)}
-                                    onRemove={(data) => setCustomers(data)}
-                                  />
-                                  <div className="position-relative">
-                                    {" "}
-                                    <button className="add-location-icon">
+                                  <Form.Group
+                                    className="mb-6 zone-type-created add-location-field"
+                                    controlId=""
+                                  >
+                                    <Form.Label>
+                                      Assign Cutomer(s) to Zone(s)
+                                    </Form.Label>
+                                    <Multiselect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={Customers}
+                                      onSelect={(data) => setCustomers(data)}
+                                      onRemove={(data) => setCustomers(data)}
+                                    />
+                                    <div className="position-relative">
                                       {" "}
-                                      <img
-                                        src={addLocation}
-                                        className
-                                        alt=""
-                                      />{" "}
-                                    </button>{" "}
-                                  </div>
-                                </Form.Group>
-                              )}
+                                      <button className="add-location-icon">
+                                        {" "}
+                                        <img
+                                          src={addLocation}
+                                          className
+                                          alt=""
+                                        />{" "}
+                                      </button>{" "}
+                                    </div>
+                                  </Form.Group>
+                                )}
                             </Col>
                             {/* <Col lg={6}>
                             <Form.Group
