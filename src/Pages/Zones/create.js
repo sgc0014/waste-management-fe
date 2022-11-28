@@ -496,6 +496,19 @@ const AddZone = () => {
 
     if (currentAction === "UPDATE_SINGLE_ZONE_DETAIL_ERROR") {
       saveModelHandleClose();
+      let tempCustomers = [];
+      singleZone?.customer &&
+        singleZone?.customer.forEach((customerdata) => {
+          allCustomer?.results?.forEach((data) => {
+            if (data.id === customerdata) {
+              tempCustomers.push({
+                id: data.id,
+                name: data.customer_name,
+              });
+            }
+          });
+        });
+      setEditCustomers(tempCustomers);
       if (typeof updateSingleZoneError.data.detail === "string") {
         toast.error(updateSingleZoneError.data.detail);
       } else toast.error("Something went wrong while updating zone details.");
@@ -511,7 +524,7 @@ const AddZone = () => {
   }, [CurrentPageZone, allZone?.results]);
 
   useEffect(() => {
-    if (allVehicle?.results.length > 0) {
+    if (allVehicle?.results?.length > 0) {
       let temp = [];
       allVehicle?.results?.forEach((data) => {
         temp.push({ id: data.id, name: data.vehicle_name });
@@ -521,7 +534,7 @@ const AddZone = () => {
   }, [allVehicle]);
 
   useEffect(() => {
-    if (allVehicleGroup?.results.length > 0) {
+    if (allVehicleGroup?.results?.length > 0) {
       let temp = [];
       allVehicleGroup?.results?.forEach((data) => {
         temp.push({ id: data.id, name: data.vehicle_group_name });
