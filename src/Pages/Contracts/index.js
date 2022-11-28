@@ -626,7 +626,7 @@ function Contracts() {
   };
 
   useEffect(() => {
-    if ((successInviteServiceProvider === 200 || successInviteServiceProviderAdmin === 200) && contractActionType === "edit" && existContactActionType==='resend') {
+    if ((successInviteServiceProvider === 200 || successInviteServiceProviderAdmin === 200) && contractActionType === "edit" && existContactActionType === 'resend') {
       toast.success("Invitation resend successfully to contact member");
       dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
@@ -635,39 +635,35 @@ function Contracts() {
   }, [successInviteServiceProvider, successInviteServiceProviderAdmin])
 
   useEffect(() => {
-    if(successInvitedContract && existContactActionType==='resend')
-    {
+    if (successInvitedContract && existContactActionType === 'resend') {
       if (successInvitedContract?.status === 200 && contractActionType === "edit") {
         toast.success("Invitation resend successfully to contact member");
         dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
         setexistContactActionType("");
       }
-      else if(successInvitedContract?.status === 400)
-      {
+      else if (successInvitedContract?.status === 400) {
         toast.error(successInvitedContract?.data?.detail);
         dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
         setexistContactActionType("");
       }
-    }  
+    }
   }, [successInvitedContract]);
 
   useEffect(() => {
-    if(successInvitedContractAdmin && existContactActionType==='resend')
-    {
+    if (successInvitedContractAdmin && existContactActionType === 'resend') {
       if (successInvitedContractAdmin?.status === 200 && contractActionType === "edit") {
         toast.success("Invitation resend successfully to contact member");
         dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
       }
-      else if(successInvitedContractAdmin?.status === 400)
-      {
+      else if (successInvitedContractAdmin?.status === 400) {
         toast.error(successInvitedContractAdmin?.data?.detail);
         dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
       }
-    }  
+    }
   }, [successInvitedContractAdmin]);
 
   useEffect(() => {
@@ -772,12 +768,10 @@ function Contracts() {
   useEffect(() => {
     if (singleInvitedServiceProviderAdmin) {
       let emailVal = "";
-      if(ContractType === 'service_provider' && singleInvitedServiceProviderAdmin.length > 0)
-      {
+      if (ContractType === 'service_provider' && singleInvitedServiceProviderAdmin.length > 0) {
         emailVal = singleInvitedServiceProviderAdmin[0]?.user?.email
       }
-      else
-      {
+      else {
         emailVal = singleInvitedServiceProviderAdmin?.user?.email
       }
       setContractAdminEmail(emailVal);
@@ -1544,7 +1538,7 @@ function Contracts() {
                                       <>
                                         <Row style={{ marginBottom: "8px" }}>
                                           <Col lg={4}>
-                                            <Form.Group 
+                                            <Form.Group
                                               className=" align-items-center"
                                               controlId=""
                                             >
@@ -1552,7 +1546,7 @@ function Contracts() {
                                                 type="email"
                                                 placeholder="email"
                                                 readOnly={contractActionType === "view" || ContractReadOnly ||
-                                                (ContractCustomerInvitation?.email && contractActionType === "add")}
+                                                  (ContractCustomerInvitation?.email && contractActionType === "add")}
                                                 value={ContractCustomerEmail}
                                                 onChange={(e) => {
                                                   setContractCustomerEmail(
@@ -1654,7 +1648,7 @@ function Contracts() {
                                             type="email"
                                             placeholder="email"
                                             readOnly={contractActionType === "view" || ContractReadOnly ||
-                                              (ContractAdminInvitation?.email && contractActionType === "add")} 
+                                              (ContractAdminInvitation?.email && contractActionType === "add")}
                                             value={ContractAdminEmail}
                                             onChange={(e) => {
                                               setContractAdminEmail(
@@ -1750,7 +1744,7 @@ function Contracts() {
                                                     newVal[index].email =
                                                       e.target.value;
                                                     newVal[index].resend =
-                                                    true;  
+                                                      true;
                                                     setContactMembers([
                                                       ...newVal,
                                                     ]);
@@ -1814,7 +1808,7 @@ function Contracts() {
                                                         handleResendMemberInvitation(
                                                           data.email,
                                                           data.role,
-                                                          "customerUser", 
+                                                          "customerUser",
                                                           data?.user_id
                                                         )
                                                       }
@@ -2684,11 +2678,11 @@ function Contracts() {
                                         <Form>
                                           <Row>
                                             <Col lg={12}>
-                                              <Form.Label column sm="4">
+                                              <Form.Label column>
                                                 {ContractType === "customer"
                                                   ? "Customer "
                                                   : "Service Provider "}
-                                                Email
+                                                Contract Owner Email
                                               </Form.Label>
                                             </Col>
                                           </Row>
@@ -2719,7 +2713,7 @@ function Contracts() {
                                                     disabled={ContractReadOnly}
                                                     type="role"
                                                     placeholder="role"
-                                                    value="Admin"
+                                                    value="Contract Owner"
                                                     readOnly={true}
                                                   />
                                                 </Col>
@@ -2756,7 +2750,7 @@ function Contracts() {
                                                   ContractType === "customer"
                                                     ? "Customer "
                                                     : "Service Provider "
-                                                } Admin Email
+                                                } Administrator
                                               </Form.Label >
                                             </Col >
                                           </Row >
@@ -2785,7 +2779,7 @@ function Contracts() {
                                                 disabled={ContractReadOnly}
                                                 type="role"
                                                 placeholder="role"
-                                                value="Admin"
+                                                value="Account Administrator"
                                                 readOnly={true}
                                               />
                                             </Col>
