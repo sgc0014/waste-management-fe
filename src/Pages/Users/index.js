@@ -33,6 +33,7 @@ import {
 } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import { CheckIsItAccessible } from "../../Helper";
 
 let PageSize = 10;
 
@@ -687,9 +688,7 @@ const Users = () => {
                   ) : (
                     ""
                   )}
-                  {(RoleVal === "admin" ||
-                    RoleVal === "customerAdmin" ||
-                    RoleVal === "serviceProvider") && (
+                  {(CheckIsItAccessible("view", "role")) && (
                       <>
                         <Col lg={12}>
                           <Form.Group className="" controlId="">

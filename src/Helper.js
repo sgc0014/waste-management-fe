@@ -13,7 +13,8 @@ export function CheckIsItAccessible(type, module) {
     res = true;
   }
   else {
-    if (type === "menu" && permissions?.[module]) {
+    //   if (type === "menu" && permissions?.[module]) {
+    if (type === "menu" && permissions?.[module]?.view) {
       res = true;
     } else if (type === "add" && permissions?.[module]?.add) {
       res = true;
