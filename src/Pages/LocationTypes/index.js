@@ -441,11 +441,11 @@ function LocationTypes() {
                             value={locationTypeAttribute}
                           >
                             <option>select attribute </option>
-                            <option value="Starting Point">
+                            <option value="STARTING POINT">
                               Starting Point
                             </option>
-                            <option value="Ending Point">Ending Point</option>
-                            <option value="Dumping Station">
+                            <option value="ENDING POINT">Ending Point</option>
+                            <option value="DUMPING STATION">
                               Dumping Station
                             </option>
                           </Form.Select>
@@ -569,11 +569,11 @@ function LocationTypes() {
                           >
                             <option>Select Attribute </option>
 
-                            <option value="Starting Point">
+                            <option value="STARTING POINT">
                               Starting Point
                             </option>
-                            <option value="Ending Point">Ending Point</option>
-                            <option value="Dumping Station">
+                            <option value="ENDING POINT">Ending Point</option>
+                            <option value="DUMPING STATION">
                               Dumping Station
                             </option>
                           </Form.Select>
