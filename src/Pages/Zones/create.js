@@ -229,14 +229,16 @@ const AddZone = () => {
   // }, [zone]);
 
   useEffect(() => {
-    let temp = [];
-    allCustomer?.results?.forEach((data) => {
-      temp.push({
-        id: data.id,
-        name: data.customer_name,
+    if (allCustomer?.results.length > 0) {
+      let temp = [];
+      allCustomer?.results?.forEach((data) => {
+        temp.push({
+          id: data.id,
+          name: data.customer_name,
+        });
       });
-    });
-    setCustomersOptions(temp);
+      setCustomersOptions(temp);
+    }
   }, [allCustomer]);
 
   // const handleRemoveGroupedVehicles = (id) => {
@@ -509,20 +511,23 @@ const AddZone = () => {
   }, [CurrentPageZone, allZone?.results]);
 
   useEffect(() => {
-    let temp = [];
-    allVehicle?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.vehicle_name });
-    });
-    setMultipleVehicle(temp);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (allVehicle?.results.length > 0) {
+      let temp = [];
+      allVehicle?.results?.forEach((data) => {
+        temp.push({ id: data.id, name: data.vehicle_name });
+      });
+      setMultipleVehicle(temp);
+    }// eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicle]);
 
   useEffect(() => {
-    let temp = [];
-    allVehicleGroup?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.vehicle_group_name });
-    });
-    setVehicleGroupOptions(temp);
+    if (allVehicleGroup?.results.length > 0) {
+      let temp = [];
+      allVehicleGroup?.results?.forEach((data) => {
+        temp.push({ id: data.id, name: data.vehicle_group_name });
+      });
+      setVehicleGroupOptions(temp);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicleGroup]);
 
