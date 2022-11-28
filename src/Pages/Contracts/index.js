@@ -403,7 +403,7 @@ function Contracts() {
           if (successAddedContract?.data?.customer) {
             InviteData.customer = successAddedContract?.data?.customer?.id;
           } else {
-            InviteData.customer =
+            InviteData.service_provider =
               successAddedContract?.data?.service_provider?.id;
           }
           dispatch(InviteContractUserMember(InviteData));
@@ -476,10 +476,16 @@ function Contracts() {
           var InviteData = {
             email: row.email,
             contract: ContractId,
-            customer: CustomerId,
+            // customer: CustomerId,
             role: row.role,
             // process: "add"
           };
+          if (successUpdateContract?.data?.customer) {
+            InviteData.customer = successUpdateContract?.data?.customer?.id;
+          } else {
+            InviteData.service_provider =
+            successUpdateContract?.data?.service_provider?.id;
+          }
           if (row.added) {
             InviteData.process = "update";
             InviteData.user_id = row.user_id;
