@@ -77,6 +77,7 @@ function Cities() {
     successUpdatedCity,
     singleCityLoading,
     updateCityDetailsError,
+    addCustomerToCityError,
   } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
@@ -499,7 +500,13 @@ function Cities() {
       // need to update data here
       dispatch(getCityVehicles(selectedCityDetails.id));
       onConfrimModalCancel();
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    }
+
+    if (currentAction === "ADD_CUSTOMER_TO_CITY_ERROR") {
+      if (typeof addCustomerToCityError.data.detail === "string") {
+        toast.error(addCustomerToCityError.data.detail);
+      } else toast.error("Something went wrong while updating customer list.");
+    }// eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
 
   useEffect(() => {
