@@ -32,6 +32,8 @@ const getLoginResponse = (res) => {
       role = "customerAdmin";
     } else if (res.data.is_service_provider) {
       role = "serviceProvider";
+    } else if (res.data.is_service_provider_admin) {
+      role = "serviceProviderAdmin";
     }
 
     localStorage.setItem("role", role);

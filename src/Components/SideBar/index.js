@@ -716,8 +716,6 @@ const SideBar = () => {
                                     </Accordion.Item>
                                     {localStorage.getItem("role") !==
                                       "customerAdmin" &&
-                                      localStorage.getItem("role") !==
-                                      "customer" &&
                                       (CheckIsItAccessible("menu", "customer") ||
                                         CheckIsItAccessible(
                                           "menu",

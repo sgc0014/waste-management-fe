@@ -484,7 +484,7 @@ function Contracts() {
             InviteData.customer = successUpdateContract?.data?.customer?.id;
           } else {
             InviteData.service_provider =
-            successUpdateContract?.data?.service_provider?.id;
+              successUpdateContract?.data?.service_provider?.id;
           }
           if (row.added) {
             InviteData.process = "update";
