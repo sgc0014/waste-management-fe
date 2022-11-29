@@ -576,7 +576,7 @@ function Contracts() {
     var role = newVal[indx].role;
     var email = newVal[indx].email;
     let requiredCheck = false;
-    if (role === "" && indx > 0) {
+    if (role === "" && indx >= 0) {
       toast.error("Please select role");
       requiredCheck = true;
     }
@@ -1842,8 +1842,7 @@ function Contracts() {
                                     {
                                       ((ContractAdminInvitation?.email && ContractCustomerInvitation?.email &&
                                         contractActionType === "add") ||
-                                        contractActionType === "edit" ||
-                                        contractActionType === "view") && (
+                                        contractActionType === "edit") && (
                                         <Col lg={12}>
                                           <Form.Text className="text-muted my-2 d-block">
                                             <Nav.Link

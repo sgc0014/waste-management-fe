@@ -25,9 +25,11 @@ const getLoginResponse = (res) => {
     );
     const user_id = decodedData?.user_id;
 
-    var role = "customer";
+    var role = "customerUser";
     if (res.data.is_admin) {
       role = "admin";
+    } else if (res.data.is_customer) {
+      role = "customer";
     } else if (res.data.is_customer_admin) {
       role = "customerAdmin";
     } else if (res.data.is_service_provider) {
