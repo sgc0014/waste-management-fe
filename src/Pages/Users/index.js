@@ -474,6 +474,8 @@ const Users = () => {
                         </th>
                         <th>User Name</th>
                         <th>ROLE</th>
+                        <th>Service Provider</th>
+                        <th>Customer</th>
                         <th>status</th>
                         <th>lAST LOGIN</th>
                         <th>Joined date</th>
@@ -496,6 +498,8 @@ const Users = () => {
                             {data.email}
                           </td>
                           <td>{data?.role?.name}</td>
+                          <td>{data?.service_provider?.name}</td>
+                          <td>{data?.customer?.name}</td>
                           <td>
                             <span className="active-status">{data.status}</span>
                           </td>

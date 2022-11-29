@@ -105,10 +105,10 @@ const SideBar = () => {
 
   useOutsideAlerter(myPorfileRef, setshowUserDetail);
 
-  useEffect(() => {
-    dispatch(getAllContracts());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // useEffect(() => {
+  //   dispatch(getAllContracts());
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, []);
 
   const handleLogout = () => {
     dispatch(logout());
