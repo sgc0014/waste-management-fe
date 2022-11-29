@@ -179,7 +179,7 @@ export const getDeletedCustomerResponse = (SingleCustomer) => {
 // Update Single customer
 export const updateSelectedCustomer = (id, data) => (dispatch) =>
   axios
-    .put(`/contract/operateSingleCustomer/${id}/`, data)
+    .patch(`/contract/operateSingleCustomer/${id}/`, data)
     .then((response) => dispatch(getUpdatedCustomerResponse(response.status)));
 
 export const getUpdatedCustomerResponse = (SingleCustomer) => {

@@ -1884,7 +1884,7 @@ function Contracts() {
                                       </Col>
                                     </Row>
                                   </Form >
-                                </Col >
+                                </Col>
                               </Row >
                             )}
                           </div >
