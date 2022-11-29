@@ -1451,6 +1451,7 @@ function Cities() {
                                                           e.target.value
                                                         )
                                                       }
+                                                      disabled={ActionType === 'view'}
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1475,6 +1476,7 @@ function Cities() {
                                                           e.target.value
                                                         )
                                                       }
+                                                      disabled={ActionType === 'view'}
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1498,6 +1500,7 @@ function Cities() {
                                                           e.target.value
                                                         )
                                                       }
+                                                      disabled={ActionType === 'view'}
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1521,6 +1524,7 @@ function Cities() {
                                                           e.target.value
                                                         )
                                                       }
+                                                      disabled={ActionType === 'view'}
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1553,6 +1557,7 @@ function Cities() {
                                                 className="btn-fill"
                                                 variant=""
                                                 onClick={handleSaveCityContact}
+                                                disabled={ActionType === 'view'}
                                               >
                                                 Save
                                               </Button>
@@ -1579,11 +1584,11 @@ function Cities() {
 
                                                   <Button
                                                     className="btn-remove btn-edit"
-                                                    onClick={() =>
+                                                    onClick={() => {
                                                       handleEditCityContact(
                                                         customer
-                                                      )
-                                                    }
+                                                      );
+                                                    }}
                                                   >
                                                     <img
                                                       src={settings_icon}
@@ -2166,8 +2171,8 @@ function Cities() {
         </Modal>
 
         <ToastContainer />
-      </div>
-    </LayoutContainer>
+      </div >
+    </LayoutContainer >
   );
 }
 
