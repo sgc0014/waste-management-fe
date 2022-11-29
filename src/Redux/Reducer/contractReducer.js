@@ -196,7 +196,7 @@ const contractReducer = (state = initialState, action) => {
         ...state,
         successInviteServiceProvider: action.payload,
         currentAction: action.type
-      };    
+      };
     case GET_SUCCESS_UPDATE_MAP_COVERAGE:
       return {
         ...state,
