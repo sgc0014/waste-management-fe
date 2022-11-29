@@ -373,7 +373,9 @@ const Profile = (props) => {
                             {(localStorage.getItem("role") ===
                               "serviceProvider" ||
                               localStorage.getItem("role") ===
-                              "customerAdmin") && (
+                              "customerAdmin" || localStorage.getItem("role") ===
+                              "customer" || localStorage.getItem("role") ===
+                              "serviceProviderAdmin") && (
                                 <Nav.Item>
                                   <Nav.Link eventKey="MyContract">
                                     My Contract
