@@ -373,13 +373,13 @@ const Profile = (props) => {
                             <Nav.Item>
                               <Nav.Link eventKey="overview">Details</Nav.Link>
                             </Nav.Item>
-                            {userProfile?.password_info?.change_password && (
-                              <Nav.Item>
-                                <Nav.Link eventKey="security">
-                                  Security
-                                </Nav.Link>
-                              </Nav.Item>
-                            )}
+                            {/* {userProfile?.password_info?.change_password && ( */}
+                            <Nav.Item>
+                              <Nav.Link eventKey="security">
+                                Security
+                              </Nav.Link>
+                            </Nav.Item>
+                            {/* )} */}
                             {(localStorage.getItem("role") ===
                               "serviceProvider" ||
                               localStorage.getItem("role") ===
