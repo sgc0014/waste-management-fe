@@ -52,7 +52,7 @@ export const AddContract = (data) => (dispatch) => {
     .post("/contract/addContract/", data)
     .then((response) => dispatch(getContractAddedResponse(response)))
     .catch((error) => dispatch(getContractAddedResponse(error.response)));
-}    
+}
 
 export const getContractAddedResponse = (ContractAddedResponse) => {
   return { type: GET_SUCCESS_ADD_CONTRACT, payload: ContractAddedResponse };
@@ -94,7 +94,7 @@ export const UpdateContract = (id, data) => (dispatch) => {
     .put(`/contract/accessSingleContract/${id}`, data)
     .then((response) => dispatch(getUpdateContractResponse(response)))
     .catch((error) => dispatch(getUpdateContractResponse(error.response)));
-}    
+}
 
 export const getUpdateContractResponse = (ContractUpdatedResponse) => {
   // return { type: GET_SUCCESS_UPDATE_CONTRACT, payload: ContractUpdatedResponse.status };
@@ -120,10 +120,10 @@ export const getServicesResponse = (ContractAddedResponse) => {
 // Invite user member
 export const InviteContractUserMember = (data) => (dispatch) => {
   axios
-    .post("/contract/inviteContractUsers/",data)
+    .post("/contract/inviteContractUsers/", data)
     .then((response) => dispatch(getContractInvitedResponse(response)))
     .catch((error) => dispatch(getContractInvitedResponse(error.response)));
-}    
+}
 
 export const getContractInvitedResponse = (ContractInvitedResponse) => {
   return {
@@ -142,7 +142,7 @@ export const InviteServiceProvider = (data, type) => (dispatch) => {
     )
     .then((response) => dispatch(InviteContractAdminResponse(response)))
     .catch((error) => dispatch(InviteContractAdminResponse(error.response)));
-}    
+}
 
 export const InviteContractAdminResponse = (ContractInvitedResponse) => {
   return {
