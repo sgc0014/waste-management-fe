@@ -1264,15 +1264,13 @@ function Cities() {
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
-                                {(localStorage.getItem("role") ===
-                                  "serviceProvider" ||
-                                  localStorage.getItem("role") === "admin") && (
-                                    <Nav.Item>
-                                      <Nav.Link eventKey="customers">
-                                        Customers
-                                      </Nav.Link>
-                                    </Nav.Item>
-                                  )}
+                                {CheckIsItAccessible("view", "customer") && (
+                                  <Nav.Item>
+                                    <Nav.Link eventKey="customers">
+                                      Customers
+                                    </Nav.Link>
+                                  </Nav.Item>
+                                )}
                                 <Nav.Item>
                                   <Nav.Link eventKey="vehicles">
                                     Vehicles
@@ -1784,50 +1782,34 @@ function Cities() {
                                     </Row>
                                   </Row>
                                 </Tab.Pane>
-                                {(localStorage.getItem("role") ===
-                                  "serviceProvider" ||
-                                  localStorage.getItem("role") === "admin") && (
-                                    <Tab.Pane eventKey="customers" id="customers">
-                                      <Row>
-                                        <Col lg={6}>
-                                          <p className="tab-title">Customers</p>
-                                        </Col>
-                                      </Row>
-                                      <Row>
-                                        <Col lg={12}>
-                                          <div className="dashboard-table-box">
-                                            <div className="table-top">
-                                              <div className="table-top-left">
-                                                <Form.Group
-                                                  className="search-box"
-                                                  controlId="formBasicEmail"
-                                                >
-                                                  <BiSearch />
-                                                  <Form.Control
-                                                    type="search"
-                                                    placeholder="Search"
-                                                  />
-                                                </Form.Group>
-                                                <Button
-                                                  variant=""
-                                                  className="btn btn-filter"
-                                                >
-                                                  <HiFilter /> Filter
-                                                </Button>
-                                              </div>
-                                              <div className="table-top-right">
-                                                <Button
-                                                  variant=""
-                                                  className="btn btn-fill"
-                                                  onClick={handleShow}
-                                                >
-                                                  <img
-                                                    src={addIconColor}
-                                                    alt=""
-                                                  />{" "}
-                                                  Add Customer
-                                                </Button>
-                                              </div>
+                                {CheckIsItAccessible("view", "customer") && (
+                                  <Tab.Pane eventKey="customers" id="customers">
+                                    <Row>
+                                      <Col lg={6}>
+                                        <p className="tab-title">Customers</p>
+                                      </Col>
+                                    </Row>
+                                    <Row>
+                                      <Col lg={12}>
+                                        <div className="dashboard-table-box">
+                                          <div className="table-top">
+                                            <div className="table-top-left">
+                                              <Form.Group
+                                                className="search-box"
+                                                controlId="formBasicEmail"
+                                              >
+                                                <BiSearch />
+                                                <Form.Control
+                                                  type="search"
+                                                  placeholder="Search"
+                                                />
+                                              </Form.Group>
+                                              <Button
+                                                variant=""
+                                                className="btn btn-filter"
+                                              >
+                                                <HiFilter /> Filter
+                                              </Button>
                                             </div>
                                             <div className="dashboard-table location-type">
                                               <Table responsive>
@@ -1902,10 +1884,10 @@ function Cities() {
                                               </Table>
                                             </div>
                                           </div>
-                                        </Col>
-                                      </Row>
-                                    </Tab.Pane>
-                                  )}
+                                      </Col>
+                                    </Row>
+                                  </Tab.Pane>
+                                )}
                                 <Tab.Pane eventKey="vehicles" id="vehicles">
                                   <Row>
                                     <Col lg={6}>
