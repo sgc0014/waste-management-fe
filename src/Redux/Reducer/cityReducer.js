@@ -20,6 +20,7 @@ import {
   GET_UPDATED_CITY_DETAILS_REQUEST,
   GET_UPDATED_CITY_DETAILS_ERROR,
   GET_ALL_CITIES_REQUEST,
+  CITY_DUMMY_ACTION,
 } from "../Action/types.js";
 
 const initialState = {
@@ -31,11 +32,17 @@ const initialState = {
 
 const cityReducer = (state = initialState, action) => {
   switch (action.type) {
+    case CITY_DUMMY_ACTION:
+      return {
+        ...state,
+        currentAction: action.type,
+      };
     case GET_ALL_CITIES_REQUEST:
       return {
         ...state,
-        allCityLoading: true
-      }
+        allCityLoading: true,
+        currentAction: action.type,
+      };
     case GET_ALL_CITIES:
       return {
         ...state,
@@ -178,7 +185,7 @@ const cityReducer = (state = initialState, action) => {
         ...state,
         updatingCityDetails: true,
         currentAction: action.type,
-      }
+      };
 
     case GET_UPDATED_CITY_DETAILS_ERROR: {
       return {
@@ -186,7 +193,7 @@ const cityReducer = (state = initialState, action) => {
         updatingCityDetails: false,
         updateCityDetailsError: action.updateCityDetailsError,
         currentAction: action.type,
-      }
+      };
     }
 
     case GET_UPDATED_CITY_DETAILS:
