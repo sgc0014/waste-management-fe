@@ -1260,9 +1260,7 @@ function Cities() {
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
-                                {(localStorage.getItem("role") ===
-                                  "serviceProvider" ||
-                                  localStorage.getItem("role") === "admin") && (
+                                {CheckIsItAccessible("view", "customer") && (
                                   <Nav.Item>
                                     <Nav.Link eventKey="customers">
                                       Customers
@@ -1774,9 +1772,7 @@ function Cities() {
                                     </Row>
                                   </Row>
                                 </Tab.Pane>
-                                {(localStorage.getItem("role") ===
-                                  "serviceProvider" ||
-                                  localStorage.getItem("role") === "admin") && (
+                                {CheckIsItAccessible("view", "customer") && (
                                   <Tab.Pane eventKey="customers" id="customers">
                                     <Row>
                                       <Col lg={6}>
