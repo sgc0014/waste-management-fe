@@ -9,6 +9,7 @@ import {
   Nav,
   Modal,
   Tab,
+  FormGroup,
 } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import avatar from "../../assets/images/Frame.svg";
@@ -1017,11 +1018,11 @@ const Profile = (props) => {
                                                     </Col>
                                                   )}
                                                 {singleInvitedServicreProvider.length > 0 &&
-                                                  <Col lg={10}>
+                                                  <Col lg={12}>
                                                     <Form>
                                                       <Row>
                                                         <Col lg={12}>
-                                                          <Form.Label column sm="4">
+                                                          <Form.Label column sm="12">
                                                             {MyContracts.contract_type === "customer"
                                                               ? "Customer "
                                                               : "Service Provider "}Contract Owner Email
@@ -1066,11 +1067,11 @@ const Profile = (props) => {
                                                     </Form>
                                                   </Col>}
                                                 {singleInvitedServiceProviderAdmin ?
-                                                  <Col lg={10}>
+                                                  <Col lg={12}>
                                                     <Form>
                                                       <Row>
                                                         <Col lg={12}>
-                                                          <Form.Label column sm="4">
+                                                          <Form.Label column sm="12">
                                                             {
                                                               MyContracts.contract_type === "customer"
                                                                 ? "Customer "
@@ -1116,13 +1117,13 @@ const Profile = (props) => {
                                                       </Row>
                                                     </Form >
                                                   </Col> : ''}
-                                                <Col lg={10}>
-                                                  <Form className="review-contact-form">
+                                                <Col lg={12}>
+                                                  <Form>
                                                     <Row>
                                                       <Col lg={12}>
                                                         <Form.Label
                                                           column
-                                                          sm="4"
+                                                          sm="12"
                                                         >
                                                           Contact Member Email
                                                         </Form.Label>
