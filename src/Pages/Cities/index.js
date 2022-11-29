@@ -41,6 +41,7 @@ import {
   postAddCustomerToCity,
   postAddVehicleToCity,
   updateCityDetails,
+  cityDummyAction,
 } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
@@ -128,7 +129,7 @@ function Cities() {
     setAutocompleteList([]);
     setCityCustomer([]);
     setaddCiteyshow(true);
-  }
+  };
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
   const editCityContactHandleClose = () => seteditCityContactshow(false);
@@ -252,8 +253,8 @@ function Cities() {
     }
     if (currentAction === "GET_UPDATED_CITY_DETAILS_ERROR") {
       if (typeof updateCityDetailsError.data.detail === "string") {
-        toast.error(updateCityDetailsError.data.detail)
-      } else toast.error("Something went wrong while updating city details.")
+        toast.error(updateCityDetailsError.data.detail);
+      } else toast.error("Something went wrong while updating city details.");
 
       let temp = [];
       selectedCityDetails.customer &&
@@ -270,7 +271,6 @@ function Cities() {
       setCityCustomer(temp);
     }
 
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
 
@@ -278,6 +278,10 @@ function Cities() {
     dispatch(getAllCities());
     dispatch(getAllCustomers());
     dispatch(getAllVehicles());
+
+    return () => {
+      dispatch(cityDummyAction());
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -506,7 +510,8 @@ function Cities() {
       if (typeof addCustomerToCityError.data.detail === "string") {
         toast.error(addCustomerToCityError.data.detail);
       } else toast.error("Something went wrong while updating customer list.");
-    }// eslint-disable-next-line react-hooks/exhaustive-deps
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
 
   useEffect(() => {
@@ -648,7 +653,7 @@ function Cities() {
                                 value="all"
                                 checked={
                                   allCustomer?.results?.length ===
-                                  selectedCustomers.length &&
+                                    selectedCustomers.length &&
                                   selectedCustomers.length > 0
                                 }
                                 onChange={(e) =>
@@ -758,7 +763,7 @@ function Cities() {
                                 value="all"
                                 checked={
                                   allVehicle?.results?.length ===
-                                  selectedVehicles.length &&
+                                    selectedVehicles.length &&
                                   selectedVehicles.length > 0
                                 }
                                 onChange={(e) =>
@@ -937,8 +942,8 @@ function Cities() {
                                 selectedValues={CityCustomer}
                                 onSelect={(data) => setCityCustomer(data)}
                                 onRemove={(data) => setCityCustomer(data)}
-                              // disablePreSelectedValues={ActionType === "view"}
-                              // disable={ActionType === "view"}
+                                // disablePreSelectedValues={ActionType === "view"}
+                                // disable={ActionType === "view"}
                               />
                               <div className="position-relative">
                                 <button className="add-location-icon">
@@ -977,7 +982,6 @@ function Cities() {
           }
 
           <Row className="mt-3">
-
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
@@ -1068,32 +1072,32 @@ function Cities() {
                           "assignCustomer",
                           "zone_group"
                         ) && (
-                            <>
-                              <Col lg={12}>
-                                <Form.Group className="mb-3" controlId="">
-                                  <Form.Label>
-                                    Assign to Customer{" "}
-                                    <span className="require-star">*</span>{" "}
-                                  </Form.Label>
-                                  <Multiselect
-                                    options={CustomerOptions}
-                                    displayValue="name"
-                                    ref={customerRef}
-                                    selectedValues={CityCustomer}
-                                    onSelect={(data) => setCityCustomer(data)}
-                                    onRemove={(data) => setCityCustomer(data)}
+                          <>
+                            <Col lg={12}>
+                              <Form.Group className="mb-3" controlId="">
+                                <Form.Label>
+                                  Assign to Customer{" "}
+                                  <span className="require-star">*</span>{" "}
+                                </Form.Label>
+                                <Multiselect
+                                  options={CustomerOptions}
+                                  displayValue="name"
+                                  ref={customerRef}
+                                  selectedValues={CityCustomer}
+                                  onSelect={(data) => setCityCustomer(data)}
+                                  onRemove={(data) => setCityCustomer(data)}
                                   // disablePreSelectedValues={ActionType === "view"}
                                   // disable={ActionType === "view"}
-                                  />
-                                  <div className="position-relative">
-                                    <button className="add-location-icon">
-                                      <img src={addLocation} className alt="" />
-                                    </button>
-                                  </div>
-                                </Form.Group>
-                              </Col>
-                            </>
-                          )}
+                                />
+                                <div className="position-relative">
+                                  <button className="add-location-icon">
+                                    <img src={addLocation} className alt="" />
+                                  </button>
+                                </div>
+                              </Form.Group>
+                            </Col>
+                          </>
+                        )}
                       </Row>
                     </Modal.Body>
                     <Modal.Footer className="modelfooter">
@@ -1139,7 +1143,8 @@ function Cities() {
                       return (
                         <>
                           <li>
-                            <div role="button"
+                            <div
+                              role="button"
                               className="left-items"
                               onClick={() => handleGetCityChange(data.id)}
                             >
@@ -1258,12 +1263,12 @@ function Cities() {
                                 {(localStorage.getItem("role") ===
                                   "serviceProvider" ||
                                   localStorage.getItem("role") === "admin") && (
-                                    <Nav.Item>
-                                      <Nav.Link eventKey="customers">
-                                        Customers
-                                      </Nav.Link>
-                                    </Nav.Item>
-                                  )}
+                                  <Nav.Item>
+                                    <Nav.Link eventKey="customers">
+                                      Customers
+                                    </Nav.Link>
+                                  </Nav.Item>
+                                )}
                                 <Nav.Item>
                                   <Nav.Link eventKey="vehicles">
                                     Vehicles
@@ -1347,7 +1352,8 @@ function Cities() {
                                       </ul>
                                     </Col>
                                     <Col lg={8} md={8}>
-                                      <div className="city-map-box"
+                                      <div
+                                        className="city-map-box"
                                         style={{ height: "440px" }}
                                       >
                                         {/* <img
@@ -1357,7 +1363,9 @@ function Cities() {
                                         /> */}
                                         <GoogleCityPolygonMap
                                           option={selectedOption}
-                                          handleCordinateVal={handleCordinateVal}
+                                          handleCordinateVal={
+                                            handleCordinateVal
+                                          }
                                           id="5"
                                         />
                                       </div>
@@ -1769,125 +1777,125 @@ function Cities() {
                                 {(localStorage.getItem("role") ===
                                   "serviceProvider" ||
                                   localStorage.getItem("role") === "admin") && (
-                                    <Tab.Pane eventKey="customers" id="customers">
-                                      <Row>
-                                        <Col lg={6}>
-                                          <p className="tab-title">Customers</p>
-                                        </Col>
-                                      </Row>
-                                      <Row>
-                                        <Col lg={12}>
-                                          <div className="dashboard-table-box">
-                                            <div className="table-top">
-                                              <div className="table-top-left">
-                                                <Form.Group
-                                                  className="search-box"
-                                                  controlId="formBasicEmail"
-                                                >
-                                                  <BiSearch />
-                                                  <Form.Control
-                                                    type="search"
-                                                    placeholder="Search"
-                                                  />
-                                                </Form.Group>
-                                                <Button
-                                                  variant=""
-                                                  className="btn btn-filter"
-                                                >
-                                                  <HiFilter /> Filter
-                                                </Button>
-                                              </div>
-                                              <div className="table-top-right">
-                                                <Button
-                                                  variant=""
-                                                  className="btn btn-fill"
-                                                  onClick={handleShow}
-                                                >
-                                                  <img
-                                                    src={addIconColor}
-                                                    alt=""
-                                                  />{" "}
-                                                  Add Customer
-                                                </Button>
-                                              </div>
+                                  <Tab.Pane eventKey="customers" id="customers">
+                                    <Row>
+                                      <Col lg={6}>
+                                        <p className="tab-title">Customers</p>
+                                      </Col>
+                                    </Row>
+                                    <Row>
+                                      <Col lg={12}>
+                                        <div className="dashboard-table-box">
+                                          <div className="table-top">
+                                            <div className="table-top-left">
+                                              <Form.Group
+                                                className="search-box"
+                                                controlId="formBasicEmail"
+                                              >
+                                                <BiSearch />
+                                                <Form.Control
+                                                  type="search"
+                                                  placeholder="Search"
+                                                />
+                                              </Form.Group>
+                                              <Button
+                                                variant=""
+                                                className="btn btn-filter"
+                                              >
+                                                <HiFilter /> Filter
+                                              </Button>
                                             </div>
-                                            <div className="dashboard-table location-type">
-                                              <Table responsive>
-                                                <thead>
-                                                  <tr>
-                                                    <th>
-                                                      {" "}
-                                                      <Form.Check
-                                                        className="table-check-box"
-                                                        aria-label="option 1"
-                                                      />
-                                                    </th>
-                                                    <th>CUSTOMER Name</th>
-                                                    <th>TYPE</th>
-                                                    <th>ZONE</th>
-                                                    <th>Created by</th>
-                                                    <th>Actions</th>
-                                                  </tr>
-                                                </thead>
-                                                <tbody>
-                                                  {selectedCityDetails?.customer
-                                                    ?.length > 0 &&
-                                                    selectedCityDetails?.customer?.map(
-                                                      (customer, index) => (
-                                                        <tr key={index}>
-                                                          <td>
-                                                            <Form.Check
-                                                              className="table-check-box"
-                                                              aria-label="option 1"
-                                                            />
-                                                          </td>
-                                                          <td>
-                                                            {customer?.name}
-                                                          </td>
-                                                          <td>
-                                                            {customer?.type}
-                                                          </td>
-                                                          <td>
-                                                            {customer?.zone
-                                                              ?.length > 0 &&
-                                                              customer?.zone?.map(
-                                                                (zone, index) => (
-                                                                  <span
-                                                                    key={index}
-                                                                    className="table-badge"
-                                                                  >
-                                                                    {zone?.name}
-                                                                  </span>
-                                                                )
-                                                              )}
-                                                          </td>
-                                                          <td>
-                                                            {customer?.created_by}
-                                                          </td>
-                                                          <td>
-                                                            <div className="deleteAction">
-                                                              <img
-                                                                src={deleteicon}
-                                                                alt="deleteIcon"
-                                                                onClick={() =>
-                                                                  handleDeleteCityCustomer(
-                                                                    customer.id
-                                                                  )
-                                                                }
-                                                              />
-                                                            </div>
-                                                          </td>
-                                                        </tr>
-                                                      )
-                                                    )}
-                                                </tbody>
-                                              </Table>
+                                            <div className="table-top-right">
+                                              <Button
+                                                variant=""
+                                                className="btn btn-fill"
+                                                onClick={handleShow}
+                                              >
+                                                <img
+                                                  src={addIconColor}
+                                                  alt=""
+                                                />{" "}
+                                                Add Customer
+                                              </Button>
                                             </div>
                                           </div>
-                                        </Col>
-                                      </Row>
-                                    </Tab.Pane>
-                                  )}
+                                          <div className="dashboard-table location-type">
+                                            <Table responsive>
+                                              <thead>
+                                                <tr>
+                                                  <th>
+                                                    {" "}
+                                                    <Form.Check
+                                                      className="table-check-box"
+                                                      aria-label="option 1"
+                                                    />
+                                                  </th>
+                                                  <th>CUSTOMER Name</th>
+                                                  <th>TYPE</th>
+                                                  <th>ZONE</th>
+                                                  <th>Created by</th>
+                                                  <th>Actions</th>
+                                                </tr>
+                                              </thead>
+                                              <tbody>
+                                                {selectedCityDetails?.customer
+                                                  ?.length > 0 &&
+                                                  selectedCityDetails?.customer?.map(
+                                                    (customer, index) => (
+                                                      <tr key={index}>
+                                                        <td>
+                                                          <Form.Check
+                                                            className="table-check-box"
+                                                            aria-label="option 1"
+                                                          />
+                                                        </td>
+                                                        <td>
+                                                          {customer?.name}
+                                                        </td>
+                                                        <td>
+                                                          {customer?.type}
+                                                        </td>
+                                                        <td>
+                                                          {customer?.zone
+                                                            ?.length > 0 &&
+                                                            customer?.zone?.map(
+                                                              (zone, index) => (
+                                                                <span
+                                                                  key={index}
+                                                                  className="table-badge"
+                                                                >
+                                                                  {zone?.name}
+                                                                </span>
+                                                              )
+                                                            )}
+                                                        </td>
+                                                        <td>
+                                                          {customer?.created_by}
+                                                        </td>
+                                                        <td>
+                                                          <div className="deleteAction">
+                                                            <img
+                                                              src={deleteicon}
+                                                              alt="deleteIcon"
+                                                              onClick={() =>
+                                                                handleDeleteCityCustomer(
+                                                                  customer.id
+                                                                )
+                                                              }
+                                                            />
+                                                          </div>
+                                                        </td>
+                                                      </tr>
+                                                    )
+                                                  )}
+                                              </tbody>
+                                            </Table>
+                                          </div>
+                                        </div>
+                                      </Col>
+                                    </Row>
+                                  </Tab.Pane>
+                                )}
                                 <Tab.Pane eventKey="vehicles" id="vehicles">
                                   <Row>
                                     <Col lg={6}>

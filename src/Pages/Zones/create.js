@@ -27,6 +27,7 @@ import {
   deleteZone,
   getSingleZone,
   updateSingleZone,
+  zoneDummyAction,
 } from "../../Redux/Action/zoneAction.js";
 import {
   getAllVehicles,
@@ -46,7 +47,7 @@ const AddZone = () => {
     singleZone,
     // SuccessUpdateZone,
     updateSingleZoneError,
-    currentAction
+    currentAction,
   } = useSelector((state) => state.zoneReducer);
   const { allVehicle, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
@@ -94,7 +95,6 @@ const AddZone = () => {
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
-
 
   // const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
   let PageSize = 10;
@@ -262,7 +262,9 @@ const AddZone = () => {
     dispatch(getAllCustomers());
     dispatch(getAllVehicles());
     dispatch(getAllVehicleGroups());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => {
+      dispatch(zoneDummyAction());
+    }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
   const handledeleteZone = (deleteId) => {
@@ -530,7 +532,7 @@ const AddZone = () => {
         temp.push({ id: data.id, name: data.vehicle_name });
       });
       setMultipleVehicle(temp);
-    }// eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicle]);
 
   useEffect(() => {
@@ -730,18 +732,19 @@ const AddZone = () => {
                           </Col> */}
 
                           <Row>
-
                             <Col lg={12}>
                               <Form.Group
                                 className="mb-3 zone-type-created add-location-field"
-                                controlId="">
+                                controlId=""
+                              >
                                 <Form.Label>Add Vehicles to Zone</Form.Label>
                                 <Multiselect
                                   options={MultipleVehicle}
                                   displayValue="name"
                                   selectedValues={SelectedVehicles}
                                   onSelect={(data) => setSelectedVehicles(data)}
-                                  onRemove={(data) => setSelectedVehicles(data)} />
+                                  onRemove={(data) => setSelectedVehicles(data)}
+                                />
                                 <div className="position-relative">
                                   <button className="add-location-icon">
                                     <img src={addLocation} className alt="" />
@@ -776,33 +779,33 @@ const AddZone = () => {
                                 "assignCustomer",
                                 "zone"
                               ) && (
-                                  <Form.Group
-                                    className="mb-6 zone-type-created add-location-field"
-                                    controlId=""
-                                  >
-                                    <Form.Label>
-                                      Assign Cutomer(s) to Zone(s)
-                                    </Form.Label>
-                                    <Multiselect
-                                      options={CustomersOptions}
-                                      displayValue="name"
-                                      selectedValues={Customers}
-                                      onSelect={(data) => setCustomers(data)}
-                                      onRemove={(data) => setCustomers(data)}
-                                    />
-                                    <div className="position-relative">
+                                <Form.Group
+                                  className="mb-6 zone-type-created add-location-field"
+                                  controlId=""
+                                >
+                                  <Form.Label>
+                                    Assign Cutomer(s) to Zone(s)
+                                  </Form.Label>
+                                  <Multiselect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={Customers}
+                                    onSelect={(data) => setCustomers(data)}
+                                    onRemove={(data) => setCustomers(data)}
+                                  />
+                                  <div className="position-relative">
+                                    {" "}
+                                    <button className="add-location-icon">
                                       {" "}
-                                      <button className="add-location-icon">
-                                        {" "}
-                                        <img
-                                          src={addLocation}
-                                          className
-                                          alt=""
-                                        />{" "}
-                                      </button>{" "}
-                                    </div>
-                                  </Form.Group>
-                                )}
+                                      <img
+                                        src={addLocation}
+                                        className
+                                        alt=""
+                                      />{" "}
+                                    </button>{" "}
+                                  </div>
+                                </Form.Group>
+                              )}
                             </Col>
                             {/* <Col lg={6}>
                             <Form.Group

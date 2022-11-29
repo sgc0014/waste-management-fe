@@ -32,6 +32,7 @@ import {
   updateZoneGroup,
   getSingleZoneGroup,
   deleteSingleZoneGroup,
+  zoneDummyAction,
 } from "../../Redux/Action/zoneAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomPagination from "../../CustomPagination";
@@ -131,7 +132,9 @@ function ZoneGroup() {
   useEffect(() => {
     dispatch(getZoneList());
     dispatch(getZoneGroupList());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => {
+      dispatch(zoneDummyAction());
+    }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
   const currentTableData = useMemo(() => {
@@ -442,9 +445,9 @@ function ZoneGroup() {
                             onSelect={(data) =>
                               setLocationTypeGroupLocation(data)
                             }
-                          // onRemove={(data) =>
-                          //   setLocationTypeGroupLocation(data)
-                          // }
+                            // onRemove={(data) =>
+                            //   setLocationTypeGroupLocation(data)
+                            // }
                           />
 
                           {/* <Form.Control
@@ -918,43 +921,43 @@ function ZoneGroup() {
                                       "view",
                                       "zone_group"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleZoneGroupEdit("view", data.id);
-                                          }}
-                                        >
-                                          View
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleZoneGroupEdit("view", data.id);
+                                        }}
+                                      >
+                                        View
+                                      </Dropdown.Item>
+                                    )}
                                     {CheckIsItAccessible(
                                       "edit",
                                       "zone_group"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleZoneGroupEdit("edit", data.id);
-                                          }}
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleZoneGroupEdit("edit", data.id);
+                                        }}
+                                      >
+                                        Edit
+                                      </Dropdown.Item>
+                                    )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "zone_group"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationTypeGroupDelete(
-                                              data.id
-                                            );
-                                          }}
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleLocationTypeGroupDelete(
+                                            data.id
+                                          );
+                                        }}
+                                      >
+                                        Delete
+                                      </Dropdown.Item>
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
