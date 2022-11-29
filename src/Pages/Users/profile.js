@@ -381,9 +381,7 @@ const Profile = (props) => {
                             </Nav.Item>
                             {/* )} */}
                             {(localStorage.getItem("role") ===
-                              "serviceProvider" ||
-                              localStorage.getItem("role") ===
-                              "customerAdmin" || localStorage.getItem("role") ===
+                              "serviceProvider" || localStorage.getItem("role") ===
                               "customer" || localStorage.getItem("role") ===
                               "serviceProviderAdmin") && (
                                 <Nav.Item>
