@@ -157,7 +157,7 @@ function Location() {
       created_by: CreatedByFilter,
       customer: tempCustomers.join(","),
     };
-    setFilterModal(true);
+    // setFilterModal(true);
     dispatch(getLocationDetail(filter));
     setFilterModal(false);
   };
@@ -241,7 +241,7 @@ function Location() {
   // ===========================End Location Type Group====================================
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
-    dispatch(getLocationDetail());
+    // dispatch(getLocationDetail());
     getLocation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -1318,10 +1318,7 @@ function Location() {
                         <HiFilter /> Filter
                       </Button>
                       {FilterModal ? (
-                        <div
-                          className="filter-model filter-model-detail"
-                          show={FilterModal}
-                        >
+                        <div className="filter-model filter-model-detail">
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
