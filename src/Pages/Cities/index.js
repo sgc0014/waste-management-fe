@@ -1884,6 +1884,7 @@ function Cities() {
                                               </Table>
                                             </div>
                                           </div>
+                                        </div>
                                       </Col>
                                     </Row>
                                   </Tab.Pane>
