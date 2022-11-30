@@ -1,4 +1,4 @@
-import React, {  useState } from "react";
+import React, { useState } from "react";
 import { Row, Col, Container, Form, Button } from "react-bootstrap";
 import loginImage from "../../assets/images/login-bg.png";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -7,11 +7,29 @@ import { Link, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 // import axios from "axios";
-
+import Modal from 'react-bootstrap/Modal';
+import offlinepin from "../../assets/images/offline_pin.svg";
+function MyVerticallyCenteredModal(props) {
+    return (
+        <Modal
+            {...props}
+            size="md"
+            aria-labelledby="contained-modal-title-vcenter"
+            centered
+            className="password-submit-modal"
+        >
+            <Modal.Body>
+                <img src={offlinepin} alt="" />
+                <h4>You have successfuly reset your <br />password</h4>
+                <Button onClick={props.onHide}>Ok, got it</Button>
+            </Modal.Body>
+        </Modal>
+    );
+}
 function UserVerify() {
-//   const navigate = useNavigate();
-//   const dispatch = useDispatch();
-//   const { LoginError, isLoggedIn } = useSelector((state) => state.authReducer);
+  //   const navigate = useNavigate();
+  //   const dispatch = useDispatch();
+  //   const { LoginError, isLoggedIn } = useSelector((state) => state.authReducer);
   const [password, setPassword] = useState("");
   const [cnfpassword, setCnfPassword] = useState("");
   const [passwordStrength, setPasswordStrength] = useState(-4);
@@ -62,38 +80,37 @@ function UserVerify() {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault()
-    if(passwordStrength < 3){
-        toast.error("Please choose a strong password.")
-        return
+    e.preventDefault();
+    if (passwordStrength < 3) {
+      toast.error("Please choose a strong password.");
+      return;
     }
-    if(!termsCheck){
-        toast.error("Please accept Terms and conditions.")
-        return
+    if (!termsCheck) {
+      toast.error("Please accept Terms and conditions.");
+      return;
     }
-    if(password !== cnfpassword) {
-        toast.error("The password and its confirm are not the same.")
-        return
+    if (password !== cnfpassword) {
+      toast.error("The password and its confirm are not the same.");
+      return;
     }
-  }
-
+  };
+  const [modalShow, setModalShow] = React.useState(false);
   return (
     <>
       <div className="password-page">
         <Container fluid>
-          <Row className="align-items-center">
+          <Row>
             <Col md={6}>
+            <div className="new-password-outer">
               <div className="new-password">
+              <div className="new-password-inner">
                 <div className="password-text">
                   <h1 className="page-title">Setup New Password</h1>
                   <p>
                     Have you already reset the password ? <Link>Sign in</Link>{" "}
                   </p>
                 </div>
-                <Form
-                  id="NewPassword"
-                  onSubmit={handleSubmit}
-                >
+                <Form id="NewPassword" onSubmit={handleSubmit}>
                   <Form.Group as={Col} className="mb-3">
                     <Form.Control
                       type="password"
@@ -136,11 +153,11 @@ function UserVerify() {
                       placeholder=""
                       onChange={(event) => setCnfPassword(event.target.value)}
                     />
-                    {password !== cnfpassword &&
+                    {password !== cnfpassword && (
                       <Form.Text className="password-error">
                         The password and its confirm are not the same.
                       </Form.Text>
-                    }
+                    )}
                   </Form.Group>
                   <Form.Check
                     type="checkbox"
@@ -154,13 +171,30 @@ function UserVerify() {
                       </p>
                     }
                   />
-                  <Button type="submit" className="btn btn-submit" variant="" disabled={password !== cnfpassword || passwordStrength < 3 || !termsCheck}>
+                  <Button
+                  onClick={() => setModalShow(true)}
+                    type="submit"
+                    className="btn btn-submit"
+                    variant=""
+                    disabled={
+                      password !== cnfpassword ||
+                      passwordStrength < 3 ||
+                      !termsCheck
+                    }
+                  >
                     Submit
                   </Button>
                 </Form>
+                </div>
+              </div>
+              <div className="useful-links">
+                                    <a href="#">Terms</a>
+                                    <a href="#">Plans</a>
+                                    <a href="#">Contact Us</a>
+                                </div>
               </div>
             </Col>
-            <Col md={6} className="pe-0">
+            <Col md={6} className="pe-0 d-none d-md-block">
               <div className="login-image">
                 <img src={loginImage} className="img-fluid" alt="" />
               </div>
@@ -169,6 +203,10 @@ function UserVerify() {
         </Container>
         <ToastContainer />
       </div>
+      <MyVerticallyCenteredModal
+                show={modalShow}
+                onHide={() => setModalShow(false)}
+            />
     </>
   );
 }
