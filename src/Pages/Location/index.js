@@ -138,15 +138,11 @@ function Location() {
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
-  // const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
+  const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
   const [SearchFilter, setSearchFilter] = useState("");
+  // const [showFilterModal1, setShowFilterModal1] = useState(false);
   // let customerIDs = [];
-  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
-    useState([]);
-
-  // useEffect(() => {
-  //   CreatedByFilter?.map((data) => customerIDs.push(data.id))
-  // }, [CreatedByFilter, customerIDs])
 
   const applyFilter = (event) => {
     let tempCustomers = [];
@@ -384,7 +380,7 @@ function Location() {
     axios
       .get(
         process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${id}/`,
+        `location/accessSingleLocation/${id}/`,
         {
           headers: {
             Accept: "application/json",
@@ -464,7 +460,7 @@ function Location() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${editId}/`,
+        `location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -710,13 +706,19 @@ function Location() {
 
   useEffect(() => {
     let temp = [];
+    let tempCreatedBy = [];
     allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
         name: data.customer_name,
       });
+      tempCreatedBy.push({
+        id: data?.created_by?.id,
+        name: data?.created_by?.email,
+      });
     });
     setCustomersOptions(temp);
+    setLocationCreatedByFilter(tempCreatedBy);
   }, [allCustomer]);
 
   return (
@@ -1355,13 +1357,13 @@ function Location() {
                                   }
                                 >
                                   <option value="">Select Type</option>
-                                  {LocationTypeAndCreatedByFilter?.results?.map(
-                                    (data, key) => (
-                                      <option key={key} value={data?.type?.id}>
-                                        {data?.type?.name}
+                                  {allLocationType?.results?.map((data, index) => {
+                                    return (
+                                      <option key={index} value={data.id}>
+                                        {data.name}
                                       </option>
-                                    )
-                                  )}
+                                    );
+                                  })}
                                 </Form.Select>
                               </Col>
                               <Col lg={12}>
@@ -1451,7 +1453,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1538,7 +1540,7 @@ function Location() {
                                   })}
                                 </span>
                                 {showPopup === index &&
-                                data.customers.length > 4 ? (
+                                  data.customers.length > 4 ? (
                                   <div>
                                     <ul className="customer-list-box">
                                       {data.customers.map((cust, key) => {

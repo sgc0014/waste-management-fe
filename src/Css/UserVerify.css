@@ -1,0 +1,118 @@
+
+.login-image{
+    height: 100vh;
+}
+.login-image img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+.new-password {
+    max-width: 435px;
+    margin: auto;
+}
+
+.password-text .page-title {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 23px;
+    line-height: 27px;
+    text-align: center;
+    color: #181C32;
+    margin-bottom: 10px;
+}
+
+.password-text p {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #A1A5B7;
+    margin-bottom: 32px;
+}
+
+.password-text a {
+    color: #009EF7;
+    text-decoration: none;
+}
+
+#NewPassword {
+    text-align: left;
+}
+
+#NewPassword .form-control {
+    border: 1px solid #E4E6EF;
+}
+
+.password-instruction {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 20px;
+    color: #A1A5B7;
+    text-align: left;
+}
+
+.password-instruction {
+    margin-top: 9px;
+    display: block;
+    margin-bottom: 26px;
+}
+
+.password-status {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.password-status>div {
+    background: #E4E6EF;
+    border-radius: 100px;
+    width: 20.5%;
+    display: block;
+    height: 5px;
+}
+
+div.status-strong {
+    background-color: #41C76D;
+}
+
+.password-error {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 20px;
+    color: #EF0C1A;
+}
+
+.btn-submit {
+    background-color: #009EF7;
+    display: block;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #FFFFFF;
+    padding: 10px;
+    width: 100%;
+}
+.btn.btn-submit:hover, .btn-submit:active, :not(.btn-check)+.btn.btn-submit:active{
+    background-color: #009EF7;
+    color: #fff;   
+}
+
+.Terms-conditions-check p{
+    color: #5E6278;
+    margin-left: 10px;
+}
+.Terms-conditions-check a{
+    color: #009EF7;
+    text-decoration: none;
+}
+.password-page .form-check-input{
+    border: 1px solid #E4E6EF;
+    border-radius: 5.85px;
+    background-color: #fff;
+}

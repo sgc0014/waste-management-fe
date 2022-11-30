@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Row, Col, Container, Form, Button, Nav } from "react-bootstrap";
 import Logo from "../../assets/images/logo.png";
+import loginImage from "../../assets/images/login-bg.png";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "../../Css/Login.css";
-import { useNavigate } from "react-router-dom";
+import "../../Css/UserVerify.css";
+import { Link, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import { setInitialVal } from "../../Redux/Action/userAction.js";
 import { login } from "../../Redux/Action/authAction";
@@ -93,59 +94,58 @@ function UserVerify() {
 
     return (
         <>
-            <div className="Login-page">
-                <Container>
-                    <Row className="justify-content-center">
-                        <Col lg={4} className="col-pagelogin">
-                            <img src={Logo} alt="Logo" style={{ width: "50%" }} />
-                            <h1 className="page-title">Login</h1>
-                            <Form id="loginform" onSubmit={loginSubmit}>
-                                <Form.Group as={Col} className="mb-3">
-                                    <Form.Label>
-                                        Email <span className="require-star">*</span>
-                                    </Form.Label>
-                                    <Form.Control
-                                        type="email"
-                                        className="form-control"
-                                        id="EmailInput"
-                                        name="EmailInput"
-                                        aria-describedby="emailHelp"
-                                        placeholder="Enter email"
-                                        onChange={(event) => setEmail(event.target.value)}
-                                    />
-                                </Form.Group>
-
-                                <Form.Group as={Col} className="mb-3">
-                                    <Form.Label>
-                                        Password <span className="require-star">*</span>
-                                    </Form.Label>
-                                    <Form.Control
-                                        type="password"
-                                        className="form-control"
-                                        id="exampleInputPassword1"
-                                        placeholder="Password"
-                                        onChange={(event) => setPassword(event.target.value)}
-                                    />
-                                </Form.Group>
-                                <div className="forgot-password my-3">
-                                    <Nav.Link>Forgot Password</Nav.Link>
+            <div className="password-page">
+                <Container fluid>
+                    <Row className="align-items-center">
+                        <Col md={6}>
+                            <div className="new-password">
+                                <div className="password-text">
+                                    <h1 className="page-title">Setup New Password</h1>
+                                    <p>Have you already reset the password ? <Link>Sign in</Link> </p>
                                 </div>
-                                <Button
-                                    type="submit"
-                                    className="btn btn-fill btn-login"
-                                    variant=""
-                                >
-                                    Login
-                                </Button>
-                                <div className="forgot-password mt-3">
-                                    <p>
-                                        Don't have an account
-                                        <Nav.Link onClick={() => navigate("/register")}>
-                                            Sign Up
-                                        </Nav.Link>
-                                    </p>
-                                </div>
-                            </Form>
+                                <Form id="NewPassword" onSubmit={loginSubmit}>
+                                    <Form.Group as={Col} className="mb-3">
+                                        <Form.Control
+                                            type="password"
+                                            id="exampleInputPassword1"
+                                            placeholder=""
+                                            onChange={(event) => setPassword(event.target.value)} />
+                                        <div className="password-status">
+                                            <div className="status-strong"></div>
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <Form.Text className="password-instruction">Use 8 or more characters with a mix of letters, numbers & symbols.</Form.Text>
+                                    </Form.Group>
+                                    <Form.Group as={Col} className="mb-3">
+                                        <Form.Control
+                                            type="password"
+                                            className="form-control"
+                                            id="exampleInputPassword1"
+                                            placeholder=""
+                                            onChange={(event) => setPassword(event.target.value)}
+                                        />
+                                        <Form.Text className="password-error">The password and its confirm are not the same.</Form.Text>
+                                    </Form.Group>
+                                    <Form.Check
+                                        type="checkbox"
+                                        id="custom-switch"
+                                        className="Terms-conditions-check"
+                                        label={
+                                            <p>I Agree & <Link>Terms and conditions</Link></p>}/>
+                                    <Button
+                                        type="submit"
+                                        className="btn btn-submit"
+                                        variant="">Submit
+                                    </Button>
+                                </Form>
+                            </div>
+                        </Col>
+                        <Col md={6} className="pe-0">
+                            <div className="login-image">
+                                <img src={loginImage} className="img-fluid" alt="" />
+                            </div>
                         </Col>
                     </Row>
                 </Container>
