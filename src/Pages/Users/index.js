@@ -447,7 +447,7 @@ const Users = () => {
                       </Button>
                     )}
 
-                    {!buttonVisible ? (
+                    {(!buttonVisible && CheckIsItAccessible("add", "user")) ? (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -518,25 +518,27 @@ const Users = () => {
                                 Action
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
-                                <Dropdown.Item
-                                  href={"/userdetails/" + data.id}
-                                // onClick={userViewHandleShow}
-                                >
-                                  View
-                                </Dropdown.Item>
-
-                                <Dropdown.Item
-                                  href=""
-                                  onClick={() => handleUserUpdate(data.id)}
-                                >
-                                  Edit
-                                </Dropdown.Item>
-                                <Dropdown.Item
-                                  href=""
-                                  onClick={() => handleDeleteUserModal(data.id)}
-                                >
-                                  Delete
-                                </Dropdown.Item>
+                                {CheckIsItAccessible("view", "user") && (
+                                  <Dropdown.Item
+                                    href={"/userdetails/" + data.id}
+                                  // onClick={userViewHandleShow}
+                                  >
+                                    View
+                                  </Dropdown.Item>)}
+                                {CheckIsItAccessible("edit", "user") && (
+                                  <Dropdown.Item
+                                    href=""
+                                    onClick={() => handleUserUpdate(data.id)}
+                                  >
+                                    Edit
+                                  </Dropdown.Item>)}
+                                {CheckIsItAccessible("delete", "user") && (
+                                  <Dropdown.Item
+                                    href=""
+                                    onClick={() => handleDeleteUserModal(data.id)}
+                                  >
+                                    Delete
+                                  </Dropdown.Item>)}
                               </Dropdown.Menu>
                             </Dropdown>
                           </td>
@@ -693,46 +695,46 @@ const Users = () => {
                     ""
                   )}
                   {(CheckIsItAccessible("view", "role")) && (
-                      <>
-                        <Col lg={12}>
-                          <Form.Group className="" controlId="">
-                            <Form.Label>
-                              Role <span className="require-star">*</span>
-                            </Form.Label>
-                          </Form.Group>
-                        </Col>
-                        <Col lg={12}>
-                          <div className="new-user-role-list-box">
-                            {allRoles?.results?.map((data) => {
-                              return (
-                                <div className="new-user-role-list">
-                                  <div className="new-user-role-check">
-                                    <Form.Check
-                                      inline
-                                      type="checkbox"
-                                      id="accountAdmin"
-                                      checked={Role === data.id}
-                                      onChange={() => setRole(data.id)}
-                                    />
-                                  </div>
-                                  <div className="new-user-role-title">
-                                    <Form.Group>
-                                      <Form.Label htmlFor="accountAdmin">
-                                        {data.name}
-                                      </Form.Label>
-                                      <p>
-                                        Best for business owners and company
-                                        administrators
-                                      </p>
-                                    </Form.Group>
-                                  </div>
+                    <>
+                      <Col lg={12}>
+                        <Form.Group className="" controlId="">
+                          <Form.Label>
+                            Role <span className="require-star">*</span>
+                          </Form.Label>
+                        </Form.Group>
+                      </Col>
+                      <Col lg={12}>
+                        <div className="new-user-role-list-box">
+                          {allRoles?.results?.map((data) => {
+                            return (
+                              <div className="new-user-role-list">
+                                <div className="new-user-role-check">
+                                  <Form.Check
+                                    inline
+                                    type="checkbox"
+                                    id="accountAdmin"
+                                    checked={Role === data.id}
+                                    onChange={() => setRole(data.id)}
+                                  />
                                 </div>
-                              );
-                            })}
-                          </div>
-                        </Col>
-                      </>
-                    )}
+                                <div className="new-user-role-title">
+                                  <Form.Group>
+                                    <Form.Label htmlFor="accountAdmin">
+                                      {data.name}
+                                    </Form.Label>
+                                    <p>
+                                      Best for business owners and company
+                                      administrators
+                                    </p>
+                                  </Form.Group>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </Col>
+                    </>
+                  )}
                   <Col lg={12}>
                     <Form.Group
                       className="security-options-heading"
