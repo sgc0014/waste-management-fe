@@ -50,7 +50,7 @@ import {
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import "../../Css/Vehicles.css";
 import "../../Css/HomeScreen.css";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 
 let PageSize = 10;
@@ -76,6 +76,7 @@ function Vehicles() {
     deletedSingleVehicle,
     deletedSelectedVehicles,
     addNewVehicleError,
+    updateVehicleError,
     currentAction,
   } = useSelector((state) => state.fleetReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -688,14 +689,32 @@ function Vehicles() {
   };
 
   useEffect(() => {
-    if (successUpdatedVehicle === 200) {
+    if (currentAction === "GET_SUCCESS_SINGLE_VEHICLE_UPDATE") {
       toast.success("Vehicle updated successfully");
       dispatch(getAllVehicles());
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
+    }
+    if (currentAction === "UPDATE_VEHICLE_ERROR") {
+      let tempcustomer = [];
+      singleVehicle?.customer &&
+        singleVehicle?.customer.forEach((cusdata) => {
+          allCustomer?.results?.forEach((data) => {
+            if (data.id === cusdata.id) {
+              tempcustomer.push({
+                id: data.id,
+                name: data.customer_name,
+              });
+            }
+          });
+        });
+      setVehicleCustomer(tempcustomer);
+      if (typeof updateVehicleError.data.detail === "string") {
+        toast.error(updateVehicleError.data.detail);
+      } else toast.error("Something went wrong while updating vehicle details.");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successUpdatedVehicle]);
+  }, [currentAction]);
 
   useEffect(() => {
     var tempObjects = [];
@@ -759,8 +778,8 @@ function Vehicles() {
                     {ActionType === "view"
                       ? "View"
                       : ActionType === "add"
-                      ? "Add New"
-                      : "Edit"}{" "}
+                        ? "Add New"
+                        : "Edit"}{" "}
                     Vehicle
                   </Modal.Title>
                 </Modal.Header>
@@ -837,7 +856,7 @@ function Vehicles() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link City</Form.Label>
                           <Multiselect
@@ -858,7 +877,7 @@ function Vehicles() {
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
                         <>
-                          <Col lg={12}>
+                          <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
                                 Assign to Customer{" "}
@@ -886,7 +905,7 @@ function Vehicles() {
                           </Col>
                         </>
                       )}
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Status</Form.Label>
                           <Form.Select
@@ -901,7 +920,7 @@ function Vehicles() {
                           </Form.Select>
                         </Form.Group>
                       </Col>
-                      <Col lg={12}>
+                      <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Object</Form.Label>
                           <Multiselect
@@ -921,9 +940,10 @@ function Vehicles() {
                           </div>
                         </Form.Group>
                       </Col>
+
                       <div className="custom-input-box">
                         <Row>
-                          <Col lg={12}>
+                          <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location Type </Form.Label>
                               <Multiselect
@@ -952,7 +972,7 @@ function Vehicles() {
                               </div>
                             </Form.Group>
                           </Col>
-                          <Col lg={12}>
+                          <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location </Form.Label>
                               <Multiselect
@@ -977,7 +997,7 @@ function Vehicles() {
                               </div>
                             </Form.Group>
                           </Col>
-                          <Col lg={12}>
+                          <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Zone</Form.Label>
                               <Multiselect
@@ -1004,6 +1024,23 @@ function Vehicles() {
                           </Col>
                         </Row>
                       </div>
+                      <Row>
+                        <Col lg={6}>
+                          <div className="working-schedule-text mt-3">
+                            <p>Driver Information</p>
+                          </div>
+                          <Form.Group className="mb-3 custom-select" controlId="">
+                            <Form.Label>Select Driver</Form.Label>
+                            <Form.Select>
+                              <option value="">Select status</option>
+                              <option value="Online">Online</option>
+                              <option value="Offline">Offline</option>
+                              <option value="Working">Working</option>
+                            </Form.Select>
+                          </Form.Group>
+                          <Link className="mb-3 d-block model-link">+add new driver</Link>
+                        </Col>
+                      </Row>
                       <Row className="mb-3">
                         <Col lg={6}>
                           <div className="working-schedule-text mt-3">
@@ -1035,6 +1072,7 @@ function Vehicles() {
                           </Form.Group>
                         </Col>
                       </Row>
+
                       <Row>
                         <Col lg={12}>
                           <div className="schedule-sheet">
@@ -1319,7 +1357,7 @@ function Vehicles() {
                   </div>
                   <div className="model-footer-right">
                     {(ActionType === "edit" || ActionType === "view") &&
-                    CheckIsItAccessible("delete", "vehicle") ? (
+                      CheckIsItAccessible("delete", "vehicle") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1555,7 +1593,7 @@ function Vehicles() {
                               <td>{data?.vehicle_type?.name}</td>
                               <td>
                                 {data.schedule &&
-                                Object.entries(data.schedule).length > 0 ? (
+                                  Object.entries(data.schedule).length > 0 ? (
                                   <div className="tableBadge">
                                     <Badge
                                       className="tableBadge-schedule"
@@ -1654,15 +1692,15 @@ function Vehicles() {
                                       "delete",
                                       "vehicle"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleDeleteVehicle(data.id)
-                                        }
-                                      >
-                                        Delete{" "}
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleDeleteVehicle(data.id)
+                                          }
+                                        >
+                                          Delete{" "}
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

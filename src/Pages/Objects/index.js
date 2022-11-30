@@ -64,7 +64,7 @@ function Objects() {
             </Col>
             <Col lg={12}>
               <Modal
-                className="new-wastemgmt-model"
+                className="new-wastemgmt-model new-object"
                 show={show}
                 onHide={handleClose}
               >
@@ -118,11 +118,9 @@ function Objects() {
                               type="name"
                               placeholder="Select Type"
                             />
-                            <Form.Control
-                              className="custom-input"
-                              type="name"
-                              placeholder="Type Value"
-                            />
+                           <Form.Select className="mb-0 custom-input">
+                              <option>Default select</option>
+                            </Form.Select>
                           </div>
                         </Form.Group>
                       </Col>

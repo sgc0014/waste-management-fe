@@ -15,6 +15,8 @@ import {
   ADD_NEW_VEHICLE_REQUEST,
   ADD_NEW_VEHICLE_ERROR,
   ADD_NEW_VEHICLE_SUCCESS,
+  UPDATE_VEHICLE_REQUEST,
+  UPDATE_VEHICLE_ERROR,
 } from "./types.js";
 
 // Get all vehicles
@@ -121,12 +123,26 @@ export const getSingleVehicleResponse = (SingleVehicle) => {
 };
 
 // Update single vehicle
-export const updateVehicle = (data, id) => (dispatch) =>
+const updateVehicleRequest = () => ({
+  type: UPDATE_VEHICLE_REQUEST
+})
+
+const updateVehicleError = (error) => ({
+  type: UPDATE_VEHICLE_ERROR,
+  updateVehicleError: error
+})
+
+export const updateVehicle = (data, id) => (dispatch) => {
+  dispatch(updateVehicleRequest())
   axios
-    .put(`/fleet/accessSingleVehicle/${id}`, data)
-    .then((response) =>
-      dispatch(getSingleVehicleUpdateResponse(response.status))
-    );
+    .patch(`/fleet/accessSingleVehicle/${id}`, data)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getSingleVehicleUpdateResponse(response.status))
+      } else dispatch(updateVehicleError(response))
+    })
+    .catch((error) => dispatch(updateVehicleError(error.response)))
+}
 
 export const getSingleVehicleUpdateResponse = (SingleVehicle) => {
   return { type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE, payload: SingleVehicle };

@@ -18,6 +18,7 @@ import "../../Css/AdminDashboard.css";
 import { BiSearch } from "react-icons/bi";
 import { ToastContainer } from "react-toastify";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import { HiFilter } from "react-icons/hi";
 
 const SLA = () => {
   const [showEditModal, setshowEditModal] = useState(false);
@@ -42,6 +43,15 @@ const SLA = () => {
                     <BiSearch />
                     <Form.Control type="search" placeholder="Search SLAs" />
                   </Form.Group>
+                  <div className="filter-box">
+                    <Button
+                      variant=""
+                      className="btn btn-filter"
+                    >
+                      <HiFilter /> Filter
+                    </Button>
+
+                  </div>
                 </div>
                 <div className="table-top-right">
                   <Nav.Link href="/zones/add">
@@ -53,7 +63,7 @@ const SLA = () => {
               </div>
 
               <div className="dashboard-table sla-table">
-                <Table>
+                <Table responsive>
                   <thead>
                     <tr>
                       <th>
@@ -79,7 +89,7 @@ const SLA = () => {
                         />
                       </td>
                       <td>Default SLA</td>
-                      <td>Default</td>
+                      <td className="default-value">Default</td>
                       <td>3 days ago</td>
                       <td>10 Mar 2022, 22:00</td>
                       <td>
@@ -113,7 +123,7 @@ const SLA = () => {
                         />
                       </td>
                       <td>SLA 1</td>
-                      <td>Default</td>
+                      <td className="default-value">Default</td>
                       <td>3 days ago</td>
                       <td>10 Mar 2022, 22:00</td>
                       <td>
@@ -147,7 +157,7 @@ const SLA = () => {
                         />
                       </td>
                       <td>SLA 1</td>
-                      <td>Default</td>
+                      <td className="default-value">Default</td>
                       <td>3 days ago</td>
                       <td>10 Mar 2022, 22:00</td>
                       <td>

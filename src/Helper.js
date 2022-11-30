@@ -13,7 +13,8 @@ export function CheckIsItAccessible(type, module) {
     res = true;
   }
   else {
-    if (type === "menu" && permissions?.[module]) {
+    //   if (type === "menu" && permissions?.[module]) {
+    if (type === "menu" && permissions?.[module]?.view) {
       res = true;
     } else if (type === "add" && permissions?.[module]?.add) {
       res = true;
@@ -25,7 +26,7 @@ export function CheckIsItAccessible(type, module) {
       res = true;
     } else if (
       type === "assignCustomer" &&
-      (role === "admin" || role === "serviceProvider")
+      (role === "admin" || role === "serviceProvider" || role === "serviceProviderAdmin" || role === "customer")
     ) {
       res = true;
     }

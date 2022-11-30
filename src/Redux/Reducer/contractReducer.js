@@ -22,7 +22,11 @@ import {
   GET_REQUEST_GET_CONTRACT,
   DELETE_SINGLE_CONTRACT_REQUEST,
   SHOW_LOADER,
-  GET_SUCCESS_INVITED_CONTRACT_ADMIN
+  GET_SUCCESS_INVITED_CONTRACT_ADMIN,
+  GET_INVITED_SERVICE_PROVIDER_BY_CONTRACT,
+  GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
+  SUCCESS_INVITE_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
+  SUCCESS_INVITE_SERVICE_PROVIDER_BY_CONTRACT
 } from "../Action/types.js";
 
 const initialState = {
@@ -43,7 +47,11 @@ const initialState = {
   successUpdateContractGeneralSetting: {},
   successUpdateMapCoverage: {},
   MyContracts: {},
-  showLoader: false
+  showLoader: false,
+  singleInvitedServicreProvider: [],
+  successInviteServiceProviderAdmin: {},
+  successInviteServiceProvider: {},
+  singleInvitedServiceProviderAdmin: []
 }
 
 const contractReducer = (state = initialState, action) => {
@@ -57,6 +65,7 @@ const contractReducer = (state = initialState, action) => {
     case GET_SUCCESS_ADD_CONTRACT:
       return {
         ...state,
+        loadingSingleCotnract: false,
         successAddedContract: action.payload,
         currentAction: action.type
       };
@@ -139,6 +148,18 @@ const contractReducer = (state = initialState, action) => {
         allInvitedCustomerUser: action.payload,
         currentAction: action.type
       };
+    case GET_INVITED_SERVICE_PROVIDER_BY_CONTRACT:
+      return {
+        ...state,
+        singleInvitedServicreProvider: action.payload,
+        currentAction: action.type
+      };
+    case GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT:
+      return {
+        ...state,
+        singleInvitedServiceProviderAdmin: action.payload,
+        currentAction: action.type
+      };
     case GET_GENERAL_SETTINGS_BY_CONTRACT:
       return {
         ...state,
@@ -154,6 +175,7 @@ const contractReducer = (state = initialState, action) => {
     case GET_SUCCESS_UPDATE_CONTRACT:
       return {
         ...state,
+        loadingSingleCotnract: false,
         successUpdateContract: action.payload,
         currentAction: action.type
       };
@@ -161,6 +183,18 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         successUpdateContractGeneralSetting: action.payload,
+        currentAction: action.type
+      };
+    case SUCCESS_INVITE_SERVICE_PROVIDER_ADMIN_BY_CONTRACT:
+      return {
+        ...state,
+        successInviteServiceProviderAdmin: action.payload,
+        currentAction: action.type
+      };
+    case SUCCESS_INVITE_SERVICE_PROVIDER_BY_CONTRACT:
+      return {
+        ...state,
+        successInviteServiceProvider: action.payload,
         currentAction: action.type
       };
     case GET_SUCCESS_UPDATE_MAP_COVERAGE:

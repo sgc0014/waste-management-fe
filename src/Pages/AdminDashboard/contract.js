@@ -350,11 +350,11 @@ const AdminContract = () => {
                   </div>
                   <div className="contact-box-three">
                     <Row>
-                      <Col lg={8}>
+                      <Col lg={10}>
                         <Form>
                           <Row>
                             <Col lg={10}>
-                              <div className="account-info">
+                              <div className="account-info account-info-custom">
                                 <h3>
                                   Invite Contract Members{" "}
                                   <span>(1 invited)</span>{" "}
@@ -372,7 +372,7 @@ const AdminContract = () => {
                               </Form.Group>
                             </Col>
 
-                            <Col lg={4}>
+                            <Col lg={3} md={6} className="mb-3 mb-lg-0">
                               <Form.Group
                                 className=" align-items-center"
                                 controlId=""
@@ -383,14 +383,14 @@ const AdminContract = () => {
                                 />
                               </Form.Group>
                             </Col>
-                            <Col lg={4}>
+                            <Col lg={3} md={6} className="mb-3 mb-lg-0">
                               <Form.Control
                                 type="text"
                                 placeholder="role"
                                 value="Admin"
                               />
                             </Col>
-                            <Col lg={4}>
+                            <Col lg={4} md={12}>
                               <div className="password-btn-box">
                                 <Button className="btn resent" variant="">
                                   Resent
@@ -654,12 +654,12 @@ const AdminContract = () => {
                               </Form.Group>
                             </Col>
                             <Col lg={8} data-html2canvas-ignore="true">
-                              <div className="tab-bottom-btn justify-content-end">
+                              <div className="tab-bottom-btn tab-bottom-btn-custom justify-content-end">
                                 <Button className="btn-null btn " variant="">
                                   Back
                                 </Button>
                                 <Button
-                                  className="btn-null btn pdf-btn mx-3"
+                                  className="btn-null btn pdf-btn mx-sm-3"
                                   variant=""
                                   style={{ color: "white" }}
                                 >
@@ -2355,7 +2355,7 @@ const AdminContract = () => {
                                           lg={8}
                                           data-html2canvas-ignore="true"
                                         >
-                                          <div className="tab-bottom-btn justify-content-end">
+                                          <div className="tab-bottom-btn tab-bottom-btn-custom justify-content-end">
                                             <Button
                                               className="btn-null btn "
                                               variant=""

@@ -12,8 +12,13 @@ import {
   SUCCESS_ADD_ZONE_GROUP,
   GET_SINGLE_ZONE_GROUP_DETAIL,
   SUCCESS_UPDATE_ZONE_GROUP,
-  SUCCESS_DELETE_SINGLE_ZONE_GROUP
+  SUCCESS_DELETE_SINGLE_ZONE_GROUP,
+  UPDATE_SINGLE_ZONE_DETAIL_REQUEST,
+  UPDATE_SINGLE_ZONE_DETAIL_ERROR,
+  ZONE_DUMMY_ACTION
 } from "./types.js";
+
+export const zoneDummyAction = () => ({ type: ZONE_DUMMY_ACTION });
 
 // Get zone types
 export const getZoneTypesList = () => (dispatch) =>
@@ -66,11 +71,30 @@ export const getSingleZoneResponse = (singleZone) => {
   return { type: GET_SINGLE_ZONE_DETAIL, payload: singleZone };
 };
 
-// get single zone details
-export const updateSingleZone = (id, data) => (dispatch) =>
+// update single zone details
+const updateSingleZoneRequest = () => ({
+  type: UPDATE_SINGLE_ZONE_DETAIL_REQUEST
+})
+
+const updateSingleZoneError = (error) => ({
+  type: UPDATE_SINGLE_ZONE_DETAIL_ERROR,
+  updateSingleZoneError: error
+})
+
+export const updateSingleZone = (id, data) => (dispatch) => {
+  dispatch(updateSingleZoneRequest())
   axios
     .put(`zone/accessSingleZones/${id}/`, data)
-    .then((response) => dispatch(getUpdateSingleZoneResponse(response.status)));
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getUpdateSingleZoneResponse(response.status))
+      }
+      else {
+        dispatch(updateSingleZoneError(response))
+      }
+    })
+    .catch((error) => dispatch(updateSingleZoneError(error.response)))
+}
 
 export const getUpdateSingleZoneResponse = (updateSingleZone) => {
   return { type: UPDATE_SINGLE_ZONE_DETAIL, payload: updateSingleZone };
@@ -162,7 +186,7 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: SUCCESS_DELETE_SELECTED_ZONE_GROUP, payload: {} }),
     dispatch({ type: GET_ALL_ZONE_GROUP_DETAIL, payload: {} }),
     dispatch({ type: SUCCESS_ADD_ZONE_GROUP, payload: {} }),
-    dispatch({ type: SUCCESS_UPDATE_ZONE_GROUP, payload: {}}),
-    dispatch({ type: SUCCESS_DELETE_SINGLE_ZONE_GROUP, payload: {}})
+    dispatch({ type: SUCCESS_UPDATE_ZONE_GROUP, payload: {} }),
+    dispatch({ type: SUCCESS_DELETE_SINGLE_ZONE_GROUP, payload: {} })
   ]);
 };

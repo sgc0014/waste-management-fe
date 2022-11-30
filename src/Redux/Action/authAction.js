@@ -5,7 +5,7 @@ import { Buffer } from "buffer";
 // login action
 export const login = (data) => (dispatch) => {
   axios1
-    .post(`https://api.genio.co.il/api/user/login/`, data)
+    .post(process.env.REACT_APP_BASE_API_URL + `user/login/`, data)
     .then((response) => dispatch(getLoginResponse(response)))
     .catch((e) => dispatch(getLoginErrorResponse(e.response)));
 };
@@ -25,13 +25,17 @@ const getLoginResponse = (res) => {
     );
     const user_id = decodedData?.user_id;
 
-    var role = "customer";
+    var role = "customerUser";
     if (res.data.is_admin) {
       role = "admin";
+    } else if (res.data.is_customer) {
+      role = "customer";
     } else if (res.data.is_customer_admin) {
       role = "customerAdmin";
     } else if (res.data.is_service_provider) {
       role = "serviceProvider";
+    } else if (res.data.is_service_provider_admin) {
+      role = "serviceProviderAdmin";
     }
 
     localStorage.setItem("role", role);
@@ -89,6 +93,5 @@ export const postUpdateProfilePicture = (data) => (dispatch) =>
     .then((response) => dispatch(postUpdateProfilePictureResponse(response)))
 
 export const postUpdateProfilePictureResponse = (response) => {
-  console.log("response", response)
   return { type: UPDATE_PROFILE_PICTURE, payload: response };
 };

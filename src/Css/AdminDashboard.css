@@ -37,6 +37,7 @@
 
 .setup-icon img {
     filter: grayscale(1);
+    max-width: 71px;
     opacity: 0.8;
 }
 
@@ -135,6 +136,7 @@
     display: flex;
     gap: 10px;
     align-items: center;
+    justify-content: space-between;
 }
 
 .time-inout-box input {
@@ -278,9 +280,11 @@ a.reset-time.nav-link {
 .contact-box-five>.row {
     justify-content: center;
 }
-.contact-box-three>.row{
+
+.contact-box-three>.row {
     justify-content: flex-end;
 }
+
 .contact-box-four {
     padding: 16px 0 53px 0;
 }
@@ -471,52 +475,175 @@ a.reset-time.nav-link {
 .add-new-field .modal-footer {
     border-top: 1px solid #EFF2F5;
 }
-.add-new-field .modal-footer button{
+
+.add-new-field .modal-footer button {
     min-width: 80px;
     text-align: center;
     justify-content: center;
 }
-.add-new-field .form-check-input[type='checkbox']{
+
+.add-new-field .form-check-input[type='checkbox'] {
     padding: 0;
     margin-left: 10px;
     border-radius: 6.28875px;
 }
-.btn-fill-red{
+
+.btn-fill-red {
     background-color: #EF0C1A;
     padding: 11px 17px;
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
-    text-align: center;   
+    text-align: center;
     color: #fff;
     border: none;
 }
-.btn-fill-red:hover{
+
+.btn-fill-red:hover {
     background-color: #EF0C1A;
 }
-.custom-fields-delete-model .modal-footer{
+
+.custom-fields-delete-model .modal-footer {
     justify-content: flex-end;
     border-top: 1px solid #EFF2F5;
 }
 
-
- 
-
-@media (max-width: 1366px) {
-    
+.basic-setup-list-custom .row>div {
+    margin-bottom: 20px;
 }
+
+.edit-delete-btn .btn.btn.btn-link {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.location-group-view-model-new.new-wastemgmt-model .modal-body input {
+    background-color: transparent;
+    border: 1px solid #E9E9ED;
+}
+
+.new-wastemgmt-model .form-floating textarea {
+    padding-top: 11px;
+}
+
+.new-wastemgmt-model .form-control:disabled {
+    background-color: transparent;
+    border: 1px solid #E9E9ED;
+}
+
+.location-group-view-model-new.new-wastemgmt-model .zone-type-created .grouped-locations-box {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.location-group-view-model-new.new-wastemgmt-model .grouped-locations-list {
+    padding: 0 22px 10px;
+}
+
+@media (max-width: 1366px) {}
 
 @media (max-width: 1199px) {}
 
 @media (max-width: 991px) {
+    .contract-data-box {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
 }
 
 @media (max-width: 767px) {
- 
+    .custom-fields-tabs ul.nav-tabs li.nav-item button {
+        width: 100%;
+    }
+
+    .custom-fields-tabs ul.nav-tabs li.nav-item {
+        width: 50%;
+    }
+
+    .contract-data-box .contact-box-six>.row {
+        margin-right: 0;
+    }
+
+    .contract-data-box .contact-box-five {
+        padding: 28px 0 30px 0;
+    }
+
+    .custom-fields-tab-detail-box select.form-select {
+        margin-bottom: 0;
+    }
+
 }
 
 @media (max-width: 575px) {
-    
+    .tab-bottom-btn-custom {
+        gap: 5px;
+    }
+
+    .tab-bottom-btn.tab-bottom-btn-custom .btn-fill {
+        padding: 11px 18px;
+    }
+
+    .account-info-custom {
+        margin-bottom: 0;
+    }
+
+    .edit-delete-btn .btn.btn.btn-link {
+        padding: 4px 5px;
+    }
+
 }
 
-@media (max-width: 479px) {}
+@media (max-width: 374px) {
+    .custom-fields-tabs ul.nav-tabs li.nav-item button {
+        padding-left: 5px;
+        padding-right: 5px;
+        font-size: 11px;
+    }
+
+    .edit-delete-btn .btn.btn.btn-link img {
+        width: 15px;
+    }
+
+    .edit-delete-btn .btn.btn.btn-link {
+        padding: 4px 3px;
+    }
+}
+
+.location-group-view-model-new.new-wastemgmt-model .modal-body input {
+    background-color: transparent;
+    border: 1px solid #E9E9ED;
+}
+
+.new-wastemgmt-model .form-floating textarea {
+    padding-top: 11px;
+}
+
+.new-wastemgmt-model .form-control:disabled {
+    background-color: transparent;
+    border: 1px solid #E9E9ED;
+}
+
+.location-group-view-model-new.new-wastemgmt-model .zone-type-created .grouped-locations-box {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.location-group-view-model-new.new-wastemgmt-model .grouped-locations-list {
+    padding: 0 22px 10px;
+}
+
+.accordion-button::after,
+.accordion-button:not(.collapsed)::after {
+    background-size: 9.6px !important;
+    background-position: center;
+    color: #7E8299;
+}
+
+.setup-box:hover .setup-icon,
+.basic-setup-list .form-check-input[type=checkbox]:checked+label .setup-box .setup-icon {
+    background: rgb(233 233 237 / 60%);
+}
+
+.invite-new-user-model-custom input.form-control{
+    background-color: #F5F8FA !important;
+}

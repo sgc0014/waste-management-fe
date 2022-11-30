@@ -9,6 +9,8 @@ import {
   Nav,
   Navbar,
   Offcanvas,
+  OverlayTrigger,
+  Tooltip,
 } from "react-bootstrap";
 import SidebarlogoImage from "../../../src/assets/images/Sidebarlogo.png";
 import listicon1 from "../../../src/assets/images/fin006.svg";
@@ -77,7 +79,7 @@ const SideBar = () => {
   const myPorfileRef = useRef(null);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
-  const { user_id, profile_image } = AuthData || {};
+  const { profile_image } = AuthData || {};
   const {
     showAddNewContract,
     contractActionType,
@@ -94,19 +96,19 @@ const SideBar = () => {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [confrimModalTitle, setConfirmModalTitle] = useState("");
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
-  console.log("profileImage => ", userProfile, profile_image)
+
   var profileImage = userProfile?.profile_image
-    ? "https://api.genio.co.il" + userProfile?.profile_image
+    ? process.env.REACT_APP_FILE_URL + userProfile?.profile_image
     : profile_image
-      ? "https://api.genio.co.il" + profile_image
+      ? process.env.REACT_APP_FILE_URL + profile_image
       : avatar;
 
   useOutsideAlerter(myPorfileRef, setshowUserDetail);
 
-  useEffect(() => {
-    dispatch(getAllContracts());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // useEffect(() => {
+  //   dispatch(getAllContracts());
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, []);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -139,7 +141,6 @@ const SideBar = () => {
 
   useEffect(() => {
     if (currentAction === "DELETE_SINGLE_CONTRACT") {
-      console.log("deletedContractDetails", deletedContractDetails);
       if (deletedContractDetails.status === 204) {
         setShowConfirmModal(false);
         toast.success("Contract deleted successfully");
@@ -168,7 +169,24 @@ const SideBar = () => {
       else return null;
     } else return null;
   };
-
+  const DashboardTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Configuration
+    </Tooltip>
+  );
+  const ContractTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      My Contract
+    </Tooltip>
+  );
+  const RoleTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}></Tooltip>
+  );
+  const UserTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Users & Roles
+    </Tooltip>
+  );
   return (
     <>
       <ConfrimModal
@@ -211,55 +229,71 @@ const SideBar = () => {
                           <img src={SidebarlogoImage} alt="" />
                         </Navbar.Brand>
                         <Nav className="">
-                          <Nav.Link
-                            onClick={() => navigate("/location")}
-                            className={
-                              location.pathname.includes("location")
-                                ? "active"
-                                : ""
-                            }
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={DashboardTooltip}
                           >
-                            <img
-                              src={
+                            <Nav.Link
+                              onClick={() => navigate("/location")}
+                              className={
                                 location.pathname.includes("location")
-                                  ? listicon2
-                                  : listicon2_inactive
+                                  ? "active"
+                                  : ""
                               }
-                              alt=""
-                            />
-                            {/* <MdOutlineWork /> */}
-                          </Nav.Link>
+                            >
+                              <img
+                                src={
+                                  location.pathname.includes("location")
+                                    ? listicon2
+                                    : listicon2_inactive
+                                }
+                                alt=""
+                              />
+                              {/* <MdOutlineWork /> */}
+                            </Nav.Link>
+                          </OverlayTrigger>
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
                             localStorage.getItem("role") === "admin") && (
                               // {CheckIsItAccessible("menu", "contract") ? (
-                              <Nav.Link
-                                onClick={() => navigate("/contracts")}
-                                className={
-                                  location.pathname.includes("contracts")
-                                    ? "active"
-                                    : ""
-                                }
+                              <OverlayTrigger
+                                placement="right"
+                                delay={{ show: 250, hide: 400 }}
+                                overlay={ContractTooltip}
                               >
-                                <img
-                                  src={
+                                <Nav.Link
+                                  onClick={() => navigate("/contracts")}
+                                  className={
                                     location.pathname.includes("contracts")
-                                      ? listicon1
-                                      : listicon1_inactive
+                                      ? "active"
+                                      : ""
                                   }
-                                  alt=""
-                                />
-                                {/* <MdDashboard />{" "} */}
-                              </Nav.Link>
+                                >
+                                  <img
+                                    src={
+                                      location.pathname.includes("contracts")
+                                        ? listicon1
+                                        : listicon1_inactive
+                                    }
+                                    alt=""
+                                  />
+                                  {/* <MdDashboard />{" "} */}
+                                </Nav.Link>
+                              </OverlayTrigger>
                             )}
-
+                          {/* <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={RoleTooltip}
+                          > */}
                           <Nav.Link
-                          // onClick={() => navigate("/roles")}
-                          // className={location.pathname.includes("roles") ? "active" : ""}
+                          // onClick={() => navigate("/dashboard")}
+                          // className={location.pathname.includes("dashboard") ? "active" : ""}
                           >
                             <img
                               src={
-                                location.pathname.includes("roles")
+                                location.pathname.includes("dashboard")
                                   ? listicon3
                                   : listicon3_inactive
                               }
@@ -267,26 +301,33 @@ const SideBar = () => {
                             />
                             {/* <RiBarChartLine />{" "} */}
                           </Nav.Link>
-
+                          {/* </OverlayTrigger> */}
                           {CheckIsItAccessible("menu", "user") ? (
-                            <Nav.Link
-                              onClick={() => navigate("/users")}
-                              className={
-                                location.pathname.includes("users")
-                                  ? "active"
-                                  : ""
-                              }
+                            <OverlayTrigger
+                              placement="right"
+                              delay={{ show: 250, hide: 400 }}
+                              overlay={UserTooltip}
                             >
-                              <img
-                                src={
-                                  location.pathname.includes("users")
-                                    ? listicon4
-                                    : listicon4_inactive
+                              <Nav.Link
+                                onClick={() => navigate("/users")}
+                                className={
+                                  location.pathname.includes("users") ||
+                                    location.pathname.includes("roles")
+                                    ? "active"
+                                    : ""
                                 }
-                                alt=""
-                              />
-                              {/* <RiBarChartLine />{" "} */}
-                            </Nav.Link>
+                              >
+                                <img
+                                  src={
+                                    location.pathname.includes("users")
+                                      ? listicon4
+                                      : listicon4_inactive
+                                  }
+                                  alt=""
+                                />
+                                {/* <RiBarChartLine />{" "} */}
+                              </Nav.Link>
+                            </OverlayTrigger>
                           ) : (
                             ""
                           )}
@@ -313,107 +354,123 @@ const SideBar = () => {
                               </p>
                             </>
                           )}
-                          <Button
-                            className="btn btn-fill btn btn-left"
-                            variant=""
-                            onClick={() => {
-                              dispatch(setContractActionType("add"));
-                              dispatch(AddNewContract(true));
-                            }}
-                          >
-                            <span>+</span> <span>Add New Contract</span>
-                          </Button>
-                          {allContracts?.results?.length > 0 && (
-                            <>
-                              <div class="sidebar-view-page-title mt-4 txt-left">
-                                <h6>My Contracts</h6>
-                              </div>
-                              <div className="table-top-left mt-4 justify-content-start">
-                                <Form.Group
-                                  className="search-box"
-                                  controlId="formBasicEmail"
-                                >
-                                  <BiSearch />
-                                  <Form.Control
-                                    type="search"
-                                    placeholder="Search"
-                                    onKeyUp={(e) => e.target.value}
-                                  />
-                                </Form.Group>
-                                <Button
-                                  variant=""
-                                  className="btn btn-filter"
-                                  onClick={() => true}
-                                >
-                                  <HiFilter />
-                                </Button>
-                              </div>
-                              {allContracts?.results?.map((data) => {
-                                return (
-                                  <div
-                                    className={`${showAddNewContract &&
-                                      currentlySelectedContract?.id === data?.id
-                                      ? "active"
-                                      : ""
-                                      } contract-main d-flex align-items-center mt-4`}
-                                  >
-                                    <div
-                                      className="d-flex"
-                                      role="button"
-                                      onClick={() => {
-                                        dispatch(setContractActionType("view"));
-                                        dispatch(GetContract(data.id));
-                                        dispatch(ShowCurrentContract(true));
-                                      }}
-                                    >
-                                      <div className="contract-sidebar-icon">
-                                        <img src={contractsIcon} alt="" />
-                                      </div>
-                                      <div className="contract-detail">
-                                        <h5>{data.contract_name}</h5>
-                                        <p>By {data?.created_by?.username}</p>
-                                      </div>
-                                    </div>
-                                    <div
-                                      className={
-                                        showAddNewContract &&
-                                          currentlySelectedContract?.id ===
-                                          data?.id &&
-                                          contractActionType === "edit"
-                                          ? "contract-detail-mouse-icon active"
-                                          : "contract-detail-mouse-icon"
-                                      }
-                                    >
-                                      <button
-                                        onClick={() => {
-                                          dispatch(
-                                            setContractActionType("edit")
-                                          );
-                                          dispatch(GetContract(data.id));
-                                          dispatch(ShowCurrentContract(true));
-                                        }}
-                                      >
-                                        <img
-                                          src={settings_sidebar}
-                                          alt="settings_sidebar"
-                                        />
-                                      </button>
-                                      <button
-                                        onClick={() =>
-                                          handleDeleteContract(data?.id)
-                                        }
-                                      >
-                                        <img
-                                          src={delete_sidebar}
-                                          alt="delete_sidebar"
-                                        />{" "}
-                                      </button>
-                                    </div>
+                          <div className="my-contracts-stiky">
+                            <div className="my-contracts-add">
+                              <Button
+                                className="btn btn-fill btn btn-left"
+                                variant=""
+                                onClick={() => {
+                                  dispatch(setContractActionType("add"));
+                                  dispatch(AddNewContract(true));
+                                }}
+                              >
+                                <span>+</span> <span>Add New Contract</span>
+                              </Button>
+                            </div>
+                            {allContracts?.results?.length > 0 && (
+                              <>
+                                <div className="my-contracts-stiky-inner">
+                                  <div class="sidebar-view-page-title pt-4 mt-0 txt-left">
+                                    <h6>My Contracts</h6>
                                   </div>
-                                );
-                              })}
-                            </>
-                          )}
+                                  <div className="table-top-left mt-4 justify-content-start">
+                                    <Form.Group
+                                      className="search-box"
+                                      controlId="formBasicEmail"
+                                    >
+                                      <BiSearch />
+                                      <Form.Control
+                                        type="search"
+                                        placeholder="Search"
+                                        onKeyUp={(e) => e.target.value}
+                                      />
+                                    </Form.Group>
+                                    <Button
+                                      variant=""
+                                      className="btn btn-filter"
+                                      onClick={() => true}
+                                    >
+                                      <HiFilter />
+                                    </Button>
+                                  </div>
+                                </div>
+                                <div className="contract_list">
+                                  {allContracts?.results?.map((data, index) => {
+                                    return (
+                                      <div
+                                        key={index}
+                                        className={`${showAddNewContract &&
+                                          currentlySelectedContract?.id ===
+                                          data?.id
+                                          ? "active"
+                                          : ""
+                                          } contract-main d-flex align-items-center mt-4`}
+                                      >
+                                        <div
+                                          className="d-flex"
+                                          role="button"
+                                          onClick={() => {
+                                            dispatch(
+                                              setContractActionType("view")
+                                            );
+                                            dispatch(GetContract(data.id));
+                                            dispatch(ShowCurrentContract(true));
+                                          }}
+                                        >
+                                          <div className="contract-sidebar-icon">
+                                            <img src={contractsIcon} alt="" />
+                                          </div>
+                                          <div className="contract-detail">
+                                            <h5>{data.contract_name}</h5>
+                                            <p>
+                                              By {data?.created_by?.username}
+                                            </p>
+                                          </div>
+                                        </div>
+                                        <div
+                                          className={
+                                            showAddNewContract &&
+                                              currentlySelectedContract?.id ===
+                                              data?.id &&
+                                              contractActionType === "edit"
+                                              ? "contract-detail-mouse-icon active"
+                                              : "contract-detail-mouse-icon"
+                                          }
+                                        >
+                                          <button
+                                            onClick={() => {
+                                              dispatch(
+                                                setContractActionType("edit")
+                                              );
+                                              dispatch(GetContract(data.id));
+                                              dispatch(
+                                                ShowCurrentContract(true)
+                                              );
+                                            }}
+                                          >
+                                            <img
+                                              src={settings_sidebar}
+                                              alt="settings_sidebar"
+                                            />
+                                          </button>
+                                          <button
+                                            onClick={() =>
+                                              handleDeleteContract(data?.id)
+                                            }
+                                          >
+                                            <img
+                                              src={delete_sidebar}
+                                              alt="delete_sidebar"
+                                            />{" "}
+                                          </button>
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </>
+                            )}
+                          </div>
                         </div>
                       </div>
                     ) : (
@@ -675,10 +732,10 @@ const SideBar = () => {
                                         </Nav>
                                       </Accordion.Body>
                                     </Accordion.Item>
-                                    {localStorage.getItem("role") !==
-                                      "customerAdmin" &&
-                                      localStorage.getItem("role") !==
-                                      "customer" &&
+                                    {(localStorage.getItem("role") ===
+                                      "admin" || localStorage.getItem("role") ===
+                                      "serviceProvider" || localStorage.getItem("role") ===
+                                      "serviceProviderAdmin") &&
                                       (CheckIsItAccessible("menu", "customer") ||
                                         CheckIsItAccessible(
                                           "menu",
@@ -923,7 +980,10 @@ const SideBar = () => {
                                       ""
                                     )}
                                     {CheckIsItAccessible("menu", "city") ? (
-                                      <Accordion.Item eventKey="4" className="citiesAccordion">
+                                      <Accordion.Item
+                                        eventKey="4"
+                                        className="citiesAccordion"
+                                      >
                                         <Accordion.Header
                                           onClick={() => navigate("/cities")}
                                         >

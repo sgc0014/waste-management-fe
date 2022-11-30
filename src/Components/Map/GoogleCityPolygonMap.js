@@ -117,7 +117,7 @@ const GoogleCityPolygonMap = (props) => {
 
         sub_area.setMap(map);
         map.setOptions({
-          maxZoom: 10,
+          // maxZoom: 10,
           // zoomControlOptions: {
           //   position: window.google.maps.ControlPosition.RIGHT_CENTER,
           // },
@@ -148,9 +148,9 @@ const GoogleCityPolygonMap = (props) => {
           },
           map: map,
         });
-        map.setOptions({
-          maxZoom: 10,
-        });
+        // map.setOptions({
+        //   maxZoom: 10,
+        // });
         if (geofenceRadius !== "") {
           new window.google.maps.Circle({
             center: center,

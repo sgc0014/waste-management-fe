@@ -188,7 +188,6 @@ function LocationTypes() {
     });
     setCustomersOptions(temp);
   }, [allCustomer]);
-  console.log("allCustomer in types", allCustomer);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
@@ -443,11 +442,11 @@ function LocationTypes() {
                           >
                             <option>select attribute </option>
                             <option value="STARTING POINT">
-                              STARTING POINT
+                              Starting Point
                             </option>
-                            <option value="ENDING POINT">ENDING POINT</option>
+                            <option value="ENDING POINT">Ending Point</option>
                             <option value="DUMPING STATION">
-                              DUMPING STATION
+                              Dumping Station
                             </option>
                           </Form.Select>
                         </Form.Group>
@@ -571,11 +570,11 @@ function LocationTypes() {
                             <option>Select Attribute </option>
 
                             <option value="STARTING POINT">
-                              STARTING POINT
+                              Starting Point
                             </option>
-                            <option value="ENDING POINT">ENDING POINT</option>
+                            <option value="ENDING POINT">Ending Point</option>
                             <option value="DUMPING STATION">
-                              DUMPING STATION
+                              Dumping Station
                             </option>
                           </Form.Select>
                         </Form.Group>
@@ -714,12 +713,12 @@ function LocationTypes() {
                           >
                             <option>Select Attribute </option>
 
-                            <option value="STARTING POINT">
-                              STARTING POINT
+                            <option value="Starting Point">
+                              Starting Point
                             </option>
-                            <option value="ENDING POINT">ENDING POINT</option>
-                            <option value="DUMPING STATION">
-                              DUMPING STATION
+                            <option value="Ending Point">Ending Point</option>
+                            <option value="Dumping Station">
+                              Dumping Station
                             </option>
                           </Form.Select>
                         </Form.Group>
@@ -1042,7 +1041,6 @@ function LocationTypes() {
                       </tr>
                     </thead>
                     <tbody>
-                      {console.log("check  ===> ", currentTableData)}
                       {currentTableData
                         ? currentTableData?.map((data, index) => {
                           return (
@@ -1058,7 +1056,6 @@ function LocationTypes() {
                                     checked={CheckboxList[data.id]}
                                   />
                                 </td>
-                                {console.log("Data In Table : ", data)}
                                 <td>{data.name}</td>
                                 <td>{data.attribute}</td>
                                 <td>

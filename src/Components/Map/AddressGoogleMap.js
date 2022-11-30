@@ -80,8 +80,6 @@ class AddressGoogleMap extends Component {
     geocoder.geocode(
       { location: { lat: this.state.lat, lng: this.state.lng } },
       (results, status) => {
-        console.log(results);
-        console.log(status);
         if (status === "OK") {
           if (results[0]) {
             this.zoom = 12;
@@ -131,7 +129,7 @@ class AddressGoogleMap extends Component {
           onChildMouseDown={this.onMarkerInteraction}
           onChildMouseUp={this.onMarkerInteractionMouseUp}
           onChildMouseMove={this.onMarkerInteraction}
-          onChildClick={() => console.log("child click")}
+          // onChildClick={() => console.log("child click")}
           onClick={this._onClick}
           bootstrapURLKeys={{
             key: "AIzaSyB8Srbyo1bcu5i2PWHXdECuFhZwml5YD7U",

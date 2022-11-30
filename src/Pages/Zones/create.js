@@ -27,6 +27,7 @@ import {
   deleteZone,
   getSingleZone,
   updateSingleZone,
+  zoneDummyAction,
 } from "../../Redux/Action/zoneAction.js";
 import {
   getAllVehicles,
@@ -44,7 +45,9 @@ const AddZone = () => {
     SuccessAddZone,
     SuccessDeleteZone,
     singleZone,
-    SuccessUpdateZone,
+    // SuccessUpdateZone,
+    updateSingleZoneError,
+    currentAction,
   } = useSelector((state) => state.zoneReducer);
   const { allVehicle, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
@@ -92,7 +95,6 @@ const AddZone = () => {
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
-
 
   // const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
   let PageSize = 10;
@@ -188,14 +190,14 @@ const AddZone = () => {
   // };
 
   // const showPosition = (position) => {
-    // const coordsdata1 = {
-    //   lat: position.coords.latitude,
-    //   lng: position.coords.longitude,
-    // };
-    // setcoords((coordsData) => ({
-    //   ...coordsData,
-    //   ...coordsdata1,
-    // }));
+  // const coordsdata1 = {
+  //   lat: position.coords.latitude,
+  //   lng: position.coords.longitude,
+  // };
+  // setcoords((coordsData) => ({
+  //   ...coordsData,
+  //   ...coordsdata1,
+  // }));
   // };
 
   // const addMarkerToMap = (center, title) => {
@@ -227,14 +229,16 @@ const AddZone = () => {
   // }, [zone]);
 
   useEffect(() => {
-    let temp = [];
-    allCustomer?.results?.forEach((data) => {
-      temp.push({
-        id: data.id,
-        name: data.customer_name,
+    if (allCustomer?.results?.length > 0) {
+      let temp = [];
+      allCustomer?.results?.forEach((data) => {
+        temp.push({
+          id: data.id,
+          name: data.customer_name,
+        });
       });
-    });
-    setCustomersOptions(temp);
+      setCustomersOptions(temp);
+    }
   }, [allCustomer]);
 
   // const handleRemoveGroupedVehicles = (id) => {
@@ -258,7 +262,9 @@ const AddZone = () => {
     dispatch(getAllCustomers());
     dispatch(getAllVehicles());
     dispatch(getAllVehicleGroups());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => {
+      dispatch(zoneDummyAction());
+    }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
   const handledeleteZone = (deleteId) => {
@@ -481,15 +487,36 @@ const AddZone = () => {
   };
 
   useEffect(() => {
-    if (SuccessUpdateZone === 200) {
+    if (currentAction === "UPDATE_SINGLE_ZONE_DETAIL") {
       setUpdatedZone(true);
       saveModelHandleClose();
       dispatch(getZoneList());
       dispatch(setInitialVal());
       setMapEditMode(false);
       toast.success("Zone updated successfully.");
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SuccessUpdateZone]);
+    }
+
+    if (currentAction === "UPDATE_SINGLE_ZONE_DETAIL_ERROR") {
+      saveModelHandleClose();
+      let tempCustomers = [];
+      singleZone?.customer &&
+        singleZone?.customer.forEach((customerdata) => {
+          allCustomer?.results?.forEach((data) => {
+            if (data.id === customerdata) {
+              tempCustomers.push({
+                id: data.id,
+                name: data.customer_name,
+              });
+            }
+          });
+        });
+      setEditCustomers(tempCustomers);
+      if (typeof updateSingleZoneError.data.detail === "string") {
+        toast.error(updateSingleZoneError.data.detail);
+      } else toast.error("Something went wrong while updating zone details.");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentAction]);
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageZone - 1) * PageSize;
@@ -499,20 +526,23 @@ const AddZone = () => {
   }, [CurrentPageZone, allZone?.results]);
 
   useEffect(() => {
-    let temp = [];
-    allVehicle?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.vehicle_name });
-    });
-    setMultipleVehicle(temp);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (allVehicle?.results?.length > 0) {
+      let temp = [];
+      allVehicle?.results?.forEach((data) => {
+        temp.push({ id: data.id, name: data.vehicle_name });
+      });
+      setMultipleVehicle(temp);
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicle]);
 
   useEffect(() => {
-    let temp = [];
-    allVehicleGroup?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.vehicle_group_name });
-    });
-    setVehicleGroupOptions(temp);
+    if (allVehicleGroup?.results?.length > 0) {
+      let temp = [];
+      allVehicleGroup?.results?.forEach((data) => {
+        temp.push({ id: data.id, name: data.vehicle_group_name });
+      });
+      setVehicleGroupOptions(temp);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicleGroup]);
 
@@ -678,7 +708,7 @@ const AddZone = () => {
                           </Col>
 
                           <Col lg={12}>
-                            <div className="new-zone-map">
+                            <div className="new-zone-map mb-3">
                               {/* <MapboxMap
                                 onChange={handleCoordinates}
                                 coords={coords}
@@ -702,15 +732,12 @@ const AddZone = () => {
                           </Col> */}
 
                           <Row>
-                            <h6 className="add-vehicles-label">
-                              Add Vehicles to Zone
-                            </h6>
                             <Col lg={12}>
                               <Form.Group
                                 className="mb-3 zone-type-created add-location-field"
                                 controlId=""
                               >
-                                <Form.Label>Add Vehicle(s)</Form.Label>
+                                <Form.Label>Add Vehicles to Zone</Form.Label>
                                 <Multiselect
                                   options={MultipleVehicle}
                                   displayValue="name"
@@ -1060,13 +1087,13 @@ const AddZone = () => {
                     ></Wrapper>
                   </div>
                   <Row>
-                    <h6 className="add-vehicles-label">Add Vehicles to Zone</h6>
+                    {/* <h6 className="add-vehicles-label">Add Vehicles to Zone</h6> */}
                     <Col lg={12}>
                       <Form.Group
-                        className="mb-3 zone-type-created add-location-field vehicle-label"
+                        className="my-3 zone-type-created add-location-field vehicle-label"
                         controlId=""
                       >
-                        <Form.Label>Add Vehicle</Form.Label>
+                        <Form.Label>Add Vehicles to Zone</Form.Label>
                         <Multiselect
                           options={MultipleVehicle}
                           displayValue="name"

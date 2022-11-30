@@ -1,10 +1,9 @@
-import React, { Component, useState, useEffect } from "react";
-import { render } from "react-dom";
+import React, { useState, useEffect } from "react";
 import Map from "./Map";
 // import "./style.css";
 
 const GoogleCustomMap = (props) => {
-  const { address, coords, geofenceRadius, type } = props;
+  const { address, coords, geofenceRadius } = props;
   const [data, setData] = useState({
     id: 1,
     name: "",
@@ -30,10 +29,8 @@ const GoogleCustomMap = (props) => {
           strokeColor: "#ff0000",
         },
       },
-    });
+    }); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props]);
-
-  console.log("check let long  ==> ", data?.latitude, data?.longitude, data);
 
   return (
     <Map

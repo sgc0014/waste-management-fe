@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 
-import { Button, Nav, Dropdown } from "react-bootstrap";
+import { Button, Nav, Dropdown, OverlayTrigger, Tooltip } from "react-bootstrap";
 import infoIcon from "../../assets/images/info.svg";
 import addIcon from "../../../src/assets/images/add.svg";
 import navigationBar from "../../../src/assets/images/global-navigation-bar.svg";
@@ -120,7 +120,12 @@ const Header = () => {
       navigate("/");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
+ 
+    const renderTooltip = (props) => (
+      <Tooltip id="button-tooltip" {...props}>
+        Simple tooltip
+      </Tooltip>
+    );
   return (
     <>
       <div className="dashboard-top-header">
@@ -136,34 +141,42 @@ const Header = () => {
               <img src={navigationBar} alt="" />
             </Button>
             <div>
+
               <h3>
                 {placesType}{" "}
                 {window.location.pathname != "/myprofile" && "List"}
-                <img className="info-icon" src={infoIcon} alt="" />
+                <OverlayTrigger
+                  placement="right"
+                  delay={{ show: 250, hide: 400 }}
+                  overlay={renderTooltip}
+                >
+                  <img className="info-icon" src={infoIcon} alt="" />
+                  </OverlayTrigger>
               </h3>
+
               <ul className="header-pagination">
                 {window.location.pathname != "/myprofile" &&
-                window.location.pathname != "/generalSettings" ? (
+                  window.location.pathname != "/generalSettings" ? (
                   <>
                     {placesType !== "Dashboard" && (
                       <li>
                         <Nav.Link>
                           {ObjectsArray.indexOf(placesType) !== -1 ||
-                          CitiesArray.indexOf(placesType) !== -1
+                            CitiesArray.indexOf(placesType) !== -1
                             ? "Objects & Fields Properties"
                             : UsersArray.indexOf(placesType) !== -1
-                            ? "Users Management"
-                            : AdminDashArray.indexOf(placesType) !== -1
-                            ? "Admin Dashboard"
-                            : "Fleet & Customers Management"}
+                              ? "Users Management"
+                              : AdminDashArray.indexOf(placesType) !== -1
+                                ? "Admin Dashboard"
+                                : "Fleet & Customers Management"}
                         </Nav.Link>
                       </li>
                     )}
                     {CitiesArray.indexOf(placesType) === -1 &&
-                    ObjectsArray.indexOf(placesType) === -1 &&
-                    UsersArray.indexOf(placesType) === -1 &&
-                    AdminDashArray.indexOf(placesType) === -1 &&
-                    placesType !== "Dashboard" ? (
+                      ObjectsArray.indexOf(placesType) === -1 &&
+                      UsersArray.indexOf(placesType) === -1 &&
+                      AdminDashArray.indexOf(placesType) === -1 &&
+                      placesType !== "Dashboard" ? (
                       <>
                         <li>/</li>
                         <li>
@@ -171,14 +184,14 @@ const Header = () => {
                             {PlacesArray.indexOf(placesType) !== -1
                               ? "Places"
                               : CustomersArray.indexOf(placesType) !== -1
-                              ? "Customers"
-                              : FleetsArray.indexOf(placesType) !== -1
-                              ? "Fleet"
-                              : ObjectsArray.indexOf(placesType) !== -1
-                              ? "Objects"
-                              : CitiesArray.indexOf(placesType) !== -1
-                              ? "Cities"
-                              : ""}
+                                ? "Customers"
+                                : FleetsArray.indexOf(placesType) !== -1
+                                  ? "Fleet"
+                                  : ObjectsArray.indexOf(placesType) !== -1
+                                    ? "Objects"
+                                    : CitiesArray.indexOf(placesType) !== -1
+                                      ? "Cities"
+                                      : ""}
                           </Nav.Link>
                         </li>
                       </>
@@ -199,10 +212,10 @@ const Header = () => {
             </div>
           </div>
           {window.location.pathname != "/dashboard" &&
-          window.location.pathname != "/users" &&
-          window.location.pathname != "/roles" &&
-          window.location.pathname != "/cities" &&
-          FirstheaderButton?.title ? (
+            window.location.pathname != "/users" &&
+            window.location.pathname != "/roles" &&
+            window.location.pathname != "/cities" &&
+            FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">
