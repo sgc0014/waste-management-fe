@@ -384,7 +384,7 @@ function Location() {
     axios
       .get(
         process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${id}/`,
+        `location/accessSingleLocation/${id}/`,
         {
           headers: {
             Accept: "application/json",
@@ -464,7 +464,7 @@ function Location() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${editId}/`,
+        `location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -1451,7 +1451,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1507,6 +1507,13 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
+                      <tr>
+                        <td colspan="9">
+                          <div className="no-record-found">
+                            <p>no record found</p>
+                          </div>
+                        </td>
+                      </tr>
                       {currentTableData?.map((data, index) => {
                         return (
                           <tr key={index}>
@@ -1538,7 +1545,7 @@ function Location() {
                                   })}
                                 </span>
                                 {showPopup === index &&
-                                data.customers.length > 4 ? (
+                                  data.customers.length > 4 ? (
                                   <div>
                                     <ul className="customer-list-box">
                                       {data.customers.map((cust, key) => {

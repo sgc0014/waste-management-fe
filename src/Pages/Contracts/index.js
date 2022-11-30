@@ -53,7 +53,7 @@ import {
 import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { logout } from "../../Redux/Action/authAction";
-
+import trashsolid from "../../assets/images/trash-solid.svg";
 function Contracts() {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -1789,18 +1789,23 @@ function Contracts() {
                                             </Col>
                                             <Col xl={5} lg={12}>
                                               {!data.added ?
-                                                <div className="invite-btn"><Button
-                                                  className="btn"
-                                                  variant=""
-                                                  disabled={data.invited}
-                                                  onClick={() =>
-                                                    handleMemberInvitation(index)
-                                                  }
-                                                >
-                                                  {data.invited
-                                                    ? "Invited"
-                                                    : "Invite"}
-                                                </Button></div> :
+                                                <div className="invite-btn">
+                                                  <Button
+                                                    className="btn"
+                                                    variant=""
+                                                    disabled={data.invited}
+                                                    onClick={() =>
+                                                      handleMemberInvitation(index)
+                                                    }
+                                                  >
+                                                    {data.invited
+                                                      ? "Invited"
+                                                      : "Invite"}
+                                                  </Button>
+                                                  <Button className="delete-invite">
+                                                    <img src={trashsolid} className="img-fluid" alt="" />
+                                                  </Button>
+                                                </div> :
                                                 (<>
                                                   <div className="password-btn-box ">
                                                     <Button

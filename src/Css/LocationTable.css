@@ -18,7 +18,7 @@
     gap: 10px;
     flex-wrap: wrap;
     justify-content: space-between;
-    
+
 }
 
 
@@ -493,7 +493,7 @@ a.dropdown-item {
     cursor: pointer;
     text-align: center;
 }
- 
+
 .user-image img {
     height: 100%;
     width: 100%;
@@ -591,9 +591,11 @@ img.open-arrow {
 .fade.new-wastemgmt-model.filter.modal .modal-footer {
     justify-content: flex-end;
 }
-.address-field{
+
+.address-field {
     position: relative;
 }
+
 .locationicon {
     position: absolute;
     top: 28px;
@@ -866,7 +868,8 @@ button.btn-fill:hover img {
     .offcanvas-lg {
         max-width: 50%;
     }
-    .table-top-right{
+
+    .table-top-right {
         flex: 1 1 auto;
     }
 
@@ -893,4 +896,16 @@ button.btn-fill:hover img {
     .modal-body {
         padding: 22px 24px;
     }
+}
+
+
+.no-record-found {
+    width: 100%;
+}
+
+.no-record-found p {
+    text-align: center;
+    color: #7239ea;
+    text-transform: capitalize;
+    font-size: 16px;
 }

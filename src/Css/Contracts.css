@@ -653,3 +653,15 @@ p.form-sub-text {
 .add-new-field .form-check-reverse .form-check-input {
     background-image: none;
 }
+
+.delete-invite {
+    background: transparent !important;
+    border: none;
+    padding: 0 !important;
+    min-width: auto !important;
+    margin-left: 15px;
+}
+
+.delete-invite img {
+    width: 20px !important;
+}
