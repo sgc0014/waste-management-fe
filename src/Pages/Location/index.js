@@ -1513,6 +1513,13 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
+                      <tr>
+                        <td colspan="9">
+                          <div className="no-record-found">
+                            <p>no record found</p>
+                          </div>
+                        </td>
+                      </tr>
                       {currentTableData?.map((data, index) => {
                         return (
                           <tr key={index}>
