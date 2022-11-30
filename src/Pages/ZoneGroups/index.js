@@ -49,6 +49,7 @@ function ZoneGroup() {
 
   const dispatch = useDispatch();
   const {
+    allZoneType,
     allZoneGroups,
     allZone,
     SuccessDeleteSelectedZoneGroup,
@@ -379,6 +380,7 @@ function ZoneGroup() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allCustomer]);
 
+  console.log('allZoneType -=-==--=-=> ', allZoneType)
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -704,10 +706,10 @@ function ZoneGroup() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Group className=" " controlId="">
-                                  <Form.Label>Location Type</Form.Label>
+                                  <Form.Label>Zone Type</Form.Label>
                                   <Form.Select aria-label="Default select example">
                                     <option>Select Type</option>
-                                    {alllocationTypeGroupUrl?.results?.map(
+                                    {allZoneType?.results?.map(
                                       (data, index) => {
                                         return (
                                           <>

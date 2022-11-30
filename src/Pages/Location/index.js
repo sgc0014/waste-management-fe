@@ -138,7 +138,8 @@ function Location() {
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
-  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
+    useState([]);
   const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
   const [SearchFilter, setSearchFilter] = useState("");
   // const [showFilterModal1, setShowFilterModal1] = useState(false);
@@ -380,7 +381,7 @@ function Location() {
     axios
       .get(
         process.env.REACT_APP_BASE_API_URL +
-        `location/accessSingleLocation/${id}/`,
+          `location/accessSingleLocation/${id}/`,
         {
           headers: {
             Accept: "application/json",
@@ -460,7 +461,7 @@ function Location() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-        `location/accessSingleLocation/${editId}/`,
+          `location/accessSingleLocation/${editId}/`,
         {
           name: nameEdit,
           description: descriptionEdit,
@@ -1357,13 +1358,15 @@ function Location() {
                                   }
                                 >
                                   <option value="">Select Type</option>
-                                  {allLocationType?.results?.map((data, index) => {
-                                    return (
-                                      <option key={index} value={data.id}>
-                                        {data.name}
-                                      </option>
-                                    );
-                                  })}
+                                  {allLocationType?.results?.map(
+                                    (data, index) => {
+                                      return (
+                                        <option key={index} value={data.id}>
+                                          {data.name}
+                                        </option>
+                                      );
+                                    }
+                                  )}
                                 </Form.Select>
                               </Col>
                               <Col lg={12}>
@@ -1453,7 +1456,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                          // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                           />
                         ) : (
                           ""
@@ -1509,13 +1512,15 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td colspan="9">
-                          <div className="no-record-found">
-                            <p>no record found</p>
-                          </div>
-                        </td>
-                      </tr>
+                      {currentTableData?.length === 0 && (
+                        <tr>
+                          <td colspan="9">
+                            <div className="no-record-found">
+                              <p>no record found</p>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
                       {currentTableData?.map((data, index) => {
                         return (
                           <tr key={index}>
@@ -1542,12 +1547,14 @@ function Location() {
                                 >
                                   {data.customers.map((cust, index) => {
                                     if (index < 4) {
-                                      return <span key={index}>{cust.name}</span>;
+                                      return (
+                                        <span key={index}>{cust.name}</span>
+                                      );
                                     } else return null;
                                   })}
                                 </span>
                                 {showPopup === index &&
-                                  data.customers.length > 4 ? (
+                                data.customers.length > 4 ? (
                                   <div>
                                     <ul className="customer-list-box">
                                       {data.customers.map((cust, key) => {
