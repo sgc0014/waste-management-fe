@@ -589,11 +589,12 @@ a.nav-link.active img {
 }
 
 .contract_list::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: transparent;
 }
 
 .contract_list::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #B5B5C3;
+  border-radius: 10px;
 }
 
 .panel-group {
