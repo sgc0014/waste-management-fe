@@ -1232,12 +1232,13 @@ function Cities() {
                               <h5>{selectedCityContacts?.count ?? 0}</h5>
                               <p>Contacts</p>
                             </div>
-                            <div className="data-box">
-                              <h5>
-                                {selectedCityDetails?.customer?.length ?? 0}
-                              </h5>
-                              <p>Customers</p>
-                            </div>
+                            {(localStorage.getItem("role") !== 'customer' && localStorage.getItem("role") !== 'customerAdmin') && (
+                              <div className="data-box">
+                                <h5>
+                                  {selectedCityDetails?.customer?.length ?? 0}
+                                </h5>
+                                <p>Customers</p>
+                              </div>)}
                             <div className="data-box">
                               <h5>{VehiclesCount ?? 0}</h5>
                               <p>Vehicles</p>
@@ -1267,7 +1268,7 @@ function Cities() {
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
-                                {CheckIsItAccessible("view", "customer") && (
+                                {(CheckIsItAccessible("view", "customer") && localStorage.getItem("role") !== 'customer' && localStorage.getItem("role") !== 'customerAdmin') && (
                                   <Nav.Item>
                                     <Nav.Link eventKey="customers">
                                       Customers
