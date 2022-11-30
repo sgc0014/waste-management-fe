@@ -1,157 +1,175 @@
-import React, { useEffect, useState } from "react";
-import { Row, Col, Container, Form, Button, Nav } from "react-bootstrap";
-import Logo from "../../assets/images/logo.png";
+import React, {  useState } from "react";
+import { Row, Col, Container, Form, Button } from "react-bootstrap";
 import loginImage from "../../assets/images/login-bg.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../../Css/UserVerify.css";
 import { Link, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
-import { setInitialVal } from "../../Redux/Action/userAction.js";
-import { login } from "../../Redux/Action/authAction";
 import { useDispatch, useSelector } from "react-redux";
-import axios from "axios";
-import {
-    browserName,
-    browserVersion,
-    osName,
-    osVersion,
-    deviceType,
-} from "react-device-detect";
+// import axios from "axios";
 
 function UserVerify() {
-    const navigate = useNavigate();
-    const dispatch = useDispatch();
-    const { LoginError, isLoggedIn } = useSelector((state) => state.authReducer);
-    const [password, setPassword] = useState("");
-    const [email, setEmail] = useState("");
-    // const [passwordError, setpasswordError] = useState("");
-    // const [emailError, setemailError] = useState("");
-    const [IPinfo, setIPinfo] = useState({});
+//   const navigate = useNavigate();
+//   const dispatch = useDispatch();
+//   const { LoginError, isLoggedIn } = useSelector((state) => state.authReducer);
+  const [password, setPassword] = useState("");
+  const [cnfpassword, setCnfPassword] = useState("");
+  const [passwordStrength, setPasswordStrength] = useState(-4);
+  const [termsCheck, setTermsCheck] = useState(true);
 
-    const handleValidation = () => {
-        let formIsValid = true;
+  // useEffect(() => {
+  //     if (LoginError?.errors) {
+  //         LoginError?.errors.non_field_errors.forEach((data) => {
+  //             toast.error(data);
+  //         });
+  //         dispatch(setInitialVal());
+  //     } // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [LoginError]);
 
-        if (email === "") {
-            formIsValid = false;
-            toast.error("Please enter email.");
-            return;
-        }
+  function checkStrength(password) {
+    let strength = 0;
+    //If password contains both lower and uppercase characters
+    if (password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/)) {
+      strength += 1;
+    } else {
+      strength -= 1;
+    }
+    //If it has numbers and characters
+    if (password.match(/([0-9])/)) {
+      strength += 1;
+    } else {
+      strength -= 1;
+    }
+    //If it has one special character
+    if (password.match(/([!,%,&,@,#,$,^,*,?,_,~])/)) {
+      strength += 1;
+    } else {
+      strength -= 1;
+    }
+    //If password is greater than 7
+    if (password.length > 7) {
+      strength += 1;
+    } else {
+      strength -= 1;
+    }
+    setPasswordStrength(strength);
+  }
 
-        if (password === "") {
-            toast.error("Please enter password.");
-            formIsValid = false;
-            return false;
-        }
+  const handlePassowrdChange = (event) => {
+    let password = event.target.value;
+    setPassword(password);
+    checkStrength(password);
+  };
 
-        return formIsValid;
-    };
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    if(passwordStrength < 3){
+        toast.error("Please choose a strong password.")
+        return
+    }
+    if(!termsCheck){
+        toast.error("Please accept Terms and conditions.")
+        return
+    }
+    if(password !== cnfpassword) {
+        toast.error("The password and its confirm are not the same.")
+        return
+    }
+  }
 
-    const loginSubmit = (e) => {
-        e.preventDefault();
-        if (handleValidation()) {
-            const loginData = {
-                email: email,
-                password: password,
-                browser_name: browserName,
-                browser_version: browserVersion,
-                country_name: IPinfo ? IPinfo?.country_name : "",
-                device_type: deviceType,
-                IP: IPinfo ? IPinfo?.IPv4 : "",
-                os_name: osName,
-                os_version: osVersion,
-            };
-            dispatch(login(loginData));
-        }
-    };
-
-    useEffect(() => {
-        if (isLoggedIn) {
-            const token = localStorage.getItem("token");
-            if (token && token != null) {
-                navigate("/dashboard");
-            }
-        } // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isLoggedIn]);
-
-    useEffect(() => {
-        if (LoginError?.errors) {
-            LoginError?.errors.non_field_errors.forEach((data) => {
-                toast.error(data);
-            });
-            dispatch(setInitialVal());
-        } // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [LoginError]);
-
-    const getIPData = async () => {
-        const res = await axios.get("https://geolocation-db.com/json/");
-        setIPinfo(res.data);
-    };
-
-    useEffect(() => {
-        getIPData();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-
-    return (
-        <>
-            <div className="password-page">
-                <Container fluid>
-                    <Row className="align-items-center">
-                        <Col md={6}>
-                            <div className="new-password">
-                                <div className="password-text">
-                                    <h1 className="page-title">Setup New Password</h1>
-                                    <p>Have you already reset the password ? <Link>Sign in</Link> </p>
-                                </div>
-                                <Form id="NewPassword" onSubmit={loginSubmit}>
-                                    <Form.Group as={Col} className="mb-3">
-                                        <Form.Control
-                                            type="password"
-                                            id="exampleInputPassword1"
-                                            placeholder=""
-                                            onChange={(event) => setPassword(event.target.value)} />
-                                        <div className="password-status">
-                                            <div className="status-strong"></div>
-                                            <div></div>
-                                            <div></div>
-                                            <div></div>
-                                        </div>
-                                        <Form.Text className="password-instruction">Use 8 or more characters with a mix of letters, numbers & symbols.</Form.Text>
-                                    </Form.Group>
-                                    <Form.Group as={Col} className="mb-3">
-                                        <Form.Control
-                                            type="password"
-                                            className="form-control"
-                                            id="exampleInputPassword1"
-                                            placeholder=""
-                                            onChange={(event) => setPassword(event.target.value)}
-                                        />
-                                        <Form.Text className="password-error">The password and its confirm are not the same.</Form.Text>
-                                    </Form.Group>
-                                    <Form.Check
-                                        type="checkbox"
-                                        id="custom-switch"
-                                        className="Terms-conditions-check"
-                                        label={
-                                            <p>I Agree & <Link>Terms and conditions</Link></p>}/>
-                                    <Button
-                                        type="submit"
-                                        className="btn btn-submit"
-                                        variant="">Submit
-                                    </Button>
-                                </Form>
-                            </div>
-                        </Col>
-                        <Col md={6} className="pe-0">
-                            <div className="login-image">
-                                <img src={loginImage} className="img-fluid" alt="" />
-                            </div>
-                        </Col>
-                    </Row>
-                </Container>
-                <ToastContainer />
-            </div>
-        </>
-    );
+  return (
+    <>
+      <div className="password-page">
+        <Container fluid>
+          <Row className="align-items-center">
+            <Col md={6}>
+              <div className="new-password">
+                <div className="password-text">
+                  <h1 className="page-title">Setup New Password</h1>
+                  <p>
+                    Have you already reset the password ? <Link>Sign in</Link>{" "}
+                  </p>
+                </div>
+                <Form
+                  id="NewPassword"
+                  onSubmit={handleSubmit}
+                >
+                  <Form.Group as={Col} className="mb-3">
+                    <Form.Control
+                      type="password"
+                      id="exampleInputPassword1"
+                      placeholder=""
+                      onChange={(event) => handlePassowrdChange(event)}
+                    />
+                    <div className="password-status">
+                      <div
+                        className={
+                          passwordStrength >= -2 ? "status-strong1" : ""
+                        }
+                      ></div>
+                      <div
+                        className={
+                          passwordStrength >= 0 ? "status-strong2" : ""
+                        }
+                      ></div>
+                      <div
+                        className={
+                          passwordStrength >= 2 ? "status-strong3" : ""
+                        }
+                      ></div>
+                      <div
+                        className={
+                          passwordStrength >= 4 ? "status-strong4" : ""
+                        }
+                      ></div>
+                    </div>
+                    <Form.Text className="password-instruction">
+                      Use 8 or more characters with a mix of letters, numbers &
+                      symbols.
+                    </Form.Text>
+                  </Form.Group>
+                  <Form.Group as={Col} className="mb-3">
+                    <Form.Control
+                      type="password"
+                      className="form-control"
+                      id="exampleInputPassword1"
+                      placeholder=""
+                      onChange={(event) => setCnfPassword(event.target.value)}
+                    />
+                    {password !== cnfpassword &&
+                      <Form.Text className="password-error">
+                        The password and its confirm are not the same.
+                      </Form.Text>
+                    }
+                  </Form.Group>
+                  <Form.Check
+                    type="checkbox"
+                    id="custom-switch"
+                    className="Terms-conditions-check"
+                    onClick={() => setTermsCheck(!termsCheck)}
+                    checked={termsCheck}
+                    label={
+                      <p>
+                        I Agree & <Link>Terms and conditions</Link>
+                      </p>
+                    }
+                  />
+                  <Button type="submit" className="btn btn-submit" variant="" disabled={password !== cnfpassword || passwordStrength < 3 || !termsCheck}>
+                    Submit
+                  </Button>
+                </Form>
+              </div>
+            </Col>
+            <Col md={6} className="pe-0">
+              <div className="login-image">
+                <img src={loginImage} className="img-fluid" alt="" />
+              </div>
+            </Col>
+          </Row>
+        </Container>
+        <ToastContainer />
+      </div>
+    </>
+  );
 }
 export default UserVerify;

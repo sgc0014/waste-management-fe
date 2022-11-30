@@ -67,6 +67,7 @@
 }
 
 .password-status>div {
+    transition: all 0.6s;
     background: #E4E6EF;
     border-radius: 100px;
     width: 20.5%;
@@ -74,8 +75,17 @@
     height: 5px;
 }
 
-div.status-strong {
+div.status-strong1 {
+    background-color: #e90f10;
+}
+div.status-strong2 {
+    background-color: #ffad00;
+}
+div.status-strong3 {
     background-color: #41C76D;
+}
+div.status-strong4 {
+    background-color: #007025;
 }
 
 .password-error {
