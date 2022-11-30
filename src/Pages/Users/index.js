@@ -429,13 +429,14 @@ const Users = () => {
                         <button>
                           <span>{CheckboxListCount}</span> Selected
                         </button>
-                        <Button
-                          className="btn-delete"
-                          variant=""
-                          onClick={() => setShowMultipleDeleteModal(true)}
-                        >
-                          Delete Selected
-                        </Button>
+                        {CheckIsItAccessible("delete", "user") && (
+                          <Button
+                            className="btn-delete"
+                            variant=""
+                            onClick={() => setShowMultipleDeleteModal(true)}
+                          >
+                            Delete Selected
+                          </Button>)}
                       </div>
                     ) : (
                       <Button

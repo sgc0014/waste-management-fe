@@ -708,15 +708,19 @@ function Location() {
   useEffect(() => {
     let temp = [];
     let tempCreatedBy = [];
+    let repeatedTempCreatedBy = [];
     allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
         name: data.customer_name,
       });
-      tempCreatedBy.push({
-        id: data?.created_by?.id,
-        name: data?.created_by?.email,
-      });
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.email) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.email);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.email,
+        });
+      }
     });
     setCustomersOptions(temp);
     setLocationCreatedByFilter(tempCreatedBy);
@@ -1379,12 +1383,12 @@ function Location() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {allCustomer?.results?.map((data, key) => (
+                                  {LocationCreatedByFilter?.map((data, key) => (
                                     <option
                                       key={key}
-                                      value={data?.created_by?.id}
+                                      value={data?.id}
                                     >
-                                      {data?.created_by?.email}
+                                      {data?.name}
                                     </option>
                                   ))}
                                 </Form.Select>
