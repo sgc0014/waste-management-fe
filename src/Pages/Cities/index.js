@@ -2006,7 +2006,7 @@ function Cities() {
                                                       </Col>
                                                       <Col
                                                         lg={12}
-                                                        className="my-3"
+                                                        className=""
                                                       >
                                                         <Form.Label>
                                                           Created By
