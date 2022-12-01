@@ -49,6 +49,7 @@ import {
   GetInvitedServiceProviderAdmin,
   InviteServiceProvider,
   InvitedServiceProviderAdmin,
+  ValidateDuplicateEmail
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -81,7 +82,8 @@ function Contracts() {
     singleInvitedServiceProviderAdmin,
     successInviteServiceProviderAdmin,
     successInviteServiceProvider,
-    successInvitedContractAdmin
+    successInvitedContractAdmin,
+    successValidateEmail
   } = useSelector((state) => state.contractReducer);
 
   const [ContractName, setContractName] = useState("");
@@ -288,6 +290,18 @@ function Contracts() {
       if (requiredCheck) {
         return false;
       }
+      if (ContractCustomerEmail != "" && contractActionType === "add") {
+        dispatch(ValidateDuplicateEmail({ email: ContractCustomerEmail }));
+      }
+      if (ContractAdminEmail != "" && contractActionType === "add") {
+        dispatch(ValidateDuplicateEmail({ email: ContractAdminEmail }));
+      }
+      var newVal = ContactMembers;
+      newVal?.forEach((row, inx) => {
+        if (row.invited && row.added === false) {
+          dispatch(ValidateDuplicateEmail({ email: row.email }));
+        }
+      });
       setcontractTab("generalSettings");
     } else if (type === "generalSettings") {
       let requiredCheck = false;
@@ -356,6 +370,16 @@ function Contracts() {
       }
     }
   };
+
+  useEffect(() => {
+    if (successValidateEmail) {
+      if (successValidateEmail.status === 400) {
+        toast.error(successValidateEmail?.data?.detail);
+        dispatch(setInitialVal());
+        setcontractTab("contractMembers");
+      }
+    }
+  }, [successValidateEmail]);
 
   useEffect(() => {
     if (successAddedContract?.status === 201) {
@@ -449,30 +473,30 @@ function Contracts() {
     if (successUpdateContract?.status === 200) {
       /* second step */
       /* invite customer */
-      dispatch(
-        InviteServiceProvider(
-          {
-            ...ContractCustomerInvitation,
-            contract: ContractId,
-          },
-          ContractType,
-        )
-      );
+      // dispatch(
+      //   InviteServiceProvider(
+      //     {
+      //       ...ContractCustomerInvitation,
+      //       contract: ContractId,
+      //     },
+      //     ContractType,
+      //   )
+      // );
 
-      /* invite customer admin */
-      dispatch(
-        InvitedServiceProviderAdmin(
-          {
-            ...ContractAdminInvitation,
-            contract: ContractId,
-          },
-          ContractType,
-        )
-      );
+      // /* invite customer admin */
+      // dispatch(
+      //   InvitedServiceProviderAdmin(
+      //     {
+      //       ...ContractAdminInvitation,
+      //       contract: ContractId,
+      //     },
+      //     ContractType,
+      //   )
+      // );
 
       var newVal = ContactMembers;
       newVal?.forEach((row, inx) => {
-        if (row.invited) {
+        if (row.invited && !row.added) {
           var InviteData = {
             email: row.email,
             contract: ContractId,
@@ -486,12 +510,12 @@ function Contracts() {
             InviteData.service_provider =
               successUpdateContract?.data?.service_provider?.id;
           }
-          if (row.added) {
-            InviteData.process = "update";
-            InviteData.user_id = row.user_id;
-          } else {
-            InviteData.process = "add";
-          }
+          // if (row.added) {
+          //   InviteData.process = "update";
+          //   InviteData.user_id = row.user_id;
+          // } else {
+          InviteData.process = "add";
+          // }
           dispatch(InviteContractUserMember(InviteData));
         }
       });

@@ -16,6 +16,7 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import moment from "moment";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import addListIcon from "../../assets/images/add_location.svg";
 import Header from "../../Components/Header";
 import "../../Css/ZoneTypes.css";
 import "react-toastify/dist/ReactToastify.css";
@@ -81,6 +82,9 @@ function Zones() {
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [SearchFilter, setSearchFilter] = useState("");
+  const [ZoneTypeCreatedByFilter, setZoneTypeCreatedByFilter] = useState("");
+  const [CustomersFilter, setCustomersFilter] = useState([]);
+
   let PageSize = 10;
 
   //Start  Display Data
@@ -308,9 +312,36 @@ function Zones() {
   }, [CheckboxList]);
   /* end checkbox */
 
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+    }
+    dispatch(getZoneTypesList(queryString));
+  }, [SearchFilter]);
+
   const handleMultipleZoneTypeDelete = () => {
     const Ids = SelectedZoneType.join(",");
     dispatch(deleteSelectedZoneType(Ids));
+  };
+
+  const applyFilter = (event) => {
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let queryString = "";
+    // if (LocationTypeFilter !== "") {
+    //   queryString += (queryString === "" ? "?" : "&") + 'location_type=' + LocationTypeFilter;
+    // }
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+    }
+    // setFilterModal(true);
+    dispatch(getZoneTypesList(queryString));
+    setFilterModal(false);
   };
 
   useEffect(() => {
@@ -322,6 +353,23 @@ function Zones() {
       toast.success("Zone Types Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessDeleteSelectedZoneType]);
+
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allZoneType?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if (ZoneTypeCreatedByFilter.length === 0) {
+      setZoneTypeCreatedByFilter(tempCreatedBy);
+    }
+  }, [allZoneType]);
 
   return (
     <LayoutContainer>
@@ -362,25 +410,25 @@ function Zones() {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={LocationTypeFilter}
-                                  onChange={(e) =>
-                                    setLocationTypeFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Type</option>
-                                  <option value="">1</option>
-                                  <option value="">2</option>
-                                  {/* {LocationTypeAndCreatedByFilter?.results?.map(
-                                    (data) => (
-                                      <option value={data?.type?.id}>
-                                        {data?.type?.name}
-                                      </option>
-                                    )
-                                  )} */}
-                                </Form.Select>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative">
+                                  {" "}
+                                  <button className="add-location-icon">
+                                    {" "}
+                                    <img
+                                      src={addListIcon}
+                                      className
+                                      alt=""
+                                    />{" "}
+                                  </button>{" "}
+                                </div>
                               </Col>
                               <Col lg={12} className="my-3">
                                 <Form.Label>Created By</Form.Label>
@@ -392,9 +440,9 @@ function Zones() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {getAllCustomerTypes?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
-                                      {data?.created_by?.email}
+                                  {ZoneTypeCreatedByFilter?.map((data) => (
+                                    <option value={data?.id}>
+                                      {data?.name}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -414,9 +462,9 @@ function Zones() {
                               <button
                                 type="button"
                                 class="btn-fill btn"
-                                onClick={() => setFilterModal(false)}
+                                onClick={() => applyFilter()}
                               >
-                                Save Place
+                                Apply
                               </button>
                             </div>
                           </div>
@@ -577,7 +625,7 @@ function Zones() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.map((data, index) => {
+                      {currentTableData?.length > 0 ? currentTableData?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -660,7 +708,13 @@ function Zones() {
                             </tr>
                           </>
                         );
-                      })}
+                      }) : <tr>
+                        <td colspan="6">
+                          <div className="no-record-found">
+                            <p>no record found</p>
+                          </div>
+                        </td>
+                      </tr>}
                     </tbody>
                   </Table>
                   <Row>
