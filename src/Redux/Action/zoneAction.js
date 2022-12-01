@@ -21,9 +21,9 @@ import {
 export const zoneDummyAction = () => ({ type: ZONE_DUMMY_ACTION });
 
 // Get zone types
-export const getZoneTypesList = () => (dispatch) =>
+export const getZoneTypesList = (queryString = "") => (dispatch) =>
   axios
-    .get("/zone/allZoneTypes/")
+    .get("/zone/allZoneTypes/" + queryString)
     .then((response) => dispatch(getAllZoneTypes(response.data)));
 
 export const getAllZoneTypes = (allZoneTypes) => {
@@ -31,9 +31,9 @@ export const getAllZoneTypes = (allZoneTypes) => {
 };
 
 // Get zones
-export const getZoneList = () => (dispatch) =>
+export const getZoneList = (queryString = "") => (dispatch) =>
   axios
-    .get("/zone/allZones/")
+    .get("/zone/allZones/" + queryString)
     .then((response) => dispatch(getAllZones(response.data)));
 
 export const getAllZones = (allZones) => {
