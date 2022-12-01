@@ -67,7 +67,7 @@ function LocationTypeGroup() {
   const [showViewModal, setshowViewModal] = useState(false);
 
   const [location, setLocation] = useState([]);
-  // const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] =
     useState("");
@@ -87,8 +87,12 @@ function LocationTypeGroup() {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
-
+  const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [LocationGroupCreatedByFilter, setLocationGroupCreatedByFilter] = useState([]);
+  const [SearchFilter, setSearchFilter] = useState("");
+  const [LocationFilter, setLocationFilter] = useState("");
 
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
@@ -102,21 +106,22 @@ function LocationTypeGroup() {
       ? setshowLocationModal(false)
       : setshowLocationModal(true);
 
-  // useEffect(() => {
-  //   let temp = [];
-  //   allCustomer?.results?.forEach((data) => {
-  //     temp.push({
-  //       id: data.id,
-  //       name: data.customer_name,
-  //     });
-  //   });
-  //   setCustomersOptions(temp);
-  // }, [allCustomer]);
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.forEach((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
 
   //Start Location Type Group
   useEffect(() => {
     dispatch(getLocationGroupsList());
     dispatch(getAllCustomers());
+    dispatch(getLocationDetail());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
   //End Location Type Group
@@ -126,6 +131,24 @@ function LocationTypeGroup() {
     const lastPageIndex = firstPageIndex + PageSize;
     return allLocationGroup?.results?.slice(firstPageIndex, lastPageIndex);
   }, [CurrentPageLocationTypes, allLocationGroup]);
+
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allLocationGroup?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if(CreatedByFilter.length === 0)
+    {
+      setLocationGroupCreatedByFilter(tempCreatedBy);
+    }
+  },[allLocationGroup])
 
   // Start Location Type Group  Edit
   const handleLocationTypeGroupEdit = (type, editId) => {
@@ -266,6 +289,33 @@ function LocationTypeGroup() {
     setCheckboxList([]);
     setbuttonVisible(false);
   };
+
+  const applyFilter = (event) => {
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let queryString = "";
+    if (LocationFilter!=="") {
+      queryString += (queryString==="" ? "?" : "&") + 'location=' + LocationFilter;
+    }
+    if (CreatedByFilter!=="") {
+      queryString += (queryString==="" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += (queryString==="" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+    }
+    // setFilterModal(true);
+    dispatch(getLocationGroupsList(queryString));
+    setFilterModal(false);
+  };
+
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+    }
+    dispatch(getLocationGroupsList(queryString));
+  }, [SearchFilter]);
 
   useEffect(() => {
     let temp = [];
@@ -617,7 +667,8 @@ function LocationTypeGroup() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search Location Types"
+                        placeholder="Search"
+                        onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
                     </Form.Group>
                     <div className="filter-box">
@@ -638,15 +689,36 @@ function LocationTypeGroup() {
                           </div>
                           <div className="filter-body">
                             <Row>
+                            <Col lg={12}>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative">
+                                  {" "}
+                                  <button className="add-location-icon">
+                                    {" "}
+                                    <img
+                                      src={addLocation}
+                                      className
+                                      alt=""
+                                    />{" "}
+                                  </button>{" "}
+                                </div>
+                              </Col>
                               <Col lg={12}>
                                 <Form.Group
                                   className="location-label"
                                   controlId=""
                                 >
                                   <Form.Label>Location</Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Location</option>
-                                    {getAllLocationTypes?.results?.map(
+                                  <Form.Select aria-label="Default select example" value={LocationFilter} onChange={(e) => setLocationFilter(e.target.value)}>
+                                    <option value="">Select Location</option>
+                                    {allLocation?.results?.map(
                                       (data, index) => {
                                         return (
                                           <>
@@ -664,9 +736,22 @@ function LocationTypeGroup() {
 
                               <Col lg={12} className="my-3">
                                 <Form.Label>Created By</Form.Label>
-                                <Form.Select>
-                                  <option>Select</option>
-                                  <option>1</option>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={CreatedByFilter}
+                                  onChange={(e) =>
+                                    setCreatedByFilter(e.target.value)
+                                  }
+                                >
+                                  <option value="">Select Created By</option>
+                                  {LocationGroupCreatedByFilter?.map((data, key) => (
+                                    <option
+                                      key={key}
+                                      value={data?.id}
+                                    >
+                                      {data?.name}
+                                    </option>
+                                  ))}
                                 </Form.Select>
                               </Col>
                             </Row>
@@ -674,13 +759,13 @@ function LocationTypeGroup() {
                           <div className="filter-footer modal-footer">
                             <div className="model-footer-left"></div>
                             <div className="model-footer-right d-flex">
-                              <Button className="btn-null" variant="">
-                                Reset
+                              <Button className="btn-null" variant="" onClick={handleClose}>
+                                Cancel
                               </Button>
                               <Button
                                 className="btn-fill"
                                 variant=""
-                                onClick={handleClose}
+                                onClick={() => applyFilter()}
                               >
                                 Apply
                               </Button>
@@ -791,7 +876,7 @@ function LocationTypeGroup() {
                       </tr>
                     </thead>
                     <tbody>
-                      {LocationTypeGroupTableData?.map((data, index) => {
+                      {LocationTypeGroupTableData?.length > 0 ? LocationTypeGroupTableData?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -899,7 +984,13 @@ function LocationTypeGroup() {
                             </tr>
                           </>
                         );
-                      })}
+                      }) : <tr>
+                      <td colspan="7">
+                        <div className="no-record-found">
+                          <p>no record found</p>
+                        </div>
+                      </td>
+                    </tr>}
                     </tbody>
                   </Table>
                   <Row>
