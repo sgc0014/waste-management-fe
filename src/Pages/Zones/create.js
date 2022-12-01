@@ -91,6 +91,7 @@ const AddZone = () => {
   const [editSelectedVehicleGroups, seteditSelectedVehicleGroups] = useState(
     []
   );
+  const [SearchFilter, setSearchFilter] = useState("");
 
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
@@ -98,29 +99,6 @@ const AddZone = () => {
 
   // const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
   let PageSize = 10;
-  // const demo = {
-  //   gmap2:
-  //     '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d65364585.55409236!2d83.7740099433532!3d-0.6795618449940207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660046979989!5m2!1sen!2sin" width="300" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
-  //   gmap: '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d125155.04303516205!2d77.63299624541332!3d11.400639083320366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1660045610978!5m2!1sen!2sin" width="470" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
-  // };
-
-  // function Iframe(props) {
-  //   return (
-  //     <div
-  //       dangerouslySetInnerHTML={{ __html: props.iframe ? props.iframe : "" }}
-  //     />
-  //   );
-  // }
-
-  /* Start Autocomplete code */
-  // const uuidv4 = () => {
-  //   return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
-  //     (
-  //       c ^
-  //       (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
-  //     ).toString(16)
-  //   );
-  // };
 
   const handleAddZones = () => {
     dispatch(getZoneTypesList());
@@ -241,22 +219,6 @@ const AddZone = () => {
     }
   }, [allCustomer]);
 
-  // const handleRemoveGroupedVehicles = (id) => {
-  //   setSelectedVehicles((locationTypeGroupLocation) =>
-  //     locationTypeGroupLocation.filter((locationGroupLoc) => {
-  //       return locationGroupLoc.id !== id;
-  //     })
-  //   );
-  // };
-
-  // const handleRemoveEditGroupedVehicles = (id) => {
-  //   setEditSelectedVehicle((locationTypeGroupLocation) =>
-  //     locationTypeGroupLocation.filter((locationGroupLoc) => {
-  //       return locationGroupLoc.id !== id;
-  //     })
-  //   );
-  // };
-
   useEffect(() => {
     dispatch(getZoneList());
     dispatch(getAllCustomers());
@@ -288,16 +250,6 @@ const AddZone = () => {
   const handleAddressChange = (val) => {
     setAddress(val);
   };
-
-  // ===============================Start Zone Add================================
-  // const baseZoneTypesurl = process.env.REACT_APP_BASE_API_URL + `zone/addZone/`;
-
-  // let config = {
-  //   headers: {
-  //     Accept: "application/json",
-  //     Authorization: `Bearer ${getAccessTokenZoneTypes}`,
-  //   },
-  // };
 
   const hanldezonetyChange = (val) => {
     setZoneType(val);
@@ -545,6 +497,14 @@ const AddZone = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicleGroup]);
+
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+    }
+    dispatch(getZoneList(queryString));
+  }, [SearchFilter]);
 
   // ===============================End Zone Add================================
   return (

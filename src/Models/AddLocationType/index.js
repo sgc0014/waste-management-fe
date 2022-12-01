@@ -48,8 +48,8 @@ function AddLocationTypeN(props) {
                         type="text"
                         name="nameLocationType"
                         placeholder="Name Here"
-                        // onChange={(e) => setnameLocationType(e.target.value)}
-                        // value={nameLocationType}
+                      // onChange={(e) => setnameLocationType(e.target.value)}
+                      // value={nameLocationType}
                       />
                       <Form.Control.Feedback type="invalid">
                         {/* {errors.nameLocationType} */}
@@ -64,16 +64,16 @@ function AddLocationTypeN(props) {
                       </Form.Label>
                       <Form.Select
                         aria-label="Default select example"
-                        // onChange={(e) => setlocationTypeAttribute(e.target.value)}
+                      // onChange={(e) => setlocationTypeAttribute(e.target.value)}
                       >
                         <option>Select Attribute </option>
-                        <option value="Starting Point">
-                              Starting Point
-                            </option>
-                            <option value="Ending Point">Ending Point</option>
-                            <option value="Dumping Station">
-                              Dumping Station
-                            </option>
+                        <option value="STARTING POINT">
+                          Starting Point
+                        </option>
+                        <option value="ENDING POINT">Ending Point</option>
+                        <option value="DUMPING STATION">
+                          Dumping Station
+                        </option>
                       </Form.Select>
                     </Form.Group>
                   </Col>
@@ -87,9 +87,9 @@ function AddLocationTypeN(props) {
                           as="textarea"
                           placeholder="Short Description Here (50 words)"
                           style={{ height: "150px" }}
-                          // onChange={(e) =>
-                          //   setdescriptionLoationType(e.target.value)
-                          // }
+                        // onChange={(e) =>
+                        //   setdescriptionLoationType(e.target.value)
+                        // }
                         />
                       </FloatingLabel>
                     </Form.Group>
@@ -114,7 +114,7 @@ function AddLocationTypeN(props) {
                 <Button
                   className="btn-fill"
                   variant=""
-                  // onClick={createLocationTypes}
+                // onClick={createLocationTypes}
                 >
                   {/* Same as */}
                   Save Place

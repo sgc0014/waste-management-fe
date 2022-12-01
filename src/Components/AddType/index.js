@@ -29,7 +29,7 @@ const AddType = (props) => {
   const [CustomerGroups, setCustomerGroups] = useState([]);
 
   // ======================Start Add Location Type Handle==================================
-  
+
   const createLocationTypes = (type) => {
     setbuttonType(type);
     let requiredCheck = false;
@@ -41,8 +41,7 @@ const AddType = (props) => {
       toast.error('Please Enter Attribute.');
       requiredCheck = true;
     }
-    if(requiredCheck)
-    {
+    if (requiredCheck) {
       return false;
     }
 
@@ -87,8 +86,8 @@ const AddType = (props) => {
 
   useEffect(() => {
     dispatch(getAllCustomers());
-     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>
@@ -126,13 +125,13 @@ const AddType = (props) => {
                       value={locationTypeAttribute}
                     >
                       <option>Select Attribute </option>
-                      <option value="Starting Point">
-                              Starting Point
-                            </option>
-                            <option value="Ending Point">Ending Point</option>
-                            <option value="Dumping Station">
-                              Dumping Station
-                            </option>
+                      <option value="STARTING POINT">
+                        Starting Point
+                      </option>
+                      <option value="ENDING POINT">Ending Point</option>
+                      <option value="DUMPING STATION">
+                        Dumping Station
+                      </option>
                     </Form.Select>
                   </Form.Group>
                 </Col>

@@ -222,22 +222,21 @@ function LocationTypes() {
         });
       }
     });
-    if(CreatedByFilter.length === 0)
-    {
+    if (CreatedByFilter.length === 0) {
       setLocationTypeCreatedByFilter(tempCreatedBy);
     }
-  },[allLocationType]);
+  }, [allLocationType]);
 
   const applyFilter = (event) => {
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
     let queryString = "";
-    if (CreatedByFilter!=="") {
-      queryString += (queryString==="" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += (queryString==="" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
     }
     // setFilterModal(true);
     dispatch(getLocationTypesList(queryString));
@@ -762,11 +761,11 @@ function LocationTypes() {
                           >
                             <option>Select Attribute </option>
 
-                            <option value="Starting Point">
+                            <option value="STARTING POINT">
                               Starting Point
                             </option>
-                            <option value="Ending Point">Ending Point</option>
-                            <option value="Dumping Station">
+                            <option value="ENDING POINT">Ending Point</option>
+                            <option value="DUMPING STATION">
                               Dumping Station
                             </option>
                           </Form.Select>
@@ -1127,10 +1126,10 @@ function LocationTypes() {
                                 </td>
                                 <td>{data.created_by.username}</td>
                                 <td>
-                                <p className="date-data">
-                                  {moment(data.createdAt).format(
-                                    "DD-MM-YYYY hh:mm:ss"
-                                  )}
+                                  <p className="date-data">
+                                    {moment(data.createdAt).format(
+                                      "DD-MM-YYYY hh:mm:ss"
+                                    )}
                                   </p>
                                 </td>
                                 <td>
@@ -1196,12 +1195,12 @@ function LocationTypes() {
                           );
                         })
                         : <tr>
-                        <td colspan="7">
-                          <div className="no-record-found">
-                            <p>no record found</p>
-                          </div>
-                        </td>
-                      </tr>}
+                          <td colspan="7">
+                            <div className="no-record-found">
+                              <p>no record found</p>
+                            </div>
+                          </td>
+                        </tr>}
                     </tbody>
                   </Table>
                   <Row>
