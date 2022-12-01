@@ -1491,7 +1491,7 @@ function Location() {
                     </Button> */}
                   </div>
                 </div>
-                <div className="dashboard-table">
+                <div className="dashboard-table location-table">
                   <Table responsive>
                     <thead>
                       <tr>
@@ -1575,7 +1575,7 @@ function Location() {
                                 {data.description}
                               </p>
                             </td>
-                            <td>{data.created_by.username}</td>
+                            <td className="created_by">{data.created_by.username}</td>
                             <td>
                               <p className="date-data">
                                 {moment(data.createdAt).format(
