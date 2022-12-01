@@ -15,10 +15,7 @@ import {
   SUCCESS_DELETE_SINGLE_ZONE_GROUP,
   UPDATE_SINGLE_ZONE_DETAIL_REQUEST,
   UPDATE_SINGLE_ZONE_DETAIL_ERROR,
-  ZONE_DUMMY_ACTION
 } from "./types.js";
-
-export const zoneDummyAction = () => ({ type: ZONE_DUMMY_ACTION });
 
 // Get zone types
 export const getZoneTypesList = (queryString = "") => (dispatch) =>

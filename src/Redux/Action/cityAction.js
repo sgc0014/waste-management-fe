@@ -21,10 +21,7 @@ import {
   GET_UPDATED_CITY_DETAILS_REQUEST,
   GET_UPDATED_CITY_DETAILS_ERROR,
   GET_ALL_CITIES_REQUEST,
-  CITY_DUMMY_ACTION,
 } from "./types.js";
-
-export const cityDummyAction = () => ({ type: CITY_DUMMY_ACTION });
 
 // Get one city details
 

@@ -27,7 +27,6 @@ import {
   getZoneTypesList,
   setInitialVal,
   deleteSelectedZoneType,
-  zoneDummyAction,
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
 import {
@@ -96,7 +95,7 @@ function Zones() {
     dispatch(getZoneTypesList());
     dispatch(getAllCustomers());
     return () => {
-      dispatch(zoneDummyAction());
+      dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 

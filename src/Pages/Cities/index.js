@@ -41,7 +41,6 @@ import {
   postAddCustomerToCity,
   postAddVehicleToCity,
   updateCityDetails,
-  cityDummyAction,
 } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
@@ -276,13 +275,10 @@ function Cities() {
   }, [currentAction]);
 
   useEffect(() => {
+    dispatch(setInitialVal());
     dispatch(getAllCities());
     dispatch(getAllCustomers());
     dispatch(getAllVehicles());
-
-    return () => {
-      dispatch(cityDummyAction());
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
