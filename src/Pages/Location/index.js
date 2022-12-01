@@ -1477,7 +1477,7 @@ function Location() {
                     </Button> */}
                   </div>
                 </div>
-                <div className="dashboard-table">
+                <div className="dashboard-table location-table">
                   <Table responsive>
                     <thead>
                       <tr>

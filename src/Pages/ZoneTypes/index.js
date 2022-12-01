@@ -430,7 +430,7 @@ function Zones() {
                                   </button>{" "}
                                 </div>
                               </Col>
-                              <Col lg={12} className="my-3">
+                              <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
                                   aria-label="Default select example"

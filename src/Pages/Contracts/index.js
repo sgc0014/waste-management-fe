@@ -111,7 +111,7 @@ function Contracts() {
   const [ContactMembers, setContactMembers] = useState([
     // { email: "", role: "", invited: false, added: false }
   ]);
-  // const [CurrentIndex, setCurrentIndex] = useState(0);
+  const [CurrentIndex, setCurrentIndex] = useState(0);
   const [Address, setAddress] = useState("");
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [geofenceRadius, setgeofenceRadius] = useState(500);
@@ -135,6 +135,7 @@ function Contracts() {
   const [ContractCustomerInvitation, setContractCustomerInvitation] = useState({});
   const [ContractCustomerEmail, setContractCustomerEmail] = useState("");
   const [existContactActionType, setexistContactActionType] = useState("");
+  const [CurrentClickRole, setCurrentClickRole] = useState("");
   const isLoading =
     loadingDeleteSingleCotnract || loadingSingleCotnract || showLoader;
   let ContractReadOnly = contractActionType === "view";
@@ -155,7 +156,7 @@ function Contracts() {
       setgeofenceRadius("");
       setAutocompleteList([]);
       setAddress("");
-      // setCurrentIndex("");
+      setCurrentIndex(0);
       setContactMembers([
         // { email: "", role: "", invited: false, added: false },
       ]);
@@ -178,6 +179,7 @@ function Contracts() {
       setContractCustomerInvitation({});
       setContractAdminEmail("");
       setContractCustomerEmail("");
+      setCurrentClickRole("");
     }
 
     if (currentAction === "SHOW_CURRENT_CONTRACT") {
@@ -290,18 +292,18 @@ function Contracts() {
       if (requiredCheck) {
         return false;
       }
-      if (ContractCustomerEmail != "" && contractActionType === "add") {
-        dispatch(ValidateDuplicateEmail({ email: ContractCustomerEmail }));
-      }
-      if (ContractAdminEmail != "" && contractActionType === "add") {
-        dispatch(ValidateDuplicateEmail({ email: ContractAdminEmail }));
-      }
-      var newVal = ContactMembers;
-      newVal?.forEach((row, inx) => {
-        if (row.invited && row.added === false) {
-          dispatch(ValidateDuplicateEmail({ email: row.email }));
-        }
-      });
+      // if (ContractCustomerEmail != "" && contractActionType === "add") {
+      //   dispatch(ValidateDuplicateEmail({ email: ContractCustomerEmail }));
+      // }
+      // if (ContractAdminEmail != "" && contractActionType === "add") {
+      //   dispatch(ValidateDuplicateEmail({ email: ContractAdminEmail }));
+      // }
+      // var newVal = ContactMembers;
+      // newVal?.forEach((row, inx) => {
+      //   if (row.invited && row.added === false) {
+      //     dispatch(ValidateDuplicateEmail({ email: row.email }));
+      //   }
+      // });
       setcontractTab("generalSettings");
     } else if (type === "generalSettings") {
       let requiredCheck = false;
@@ -376,7 +378,31 @@ function Contracts() {
       if (successValidateEmail.status === 400) {
         toast.error(successValidateEmail?.data?.detail);
         dispatch(setInitialVal());
-        setcontractTab("contractMembers");
+      }
+      else if (successValidateEmail.status === 200) {
+        if (CurrentClickRole === 'customer') {
+          let customerInvitation = {
+            email: ContractCustomerEmail,
+            contract: ContractId,
+            process: "add",
+          };
+
+          setContractCustomerInvitation(customerInvitation);
+        }
+        else if (CurrentClickRole === 'admin') {
+          let adminInvitation = {
+            email: ContractAdminEmail,
+            contract: ContractId,
+            process: "add",
+          };
+
+          setContractAdminInvitation(adminInvitation);
+        }
+        else if (CurrentClickRole === 'customerUser') {
+          var newVal = ContactMembers;
+          newVal[CurrentIndex].invited = true;
+          setContactMembers([...newVal]);
+        }
       }
     }
   }, [successValidateEmail]);
@@ -565,37 +591,45 @@ function Contracts() {
   }, [allInvitedCustomerUser]);
 
   const handleAdminInvitation = () => {
+    setCurrentClickRole("admin");
     if (ContractAdminEmail === "" || !ContractAdminEmail) {
       toast.error(`Please Enter Email`);
       return;
     }
+    if (ContractAdminEmail != "") {
+      dispatch(ValidateDuplicateEmail({ email: ContractAdminEmail }));
+    }
 
-    let adminInvitation = {
-      email: ContractAdminEmail,
-      contract: ContractId,
-      process: "add",
-    };
+    // let adminInvitation = {
+    //   email: ContractAdminEmail,
+    //   contract: ContractId,
+    //   process: "add",
+    // };
 
-    setContractAdminInvitation(adminInvitation);
+    // setContractAdminInvitation(adminInvitation);
   };
 
   const handleCustomerInvitation = () => {
+    setCurrentClickRole("customer");
     if (ContractCustomerEmail === "" || !ContractCustomerEmail) {
       toast.error(`Please Enter Email`);
       return;
     }
+    if (ContractCustomerEmail != "") {
+      dispatch(ValidateDuplicateEmail({ email: ContractCustomerEmail }));
+    }
+    // let customerInvitation = {
+    //   email: ContractCustomerEmail,
+    //   contract: ContractId,
+    //   process: "add",
+    // };
 
-    let customerInvitation = {
-      email: ContractCustomerEmail,
-      contract: ContractId,
-      process: "add",
-    };
-
-    setContractCustomerInvitation(customerInvitation);
+    // setContractCustomerInvitation(customerInvitation);
   };
 
   const handleMemberInvitation = (indx) => {
-    // setCurrentIndex(indx);
+    setCurrentIndex(indx);
+    setCurrentClickRole("customerUser");
     var newVal = ContactMembers;
     var role = newVal[indx].role;
     var email = newVal[indx].email;
@@ -611,9 +645,10 @@ function Contracts() {
     if (requiredCheck) {
       return false;
     }
-    newVal[indx].invited = true;
+    newVal[indx].invited = false;
     newVal[indx].added = false;
     setContactMembers([...newVal]);
+    dispatch(ValidateDuplicateEmail({ email: email }));
   };
 
   const handleResendMemberInvitation = (email, role, type, user_id = "") => {
