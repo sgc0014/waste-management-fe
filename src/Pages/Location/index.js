@@ -153,13 +153,35 @@ function Location() {
       created_by: CreatedByFilter,
       customer: tempCustomers.join(","),
     };
+    let queryString = "";
+    // if (search !== "") {
+
+    // }
+    // else if (filter !== {}) {
+    //   if (filter.location_type) {
+    //     baseurl += '?location_type=' + filter.location_type;
+    //   }
+    //   if (filter.location_type && filter.created_by) {
+    //     baseurl += '&created_by=' + filter.created_by;
+    //   }
+    //   if (!filter.location_type && !filter.created_by && filter.customer) {
+    //     baseurl += '?customer=' + filter.customer;
+    //   }
+    //   if (filter.location_type && filter.created_by && filter.customer) {
+    //     baseurl += '&customer=' + filter.customer;
+    //   }
+    // }
     // setFilterModal(true);
-    dispatch(getLocationDetail(filter));
+    dispatch(getLocationDetail(queryString));
     setFilterModal(false);
   };
 
   useEffect(() => {
-    dispatch(getLocationDetail({}, SearchFilter));
+    if (SearchFilter != "") {
+      let queryString = '?q=' + SearchFilter;
+      dispatch(getLocationDetail(queryString));
+    }
+    // dispatch(getLocationDetail({}, SearchFilter));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SearchFilter]);
 
@@ -1513,130 +1535,131 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td colspan="9">
-                          <div className="no-record-found">
-                            <p>no record found</p>
-                          </div>
-                        </td>
-                      </tr>
-                      {currentTableData?.map((data, index) => {
-                        return (
-                          <tr key={index}>
-                            <td>
-                              <Form.Check
-                                className="table-check-box"
-                                aria-label="option 1"
-                                onChange={(e) =>
-                                  handleSingleChecked(e, data.id)
-                                }
-                                checked={CheckboxList[data.id]}
-                              />
-                            </td>
-                            <td>{data.name}</td>
-                            <td>{data?.type?.["name"]}</td>
-                            <td>
-                              <p className="address-data">{data.address}</p>
-                            </td>
-                            <td>
-                              <div className="customer-box">
-                                <span
-                                  className="customer-list mb-1"
-                                  onClick={() => visiblePopup(index)}
-                                >
-                                  {data.customers.map((cust, index) => {
-                                    if (index < 4) {
-                                      return <span key={index}>{cust.name}</span>;
-                                    } else return null;
-                                  })}
-                                </span>
-                                {showPopup === index &&
-                                  data.customers.length > 4 ? (
-                                  <div>
-                                    <ul className="customer-list-box">
-                                      {data.customers.map((cust, key) => {
-                                        return (
-                                          <li key={key}>
-                                            <span className="customer-list mb-1">
-                                              {cust.name}
-                                            </span>
-                                          </li>
-                                        );
-                                      })}
-                                    </ul>
-                                  </div>
-                                ) : (
-                                  ""
-                                )}
-                              </div>
-                            </td>
-                            <td>
-                              <p className="description-data">
-                                {data.description}
-                              </p>
-                            </td>
-                            <td>{data.created_by.username}</td>
-                            <td>
-                              <p className="date-data">
-                                {moment(data.createdAt).format(
-                                  "DD-MM-YYYY hh:mm:ss"
-                                )}
-                              </p>
-                            </td>
-                            <td>
-                              <Dropdown className="action-dropdown">
-                                <Dropdown.Toggle variant="" id="dropdown-basic">
-                                  {" "}
-                                  Action{" "}
-                                </Dropdown.Toggle>
-                                <Dropdown.Menu>
-                                  {CheckIsItAccessible("view", "location") ? (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationEdit(data.id, "View");
-                                      }}
-                                    >
-                                      {" "}
-                                      View
-                                    </Dropdown.Item>
+                      {currentTableData?.length > 0 ?
+                        currentTableData?.map((data, index) => {
+                          return (
+                            <tr key={index}>
+                              <td>
+                                <Form.Check
+                                  className="table-check-box"
+                                  aria-label="option 1"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, data.id)
+                                  }
+                                  checked={CheckboxList[data.id]}
+                                />
+                              </td>
+                              <td>{data.name}</td>
+                              <td>{data?.type?.["name"]}</td>
+                              <td>
+                                <p className="address-data">{data.address}</p>
+                              </td>
+                              <td>
+                                <div className="customer-box">
+                                  <span
+                                    className="customer-list mb-1"
+                                    onClick={() => visiblePopup(index)}
+                                  >
+                                    {data.customers.map((cust, index) => {
+                                      if (index < 4) {
+                                        return <span key={index}>{cust.name}</span>;
+                                      } else return null;
+                                    })}
+                                  </span>
+                                  {showPopup === index &&
+                                    data.customers.length > 4 ? (
+                                    <div>
+                                      <ul className="customer-list-box">
+                                        {data.customers.map((cust, key) => {
+                                          return (
+                                            <li key={key}>
+                                              <span className="customer-list mb-1">
+                                                {cust.name}
+                                              </span>
+                                            </li>
+                                          );
+                                        })}
+                                      </ul>
+                                    </div>
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible("edit", "location") ? (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        handleLocationEdit(data.id, "Edit");
-                                        setEditCustomerGroups([]);
-                                        setCustomersOptions([]);
-                                      }}
-                                    >
-                                      Edit{" "}
-                                    </Dropdown.Item>
-                                  ) : (
-                                    ""
+                                </div>
+                              </td>
+                              <td>
+                                <p className="description-data">
+                                  {data.description}
+                                </p>
+                              </td>
+                              <td>{data.created_by.username}</td>
+                              <td>
+                                <p className="date-data">
+                                  {moment(data.createdAt).format(
+                                    "DD-MM-YYYY hh:mm:ss"
                                   )}
-                                  {CheckIsItAccessible("delete", "location") ? (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() => {
-                                        setDeleteIdByModel(data.id);
-                                        setshowDeleteModal(true);
-                                      }}
-                                    >
-                                      {" "}
-                                      Delete
-                                    </Dropdown.Item>
-                                  ) : (
-                                    ""
-                                  )}
-                                </Dropdown.Menu>
-                              </Dropdown>
-                            </td>
-                          </tr>
-                        );
-                      })}
+                                </p>
+                              </td>
+                              <td>
+                                <Dropdown className="action-dropdown">
+                                  <Dropdown.Toggle variant="" id="dropdown-basic">
+                                    {" "}
+                                    Action{" "}
+                                  </Dropdown.Toggle>
+                                  <Dropdown.Menu>
+                                    {CheckIsItAccessible("view", "location") ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleLocationEdit(data.id, "View");
+                                        }}
+                                      >
+                                        {" "}
+                                        View
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
+                                    {CheckIsItAccessible("edit", "location") ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          handleLocationEdit(data.id, "Edit");
+                                          setEditCustomerGroups([]);
+                                          setCustomersOptions([]);
+                                        }}
+                                      >
+                                        Edit{" "}
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
+                                    {CheckIsItAccessible("delete", "location") ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          setDeleteIdByModel(data.id);
+                                          setshowDeleteModal(true);
+                                        }}
+                                      >
+                                        {" "}
+                                        Delete
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
+                                  </Dropdown.Menu>
+                                </Dropdown>
+                              </td>
+                            </tr>
+                          );
+                        }) :
+                        <tr>
+                          <td colspan="9">
+                            <div className="no-record-found">
+                              <p>no record found</p>
+                            </div>
+                          </td>
+                        </tr>}
                     </tbody>
                   </Table>
                   <Row>

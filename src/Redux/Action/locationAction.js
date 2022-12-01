@@ -18,25 +18,8 @@ import {
 } from "./types.js";
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
-export const getLocationDetail = (filter = {}, search = "") => (dispatch) => {
-  var baseurl = "/location/allLocations/";
-  if (search !== "") {
-    baseurl += '?q=' + search;
-  }
-  else if (filter !== {}) {
-    if (filter.location_type) {
-      baseurl += '?location_type=' + filter.location_type;
-    }
-    if (filter.location_type && filter.created_by) {
-      baseurl += '&created_by=' + filter.created_by;
-    }
-    if (!filter.location_type && !filter.created_by && filter.customer) {
-      baseurl += '?customer=' + filter.customer;
-    }
-    if (filter.location_type && filter.created_by && filter.customer) {
-      baseurl += '&customer=' + filter.customer;
-    }
-  }
+export const getLocationDetail = (queryString = "") => (dispatch) => {
+  var baseurl = "/location/allLocations/" + queryString;
   axios
     .get(baseurl)
     .then((response) => dispatch(getAllLocation(response.data)));

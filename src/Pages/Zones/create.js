@@ -562,7 +562,7 @@ const AddZone = () => {
                 <div className="zone-top">
                   <Form.Group className="search-box" controlId="">
                     <BiSearch />
-                    <Form.Control type="search" placeholder="Search" />
+                    <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                   </Form.Group>
 
                   {/* <Button className="zone-btn" onClick={handleShow}> + Add Zone</Button> */}
@@ -779,33 +779,33 @@ const AddZone = () => {
                                 "assignCustomer",
                                 "zone"
                               ) && (
-                                <Form.Group
-                                  className="mb-6 zone-type-created add-location-field"
-                                  controlId=""
-                                >
-                                  <Form.Label>
-                                    Assign Cutomer(s) to Zone(s)
-                                  </Form.Label>
-                                  <Multiselect
-                                    options={CustomersOptions}
-                                    displayValue="name"
-                                    selectedValues={Customers}
-                                    onSelect={(data) => setCustomers(data)}
-                                    onRemove={(data) => setCustomers(data)}
-                                  />
-                                  <div className="position-relative">
-                                    {" "}
-                                    <button className="add-location-icon">
+                                  <Form.Group
+                                    className="mb-6 zone-type-created add-location-field"
+                                    controlId=""
+                                  >
+                                    <Form.Label>
+                                      Assign Cutomer(s) to Zone(s)
+                                    </Form.Label>
+                                    <Multiselect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={Customers}
+                                      onSelect={(data) => setCustomers(data)}
+                                      onRemove={(data) => setCustomers(data)}
+                                    />
+                                    <div className="position-relative">
                                       {" "}
-                                      <img
-                                        src={addLocation}
-                                        className
-                                        alt=""
-                                      />{" "}
-                                    </button>{" "}
-                                  </div>
-                                </Form.Group>
-                              )}
+                                      <button className="add-location-icon">
+                                        {" "}
+                                        <img
+                                          src={addLocation}
+                                          className
+                                          alt=""
+                                        />{" "}
+                                      </button>{" "}
+                                    </div>
+                                  </Form.Group>
+                                )}
                             </Col>
                             {/* <Col lg={6}>
                             <Form.Group
