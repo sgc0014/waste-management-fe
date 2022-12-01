@@ -92,7 +92,7 @@ function LocationTypeGroup() {
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [LocationGroupCreatedByFilter, setLocationGroupCreatedByFilter] = useState([]);
   const [SearchFilter, setSearchFilter] = useState("");
-  const [LocationFilter, setLocationFilter] = useState("");
+  const [LocationFilter, setLocationFilter] = useState([]);
 
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
@@ -144,11 +144,10 @@ function LocationTypeGroup() {
         });
       }
     });
-    if(CreatedByFilter.length === 0)
-    {
+    if (CreatedByFilter.length === 0) {
       setLocationGroupCreatedByFilter(tempCreatedBy);
     }
-  },[allLocationGroup])
+  }, [allLocationGroup])
 
   // Start Location Type Group  Edit
   const handleLocationTypeGroupEdit = (type, editId) => {
@@ -294,17 +293,19 @@ function LocationTypeGroup() {
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let tempLocations = [];
+    LocationFilter &&
+      LocationFilter?.map((data) => tempLocations.push(data.id));
     let queryString = "";
-    if (LocationFilter!=="") {
-      queryString += (queryString==="" ? "?" : "&") + 'location=' + LocationFilter;
+    if (tempLocations.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'location=' + tempLocations.join(",");
     }
-    if (CreatedByFilter!=="") {
-      queryString += (queryString==="" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += (queryString==="" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
     }
-    // setFilterModal(true);
     dispatch(getLocationGroupsList(queryString));
     setFilterModal(false);
   };
@@ -689,7 +690,7 @@ function LocationTypeGroup() {
                           </div>
                           <div className="filter-body">
                             <Row>
-                            <Col lg={12}>
+                              <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
                                 <Multiselect
                                   options={CustomersOptions}
@@ -716,21 +717,24 @@ function LocationTypeGroup() {
                                   controlId=""
                                 >
                                   <Form.Label>Location</Form.Label>
-                                  <Form.Select aria-label="Default select example" value={LocationFilter} onChange={(e) => setLocationFilter(e.target.value)}>
-                                    <option value="">Select Location</option>
-                                    {allLocation?.results?.map(
-                                      (data, index) => {
-                                        return (
-                                          <>
-                                            <option value={data.id}>
-                                              {data.name}
-                                            </option>
-                                            <br />
-                                          </>
-                                        );
-                                      }
-                                    )}
-                                  </Form.Select>
+                                  <Multiselect
+                                    options={allLocation?.results}
+                                    displayValue="name"
+                                    selectedValues={LocationFilter}
+                                    onSelect={(data) => setLocationFilter(data)}
+                                    onRemove={(data) => setLocationFilter(data)}
+                                  />
+                                  <div className="position-relative">
+                                    {" "}
+                                    <button className="add-location-icon">
+                                      {" "}
+                                      <img
+                                        src={addLocation}
+                                        className
+                                        alt=""
+                                      />{" "}
+                                    </button>{" "}
+                                  </div>
                                 </Form.Group>
                               </Col>
 
@@ -985,12 +989,12 @@ function LocationTypeGroup() {
                           </>
                         );
                       }) : <tr>
-                      <td colspan="7">
-                        <div className="no-record-found">
-                          <p>no record found</p>
-                        </div>
-                      </td>
-                    </tr>}
+                        <td colspan="7">
+                          <div className="no-record-found">
+                            <p>no record found</p>
+                          </div>
+                        </td>
+                      </tr>}
                     </tbody>
                   </Table>
                   <Row>
