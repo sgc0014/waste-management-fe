@@ -1533,24 +1533,30 @@ function Contracts() {
                                           </Form.Group>
                                         </Col>
                                       </Row>
-                                    </Col>
-                                  </Row>
-                                  <Row className="contract-button-top-border justify-content-center">
-                                    <Col lg={10} >
-                                      <div
-                                        className="tab-bottom-btn"
-                                        style={{ float: "right" }}
-                                      >
-                                        <Button
-                                          className="btn-fill btn"
-                                          variant=""
-                                          onClick={() =>
-                                            handleSaveContract("accountInfo")
-                                          }
-                                        >
-                                          Continue {">"}
-                                        </Button>
-                                      </div>
+                                      <Row>
+                                        <Col lg={12}>
+                                          <div className="tab-bottom-btn">
+                                            <Button
+                                              className="btn-null btn"
+                                              variant=""
+                                              onClick={() => {
+                                                dispatch(AddNewContract(false));
+                                              }}
+                                            >
+                                              Cancel
+                                            </Button>
+                                            <Button
+                                              className="btn-fill btn"
+                                              variant=""
+                                              onClick={() =>
+                                                handleSaveContract("accountInfo")
+                                              }
+                                            >
+                                              Continue {">"}
+                                            </Button>
+                                          </div>
+                                        </Col>
+                                      </Row>
                                     </Col>
                                   </Row>
                                 </Row>

@@ -14,7 +14,6 @@ import {
   SUCCESS_DELETE_SINGLE_ZONE_GROUP,
   UPDATE_SINGLE_ZONE_DETAIL_REQUEST,
   UPDATE_SINGLE_ZONE_DETAIL_ERROR,
-  ZONE_DUMMY_ACTION,
 } from "../Action/types.js";
 
 const initialState = {
@@ -35,11 +34,6 @@ const initialState = {
 
 const zoneReducer = (state = initialState, action) => {
   switch (action.type) {
-    case ZONE_DUMMY_ACTION:
-      return {
-        ...state,
-        currentAction: action.type,
-      };
     case GET_ALL_ZONE_TYPE_DETAIL:
       return {
         ...state,

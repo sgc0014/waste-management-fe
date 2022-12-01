@@ -27,7 +27,6 @@ import {
   deleteZone,
   getSingleZone,
   updateSingleZone,
-  zoneDummyAction,
 } from "../../Redux/Action/zoneAction.js";
 import {
   getAllVehicles,
@@ -225,7 +224,7 @@ const AddZone = () => {
     dispatch(getAllVehicles());
     dispatch(getAllVehicleGroups());
     return () => {
-      dispatch(zoneDummyAction());
+      dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
