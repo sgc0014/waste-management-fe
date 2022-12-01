@@ -30,9 +30,9 @@ export const getAllLocation = (allLocation) => {
 };
 
 // Get location group lists
-export const getLocationGroupsList = () => (dispatch) =>
+export const getLocationGroupsList = (queryString="") => (dispatch) =>
   axios
-    .get("/location/allLocationGroups/")
+    .get("/location/allLocationGroups/"+queryString)
     .then((response) => dispatch(getAllLocationGroups(response.data)));
 
 export const getAllLocationGroups = (allLocationGroups) => {
@@ -40,9 +40,9 @@ export const getAllLocationGroups = (allLocationGroups) => {
 };
 
 // Get location types
-export const getLocationTypesList = () => (dispatch) =>
+export const getLocationTypesList = (queryString="") => (dispatch) =>
   axios
-    .get("/location/allLocationTypes/")
+    .get("/location/allLocationTypes/"+queryString)
     .then((response) => dispatch(getAllLocationTypes(response.data)));
 
 export const getAllLocationTypes = (allLocationTypes) => {

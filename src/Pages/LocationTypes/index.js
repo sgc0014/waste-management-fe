@@ -28,6 +28,7 @@ import {
   setInitialVal,
   deleteSelectedLocationTypes,
   saveLocationType,
+  getLocationDetail
 } from "../../Redux/Action/locationAction.js";
 import addLocation from "../../assets/images/add_location.svg";
 import { Multiselect } from "multiselect-react-dropdown";
@@ -47,6 +48,7 @@ function LocationTypes() {
     allLocationType,
     successSelectedDeleteLocationType,
     successAddLocationType,
+    allLocation
   } = useSelector((state) => state.locationReducer);
   const dispatch = useDispatch();
 
@@ -84,6 +86,10 @@ function LocationTypes() {
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [CustomerGroups, setCustomerGroups] = useState("");
   const [CustomerGroupsEdit, setCustomerGroupsEdit] = useState([]);
+  const [CustomersFilter, setCustomersFilter] = useState([]);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [LocationTypeCreatedByFilter, setLocationTypeCreatedByFilter] = useState([]);
+  const [SearchFilter, setSearchFilter] = useState("");
 
   const { allCustomer } = useSelector((state) => state.userReducer);
   // const [showFilterModal1, setShowFilterModal1] = useState(false);
@@ -129,7 +135,8 @@ function LocationTypes() {
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
     getLocationType();
-    // dispatch(getLocationDetail());
+    dispatch(getAllCustomers());
+    dispatch(getLocationDetail());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locationType, browserLocation]);
 
@@ -194,6 +201,48 @@ function LocationTypes() {
     const lastPageIndex = firstPageIndex + PageSize;
     return allLocationType?.results?.slice(firstPageIndex, lastPageIndex);
   }, [CurrentPageLocationTypes, allLocationType?.results]);
+
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+    }
+    dispatch(getLocationTypesList(queryString));
+  }, [SearchFilter]);
+
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allLocationType?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if(CreatedByFilter.length === 0)
+    {
+      setLocationTypeCreatedByFilter(tempCreatedBy);
+    }
+  },[allLocationType]);
+
+  const applyFilter = (event) => {
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let queryString = "";
+    if (CreatedByFilter!=="") {
+      queryString += (queryString==="" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += (queryString==="" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+    }
+    // setFilterModal(true);
+    dispatch(getLocationTypesList(queryString));
+    setFilterModal(false);
+  };
 
   // Start Lcoation Type Edit
   function handleLocationTypeEdit(type, editId) {
@@ -825,7 +874,7 @@ function LocationTypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                     </Form.Group>
                     <div className="filter-box">
                       <Button
@@ -846,31 +895,44 @@ function LocationTypes() {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
-                                <Form.Group className=" " controlId="">
-                                  <Form.Label>Location Type</Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Type</option>
-                                    {allLocationType?.results?.map(
-                                      (data, index) => {
-                                        return (
-                                          <>
-                                            <option value={data.id}>
-                                              {data.name}
-                                            </option>
-                                            <br />
-                                          </>
-                                        );
-                                      }
-                                    )}
-                                  </Form.Select>
-                                </Form.Group>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative">
+                                  {" "}
+                                  <button className="add-location-icon">
+                                    {" "}
+                                    <img
+                                      src={addLocation}
+                                      className
+                                      alt=""
+                                    />{" "}
+                                  </button>{" "}
+                                </div>
                               </Col>
-
                               <Col lg={12} className="my-3">
                                 <Form.Label>Created By</Form.Label>
-                                <Form.Select>
-                                  <option>Select</option>
-                                  <option>1</option>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={CreatedByFilter}
+                                  onChange={(e) =>
+                                    setCreatedByFilter(e.target.value)
+                                  }
+                                >
+                                  <option value="">Select Created By</option>
+                                  {LocationTypeCreatedByFilter?.map((data, key) => (
+                                    <option
+                                      key={key}
+                                      value={data?.id}
+                                    >
+                                      {data?.name}
+                                    </option>
+                                  ))}
                                 </Form.Select>
                               </Col>
                             </Row>
@@ -888,9 +950,9 @@ function LocationTypes() {
                               <button
                                 type="button"
                                 class="btn-fill btn"
-                                onClick={() => setFilterModal(false)}
+                                onClick={() => applyFilter()}
                               >
-                                Save Place
+                                Apply
                               </button>
                             </div>
                           </div>
@@ -1041,7 +1103,7 @@ function LocationTypes() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData
+                      {currentTableData?.length > 0
                         ? currentTableData?.map((data, index) => {
                           return (
                             <>
@@ -1133,7 +1195,13 @@ function LocationTypes() {
                             </>
                           );
                         })
-                        : ""}
+                        : <tr>
+                        <td colspan="7">
+                          <div className="no-record-found">
+                            <p>no record found</p>
+                          </div>
+                        </td>
+                      </tr>}
                     </tbody>
                   </Table>
                   <Row>

@@ -148,39 +148,27 @@ function Location() {
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
-    var filter = {
-      location_type: LocationTypeFilter,
-      created_by: CreatedByFilter,
-      customer: tempCustomers.join(","),
-    };
     let queryString = "";
-    // if (search !== "") {
-
-    // }
-    // else if (filter !== {}) {
-    //   if (filter.location_type) {
-    //     baseurl += '?location_type=' + filter.location_type;
-    //   }
-    //   if (filter.location_type && filter.created_by) {
-    //     baseurl += '&created_by=' + filter.created_by;
-    //   }
-    //   if (!filter.location_type && !filter.created_by && filter.customer) {
-    //     baseurl += '?customer=' + filter.customer;
-    //   }
-    //   if (filter.location_type && filter.created_by && filter.customer) {
-    //     baseurl += '&customer=' + filter.customer;
-    //   }
-    // }
+    if (LocationTypeFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'location_type=' + LocationTypeFilter;
+    }
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+    }
     // setFilterModal(true);
     dispatch(getLocationDetail(queryString));
     setFilterModal(false);
   };
 
   useEffect(() => {
+    let queryString = "";
     if (SearchFilter != "") {
-      let queryString = '?q=' + SearchFilter;
-      dispatch(getLocationDetail(queryString));
+      queryString = '?q=' + SearchFilter;
     }
+    dispatch(getLocationDetail(queryString));
     // dispatch(getLocationDetail({}, SearchFilter));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SearchFilter]);
@@ -191,7 +179,22 @@ function Location() {
       Object.keys(allLocation).length !== 0
     ) {
       setLocationTypeAndCreatedByFilter(allLocation);
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    }
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allLocation?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if (LocationCreatedByFilter.length === 0) {
+      setLocationCreatedByFilter(tempCreatedBy);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allLocation]);
 
   const resetFilter = () => {
@@ -629,28 +632,6 @@ function Location() {
     }
   }
 
-  // const [lat, setLat] = useState(null);
-  // const [lng, setLng] = useState(null);
-  // const [status, setStatus] = useState(null);
-
-  // const getLocation2 = () => {
-  //   if (!navigator.geolocation) {
-  //     setStatus("Geolocation is not supported by your browser");
-  //   } else {
-  //     setStatus("Locating...");
-  //     navigator.geolocation.getCurrentPosition(
-  //       (position) => {
-  //         setStatus(null);
-  //         setLat(position.coords.latitude);
-  //         setLng(position.coords.longitude);
-  //       },
-  //       () => {
-  //         setStatus("Unable to retrieve your location");
-  //       }
-  //     );
-  //   }
-  // };
-
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
@@ -690,23 +671,6 @@ function Location() {
     }
   }
 
-  // function cancel() {
-  //   if (cancelValue === "createnewtype") {
-  //     if (currentFormType === "edit") {
-  //       handleLocationEdit(editId, "Edit");
-  //     } else {
-  //       handleAddLocation();
-  //     }
-  //   } else {
-  //     handleDeleteModalCloseLT();
-  //   }
-  // }
-
-  // function cancelLocation() {
-  //   handleClose();
-  //   handleDeleteModalCloseLT();
-  // }
-
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
   }
@@ -728,23 +692,23 @@ function Location() {
 
   useEffect(() => {
     let temp = [];
-    let tempCreatedBy = [];
-    let repeatedTempCreatedBy = [];
+    // let tempCreatedBy = [];
+    // let repeatedTempCreatedBy = [];
     allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
         name: data.customer_name,
       });
-      if (repeatedTempCreatedBy.indexOf(data?.created_by?.email) === -1) {
-        repeatedTempCreatedBy.push(data?.created_by?.email);
-        tempCreatedBy.push({
-          id: data?.created_by?.id,
-          name: data?.created_by?.email,
-        });
-      }
+      // if (repeatedTempCreatedBy.indexOf(data?.created_by?.email) === -1) {
+      //   repeatedTempCreatedBy.push(data?.created_by?.email);
+      //   tempCreatedBy.push({
+      //     id: data?.created_by?.id,
+      //     name: data?.created_by?.email,
+      //   });
+      // }
     });
     setCustomersOptions(temp);
-    setLocationCreatedByFilter(tempCreatedBy);
+    // setLocationCreatedByFilter(tempCreatedBy);
   }, [allCustomer]);
 
   return (
