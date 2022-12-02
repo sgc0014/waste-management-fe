@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Row, Col, Container, Form, Button, Nav } from "react-bootstrap";
 import Logo from "../../assets/images/logo.png";
+import ProjaxLogo from "../../assets/images/projaxlogo.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../../Css/Login.css";
 import { useNavigate } from "react-router-dom";
@@ -97,7 +98,7 @@ function Login() {
         <Container>
           <Row className="justify-content-center">
             <Col lg={4} className="col-pagelogin">
-              <img src={Logo} alt="Logo" style={{ width: "50%" }} />
+              <img src={window.location.hostname.indexOf("genio") !== -1 ? Logo : ProjaxLogo} alt="Logo" style={{ width: "50%" }} />
               <h1 className="page-title">Login</h1>
               <Form id="loginform" onSubmit={loginSubmit}>
                 <Form.Group as={Col} className="mb-3">
