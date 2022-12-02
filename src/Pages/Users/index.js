@@ -54,13 +54,12 @@ const Users = () => {
   const [addUserShow, setAddShow] = useState(false);
   // const [userView, userSetShow] = useState(false);
   const [CheckboxList, setCheckboxList] = useState([]);
-  const [currentPage] = useState(1);
+  const [currentPage, setcurrentPage] = useState(1);
   const [selectAllUsers, setselectAllUsers] = useState(false);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   // const [editUserShow, editUserSetShow] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
-  const [CurrentPageZone, setCurrentPageZone] = useState(1);
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
   const [Email, setEmail] = useState("");
@@ -148,29 +147,6 @@ const Users = () => {
     setbuttonVisible(false);
   };
   /* end checkbox */
-
-  // const allUsers = {
-  //   results: [
-  //     {
-  //       id: 1,
-  //       username: "Emma Smith",
-  //       email: "emma@email.com",
-  //       role: "Account Admin",
-  //       status: "Active",
-  //       lastlogin: "3 days ago",
-  //       joinedDate: "10 Mar 2022, 22:00",
-  //     },
-  //     {
-  //       id: 2,
-  //       username: "Emma Smith",
-  //       email: "emma@email.com",
-  //       role: "Account Admin",
-  //       status: "Invited",
-  //       lastlogin: "3 days ago",
-  //       joinedDate: "10 Mar 2022, 22:00",
-  //     },
-  //   ],
-  // };
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
@@ -279,6 +255,10 @@ const Users = () => {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
+    if (!Password) {
+      toast.error("Please Enter Password");
+      requiredCheck = true;
+    }
     if (!Role) {
       toast.error("Please select role");
       requiredCheck = true;
@@ -290,6 +270,7 @@ const Users = () => {
       first_name: FirstName,
       last_name: LastName,
       email: Email,
+      password: Password,
       role: Role,
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
@@ -303,7 +284,7 @@ const Users = () => {
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateUser]);
 
   const handleDeleteUser = () => {
@@ -551,10 +532,10 @@ const Users = () => {
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
-                        currentPage={CurrentPageZone}
+                        currentPage={currentPage}
                         totalCount={allCustomerUsers?.results?.length}
                         pageSize={PageSize}
-                        onPageChange={(page) => setCurrentPageZone(page)}
+                        onPageChange={(page) => setcurrentPage(page)}
                       />
                     </Col>
                   </Row>
@@ -662,7 +643,6 @@ const Users = () => {
                       />
                     </Form.Group>
                   </Col>
-
                   <Col lg={6}>
                     <Form.Group className="mb-3" controlId="">
                       <Form.Label>
@@ -677,7 +657,7 @@ const Users = () => {
                       />
                     </Form.Group>
                   </Col>
-                  {ActionType !== "invite" && ActionType !== "edit" ? (
+                  {ActionType !== "invite" ? (
                     <Col lg={6}>
                       <Form.Group className="mb-3" controlId="">
                         <Form.Label>
