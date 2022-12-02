@@ -87,6 +87,7 @@ function Customers() {
   const [CustomerTypeFrom, setCustomerTypeFrom] = useState("");
   const [TypeCreatedBy, setTypeCreatedBy] = useState("");
   const [FilterModal, setFilterModal] = useState(false);
+  const [SearchFilter, setSearchFilter] = useState("");
   // const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -434,6 +435,14 @@ function Customers() {
     handleClose();
   };
 
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+    }
+    dispatch(getAllCustomers(queryString));
+  }, [SearchFilter]);
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -730,7 +739,7 @@ function Customers() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                     </Form.Group>
 
                     {/* <Button

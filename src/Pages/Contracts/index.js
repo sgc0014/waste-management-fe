@@ -49,7 +49,8 @@ import {
   GetInvitedServiceProviderAdmin,
   InviteServiceProvider,
   InvitedServiceProviderAdmin,
-  ValidateDuplicateEmail
+  ValidateDuplicateEmail,
+  handleResetPassword
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -83,7 +84,8 @@ function Contracts() {
     successInviteServiceProviderAdmin,
     successInviteServiceProvider,
     successInvitedContractAdmin,
-    successValidateEmail
+    successValidateEmail,
+    successResetPassword
   } = useSelector((state) => state.contractReducer);
 
   const [ContractName, setContractName] = useState("");
@@ -689,6 +691,40 @@ function Contracts() {
       }
     }
   };
+
+  const handleResetPasswordMemberInvitation = (email) => {
+    if (contractActionType === "edit") {
+      let requiredCheck = false;
+      if (email === "") {
+        toast.error("Please enter email");
+        requiredCheck = true;
+      }
+      if (requiredCheck) {
+        return false;
+      }
+      var InviteData = {
+        email: email
+      };
+      setexistContactActionType("resetPassword");
+      dispatch(handleShowLoader(true));
+      dispatch(handleResetPassword(InviteData));
+    }
+  };
+
+  useEffect(() => {
+    if (successResetPassword.status === 200 && contractActionType === "edit" && existContactActionType === 'resetPassword') {
+      toast.success(successResetPassword.data.success);
+      dispatch(setInitialVal());
+      dispatch(handleShowLoader(false));
+      setexistContactActionType("");
+    }
+    else if (successResetPassword?.status === 400) {
+      toast.error(successResetPassword?.data?.detail);
+      dispatch(setInitialVal());
+      dispatch(handleShowLoader(false));
+      setexistContactActionType("");
+    }
+  }, [successResetPassword])
 
   useEffect(() => {
     if ((successInviteServiceProvider === 200 || successInviteServiceProviderAdmin === 200) && contractActionType === "edit" && existContactActionType === 'resend') {
@@ -1683,8 +1719,9 @@ function Contracts() {
                                                     variant=""
                                                     disabled={
                                                       contractActionType ===
-                                                      "view" || disableCutomerResend
+                                                      "view"
                                                     }
+                                                    onClick={() => handleResetPasswordMemberInvitation(ContractCustomerEmail)}
                                                   >
                                                     {" "}
                                                     Reset Password{" "}
@@ -1785,8 +1822,9 @@ function Contracts() {
                                                 variant=""
                                                 disabled={
                                                   contractActionType ===
-                                                  "view" || disableCutomerAdminResend
+                                                  "view"
                                                 }
+                                                onClick={() => handleResetPasswordMemberInvitation(ContractAdminEmail)}
                                               >
                                                 {" "}
                                                 Reset Password{" "}
@@ -1897,8 +1935,9 @@ function Contracts() {
                                                       variant=""
                                                       disabled={
                                                         contractActionType ===
-                                                        "view" || !data?.resend
+                                                        "view"
                                                       }
+                                                      onClick={() => handleResetPasswordMemberInvitation(data.email)}
                                                     >
                                                       {" "}
                                                       Reset Password{" "}
