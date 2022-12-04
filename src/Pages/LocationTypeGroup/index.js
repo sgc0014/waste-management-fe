@@ -737,7 +737,6 @@ function LocationTypeGroup() {
                                   </div>
                                 </Form.Group>
                               </Col>
-
                               <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
