@@ -121,7 +121,7 @@ function UserVerify() {
       return;
     }
     let changePasswordPayload = {
-      email: singleUser.email,
+      user_id: params.id,
       password: password,
       confirm_password: cnfpassword,
     };
