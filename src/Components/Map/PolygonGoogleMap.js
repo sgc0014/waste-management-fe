@@ -46,7 +46,7 @@ const PolygonGoogleMap = (props) => {
       var selectedShapeCoords = selectedShape.getPath().getArray();
       var checkExist = drawnPolygon.indexOf(selectedShapeCoords);
       if (checkExist !== -1) {
-         drawnPolygon.splice(checkExist, 1);
+        drawnPolygon.splice(checkExist, 1);
       }
       selectedShape.setMap(null);
       props.onChange(drawnPolygon);
@@ -121,11 +121,12 @@ const PolygonGoogleMap = (props) => {
     map = new googleM.maps.Map(document.getElementById("polygonmap"), {
       zoom: 8,
       // center: new googleM.maps.LatLng(props?.coords?.lat, props?.coords?.lat),
-      center: {lat: props?.coords?.lat, lng: props?.coords?.lng},
+      center: { lat: props?.coords?.lat, lng: props?.coords?.lng },
       mapTypeId: googleM.maps.MapTypeId.ROADMAP,
       disableDefaultUI: true,
       zoomControl: false,
     });
+
     // setpolygonMap(map);
 
     var polyOptions = {
@@ -169,14 +170,14 @@ const PolygonGoogleMap = (props) => {
             let path
             if (e.vertex !== undefined) {
               if (newShape.type === googleM.maps.drawing.OverlayType.POLYGON) {
-                 path = newShape.getPaths().getAt(e.path);
+                path = newShape.getPaths().getAt(e.path);
                 path.removeAt(e.vertex);
                 if (path.length < 3) {
                   newShape.setMap(null);
                 }
               }
               if (newShape.type === googleM.maps.drawing.OverlayType.POLYLINE) {
-                 path = newShape.getPath();
+                path = newShape.getPath();
                 path.removeAt(e.vertex);
                 if (path.length < 2) {
                   newShape.setMap(null);
@@ -275,15 +276,28 @@ const PolygonGoogleMap = (props) => {
   };
 
   useEffect(() => {
-    if(props?.coords)
-    {
-      map?.setCenter({lat: props?.coords.lat, lng: props?.coords?.lng});
+    if (props?.coords) {
+      map?.setCenter({ lat: props?.coords.lat, lng: props?.coords?.lng });
+      var latLng = new googleM.maps.LatLng(props?.coords.lat, props?.coords.lng);
+      var icon = {
+        url: props.MarkerIcon,
+        size: new googleM.maps.Size(71, 71),
+        origin: new googleM.maps.Point(0, 0),
+        anchor: new googleM.maps.Point(17, 34),
+        scaledSize: new googleM.maps.Size(25, 25),
+      };
+      new googleM.maps.Marker({
+        position: latLng,
+        // title: 'Marker',
+        icon: icon,
+        map: map,
+      });
     }
-  },[props?.coords]);
+  }, [props?.coords]);
 
   useEffect(() => {
     initialize();
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

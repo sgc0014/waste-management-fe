@@ -255,10 +255,10 @@ const Users = () => {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (!Password) {
-      toast.error("Please Enter Password");
-      requiredCheck = true;
-    }
+    // if (!Password) {
+    //   toast.error("Please Enter Password");
+    //   requiredCheck = true;
+    // }
     if (!Role) {
       toast.error("Please select role");
       requiredCheck = true;
@@ -270,7 +270,7 @@ const Users = () => {
       first_name: FirstName,
       last_name: LastName,
       email: Email,
-      password: Password,
+      // password: Password,
       role: Role,
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
@@ -657,7 +657,7 @@ const Users = () => {
                       />
                     </Form.Group>
                   </Col>
-                  {ActionType !== "invite" ? (
+                  {(ActionType !== "invite" && ActionType !== "edit") ? (
                     <Col lg={6}>
                       <Form.Group className="mb-3" controlId="">
                         <Form.Label>

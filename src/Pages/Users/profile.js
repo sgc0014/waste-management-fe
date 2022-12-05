@@ -226,12 +226,12 @@ const Profile = (props) => {
       toast.error("Password must contain at least 6 characters");
       return;
     }
-    // let changePasswordPayload = {
-    //   cur_password: currentPassword,
-    //   password: newPassword,
-    //   password2: confPassowrd,
-    // };
-    // dispatch(postChangePasswordeDetails(changePasswordPayload));
+    let changePasswordPayload = {
+      cur_password: currentPassword,
+      password: newPassword,
+      password2: confPassowrd,
+    };
+    dispatch(postChangePasswordeDetails(changePasswordPayload));
   };
 
   useEffect(() => {
