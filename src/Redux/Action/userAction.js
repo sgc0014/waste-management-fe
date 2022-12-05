@@ -75,7 +75,7 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
 // Add customer
 export const VerifyUserPassword = (data) => (dispatch) =>
   axios
-    .post("/contract/VerifyUser/", data)
+    .post("/contract/verify_password/", data)
     .then((response) => dispatch(getVerifyUserResponse(response)))
     .catch((e) => dispatch(getVerifyUserResponse(e.response)));
 
@@ -390,6 +390,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_DELETE_SINGLE_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} }),
     dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {} }),
-    dispatch({ type: GET_SUCCESS_VERIFY_PASSWORD, payload: {}})
+    dispatch({ type: GET_SUCCESS_VERIFY_PASSWORD, payload: {} })
   ]);
 };
