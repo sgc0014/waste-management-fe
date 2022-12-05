@@ -1115,13 +1115,13 @@ function Location() {
                           </Form.Label>
                           {!viewAction ?
                             <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={addressEdit} setAddress={setAddressEdit} /> :
-                          <Form.Control
-                            type="name"
-                            placeholder={addressEdit}
-                            defaultValue={addressEdit}
-                            value={addressEdit}
-                            readOnly={viewAction}
-                          />}
+                            <Form.Control
+                              type="name"
+                              placeholder={addressEdit}
+                              defaultValue={addressEdit}
+                              value={addressEdit}
+                              readOnly={viewAction}
+                            />}
                           {!viewAction ? (
                             <img
                               className="auto-location"
@@ -1519,7 +1519,7 @@ function Location() {
                                   >
                                     {data.customers.map((cust, index) => {
                                       if (index < 4) {
-                                        return <span key={index}>{cust.name}</span>;
+                                        return <><span key={index}>{cust.name}</span><br /></>;
                                       } else return null;
                                     })}
                                   </span>
