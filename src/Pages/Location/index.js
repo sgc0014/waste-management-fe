@@ -1484,7 +1484,7 @@ function Location() {
                         <th>location Name</th>
                         <th>TYPE</th>
                         <th>ADDRESS</th>
-                        <th>customer(s)</th>
+                        {CheckIsItAccessible("menu", "customer") && <th>customer(s)</th>}
                         <th>DESCRIPTION (OPTIONAL)</th>
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -1511,7 +1511,7 @@ function Location() {
                               <td>
                                 <p className="address-data">{data.address}</p>
                               </td>
-                              <td>
+                              {CheckIsItAccessible("menu", "customer") && <td>
                                 <div className="customer-box">
                                   <span
                                     className="customer-list mb-1"
@@ -1542,7 +1542,7 @@ function Location() {
                                     ""
                                   )}
                                 </div>
-                              </td>
+                              </td>}
                               <td>
                                 <p className="description-data">
                                   {data.description}
