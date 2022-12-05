@@ -147,7 +147,9 @@
 }
 
 .new-user-role-list .form-check-input:checked[type=checkbox] {
-    background-size: 18px;
+    background-image: none;
+    background-color: #3292EB;
+
 }
 
 .security-options-heading {
@@ -446,6 +448,7 @@ button.delete_profile_button.btn:hover {
     background: #E9E9ED;
     border-radius: 5.525px;
     text-align: center;
+    width: fit-content;
     padding: 3px 8px;
 }
 

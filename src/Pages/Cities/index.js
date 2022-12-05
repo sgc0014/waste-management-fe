@@ -1585,7 +1585,8 @@ function Cities() {
                                                   </p>
 
                                                   <Button
-                                                    className="btn-remove btn-edit"
+                                                    className="btn-edit"
+                                                    variant=""
                                                     onClick={() => {
                                                       handleEditCityContact(
                                                         customer
@@ -1603,6 +1604,7 @@ function Cities() {
 
                                                   <Button
                                                     className="btn-remove"
+                                                    variant=""
                                                     onClick={() =>
                                                       handleDeleteCityContact(
                                                         customer.id
@@ -1768,7 +1770,7 @@ function Cities() {
                                           </div>
                                           <div className="model-footer-right">
                                             <Button
-                                              className="btn-fill"
+                                              className="btn-outline"
                                               variant=""
                                               onClick={() =>
                                                 handleDeleteCityContact(

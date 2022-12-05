@@ -543,6 +543,45 @@ const AddZone = () => {
                     <Modal.Body>
                       <Form>
                         <Row>
+                         
+
+                          <Col lg={6}>
+                            <Form.Group className="mb-3" controlId="">
+                              <Form.Label>
+                                Zone Name{" "}
+                                <span className="require-star">*</span>{" "}
+                              </Form.Label>
+                              <Form.Control
+                                type="name"
+                                placeholder="Name Here"
+                                onChange={(e) =>
+                                  setZoneTypesName(e.target.value)
+                                }
+                              />
+                            </Form.Group>
+                          </Col>
+
+                          <Col lg={6}>
+                            <Form.Group className=" " controlId="">
+                              <Form.Label>
+                                Zone Type{" "}
+                                <span className="require-star">*</span>{" "}
+                              </Form.Label>
+                              <Form.Select
+                                aria-label="Default select example"
+                                onChange={(e) =>
+                                  hanldezonetyChange(e.target.value)
+                                }
+                                value={zoneType}
+                              >
+                                <option value="">Select Type</option>
+                                {allZoneType?.results?.map((data) => (
+                                  <option value={data.id}>{data.name}</option>
+                                ))}
+                              </Form.Select>
+                            </Form.Group>
+                          </Col>
+
                           <Col lg={12}>
                             <Form.Group className="location-select">
                               <Form.Label>
@@ -594,43 +633,6 @@ const AddZone = () => {
                           ) : (
                             ""
                           )} */}
-                          </Col>
-
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Zone Name{" "}
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Control
-                                type="name"
-                                placeholder="Name Here"
-                                onChange={(e) =>
-                                  setZoneTypesName(e.target.value)
-                                }
-                              />
-                            </Form.Group>
-                          </Col>
-
-                          <Col lg={6}>
-                            <Form.Group className=" " controlId="">
-                              <Form.Label>
-                                Zone Type{" "}
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <Form.Select
-                                aria-label="Default select example"
-                                onChange={(e) =>
-                                  hanldezonetyChange(e.target.value)
-                                }
-                                value={zoneType}
-                              >
-                                <option value="">Select Type</option>
-                                {allZoneType?.results?.map((data) => (
-                                  <option value={data.id}>{data.name}</option>
-                                ))}
-                              </Form.Select>
-                            </Form.Group>
                           </Col>
 
                           <Col lg={9}>

@@ -11,6 +11,7 @@ import {
   Offcanvas,
   OverlayTrigger,
   Tooltip,
+  Modal,
 } from "react-bootstrap";
 import SidebarlogoImage from "../../../src/assets/images/Sidebarlogo.png";
 import listicon1 from "../../../src/assets/images/fin006.svg";
@@ -373,7 +374,7 @@ const SideBar = () => {
                                   <div class="sidebar-view-page-title pt-4 mt-0 txt-left">
                                     <h6>My Contracts</h6>
                                   </div>
-                                  <div className="table-top-left mt-4 justify-content-start">
+                                  <div className="table-top-left mt-4 mb-4 justify-content-start">
                                     <Form.Group
                                       className="search-box"
                                       controlId="formBasicEmail"
@@ -404,7 +405,7 @@ const SideBar = () => {
                                           data?.id
                                           ? "active"
                                           : ""
-                                          } contract-main d-flex align-items-center mt-4`}
+                                          } contract-main d-flex align-items-center`}
                                       >
                                         <div
                                           className="d-flex"
@@ -509,64 +510,79 @@ const SideBar = () => {
                         </div>
 
                         {showUserDetail && (
+                         
                           <div className="user-detail">
-                            <div className="d-flex align-items-center p-4 pb-0">
+                            <div className="user-detail-box-top">
                               <div className="user-image-detail">
                                 <img src={profileImage} alt="" />
                               </div>
                               <div className="user-detail-txt">
                                 <h5>
-                                  {localStorage.getItem("first_name")}{" "}
-                                  {localStorage.getItem("last_name")}
+                                  <div>
+                                    {localStorage.getItem("first_name")}{" "}
+                                    {localStorage.getItem("last_name")}
+                                  </div>
+                                  <div className="user-admin">
+                                    <p>{localStorage.getItem("userrole")}</p>
+                                  </div>
                                 </h5>
                                 <p>{localStorage.getItem("email")}</p>
                               </div>
-                              <div className="user-admin">
-                                <p>{localStorage.getItem("userrole")}</p>
-                              </div>
+
                             </div>
-                            <hr />
-                            <ul className="m-0 p-4 py-0 list-unstyled">
-                              <li>
-                                <div
-                                  className="active"
-                                  onClick={() => navigate("/myprofile")}
-                                  style={{ cursor: "pointer" }}
-                                >
-                                  My Profile
-                                </div>
-                              </li>
-                              <li>
-                                <div
-                                  onClick={() => navigate("/generalSettings")}
-                                  style={{ cursor: "pointer" }}
-                                >
-                                  General Settings
-                                </div>
-                              </li>
-                            </ul>
-                            <hr />
-                            <ul className="m-0 p-4 py-0 list-unstyled">
-                              {localStorage.getItem("role") === "admin" && (
+                            <div className="user-menu-top">
+                              <ul>
                                 <li>
                                   <div
-                                    onClick={() => navigate("/admin/setup")}
+                                    className={location.pathname.includes("/myprofile")
+                                      ? "active"
+                                      : ""}
+                                    onClick={() => navigate("/myprofile")}
                                     style={{ cursor: "pointer" }}
                                   >
-                                    Admin Dashboard
+                                    My Profile
                                   </div>
                                 </li>
-                              )}
-                              <li>
-                                <div
-                                  onClick={handleLogout}
-                                  style={{ cursor: "pointer" }}
-                                >
-                                  Sign Out
-                                </div>
-                              </li>
-                            </ul>
+                                <li>
+                                  <div
+                                    className={location.pathname.includes("/generalSettings")
+                                      ? "active"
+                                      : ""}
+                                    onClick={() => navigate("/generalSettings")}
+                                    style={{ cursor: "pointer" }}
+                                  >
+                                    General Settings
+                                  </div>
+                                </li>
+                              </ul>
+                            </div>
+                            <div className="user-menu-bottom">
+                              <ul>
+                                {localStorage.getItem("role") === "admin" && (
+                                  <li>
+                                    <div
+                                      className={location.pathname.includes("/admin/setup")
+                                        ? "active"
+                                        : ""}
+                                      onClick={() => navigate("/admin/setup")}
+                                      style={{ cursor: "pointer" }}
+                                    >
+                                      Admin Dashboard
+                                    </div>
+                                  </li>
+                                )}
+                                <li>
+                                  <div
+                                    onClick={handleLogout}
+                                    style={{ cursor: "pointer" }}
+                                  >
+                                    Sign Out
+                                  </div>
+                                </li>
+                              </ul>
+                            </div>
                           </div>
+                       
                         )}
                       </div>
                     ) : (
