@@ -10,7 +10,8 @@ import { useDispatch, useSelector } from "react-redux";
 import Modal from 'react-bootstrap/Modal';
 import offlinepin from "../../assets/images/offline_pin.svg";
 import {
-  getSingleUser
+  getSingleUser,
+  postChangePasswordeDetails
 } from "../../Redux/Action/userAction.js";
 import { useEffect } from "react";
 
@@ -37,29 +38,22 @@ function UserVerify() {
   //   const { LoginError, isLoggedIn } = useSelector((state) => state.authReducer);
   const params = useParams();
   const [password, setPassword] = useState("");
-  const [cnfpassword, setCnfPassword] = useState("");
+  const [cnfpassword, setCnfPassword] = useState("");f
   const [passwordStrength, setPasswordStrength] = useState(-4);
   const [termsCheck, setTermsCheck] = useState(true);
   const [modalShow, setModalShow] = React.useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  // const []
   const { singleUser } = useSelector((state) => state.userReducer);
 
   useEffect(() => {
     dispatch(getSingleUser(params.id));
   }, []);
 
-  // useEffect(() => {
-  //     if (LoginError?.errors) {
-  //         LoginError?.errors.non_field_errors.forEach((data) => {
-  //             toast.error(data);
-  //         });
-  //         dispatch(setInitialVal());
-  //     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [LoginError]);
-
   function checkStrength(password) {
     let strength = 0;
     //If password contains both lower and uppercase characters
-    if (singleUser.password_complexity) {
+    // if (singleUser.password_complexity) {
       if (password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/)) {
         strength += 1;
       } else {
@@ -83,7 +77,7 @@ function UserVerify() {
       } else {
         strength -= 1;
       }
-    }
+    // }
     setPasswordStrength(strength);
   }
 
@@ -95,7 +89,8 @@ function UserVerify() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (passwordStrength < 3 && singleUser.password_complexity) {
+    // if (passwordStrength < 3 && singleUser.password_complexity) {
+    if (passwordStrength < 3) {
       toast.error("Please choose a strong password.");
       return;
     }
@@ -107,6 +102,12 @@ function UserVerify() {
       toast.error("The password and its confirm are not the same.");
       return;
     }
+    let changePasswordPayload = {
+      cur_password: currentPassword,
+      password: password,
+      password2: cnfpassword,
+    };
+    dispatch(postChangePasswordeDetails(changePasswordPayload));
   };
 
   return (
@@ -132,8 +133,8 @@ function UserVerify() {
                           placeholder=""
                           onChange={(event) => handlePassowrdChange(event)}
                         />
-                        {singleUser.password_complexity &&
-                          <div className="password-status">
+                        {/* {singleUser.password_complexity && */}
+                          <><div className="password-status">
                             <div
                               className={
                                 passwordStrength >= -2 ? "status-strong1" : ""
@@ -154,11 +155,12 @@ function UserVerify() {
                                 passwordStrength >= 4 ? "status-strong4" : ""
                               }
                             ></div>
-                          </div>}
+                          </div>
                         <Form.Text className="password-instruction">
                           Use 8 or more characters with a mix of letters, numbers &
                           symbols.
-                        </Form.Text>
+                        </Form.Text></>
+                        {/* } */}
                       </Form.Group>
                       <Form.Group as={Col} className="mb-3">
                         <Form.Control

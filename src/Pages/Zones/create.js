@@ -557,14 +557,7 @@ const AddZone = () => {
                                 onChange={(e) => setAddress(e.target.value)}
                                 id="address-pac-input"
                               />
-                              {/* <Button
-                                text="Allow access"
-                                tone=""
-                                onClick={requestLocation}
-                                className="locationicon"
-                              >
-                                <img src={locationicon} alt="" />
-                              </Button> */}
+                              
                             </Form.Group>
                             <p className="location-sub-text">
                               Drag the map marker to point location. Address
