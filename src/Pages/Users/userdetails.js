@@ -22,13 +22,24 @@ import {
   deleteSingleUser,
   setInitialVal,
   updateSingleUser,
+  postChangePasswordeDetails,
+  postChangePasswordeDetailsResponse
 } from "../../Redux/Action/userAction.js";
+import {
+  handleResetPassword,
+  handleShowLoader
+} from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 
 const UserDetails = () => {
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser } =
+  const { singleUser, allRoles, successDeleteUser, successUpdateUser, changePasswordStatus,
+    changePasswordMessage } =
     useSelector((state) => state.userReducer);
+  const {
+    successResetPassword,
+    showLoader
+  } = useSelector((state) => state.contractReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const currentUrl = window.location.pathname;
@@ -41,10 +52,13 @@ const UserDetails = () => {
   const [Role, setRole] = useState("");
   const [ActionType, setActionType] = useState("view");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
-
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confPassowrd, setConfPassowrd] = useState("");
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   // const InviteUserHandleClose = () => setInviteUserShow(false);
   // const InviteUserHandleShow = () => setShow(true);
+  const isLoading = showLoader;
 
   useEffect(() => {
     dispatch(getSingleUser(userId));
@@ -114,8 +128,93 @@ const UserDetails = () => {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateUser]);
 
+  const ResetPassword = () => {
+    let requiredCheck = false;
+    if (Email === "") {
+      toast.error("Please enter email");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
+    var InviteData = {
+      email: Email
+    };
+    dispatch(handleShowLoader(true));
+    dispatch(handleResetPassword(InviteData));
+  }
+
+  useEffect(() => {
+    if (successResetPassword.status === 200) {
+      toast.success(successResetPassword.data.success);
+      dispatch(setInitialVal());
+      dispatch(handleShowLoader(false));
+    }
+    else if (successResetPassword?.status === 400) {
+      toast.error(successResetPassword?.data?.detail);
+      dispatch(setInitialVal());
+      dispatch(handleShowLoader(false));
+    }
+  }, [successResetPassword])
+
+  const handleChangePassword = () => {
+    let complexPassRegex =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    if (currentPassword === "") {
+      toast.error("Please Enter Current Password");
+      return;
+    }
+    if (
+      !complexPassRegex.test(newPassword) &&
+      singleUser?.password_info?.password_complexity
+    ) {
+      toast.error(
+        "Password must contain at least 8 characters, 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character"
+      );
+      return;
+    }
+    if (newPassword === "") {
+      toast.error("Please Enter New Password");
+      return;
+    }
+    if (confPassowrd === "") {
+      toast.error("Please Enter Confirm Password");
+      return;
+    }
+    if (newPassword !== confPassowrd) {
+      toast.error("Password and Confirm password did not match");
+      return;
+    }
+    if (newPassword.trim().length < 6) {
+      toast.error("Password must contain at least 6 characters");
+      return;
+    }
+    let changePasswordPayload = {
+      cur_password: currentPassword,
+      password: newPassword,
+      password2: confPassowrd,
+    };
+    dispatch(postChangePasswordeDetails(changePasswordPayload));
+  };
+
+  useEffect(() => {
+    if (changePasswordStatus === 200) {
+      toast.success(changePasswordMessage);
+    }
+    if (changePasswordMessage && changePasswordStatus !== 200) {
+      toast.error(changePasswordMessage);
+    }
+    dispatch(postChangePasswordeDetailsResponse({}));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [changePasswordStatus]);
+
   return (
     <LayoutContainer>
+      {isLoading ? (
+        <div className="loader-box">
+          <div className="loader"></div>
+        </div>
+      ) : null}
       <div className="dashboard-view">
         <Container fluid>
           <Row>
@@ -143,18 +242,6 @@ const UserDetails = () => {
                         </h3>
                         <p>{singleUser?.role?.name} </p>
                       </div>
-                      {/* <div className="contracts-box">
-                      <h6>3</h6>
-                      <p>Contracts</p>
-                    </div>
-                    <div className="contracts-box">
-                      <h6>75</h6>
-                      <p>Contracts</p>
-                    </div>
-                    <div className="contracts-box">
-                      <h6>300</h6>
-                      <p>Contracts</p>
-                    </div> */}
                     </div>
                     <div className="city-details-text profile-details-text ">
                       <div className="city-location profile_location justify-content-end">
@@ -438,6 +525,11 @@ const UserDetails = () => {
                                                   className=""
                                                   type="password"
                                                   placeholder="Password"
+                                                  onChange={(e) =>
+                                                    setCurrentPassword(
+                                                      e.target.value
+                                                    )
+                                                  }
                                                 />
                                               </Form.Group>
                                             </Col>
@@ -454,6 +546,11 @@ const UserDetails = () => {
                                                   className=""
                                                   type="password"
                                                   placeholder="Password"
+                                                  onChange={(e) =>
+                                                    setNewPassword(
+                                                      e.target.value
+                                                    )
+                                                  }
                                                 />
                                               </Form.Group>
                                             </Col>
@@ -469,6 +566,11 @@ const UserDetails = () => {
                                                   className=""
                                                   type="password"
                                                   placeholder="Password"
+                                                  onChange={(e) =>
+                                                    setConfPassowrd(
+                                                      e.target.value
+                                                    )
+                                                  }
                                                 />
                                               </Form.Group>
                                             </Col>
@@ -480,6 +582,7 @@ const UserDetails = () => {
                                       <button
                                         type="button"
                                         class="zone-btn-save btn"
+                                        onClick={handleChangePassword}
                                       >
                                         Update
                                       </button>
@@ -490,6 +593,14 @@ const UserDetails = () => {
                                       >
                                         Cancel
                                       </Button>
+                                      {(localStorage.getItem("role") === "admin" || localStorage.getItem("role") === "serviceProvider") &&
+                                        (<button
+                                          type="button"
+                                          class="zone-btn-save btn"
+                                          onClick={ResetPassword}
+                                        >
+                                          Reset Password
+                                        </button>)}
                                     </div>
                                   </div>
                                 </Col>

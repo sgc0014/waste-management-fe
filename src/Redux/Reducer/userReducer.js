@@ -245,23 +245,23 @@ const userReducer = (state = initialState, action) => {
         ...state,
         companyDetails: action.payload,
         currentAction: action.type
-      } 
-    
+      }
+
     case SUCCESS_UPDATE_COMPANY_SETTING:
       return {
         ...state,
         successUpdateCompanyDetails: action.payload,
         currentAction: action.type
-      }   
-      
+      }
+
     case POST_ADD_COMPANY_DETAILS:
       return {
         ...state,
         addedCompanyDetails: action.payload,
         currentAction: action.type
-      }  
-      
-    case GET_SUCCESS_VERIFY_PASSWORD:  
+      }
+
+    case GET_SUCCESS_VERIFY_PASSWORD:
       return {
         ...state,
         successVerifyPassword: action.payload,

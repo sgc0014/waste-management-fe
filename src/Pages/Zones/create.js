@@ -95,6 +95,7 @@ const AddZone = () => {
   const [SearchFilter, setSearchFilter] = useState("");
   const [DrawPolygon, setDrawPolygon] = useState(false);
   const [DeletePolygon, setDeletePolygon] = useState(false);
+  const [MarkerIcon, setMarkerIcon] = useState("");
 
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
@@ -513,6 +514,7 @@ const AddZone = () => {
     setAddress(data.address);
     const featureData = { lat: data.lat, lng: data.lng };
     setFeature(featureData);
+    setMarkerIcon(data.icon);
   }
 
   // ===============================End Zone Add================================
@@ -659,6 +661,7 @@ const AddZone = () => {
                                 onChange={handlePolygonCoordinates}
                                 handleAddressChange={handleAddressChange}
                                 coords={feature}
+                                MarkerIcon={MarkerIcon}
                               />
                               {/* <GoogleMapComponent
                                 isMarkerShown={true}
