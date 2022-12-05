@@ -3,6 +3,7 @@ import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import locationicon from "../../assets/images/locationicon.svg";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 import addLocation from "../../assets/images/add_location.svg";
 import { toast } from "react-toastify";
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -214,6 +215,16 @@ const AddLocation = (props) => {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
 
+  const handleAddressCoords = (data) => {
+    setAddress(data.address);
+    let updatedValue = {};
+    updatedValue = { lat: data.lat, lng: data.lng };
+    setcoords((coords) => ({
+      ...coords,
+      ...updatedValue,
+    }));
+  }
+
   return (
     <>
       <Col lg={12}>
@@ -291,13 +302,14 @@ const AddLocation = (props) => {
                   <Form.Label>
                     Address <span className="require-star">*</span>{" "}
                   </Form.Label>
-                  <Form.Control
+                  {/* <Form.Control
                     type="name"
                     placeholder=""
                     // defaultValue={Address}
                     value={Address}
                     onChange={(e) => autosuggest(e)}
-                  />
+                  /> */}
+                  <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
                   {/* <FontAwesomeIcon icon="fad fa-location" /> */}
 
                   <Button
@@ -313,29 +325,6 @@ const AddLocation = (props) => {
                     Drag the map marker to point location. Address field given
                     above can be used to search location.
                   </p>
-                  {AutocompleteList.length > 0 ? (
-                    <div class="dropdowndiv">
-                      <ul className="dropdowndivul">
-                        {AutocompleteList.map((todo) => {
-                          return (
-                            <li
-                              onClick={() =>
-                                addMarkerToMap(
-                                  todo.lat,
-                                  todo.lng,
-                                  `${todo.title}`
-                                )
-                              }
-                            >
-                              {todo.title}
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  ) : (
-                    ""
-                  )}
                 </Col>
 
                 {/* <Col lg={12}>

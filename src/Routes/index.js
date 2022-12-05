@@ -80,6 +80,7 @@ export default function RoutesWrapper() {
           <Route path="/login" element={<Login />} />
         </Route>
         <Route path="/user/verify/:id" element={<UserVerify />} />
+        <Route path="/reset/password/:id" element={<UserVerify />} />
       </Routes>
     </div>
   );

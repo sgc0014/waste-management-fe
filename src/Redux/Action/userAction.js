@@ -27,7 +27,8 @@ import {
   GET_EVENT_LOGS,
   GET_COMPANY_DETAILS,
   SUCCESS_UPDATE_COMPANY_SETTING,
-  POST_ADD_COMPANY_DETAILS
+  POST_ADD_COMPANY_DETAILS,
+  GET_SUCCESS_VERIFY_PASSWORD
 } from "./types.js";
 
 // Get all customers
@@ -68,6 +69,20 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
   return {
     type: GET_SUCCESS_ADDED_CUSTOMER,
     payload: { status: AddedCustomer.status, data: AddedCustomer.data?.detail },
+  };
+};
+
+// Add customer
+export const VerifyUserPassword = (data) => (dispatch) =>
+  axios
+    .post("/contract/VerifyUser/", data)
+    .then((response) => dispatch(getVerifyUserResponse(response)))
+    .catch((e) => dispatch(getVerifyUserResponse(e.response)));
+
+export const getVerifyUserResponse = (AddedCustomer) => {
+  return {
+    type: GET_SUCCESS_VERIFY_PASSWORD,
+    payload: AddedCustomer,
   };
 };
 
@@ -374,6 +389,7 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_UPDATE_SINGLE_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_DELETE_SINGLE_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} }),
-    dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {} })
+    dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {} }),
+    dispatch({ type: GET_SUCCESS_VERIFY_PASSWORD, payload: {}})
   ]);
 };
