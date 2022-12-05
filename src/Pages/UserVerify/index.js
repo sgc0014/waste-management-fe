@@ -109,7 +109,7 @@ function UserVerify() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (enablePasswordStrength && passwordStrength < 3) {
-      toast.error("Please choose a strong password.");
+      toast.error("Please enter a strong password.");
       return;
     }
     if (!termsCheck) {
@@ -200,11 +200,11 @@ function UserVerify() {
                           placeholder=""
                           onChange={(event) => setCnfPassword(event.target.value)}
                         />
-                        {password !== cnfpassword && (
+                        {/* {password !== cnfpassword && (
                           <Form.Text className="password-error">
                             The password and its confirm are not the same.
                           </Form.Text>
-                        )}
+                        )} */}
                       </Form.Group>
                       <Form.Check
                         type="checkbox"
@@ -224,8 +224,7 @@ function UserVerify() {
                         className="btn btn-submit"
                         variant=""
                         disabled={
-                          password !== cnfpassword ||
-                          passwordStrength < 3 ||
+                          // password !== cnfpassword ||
                           !termsCheck
                         }
                       >
