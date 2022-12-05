@@ -3,6 +3,8 @@ import { Col, Row, Form, Container, Button, Nav, Modal } from "react-bootstrap";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import PolygonGoogleMap from "../../Components/Map/PolygonGoogleMap";
 import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
+import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
+import GoogleMapComponent from "../../Components/Map/GoogleMapComponent";
 import CustomPagination from "../../CustomPagination";
 import { BiSearch } from "react-icons/bi";
 import { AiOutlineSetting } from "react-icons/ai";
@@ -77,7 +79,7 @@ const AddZone = () => {
   // const [MapBoxToken, setMapBoxToken] = useState("");
   // const [showFormExpanded, setShowFormExpanded] = useState(false);
   // const [showMinimap, setShowMinimap] = useState(false);
-  const [feature, setFeature] = useState([]);
+  const [feature, setFeature] = useState({ lat: -34.397, lng: 150.644 });
   // const [showValidationText, setShowValidationText] = useState(false);
   const [PolygonFeature, setPolygonFeature] = useState([]);
   const [EditFeature, setEditFeature] = useState([]);
@@ -91,6 +93,8 @@ const AddZone = () => {
     []
   );
   const [SearchFilter, setSearchFilter] = useState("");
+  const [DrawPolygon, setDrawPolygon] = useState(false);
+  const [DeletePolygon, setDeletePolygon] = useState(false);
 
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
@@ -501,9 +505,15 @@ const AddZone = () => {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getZoneList(queryString));
     }
-    dispatch(getZoneList(queryString));
   }, [SearchFilter]);
+
+  const handleAddressCoords = (data) => {
+    setAddress(data.address);
+    const featureData = { lat: data.lat, lng: data.lng };
+    setFeature(featureData);
+  }
 
   // ===============================End Zone Add================================
   return (
@@ -549,51 +559,20 @@ const AddZone = () => {
                                 Address <span className="require-star">*</span>{" "}
                               </Form.Label>
 
-                              <Form.Control
+                              {/* <Form.Control
                                 type="text"
                                 placeholder=""
                                 value={Address}
                                 autoComplete="address-line1"
                                 onChange={(e) => setAddress(e.target.value)}
                                 id="address-pac-input"
-                              />
-                              {/* <Button
-                                text="Allow access"
-                                tone=""
-                                onClick={requestLocation}
-                                className="locationicon"
-                              >
-                                <img src={locationicon} alt="" />
-                              </Button> */}
+                              /> */}
+                              <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
                             </Form.Group>
                             <p className="location-sub-text">
                               Drag the map marker to point location. Address
                               field given above can be used to search location.
                             </p>
-                            {/* {AutocompleteList.length > 0 ? (
-                            <div class="dropdowndiv">
-                              <ul className="dropdowndivul">
-                                {AutocompleteList.map((todo) => {
-                                  return (
-                                    <li
-                                      onClick={() =>
-                                        addMarkerToMap(
-                                          // todo.lat,
-                                          // todo.lng,
-                                          todo.center,
-                                          `${todo.title}`
-                                        )
-                                      }
-                                    >
-                                      {todo.title}
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            </div>
-                          ) : (
-                            ""
-                          )} */}
                           </Col>
 
                           <Col lg={6}>
@@ -639,6 +618,7 @@ const AddZone = () => {
                                 variant=""
                                 className="btn-dark"
                                 onClick={(e) => {
+                                  setDrawPolygon(true);
                                   document
                                     .querySelector(
                                       ".new-zone-map .gmnoprint[role='menubar'] div:last-child button"
@@ -653,6 +633,7 @@ const AddZone = () => {
                                 variant=""
                                 className="btn-dark"
                                 onClick={(e) => {
+                                  setDrawPolygon(false);
                                   document
                                     .querySelector(
                                       ".new-zone-map .delete-polygon"
@@ -677,7 +658,14 @@ const AddZone = () => {
                                 onClick={handleMapCoordinates}
                                 onChange={handlePolygonCoordinates}
                                 handleAddressChange={handleAddressChange}
+                                coords={feature}
                               />
+                              {/* <GoogleMapComponent
+                                isMarkerShown={true}
+                                lat={feature?.lat}
+                                lng={feature?.lng}
+                                DrawPolygon={DrawPolygon}
+                              /> */}
                               {/* =======
 
                               <MapboxMap />
@@ -856,7 +844,7 @@ const AddZone = () => {
                             >
                               {/* <Form.Check aria-label="option 1" /> */}
                               <p>{data.name}</p>
-                              <p>5 Vehicles</p>
+                              <p>{data.no_of_vehicles} Vehicles</p>
                             </div>
                             <div className="right-items">
                               {CheckIsItAccessible("edit", "zone") && (

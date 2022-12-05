@@ -10,29 +10,15 @@ import { useDispatch, useSelector } from "react-redux";
 import Modal from 'react-bootstrap/Modal';
 import offlinepin from "../../assets/images/offline_pin.svg";
 import {
-  getSingleUser
+  getSingleUser,
+  postChangePasswordeDetails,
+  VerifyUserPassword,
+  setInitialVal
 } from "../../Redux/Action/userAction.js";
 import { useEffect } from "react";
 
-function MyVerticallyCenteredModal(props) {
-  return (
-    <Modal
-      {...props}
-      size="md"
-      aria-labelledby="contained-modal-title-vcenter"
-      centered
-      className="password-submit-modal"
-    >
-      <Modal.Body>
-        <img src={offlinepin} alt="" />
-        <h4>You have successfuly reset your <br />password</h4>
-        <Button onClick={props.onHide}>Ok, got it</Button>
-      </Modal.Body>
-    </Modal>
-  );
-}
 function UserVerify() {
-  //   const navigate = useNavigate();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   //   const { LoginError, isLoggedIn } = useSelector((state) => state.authReducer);
   const params = useParams();
@@ -41,25 +27,51 @@ function UserVerify() {
   const [passwordStrength, setPasswordStrength] = useState(-4);
   const [termsCheck, setTermsCheck] = useState(true);
   const [modalShow, setModalShow] = React.useState(false);
-  const { singleUser } = useSelector((state) => state.userReducer);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [enablePasswordStrength, setenablePasswordStrength] = useState(false);
+
+  const { singleUser, successVerifyPassword } = useSelector((state) => state.userReducer);
 
   useEffect(() => {
     dispatch(getSingleUser(params.id));
   }, []);
 
-  // useEffect(() => {
-  //     if (LoginError?.errors) {
-  //         LoginError?.errors.non_field_errors.forEach((data) => {
-  //             toast.error(data);
-  //         });
-  //         dispatch(setInitialVal());
-  //     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [LoginError]);
+  useEffect(() => {
+    if (window.location.href.indexOf("verify") !== -1) {
+      if (singleUser.password_complexity) {
+        setenablePasswordStrength(true);
+      }
+      else {
+        setenablePasswordStrength(false);
+      }
+    }
+    else if (window.location.href.indexOf("reset") !== -1) {
+      setenablePasswordStrength(true);
+    }
+  }, [singleUser]);
+
+  function MyVerticallyCenteredModal(props) {
+    return (
+      <Modal
+        {...props}
+        size="md"
+        aria-labelledby="contained-modal-title-vcenter"
+        centered
+        className="password-submit-modal"
+      >
+        <Modal.Body>
+          <img src={offlinepin} alt="" />
+          <h4>You have successfuly reset your <br />password</h4>
+          <Button onClick={() => navigate("/login")}>Ok, got it</Button>
+        </Modal.Body>
+      </Modal>
+    );
+  }
 
   function checkStrength(password) {
     let strength = 0;
     //If password contains both lower and uppercase characters
-    if (singleUser.password_complexity) {
+    if (enablePasswordStrength) {
       if (password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/)) {
         strength += 1;
       } else {
@@ -83,8 +95,9 @@ function UserVerify() {
       } else {
         strength -= 1;
       }
+      // }
+      setPasswordStrength(strength);
     }
-    setPasswordStrength(strength);
   }
 
   const handlePassowrdChange = (event) => {
@@ -95,7 +108,7 @@ function UserVerify() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (passwordStrength < 3 && singleUser.password_complexity) {
+    if (enablePasswordStrength && passwordStrength < 3) {
       toast.error("Please choose a strong password.");
       return;
     }
@@ -107,7 +120,25 @@ function UserVerify() {
       toast.error("The password and its confirm are not the same.");
       return;
     }
+    let changePasswordPayload = {
+      email: singleUser.email,
+      password: password,
+      confirm_password: cnfpassword,
+    };
+    dispatch(VerifyUserPassword(changePasswordPayload));
+    dispatch(setInitialVal());
   };
+
+  useEffect(() => {
+    if (successVerifyPassword) {
+      if (successVerifyPassword.status === 200) {
+        setModalShow(true);
+      }
+      else if (successVerifyPassword.status === 400 || successVerifyPassword.status === 500) {
+        toast.error("Something went wrong while updating your password.");
+      }
+    }
+  }, [successVerifyPassword]);
 
   return (
     <>
@@ -132,8 +163,8 @@ function UserVerify() {
                           placeholder=""
                           onChange={(event) => handlePassowrdChange(event)}
                         />
-                        {singleUser.password_complexity &&
-                          <div className="password-status">
+                        {enablePasswordStrength &&
+                          <><div className="password-status">
                             <div
                               className={
                                 passwordStrength >= -2 ? "status-strong1" : ""
@@ -154,11 +185,12 @@ function UserVerify() {
                                 passwordStrength >= 4 ? "status-strong4" : ""
                               }
                             ></div>
-                          </div>}
-                        <Form.Text className="password-instruction">
-                          Use 8 or more characters with a mix of letters, numbers &
-                          symbols.
-                        </Form.Text>
+                          </div>
+                            <Form.Text className="password-instruction">
+                              Use 8 or more characters with a mix of letters, numbers &
+                              symbols.
+                            </Form.Text></>
+                        }
                       </Form.Group>
                       <Form.Group as={Col} className="mb-3">
                         <Form.Control
@@ -187,7 +219,7 @@ function UserVerify() {
                         }
                       />
                       <Button
-                        onClick={() => setModalShow(true)}
+                        // onClick={() => setModalShow(true)}
                         type="submit"
                         className="btn btn-submit"
                         variant=""
@@ -225,4 +257,5 @@ function UserVerify() {
     </>
   );
 }
+
 export default UserVerify;
