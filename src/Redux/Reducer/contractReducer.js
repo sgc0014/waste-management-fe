@@ -27,7 +27,8 @@ import {
   GET_INVITED_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
   SUCCESS_INVITE_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
   SUCCESS_INVITE_SERVICE_PROVIDER_BY_CONTRACT,
-  GET_SUCCESS_VALIDATE_EMAIL
+  GET_SUCCESS_VALIDATE_EMAIL,
+  GET_SUCCESS_RESET_PASSWORD
 } from "../Action/types.js";
 
 const initialState = {
@@ -53,7 +54,8 @@ const initialState = {
   successInviteServiceProviderAdmin: {},
   successInviteServiceProvider: {},
   singleInvitedServiceProviderAdmin: [],
-  successValidateEmail: {}
+  successValidateEmail: {},
+  successResetPassword: {}
 }
 
 const contractReducer = (state = initialState, action) => {
@@ -236,6 +238,12 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         successValidateEmail: action.payload,
+        currentAction: action.type
+      }
+    case GET_SUCCESS_RESET_PASSWORD:
+      return {
+        ...state,
+        successResetPassword: action.payload,
         currentAction: action.type
       }
     case SHOW_LOADER:

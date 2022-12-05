@@ -31,9 +31,9 @@ import {
 } from "./types.js";
 
 // Get all customers
-export const getAllCustomers = () => (dispatch) =>
+export const getAllCustomers = (queryString = "") => (dispatch) =>
   axios
-    .get("/contract/listCustomers/")
+    .get("/contract/listCustomers/" + queryString)
     .then((response) => dispatch(getAllCustomersResponse(response.data)));
 
 export const getAllCustomersResponse = (allCustomers) => {

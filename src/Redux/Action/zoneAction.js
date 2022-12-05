@@ -121,9 +121,9 @@ export const getDeleteZoneGroupResponse = (updateSingleZone) => {
 };
 
 // get zone gorup list
-export const getZoneGroupList = () => (dispatch) =>
+export const getZoneGroupList = (queryString = "") => (dispatch) =>
   axios
-    .get("/zone/allZoneGroups/")
+    .get("/zone/allZoneGroups/" + queryString)
     .then((response) => dispatch(getAllZoneGroups(response.data)));
 
 export const getAllZoneGroups = (allZoneGroups) => {

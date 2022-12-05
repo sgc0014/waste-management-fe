@@ -38,6 +38,7 @@ import userIcon from "../../../src/assets/images/userIcon.svg";
 import chevronRight from "../../../src/assets/images/chevron_right.svg";
 import backArrow from "../../../src/assets/images/back-arrow.svg";
 import { useNavigate, useLocation } from "react-router-dom";
+import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
 
 // sidebar-view
 import { Accordion } from "react-bootstrap";
@@ -227,7 +228,7 @@ const SideBar = () => {
                           className="logoImage"
                           onClick={() => navigate("/dashboard")}
                         >
-                          <img src={SidebarlogoImage} alt="" />
+                          <img src={window.location.hostname.indexOf("genio") !== -1 ? SidebarlogoImage : ProjaxLogo} alt="" />
                         </Navbar.Brand>
                         <Nav className="">
                           <OverlayTrigger
