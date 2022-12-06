@@ -583,7 +583,7 @@ function Vehicles() {
         setAnySelectedVal(false);
       }
       setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
-      if (ActionType === "edit") {
+      if (ActionType === "edit" || ActionType === "view") {
         handleShow();
       }
       dispatch(handleShowLoader(false));
