@@ -593,7 +593,7 @@ const UserDetails = () => {
                                       >
                                         Cancel
                                       </Button>
-                                      {(localStorage.getItem("role") === "admin" || localStorage.getItem("role") === "serviceProvider") &&
+                                      {(localStorage.getItem("role") === "admin" || localStorage.getItem("role") === "serviceProvider" || localStorage.getItem("role") === "serviceProviderAdminUser") &&
                                         (<button
                                           type="button"
                                           class="zone-btn-save btn"

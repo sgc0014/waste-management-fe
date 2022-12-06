@@ -215,11 +215,12 @@ const Users = () => {
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("An invitation was successfully sent to this user.");
-    } else {
-      if (successInviteCustomerUser?.data?.detail) {
-        toast.error(successAddCustomerUser?.data?.detail);
-      }
-    }    // eslint-disable-next-line react-hooks/exhaustive-deps
+    } else if (successInviteCustomerUser?.status === 400 || successInviteCustomerUser?.status === 409 || successInviteCustomerUser?.status === 403) {
+      console.log("check invitation ==> ", successInviteCustomerUser);
+      // if (successInviteCustomerUser?.data?.detail != "") {
+      toast.error(successAddCustomerUser?.data?.detail);
+      // }
+    }
   }, [successInviteCustomerUser]);
 
   const handleUserUpdate = (id) => {
