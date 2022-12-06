@@ -10,12 +10,12 @@ import { useEffect } from "react";
 //     "pk.eyJ1IjoiZGFpbWsiLCJhIjoiY2ttbmt2dzc2MXZ1bjJwcGZsZndoaGdkbiJ9.KzEXKpaGb0yYkV8Npdg65g",
 // });
 
-let drawingManager;
-let selectedShape;
-let colors = ["#1E90FF", "#FF1493", "#32CD32", "#FF8C00", "#4B0082"];
-// let selectedColor;
-let colorButtons = {};
-let drawnPolygon = [];
+var drawingManager;
+var selectedShape;
+var colors = ["#1E90FF", "#FF1493", "#32CD32", "#FF8C00", "#4B0082"];
+// var selectedColor;
+var colorButtons = {};
+var drawnPolygon = [];
 let map;
 
 const PolygonGoogleMap = (props) => {
@@ -119,14 +119,12 @@ const PolygonGoogleMap = (props) => {
 
   const initialize = () => {
     map = new googleM.maps.Map(document.getElementById("polygonmap"), {
-      zoom: 12,
-      // center: new googleM.maps.LatLng(props?.coords?.lat, props?.coords?.lat),
-      center: { lat: props?.coords?.lat, lng: props?.coords?.lng },
+      zoom: 10,
+      center: new googleM.maps.LatLng(52.25097, 20.97114),
       mapTypeId: googleM.maps.MapTypeId.ROADMAP,
       disableDefaultUI: true,
       zoomControl: false,
     });
-
     // setpolygonMap(map);
 
     var polyOptions = {
