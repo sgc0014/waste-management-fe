@@ -27,7 +27,8 @@ import {
   GET_COMPANY_DETAILS,
   SUCCESS_UPDATE_COMPANY_SETTING,
   POST_ADD_COMPANY_DETAILS,
-  GET_SUCCESS_VERIFY_PASSWORD
+  GET_SUCCESS_VERIFY_PASSWORD,
+  GET_SUCCESS_FORGOT_PASSWORD
 } from "../Action/types.js";
 
 const initialState = {
@@ -59,7 +60,8 @@ const initialState = {
   successDeleteSelectedUser: {},
   companyDetails: {},
   successCompanyDetails: {},
-  successVerifyPassword: {}
+  successVerifyPassword: {},
+  successForgotPassword: {}
 };
 
 const userReducer = (state = initialState, action) => {
@@ -265,6 +267,13 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         successVerifyPassword: action.payload,
+        currentAction: action.type
+      }
+
+    case GET_SUCCESS_FORGOT_PASSWORD:
+      return {
+        ...state,
+        successForgotPassword: action.payload,
         currentAction: action.type
       }
 
