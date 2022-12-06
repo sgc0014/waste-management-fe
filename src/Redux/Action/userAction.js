@@ -321,7 +321,6 @@ export const getInvitedCustomerResponse = (allCustomerUser) => {
   return { type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: allCustomerUser };
 };
 
-
 // Post change password
 export const postChangePasswordeDetails = (data) => (dispatch) =>
   axios
