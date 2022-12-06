@@ -47,6 +47,9 @@ import {
   getZoneList,
   getZoneGroupList,
 } from "../../Redux/Action/zoneAction.js";
+import {
+  handleShowLoader
+} from "../../Redux/Action/contractAction.js";
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import "../../Css/Vehicles.css";
 import "../../Css/HomeScreen.css";
@@ -59,6 +62,8 @@ function Vehicles() {
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allObject } = useSelector((state) => state.objectReducer);
+  const { showLoader } = useSelector((state) => state.contractReducer);
+  const isLoading = showLoader;
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -172,6 +177,7 @@ function Vehicles() {
 
   useEffect(() => {
     dispatch(getAllVehicles());
+    dispatch(handleShowLoader(true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -308,6 +314,7 @@ function Vehicles() {
   }, [currentAction]);
 
   const currentTableData = useMemo(() => {
+    dispatch(handleShowLoader(false));
     const firstPageIndex = (CurrentPageVehicles - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
     return allVehicle?.results?.slice(firstPageIndex, lastPageIndex);
@@ -455,9 +462,9 @@ function Vehicles() {
   /* end store time state */
 
   const handleViewEditAction = (type, id) => {
+    dispatch(handleShowLoader(true));
     setActionId(id);
     setActionType(type);
-    handleShow();
     setVehicleType("");
     // setVehicleDriver("");
     setVehicleZone("");
@@ -576,6 +583,8 @@ function Vehicles() {
         setAnySelectedVal(false);
       }
       setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
+      handleShow();
+      dispatch(handleShowLoader(false));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleVehicle]);
 
@@ -762,6 +771,11 @@ function Vehicles() {
   return (
     <LayoutContainer>
       <div className="dashboard-view">
+        {isLoading ? (
+          <div className="loader-box">
+            <div className="loader"></div>
+          </div>
+        ) : null}
         <Container fluid>
           <Row>
             <Col lg={12}>
