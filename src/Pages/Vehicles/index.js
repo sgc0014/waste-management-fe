@@ -583,7 +583,9 @@ function Vehicles() {
         setAnySelectedVal(false);
       }
       setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
-      handleShow();
+      if (ActionType === "edit") {
+        handleShow();
+      }
       dispatch(handleShowLoader(false));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleVehicle]);
