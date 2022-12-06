@@ -125,7 +125,7 @@ function UserVerify() {
       password: password,
       confirm_password: cnfpassword,
     };
-    dispatch(VerifyUserPassword(changePasswordPayload));
+    dispatch(VerifyUserPassword(changePasswordPayload, window.location.href.indexOf("verify") !== -1));
     dispatch(setInitialVal());
   };
 

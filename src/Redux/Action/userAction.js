@@ -73,9 +73,9 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
 };
 
 // Add customer
-export const VerifyUserPassword = (data) => (dispatch) =>
+export const VerifyUserPassword = (data, UrlCheck) => (dispatch) =>
   axios
-    .post("/contract/verify_password/", data)
+    .post(UrlCheck ? "/contract/VerifyUser/" : "/contract/verify_password/", data)
     .then((response) => dispatch(getVerifyUserResponse(response)))
     .catch((e) => dispatch(getVerifyUserResponse(e.response)));
 
