@@ -52,11 +52,17 @@ function Login() {
     }
 
     if (password === "" && !ForgotPassword) {
-      toast.error("Please enter password.");
       formIsValid = false;
-      return false;
+      toast.error("Please enter password.");
+      return;
     }
 
+    var mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+    if (!email.match(mailformat)) {
+      formIsValid = false;
+      toast.error("Enter valid email address!");
+      return;
+    }
     return formIsValid;
   };
 
@@ -149,7 +155,7 @@ function Login() {
                     Email <span className="require-star">*</span>
                   </Form.Label>
                   <Form.Control
-                    type="email"
+                    type="text"
                     className="form-control"
                     id="EmailInput"
                     name="EmailInput"
@@ -179,8 +185,7 @@ function Login() {
                   </small> */}
                   </Form.Group>}
                 <div className="forgot-password my-3">
-                  {ForgotPassword ? <Nav.Link onClick={() => setForgotPassword(false)}>Login</Nav.Link> :
-                    <Nav.Link onClick={() => setForgotPassword(true)}>Forgot Password</Nav.Link>}
+                  {!ForgotPassword && <Nav.Link onClick={() => setForgotPassword(true)}>Forgot Password</Nav.Link>}
                 </div>
                 <Button
                   type="submit"
@@ -189,6 +194,9 @@ function Login() {
                 >
                   {ForgotPassword ? "Submit" : "Login"}
                 </Button>
+                <div className="forgot-password my-3">
+                  {ForgotPassword && <Nav.Link onClick={() => setForgotPassword(false)}>Back</Nav.Link>}
+                </div>
                 <div className="forgot-password mt-3">
                   <p>
                     Don't have an account
