@@ -26,7 +26,7 @@ export function CheckIsItAccessible(type, module) {
       res = true;
     } else if (
       type === "assignCustomer" &&
-      (role === "admin" || role === "serviceProvider" || role === "serviceProviderAdmin")
+      (role === "admin" || role === "serviceProvider" || role === "serviceProviderAdmin" || role === "serviceProviderAdminUser")
     ) {
       res = true;
     }
