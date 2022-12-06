@@ -131,7 +131,7 @@ function UserVerify() {
 
   useEffect(() => {
     if (successVerifyPassword) {
-      if (successVerifyPassword.status === 200) {
+      if (successVerifyPassword.status === 200 || successVerifyPassword.status === 201) {
         setModalShow(true);
       }
       else if (successVerifyPassword.status === 400 || successVerifyPassword.status === 500) {
