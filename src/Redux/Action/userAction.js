@@ -313,7 +313,7 @@ export const getAddCustomerAddedResponse = (allCustomerUser) => {
 // Invite customer user
 export const InviteCustomerUser = (data) => (dispatch) =>
   axios
-    .post("/contract/addUserInvitation/", data)
+    .post("/contract/VerifyUser/", data)
     .then((response) => dispatch(getInvitedCustomerResponse(response)))
     .catch((error) => dispatch(getInvitedCustomerResponse(error.response)))
 
