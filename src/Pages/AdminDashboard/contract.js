@@ -393,7 +393,7 @@ const AdminContract = () => {
                             <Col lg={4} md={12}>
                               <div className="password-btn-box">
                                 <Button className="btn resent" variant="">
-                                  Resent
+                                  Resend
                                 </Button>
                                 <Button
                                   className="btn reset-password"
