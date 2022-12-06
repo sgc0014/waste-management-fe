@@ -218,6 +218,7 @@ const Users = () => {
     } else if (successInviteCustomerUser?.status === 400 || successInviteCustomerUser?.status === 409 || successInviteCustomerUser?.status === 403) {
       // if (successInviteCustomerUser?.data?.detail != "") {
       toast.error(successInviteCustomerUser?.data?.detail);
+      dispatch(setInitialVal());
       // }
     }
   }, [successInviteCustomerUser]);

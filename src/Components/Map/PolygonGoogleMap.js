@@ -119,7 +119,7 @@ const PolygonGoogleMap = (props) => {
 
   const initialize = () => {
     map = new googleM.maps.Map(document.getElementById("polygonmap"), {
-      zoom: 5,
+      zoom: 12,
       // center: new googleM.maps.LatLng(props?.coords?.lat, props?.coords?.lat),
       center: { lat: props?.coords?.lat, lng: props?.coords?.lng },
       mapTypeId: googleM.maps.MapTypeId.ROADMAP,
