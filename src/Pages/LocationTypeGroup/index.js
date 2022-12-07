@@ -455,7 +455,7 @@ function LocationTypeGroup() {
                         </Form.Group>
                       </Col>
 
-                      {/*             
+
                       {CheckIsItAccessible("assignCustomer", "location_group") && (
                         <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
@@ -468,8 +468,9 @@ function LocationTypeGroup() {
                             onRemove={(data) => setCustomers(data)}
                           />
                         </Col>
-                      )} */}
-                      <Col lg={6}>
+                      )}
+                      <br />
+                      <Col lg={6} style={{ marginTop: "15px" }}>
                         <Form.Group
                           className="mb-3 zone-type-created"
                           controlId=""

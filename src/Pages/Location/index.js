@@ -370,7 +370,7 @@ function Location() {
   }
 
   useEffect(() => {
-    if (successAddLocation === 201) {
+    if (successAddLocation.status === 201) {
       toast.success("Location Added Sucessfully.");
       if (AddLocationBtnType === "save&add") {
         setName("");
@@ -382,8 +382,10 @@ function Location() {
       } else {
         handleClose();
       }
-      dispatch(getLocationDetail());
       dispatch(setInitialVal());
+      dispatch(getLocationTypesList());
+      dispatch(getAllCustomers());
+      dispatch(getLocationDetail());
     } else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
       toast.error(successAddLocation.data.detail);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
