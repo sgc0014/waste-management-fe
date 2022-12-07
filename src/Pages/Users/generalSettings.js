@@ -97,7 +97,6 @@ const GeneralSettings = () => {
 
   useEffect(() => {
     if (MyContracts && MyContracts?.id) {
-      setCompanyName(MyContracts.contract_name);
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
     } // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -199,7 +199,7 @@ const AddLocation = (props) => {
   };
 
   useEffect(() => {
-    if (successAddLocation === 201) {
+    if (successAddLocation.status === 201) {
       toast.success("Location Added Sucessfully.");
       if (AddLocationBtnType === "save&add") {
         setName("");
@@ -212,6 +212,9 @@ const AddLocation = (props) => {
       }
       dispatch(getLocationDetail());
       dispatch(setInitialVal());
+    }
+    else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
+      toast.error(successAddLocation.data.detail);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
 
@@ -422,13 +425,13 @@ const AddLocation = (props) => {
                 className="btn-fill"
                 variant=""
                 onClick={() => createLocation("save")}
-                //   (() => { // {() =>
-                //     clearValue();
-                //   })()(() => {
-                //     createLocation("save");
-                //   })()
-                // }
-                // {() => createLocation("save")}
+              //   (() => { // {() =>
+              //     clearValue();
+              //   })()(() => {
+              //     createLocation("save");
+              //   })()
+              // }
+              // {() => createLocation("save")}
               >
                 Save Place
               </Button>
