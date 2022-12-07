@@ -525,8 +525,32 @@ function Vehicles() {
           });
         });
       setVehicleZoneGroup(tempzonegroup);
-      setVehicleLocation(singleVehicle?.link_location?.id);
-      setVehicleLocationType(singleVehicle?.link_location_type?.id);
+      let tempLocations = [];
+      singleVehicle?.link_location &&
+        singleVehicle?.link_location.forEach((locdata) => {
+          allLocation?.results?.forEach((data) => {
+            if (data.id === locdata.id) {
+              tempLocations.push({
+                id: data.id,
+                name: data.name,
+              });
+            }
+          });
+        });
+      setVehicleLocation(tempLocations);
+      let tempLocationTypes = [];
+      singleVehicle?.link_location_type &&
+        singleVehicle?.link_location_type.forEach((loctypedata) => {
+          allLocationType?.results?.forEach((data) => {
+            if (data.id === loctypedata.id) {
+              tempLocationTypes.push({
+                id: data.id,
+                name: data.name,
+              });
+            }
+          });
+        });
+      setVehicleLocationType(tempLocationTypes);
       setVehicleObject(singleVehicle?.link_object?.id);
       setVehicleStatus(singleVehicle.status);
       let tempcustomer = [];
