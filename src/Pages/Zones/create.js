@@ -916,11 +916,13 @@ const AddZone = () => {
                           placeholder="Zone A"
                           value={EditZoneName}
                           onChange={(e) => setEditZoneName(e.target.value)}
+                          readOnly={!MapEditMode}
                         />
                       </Form.Group>
                       <Form.Select
                         aria-label="Default select example"
                         onChange={(e) => setEditZoneType(e.target.value)}
+                        disabled={!MapEditMode}
                       >
                         <option>Select Zone Type</option>
                         {allZoneType?.results?.map((data) => (
@@ -1059,6 +1061,7 @@ const AddZone = () => {
                           selectedValues={EditSelectedVehicle}
                           onSelect={(data) => setEditSelectedVehicle(data)}
                           onRemove={(data) => setEditSelectedVehicle(data)}
+                          disable={!MapEditMode}
                         />
                         <div className="position-relative">
                           <button className="add-location-icon">
@@ -1081,6 +1084,7 @@ const AddZone = () => {
                           onRemove={(data) =>
                             seteditSelectedVehicleGroups(data)
                           }
+                          disable={!MapEditMode}
                         />
                         <div className="position-relative">
                           <button href="#" className="add-location-icon">
@@ -1100,6 +1104,7 @@ const AddZone = () => {
                             selectedValues={EditCustomers}
                             onSelect={(data) => setEditCustomers(data)}
                             onRemove={(data) => setEditCustomers(data)}
+                            disable={!MapEditMode}
                           />
                           <div className="position-relative">
                             <button className="add-location-icon">
@@ -1109,44 +1114,6 @@ const AddZone = () => {
                         </Form.Group>
                       )}
                     </Col>
-                    {/* <Col lg={7}>
-                    <Form.Group
-                      className="mb-3 zone-type-created add-location-field"
-                      controlId=""
-                    >
-                      <Form.Label>Vehicles added to this zone</Form.Label>
-                      <div className="vehicles-added-zone grouped-locations-box">{EditSelectedVehicle?.length > 0 &&
-                              EditSelectedVehicle.map((locadata) => (
-                                <div className="grouped-locations-list">
-                                  <img src={directionscar} alt=""/>
-                                  <h3>{locadata.name}</h3>
-                                  <Tooltip title={locadata.address}>
-                                    <div className="grouped-address-cite">
-                                      <span>
-                                        {locadata.address.substr(0, 13)}
-                                      </span>
-                                    </div>
-                                  </Tooltip>
-                                  <div className="">
-                                  <a
-                                    href="#"
-                                    className="location-list-close-icon"
-                                    onClick={() =>
-                                      handleRemoveEditGroupedVehicles(locadata.id)
-                                    }
-                                  >
-                                    
-                                    <img src={closeIcon} alt="remove" />
-                                  </a>
-                                </div>
-                              </div>
-                              ))}
-                              </div>
-                              <a href="#" className="clear-list" onClick={() => setEditSelectedVehicle([])}>
-                                Clear List
-                              </a>
-                    </Form.Group>
-                  </Col> */}
                   </Row>
                 </div>
               ) : (
