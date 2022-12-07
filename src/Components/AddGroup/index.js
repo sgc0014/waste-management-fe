@@ -122,10 +122,10 @@ const AddGroup = (props) => {
         <Modal.Body>
           <Form>
             <Row>
-              <div className="multiple-select-block">
+              {/* <div className="multiple-select-block">
                 <span class="badge rounded-pill bg-light">Light</span>
                 <span class="badge rounded-pill bg-light">Light</span>
-              </div>
+              </div> */}
               <Col lg={6}>
                 <Form.Group className="zone-type-name" controlId="">
                   <Form.Label>

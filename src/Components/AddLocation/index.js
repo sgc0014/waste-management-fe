@@ -207,6 +207,7 @@ const AddLocation = (props) => {
         setLocationType("");
         setDescription("");
         setgeofenceRadius(500);
+        setCustomerGroups([]);
       } else {
         handleClose();
       }
