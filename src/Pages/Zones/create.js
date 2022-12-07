@@ -515,8 +515,8 @@ const AddZone = () => {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
-      dispatch(getZoneList(queryString));
     }
+    dispatch(getZoneList(queryString));
   }, [SearchFilter]);
 
   const handleAddressCoords = (data) => {
@@ -564,7 +564,7 @@ const AddZone = () => {
                     <Modal.Body>
                       <Form>
                         <Row>
-                         
+
 
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
