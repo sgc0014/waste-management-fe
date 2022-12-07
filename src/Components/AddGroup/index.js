@@ -122,6 +122,10 @@ const AddGroup = (props) => {
         <Modal.Body>
           <Form>
             <Row>
+              <div className="multiple-select-block">
+                <span class="badge rounded-pill bg-light">Light</span>
+                <span class="badge rounded-pill bg-light">Light</span>
+              </div>
               <Col lg={6}>
                 <Form.Group className="zone-type-name" controlId="">
                   <Form.Label>
@@ -135,7 +139,6 @@ const AddGroup = (props) => {
                   />
                 </Form.Group>
               </Col>
-
               <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>Description </Form.Label>
@@ -152,7 +155,6 @@ const AddGroup = (props) => {
                   </FloatingLabel>
                 </Form.Group>
               </Col>
-
               <Col lg={12} className="hide-option-preview">
                 <Form.Group
                   className="mb-3 zone-type-created add-location-field"
@@ -178,7 +180,6 @@ const AddGroup = (props) => {
                   </div>
                 </Form.Group>
               </Col>
-
               {CheckIsItAccessible("assignCustomer", "location_group") && (
                 <Col lg={12} className="my-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
