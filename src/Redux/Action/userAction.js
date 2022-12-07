@@ -27,7 +27,10 @@ import {
   GET_EVENT_LOGS,
   GET_COMPANY_DETAILS,
   SUCCESS_UPDATE_COMPANY_SETTING,
-  POST_ADD_COMPANY_DETAILS
+  POST_ADD_COMPANY_DETAILS,
+  GET_SUCCESS_VERIFY_PASSWORD,
+  GET_SUCCESS_FORGOT_PASSWORD,
+  GET_SUCCESS_RESET_PASSWORD
 } from "./types.js";
 
 // Get all customers
@@ -68,6 +71,52 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
   return {
     type: GET_SUCCESS_ADDED_CUSTOMER,
     payload: { status: AddedCustomer.status, data: AddedCustomer.data?.detail },
+  };
+};
+
+// Add customer
+export const VerifyUserPassword = (data, UrlCheck) => (dispatch) =>
+  axios
+    .post(UrlCheck ? "/contract/VerifyUser/" : "/contract/verify_password/", data)
+    .then((response) => dispatch(getVerifyUserResponse(response)))
+    .catch((e) => dispatch(getVerifyUserResponse(e.response)));
+
+export const getVerifyUserResponse = (AddedCustomer) => {
+  return {
+    type: GET_SUCCESS_VERIFY_PASSWORD,
+    payload: AddedCustomer,
+  };
+};
+
+// Contract reset password
+export const handleResetPassword = (data) => (dispatch) =>
+  axios
+    .post(`/contract/reset_password/`, data)
+    .then((response) =>
+      dispatch(getResetPasswordResponse(response))
+    )
+    .catch((error) => dispatch(getResetPasswordResponse(error.response)));
+
+export const getResetPasswordResponse = (ResetPasswordResponse) => {
+  return {
+    type: GET_SUCCESS_RESET_PASSWORD,
+    payload: ResetPasswordResponse,
+  };
+};
+
+// Contract reset password
+export const handleForgotPassword = (data) => (dispatch) =>
+  axios
+    .post(`/contract/forgot_password/`, data)
+    .then((response) =>
+      dispatch(getForgotPasswordResponse(response))
+    )
+    .catch((error) => dispatch(getForgotPasswordResponse(error.response)));
+
+export const getForgotPasswordResponse = (ForgotPasswordResponse) => {
+  return {
+    type: GET_SUCCESS_FORGOT_PASSWORD,
+    payload: ForgotPasswordResponse,
   };
 };
 
@@ -306,7 +355,6 @@ export const getInvitedCustomerResponse = (allCustomerUser) => {
   return { type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: allCustomerUser };
 };
 
-
 // Post change password
 export const postChangePasswordeDetails = (data) => (dispatch) =>
   axios
@@ -374,6 +422,8 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_UPDATE_SINGLE_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_DELETE_SINGLE_USER, payload: {} }),
     dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} }),
-    dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {} })
+    dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {} }),
+    dispatch({ type: GET_SUCCESS_VERIFY_PASSWORD, payload: {} }),
+    dispatch({ type: GET_SUCCESS_FORGOT_PASSWORD, payload: {} })
   ]);
 };

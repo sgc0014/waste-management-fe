@@ -16,6 +16,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { CustomizedButton } from "../../Components";
 import axios from "axios";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { AddGroup, AddType } from "../../Components";
 import Header from "../../Components/Header";
@@ -711,6 +712,20 @@ function Location() {
     // setLocationCreatedByFilter(tempCreatedBy);
   }, [allCustomer]);
 
+  const handleAddressCoords = (data) => {
+    if (editAction) {
+      setAddressEdit(data.address);
+    } else {
+      setAddress(data.address);
+    }
+    let updatedValue = {};
+    updatedValue = { lat: data.lat, lng: data.lng };
+    setcoords((coords) => ({
+      ...coords,
+      ...updatedValue,
+    }));
+  }
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -798,12 +813,13 @@ function Location() {
                           <Form.Label>
                             Address <span className="require-star">*</span>
                           </Form.Label>
-                          <Form.Control
+                          {/* <Form.Control
                             type="name"
                             placeholder=""
                             value={Address}
                             onChange={(e) => autosuggest(e)}
-                          />
+                          /> */}
+                          <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
                           <Button
                             text="Allow access"
                             tone=""
@@ -818,7 +834,7 @@ function Location() {
                           Drag the map marker to point location. Address field
                           given above can be used to search location.
                         </p>
-                        {AutocompleteList.length > 0 ? (
+                        {/* {AutocompleteList.length > 0 ? (
                           <div class="dropdowndiv">
                             <ul className="dropdowndivul">
                               {AutocompleteList.map((todo, key) => {
@@ -841,7 +857,7 @@ function Location() {
                           </div>
                         ) : (
                           ""
-                        )}
+                        )} */}
                       </Col>
 
                       <Col lg={6} className="my-3">
@@ -1097,14 +1113,15 @@ function Location() {
                           <Form.Label>
                             Address <span className="require-star">*</span>
                           </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder={addressEdit}
-                            defaultValue={addressEdit}
-                            value={addressEdit}
-                            onChange={(e) => autosuggest(e)}
-                            readOnly={viewAction}
-                          />
+                          {!viewAction ?
+                            <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={addressEdit} setAddress={setAddressEdit} /> :
+                            <Form.Control
+                              type="name"
+                              placeholder={addressEdit}
+                              defaultValue={addressEdit}
+                              value={addressEdit}
+                              readOnly={viewAction}
+                            />}
                           {!viewAction ? (
                             <img
                               className="auto-location"
@@ -1116,30 +1133,6 @@ function Location() {
                             ""
                           )}
                         </div>
-                        {AutocompleteListEdit.length > 0 ? (
-                          <div class="dropdowndiv">
-                            <ul className="dropdowndivul">
-                              {AutocompleteListEdit.map((todo, key) => {
-                                return (
-                                  <li
-                                    key={key}
-                                    onClick={() =>
-                                      addMarkerToMap(
-                                        todo.lat,
-                                        todo.lng,
-                                        `${todo.title}`
-                                      )
-                                    }
-                                  >
-                                    {todo.title}
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          </div>
-                        ) : (
-                          ""
-                        )}
                       </Col>
 
                       <Col lg={12}>
@@ -1491,7 +1484,7 @@ function Location() {
                         <th>location Name</th>
                         <th>TYPE</th>
                         <th>ADDRESS</th>
-                        <th>customer(s)</th>
+                        {CheckIsItAccessible("menu", "customer") && <th>customer(s)</th>}
                         <th>DESCRIPTION (OPTIONAL)</th>
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -1518,7 +1511,7 @@ function Location() {
                               <td>
                                 <p className="address-data">{data.address}</p>
                               </td>
-                              <td>
+                              {CheckIsItAccessible("menu", "customer") && <td>
                                 <div className="customer-box">
                                   <span
                                     className="customer-list mb-1"
@@ -1526,7 +1519,7 @@ function Location() {
                                   >
                                     {data.customers.map((cust, index) => {
                                       if (index < 4) {
-                                        return <span key={index}>{cust.name}</span>;
+                                        return <><span key={index}>{cust.name}</span><br /></>;
                                       } else return null;
                                     })}
                                   </span>
@@ -1549,7 +1542,7 @@ function Location() {
                                     ""
                                   )}
                                 </div>
-                              </td>
+                              </td>}
                               <td>
                                 <p className="description-data">
                                   {data.description}

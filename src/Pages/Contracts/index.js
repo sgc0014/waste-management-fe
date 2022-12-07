@@ -138,6 +138,9 @@ function Contracts() {
   const [ContractCustomerEmail, setContractCustomerEmail] = useState("");
   const [existContactActionType, setexistContactActionType] = useState("");
   const [CurrentClickRole, setCurrentClickRole] = useState("");
+  const [oldEmail, setoldEmail] = useState("");
+  const [oldContractCustomerEmail, setoldContractCustomerEmail] = useState("");
+  const [oldContractAdminEmail, setoldContractAdminEmail] = useState("");
   const isLoading =
     loadingDeleteSingleCotnract || loadingSingleCotnract || showLoader;
   let ContractReadOnly = contractActionType === "view";
@@ -181,6 +184,8 @@ function Contracts() {
       setContractCustomerInvitation({});
       setContractAdminEmail("");
       setContractCustomerEmail("");
+      setoldContractCustomerEmail("");
+      setoldContractAdminEmail("");
       setCurrentClickRole("");
     }
 
@@ -235,7 +240,7 @@ function Contracts() {
 
   const InviteAnotherMember = () => {
     var newmember = ContactMembers;
-    newmember.push({ email: "", role: "", invited: false, added: false });
+    newmember.push({ email: "", oldemail: "", role: "", invited: false, added: false });
     setContactMembers([...newmember]);
   };
 
@@ -586,7 +591,7 @@ function Contracts() {
     if (allInvitedCustomerUser?.length > 0) {
       var newmember = [];
       allInvitedCustomerUser.map((customerData) => {
-        newmember.push({ email: customerData?.email, role: customerData?.role?.id, invited: true, added: true, user_id: customerData?.id, resend: false });
+        newmember.push({ email: customerData?.email, oldemail: customerData?.email, role: customerData?.role?.id, invited: true, added: true, user_id: customerData?.id, resend: false });
       });
       setContactMembers([...newmember]);
     }
@@ -653,7 +658,7 @@ function Contracts() {
     dispatch(ValidateDuplicateEmail({ email: email }));
   };
 
-  const handleResendMemberInvitation = (email, role, type, user_id = "") => {
+  const handleResendMemberInvitation = (email, oldemail, role, type, user_id = "") => {
     if (contractActionType === "edit") {
       let requiredCheck = false;
       let inx = 0;
@@ -665,6 +670,7 @@ function Contracts() {
         return false;
       }
       var InviteData = {
+        old_email: oldemail,
         email: email,
         contract: ContractId,
         // customer: CustomerId,
@@ -856,6 +862,7 @@ function Contracts() {
   useEffect(() => {
     if (singleInvitedServicreProvider.length > 0) {
       setContractCustomerEmail(singleInvitedServicreProvider[0]?.user?.email);
+      setoldContractCustomerEmail(singleInvitedServicreProvider[0]?.user?.email);
       let customerInvitation = {
         email: singleInvitedServicreProvider[0]?.user?.email,
         contract: ContractId,
@@ -876,6 +883,7 @@ function Contracts() {
         emailVal = singleInvitedServiceProviderAdmin?.user?.email
       }
       setContractAdminEmail(emailVal);
+      setoldContractAdminEmail(emailVal);
       let customerInvitation = {
         email: emailVal,
         contract: ContractId,
@@ -1706,6 +1714,7 @@ function Contracts() {
                                                     onClick={() =>
                                                       handleResendMemberInvitation(
                                                         ContractCustomerEmail,
+                                                        oldContractCustomerEmail,
                                                         "",
                                                         "customer"
                                                       )
@@ -1809,6 +1818,7 @@ function Contracts() {
                                                 onClick={() =>
                                                   handleResendMemberInvitation(
                                                     ContractAdminEmail,
+                                                    oldContractAdminEmail,
                                                     "",
                                                     "admin"
                                                   )
@@ -1921,6 +1931,7 @@ function Contracts() {
                                                       onClick={() =>
                                                         handleResendMemberInvitation(
                                                           data.email,
+                                                          data.oldemail,
                                                           data.role,
                                                           "customerUser",
                                                           data?.user_id

@@ -749,40 +749,25 @@ const SideBar = () => {
                                         </Nav>
                                       </Accordion.Body>
                                     </Accordion.Item>
-                                    {(localStorage.getItem("role") ===
-                                      "admin" || localStorage.getItem("role") ===
-                                      "serviceProvider" || localStorage.getItem("role") ===
-                                      "serviceProviderAdmin") &&
+                                    {
+                                      // (localStorage.getItem("role") ===
+                                      //   "admin" || localStorage.getItem("role") ===
+                                      //   "serviceProvider" || localStorage.getItem("role") ===
+                                      //   "serviceProviderAdmin") &&
+                                      //   (
                                       (CheckIsItAccessible("menu", "customer") ||
                                         CheckIsItAccessible(
                                           "menu",
                                           "customer_type"
-                                        )) ? (
-                                      <Accordion.Item eventKey="1">
-                                        <Accordion.Header>
-                                          {/* <TiGroup /> */}
-                                          <img src={listicon6} alt="" />
-                                          <Nav.Link
-                                            // onClick={() => navigate("/customers")}
-                                            className={
-                                              path === "/customers"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            Customers
-                                          </Nav.Link>
-                                        </Accordion.Header>
-                                        <Accordion.Body>
-                                          {CheckIsItAccessible(
-                                            "menu",
-                                            "customer"
-                                          ) ? (
-                                            <Nav className="">
+                                        ))
+                                        // ) 
+                                        ? (
+                                          <Accordion.Item eventKey="1">
+                                            <Accordion.Header>
+                                              {/* <TiGroup /> */}
+                                              <img src={listicon6} alt="" />
                                               <Nav.Link
-                                                onClick={() =>
-                                                  navigate("/customers")
-                                                }
+                                                // onClick={() => navigate("/customers")}
                                                 className={
                                                   path === "/customers"
                                                     ? "active"
@@ -791,36 +776,55 @@ const SideBar = () => {
                                               >
                                                 Customers
                                               </Nav.Link>
-                                            </Nav>
-                                          ) : (
-                                            ""
-                                          )}
-                                          {CheckIsItAccessible(
-                                            "menu",
-                                            "customer_type"
-                                          ) ? (
-                                            <Nav className="">
-                                              <Nav.Link
-                                                onClick={() =>
-                                                  navigate("/customertypes")
-                                                }
-                                                className={
-                                                  path === "/customertypes"
-                                                    ? "active"
-                                                    : ""
-                                                }
-                                              >
-                                                Customers Type
-                                              </Nav.Link>
-                                            </Nav>
-                                          ) : (
-                                            ""
-                                          )}
-                                        </Accordion.Body>
-                                      </Accordion.Item>
-                                    ) : (
-                                      ""
-                                    )}
+                                            </Accordion.Header>
+                                            <Accordion.Body>
+                                              {CheckIsItAccessible(
+                                                "menu",
+                                                "customer"
+                                              ) ? (
+                                                <Nav className="">
+                                                  <Nav.Link
+                                                    onClick={() =>
+                                                      navigate("/customers")
+                                                    }
+                                                    className={
+                                                      path === "/customers"
+                                                        ? "active"
+                                                        : ""
+                                                    }
+                                                  >
+                                                    Customers
+                                                  </Nav.Link>
+                                                </Nav>
+                                              ) : (
+                                                ""
+                                              )}
+                                              {CheckIsItAccessible(
+                                                "menu",
+                                                "customer_type"
+                                              ) ? (
+                                                <Nav className="">
+                                                  <Nav.Link
+                                                    onClick={() =>
+                                                      navigate("/customertypes")
+                                                    }
+                                                    className={
+                                                      path === "/customertypes"
+                                                        ? "active"
+                                                        : ""
+                                                    }
+                                                  >
+                                                    Customers Type
+                                                  </Nav.Link>
+                                                </Nav>
+                                              ) : (
+                                                ""
+                                              )}
+                                            </Accordion.Body>
+                                          </Accordion.Item>
+                                        ) : (
+                                          ""
+                                        )}
                                     {CheckIsItAccessible("menu", "vehicle") ||
                                       CheckIsItAccessible(
                                         "menu",

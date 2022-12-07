@@ -215,11 +215,12 @@ const Users = () => {
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("An invitation was successfully sent to this user.");
-    } else {
-      if (successInviteCustomerUser?.data?.detail) {
-        toast.error(successAddCustomerUser?.data?.detail);
-      }
-    }    // eslint-disable-next-line react-hooks/exhaustive-deps
+    } else if (successInviteCustomerUser?.status === 400 || successInviteCustomerUser?.status === 409 || successInviteCustomerUser?.status === 403) {
+      // if (successInviteCustomerUser?.data?.detail != "") {
+      toast.error(successInviteCustomerUser?.data?.detail);
+      dispatch(setInitialVal());
+      // }
+    }
   }, [successInviteCustomerUser]);
 
   const handleUserUpdate = (id) => {
@@ -255,10 +256,10 @@ const Users = () => {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    if (!Password) {
-      toast.error("Please Enter Password");
-      requiredCheck = true;
-    }
+    // if (!Password) {
+    //   toast.error("Please Enter Password");
+    //   requiredCheck = true;
+    // }
     if (!Role) {
       toast.error("Please select role");
       requiredCheck = true;
@@ -270,7 +271,7 @@ const Users = () => {
       first_name: FirstName,
       last_name: LastName,
       email: Email,
-      password: Password,
+      // password: Password,
       role: Role,
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
@@ -657,7 +658,7 @@ const Users = () => {
                       />
                     </Form.Group>
                   </Col>
-                  {ActionType !== "invite" ? (
+                  {(ActionType !== "invite" && ActionType !== "edit") ? (
                     <Col lg={6}>
                       <Form.Group className="mb-3" controlId="">
                         <Form.Label>
