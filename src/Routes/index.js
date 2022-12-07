@@ -30,7 +30,7 @@ import General from "../Pages/AdminDashboard/general";
 import SLA from "../Pages/AdminDashboard/sla";
 import AdminContract from "../Pages/AdminDashboard/contract";
 import CustomFields from "../Pages/AdminDashboard/customfields";
-import Dashboard from "../Pages/Dashboard";
+import Dashboard from "../Pages/Dashboard1.1";
 import { Routes } from "react-router-dom";
 import { PrivateRoute } from "./PrivateRoutes";
 import { PublicRoute } from "./PublicRoutes";
