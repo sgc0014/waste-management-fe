@@ -55,6 +55,7 @@ import "../../Css/Vehicles.css";
 import "../../Css/HomeScreen.css";
 import { Link, useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import moment from "moment";
 
 let PageSize = 10;
 
@@ -1616,6 +1617,7 @@ function Vehicles() {
                         <th>Customer</th>
                         {/* <th>Driver</th> */}
                         <th>CREATED BY</th>
+                        <th>CREATED AT</th>
                         <th>Action</th>
                       </tr>
                     </thead>
@@ -1679,16 +1681,6 @@ function Vehicles() {
                                                 );
                                               }
                                             )}
-                                          {/* //{" "}
-                                        <li>
-                                          // Wed : <span>09:00-12:00</span> //{" "}
-                                        </li>
-                                        //{" "}
-                                        <li>
-                                          // Thur : <span>09:00-12:00</span>
-                                          // <span>13:00-16:00</span>
-                                          //{" "}
-                                        </li> */}
                                         </ul>
                                       </div>
                                     ) : null}
@@ -1705,6 +1697,13 @@ function Vehicles() {
                                 ))}
                               </td>
                               <td>{data?.created_by?.email}</td>
+                              <td>
+                                <p className="date-data">
+                                  {moment(data.updatedAt).format(
+                                    "DD-MM-YYYY hh:mm:ss"
+                                  )}
+                                </p>
+                              </td>
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
