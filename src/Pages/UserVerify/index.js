@@ -240,7 +240,7 @@ function UserVerify() {
                 </div>
               </div>
             </Col>
-            <Col md={6} className="pe-0 d-none d-md-block">
+            <Col md={6} className=" d-none d-md-block">
               <div className="login-image">
                 <img src={loginImage} className="img-fluid" alt="" />
               </div>
