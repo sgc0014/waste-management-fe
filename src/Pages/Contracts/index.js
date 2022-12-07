@@ -195,9 +195,14 @@ function Contracts() {
   }, [currentAction]);
 
   useEffect(() => {
-    dispatch(getCountryInfo());
+    if (showAddNewContract) {
+      dispatch(getCountryInfo());
+      dispatch(getAllRoles());
+      dispatch(GetServiceLevel());
+      dispatch(GetServices());
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [showAddNewContract]);
 
   useEffect(() => {
     setCountryOptions(countryData);
@@ -222,9 +227,9 @@ function Contracts() {
   }, [ContactMembers]);
 
   useEffect(() => {
-    dispatch(getAllRoles());
-    dispatch(GetServiceLevel());
-    dispatch(GetServices());
+    // dispatch(getAllRoles());
+    // dispatch(GetServiceLevel());
+    // dispatch(GetServices());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location]);
 
