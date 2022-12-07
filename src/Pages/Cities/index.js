@@ -980,7 +980,7 @@ function Cities() {
             </Row>
           }
 
-          <Row className="mt-3">
+          <Row>
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
@@ -1308,7 +1308,7 @@ function Cities() {
                                       </Button>
                                     </Col>
                                   </Row>
-                                  <Row className="mt-3">
+                                  <Row>
                                     <Col lg={4} md={4}>
                                       <ul className="show-location-list">
                                         <li>

@@ -823,7 +823,7 @@ ul.header-pagination {
   font-size: 14px;
   color: #82828b;
   gap: 3px;
-  margin-bottom: 9px;
+  margin-bottom: 0;
 }
 
 .pagination .page-item .page-link {
@@ -1225,6 +1225,7 @@ p.description-data {
   /* .dashboard-top-header{
     display: block;
   } */
+  
 }
 
 @media (max-width: 575px) {

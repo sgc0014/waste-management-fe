@@ -544,7 +544,7 @@ const Users = () => {
               </div>
             </Col>
           </Row>
-          <Row className="mt-3">{/* <DataTable /> */}</Row>
+          <Row>{/* <DataTable /> */}</Row>
           <Modal
             className="delete-location"
             show={showDeleteModal}

@@ -655,7 +655,7 @@ function LocationTypeGroup() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 {/* <div className="loader"></div> */}

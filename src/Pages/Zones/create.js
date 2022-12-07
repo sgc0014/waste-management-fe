@@ -527,7 +527,7 @@ const AddZone = () => {
               <Header />
             </Col>
           </Row>
-          <Row className="mt-3">
+          <Row>
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp">
                 <div className="zone-top">

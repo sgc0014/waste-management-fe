@@ -733,7 +733,7 @@ function Zones() {
               </div>
             </Col>
           </Row>
-          <Row className="mt-3">{/* <DataTable /> */}</Row>
+          <Row>{/* <DataTable /> */}</Row>
         </Container>
 
         <ToastContainer />

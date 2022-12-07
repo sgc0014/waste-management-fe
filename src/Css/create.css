@@ -2,15 +2,13 @@
 
 .zone-list-wrp {
   background-color: #fff;
-  margin-top: 30px;
+  margin-top: 28px;
   border-radius: 20px;
 }
 
 .vehicle-label .form-label {
   font-weight: 500;
 }
-
-
 
 .zone-list-wrp .search-box input {
   background-color: #f1f8fb;
@@ -200,7 +198,7 @@ button.view-control-btn {
   flex-wrap: wrap;
   gap: 10px 0;
   justify-content: space-between;
-  padding: 25px 25px 5px 25px;
+  padding: 29px 13px 5px 20px;
 }
 
 button.zone-btn {
