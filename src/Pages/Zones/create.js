@@ -105,6 +105,15 @@ const AddZone = () => {
   let PageSize = 10;
 
   const handleAddZones = () => {
+    setAddress("");
+    setFeature({ lat: -34.397, lng: 150.644 });
+    setMarkerIcon("");
+    setZoneTypesName("");
+    setZoneType("");
+    setPolygonFeature([]);
+    setSelectedVehicles([]);
+    setSelectedVehicleGroups([]);
+    setCustomers([]);
     dispatch(getZoneTypesList());
     dispatch(getAllVehicleGroups());
     handleShow();
