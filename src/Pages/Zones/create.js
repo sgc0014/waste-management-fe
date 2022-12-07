@@ -536,7 +536,7 @@ const AddZone = () => {
               <Header />
             </Col>
           </Row>
-          <Row className="mt-3">
+          <Row>
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp">
                 <div className="zone-top">
@@ -564,27 +564,7 @@ const AddZone = () => {
                     <Modal.Body>
                       <Form>
                         <Row>
-                          <Col lg={12}>
-                            <Form.Group className="location-select">
-                              <Form.Label>
-                                Address <span className="require-star">*</span>{" "}
-                              </Form.Label>
-
-                              {/* <Form.Control
-                                type="text"
-                                placeholder=""
-                                value={Address}
-                                autoComplete="address-line1"
-                                onChange={(e) => setAddress(e.target.value)}
-                                id="address-pac-input"
-                              /> */}
-                              <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
-                            </Form.Group>
-                            <p className="location-sub-text">
-                              Drag the map marker to point location. Address
-                              field given above can be used to search location.
-                            </p>
-                          </Col>
+                         
 
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
@@ -621,6 +601,28 @@ const AddZone = () => {
                                 ))}
                               </Form.Select>
                             </Form.Group>
+                          </Col>
+
+                          <Col lg={12}>
+                            <Form.Group className="location-select">
+                              <Form.Label>
+                                Address <span className="require-star">*</span>{" "}
+                              </Form.Label>
+
+                              {/* <Form.Control
+                                type="text"
+                                placeholder=""
+                                value={Address}
+                                autoComplete="address-line1"
+                                onChange={(e) => setAddress(e.target.value)}
+                                id="address-pac-input"
+                              /> */}
+                              <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
+                            </Form.Group>
+                            <p className="location-sub-text">
+                              Drag the map marker to point location. Address
+                              field given above can be used to search location.
+                            </p>
                           </Col>
 
                           <Col lg={9}>

@@ -980,7 +980,7 @@ function Cities() {
             </Row>
           }
 
-          <Row className="mt-3">
+          <Row>
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
@@ -1308,7 +1308,7 @@ function Cities() {
                                       </Button>
                                     </Col>
                                   </Row>
-                                  <Row className="mt-3">
+                                  <Row>
                                     <Col lg={4} md={4}>
                                       <ul className="show-location-list">
                                         <li>
@@ -1585,7 +1585,8 @@ function Cities() {
                                                   </p>
 
                                                   <Button
-                                                    className="btn-remove btn-edit"
+                                                    className="btn-edit"
+                                                    variant=""
                                                     onClick={() => {
                                                       handleEditCityContact(
                                                         customer
@@ -1603,6 +1604,7 @@ function Cities() {
 
                                                   <Button
                                                     className="btn-remove"
+                                                    variant=""
                                                     onClick={() =>
                                                       handleDeleteCityContact(
                                                         customer.id
@@ -1768,7 +1770,7 @@ function Cities() {
                                           </div>
                                           <div className="model-footer-right">
                                             <Button
-                                              className="btn-fill"
+                                              className="btn-outline"
                                               variant=""
                                               onClick={() =>
                                                 handleDeleteCityContact(

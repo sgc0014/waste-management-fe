@@ -186,7 +186,8 @@ export const getAllCustomerTypesResponse = (allCustomerTypes) => {
 export const AddCustomerType = (data) => (dispatch) =>
   axios
     .post("/contract/AddCustomerType/", data)
-    .then((response) => dispatch(getAddCustomerTypesResponse(response.status)));
+    .then((response) => dispatch(getAddCustomerTypesResponse(response)))
+    .catch((error) => dispatch(getAddCustomerTypesResponse(error.response)));
 
 export const getAddCustomerTypesResponse = (allCustomerTypes) => {
   return { type: GET_SUCCESS_ADD_CUSTOMER_TYPE, payload: allCustomerTypes };

@@ -276,7 +276,7 @@ button.city-location-btn-clear:hover {
     margin-bottom: 15px;
 }
 
-.btn-remove {
+.btn-remove, .btn-edit {
     background-color: #F5F8FA;
     border-radius: 5.525px;
     border: none;
@@ -335,10 +335,16 @@ button.london-btn.btn-null.btn.btn {
     width: 100%;
     margin-bottom: 20px;
 }
-
-button.btn-remove:hover {
-    background-color: #F5F8FA;
-    color: #7E8299;
+.contact-box .btn-edit:hover, .contact-box .btn-edit:active{
+    background-color: #7239EA !important;
+    color: #fff !important;
+}
+.contact-box .btn-edit:hover img, .contact-box .btn-remove:hover img{
+    filter: brightness(10);
+}
+.contact-box .btn-remove:hover, .contact-box .btn-remove:active{
+    background-color: #F1416C;
+    color: #fff;
 }
 
 .contact-profile-details h3 {

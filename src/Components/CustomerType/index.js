@@ -83,12 +83,15 @@ const CustomerType = (props) => {
   }, [SingleCustomerType]);
 
   useEffect(() => {
-    if (successAddCustomerType === 201) {
+    if (successAddCustomerType.status === 201) {
       setCustomerTypeName("");
       setCustomerTypeDesc("");
       if (AddButtonType === "save") {
         handleClose();
       }
+    }
+    else if (successAddCustomerType.status === 409 || successAddCustomerType.status === 500 || successAddCustomerType.status === 404) {
+      toast.error(successAddCustomerType.data.detail);
     }
   }, [successAddCustomerType]);
 
