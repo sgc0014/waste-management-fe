@@ -669,6 +669,12 @@ function Vehicles() {
     VehicleZone && VehicleZone?.map((data) => tempZones.push(data.id));
     VehicleZoneGroup &&
       VehicleZoneGroup?.map((data) => tempZoneGroups.push(data.id));
+    VehicleLocation &&
+      VehicleLocation?.forEach((data) => tempLinkLocation.push(data.id));
+    VehicleLocationType &&
+      VehicleLocationType?.forEach((data) =>
+        tempLinkLocationType.push(data.id)
+      );
 
     var scheduleData = {};
     Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
@@ -692,8 +698,8 @@ function Vehicles() {
       customer: tempCustomers,
       link_zone: tempZones,
       link_zonegroup: tempZoneGroups,
-      link_location_type: VehicleLocationType,
-      link_location: VehicleLocation,
+      link_location_type: tempLinkLocationType,
+      link_location: tempLinkLocation,
       link_object: VehicleObject,
     };
     dispatch(updateVehicle(vehicleData, ActionId));
