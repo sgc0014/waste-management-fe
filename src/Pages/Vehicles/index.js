@@ -663,6 +663,8 @@ function Vehicles() {
     let tempCustomers = [];
     let tempZones = [];
     let tempZoneGroups = [];
+    let tempLinkLocation = [];
+    let tempLinkLocationType = [];
     VehicleCity && VehicleCity?.map((data) => tempCities.push(data.id));
     VehicleCustomer &&
       VehicleCustomer?.map((data) => tempCustomers.push(data.id));
