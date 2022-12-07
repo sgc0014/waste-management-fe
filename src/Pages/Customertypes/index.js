@@ -518,7 +518,7 @@ function Customertypes() {
                         {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
-                            className="btn btn-fill"
+                            className="btn btn-opacity"
                             onClick={handleAddCustomer}
                           >
                             <img src={addIconColor} alt="" /> Add Customer
@@ -527,7 +527,7 @@ function Customertypes() {
                         {CheckIsItAccessible("add", "customer_type") && (
                           <Button
                             variant=""
-                            className="btn btn-opacity"
+                            className="btn btn-fill"
                             onClick={handleAddCustomerType}
                           >
                             <img src={addIconColor} alt="" /> Add Customer Type
