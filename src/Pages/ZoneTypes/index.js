@@ -644,10 +644,10 @@ function Zones() {
                                   {data.description}
                                 </p>
                               </td>
-                              <td>{data.created_by.username}</td>
+                              <td>{data?.created_by?.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.createdAt).format(
+                                  {moment(data.updatedAt).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>

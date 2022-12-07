@@ -27,6 +27,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import CustomPagination from "../../CustomPagination";
 import "../../Css/Customertypes.css";
+import moment from "moment";
 import { ToastContainer, toast } from "react-toastify";
 import { CustomerType } from "../../Components";
 import {
@@ -550,7 +551,7 @@ function Customertypes() {
                         <th>CUSTOMER TYPE Name</th>
                         <th>DESCRIPTION</th>
                         <th>CREATED BY</th>
-
+                        <th>CREATED AT</th>
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -570,11 +571,18 @@ function Customertypes() {
                             </td>
                             <td>{data.name}</td>
                             <td>
-                            <p className="description-data">
-                              {data.description}
+                              <p className="description-data">
+                                {data.description}
                               </p>
-                              </td>
-                            <td>{data.created_by.email}</td>
+                            </td>
+                            <td>{data?.created_by?.email}</td>
+                            <td>
+                              <p className="date-data">
+                                {moment(data.updatedAt).format(
+                                  "DD-MM-YYYY hh:mm:ss"
+                                )}
+                              </p>
+                            </td>
                             <td>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -585,41 +593,41 @@ function Customertypes() {
                                     "view",
                                     "customer_type"
                                   ) && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() =>
-                                        actionCustomerOpen(data.id, "view")
-                                      }
-                                    >
-                                      View
-                                    </Dropdown.Item>
-                                  )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          actionCustomerOpen(data.id, "view")
+                                        }
+                                      >
+                                        View
+                                      </Dropdown.Item>
+                                    )}
                                   {CheckIsItAccessible(
                                     "edit",
                                     "customer_type"
                                   ) && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() =>
-                                        actionCustomerOpen(data.id, "edit")
-                                      }
-                                    >
-                                      Edit
-                                    </Dropdown.Item>
-                                  )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          actionCustomerOpen(data.id, "edit")
+                                        }
+                                      >
+                                        Edit
+                                      </Dropdown.Item>
+                                    )}
                                   {CheckIsItAccessible(
                                     "delete",
                                     "customer_type"
                                   ) && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() =>
-                                        handleDeleteCustomerType(data.id)
-                                      }
-                                    >
-                                      Delete
-                                    </Dropdown.Item>
-                                  )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleDeleteCustomerType(data.id)
+                                        }
+                                      >
+                                        Delete
+                                      </Dropdown.Item>
+                                    )}
                                 </Dropdown.Menu>
                               </Dropdown>
                             </td>
