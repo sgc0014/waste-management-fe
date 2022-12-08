@@ -3,6 +3,7 @@ import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
 import styles from "../layout.module.css";
+import Calendar from './Calendar';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -106,9 +107,11 @@ function When({ toggleExpand, expand,
             <Box
               component={Paper}
               p={'20px'}
-              style={{ borderRadius: '30px' }}
+              sx={{ borderRadius: '30px' }}
+              width={"860px"}
+              boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
             >
-              when
+              <Calendar />
             </Box>
           </Grow>
         )}

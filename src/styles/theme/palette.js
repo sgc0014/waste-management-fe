@@ -6,7 +6,7 @@ const palette = {
     main: '#FFFFFF'
   },
   text: {
-    primary: '#000',
+    primary: '#181C32',
   },
   success: {
     main: "#41C76D"
