@@ -378,7 +378,7 @@ function Zones() {
             <Col lg={12}>
               <Header />
             </Col>
-            <Col lg={12} className="mt-3">
+            <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
