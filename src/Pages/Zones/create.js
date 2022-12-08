@@ -515,8 +515,11 @@ const AddZone = () => {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getZoneList(queryString));
     }
-    dispatch(getZoneList(queryString));
+    else {
+      dispatch(getZoneList());
+    }
   }, [SearchFilter]);
 
   const handleAddressCoords = (data) => {
