@@ -388,6 +388,7 @@ function Location() {
       dispatch(getLocationDetail());
     } else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
       toast.error(successAddLocation.data.detail);
+      dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
   // End Add Location function
