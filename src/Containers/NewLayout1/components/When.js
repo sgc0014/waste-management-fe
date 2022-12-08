@@ -1,10 +1,33 @@
-import { Grow, Paper, Popper, Typography } from '@mui/material';
+import { Grow, Paper, Popper, styled, Typography as MuiTypography } from '@mui/material';
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
 import styles from "../layout.module.css";
 
+const Typography = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'open',
+})(({ theme, open, expand }) => ({
+  fontSize: '15px',
+  fontWeight: 400,
+  lineHeight: '22.5px'
 
+}));
+const Typography1 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'active',
+})(({ theme, active }) => ({
+  fontSize: '14px',
+  fontWeight: 500,
+  lineHeight: '18px'
+
+}));
+const Typography2 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'active',
+})(({ theme, active }) => ({
+  fontSize: '12px',
+  fontWeight: 500,
+  lineHeight: '18px'
+
+}));
 
 function When({ toggleExpand, expand,
   activeTab, setActiveTab,
@@ -41,8 +64,16 @@ function When({ toggleExpand, expand,
             })}
 
           >
-            <Typography color="black">Compare</Typography>
-            <Typography color="black">Wekkmonth</Typography>
+            <Typography1 color="black">Compare</Typography1>
+
+            {activeTab === 'when' ?
+              <Typography1 color="black">
+                Week, Month
+
+              </Typography1>
+              :
+              <Typography2 color="black">Week, Month</Typography2>
+            }
           </Box>
         )}
       </Box>

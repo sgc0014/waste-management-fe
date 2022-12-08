@@ -8,6 +8,9 @@ const palette = {
   text: {
     primary: '#000',
   },
+  success: {
+    main: "#41C76D"
+  }
 };
 
 export default palette;

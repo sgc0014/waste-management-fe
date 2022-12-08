@@ -1,4 +1,4 @@
-import { Button, Grow, IconButton, Paper, Popper, Typography } from '@mui/material';
+import { Button, Grow, IconButton, Paper, Popper, styled, Typography as MuiTypography } from '@mui/material';
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
@@ -6,6 +6,30 @@ import charger from '../../../assets/images/charger.svg'
 import styles from "../layout.module.css";
 
 
+const Typography = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'open',
+})(({ theme, open, expand }) => ({
+  fontSize: '15px',
+  fontWeight: 400,
+  lineHeight: '22.5px'
+
+}));
+const Typography1 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'active',
+})(({ theme, active }) => ({
+  fontSize: '14px',
+  fontWeight: 500,
+  lineHeight: '18px'
+
+}));
+const Typography2 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'active',
+})(({ theme, active }) => ({
+  fontSize: '12px',
+  fontWeight: 500,
+  lineHeight: '18px'
+
+}));
 
 function What({ toggleExpand, expand,
   activeTab, setActiveTab,
@@ -53,8 +77,15 @@ function What({ toggleExpand, expand,
 
               <Box>
 
-                <Typography color="black">Select</Typography>
-                <Typography color="black">Measure</Typography>
+                <Typography1 color="black">Select</Typography1>
+                {activeTab !== 'what' ?
+                  <Typography1 color="black">
+                    Measure
+
+                  </Typography1>
+                  :
+                  <Typography2 color="black">Bins</Typography2>
+                }
               </Box>
               <Box>
                 <Button sx={{
