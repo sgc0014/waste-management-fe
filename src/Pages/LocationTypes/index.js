@@ -206,8 +206,11 @@ function LocationTypes() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getLocationTypesList(queryString));
     }
-    dispatch(getLocationTypesList(queryString));
+    else {
+      dispatch(getLocationTypesList());
+    }
   }, [SearchFilter]);
 
   useEffect(() => {

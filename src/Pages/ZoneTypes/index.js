@@ -315,8 +315,11 @@ function Zones() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getZoneTypesList(queryString));
     }
-    dispatch(getZoneTypesList(queryString));
+    else {
+      dispatch(getZoneTypesList());
+    }
   }, [SearchFilter]);
 
   const handleMultipleZoneTypeDelete = () => {

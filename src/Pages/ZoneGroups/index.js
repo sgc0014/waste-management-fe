@@ -269,8 +269,11 @@ function ZoneGroup() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getZoneGroupList(queryString));
     }
-    dispatch(getZoneGroupList(queryString));
+    else {
+      dispatch(getZoneGroupList());
+    }
   }, [SearchFilter]);
 
   useEffect(() => {
