@@ -1209,7 +1209,7 @@ function Cities() {
                             <div className="city-location-left">
                               <h3>{selectedCityDetails?.name}</h3>
                               <p>
-                                <img src={locationIcon} alt="" /> London, UK
+                                <img src={locationIcon} alt="" /> {selectedCityDetails?.city_coordinates?.display_name}
                               </p>
                             </div>
                             <div className="city-location-right mb-2">
