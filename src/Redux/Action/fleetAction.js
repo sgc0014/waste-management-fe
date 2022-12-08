@@ -20,9 +20,9 @@ import {
 } from "./types.js";
 
 // Get all vehicles
-export const getAllVehicles = () => (dispatch) =>
+export const getAllVehicles = (queryString = "") => (dispatch) =>
   axios
-    .get("/fleet/allVehicles/")
+    .get("/fleet/allVehicles/" + queryString)
     .then((response) => dispatch(getAllVehiclesResponse(response.data)));
 
 export const getAllVehiclesResponse = (allVehicles) => {

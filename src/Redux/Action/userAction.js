@@ -173,9 +173,9 @@ export const getSelectedUserDeleteResponse = (AddedCustomer) => {
 };
 
 // Get all customer types
-export const getAllCustomerTypes = () => (dispatch) =>
+export const getAllCustomerTypes = (queryString = "") => (dispatch) =>
   axios
-    .get("/contract/allCustomerType/")
+    .get("/contract/allCustomerType/" + queryString)
     .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));
 
 export const getAllCustomerTypesResponse = (allCustomerTypes) => {

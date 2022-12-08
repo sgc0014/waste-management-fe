@@ -77,6 +77,8 @@ function Customertypes() {
   const [ButtonType, setButtonType] = useState("");
   const [CustZone, setCustZone] = useState([]);
   const [showAddCustomer, setshowAddCustomer] = useState(false);
+  const [SearchFilter, setSearchFilter] = useState("");
+  const [CustomerCreatedByFilter, setCustomerCreatedByFilter] = useState([]);
   // const [CustZoneGroup, setCustZoneGroup] = useState([]);
 
   const [showFilterModal1, setShowFilterModal1] = useState(false);
@@ -322,6 +324,43 @@ function Customertypes() {
     }
   };
 
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+      dispatch(getAllCustomerTypes(queryString));
+    }
+    else {
+      dispatch(getAllCustomerTypes());
+    }
+  }, [SearchFilter]);
+
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allCustomerType?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if (CreatedByFilter.length === 0) {
+      setCustomerCreatedByFilter(tempCreatedBy);
+    }
+  }, [allCustomerType]);
+
+  const applyFilter = (event) => {
+    let queryString = "";
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    dispatch(getAllCustomerTypes(queryString));
+    setShowFilterModal1(false);
+  };
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -358,7 +397,7 @@ function Customertypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                     </Form.Group>
                     {/* <Button
                       variant=""
@@ -439,27 +478,6 @@ function Customertypes() {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={LocationTypeFilter}
-                                  onChange={(e) =>
-                                    setLocationTypeFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Type</option>
-                                  <option value="">1</option>
-                                  <option value="">2</option>
-                                  {/* {LocationTypeAndCreatedByFilter?.results?.map(
-                                    (data) => (
-                                      <option value={data?.type?.id}>
-                                        {data?.type?.name}
-                                      </option>
-                                    )
-                                  )} */}
-                                </Form.Select>
-                              </Col>
-                              <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
                                   aria-label="Default select example"
@@ -469,9 +487,12 @@ function Customertypes() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {allCustomerType?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
-                                      {data?.created_by?.email}
+                                  {CustomerCreatedByFilter?.map((data, key) => (
+                                    <option
+                                      key={key}
+                                      value={data?.id}
+                                    >
+                                      {data?.name}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -488,8 +509,8 @@ function Customertypes() {
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn">
-                                Save Place
+                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>
+                                Apply
                               </button>
                             </div>
                           </div>

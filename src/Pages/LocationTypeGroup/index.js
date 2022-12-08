@@ -314,8 +314,11 @@ function LocationTypeGroup() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getLocationGroupsList(queryString));
     }
-    dispatch(getLocationGroupsList(queryString));
+    else {
+      dispatch(getLocationGroupsList());
+    }
   }, [SearchFilter]);
 
   useEffect(() => {

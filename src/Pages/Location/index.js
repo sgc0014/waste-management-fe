@@ -168,8 +168,11 @@ function Location() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getLocationDetail(queryString));
     }
-    dispatch(getLocationDetail(queryString));
+    else {
+      dispatch(getLocationDetail());
+    }
     // dispatch(getLocationDetail({}, SearchFilter));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SearchFilter]);

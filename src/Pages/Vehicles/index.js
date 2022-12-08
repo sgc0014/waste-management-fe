@@ -117,6 +117,13 @@ function Vehicles() {
   const [ActionType, setActionType] = useState("");
   const [SelectedSchedule, setSelectedSchedule] = useState("");
   const [ObjectOptions, setObjectOptions] = useState([]);
+  const [SearchFilter, setSearchFilter] = useState("");
+  const [VehicleCreatedByFilter, setVehicleCreatedByFilter] = useState([]);
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [CustomersFilter, setCustomersFilter] = useState([]);
+  const [FilterVehicleStatus, setFilterVehicleStatus] = useState("");
+  const [FilterVehicleCity, setFilterVehicleCity] = useState([]);
+
   const scheValue = {
     Sunday: { split: false, Checked: false, working_hours: [] },
     Monday: { split: false, Checked: false, working_hours: [] },
@@ -803,6 +810,70 @@ function Vehicles() {
     });
   };
 
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.forEach((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
+
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+      dispatch(getAllVehicles(queryString));
+    }
+    else {
+      dispatch(getAllVehicles());
+    }
+  }, [SearchFilter]);
+
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allVehicle?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if (CreatedByFilter.length === 0) {
+      setVehicleCreatedByFilter(tempCreatedBy);
+    }
+  }, [allVehicle]);
+
+  const applyFilter = (event) => {
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let tempCities = [];
+    FilterVehicleCity &&
+      FilterVehicleCity?.map((data) => tempCities.push(data.id));
+    let queryString = "";
+    if (FilterVehicleStatus !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'status=' + FilterVehicleStatus;
+    }
+    if (tempCities.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'link_city=' + tempCities.join(",");
+    }
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+    }
+    // setFilterModal(true);
+    dispatch(getAllVehicles(queryString));
+    setShowFilterModal1(false);
+  };
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -1472,18 +1543,14 @@ function Vehicles() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                     </Form.Group>
-
-                    {/* <Button variant="" className="btn btn-filter btn">
-                      <HiFilter /> Filter
-                    </Button> */}
 
                     <div className="filter-box">
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setShowFilterModal1(!false)}
+                        onClick={() => { setShowFilterModal1(!false); dispatch(getAllCustomers()); dispatch(getAllCities()); }}
                       >
                         <HiFilter /> Filter
                       </Button>
@@ -1498,24 +1565,52 @@ function Vehicles() {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
-                                <Form.Label>Location Type</Form.Label>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative">
+                                  {" "}
+                                  <button className="add-location-icon">
+                                    {" "}
+                                    <img
+                                      src={addLocation}
+                                      className
+                                      alt=""
+                                    />{" "}
+                                  </button>{" "}
+                                </div>
+                              </Col>
+                              <Col lg={12}>
+                                <Form.Label>Cities</Form.Label>
+                                <Multiselect
+                                  options={allCity?.results}
+                                  displayValue="name"
+                                  selectedValues={FilterVehicleCity}
+                                  onSelect={(data) => setFilterVehicleCity(data)}
+                                  onRemove={(data) => setFilterVehicleCity(data)}
+                                />
+                                <div className="position-relative">
+                                  <button className="add-location-icon">
+                                    <img src={addLocation} className alt="" />
+                                  </button>
+                                </div>
+                              </Col>
+                              <Col lg={12}>
+                                <Form.Label>Status</Form.Label>
                                 <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={LocationTypeFilter}
-                                  onChange={(e) =>
-                                    setLocationTypeFilter(e.target.value)
-                                  }
+                                  onChange={(e) => setFilterVehicleStatus(e.target.value)}
+                                  defaultValue={FilterVehicleStatus}
+                                  value={FilterVehicleStatus}
                                 >
-                                  <option value="">Select Type</option>
-                                  <option value="">1</option>
-                                  <option value="">2</option>
-                                  {/* {LocationTypeAndCreatedByFilter?.results?.map(
-                                    (data) => (
-                                      <option value={data?.type?.id}>
-                                        {data?.type?.name}
-                                      </option>
-                                    )
-                                  )} */}
+                                  <option value="">Select status</option>
+                                  <option value="Online">Online</option>
+                                  <option value="Offline">Offline</option>
+                                  <option value="Working">Working</option>
                                 </Form.Select>
                               </Col>
                               <Col lg={12}>
@@ -1528,7 +1623,7 @@ function Vehicles() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {getAllCustomerTypes?.results?.map((data) => (
+                                  {VehicleCreatedByFilter?.results?.map((data) => (
                                     <option value={data?.created_by?.id}>
                                       {data?.created_by?.email}
                                     </option>
@@ -1547,8 +1642,8 @@ function Vehicles() {
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn">
-                                Save Place
+                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>
+                                Apply
                               </button>
                             </div>
                           </div>
