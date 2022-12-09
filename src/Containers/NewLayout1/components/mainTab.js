@@ -25,8 +25,11 @@ function MainTab({ toggleExpand, expand
       display={'flex'}
       flexDirection={'column'}
       gridGap={'26px'}
+
     >
-      <Box display={'flex'} justifyContent={'center'} gridGap={'32px'}>
+      <Box
+
+        display={'flex'} justifyContent={'center'} gridGap={'32px'}>
         <Tabs value={navValue} onChange={handleChange}>
           <Tab label="Specifications" color='black' />
           <Tab label="Name" />

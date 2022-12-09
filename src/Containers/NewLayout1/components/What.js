@@ -4,7 +4,8 @@ import clsx from 'clsx';
 import React from 'react';
 import charger from '../../../assets/images/charger.svg'
 import styles from "../layout.module.css";
-
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -28,6 +29,14 @@ const Typography2 = styled(MuiTypography, {
   fontSize: '12px',
   fontWeight: 500,
   lineHeight: '18px'
+
+}));
+const Typography3 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'active',
+})(({ theme, active }) => ({
+  fontSize: '16px',
+  fontWeight: 500,
+  lineHeight: '18.72px'
 
 }));
 
@@ -96,6 +105,7 @@ function What({ toggleExpand, expand,
                   <img src={charger} alt="charger" />
                   <Typography
                     variant={"subtitle1"}
+                    sx={{ marginLeft: '6px' }}
                   >Show</Typography>
 
                 </Button>
@@ -112,8 +122,7 @@ function What({ toggleExpand, expand,
         transition
         placement="bottom"
         disablePortal={false}
-
-        style={{ zIndex: 99999, marginTop: '20px' }}
+        style={{ zIndex: 99999, paddingTop: '40px' }}
         modifiers={{
           flip: {
             enabled: true
@@ -136,8 +145,40 @@ function What({ toggleExpand, expand,
               component={Paper}
               p={'20px'}
               style={{ borderRadius: '30px' }}
+              width={'392px'}
+              boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
+
             >
-              where
+              <Box display={'flex'} flexDirection={'column'}>
+                <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} p={'16px 0'} borderBottom={'1px solid #E2E2E2'}>
+                  <Typography3>
+                    Bins
+                  </Typography3>
+                  <Box display={'flex'} gap={'4px'}>
+                    <IconButton sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
+                      <AddIcon />
+                    </IconButton>
+                    <IconButton sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
+
+                      <RemoveIcon />
+                    </IconButton>
+                  </Box>
+                </Box>
+                <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} p={'16px 0'} borderBottom={'1px solid #E2E2E2'}>
+                  <Typography3>
+                    Bins
+                  </Typography3>
+                  <Box display={'flex'} gap={'4px'}>
+                    <IconButton sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
+                      <AddIcon />
+                    </IconButton>
+                    <IconButton sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
+
+                      <RemoveIcon />
+                    </IconButton>
+                  </Box>
+                </Box>
+              </Box>
             </Box>
           </Grow>
         )}

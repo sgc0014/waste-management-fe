@@ -1,4 +1,4 @@
-import { AppBar as MuiAppBar, Box, ClickAwayListener, IconButton, Toolbar, Typography } from "@mui/material";
+import { AppBar as MuiAppBar, Box, ClickAwayListener, IconButton, Toolbar, Typography as MuiTypography } from "@mui/material";
 import React from "react";
 import MenuIcon from '@mui/icons-material/Menu';
 import { styled } from "@mui/system";
@@ -9,6 +9,17 @@ import styles from "./layout.module.css";
 
 const drawerWidth = 240;
 
+const Typography = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'open',
+})(({ theme, open, expand }) => ({
+  fontSize: '24px',
+  fontWeight: 400,
+  lineHeight: '23px',
+  position: 'absolute',
+  bottom: '23px',
+  left: 0
+
+}));
 const AppBar = styled(MuiAppBar, {
   shouldForwardProp: (prop) => prop !== 'open',
 })(({ theme, open, expand }) => ({
@@ -40,8 +51,8 @@ const AppBar = styled(MuiAppBar, {
 
 const LayoutContainer = ({ children }) => {
   const [open, setOpen] = React.useState(false);
-  const [expand, setExpand] = React.useState(true);
-  const [activeTab, setActiveTab] = React.useState(true);
+  const [expand, setExpand] = React.useState(false);
+  const [activeTab, setActiveTab] = React.useState('where');
 
 
 
@@ -50,12 +61,19 @@ const LayoutContainer = ({ children }) => {
   };
   const toggleExpand = () => {
     setExpand(prev => !prev);
-    setActiveTab('where')
+    setTimeout(() => {
+      setActiveTab('where')
+
+
+    }, 200)
   };
 
   const handleClickAway = () => {
     setActiveTab('')
-    setExpand(false)
+    setTimeout(() => {
+      setExpand(false)
+
+    }, 200)
   }
   return (
     <Box className={styles.root}>
@@ -66,8 +84,8 @@ const LayoutContainer = ({ children }) => {
             <Box
               position='relative'
               bottom={expand ? '0px' : '41px'}
-
               width={'100%'} display={'flex'} justifyContent={'center'} alignItems={'center'}>
+              {!expand && <Typography color={'text.primary'}>Dashboard Analytics</Typography>}
               <MainTab expand={expand} activeTab={activeTab} setActiveTab={setActiveTab} toggleExpand={toggleExpand} />
             </Box>
           </Toolbar>
