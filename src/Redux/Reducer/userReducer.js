@@ -28,7 +28,11 @@ import {
   SUCCESS_UPDATE_COMPANY_SETTING,
   POST_ADD_COMPANY_DETAILS,
   GET_SUCCESS_VERIFY_PASSWORD,
-  GET_SUCCESS_FORGOT_PASSWORD
+  GET_SUCCESS_FORGOT_PASSWORD,
+  GET_ALL_CUSTOMER_ADMINS,
+  GET_ALL_CUSTOMER_OWNERS,
+  GET_ALL_SERVICE_PROVIDER_ADMINS,
+  GET_ALL_SERVICE_PROVIDER_OWNERS
 } from "../Action/types.js";
 
 const initialState = {
@@ -61,7 +65,11 @@ const initialState = {
   companyDetails: {},
   successCompanyDetails: {},
   successVerifyPassword: {},
-  successForgotPassword: {}
+  successForgotPassword: {},
+  allServiceProviderAdmins: {},
+  allServiceProviderOwners: {},
+  allCustomerOwners: {},
+  allCustomerAdmins: {}
 };
 
 const userReducer = (state = initialState, action) => {
@@ -77,6 +85,34 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         allCustomerUsers: action.payload,
+        currentAction: action.type
+      };
+
+    case GET_ALL_SERVICE_PROVIDER_ADMINS:
+      return {
+        ...state,
+        allServiceProviderAdmins: action.payload,
+        currentAction: action.type
+      };
+
+    case GET_ALL_SERVICE_PROVIDER_OWNERS:
+      return {
+        ...state,
+        allServiceProviderOwners: action.payload,
+        currentAction: action.type
+      };
+
+    case GET_ALL_CUSTOMER_OWNERS:
+      return {
+        ...state,
+        allCustomerOwners: action.payload,
+        currentAction: action.type
+      };
+
+    case GET_ALL_CUSTOMER_ADMINS:
+      return {
+        ...state,
+        allCustomerAdmins: action.payload,
         currentAction: action.type
       };
 
