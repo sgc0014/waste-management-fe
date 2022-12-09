@@ -94,10 +94,12 @@ const SideBar = () => {
   const [showUserDetail, setshowUserDetail] = useState(false);
   // const [showSidebar, setshowSidebar] = useState(false);
   const [selectedContractID, setSelectedContractID] = useState(null);
+  const [SearchFilter, setSearchFilter] = useState("");
   // Confirm Modal States
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [confrimModalTitle, setConfirmModalTitle] = useState("");
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
+  const [FilteredContracts, setFilteredContracts] = useState([]);
 
   var profileImage = userProfile?.profile_image
     ? process.env.REACT_APP_FILE_URL + userProfile?.profile_image
@@ -158,6 +160,21 @@ const SideBar = () => {
       }
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
+
+  useEffect(() => {
+    if (allContracts?.results?.length > 0) {
+      setFilteredContracts(allContracts?.results);
+    }
+  }, [allContracts]);
+
+  const searchContracts = (search) => {
+    let value = search.toLowerCase();
+    let result = [];
+    result = allContracts?.results?.filter((data) => {
+      return data.contract_name.search(value) != -1;
+    });
+    setFilteredContracts(result);
+  }
 
   const getDefaultActiveKey = (key) => {
     if (key === "MANAGEMENT") {
@@ -381,11 +398,12 @@ const SideBar = () => {
                                       controlId="formBasicEmail"
                                     >
                                       <BiSearch />
-                                      <Form.Control
+                                      {/* <Form.Control
                                         type="search"
                                         placeholder="Search"
                                         onKeyUp={(e) => e.target.value}
-                                      />
+                                      /> */}
+                                      <Form.Control type="search" placeholder="Search" onChange={(e) => searchContracts(e.target.value)} />
                                     </Form.Group>
                                     <Button
                                       variant=""
@@ -397,7 +415,7 @@ const SideBar = () => {
                                   </div>
                                 </div>
                                 <div className="contract_list">
-                                  {allContracts?.results?.map((data, index) => {
+                                  {FilteredContracts.map((data, index) => {
                                     return (
                                       <div
                                         key={index}
@@ -511,7 +529,7 @@ const SideBar = () => {
                         </div>
 
                         {showUserDetail && (
-                         
+
                           <div className="user-detail">
                             <div className="user-detail-box-top">
                               <div className="user-image-detail">
@@ -583,7 +601,7 @@ const SideBar = () => {
                               </ul>
                             </div>
                           </div>
-                       
+
                         )}
                       </div>
                     ) : (
