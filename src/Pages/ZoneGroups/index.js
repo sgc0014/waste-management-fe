@@ -18,7 +18,7 @@ import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import addLocation from "../../assets/images/add_location.svg";
+import addListIcon from "../../assets/images/add_location.svg";
 import "../../Css/LocationTypeGroup.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -32,7 +32,6 @@ import {
   updateZoneGroup,
   getSingleZoneGroup,
   deleteSingleZoneGroup,
-  zoneDummyAction,
 } from "../../Redux/Action/zoneAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomPagination from "../../CustomPagination";
@@ -57,7 +56,6 @@ function ZoneGroup() {
     SingleZoneGroup,
     SuccessDeleteZoneGroup,
   } = useSelector((state) => state.zoneReducer);
-
   const { allCustomer } = useSelector((state) => state.userReducer);
   const [zoneGroupName, setZoneGroupName] = React.useState("");
   const [zoneGorups, setZoneGroups] = useState([]);
@@ -88,6 +86,11 @@ function ZoneGroup() {
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
+  const [SearchFilter, setSearchFilter] = useState("");
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [ZoneGroupCreatedByFilter, setZoneGroupCreatedByFilter] = useState([]);
+  const [CustomersFilter, setCustomersFilter] = useState([]);
+  const [ZonesFilter, setZonesFilter] = useState([]);
   // const { allCustomer } = useSelector((state) => state.userReducer);
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => {
@@ -101,25 +104,6 @@ function ZoneGroup() {
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
 
-  //Start Location Type Group
-  // useEffect(() => {
-  //   let Token = localStorage.getItem("token");
-  //   axios
-  //     .get(`${alllocationTypeGroupUrl}`, {
-  //       headers: {
-  //         Accept: "application/json",
-  //         Authorization: `Bearer ${Token}`,
-  //       },
-  //     })
-  //     .then((response) => {
-  //       setLocationTypeGroupData([...response.data.results]);
-  //       console.log("All Location", response.data);
-  //     });
-  //   // getLocation();
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [locationTypeGroup]);
-  //End Location Type Group
-
   useEffect(() => {
     let temp = [];
     allZone?.results?.forEach((data) => {
@@ -132,8 +116,9 @@ function ZoneGroup() {
   useEffect(() => {
     dispatch(getZoneList());
     dispatch(getZoneGroupList());
+
     return () => {
-      dispatch(zoneDummyAction());
+      dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -174,7 +159,6 @@ function ZoneGroup() {
   //End Location Type Group Edit
 
   // Start Edit Location Group function
-
   const handleUpdateZoneGroup = () => {
     let requiredCheck = false;
     let tempZoneGroup = [];
@@ -281,6 +265,35 @@ function ZoneGroup() {
     }
   }, [CheckboxList]);
 
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+      dispatch(getZoneGroupList(queryString));
+    }
+    else {
+      dispatch(getZoneGroupList());
+    }
+  }, [SearchFilter]);
+
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allZoneGroups?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if (ZoneGroupCreatedByFilter.length === 0) {
+      setZoneGroupCreatedByFilter(tempCreatedBy);
+    }
+  }, [allZoneGroups]);
+
+
   /* end checkbox */
   /* start checkbox functionality */
   const handleMultipleZoneGroupDelete = () => {
@@ -344,6 +357,28 @@ function ZoneGroup() {
       customer: tempCustomers,
     };
     dispatch(saveZoneGroup(insertData));
+  };
+
+  const applyFilter = (event) => {
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let tempZones = [];
+    ZonesFilter &&
+      ZonesFilter?.map((data) => tempZones.push(data.id));
+    let queryString = "";
+    if (tempZones.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'zone=' + tempZones.join(",");
+    }
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+    }
+    // setFilterModal(true);
+    dispatch(getZoneGroupList(queryString));
+    setFilterModal(false);
   };
 
   useEffect(() => {
@@ -445,21 +480,14 @@ function ZoneGroup() {
                             onSelect={(data) =>
                               setLocationTypeGroupLocation(data)
                             }
-                            // onRemove={(data) =>
-                            //   setLocationTypeGroupLocation(data)
-                            // }
+                          // onRemove={(data) =>
+                          //   setLocationTypeGroupLocation(data)
+                          // }
                           />
 
-                          {/* <Form.Control
-                            type="text"
-                            placeholder="Search Location"
-                            onChange={(e) =>
-                              setLocationTypeGroupLocation(e.target.value)
-                            }
-                          /> */}
                           <div className="position-relative">
                             <button className="add-location-icon">
-                              <img src={addLocation} className alt="" />
+                              <img src={addListIcon} className alt="" />
                             </button>
                           </div>
                         </Form.Group>
@@ -479,7 +507,7 @@ function ZoneGroup() {
                             {" "}
                             <button className="add-location-icon">
                               {" "}
-                              <img src={addLocation} className alt="" />{" "}
+                              <img src={addListIcon} className alt="" />{" "}
                             </button>{" "}
                           </div>
                         </Col>
@@ -585,7 +613,7 @@ function ZoneGroup() {
                               {" "}
                               <button className="add-location-icon">
                                 {" "}
-                                <img src={addLocation} className alt="" />{" "}
+                                <img src={addListIcon} className alt="" />{" "}
                               </button>{" "}
                             </div>
                           </Form.Group>
@@ -609,7 +637,7 @@ function ZoneGroup() {
                             {" "}
                             <div className="add-location-icon">
                               {" "}
-                              <img src={addLocation} className alt="" />{" "}
+                              <img src={addListIcon} className alt="" />{" "}
                             </div>{" "}
                           </div>
                         </Col>
@@ -662,7 +690,7 @@ function ZoneGroup() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
@@ -674,7 +702,8 @@ function ZoneGroup() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search Location Types"
+                        placeholder="Search"
+                        onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
                     </Form.Group>
                     {/* <Button
@@ -703,31 +732,64 @@ function ZoneGroup() {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative">
+                                  {" "}
+                                  <button className="add-location-icon">
+                                    {" "}
+                                    <img
+                                      src={addListIcon}
+                                      className
+                                      alt=""
+                                    />{" "}
+                                  </button>{" "}
+                                </div>
+                              </Col>
+                              <Col lg={12}>
                                 <Form.Group className=" " controlId="">
-                                  <Form.Label>Location Type</Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Type</option>
-                                    {alllocationTypeGroupUrl?.results?.map(
-                                      (data, index) => {
-                                        return (
-                                          <>
-                                            <option value={data.id}>
-                                              {data.name}
-                                            </option>
-                                            <br />
-                                          </>
-                                        );
-                                      }
-                                    )}
-                                  </Form.Select>
+                                  <Form.Label>Zone(s)</Form.Label>
+                                  <Multiselect
+                                    options={allZone?.results}
+                                    displayValue="name"
+                                    selectedValues={ZonesFilter}
+                                    onSelect={(data) => setZonesFilter(data)}
+                                    onRemove={(data) => setZonesFilter(data)}
+                                  />
+                                  <div className="position-relative">
+                                    {" "}
+                                    <button className="add-location-icon">
+                                      {" "}
+                                      <img
+                                        src={addListIcon}
+                                        className
+                                        alt=""
+                                      />{" "}
+                                    </button>{" "}
+                                  </div>
                                 </Form.Group>
                               </Col>
-
-                              <Col lg={12} className="my-3">
+                              <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
-                                <Form.Select>
-                                  <option>Select</option>
-                                  <option>1</option>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={CreatedByFilter}
+                                  onChange={(e) =>
+                                    setCreatedByFilter(e.target.value)
+                                  }
+                                >
+                                  <option value="">Select Created By</option>
+                                  {ZoneGroupCreatedByFilter?.map((data) => (
+                                    <option value={data?.id}>
+                                      {data?.name}
+                                    </option>
+                                  ))}
                                 </Form.Select>
                               </Col>
                             </Row>
@@ -745,9 +807,9 @@ function ZoneGroup() {
                               <button
                                 type="button"
                                 class="btn-fill btn"
-                                onClick={() => setFilterModal(false)}
+                                onClick={() => applyFilter()}
                               >
-                                Save Place
+                                Apply
                               </button>
                             </div>
                           </div>
@@ -903,7 +965,7 @@ function ZoneGroup() {
                               <td>{data.created_by.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.createdAt).format(
+                                  {moment(data.updatedAt).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -921,43 +983,43 @@ function ZoneGroup() {
                                       "view",
                                       "zone_group"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleZoneGroupEdit("view", data.id);
-                                        }}
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleZoneGroupEdit("view", data.id);
+                                          }}
+                                        >
+                                          View
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "edit",
                                       "zone_group"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleZoneGroupEdit("edit", data.id);
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleZoneGroupEdit("edit", data.id);
+                                          }}
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "zone_group"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeGroupDelete(
-                                            data.id
-                                          );
-                                        }}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeGroupDelete(
+                                              data.id
+                                            );
+                                          }}
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

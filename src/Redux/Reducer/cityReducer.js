@@ -20,7 +20,6 @@ import {
   GET_UPDATED_CITY_DETAILS_REQUEST,
   GET_UPDATED_CITY_DETAILS_ERROR,
   GET_ALL_CITIES_REQUEST,
-  CITY_DUMMY_ACTION,
 } from "../Action/types.js";
 
 const initialState = {
@@ -32,11 +31,6 @@ const initialState = {
 
 const cityReducer = (state = initialState, action) => {
   switch (action.type) {
-    case CITY_DUMMY_ACTION:
-      return {
-        ...state,
-        currentAction: action.type,
-      };
     case GET_ALL_CITIES_REQUEST:
       return {
         ...state,

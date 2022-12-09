@@ -28,7 +28,9 @@ import {
   SHOW_LOADER,
   GET_SUCCESS_INVITED_CONTRACT_ADMIN,
   SUCCESS_INVITE_SERVICE_PROVIDER_BY_CONTRACT,
-  SUCCESS_INVITE_SERVICE_PROVIDER_ADMIN_BY_CONTRACT
+  SUCCESS_INVITE_SERVICE_PROVIDER_ADMIN_BY_CONTRACT,
+  GET_SUCCESS_VALIDATE_EMAIL,
+  GET_SUCCESS_RESET_PASSWORD
 } from "./types.js";
 
 const getContractRequest = () => ({
@@ -383,6 +385,38 @@ export const handleShowLoader = (data) => {
   return { type: SHOW_LOADER, payload: data };
 };
 
+// Check validation for contract member
+export const ValidateDuplicateEmail = (data) => (dispatch) =>
+  axios
+    .post(`/contract/verify_email/`, data)
+    .then((response) =>
+      dispatch(getValidatedEmailResponse(response))
+    )
+    .catch((error) => dispatch(getValidatedEmailResponse(error.response)));
+
+export const getValidatedEmailResponse = (ContractMapCoverageResponse) => {
+  return {
+    type: GET_SUCCESS_VALIDATE_EMAIL,
+    payload: ContractMapCoverageResponse,
+  };
+};
+
+// Contract reset password
+export const handleResetPassword = (data) => (dispatch) =>
+  axios
+    .post(`/contract/reset_password/`, data)
+    .then((response) =>
+      dispatch(getResetPasswordResponse(response))
+    )
+    .catch((error) => dispatch(getResetPasswordResponse(error.response)));
+
+export const getResetPasswordResponse = (ResetPasswordResponse) => {
+  return {
+    type: GET_SUCCESS_RESET_PASSWORD,
+    payload: ResetPasswordResponse,
+  };
+};
+
 //Initial Values
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
@@ -396,5 +430,7 @@ export const setInitialVal = () => (dispatch) => {
       payload: {},
     }),
     dispatch({ type: GET_SUCCESS_UPDATE_MAP_COVERAGE, payload: {} }),
+    dispatch({ type: GET_SUCCESS_VALIDATE_EMAIL, payload: {} }),
+    dispatch({ type: GET_SUCCESS_RESET_PASSWORD, payload: {} })
   ]);
 };

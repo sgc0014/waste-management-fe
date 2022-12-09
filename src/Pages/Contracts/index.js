@@ -49,11 +49,13 @@ import {
   GetInvitedServiceProviderAdmin,
   InviteServiceProvider,
   InvitedServiceProviderAdmin,
+  ValidateDuplicateEmail,
+  handleResetPassword
 } from "../../Redux/Action/contractAction.js";
 import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { logout } from "../../Redux/Action/authAction";
-
+import trashsolid from "../../assets/images/trash-solid.svg";
 function Contracts() {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -81,7 +83,9 @@ function Contracts() {
     singleInvitedServiceProviderAdmin,
     successInviteServiceProviderAdmin,
     successInviteServiceProvider,
-    successInvitedContractAdmin
+    successInvitedContractAdmin,
+    successValidateEmail,
+    successResetPassword
   } = useSelector((state) => state.contractReducer);
 
   const [ContractName, setContractName] = useState("");
@@ -109,7 +113,7 @@ function Contracts() {
   const [ContactMembers, setContactMembers] = useState([
     // { email: "", role: "", invited: false, added: false }
   ]);
-  // const [CurrentIndex, setCurrentIndex] = useState(0);
+  const [CurrentIndex, setCurrentIndex] = useState(0);
   const [Address, setAddress] = useState("");
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [geofenceRadius, setgeofenceRadius] = useState(500);
@@ -133,6 +137,10 @@ function Contracts() {
   const [ContractCustomerInvitation, setContractCustomerInvitation] = useState({});
   const [ContractCustomerEmail, setContractCustomerEmail] = useState("");
   const [existContactActionType, setexistContactActionType] = useState("");
+  const [CurrentClickRole, setCurrentClickRole] = useState("");
+  const [oldEmail, setoldEmail] = useState("");
+  const [oldContractCustomerEmail, setoldContractCustomerEmail] = useState("");
+  const [oldContractAdminEmail, setoldContractAdminEmail] = useState("");
   const isLoading =
     loadingDeleteSingleCotnract || loadingSingleCotnract || showLoader;
   let ContractReadOnly = contractActionType === "view";
@@ -153,7 +161,7 @@ function Contracts() {
       setgeofenceRadius("");
       setAutocompleteList([]);
       setAddress("");
-      // setCurrentIndex("");
+      setCurrentIndex(0);
       setContactMembers([
         // { email: "", role: "", invited: false, added: false },
       ]);
@@ -176,6 +184,9 @@ function Contracts() {
       setContractCustomerInvitation({});
       setContractAdminEmail("");
       setContractCustomerEmail("");
+      setoldContractCustomerEmail("");
+      setoldContractAdminEmail("");
+      setCurrentClickRole("");
     }
 
     if (currentAction === "SHOW_CURRENT_CONTRACT") {
@@ -184,9 +195,14 @@ function Contracts() {
   }, [currentAction]);
 
   useEffect(() => {
-    dispatch(getCountryInfo());
+    if (showAddNewContract) {
+      dispatch(getCountryInfo());
+      dispatch(getAllRoles());
+      dispatch(GetServiceLevel());
+      dispatch(GetServices());
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [showAddNewContract]);
 
   useEffect(() => {
     setCountryOptions(countryData);
@@ -211,9 +227,9 @@ function Contracts() {
   }, [ContactMembers]);
 
   useEffect(() => {
-    dispatch(getAllRoles());
-    dispatch(GetServiceLevel());
-    dispatch(GetServices());
+    // dispatch(getAllRoles());
+    // dispatch(GetServiceLevel());
+    // dispatch(GetServices());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location]);
 
@@ -229,7 +245,7 @@ function Contracts() {
 
   const InviteAnotherMember = () => {
     var newmember = ContactMembers;
-    newmember.push({ email: "", role: "", invited: false, added: false });
+    newmember.push({ email: "", oldemail: "", role: "", invited: false, added: false });
     setContactMembers([...newmember]);
   };
 
@@ -288,6 +304,18 @@ function Contracts() {
       if (requiredCheck) {
         return false;
       }
+      // if (ContractCustomerEmail != "" && contractActionType === "add") {
+      //   dispatch(ValidateDuplicateEmail({ email: ContractCustomerEmail }));
+      // }
+      // if (ContractAdminEmail != "" && contractActionType === "add") {
+      //   dispatch(ValidateDuplicateEmail({ email: ContractAdminEmail }));
+      // }
+      // var newVal = ContactMembers;
+      // newVal?.forEach((row, inx) => {
+      //   if (row.invited && row.added === false) {
+      //     dispatch(ValidateDuplicateEmail({ email: row.email }));
+      //   }
+      // });
       setcontractTab("generalSettings");
     } else if (type === "generalSettings") {
       let requiredCheck = false;
@@ -356,6 +384,40 @@ function Contracts() {
       }
     }
   };
+
+  useEffect(() => {
+    if (successValidateEmail) {
+      if (successValidateEmail.status === 400) {
+        toast.error(successValidateEmail?.data?.detail);
+        dispatch(setInitialVal());
+      }
+      else if (successValidateEmail.status === 200) {
+        if (CurrentClickRole === 'customer') {
+          let customerInvitation = {
+            email: ContractCustomerEmail,
+            contract: ContractId,
+            process: "add",
+          };
+
+          setContractCustomerInvitation(customerInvitation);
+        }
+        else if (CurrentClickRole === 'admin') {
+          let adminInvitation = {
+            email: ContractAdminEmail,
+            contract: ContractId,
+            process: "add",
+          };
+
+          setContractAdminInvitation(adminInvitation);
+        }
+        else if (CurrentClickRole === 'customerUser') {
+          var newVal = ContactMembers;
+          newVal[CurrentIndex].invited = true;
+          setContactMembers([...newVal]);
+        }
+      }
+    }
+  }, [successValidateEmail]);
 
   useEffect(() => {
     if (successAddedContract?.status === 201) {
@@ -449,30 +511,30 @@ function Contracts() {
     if (successUpdateContract?.status === 200) {
       /* second step */
       /* invite customer */
-      dispatch(
-        InviteServiceProvider(
-          {
-            ...ContractCustomerInvitation,
-            contract: ContractId,
-          },
-          ContractType,
-        )
-      );
+      // dispatch(
+      //   InviteServiceProvider(
+      //     {
+      //       ...ContractCustomerInvitation,
+      //       contract: ContractId,
+      //     },
+      //     ContractType,
+      //   )
+      // );
 
-      /* invite customer admin */
-      dispatch(
-        InvitedServiceProviderAdmin(
-          {
-            ...ContractAdminInvitation,
-            contract: ContractId,
-          },
-          ContractType,
-        )
-      );
+      // /* invite customer admin */
+      // dispatch(
+      //   InvitedServiceProviderAdmin(
+      //     {
+      //       ...ContractAdminInvitation,
+      //       contract: ContractId,
+      //     },
+      //     ContractType,
+      //   )
+      // );
 
       var newVal = ContactMembers;
       newVal?.forEach((row, inx) => {
-        if (row.invited) {
+        if (row.invited && !row.added) {
           var InviteData = {
             email: row.email,
             contract: ContractId,
@@ -486,12 +548,12 @@ function Contracts() {
             InviteData.service_provider =
               successUpdateContract?.data?.service_provider?.id;
           }
-          if (row.added) {
-            InviteData.process = "update";
-            InviteData.user_id = row.user_id;
-          } else {
-            InviteData.process = "add";
-          }
+          // if (row.added) {
+          //   InviteData.process = "update";
+          //   InviteData.user_id = row.user_id;
+          // } else {
+          InviteData.process = "add";
+          // }
           dispatch(InviteContractUserMember(InviteData));
         }
       });
@@ -534,44 +596,52 @@ function Contracts() {
     if (allInvitedCustomerUser?.length > 0) {
       var newmember = [];
       allInvitedCustomerUser.map((customerData) => {
-        newmember.push({ email: customerData?.email, role: customerData?.role?.id, invited: true, added: true, user_id: customerData?.id, resend: false });
+        newmember.push({ email: customerData?.email, oldemail: customerData?.email, role: customerData?.role?.id, invited: true, added: true, user_id: customerData?.id, resend: false });
       });
       setContactMembers([...newmember]);
     }
   }, [allInvitedCustomerUser]);
 
   const handleAdminInvitation = () => {
+    setCurrentClickRole("admin");
     if (ContractAdminEmail === "" || !ContractAdminEmail) {
       toast.error(`Please Enter Email`);
       return;
     }
+    if (ContractAdminEmail != "") {
+      dispatch(ValidateDuplicateEmail({ email: ContractAdminEmail }));
+    }
 
-    let adminInvitation = {
-      email: ContractAdminEmail,
-      contract: ContractId,
-      process: "add",
-    };
+    // let adminInvitation = {
+    //   email: ContractAdminEmail,
+    //   contract: ContractId,
+    //   process: "add",
+    // };
 
-    setContractAdminInvitation(adminInvitation);
+    // setContractAdminInvitation(adminInvitation);
   };
 
   const handleCustomerInvitation = () => {
+    setCurrentClickRole("customer");
     if (ContractCustomerEmail === "" || !ContractCustomerEmail) {
       toast.error(`Please Enter Email`);
       return;
     }
+    if (ContractCustomerEmail != "") {
+      dispatch(ValidateDuplicateEmail({ email: ContractCustomerEmail }));
+    }
+    // let customerInvitation = {
+    //   email: ContractCustomerEmail,
+    //   contract: ContractId,
+    //   process: "add",
+    // };
 
-    let customerInvitation = {
-      email: ContractCustomerEmail,
-      contract: ContractId,
-      process: "add",
-    };
-
-    setContractCustomerInvitation(customerInvitation);
+    // setContractCustomerInvitation(customerInvitation);
   };
 
   const handleMemberInvitation = (indx) => {
-    // setCurrentIndex(indx);
+    setCurrentIndex(indx);
+    setCurrentClickRole("customerUser");
     var newVal = ContactMembers;
     var role = newVal[indx].role;
     var email = newVal[indx].email;
@@ -587,12 +657,13 @@ function Contracts() {
     if (requiredCheck) {
       return false;
     }
-    newVal[indx].invited = true;
+    newVal[indx].invited = false;
     newVal[indx].added = false;
     setContactMembers([...newVal]);
+    dispatch(ValidateDuplicateEmail({ email: email }));
   };
 
-  const handleResendMemberInvitation = (email, role, type, user_id = "") => {
+  const handleResendMemberInvitation = (email, oldemail, role, type, user_id = "") => {
     if (contractActionType === "edit") {
       let requiredCheck = false;
       let inx = 0;
@@ -604,6 +675,7 @@ function Contracts() {
         return false;
       }
       var InviteData = {
+        old_email: oldemail,
         email: email,
         contract: ContractId,
         // customer: CustomerId,
@@ -630,6 +702,40 @@ function Contracts() {
       }
     }
   };
+
+  const handleResetPasswordMemberInvitation = (email) => {
+    if (contractActionType === "edit") {
+      let requiredCheck = false;
+      if (email === "") {
+        toast.error("Please enter email");
+        requiredCheck = true;
+      }
+      if (requiredCheck) {
+        return false;
+      }
+      var InviteData = {
+        email: email
+      };
+      setexistContactActionType("resetPassword");
+      dispatch(handleShowLoader(true));
+      dispatch(handleResetPassword(InviteData));
+    }
+  };
+
+  useEffect(() => {
+    if (successResetPassword.status === 200 && contractActionType === "edit" && existContactActionType === 'resetPassword') {
+      toast.success(successResetPassword.data.success);
+      dispatch(setInitialVal());
+      dispatch(handleShowLoader(false));
+      setexistContactActionType("");
+    }
+    else if (successResetPassword?.status === 400) {
+      toast.error(successResetPassword?.data?.detail);
+      dispatch(setInitialVal());
+      dispatch(handleShowLoader(false));
+      setexistContactActionType("");
+    }
+  }, [successResetPassword])
 
   useEffect(() => {
     if ((successInviteServiceProvider === 200 || successInviteServiceProviderAdmin === 200) && contractActionType === "edit" && existContactActionType === 'resend') {
@@ -761,6 +867,7 @@ function Contracts() {
   useEffect(() => {
     if (singleInvitedServicreProvider.length > 0) {
       setContractCustomerEmail(singleInvitedServicreProvider[0]?.user?.email);
+      setoldContractCustomerEmail(singleInvitedServicreProvider[0]?.user?.email);
       let customerInvitation = {
         email: singleInvitedServicreProvider[0]?.user?.email,
         contract: ContractId,
@@ -781,6 +888,7 @@ function Contracts() {
         emailVal = singleInvitedServiceProviderAdmin?.user?.email
       }
       setContractAdminEmail(emailVal);
+      setoldContractAdminEmail(emailVal);
       let customerInvitation = {
         email: emailVal,
         contract: ContractId,
@@ -1474,24 +1582,30 @@ function Contracts() {
                                           </Form.Group>
                                         </Col>
                                       </Row>
-                                    </Col>
-                                  </Row>
-                                  <Row className="contract-button-top-border justify-content-center">
-                                    <Col lg={10} >
-                                      <div
-                                        className="tab-bottom-btn"
-                                        style={{ float: "right" }}
-                                      >
-                                        <Button
-                                          className="btn-fill btn"
-                                          variant=""
-                                          onClick={() =>
-                                            handleSaveContract("accountInfo")
-                                          }
-                                        >
-                                          Continue {">"}
-                                        </Button>
-                                      </div>
+                                      <Row>
+                                        <Col lg={12}>
+                                          <div className="tab-bottom-btn">
+                                            <Button
+                                              className="btn-null btn"
+                                              variant=""
+                                              onClick={() => {
+                                                dispatch(AddNewContract(false));
+                                              }}
+                                            >
+                                              Cancel
+                                            </Button>
+                                            <Button
+                                              className="btn-fill btn"
+                                              variant=""
+                                              onClick={() =>
+                                                handleSaveContract("accountInfo")
+                                              }
+                                            >
+                                              Continue {">"}
+                                            </Button>
+                                          </div>
+                                        </Col>
+                                      </Row>
                                     </Col>
                                   </Row>
                                 </Row>
@@ -1605,6 +1719,7 @@ function Contracts() {
                                                     onClick={() =>
                                                       handleResendMemberInvitation(
                                                         ContractCustomerEmail,
+                                                        oldContractCustomerEmail,
                                                         "",
                                                         "customer"
                                                       )
@@ -1618,8 +1733,9 @@ function Contracts() {
                                                     variant=""
                                                     disabled={
                                                       contractActionType ===
-                                                      "view" || disableCutomerResend
+                                                      "view"
                                                     }
+                                                    onClick={() => handleResetPasswordMemberInvitation(ContractCustomerEmail)}
                                                   >
                                                     {" "}
                                                     Reset Password{" "}
@@ -1707,6 +1823,7 @@ function Contracts() {
                                                 onClick={() =>
                                                   handleResendMemberInvitation(
                                                     ContractAdminEmail,
+                                                    oldContractAdminEmail,
                                                     "",
                                                     "admin"
                                                   )
@@ -1720,8 +1837,9 @@ function Contracts() {
                                                 variant=""
                                                 disabled={
                                                   contractActionType ===
-                                                  "view" || disableCutomerAdminResend
+                                                  "view"
                                                 }
+                                                onClick={() => handleResetPasswordMemberInvitation(ContractAdminEmail)}
                                               >
                                                 {" "}
                                                 Reset Password{" "}
@@ -1789,18 +1907,23 @@ function Contracts() {
                                             </Col>
                                             <Col xl={5} lg={12}>
                                               {!data.added ?
-                                                <div className="invite-btn"><Button
-                                                  className="btn"
-                                                  variant=""
-                                                  disabled={data.invited}
-                                                  onClick={() =>
-                                                    handleMemberInvitation(index)
-                                                  }
-                                                >
-                                                  {data.invited
-                                                    ? "Invited"
-                                                    : "Invite"}
-                                                </Button></div> :
+                                                <div className="invite-btn">
+                                                  <Button
+                                                    className="btn"
+                                                    variant=""
+                                                    disabled={data.invited}
+                                                    onClick={() =>
+                                                      handleMemberInvitation(index)
+                                                    }
+                                                  >
+                                                    {data.invited
+                                                      ? "Invited"
+                                                      : "Invite"}
+                                                  </Button>
+                                                  <Button className="delete-invite">
+                                                    <img src={trashsolid} className="img-fluid" alt="" />
+                                                  </Button>
+                                                </div> :
                                                 (<>
                                                   <div className="password-btn-box ">
                                                     <Button
@@ -1813,6 +1936,7 @@ function Contracts() {
                                                       onClick={() =>
                                                         handleResendMemberInvitation(
                                                           data.email,
+                                                          data.oldemail,
                                                           data.role,
                                                           "customerUser",
                                                           data?.user_id
@@ -1827,8 +1951,9 @@ function Contracts() {
                                                       variant=""
                                                       disabled={
                                                         contractActionType ===
-                                                        "view" || !data?.resend
+                                                        "view"
                                                       }
+                                                      onClick={() => handleResetPasswordMemberInvitation(data.email)}
                                                     >
                                                       {" "}
                                                       Reset Password{" "}

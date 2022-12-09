@@ -41,7 +41,6 @@ import {
   postAddCustomerToCity,
   postAddVehicleToCity,
   updateCityDetails,
-  cityDummyAction,
 } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
@@ -276,13 +275,10 @@ function Cities() {
   }, [currentAction]);
 
   useEffect(() => {
+    dispatch(setInitialVal());
     dispatch(getAllCities());
     dispatch(getAllCustomers());
     dispatch(getAllVehicles());
-
-    return () => {
-      dispatch(cityDummyAction());
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -984,7 +980,7 @@ function Cities() {
             </Row>
           }
 
-          <Row className="mt-3">
+          <Row>
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
@@ -1213,7 +1209,7 @@ function Cities() {
                             <div className="city-location-left">
                               <h3>{selectedCityDetails?.name}</h3>
                               <p>
-                                <img src={locationIcon} alt="" /> London, UK
+                                <img src={locationIcon} alt="" /> {selectedCityDetails?.city_coordinates?.display_name}
                               </p>
                             </div>
                             <div className="city-location-right mb-2">
@@ -1232,12 +1228,13 @@ function Cities() {
                               <h5>{selectedCityContacts?.count ?? 0}</h5>
                               <p>Contacts</p>
                             </div>
-                            <div className="data-box">
-                              <h5>
-                                {selectedCityDetails?.customer?.length ?? 0}
-                              </h5>
-                              <p>Customers</p>
-                            </div>
+                            {localStorage.getItem("showCustomer") === 'true' && (
+                              <div className="data-box">
+                                <h5>
+                                  {selectedCityDetails?.customer?.length ?? 0}
+                                </h5>
+                                <p>Customers</p>
+                              </div>)}
                             <div className="data-box">
                               <h5>{VehiclesCount ?? 0}</h5>
                               <p>Vehicles</p>
@@ -1267,7 +1264,7 @@ function Cities() {
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
-                                {CheckIsItAccessible("view", "customer") && (
+                                {localStorage.getItem("showCustomer") === 'true' && (
                                   <Nav.Item>
                                     <Nav.Link eventKey="customers">
                                       Customers
@@ -1311,7 +1308,7 @@ function Cities() {
                                       </Button>
                                     </Col>
                                   </Row>
-                                  <Row className="mt-3">
+                                  <Row>
                                     <Col lg={4} md={4}>
                                       <ul className="show-location-list">
                                         <li>
@@ -1588,7 +1585,8 @@ function Cities() {
                                                   </p>
 
                                                   <Button
-                                                    className="btn-remove btn-edit"
+                                                    className="btn-edit"
+                                                    variant=""
                                                     onClick={() => {
                                                       handleEditCityContact(
                                                         customer
@@ -1606,6 +1604,7 @@ function Cities() {
 
                                                   <Button
                                                     className="btn-remove"
+                                                    variant=""
                                                     onClick={() =>
                                                       handleDeleteCityContact(
                                                         customer.id
@@ -1771,7 +1770,7 @@ function Cities() {
                                           </div>
                                           <div className="model-footer-right">
                                             <Button
-                                              className="btn-fill"
+                                              className="btn-outline"
                                               variant=""
                                               onClick={() =>
                                                 handleDeleteCityContact(
@@ -1794,7 +1793,8 @@ function Cities() {
                                     </Row>
                                   </Row>
                                 </Tab.Pane>
-                                {CheckIsItAccessible("view", "customer") && (
+                                {console.log("check is customer ==> ", localStorage.getItem("showCustomer"))}
+                                {localStorage.getItem("showCustomer") && (
                                   <Tab.Pane eventKey="customers" id="customers">
                                     <Row>
                                       <Col lg={6}>
@@ -2004,7 +2004,7 @@ function Cities() {
                                                       </Col>
                                                       <Col
                                                         lg={12}
-                                                        className="my-3"
+                                                        className=""
                                                       >
                                                         <Form.Label>
                                                           Created By

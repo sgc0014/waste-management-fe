@@ -67,7 +67,7 @@ function LocationTypeGroup() {
   const [showViewModal, setshowViewModal] = useState(false);
 
   const [location, setLocation] = useState([]);
-  // const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] =
     useState("");
@@ -87,8 +87,12 @@ function LocationTypeGroup() {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
-
+  const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [LocationGroupCreatedByFilter, setLocationGroupCreatedByFilter] = useState([]);
+  const [SearchFilter, setSearchFilter] = useState("");
+  const [LocationFilter, setLocationFilter] = useState([]);
 
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
@@ -102,21 +106,22 @@ function LocationTypeGroup() {
       ? setshowLocationModal(false)
       : setshowLocationModal(true);
 
-  // useEffect(() => {
-  //   let temp = [];
-  //   allCustomer?.results?.forEach((data) => {
-  //     temp.push({
-  //       id: data.id,
-  //       name: data.customer_name,
-  //     });
-  //   });
-  //   setCustomersOptions(temp);
-  // }, [allCustomer]);
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.forEach((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
 
   //Start Location Type Group
   useEffect(() => {
     dispatch(getLocationGroupsList());
     dispatch(getAllCustomers());
+    dispatch(getLocationDetail());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
   //End Location Type Group
@@ -126,6 +131,23 @@ function LocationTypeGroup() {
     const lastPageIndex = firstPageIndex + PageSize;
     return allLocationGroup?.results?.slice(firstPageIndex, lastPageIndex);
   }, [CurrentPageLocationTypes, allLocationGroup]);
+
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allLocationGroup?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if (CreatedByFilter.length === 0) {
+      setLocationGroupCreatedByFilter(tempCreatedBy);
+    }
+  }, [allLocationGroup])
 
   // Start Location Type Group  Edit
   const handleLocationTypeGroupEdit = (type, editId) => {
@@ -267,6 +289,38 @@ function LocationTypeGroup() {
     setbuttonVisible(false);
   };
 
+  const applyFilter = (event) => {
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let tempLocations = [];
+    LocationFilter &&
+      LocationFilter?.map((data) => tempLocations.push(data.id));
+    let queryString = "";
+    if (tempLocations.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'location=' + tempLocations.join(",");
+    }
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+    }
+    dispatch(getLocationGroupsList(queryString));
+    setFilterModal(false);
+  };
+
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+      dispatch(getLocationGroupsList(queryString));
+    }
+    else {
+      dispatch(getLocationGroupsList());
+    }
+  }, [SearchFilter]);
+
   useEffect(() => {
     let temp = [];
     allLocation?.results?.forEach((data) => {
@@ -404,7 +458,7 @@ function LocationTypeGroup() {
                         </Form.Group>
                       </Col>
 
-                      {/*             
+
                       {CheckIsItAccessible("assignCustomer", "location_group") && (
                         <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
@@ -417,8 +471,9 @@ function LocationTypeGroup() {
                             onRemove={(data) => setCustomers(data)}
                           />
                         </Col>
-                      )} */}
-                      <Col lg={6}>
+                      )}
+                      <br />
+                      <Col lg={6} style={{ marginTop: "15px" }}>
                         <Form.Group
                           className="mb-3 zone-type-created"
                           controlId=""
@@ -604,7 +659,7 @@ function LocationTypeGroup() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 {/* <div className="loader"></div> */}
@@ -617,7 +672,8 @@ function LocationTypeGroup() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search Location Types"
+                        placeholder="Search"
+                        onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
                     </Form.Group>
                     <div className="filter-box">
@@ -639,34 +695,70 @@ function LocationTypeGroup() {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative">
+                                  {" "}
+                                  <button className="add-location-icon">
+                                    {" "}
+                                    <img
+                                      src={addLocation}
+                                      className
+                                      alt=""
+                                    />{" "}
+                                  </button>{" "}
+                                </div>
+                              </Col>
+                              <Col lg={12}>
                                 <Form.Group
                                   className="location-label"
                                   controlId=""
                                 >
                                   <Form.Label>Location</Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Location</option>
-                                    {getAllLocationTypes?.results?.map(
-                                      (data, index) => {
-                                        return (
-                                          <>
-                                            <option value={data.id}>
-                                              {data.name}
-                                            </option>
-                                            <br />
-                                          </>
-                                        );
-                                      }
-                                    )}
-                                  </Form.Select>
+                                  <Multiselect
+                                    options={allLocation?.results}
+                                    displayValue="name"
+                                    selectedValues={LocationFilter}
+                                    onSelect={(data) => setLocationFilter(data)}
+                                    onRemove={(data) => setLocationFilter(data)}
+                                  />
+                                  <div className="position-relative">
+                                    {" "}
+                                    <button className="add-location-icon">
+                                      {" "}
+                                      <img
+                                        src={addLocation}
+                                        className
+                                        alt=""
+                                      />{" "}
+                                    </button>{" "}
+                                  </div>
                                 </Form.Group>
                               </Col>
-
-                              <Col lg={12} className="my-3">
+                              <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
-                                <Form.Select>
-                                  <option>Select</option>
-                                  <option>1</option>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={CreatedByFilter}
+                                  onChange={(e) =>
+                                    setCreatedByFilter(e.target.value)
+                                  }
+                                >
+                                  <option value="">Select Created By</option>
+                                  {LocationGroupCreatedByFilter?.map((data, key) => (
+                                    <option
+                                      key={key}
+                                      value={data?.id}
+                                    >
+                                      {data?.name}
+                                    </option>
+                                  ))}
                                 </Form.Select>
                               </Col>
                             </Row>
@@ -674,13 +766,13 @@ function LocationTypeGroup() {
                           <div className="filter-footer modal-footer">
                             <div className="model-footer-left"></div>
                             <div className="model-footer-right d-flex">
-                              <Button className="btn-null" variant="">
-                                Reset
+                              <Button className="btn-null" variant="" onClick={handleClose}>
+                                Cancel
                               </Button>
                               <Button
                                 className="btn-fill"
                                 variant=""
-                                onClick={handleClose}
+                                onClick={() => applyFilter()}
                               >
                                 Apply
                               </Button>
@@ -791,7 +883,7 @@ function LocationTypeGroup() {
                       </tr>
                     </thead>
                     <tbody>
-                      {LocationTypeGroupTableData?.map((data, index) => {
+                      {LocationTypeGroupTableData?.length > 0 ? LocationTypeGroupTableData?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -828,7 +920,7 @@ function LocationTypeGroup() {
                               <td>{data.created_by.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.createdAt).format(
+                                  {moment(data.updatedAt).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -899,7 +991,13 @@ function LocationTypeGroup() {
                             </tr>
                           </>
                         );
-                      })}
+                      }) : <tr>
+                        <td colspan="7">
+                          <div className="no-record-found">
+                            <p>no record found</p>
+                          </div>
+                        </td>
+                      </tr>}
                     </tbody>
                   </Table>
                   <Row>

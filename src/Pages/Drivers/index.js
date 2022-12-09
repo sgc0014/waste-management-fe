@@ -18,11 +18,11 @@ import { Multiselect } from "multiselect-react-dropdown";
 import addLocation from "../../assets/images/add_location.svg";
 import CustomPagination from "../../CustomPagination";
 import { CheckIsItAccessible } from "../../Helper.js";
+import moment from "moment";
 import {
   getAllCustomers,
   getAllCustomerTypes,
 } from "../../Redux/Action/userAction.js";
-import moment from "moment";
 import "../../Css/Drivers.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -459,7 +459,7 @@ function Drivers() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
@@ -521,7 +521,7 @@ function Drivers() {
                                   )}
                                 </Form.Select>
                               </Col>
-                              <Col lg={12} className="my-3">
+                              <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
                                   aria-label="Default select example"
@@ -604,7 +604,7 @@ function Drivers() {
                           <Button
                             className="btn-fill"
                             variant=""
-                            onClick={() => {}}
+                            onClick={() => { }}
                           >
                             Apply
                           </Button>
@@ -767,30 +767,30 @@ function Drivers() {
                                 "assignCustomer",
                                 "zone_group"
                               ) && (
-                                <>
-                                  <br />
-                                  <Form.Group className="" controlId="">
-                                    <Form.Label>Assign Customer(s)</Form.Label>
-                                    <Multiselect
-                                      options={CustomersOptions}
-                                      displayValue="name"
-                                      selectedValues={Customers}
-                                      onSelect={(data) => setCustomers(data)}
-                                      onRemove={(data) => setCustomers(data)}
+                                  <>
+                                    <br />
+                                    <Form.Group className="" controlId="">
+                                      <Form.Label>Assign Customer(s)</Form.Label>
+                                      <Multiselect
+                                        options={CustomersOptions}
+                                        displayValue="name"
+                                        selectedValues={Customers}
+                                        onSelect={(data) => setCustomers(data)}
+                                        onRemove={(data) => setCustomers(data)}
                                       // disable={ActionType=='view'}
-                                    />
-                                    <div className="position-relative">
-                                      <button className="add-location-icon">
-                                        <img
-                                          src={addLocation}
-                                          className
-                                          alt=""
-                                        />
-                                      </button>
-                                    </div>
-                                  </Form.Group>
-                                </>
-                              )}
+                                      />
+                                      <div className="position-relative">
+                                        <button className="add-location-icon">
+                                          <img
+                                            src={addLocation}
+                                            className
+                                            alt=""
+                                          />
+                                        </button>
+                                      </div>
+                                    </Form.Group>
+                                  </>
+                                )}
                             </Col>
                           </Row>
                         </Form>
@@ -841,6 +841,7 @@ function Drivers() {
                         <th>Phone</th>
                         <th>Work Status</th>
                         <th>CREATED BY</th>
+                        <th>CREATED AT</th>
                         <th>Action</th>
                       </tr>
                     </thead>
@@ -877,7 +878,14 @@ function Drivers() {
                                   {data?.work_status}
                                 </span>
                               </td>
-                              <td>{data?.created_by.username}</td>
+                              <td>{data?.created_by?.username}</td>
+                              <td>
+                                <p className="date-data">
+                                  {moment(data.updatedAt).format(
+                                    "DD-MM-YYYY hh:mm:ss"
+                                  )}
+                                </p>
+                              </td>
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
@@ -900,26 +908,26 @@ function Drivers() {
                                       "edit",
                                       "customer_type"
                                     ) && (
-                                      <Dropdown.Item
-                                        onClick={() => {
-                                          EditViewGroup("edit", data.id);
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          onClick={() => {
+                                            EditViewGroup("edit", data.id);
+                                          }}
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "customer_type"
                                     ) && (
-                                      <Dropdown.Item
-                                        onClick={() => {
-                                          EditViewGroup("delete", data.id);
-                                        }}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          onClick={() => {
+                                            EditViewGroup("delete", data.id);
+                                          }}
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1164,8 +1172,8 @@ function Drivers() {
                 </Button>
               )}
               {viewAction &&
-              !editAction &&
-              CheckIsItAccessible("edit", "driver") ? (
+                !editAction &&
+                CheckIsItAccessible("edit", "driver") ? (
                 <Button
                   className="btn-fill"
                   variant=""

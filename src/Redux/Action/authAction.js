@@ -24,7 +24,6 @@ const getLoginResponse = (res) => {
       Buffer.from(base64, "base64").toString("binary")
     );
     const user_id = decodedData?.user_id;
-
     var role = "customerUser";
     if (res.data.is_admin) {
       role = "admin";
@@ -36,8 +35,10 @@ const getLoginResponse = (res) => {
       role = "serviceProvider";
     } else if (res.data.is_service_provider_admin) {
       role = "serviceProviderAdmin";
+    } else if (res.data.is_service_provider_administrator_user) {
+      role = "serviceProviderAdminUser";
     }
-
+    localStorage.setItem("showCustomer", res.data.is_city_customer);
     localStorage.setItem("role", role);
     localStorage.setItem("userrole", res.data.role);
     localStorage.setItem("permissions", JSON.stringify(res.data.permissions));

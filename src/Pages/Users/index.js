@@ -30,6 +30,10 @@ import {
   updateSingleUser,
   deleteSingleUser,
   deleteSelectedUsers,
+  getAllCustomerOwners,
+  getAllServiceProviderOwners,
+  getAllServiceProviderAdmins,
+  getAllCustomerAdmins
 } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -54,13 +58,12 @@ const Users = () => {
   const [addUserShow, setAddShow] = useState(false);
   // const [userView, userSetShow] = useState(false);
   const [CheckboxList, setCheckboxList] = useState([]);
-  const [currentPage] = useState(1);
+  const [currentPage, setcurrentPage] = useState(1);
   const [selectAllUsers, setselectAllUsers] = useState(false);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   // const [editUserShow, editUserSetShow] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
-  const [CurrentPageZone, setCurrentPageZone] = useState(1);
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
   const [Email, setEmail] = useState("");
@@ -95,6 +98,10 @@ const Users = () => {
 
   useEffect(() => {
     dispatch(getAllCustomerUsers());
+    dispatch(getAllCustomerAdmins());
+    dispatch(getAllServiceProviderAdmins());
+    dispatch(getAllServiceProviderOwners());
+    dispatch(getAllCustomerOwners());
     var roleVal = localStorage.getItem("role").trim();
     setRoleVal(roleVal);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -148,29 +155,6 @@ const Users = () => {
     setbuttonVisible(false);
   };
   /* end checkbox */
-
-  // const allUsers = {
-  //   results: [
-  //     {
-  //       id: 1,
-  //       username: "Emma Smith",
-  //       email: "emma@email.com",
-  //       role: "Account Admin",
-  //       status: "Active",
-  //       lastlogin: "3 days ago",
-  //       joinedDate: "10 Mar 2022, 22:00",
-  //     },
-  //     {
-  //       id: 2,
-  //       username: "Emma Smith",
-  //       email: "emma@email.com",
-  //       role: "Account Admin",
-  //       status: "Invited",
-  //       lastlogin: "3 days ago",
-  //       joinedDate: "10 Mar 2022, 22:00",
-  //     },
-  //   ],
-  // };
 
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
@@ -239,11 +223,12 @@ const Users = () => {
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("An invitation was successfully sent to this user.");
-    } else {
-      if (successInviteCustomerUser?.data?.detail) {
-        toast.error(successAddCustomerUser?.data?.detail);
-      }
-    }    // eslint-disable-next-line react-hooks/exhaustive-deps
+    } else if (successInviteCustomerUser?.status === 400 || successInviteCustomerUser?.status === 409 || successInviteCustomerUser?.status === 403) {
+      // if (successInviteCustomerUser?.data?.detail != "") {
+      toast.error(successInviteCustomerUser?.data?.detail);
+      dispatch(setInitialVal());
+      // }
+    }
   }, [successInviteCustomerUser]);
 
   const handleUserUpdate = (id) => {
@@ -279,6 +264,10 @@ const Users = () => {
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
+    // if (!Password) {
+    //   toast.error("Please Enter Password");
+    //   requiredCheck = true;
+    // }
     if (!Role) {
       toast.error("Please select role");
       requiredCheck = true;
@@ -290,6 +279,7 @@ const Users = () => {
       first_name: FirstName,
       last_name: LastName,
       email: Email,
+      // password: Password,
       role: Role,
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
@@ -303,7 +293,7 @@ const Users = () => {
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateUser]);
 
   const handleDeleteUser = () => {
@@ -429,13 +419,14 @@ const Users = () => {
                         <button>
                           <span>{CheckboxListCount}</span> Selected
                         </button>
-                        <Button
-                          className="btn-delete"
-                          variant=""
-                          onClick={() => setShowMultipleDeleteModal(true)}
-                        >
-                          Delete Selected
-                        </Button>
+                        {CheckIsItAccessible("delete", "user") && (
+                          <Button
+                            className="btn-delete"
+                            variant=""
+                            onClick={() => setShowMultipleDeleteModal(true)}
+                          >
+                            Delete Selected
+                          </Button>)}
                       </div>
                     ) : (
                       <Button
@@ -550,10 +541,10 @@ const Users = () => {
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
-                        currentPage={CurrentPageZone}
+                        currentPage={currentPage}
                         totalCount={allCustomerUsers?.results?.length}
                         pageSize={PageSize}
-                        onPageChange={(page) => setCurrentPageZone(page)}
+                        onPageChange={(page) => setcurrentPage(page)}
                       />
                     </Col>
                   </Row>
@@ -561,7 +552,7 @@ const Users = () => {
               </div>
             </Col>
           </Row>
-          <Row className="mt-3">{/* <DataTable /> */}</Row>
+          <Row>{/* <DataTable /> */}</Row>
           <Modal
             className="delete-location"
             show={showDeleteModal}
@@ -661,7 +652,6 @@ const Users = () => {
                       />
                     </Form.Group>
                   </Col>
-
                   <Col lg={6}>
                     <Form.Group className="mb-3" controlId="">
                       <Form.Label>
@@ -676,7 +666,7 @@ const Users = () => {
                       />
                     </Form.Group>
                   </Col>
-                  {ActionType !== "invite" && ActionType !== "edit" ? (
+                  {(ActionType !== "invite" && ActionType !== "edit") ? (
                     <Col lg={6}>
                       <Form.Group className="mb-3" controlId="">
                         <Form.Label>

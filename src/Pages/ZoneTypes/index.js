@@ -16,6 +16,7 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import moment from "moment";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import addListIcon from "../../assets/images/add_location.svg";
 import Header from "../../Components/Header";
 import "../../Css/ZoneTypes.css";
 import "react-toastify/dist/ReactToastify.css";
@@ -26,7 +27,6 @@ import {
   getZoneTypesList,
   setInitialVal,
   deleteSelectedZoneType,
-  zoneDummyAction,
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
 import {
@@ -78,9 +78,12 @@ function Zones() {
   //   useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [FilterModal, setFilterModal] = useState(false);
-
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
+  const [SearchFilter, setSearchFilter] = useState("");
+  const [ZoneTypeCreatedByFilter, setZoneTypeCreatedByFilter] = useState("");
+  const [CustomersFilter, setCustomersFilter] = useState([]);
+
   let PageSize = 10;
 
   //Start  Display Data
@@ -92,7 +95,7 @@ function Zones() {
     dispatch(getZoneTypesList());
     dispatch(getAllCustomers());
     return () => {
-      dispatch(zoneDummyAction());
+      dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -179,7 +182,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-          `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
+        `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -245,7 +248,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-          `zone/accessSingleZoneTypes/${editId}/`,
+        `zone/accessSingleZoneTypes/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
@@ -308,9 +311,39 @@ function Zones() {
   }, [CheckboxList]);
   /* end checkbox */
 
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+      dispatch(getZoneTypesList(queryString));
+    }
+    else {
+      dispatch(getZoneTypesList());
+    }
+  }, [SearchFilter]);
+
   const handleMultipleZoneTypeDelete = () => {
     const Ids = SelectedZoneType.join(",");
     dispatch(deleteSelectedZoneType(Ids));
+  };
+
+  const applyFilter = (event) => {
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let queryString = "";
+    // if (LocationTypeFilter !== "") {
+    //   queryString += (queryString === "" ? "?" : "&") + 'location_type=' + LocationTypeFilter;
+    // }
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+    }
+    // setFilterModal(true);
+    dispatch(getZoneTypesList(queryString));
+    setFilterModal(false);
   };
 
   useEffect(() => {
@@ -323,6 +356,23 @@ function Zones() {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessDeleteSelectedZoneType]);
 
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allZoneType?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if (ZoneTypeCreatedByFilter.length === 0) {
+      setZoneTypeCreatedByFilter(tempCreatedBy);
+    }
+  }, [allZoneType]);
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -331,7 +381,7 @@ function Zones() {
             <Col lg={12}>
               <Header />
             </Col>
-            <Col lg={12} className="mt-3">
+            <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -340,7 +390,7 @@ function Zones() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                     </Form.Group>
 
                     <div className="filter-box">
@@ -362,27 +412,27 @@ function Zones() {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={LocationTypeFilter}
-                                  onChange={(e) =>
-                                    setLocationTypeFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Type</option>
-                                  <option value="">1</option>
-                                  <option value="">2</option>
-                                  {/* {LocationTypeAndCreatedByFilter?.results?.map(
-                                    (data) => (
-                                      <option value={data?.type?.id}>
-                                        {data?.type?.name}
-                                      </option>
-                                    )
-                                  )} */}
-                                </Form.Select>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <Multiselect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                                <div className="position-relative">
+                                  {" "}
+                                  <button className="add-location-icon">
+                                    {" "}
+                                    <img
+                                      src={addListIcon}
+                                      className
+                                      alt=""
+                                    />{" "}
+                                  </button>{" "}
+                                </div>
                               </Col>
-                              <Col lg={12} className="my-3">
+                              <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
                                   aria-label="Default select example"
@@ -392,9 +442,9 @@ function Zones() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {getAllCustomerTypes?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
-                                      {data?.created_by?.email}
+                                  {ZoneTypeCreatedByFilter?.map((data) => (
+                                    <option value={data?.id}>
+                                      {data?.name}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -414,9 +464,9 @@ function Zones() {
                               <button
                                 type="button"
                                 class="btn-fill btn"
-                                onClick={() => setFilterModal(false)}
+                                onClick={() => applyFilter()}
                               >
-                                Save Place
+                                Apply
                               </button>
                             </div>
                           </div>
@@ -510,19 +560,19 @@ function Zones() {
                               "assignCustomer",
                               "zone_type"
                             ) && (
-                              <Col lg={12}>
-                                <Form.Label>
-                                  Assign Cutomer(s) to Zone(s)
-                                </Form.Label>
-                                <Multiselect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={Customers}
-                                  onSelect={(data) => setCustomers(data)}
-                                  onRemove={(data) => setCustomers(data)}
-                                />
-                              </Col>
-                            )}
+                                <Col lg={12}>
+                                  <Form.Label>
+                                    Assign Cutomer(s) to Zone(s)
+                                  </Form.Label>
+                                  <Multiselect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={Customers}
+                                    onSelect={(data) => setCustomers(data)}
+                                    onRemove={(data) => setCustomers(data)}
+                                  />
+                                </Col>
+                              )}
                           </Row>
                         </Form>
                       </Modal.Body>
@@ -577,7 +627,7 @@ function Zones() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.map((data, index) => {
+                      {currentTableData?.length > 0 ? currentTableData?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -597,10 +647,10 @@ function Zones() {
                                   {data.description}
                                 </p>
                               </td>
-                              <td>{data.created_by.username}</td>
+                              <td>{data?.created_by?.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.createdAt).format(
+                                  {moment(data.updatedAt).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -618,49 +668,55 @@ function Zones() {
                                       "view",
                                       "zone_type"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationEdit(data.id, "View");
-                                        }}
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationEdit(data.id, "View");
+                                          }}
+                                        >
+                                          View
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "edit",
                                       "zone_type"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationEdit(data.id, "Edit");
-                                        }}
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationEdit(data.id, "Edit");
+                                          }}
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "zone_type"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          handleLocationTypeDelete(data.id);
-                                        }}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeDelete(data.id);
+                                          }}
                                         // onClick={setshowDeleteModal}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    )}
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
                             </tr>
                           </>
                         );
-                      })}
+                      }) : <tr>
+                        <td colspan="6">
+                          <div className="no-record-found">
+                            <p>no record found</p>
+                          </div>
+                        </td>
+                      </tr>}
                     </tbody>
                   </Table>
                   <Row>
@@ -680,7 +736,7 @@ function Zones() {
               </div>
             </Col>
           </Row>
-          <Row className="mt-3">{/* <DataTable /> */}</Row>
+          <Row>{/* <DataTable /> */}</Row>
         </Container>
 
         <ToastContainer />

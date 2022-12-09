@@ -15,15 +15,12 @@ import {
   SUCCESS_DELETE_SINGLE_ZONE_GROUP,
   UPDATE_SINGLE_ZONE_DETAIL_REQUEST,
   UPDATE_SINGLE_ZONE_DETAIL_ERROR,
-  ZONE_DUMMY_ACTION
 } from "./types.js";
 
-export const zoneDummyAction = () => ({ type: ZONE_DUMMY_ACTION });
-
 // Get zone types
-export const getZoneTypesList = () => (dispatch) =>
+export const getZoneTypesList = (queryString = "") => (dispatch) =>
   axios
-    .get("/zone/allZoneTypes/")
+    .get("/zone/allZoneTypes/" + queryString)
     .then((response) => dispatch(getAllZoneTypes(response.data)));
 
 export const getAllZoneTypes = (allZoneTypes) => {
@@ -31,9 +28,9 @@ export const getAllZoneTypes = (allZoneTypes) => {
 };
 
 // Get zones
-export const getZoneList = () => (dispatch) =>
+export const getZoneList = (queryString = "") => (dispatch) =>
   axios
-    .get("/zone/allZones/")
+    .get("/zone/allZones/" + queryString)
     .then((response) => dispatch(getAllZones(response.data)));
 
 export const getAllZones = (allZones) => {
@@ -124,9 +121,9 @@ export const getDeleteZoneGroupResponse = (updateSingleZone) => {
 };
 
 // get zone gorup list
-export const getZoneGroupList = () => (dispatch) =>
+export const getZoneGroupList = (queryString = "") => (dispatch) =>
   axios
-    .get("/zone/allZoneGroups/")
+    .get("/zone/allZoneGroups/" + queryString)
     .then((response) => dispatch(getAllZoneGroups(response.data)));
 
 export const getAllZoneGroups = (allZoneGroups) => {
