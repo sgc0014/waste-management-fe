@@ -171,7 +171,7 @@ const SideBar = () => {
     let value = search.toLowerCase();
     let result = [];
     result = allContracts?.results?.filter((data) => {
-      return data.contract_name.search(value) != -1;
+      return data.contract_name.toLowerCase().indexOf(value) !== -1;
     });
     setFilteredContracts(result);
   }
