@@ -21,6 +21,8 @@ import FmdGoodIcon from '@mui/icons-material/FmdGood';
 import DirectionsCarFilledIcon from '@mui/icons-material/DirectionsCarFilled';
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
+import { useDispatch, useSelector } from 'react-redux';
+import { setFilter } from '../../../Redux/Action/filterAction';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -85,28 +87,32 @@ const Typography4 = styled(MuiTypography, {
 }));
 function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
   const anchorRef = React.useRef(null);
-  const [selectedCity, setSelectedCity] = useState(['Tel aviv1'])
-  const [selectedZone, setSelectedZone] = useState(['Ha Nam, Viet Nam1'])
-  const [selectedVechile, setSelectedVechile] = useState(['Vechile1'])
+  const dispatch = useDispatch()
+  const { selectedCity, selectedZone, selectedVechile, destinations, zones, vechiles } = useSelector((state) => state.filterReducer);
 
-  console.log(toggleExpand);
-  const destinations = ['Tel aviv1',
-    'Tel aviv2',
-    'Tel aviv3',
-    'Tel aviv4',
-    'Tel aviv5',
-    'Tel aviv6'
-  ]
-  const zones = ['Ha Nam, Viet Nam1',
-    'Ha Nam, Viet Nam2',
-    'Ha Nam, Viet Nam3',
 
-  ]
-  const vechiles = ['Vechile1',
-    'Vechile2',
-    'Vechile3',
+  // const [selectedCity, setSelectedCity] = useState(['Tel aviv1'])
+  // const [selectedZone, setSelectedZone] = useState(['Ha Nam, Viet Nam1'])
+  // const [selectedVechile, setSelectedVechile] = useState(['Vechile1'])
 
-  ]
+  // console.log(toggleExpand);
+  // const destinations = ['Tel aviv1',
+  //   'Tel aviv2',
+  //   'Tel aviv3',
+  //   'Tel aviv4',
+  //   'Tel aviv5',
+  //   'Tel aviv6'
+  // ]
+  // const zones = ['Ha Nam, Viet Nam1',
+  //   'Ha Nam, Viet Nam2',
+  //   'Ha Nam, Viet Nam3',
+
+  // ]
+  // const vechiles = ['Vechile1',
+  //   'Vechile2',
+  //   'Vechile3',
+
+  // ]
   return (
     <div ref={anchorRef}>
       <Box>
@@ -114,6 +120,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
           <Box
             onClick={() => {
               toggleExpand();
+              setTimeout(() => {
+                setActiveTab('where');
+              }, 200);
             }}
             position={'relative'}
             sx={{}}
@@ -197,9 +206,17 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                             sx={{ border: selectedCity.includes(item) ? '1px solid ' : 'none', borderColor: selectedCity.includes(item) ? 'success.main' : 'none' }}
                             onClick={() => {
                               if (selectedCity.includes(item)) {
-                                setSelectedCity(selectedCity.filter(name => name !== item))
+                                dispatch(setFilter(
+                                  {
+                                    name: "selectedCity",
+                                    value: selectedCity.filter(name => name !== item)
+                                  }))
                               } else {
-                                setSelectedCity([...selectedCity, item])
+                                dispatch(setFilter(
+                                  {
+                                    name: "selectedCity",
+                                    value: [...selectedCity, item]
+                                  }))
                               }
                             }}
                           >
@@ -246,9 +263,17 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
 
                           onClick={() => {
                             if (selectedZone.includes(item)) {
-                              setSelectedZone(selectedZone.filter(name => name !== item))
+                              dispatch(setFilter(
+                                {
+                                  name: "selectedZone",
+                                  value: selectedZone.filter(name => name !== item)
+                                }))
                             } else {
-                              setSelectedZone([...selectedZone, item])
+                              dispatch(setFilter(
+                                {
+                                  name: "selectedZone",
+                                  value: [...selectedZone, item]
+                                }))
                             }
                           }}
                         >
@@ -300,9 +325,17 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                           sx={{ cursor: 'pointer' }}
                           onClick={() => {
                             if (selectedVechile.includes(item)) {
-                              setSelectedVechile(selectedVechile.filter(name => name !== item))
+                              dispatch(setFilter(
+                                {
+                                  name: "selectedVechile",
+                                  value: selectedVechile.filter(name => name !== item)
+                                }))
                             } else {
-                              setSelectedVechile([...selectedVechile, item])
+                              dispatch(setFilter(
+                                {
+                                  name: "selectedVechile",
+                                  value: [...selectedZone, item]
+                                }))
                             }
                           }}
                         >

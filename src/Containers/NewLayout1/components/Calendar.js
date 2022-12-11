@@ -11,6 +11,8 @@ import { CalendarPicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
+import { useDispatch, useSelector } from 'react-redux';
+import { setFilter } from '../../../Redux/Action/filterAction';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -70,21 +72,8 @@ function Calendar() {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-  const dates = [{
-    name: 'Last Week',
+  const { dates, selectedDate } = useSelector((state) => state.filterReducer);
 
-  },
-  {
-    name: 'Last Month',
-    selected: true
-  },
-  {
-    name: 'Last Quater'
-  },
-  {
-    name: 'Last Year'
-  }
-  ]
   return (
     <Box >
       {/* <StyledTabs
@@ -118,9 +107,10 @@ function Calendar() {
                 />
               </Box>
             </LocalizationProvider>
+            {console.log("selectedDate", selectedDate)}
             <Box p={'10px 0'} display={'flex'} gap={'27px'}>
               {dates.map(date => (
-                <Chip sx={{ opacity: date?.selected ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
+                <Chip sx={{ opacity: date?.name === selectedDate?.name ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
                   <Typography1>{date?.name}</Typography1>
                 } />
               ))}
@@ -159,216 +149,10 @@ const MonthTypo = styled(MuiTypography, {
 
 }));
 const FlexibleDate = () => {
-  const [selectedDate, setSelectedDate] = useState({
-    name: 'Last Week',
 
-  })
-  const [selectedRange, setSelectedRange] = useState({
-    name: 'Week 1',
-    year: '2022'
-  })
+  const dispatch = useDispatch()
+  const { selectedDate, selectedRange, dates, month, week, quater, year } = useSelector((state) => state.filterReducer);
 
-  const dates = [{
-    name: 'Last Week',
-
-  },
-  {
-    name: 'Last Month',
-  },
-  {
-    name: 'Last Quater'
-  },
-  {
-    name: 'Last Year'
-  }
-  ]
-
-  const month = [
-    {
-      name: 'January',
-      year: '2022',
-
-    },
-    {
-      name: 'February',
-      year: '2022'
-
-    },
-    {
-      name: 'March',
-      year: '2022'
-      ,
-
-    },
-    {
-      name: 'April',
-      year: '2022'
-
-    },
-    {
-      name: 'May',
-      year: '2022'
-
-    },
-    {
-      name: 'June',
-      year: '2022'
-
-    },
-    {
-      name: 'July',
-      year: '2022'
-
-    },
-    {
-      name: 'August',
-      year: '2022'
-
-    },
-    {
-      name: 'September',
-      year: '2022'
-
-    },
-    {
-      name: 'October',
-      year: '2022'
-
-    },
-    {
-      name: 'November',
-      year: '2022'
-
-    },
-
-  ]
-  const week = [{
-    name: 'Week 1',
-    year: '2022'
-  },
-  {
-    name: 'Week 2',
-    year: '2022'
-
-  },
-  {
-    name: 'Week 3'
-
-    , year: '2022'
-  },
-  {
-    name: 'Week 4'
-
-    , year: '2022'
-  },
-  {
-    name: 'Week 5'
-
-    , year: '2022'
-  },
-  {
-    name: 'Week 6'
-    , year: '2022'
-
-  },
-  {
-    name: 'Week 6'
-    , year: '2022'
-  },
-  {
-    name: 'Week 7'
-    , year: '2022'
-  },
-  {
-    name: 'Week 8'
-    , year: '2022'
-  },
-  {
-    name: 'Week 9'
-    , year: '2022'
-  },
-  {
-    name: 'Week 10'
-    , year: '2022'
-  },
-  {
-    name: 'Week 11'
-    , year: '2022'
-  }
-  ]
-  const quater = [
-    {
-      name: 'Quater 1',
-      year: '2022'
-
-    },
-    {
-      name: 'Quater 2'
-
-      , year: '2022'
-    },
-    {
-      name: 'Quater 3'
-
-      , year: '2022'
-    },
-    {
-      name: 'Quater 4'
-
-      , year: '2022'
-    },
-    {
-      name: 'Quater 1',
-      year: '2021'
-
-    },
-    {
-      name: 'Quater 2'
-
-      , year: '2021'
-    },
-    {
-      name: 'Quater 3'
-
-      , year: '2021'
-    },
-    {
-      name: 'Quater 4'
-
-      , year: '2021'
-    },
-
-  ]
-  const year = [
-    {
-
-      name: '2017'
-    },
-    {
-
-      name: '2018'
-    },
-    {
-
-
-      name: '2019'
-    },
-    {
-
-
-      name: '2020'
-    },
-    {
-
-
-      name: '2021'
-    },
-    {
-
-      name: '2022'
-    },
-
-  ]
 
   function SampleNextArrow(props) {
     const { className, style, onClick } = props;
@@ -402,6 +186,8 @@ const FlexibleDate = () => {
 
   };
   const selectedType = selectedDate?.name?.includes('Week') ? week : selectedDate?.name?.includes('Month') ? month : selectedDate?.name?.includes('Quater') ? quater : year
+
+  console.log('selectedDate', selectedDate, 'selectedRange', selectedRange, selectedType, 'dates', dates)
   return (
     <Box display={'flex'} justifyContent={'center'} flexDirection={'column'} alignItems={'center'}>
       <Box p={'21px 0'}>
@@ -412,7 +198,11 @@ const FlexibleDate = () => {
       <Box p={'10px 0'} display={'flex'} gap={'27px'}>
         {dates.map(date => (
           <Chip onClick={() => {
-            setSelectedDate(date)
+            dispatch(setFilter(
+              {
+                name: "selectedDate",
+                value: date
+              }))
           }} sx={{ opacity: date?.name === selectedDate?.name ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
             <Typography1>{date?.name}</Typography1>
           } />
@@ -431,7 +221,11 @@ const FlexibleDate = () => {
               sx={{ cursor: 'pointer' }}
               height={'124px'} borderRadius={'12px'} border={'1px solid #EBEBEB'} width={'124px'} display={'flex'} justifyContent={'center'} flexDirection={'column'} alignItems={'center'}
               onClick={() => {
-                setSelectedRange(data)
+                dispatch(setFilter(
+                  {
+                    name: "selectedRange",
+                    value: data
+                  }))
               }}
             >
               <Box

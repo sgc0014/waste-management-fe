@@ -62,9 +62,7 @@ const LayoutContainer = ({ children }) => {
   };
   const toggleExpand = () => {
     setExpand((prev) => !prev);
-    setTimeout(() => {
-      setActiveTab('where');
-    }, 200);
+   
   };
 
   const handleClickAway = () => {

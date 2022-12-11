@@ -56,6 +56,9 @@ function What({ toggleExpand, expand,
           <Box
             onClick={() => {
               toggleExpand();
+              setTimeout(() => {
+                setActiveTab('what');
+              }, 200);
             }}
             position={'relative'}
             sx={{}}

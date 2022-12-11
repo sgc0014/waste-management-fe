@@ -46,6 +46,9 @@ function When({ toggleExpand, expand,
           <Box
             onClick={() => {
               toggleExpand();
+              setTimeout(() => {
+                setActiveTab('when');
+              }, 200);
             }}
             position={'relative'}
             sx={{}}
@@ -95,7 +98,7 @@ function When({ toggleExpand, expand,
             boundariesElement: 'scrollParent'
           }
         }}
-        
+
       >
         {({ TransitionProps, placement }) => (
           <Grow
