@@ -187,7 +187,6 @@ const FlexibleDate = () => {
   };
   const selectedType = selectedDate?.name?.includes('Week') ? week : selectedDate?.name?.includes('Month') ? month : selectedDate?.name?.includes('Quater') ? quater : year
 
-  console.log('selectedDate', selectedDate, 'selectedRange', selectedRange, selectedType, 'dates', dates)
   return (
     <Box display={'flex'} justifyContent={'center'} flexDirection={'column'} alignItems={'center'}>
       <Box p={'21px 0'}>
@@ -203,8 +202,9 @@ const FlexibleDate = () => {
                 name: "selectedDate",
                 value: date
               }))
-          }} sx={{ opacity: date?.name === selectedDate?.name ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
-            <Typography1>{date?.name}</Typography1>
+          }} sx={{ opacity: date?.name === selectedRange?.name ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
+            <Typography1>{date?.name}
+            </Typography1>
           } />
         ))}
 
@@ -237,7 +237,7 @@ const FlexibleDate = () => {
                 padding={'1px 6px'}
                 height={'22px'}
               >
-                {selectedRange?.name === data?.name && selectedRange?.year === data?.year &&
+                {selectedDate?.name === data?.name && selectedDate?.year === data?.year &&
 
                   <Fragment>
 
