@@ -11,13 +11,14 @@ import Popover from '@mui/material/Popover';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 import Select from '@mui/material/Select';
+import { Button, CardContent } from '@mui/material';
 
 import FusionCharts from 'fusioncharts';
 import charts from 'fusioncharts/fusioncharts.charts';
 import ReactFusioncharts from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
-import { CardContent } from '@mui/material';
 
 // Resolves charts dependancy
 charts(FusionCharts);
@@ -159,7 +160,64 @@ export default function CardOverview({ title, data }) {
           horizontal: 'right'
         }}
       >
-        <Typography sx={{ p: 2 }}>The content of the Popover.</Typography>
+        <Box sx={{ p: 1 }}>
+          <Typography sx={{ p: 2 }}>Filter Option</Typography>
+
+          <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+            <FormLabel>Sort</FormLabel>
+            <Select
+              multiple
+              displayEmpty
+              value={personName}
+              onChange={handleChange}
+              input={<OutlinedInput />}
+              renderValue={(selected) => {
+                if (selected.length === 0) {
+                  return <em>Placeholder</em>;
+                }
+
+                return selected.join(', ');
+              }}
+              MenuProps={MenuProps}
+              inputProps={{ 'aria-label': 'Without label' }}
+            >
+              <MenuItem disabled value="">
+                <em>Placeholder</em>
+              </MenuItem>
+              {names.map((name) => (
+                <MenuItem
+                  key={name}
+                  value={name}
+                  style={getStyles(name, personName, theme)}
+                >
+                  {name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
+          <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
+            <Box sx={{ flexGrow: 1 }} />
+            <Button
+              variant="text"
+              size="sm"
+              color="primary"
+              aria-label="Explore Bahamas Islands"
+              sx={{ ml: 'auto' }}
+            >
+              Reset
+            </Button>
+            <Button
+              variant="contained"
+              size="sm"
+              color="primary"
+              aria-label="Explore Bahamas Islands"
+              sx={{ ml: 'auto', fontWeight: 600 }}
+            >
+              Apply
+            </Button>
+          </Box>
+        </Box>
       </Popover>
     </Card>
   );
