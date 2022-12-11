@@ -95,6 +95,7 @@ function When({ toggleExpand, expand,
             boundariesElement: 'scrollParent'
           }
         }}
+        
       >
         {({ TransitionProps, placement }) => (
           <Grow

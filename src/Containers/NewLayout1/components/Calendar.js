@@ -1,6 +1,6 @@
-import { Chip, styled, Tab, Tabs, Typography as MuiTypography } from '@mui/material';
+import { Chip, IconButton, styled, Tab, Tabs, Typography as MuiTypography } from '@mui/material';
 import { Box } from '@mui/system'
-import React from 'react'
+import React, { Fragment, useState } from 'react'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
@@ -9,6 +9,8 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { CalendarPicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
+import CloseIcon from '@mui/icons-material/Close';
+import DoneIcon from '@mui/icons-material/Done';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -62,13 +64,15 @@ const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
   }),
 );
 function Calendar() {
-  const [value, setValue] = React.useState(0);
-  const [date, setDate] = React.useState();
+  const [value, setValue] = useState(0);
+  const [date, setDate] = useState();
+
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
   const dates = [{
-    name: 'Last Week'
+    name: 'Last Week',
+
   },
   {
     name: 'Last Month',
@@ -83,7 +87,7 @@ function Calendar() {
   ]
   return (
     <Box >
-      <StyledTabs
+      {/* <StyledTabs
         value={value}
         onChange={handleChange}
       >
@@ -91,11 +95,11 @@ function Calendar() {
         />
         <StyledTab label="Choose Start & End Date" />
 
-      </StyledTabs>
+      </StyledTabs> */}
       {
         value === 0 ?
           <Box>
-            <FlexibleDate />
+            <FlexibleDate selected={date} />
           </Box>
           :
           <Box>
@@ -155,12 +159,21 @@ const MonthTypo = styled(MuiTypography, {
 
 }));
 const FlexibleDate = () => {
+  const [selectedDate, setSelectedDate] = useState({
+    name: 'Last Week',
+
+  })
+  const [selectedRange, setSelectedRange] = useState({
+    name: 'Week 1',
+    year: '2022'
+  })
+
   const dates = [{
-    name: 'Last Week'
+    name: 'Last Week',
+
   },
   {
     name: 'Last Month',
-    selected: true
   },
   {
     name: 'Last Quater'
@@ -169,31 +182,192 @@ const FlexibleDate = () => {
     name: 'Last Year'
   }
   ]
-  const month = [{
-    name: 'January'
+
+  const month = [
+    {
+      name: 'January',
+      year: '2022',
+
+    },
+    {
+      name: 'February',
+      year: '2022'
+
+    },
+    {
+      name: 'March',
+      year: '2022'
+      ,
+
+    },
+    {
+      name: 'April',
+      year: '2022'
+
+    },
+    {
+      name: 'May',
+      year: '2022'
+
+    },
+    {
+      name: 'June',
+      year: '2022'
+
+    },
+    {
+      name: 'July',
+      year: '2022'
+
+    },
+    {
+      name: 'August',
+      year: '2022'
+
+    },
+    {
+      name: 'September',
+      year: '2022'
+
+    },
+    {
+      name: 'October',
+      year: '2022'
+
+    },
+    {
+      name: 'November',
+      year: '2022'
+
+    },
+
+  ]
+  const week = [{
+    name: 'Week 1',
+    year: '2022'
   },
   {
-    name: 'January',
-    selected: true
+    name: 'Week 2',
+    year: '2022'
+
   },
   {
-    name: 'January'
+    name: 'Week 3'
+
+    , year: '2022'
   },
   {
-    name: 'January'
+    name: 'Week 4'
+
+    , year: '2022'
   },
   {
-    name: 'January'
+    name: 'Week 5'
+
+    , year: '2022'
   },
   {
-    name: 'January',
+    name: 'Week 6'
+    , year: '2022'
+
   },
   {
-    name: 'January'
+    name: 'Week 6'
+    , year: '2022'
   },
   {
-    name: 'January'
+    name: 'Week 7'
+    , year: '2022'
+  },
+  {
+    name: 'Week 8'
+    , year: '2022'
+  },
+  {
+    name: 'Week 9'
+    , year: '2022'
+  },
+  {
+    name: 'Week 10'
+    , year: '2022'
+  },
+  {
+    name: 'Week 11'
+    , year: '2022'
   }
+  ]
+  const quater = [
+    {
+      name: 'Quater 1',
+      year: '2022'
+
+    },
+    {
+      name: 'Quater 2'
+
+      , year: '2022'
+    },
+    {
+      name: 'Quater 3'
+
+      , year: '2022'
+    },
+    {
+      name: 'Quater 4'
+
+      , year: '2022'
+    },
+    {
+      name: 'Quater 1',
+      year: '2021'
+
+    },
+    {
+      name: 'Quater 2'
+
+      , year: '2021'
+    },
+    {
+      name: 'Quater 3'
+
+      , year: '2021'
+    },
+    {
+      name: 'Quater 4'
+
+      , year: '2021'
+    },
+
+  ]
+  const year = [
+    {
+
+      name: '2017'
+    },
+    {
+
+      name: '2018'
+    },
+    {
+
+
+      name: '2019'
+    },
+    {
+
+
+      name: '2020'
+    },
+    {
+
+
+      name: '2021'
+    },
+    {
+
+      name: '2022'
+    },
+
   ]
 
   function SampleNextArrow(props) {
@@ -227,7 +401,7 @@ const FlexibleDate = () => {
     prevArrow: <SamplePrevArrow />
 
   };
-
+  const selectedType = selectedDate?.name?.includes('Week') ? week : selectedDate?.name?.includes('Month') ? month : selectedDate?.name?.includes('Quater') ? quater : year
   return (
     <Box display={'flex'} justifyContent={'center'} flexDirection={'column'} alignItems={'center'}>
       <Box p={'21px 0'}>
@@ -237,7 +411,9 @@ const FlexibleDate = () => {
       </Box>
       <Box p={'10px 0'} display={'flex'} gap={'27px'}>
         {dates.map(date => (
-          <Chip sx={{ opacity: date?.selected ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
+          <Chip onClick={() => {
+            setSelectedDate(date)
+          }} sx={{ opacity: date?.name === selectedDate?.name ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
             <Typography1>{date?.name}</Typography1>
           } />
         ))}
@@ -249,11 +425,44 @@ const FlexibleDate = () => {
 
 
         <Slider {...settings}>
-          {month?.map((data) =>
+          {selectedType?.map((data) =>
           (<div>
-            <Box height={'124px'} borderRadius={'12px'} border={'1px solid #EBEBEB'} width={'124px'} display={'flex'} justifyContent={'center'} flexDirection={'column'} alignItems={'center'}>
+            <Box
+              sx={{ cursor: 'pointer' }}
+              height={'124px'} borderRadius={'12px'} border={'1px solid #EBEBEB'} width={'124px'} display={'flex'} justifyContent={'center'} flexDirection={'column'} alignItems={'center'}
+              onClick={() => {
+                setSelectedRange(data)
+              }}
+            >
+              <Box
+                display={'flex'}
+                justifyContent={'space-between'}
+                alignItems={'center'}
+                flexDirection={'row'}
+                width={'100%'}
+                padding={'1px 6px'}
+                height={'22px'}
+              >
+                {selectedRange?.name === data?.name && selectedRange?.year === data?.year &&
+
+                  <Fragment>
+
+                    <IconButton sx={{ width: '20px', height: '20px', background: '#E6E6E6' }}>
+                      <CloseIcon
+                        sx={{ width: '16px ', height: '16px' }}
+                      />
+                    </IconButton>
+                    <IconButton sx={{ width: '20px', height: '20px', bgcolor: 'success.main' }}>
+                      <DoneIcon sx={{ width: '16px ', height: '16px', color: '#fff' }} />
+                    </IconButton>
+                  </Fragment>
+
+                }
+              </Box>
               <CalendarTodayIcon />
               <MonthTypo>{data?.name}</MonthTypo>
+              <MonthTypo>{data?.year}</MonthTypo>
+
             </Box>
 
           </div>))}

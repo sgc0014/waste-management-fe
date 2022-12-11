@@ -120,7 +120,8 @@ function What({ toggleExpand, expand,
         anchorEl={anchorRef.current}
         role={undefined}
         transition
-        placement="bottom"
+        placement="bottom-end"
+
         disablePortal={false}
         style={{ zIndex: 99999, paddingTop: '40px' }}
         modifiers={{
