@@ -445,7 +445,7 @@ const Roles = () => {
               </Row>
             </Col>
           </Row>
-          <Row className="mt-3">{/* <DataTable /> */}</Row>
+          <Row>{/* <DataTable /> */}</Row>
         </Container>
         <Modal show={show} onHide={roleHandleClose} className="update-role">
           <Modal.Header closeButton>

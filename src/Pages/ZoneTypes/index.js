@@ -160,7 +160,7 @@ function Zones() {
         dispatch(getZoneTypesList());
       })
       .catch((error) => {
-        toast.error("Enter Correct Value.");
+        toast.error(error?.response?.data?.detail);
         // notifyError();
       });
   }
@@ -315,8 +315,11 @@ function Zones() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getZoneTypesList(queryString));
     }
-    dispatch(getZoneTypesList(queryString));
+    else {
+      dispatch(getZoneTypesList());
+    }
   }, [SearchFilter]);
 
   const handleMultipleZoneTypeDelete = () => {
@@ -378,7 +381,7 @@ function Zones() {
             <Col lg={12}>
               <Header />
             </Col>
-            <Col lg={12} className="mt-3">
+            <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -644,10 +647,10 @@ function Zones() {
                                   {data.description}
                                 </p>
                               </td>
-                              <td>{data.created_by.username}</td>
+                              <td>{data?.created_by?.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.createdAt).format(
+                                  {moment(data.updatedAt).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -733,7 +736,7 @@ function Zones() {
               </div>
             </Col>
           </Row>
-          <Row className="mt-3">{/* <DataTable /> */}</Row>
+          <Row>{/* <DataTable /> */}</Row>
         </Container>
 
         <ToastContainer />

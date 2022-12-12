@@ -20,6 +20,7 @@ import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import { Multiselect } from "multiselect-react-dropdown";
+import moment from "moment";
 import addLocation from "../../assets/images/add_location.svg";
 import {
   getAllVehicleGroups,
@@ -728,8 +729,8 @@ function VehicleGroups() {
                     {ActionType === "add"
                       ? "Add New"
                       : ActionType === "edit"
-                      ? "Edit"
-                      : "View"}{" "}
+                        ? "Edit"
+                        : "View"}{" "}
                     Vehicle Group
                   </Modal.Title>
                 </Modal.Header>
@@ -815,8 +816,8 @@ function VehicleGroups() {
                             selectedValues={VehicleCity}
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
-                            // disablePreSelectedValues={ActionType === "view"}
-                            // disable={ActionType === "view"}
+                          // disablePreSelectedValues={ActionType === "view"}
+                          // disable={ActionType === "view"}
                           />
                           <div className="position-relative">
                             <button className="add-location-icon">
@@ -1278,7 +1279,7 @@ function VehicleGroups() {
                   </div>
                   <div className="model-footer-right">
                     {ActionType !== "add" &&
-                    CheckIsItAccessible("delete", "vehicle_group") ? (
+                      CheckIsItAccessible("delete", "vehicle_group") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1335,7 +1336,7 @@ function VehicleGroups() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
@@ -1473,6 +1474,7 @@ function VehicleGroups() {
                         <th>Customer</th>
                         {/* <th>Driver</th> */}
                         <th>CREATED BY</th>
+                        <th>CREATED AT</th>
                         <th>Action</th>
                       </tr>
                     </thead>
@@ -1508,7 +1510,7 @@ function VehicleGroups() {
                                         See Vehicles ({data.vehicles.length})
                                       </Badge>
                                       {showText &&
-                                      ScheduleDataId === data.id ? (
+                                        ScheduleDataId === data.id ? (
                                         <div className="schedule-box">
                                           <ul>
                                             {data.vehicles.length > 0 &&
@@ -1540,6 +1542,13 @@ function VehicleGroups() {
                               </td> */}
                               <td>{data?.created_by?.email}</td>
                               <td>
+                                <p className="date-data">
+                                  {moment(data.updatedAt).format(
+                                    "DD-MM-YYYY hh:mm:ss"
+                                  )}
+                                </p>
+                              </td>
+                              <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
                                     variant=""
@@ -1552,41 +1561,41 @@ function VehicleGroups() {
                                       "view",
                                       "vehicle_group"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleEditViewAction("view", data.id)
-                                        }
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleEditViewAction("view", data.id)
+                                          }
+                                        >
+                                          View
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "edit",
                                       "vehicle_group"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleEditViewAction("edit", data.id)
-                                        }
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleEditViewAction("edit", data.id)
+                                          }
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "vehicle_group"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleDeleteAction(data.id)
-                                        }
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleDeleteAction(data.id)
+                                          }
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

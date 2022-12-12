@@ -58,6 +58,8 @@ let PageSize = 10;
 // ];
 
 function Location() {
+  const addAssignCustomerRef = React.createRef(null);
+  const editAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
 
@@ -168,8 +170,11 @@ function Location() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getLocationDetail(queryString));
     }
-    dispatch(getLocationDetail(queryString));
+    else {
+      dispatch(getLocationDetail());
+    }
     // dispatch(getLocationDetail({}, SearchFilter));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SearchFilter]);
@@ -328,6 +333,7 @@ function Location() {
     setDescription("");
     setgeofenceRadius(500);
     setCustomerGroups([]);
+    addAssignCustomerRef?.current?.resetSelectedValues();
     dispatch(getLocationTypesList());
     dispatch(getAllCustomers());
     seteditAction(false);
@@ -370,7 +376,7 @@ function Location() {
   }
 
   useEffect(() => {
-    if (successAddLocation === 201) {
+    if (successAddLocation.status === 201) {
       toast.success("Location Added Sucessfully.");
       if (AddLocationBtnType === "save&add") {
         setName("");
@@ -379,10 +385,16 @@ function Location() {
         setDescription("");
         setgeofenceRadius(500);
         setCustomerGroups([]);
+        addAssignCustomerRef?.current?.resetSelectedValues();
       } else {
         handleClose();
       }
+      dispatch(setInitialVal());
+      dispatch(getLocationTypesList());
+      dispatch(getAllCustomers());
       dispatch(getLocationDetail());
+    } else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
+      toast.error(successAddLocation.data.detail);
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
@@ -698,6 +710,7 @@ function Location() {
     allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
+        label: data.customer_name,
         name: data.customer_name,
       });
       // if (repeatedTempCreatedBy.indexOf(data?.created_by?.email) === -1) {
@@ -834,30 +847,6 @@ function Location() {
                           Drag the map marker to point location. Address field
                           given above can be used to search location.
                         </p>
-                        {/* {AutocompleteList.length > 0 ? (
-                          <div class="dropdowndiv">
-                            <ul className="dropdowndivul">
-                              {AutocompleteList.map((todo, key) => {
-                                return (
-                                  <li
-                                    key={key}
-                                    onClick={() =>
-                                      addMarkerToMap(
-                                        todo.lat,
-                                        todo.lng,
-                                        `${todo.title}`
-                                      )
-                                    }
-                                  >
-                                    {todo.title}
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          </div>
-                        ) : (
-                          ""
-                        )} */}
                       </Col>
 
                       <Col lg={6} className="my-3">
@@ -899,6 +888,7 @@ function Location() {
                           <Multiselect
                             options={CustomersOptions}
                             displayValue="name"
+                            ref={addAssignCustomerRef}
                             selectedValues={CustomerGroups}
                             onSelect={(data) => setCustomerGroups(data)}
                             onRemove={(data) => setCustomerGroups(data)}
@@ -1181,7 +1171,7 @@ function Location() {
                       {CheckIsItAccessible("assignCustomer", "location") && (
                         <Col lg={12}>
                           <Form.Group className="mb-3">
-                            <Form.Label>Customer(s)</Form.Label>
+                            <Form.Label>Assign Customer(s)</Form.Label>
                             {viewAction ? (
                               <div className="model-customer-box">
                                 <ul>
@@ -1199,6 +1189,7 @@ function Location() {
                               <Multiselect
                                 options={CustomersOptions}
                                 displayValue="name"
+                                ref={editAssignCustomerRef}
                                 selectedValues={EditCustomerGroups}
                                 onSelect={(data) => setEditCustomerGroups(data)}
                                 onRemove={(data) => setEditCustomerGroups(data)}
@@ -1277,7 +1268,7 @@ function Location() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 {/* <div className="loader"></div> */}
@@ -1551,7 +1542,7 @@ function Location() {
                               <td>{data.created_by.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.createdAt).format(
+                                  {moment(data.updatedAt).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -1582,6 +1573,7 @@ function Location() {
                                         onClick={() => {
                                           handleLocationEdit(data.id, "Edit");
                                           setEditCustomerGroups([]);
+                                          editAssignCustomerRef?.current?.resetSelectedValues();
                                           setCustomersOptions([]);
                                         }}
                                       >

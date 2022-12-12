@@ -269,8 +269,11 @@ function ZoneGroup() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getZoneGroupList(queryString));
     }
-    dispatch(getZoneGroupList(queryString));
+    else {
+      dispatch(getZoneGroupList());
+    }
   }, [SearchFilter]);
 
   useEffect(() => {
@@ -687,7 +690,7 @@ function ZoneGroup() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
@@ -962,7 +965,7 @@ function ZoneGroup() {
                               <td>{data.created_by.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.createdAt).format(
+                                  {moment(data.updatedAt).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>

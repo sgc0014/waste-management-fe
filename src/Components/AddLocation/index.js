@@ -15,6 +15,7 @@ import {
   setInitialVal,
   saveLocation,
 } from "../../Redux/Action/locationAction.js";
+import { getAllCustomers } from "../../Redux/Action/userAction.js";
 
 const AddLocation = (props) => {
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
@@ -25,6 +26,7 @@ const AddLocation = (props) => {
   );
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
+  const addAssignCustomerRef = React.createRef(null);
   const [Name, setName] = useState("");
   const [Address, setAddress] = useState("");
   const [Description, setDescription] = useState("");
@@ -62,6 +64,7 @@ const AddLocation = (props) => {
       temp.push({
         id: data.id,
         name: data.customer_name,
+        label: data.customer_name,
       });
     });
     setCustomersOptions(temp);
@@ -199,7 +202,7 @@ const AddLocation = (props) => {
   };
 
   useEffect(() => {
-    if (successAddLocation === 201) {
+    if (successAddLocation.status === 201) {
       toast.success("Location Added Sucessfully.");
       if (AddLocationBtnType === "save&add") {
         setName("");
@@ -207,10 +210,17 @@ const AddLocation = (props) => {
         setLocationType("");
         setDescription("");
         setgeofenceRadius(500);
+        setCustomerGroups([]);
+        addAssignCustomerRef?.current?.resetSelectedValues();
       } else {
         handleClose();
       }
+      dispatch(getAllCustomers());
       dispatch(getLocationDetail());
+      dispatch(setInitialVal());
+    }
+    else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
+      toast.error(successAddLocation.data.detail);
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
@@ -380,6 +390,7 @@ const AddLocation = (props) => {
                     <Multiselect
                       options={CustomersOptions}
                       displayValue="name"
+                      ref={addAssignCustomerRef}
                       selectedValues={CustomerGroups}
                       onSelect={(data) => setCustomerGroups(data)}
                       onRemove={(data) => setCustomerGroups(data)}
@@ -422,13 +433,13 @@ const AddLocation = (props) => {
                 className="btn-fill"
                 variant=""
                 onClick={() => createLocation("save")}
-                //   (() => { // {() =>
-                //     clearValue();
-                //   })()(() => {
-                //     createLocation("save");
-                //   })()
-                // }
-                // {() => createLocation("save")}
+              //   (() => { // {() =>
+              //     clearValue();
+              //   })()(() => {
+              //     createLocation("save");
+              //   })()
+              // }
+              // {() => createLocation("save")}
               >
                 Save Place
               </Button>

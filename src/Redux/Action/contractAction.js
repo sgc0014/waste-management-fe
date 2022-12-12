@@ -38,9 +38,9 @@ const getContractRequest = () => ({
 });
 
 // Get zone types
-export const getAllContracts = () => (dispatch) =>
+export const getAllContracts = (queryString = "") => (dispatch) =>
   axios
-    .get("/contract/allContracts/")
+    .get("/contract/allContracts/" + queryString)
     .then((response) => dispatch(getAllContractsResponse(response.data)));
 
 export const getAllContractsResponse = (allZoneTypes) => {

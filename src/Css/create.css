@@ -2,16 +2,12 @@
 
 .zone-list-wrp {
   background-color: #fff;
-  margin-top: 30px;
+  margin-top: 28px;
   border-radius: 20px;
 }
 
 .vehicle-label .form-label {
   font-weight: 500;
-}
-
-.zone-top {
-  padding: 25px 25px 39px 25px;
 }
 
 .zone-list-wrp .search-box input {
@@ -56,6 +52,21 @@ ul.zone-list-data li {
 
 ul.zone-list-data li:hover {
   background-color: #f3f6f9;
+}
+ul.zone-list-data li:first-child p{
+  background-color: transparent;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 19px;
+  text-transform: uppercase;
+  color: #A1A5B7;
+}
+ul.zone-list-data li:first-child:hover {
+  background-color: transparent;
+  
+}
+ul.zone-list-data li:first-child:hover .left-items p{
+  color: #A1A5B7;
 }
 
 .left-items {
@@ -185,8 +196,9 @@ button.view-control-btn {
 .zone-top {
   display: flex;
   flex-wrap: wrap;
-  gap: 17px;
+  gap: 10px 0;
   justify-content: space-between;
+  padding: 29px 13px 5px 20px;
 }
 
 button.zone-btn {
@@ -297,6 +309,10 @@ button.btn.zone-btn:focus {
   display: flex;
   gap: 28px;
   margin-bottom: 19px;
+}
+.button-polygon .btn-dark.btn:hover img{
+  filter: brightness(20);
+  
 }
 
 .properties-selected {

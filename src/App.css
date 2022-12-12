@@ -86,6 +86,7 @@
   font-size: 15px;
   color: #3f4254;
   text-align: start;
+  margin-bottom: 3px;
 }
 
 .contract-detail {
@@ -103,19 +104,26 @@
   margin-left: 0 !important;
   text-align: start;
 }
+.contract-main {
+  position: relative;
+}
 
 .contract-main .form-check-input[type="checkbox"] {
   width: 40px;
   height: 40px;
 }
 
-.contract-main {
-  position: relative;
+.contract_list .contract-main{
+  margin-bottom: 26px;
+}
+.contract_list .contract-main:last-child{
+  margin-bottom: 0;
 }
 
 .myContracts button.btn.btn-filter {
   background-color: transparent;
-  width: auto;
+  width: 44px;
+  font-size: 16px;
 }
 
 .myContracts .search-box input {
@@ -164,14 +172,21 @@
   transition: all 0.5s;
   overflow: unset;
   word-break: break-all;
+  padding: 13px 0;
+  transition: all 0.5s ease-in-out;
 }
-
+.user-detail-box-top {
+  padding: 8px 18px;
+  display: flex;
+  border-bottom: 1px solid #EFF2F5;
+}
 .user-detail ul li .active {
   color: #7239ea !important;
 }
 
 .user-detail-txt p {
   margin-bottom: 0;
+  text-align: left;
 }
 
 .user-detail a {
@@ -181,18 +196,27 @@
   text-decoration: none;
   color: #7e8299 !important;
 }
+.user-menu-top ul {
+  list-style: none;
+  padding: 0;
+}
 
 .user-detail-txt h5 {
-  font-size: 15px;
+  font-size: 14px;
   color: #181c32;
   text-align: start;
   margin-bottom: 0;
+  display: flex;
+  gap: 3px;
+  justify-content: space-between;
 }
-
+.user-detail-txt {flex: 1;}
 .user-admin {
   background-color: #f1faff;
   border-radius: 4px;
   padding: 4px 5px;
+  width: fit-content;
+  height: fit-content;
 }
 
 .user-image-detail {
@@ -211,27 +235,43 @@
   width: 100%;
   border-radius: 6.175px;
 }
-
-.user-detail-txt {
-  margin-right: 18px;
+.user-detail-txt p {
+  font-size: 11px;
+  color: #a1a5b7;
+  font-weight: 400;
 }
-
 .user-admin p {
   font-size: 9px;
   color: #009ef7;
   margin-bottom: 0;
   font-weight: 400;
 }
+.user-menu-top, .user-menu-bottom {
+   
+  padding: 6px 0;
 
-.user-detail-txt p {
-  font-size: 11px;
-  color: #a1a5b7;
-  font-weight: 400;
 }
-
-.user-detail li {
-  margin-bottom: 22px;
+.user-menu-top ul, .user-menu-bottom ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.user-detail li, .user-menu-bottom li {
   text-align: start;
+  margin: 0;
+  padding: 1px 16px;
+}
+.user-detail li div, .user-menu-bottom li div{
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 0.475rem;
+  color: #7E8299;
+}
+.user-detail li div:hover, .user-menu-bottom li div:hover{
+  background-color: #f1faff;
+}
+.user-menu-top {
+  border-bottom: 1px solid #EFF2F5;
 }
 
 .contract-sidebar-icon {
@@ -524,7 +564,7 @@ a.nav-link.active img {
 
 /* sidebar-view */
 .sidebar-view {
-  transition: all 0.5s;
+  transition: all 0.5s ease-in-out;
   text-align: left;
   padding: 34px 15px;
   /* box-shadow: 5px 0px 20px 0px #0000000d; */
@@ -783,7 +823,7 @@ ul.header-pagination {
   font-size: 14px;
   color: #82828b;
   gap: 3px;
-  margin-bottom: 9px;
+  margin-bottom: 0;
 }
 
 .pagination .page-item .page-link {
@@ -1185,6 +1225,7 @@ p.description-data {
   /* .dashboard-top-header{
     display: block;
   } */
+  
 }
 
 @media (max-width: 575px) {

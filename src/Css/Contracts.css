@@ -38,9 +38,13 @@ tr {
 
 .sidebar-view.myContracts .sidebar-view-sub-menu p {
     text-transform: capitalize;
-    width: 85%;
     margin: 0 auto;
-    margin-bottom: 20px;
+    white-space: nowrap;
+    width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 192px;
+    min-width: 100%;
 }
 
 .pdf-btn {
