@@ -120,6 +120,7 @@ function Cities() {
   const [selectedVehicles, setSelectedVehicles] = useState([]);
   const [cityCustomerID, setCityCustomerID] = useState(null);
   const [cityVehicleID, setCityVehicleID] = useState(null);
+  const [FilteredCities, setFilteredCities] = useState([]);
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
@@ -304,8 +305,10 @@ function Cities() {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allCity?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allCity?.results]);
+    return FilteredCities?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, FilteredCities]);
+
+
 
   const handleCityName = (event) => {
     const cityVal = event.target.value;
@@ -606,6 +609,22 @@ function Cities() {
     };
     dispatch(postAddVehicleToCity(payload));
   };
+
+  const searchContracts = (search) => {
+    let value = search.toLowerCase();
+    let result = [];
+    result = allCity?.results?.filter((data) => {
+      return data.name.toLowerCase().indexOf(value) !== -1;
+    });
+    setFilteredCities(result);
+  }
+
+  useEffect(() => {
+    if(allCity?.results?.length > 0)
+    {
+      setFilteredCities(allCity?.results);
+    }
+  },[allCity]);
 
   return (
     <LayoutContainer>
@@ -980,7 +999,7 @@ function Cities() {
             </Row>
           }
 
-          <Row className="mt-3">
+          <Row>
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
@@ -1124,7 +1143,7 @@ function Cities() {
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search"  onChange={(e) => searchContracts(e.target.value)} />
                     </Form.Group>
                     <Button variant="" className="filter-icon">
                       <HiFilter />
@@ -1182,7 +1201,7 @@ function Cities() {
                     <CustomPagination
                       className="pagination-bar"
                       currentPage={currentPage}
-                      totalCount={allCity?.results?.length}
+                      totalCount={FilteredCities?.length}
                       pageSize={PageSize}
                       onPageChange={(page) => setCurrentPage(page)}
                     />
@@ -1209,7 +1228,7 @@ function Cities() {
                             <div className="city-location-left">
                               <h3>{selectedCityDetails?.name}</h3>
                               <p>
-                                <img src={locationIcon} alt="" /> London, UK
+                                <img src={locationIcon} alt="" /> {selectedCityDetails?.city_coordinates?.display_name}
                               </p>
                             </div>
                             <div className="city-location-right mb-2">
@@ -1308,7 +1327,7 @@ function Cities() {
                                       </Button>
                                     </Col>
                                   </Row>
-                                  <Row className="mt-3">
+                                  <Row>
                                     <Col lg={4} md={4}>
                                       <ul className="show-location-list">
                                         <li>
@@ -1585,7 +1604,8 @@ function Cities() {
                                                   </p>
 
                                                   <Button
-                                                    className="btn-remove btn-edit"
+                                                    className="btn-edit"
+                                                    variant=""
                                                     onClick={() => {
                                                       handleEditCityContact(
                                                         customer
@@ -1603,6 +1623,7 @@ function Cities() {
 
                                                   <Button
                                                     className="btn-remove"
+                                                    variant=""
                                                     onClick={() =>
                                                       handleDeleteCityContact(
                                                         customer.id
@@ -1768,7 +1789,7 @@ function Cities() {
                                           </div>
                                           <div className="model-footer-right">
                                             <Button
-                                              className="btn-fill"
+                                              className="btn-outline"
                                               variant=""
                                               onClick={() =>
                                                 handleDeleteCityContact(

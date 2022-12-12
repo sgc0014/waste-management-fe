@@ -27,6 +27,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import CustomPagination from "../../CustomPagination";
 import "../../Css/Customertypes.css";
+import moment from "moment";
 import { ToastContainer, toast } from "react-toastify";
 import { CustomerType } from "../../Components";
 import {
@@ -76,6 +77,8 @@ function Customertypes() {
   const [ButtonType, setButtonType] = useState("");
   const [CustZone, setCustZone] = useState([]);
   const [showAddCustomer, setshowAddCustomer] = useState(false);
+  const [SearchFilter, setSearchFilter] = useState("");
+  const [CustomerCreatedByFilter, setCustomerCreatedByFilter] = useState([]);
   // const [CustZoneGroup, setCustZoneGroup] = useState([]);
 
   const [showFilterModal1, setShowFilterModal1] = useState(false);
@@ -321,6 +324,43 @@ function Customertypes() {
     }
   };
 
+  useEffect(() => {
+    let queryString = "";
+    if (SearchFilter != "") {
+      queryString = '?q=' + SearchFilter;
+      dispatch(getAllCustomerTypes(queryString));
+    }
+    else {
+      dispatch(getAllCustomerTypes());
+    }
+  }, [SearchFilter]);
+
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allCustomerType?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if (CreatedByFilter.length === 0) {
+      setCustomerCreatedByFilter(tempCreatedBy);
+    }
+  }, [allCustomerType]);
+
+  const applyFilter = (event) => {
+    let queryString = "";
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    dispatch(getAllCustomerTypes(queryString));
+    setShowFilterModal1(false);
+  };
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -347,7 +387,7 @@ function Customertypes() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
@@ -357,7 +397,7 @@ function Customertypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
                     </Form.Group>
                     {/* <Button
                       variant=""
@@ -438,27 +478,6 @@ function Customertypes() {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={LocationTypeFilter}
-                                  onChange={(e) =>
-                                    setLocationTypeFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Type</option>
-                                  <option value="">1</option>
-                                  <option value="">2</option>
-                                  {/* {LocationTypeAndCreatedByFilter?.results?.map(
-                                    (data) => (
-                                      <option value={data?.type?.id}>
-                                        {data?.type?.name}
-                                      </option>
-                                    )
-                                  )} */}
-                                </Form.Select>
-                              </Col>
-                              <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
                                   aria-label="Default select example"
@@ -468,9 +487,12 @@ function Customertypes() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {allCustomerType?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
-                                      {data?.created_by?.email}
+                                  {CustomerCreatedByFilter?.map((data, key) => (
+                                    <option
+                                      key={key}
+                                      value={data?.id}
+                                    >
+                                      {data?.name}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -487,8 +509,8 @@ function Customertypes() {
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn">
-                                Save Place
+                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>
+                                Apply
                               </button>
                             </div>
                           </div>
@@ -517,7 +539,7 @@ function Customertypes() {
                         {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
-                            className="btn btn-fill"
+                            className="btn btn-opacity"
                             onClick={handleAddCustomer}
                           >
                             <img src={addIconColor} alt="" /> Add Customer
@@ -526,7 +548,7 @@ function Customertypes() {
                         {CheckIsItAccessible("add", "customer_type") && (
                           <Button
                             variant=""
-                            className="btn btn-opacity"
+                            className="btn btn-fill"
                             onClick={handleAddCustomerType}
                           >
                             <img src={addIconColor} alt="" /> Add Customer Type
@@ -550,7 +572,7 @@ function Customertypes() {
                         <th>CUSTOMER TYPE Name</th>
                         <th>DESCRIPTION</th>
                         <th>CREATED BY</th>
-
+                        <th>CREATED AT</th>
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -570,11 +592,18 @@ function Customertypes() {
                             </td>
                             <td>{data.name}</td>
                             <td>
-                            <p className="description-data">
-                              {data.description}
+                              <p className="description-data">
+                                {data.description}
                               </p>
-                              </td>
-                            <td>{data.created_by.email}</td>
+                            </td>
+                            <td>{data?.created_by?.email}</td>
+                            <td>
+                              <p className="date-data">
+                                {moment(data.updatedAt).format(
+                                  "DD-MM-YYYY hh:mm:ss"
+                                )}
+                              </p>
+                            </td>
                             <td>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -585,41 +614,41 @@ function Customertypes() {
                                     "view",
                                     "customer_type"
                                   ) && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() =>
-                                        actionCustomerOpen(data.id, "view")
-                                      }
-                                    >
-                                      View
-                                    </Dropdown.Item>
-                                  )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          actionCustomerOpen(data.id, "view")
+                                        }
+                                      >
+                                        View
+                                      </Dropdown.Item>
+                                    )}
                                   {CheckIsItAccessible(
                                     "edit",
                                     "customer_type"
                                   ) && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() =>
-                                        actionCustomerOpen(data.id, "edit")
-                                      }
-                                    >
-                                      Edit
-                                    </Dropdown.Item>
-                                  )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          actionCustomerOpen(data.id, "edit")
+                                        }
+                                      >
+                                        Edit
+                                      </Dropdown.Item>
+                                    )}
                                   {CheckIsItAccessible(
                                     "delete",
                                     "customer_type"
                                   ) && (
-                                    <Dropdown.Item
-                                      href="#"
-                                      onClick={() =>
-                                        handleDeleteCustomerType(data.id)
-                                      }
-                                    >
-                                      Delete
-                                    </Dropdown.Item>
-                                  )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleDeleteCustomerType(data.id)
+                                        }
+                                      >
+                                        Delete
+                                      </Dropdown.Item>
+                                    )}
                                 </Dropdown.Menu>
                               </Dropdown>
                             </td>

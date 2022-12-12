@@ -105,6 +105,15 @@ const AddZone = () => {
   let PageSize = 10;
 
   const handleAddZones = () => {
+    setAddress("");
+    setFeature({ lat: -34.397, lng: 150.644 });
+    setMarkerIcon("");
+    setZoneTypesName("");
+    setZoneType("");
+    setPolygonFeature([]);
+    setSelectedVehicles([]);
+    setSelectedVehicleGroups([]);
+    setCustomers([]);
     dispatch(getZoneTypesList());
     dispatch(getAllVehicleGroups());
     handleShow();
@@ -508,6 +517,9 @@ const AddZone = () => {
       queryString = '?q=' + SearchFilter;
       dispatch(getZoneList(queryString));
     }
+    else {
+      dispatch(getZoneList());
+    }
   }, [SearchFilter]);
 
   const handleAddressCoords = (data) => {
@@ -527,7 +539,7 @@ const AddZone = () => {
               <Header />
             </Col>
           </Row>
-          <Row className="mt-3">
+          <Row>
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp">
                 <div className="zone-top">
@@ -555,27 +567,7 @@ const AddZone = () => {
                     <Modal.Body>
                       <Form>
                         <Row>
-                          <Col lg={12}>
-                            <Form.Group className="location-select">
-                              <Form.Label>
-                                Address <span className="require-star">*</span>{" "}
-                              </Form.Label>
 
-                              {/* <Form.Control
-                                type="text"
-                                placeholder=""
-                                value={Address}
-                                autoComplete="address-line1"
-                                onChange={(e) => setAddress(e.target.value)}
-                                id="address-pac-input"
-                              /> */}
-                              <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
-                            </Form.Group>
-                            <p className="location-sub-text">
-                              Drag the map marker to point location. Address
-                              field given above can be used to search location.
-                            </p>
-                          </Col>
 
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
@@ -612,6 +604,28 @@ const AddZone = () => {
                                 ))}
                               </Form.Select>
                             </Form.Group>
+                          </Col>
+
+                          <Col lg={12}>
+                            <Form.Group className="location-select">
+                              <Form.Label>
+                                Address <span className="require-star">*</span>{" "}
+                              </Form.Label>
+
+                              {/* <Form.Control
+                                type="text"
+                                placeholder=""
+                                value={Address}
+                                autoComplete="address-line1"
+                                onChange={(e) => setAddress(e.target.value)}
+                                id="address-pac-input"
+                              /> */}
+                              <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
+                            </Form.Group>
+                            <p className="location-sub-text">
+                              Drag the map marker to point location. Address
+                              field given above can be used to search location.
+                            </p>
                           </Col>
 
                           <Col lg={9}>
@@ -907,11 +921,13 @@ const AddZone = () => {
                           placeholder="Zone A"
                           value={EditZoneName}
                           onChange={(e) => setEditZoneName(e.target.value)}
+                          readOnly={!MapEditMode}
                         />
                       </Form.Group>
                       <Form.Select
                         aria-label="Default select example"
                         onChange={(e) => setEditZoneType(e.target.value)}
+                        disabled={!MapEditMode}
                       >
                         <option>Select Zone Type</option>
                         {allZoneType?.results?.map((data) => (
@@ -1050,6 +1066,7 @@ const AddZone = () => {
                           selectedValues={EditSelectedVehicle}
                           onSelect={(data) => setEditSelectedVehicle(data)}
                           onRemove={(data) => setEditSelectedVehicle(data)}
+                          disable={!MapEditMode}
                         />
                         <div className="position-relative">
                           <button className="add-location-icon">
@@ -1072,6 +1089,7 @@ const AddZone = () => {
                           onRemove={(data) =>
                             seteditSelectedVehicleGroups(data)
                           }
+                          disable={!MapEditMode}
                         />
                         <div className="position-relative">
                           <button href="#" className="add-location-icon">
@@ -1091,6 +1109,7 @@ const AddZone = () => {
                             selectedValues={EditCustomers}
                             onSelect={(data) => setEditCustomers(data)}
                             onRemove={(data) => setEditCustomers(data)}
+                            disable={!MapEditMode}
                           />
                           <div className="position-relative">
                             <button className="add-location-icon">
@@ -1100,44 +1119,6 @@ const AddZone = () => {
                         </Form.Group>
                       )}
                     </Col>
-                    {/* <Col lg={7}>
-                    <Form.Group
-                      className="mb-3 zone-type-created add-location-field"
-                      controlId=""
-                    >
-                      <Form.Label>Vehicles added to this zone</Form.Label>
-                      <div className="vehicles-added-zone grouped-locations-box">{EditSelectedVehicle?.length > 0 &&
-                              EditSelectedVehicle.map((locadata) => (
-                                <div className="grouped-locations-list">
-                                  <img src={directionscar} alt=""/>
-                                  <h3>{locadata.name}</h3>
-                                  <Tooltip title={locadata.address}>
-                                    <div className="grouped-address-cite">
-                                      <span>
-                                        {locadata.address.substr(0, 13)}
-                                      </span>
-                                    </div>
-                                  </Tooltip>
-                                  <div className="">
-                                  <a
-                                    href="#"
-                                    className="location-list-close-icon"
-                                    onClick={() =>
-                                      handleRemoveEditGroupedVehicles(locadata.id)
-                                    }
-                                  >
-                                    
-                                    <img src={closeIcon} alt="remove" />
-                                  </a>
-                                </div>
-                              </div>
-                              ))}
-                              </div>
-                              <a href="#" className="clear-list" onClick={() => setEditSelectedVehicle([])}>
-                                Clear List
-                              </a>
-                    </Form.Group>
-                  </Col> */}
                   </Row>
                 </div>
               ) : (

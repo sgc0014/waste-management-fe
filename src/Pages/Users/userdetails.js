@@ -792,7 +792,7 @@ const UserDetails = () => {
               </div>
             </Col>
           </Row>
-          <Row className="mt-3">{/* <DataTable /> */}</Row>
+          <Row>{/* <DataTable /> */}</Row>
         </Container>
         <Modal
           className="delete-location"

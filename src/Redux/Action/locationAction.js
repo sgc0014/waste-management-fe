@@ -30,9 +30,9 @@ export const getAllLocation = (allLocation) => {
 };
 
 // Get location group lists
-export const getLocationGroupsList = (queryString="") => (dispatch) =>
+export const getLocationGroupsList = (queryString = "") => (dispatch) =>
   axios
-    .get("/location/allLocationGroups/"+queryString)
+    .get("/location/allLocationGroups/" + queryString)
     .then((response) => dispatch(getAllLocationGroups(response.data)));
 
 export const getAllLocationGroups = (allLocationGroups) => {
@@ -40,9 +40,9 @@ export const getAllLocationGroups = (allLocationGroups) => {
 };
 
 // Get location types
-export const getLocationTypesList = (queryString="") => (dispatch) =>
+export const getLocationTypesList = (queryString = "") => (dispatch) =>
   axios
-    .get("/location/allLocationTypes/"+queryString)
+    .get("/location/allLocationTypes/" + queryString)
     .then((response) => dispatch(getAllLocationTypes(response.data)));
 
 export const getAllLocationTypes = (allLocationTypes) => {
@@ -79,7 +79,8 @@ export const successUpdateLocationGroup = (updateSingleLocationGroup) => {
 export const saveLocation = (data) => (dispatch) =>
   axios
     .post("/location/addLocation/", data)
-    .then((response) => dispatch(getStoredLocation(response.status)));
+    .then((response) => dispatch(getStoredLocation(response)))
+    .catch((error) => dispatch(getStoredLocation(error.response)));
 
 export const getStoredLocation = (AddedLocation) => {
   return { type: SUCCESS_ADD_LOCATION_DETAIL, payload: AddedLocation };

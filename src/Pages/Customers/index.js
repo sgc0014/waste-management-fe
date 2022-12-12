@@ -88,6 +88,7 @@ function Customers() {
   const [TypeCreatedBy, setTypeCreatedBy] = useState("");
   const [FilterModal, setFilterModal] = useState(false);
   const [SearchFilter, setSearchFilter] = useState("");
+  const [CustomerCreatedByFilter, setCustomerCreatedByFilter] = useState([]);
   // const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -439,9 +440,41 @@ function Customers() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getAllCustomers(queryString));
+    }
+    else {
+      dispatch(getAllCustomers());
+    }
+  }, [SearchFilter]);
+
+  useEffect(() => {
+    let repeatedTempCreatedBy = [];
+    let tempCreatedBy = [];
+    allCustomer?.results?.map((data) => {
+      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+        repeatedTempCreatedBy.push(data?.created_by?.username);
+        tempCreatedBy.push({
+          id: data?.created_by?.id,
+          name: data?.created_by?.username,
+        });
+      }
+    });
+    if (CreatedByFilter.length === 0) {
+      setCustomerCreatedByFilter(tempCreatedBy);
+    }
+  }, [allCustomer]);
+
+  const applyFilter = (event) => {
+    let queryString = "";
+    if (CreatedByFilter !== "") {
+      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+    }
+    if (LocationTypeFilter != "") {
+      queryString += (queryString === "" ? "?" : "&") + 'customer_type=' + LocationTypeFilter;
     }
     dispatch(getAllCustomers(queryString));
-  }, [SearchFilter]);
+    setFilterModal(false);
+  };
 
   return (
     <LayoutContainer>
@@ -729,7 +762,7 @@ function Customers() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 <div className="table-top">
@@ -806,7 +839,7 @@ function Customers() {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setFilterModal(!FilterModal)}
+                        onClick={() => { setFilterModal(!FilterModal); dispatch(getAllCustomerTypes()); }}
                       >
                         <HiFilter /> Filter
                       </Button>
@@ -821,7 +854,7 @@ function Customers() {
                           <div className="filter-body">
                             <Row>
                               <Col lg={12}>
-                                <Form.Label>Location Type</Form.Label>
+                                <Form.Label>Customer Type</Form.Label>
                                 <Form.Select
                                   aria-label="Default select example"
                                   defaultValue={LocationTypeFilter}
@@ -830,13 +863,15 @@ function Customers() {
                                   }
                                 >
                                   <option value="">Select Type</option>
-                                  {/* {LocationTypeAndCreatedByFilter?.results?.map(
-                                    (data) => (
-                                      <option value={data?.type?.id}>
-                                        {data?.type?.name}
-                                      </option>
-                                    )
-                                  )} */}
+                                  {allCustomerType?.results?.map((cusData) => {
+                                    return (
+                                      <>
+                                        <option value={cusData.id}>
+                                          {cusData.name}
+                                        </option>
+                                      </>
+                                    );
+                                  })}
                                 </Form.Select>
                               </Col>
                               <Col lg={12}>
@@ -849,9 +884,12 @@ function Customers() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {allCustomer?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
-                                      {data?.created_by?.email}
+                                  {CustomerCreatedByFilter?.map((data, key) => (
+                                    <option
+                                      key={key}
+                                      value={data?.id}
+                                    >
+                                      {data?.name}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -872,9 +910,9 @@ function Customers() {
                               <button
                                 type="button"
                                 class="btn-fill btn"
-                                onClick={() => setFilterModal(false)}
+                                onClick={() => applyFilter()}
                               >
-                                Save Place
+                                Apply
                               </button>
                             </div>
                           </div>
@@ -1017,7 +1055,7 @@ function Customers() {
                               <td>{data.created_by.email}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.createdAt).format(
+                                  {moment(data.updatedAt).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>

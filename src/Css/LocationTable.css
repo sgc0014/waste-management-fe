@@ -1,5 +1,5 @@
 .dashboard-table-box {
-    margin-top: 30px;
+    margin-top: 28px;
     background-color: #fff;
     padding: 30px;
     border-radius: 20px;
@@ -93,6 +93,7 @@ ul.optionContainer .highlight::before {
     line-height: 21px;
     color: #7E8299;
     vertical-align: middle;
+    word-break: break-word;
 }
 
 .dashboard-table .table thead tr th {
@@ -445,7 +446,7 @@ a.dropdown-item {
     font-size: 14px;
     line-height: 21px;
     color: #181C32;
-    padding: 52px 24px;
+    padding: 50px 24px;
 }
 
 .btn-close {
@@ -771,8 +772,12 @@ button.btn-fill:hover img {
 }
 
 
-@media (max-width: 1366px) {
+ 
 
+
+
+@media (max-width: 1366px) {
+    
     .btn-null,
     .btn-outline,
     .btn-fill,
@@ -789,12 +794,6 @@ button.btn-fill:hover img {
         font-size: 11px;
         padding: 6px 12px;
     }
-
-}
-
-
-
-@media (max-width: 1366px) {
     /* .dashboard-table .table tbody tr td {
         font-size: 11px;
     } */
@@ -803,14 +802,13 @@ button.btn-fill:hover img {
     .dashboard-table.vehicles-list-table .table thead tr th {
         font-size: 12px;
     }
-
-}
-
-@media (max-width: 1366px) {
     .dashboard-table .table thead tr th {
         font-size: 12px;
     }
+
 }
+
+ 
 
 @media (max-width: 1199px) {}
 
@@ -830,6 +828,9 @@ button.btn-fill:hover img {
     .table-top {
         flex-wrap: wrap;
         gap: 10px;
+    }
+    .dashboard-table .table tbody tr td{
+        word-break: inherit;
     }
 
 }

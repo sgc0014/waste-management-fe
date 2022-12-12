@@ -314,8 +314,11 @@ function LocationTypeGroup() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getLocationGroupsList(queryString));
     }
-    dispatch(getLocationGroupsList(queryString));
+    else {
+      dispatch(getLocationGroupsList());
+    }
   }, [SearchFilter]);
 
   useEffect(() => {
@@ -455,7 +458,7 @@ function LocationTypeGroup() {
                         </Form.Group>
                       </Col>
 
-                      {/*             
+
                       {CheckIsItAccessible("assignCustomer", "location_group") && (
                         <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
@@ -468,8 +471,9 @@ function LocationTypeGroup() {
                             onRemove={(data) => setCustomers(data)}
                           />
                         </Col>
-                      )} */}
-                      <Col lg={6}>
+                      )}
+                      <br />
+                      <Col lg={6} style={{ marginTop: "15px" }}>
                         <Form.Group
                           className="mb-3 zone-type-created"
                           controlId=""
@@ -655,7 +659,7 @@ function LocationTypeGroup() {
             </Col>
           </Row>
 
-          <Row className="mt-3">
+          <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
                 {/* <div className="loader"></div> */}
@@ -916,7 +920,7 @@ function LocationTypeGroup() {
                               <td>{data.created_by.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.createdAt).format(
+                                  {moment(data.updatedAt).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
