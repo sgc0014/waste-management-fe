@@ -23,6 +23,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
 import { useDispatch, useSelector } from 'react-redux';
 import { setFilter } from '../../../Redux/Action/filterAction';
+import { inWords } from '../../../Helper';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -89,6 +90,10 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, destinations, zones, vechiles } = useSelector((state) => state.filterReducer);
+  const [searchCity, setSearchCity] = useState('');
+  const [searchZone, setSearchZone] = useState('');
+  const [searchVechile, setSearchVechile] = useState('');
+
 
 
   // const [selectedCity, setSelectedCity] = useState(['Tel aviv1'])
@@ -143,7 +148,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
             <Typography1 color="black">Destination</Typography1>
             {activeTab === 'where' ?
               <Typography2 color="black">
-                One (1) City, One (1) Zone, One (1) Vehicle
+                {inWords(selectedCity.length)} ({selectedCity.length}) City, {inWords(selectedZone.length)} ({selectedZone.length}) Zone, {inWords(selectedVechile.length)} ({selectedVechile.length}) Vehicle
               </Typography2>
               :
               <Typography1 color="black">{'Search Destination'}</Typography1>}
@@ -186,9 +191,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                 <Grid container spacing={1}>
 
                   <Grid item xs={4} sx={{ borderRight: '1px solid #EBEBEB', paddingRight: '15px' }}>
-                    <DestinationHeader header={'Select city'} buttonText={'Select All'} />
-                    <Grid sx={{ paddingTop: '12px', height: '391px' }} container spacing={1}>
-                      {destinations?.map(item => (
+                    <DestinationHeader value={searchCity} setValue={setSearchCity} header={'Select city'} buttonText={'Select All'} />
+                    <Grid sx={{ paddingTop: '20px', height: '348px', overflow: 'auto' }} container spacing={1}>
+                      {destinations?.filter(el => el?.toLowerCase().includes(searchCity.toLowerCase())).map(item => (
                         <Grid item xs={4}
                           sx={{ cursor: 'pointer' }}
 
@@ -254,10 +259,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                   </Grid>
                   <Grid item xs={4} sx={{ borderRight: '1px solid #EBEBEB', paddingRight: '15px' }}>
 
-                    <DestinationHeader flexDirection={'column'} header={'Select Zone'} buttonText={'Select All'} />
-                    {console.log("selectedZone", selectedZone)}
-                    <Box sx={{ paddingTop: '12px', height: '391px' }} display={'flex'} flexDirection={'column'} gap={'16px'}>
-                      {zones?.map(item => (
+                    <DestinationHeader value={searchZone} setValue={setSearchZone} flexDirection={'column'} header={'Select Zone'} buttonText={'Select All'} />
+                    <Box sx={{ paddingTop: '12px', height: '348px', overflow: 'auto' }} display={'flex'} flexDirection={'column'} gap={'16px'}>
+                      {zones?.filter(el => el?.toLowerCase().includes(searchZone.toLowerCase())).map(item => (
                         <Box
                           sx={{ cursor: 'pointer' }}
 
@@ -317,10 +321,12 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                     </Box>
                   </Grid>
                   <Grid item xs={4} sx={{ paddingRight: '15px' }} >
-                    <DestinationHeader flexDirection={'column'} header={'Select Vechile'} buttonText={'Select All'} />
+                    <DestinationHeader
+                      value={searchVechile} setValue={setSearchVechile}
+                      flexDirection={'column'} header={'Select Vechile'} buttonText={'Select All'} />
 
-                    <Box sx={{ paddingTop: '12px', height: '391px' }} display={'flex'} flexDirection={'column'} gap={'16px'}>
-                      {vechiles?.map(item => (
+                    <Box sx={{ paddingTop: '12px', height: '348px', overflow: 'auto' }} display={'flex'} flexDirection={'column'} gap={'16px'}>
+                      {vechiles?.filter(el => el?.toLowerCase().includes(searchVechile.toLowerCase())).map(item => (
                         <Box
                           sx={{ cursor: 'pointer' }}
                           onClick={() => {
@@ -334,7 +340,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                               dispatch(setFilter(
                                 {
                                   name: "selectedVechile",
-                                  value: [...selectedZone, item]
+                                  value: [...selectedVechile, item]
                                 }))
                             }
                           }}
@@ -385,13 +391,14 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
     </div >
   );
 }
-const DestinationHeader = ({ buttonText, header, flexDirection }) => {
+const DestinationHeader = ({ buttonText, header, flexDirection, value, setValue }) => {
   return (
     <Box
       display={'flex'}
       alignItems="center"
       width={'100%'}
       justifyContent={'space-between'}
+      pb={'20px'}
     >
       <Box
         display={'flex'}
@@ -409,6 +416,10 @@ const DestinationHeader = ({ buttonText, header, flexDirection }) => {
 
       <TextField
         sx={{ maxWidth: '160px' }}
+        value={value}
+        onChange={(e) => {
+          setValue(e.target.value)
+        }}
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">

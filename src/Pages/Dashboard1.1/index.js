@@ -1,15 +1,43 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
-
+import _ from 'lodash'
 import LayoutContainer from '../../Containers/NewLayout1';
 import MapBox from './components/MapBox';
 import CardOverview from '../../Components/ChartOverview';
 import Average from './components/Average';
 import TotalVehicle from './components/TotalVehicle';
 import VehiclePerformance from './components/VehiclePerformance';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchBinDataCount } from '../../Redux/Action/filterAction';
 
 function Dashboard() {
+  const dispatch = useDispatch()
+  const { binData, liftData } = useSelector(state => state.filterReducer)
+
+
+  const liftSource = {
+    chart: {
+      showLegend: '1',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: liftData
+  };
+  const binSource = {
+    chart: {
+      showLegend: '1',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: binData
+  };
   const dataSource = {
     chart: {
       showLegend: '1',
@@ -76,6 +104,12 @@ function Dashboard() {
     ]
   };
 
+  useEffect(() => {
+    console.log('123')
+    dispatch(fetchBinDataCount())
+  }, [])
+
+
   return (
     <div>
       <LayoutContainer>
@@ -95,20 +129,21 @@ function Dashboard() {
           >
             {/* Total Lifts */}
             <Grid item xs={6} md={2}>
+              {console.log('liftData', liftData)}
               <CardOverview
                 title="Total Lifts"
-                total="3489"
+                total={_.sumBy(liftData, 'value')}
                 filter="Last Week"
-                data={dataSource}
+                data={liftSource}
               />
             </Grid>
             {/* Total Bins */}
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Total Bin"
-                total="3489"
+                total={_.sumBy(binData, 'value')}
                 filter="Last Week"
-                data={dataSource}
+                data={binSource}
               />
             </Grid>
             {/* Bin Position */}
