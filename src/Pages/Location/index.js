@@ -333,7 +333,7 @@ function Location() {
     setDescription("");
     setgeofenceRadius(500);
     setCustomerGroups([]);
-    addAssignCustomerRef.current.resetSelectedValues();
+    addAssignCustomerRef?.current?.resetSelectedValues();
     dispatch(getLocationTypesList());
     dispatch(getAllCustomers());
     seteditAction(false);
@@ -385,7 +385,7 @@ function Location() {
         setDescription("");
         setgeofenceRadius(500);
         setCustomerGroups([]);
-        addAssignCustomerRef.current.resetSelectedValues();
+        addAssignCustomerRef?.current?.resetSelectedValues();
       } else {
         handleClose();
       }
@@ -1573,7 +1573,7 @@ function Location() {
                                         onClick={() => {
                                           handleLocationEdit(data.id, "Edit");
                                           setEditCustomerGroups([]);
-                                          editAssignCustomerRef.current.resetSelectedValues();
+                                          editAssignCustomerRef?.current?.resetSelectedValues();
                                           setCustomersOptions([]);
                                         }}
                                       >
