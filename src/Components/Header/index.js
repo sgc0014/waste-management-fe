@@ -120,12 +120,12 @@ const Header = () => {
       navigate("/");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
- 
-    const renderTooltip = (props) => (
-      <Tooltip id="button-tooltip" {...props}>
-        Simple tooltip
-      </Tooltip>
-    );
+
+  const renderTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Simple tooltip
+    </Tooltip>
+  );
   return (
     <>
       <div className="dashboard-top-header">
@@ -151,14 +151,14 @@ const Header = () => {
                   overlay={renderTooltip}
                 >
                   <img className="info-icon" src={infoIcon} alt="" />
-                  </OverlayTrigger>
+                </OverlayTrigger>
               </h3>
 
               <ul className="header-pagination">
                 {window.location.pathname != "/myprofile" &&
                   window.location.pathname != "/generalSettings" ? (
                   <>
-                    {placesType !== "Dashboard" && (
+                    {(placesType !== "Dashboard" && placesType !== "Reports") && (
                       <li>
                         <Nav.Link>
                           {ObjectsArray.indexOf(placesType) !== -1 ||
@@ -176,7 +176,7 @@ const Header = () => {
                       ObjectsArray.indexOf(placesType) === -1 &&
                       UsersArray.indexOf(placesType) === -1 &&
                       AdminDashArray.indexOf(placesType) === -1 &&
-                      placesType !== "Dashboard" ? (
+                      (placesType !== "Dashboard" && placesType !== "Reports") ? (
                       <>
                         <li>/</li>
                         <li>
@@ -204,7 +204,7 @@ const Header = () => {
                     <Nav.Link>User Account</Nav.Link>
                   </li>
                 )}
-                {placesType !== "Dashboard" && <li>/</li>}
+                {(placesType !== "Dashboard" && placesType !== "Reports") && <li>/</li>}
                 <li>
                   <Nav.Link>{placesType}</Nav.Link>
                 </li>
