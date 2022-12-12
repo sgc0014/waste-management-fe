@@ -85,7 +85,7 @@ export default function CardOverview({ title, total, filter, data }) {
   const id = open ? 'simple-popover' : undefined;
 
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }}>
+    <Card sx={{ maxWidth: 400, position: 'relative' }}>
       <CardContent>
         <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
@@ -95,7 +95,7 @@ export default function CardOverview({ title, total, filter, data }) {
           variant="plain"
           color="neutral"
           size="sm"
-          sx={{ position: 'absolute', top: '5px', right: '5px' }}
+          sx={{ position: 'absolute', top: 8, right: 8 }}
           onClick={handleClick}
         >
           <FilterAltIcon />
