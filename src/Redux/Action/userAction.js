@@ -122,7 +122,7 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
 // Add customer
 export const VerifyUserPassword = (data, UrlCheck) => (dispatch) =>
   axios1
-    .post(process.env.REACT_APP_BASE_API_URL + (UrlCheck ? "/contract/VerifyUser/" : "/contract/verify_password/"), data)
+    .post(process.env.REACT_APP_BASE_API_URL + (UrlCheck ? "contract/VerifyUser/" : "contract/verify_password/"), data)
     .then((response) => dispatch(getVerifyUserResponse(response)))
     .catch((e) => dispatch(getVerifyUserResponse(e.response)));
 

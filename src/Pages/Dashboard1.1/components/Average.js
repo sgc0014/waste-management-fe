@@ -15,15 +15,15 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
 import Select from '@mui/material/Select';
+import CardContent from '@mui/material/CardContent';
 
-import FusionCharts from 'fusioncharts';
-import charts from 'fusioncharts/fusioncharts.charts';
-import ReactFusioncharts from 'react-fusioncharts';
+import FusionCharts from 'fusioncharts/core';
+import Bar2D from 'fusioncharts/viz/bar2d';
+import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
-import { CardContent } from '@mui/material';
 
 // Resolves charts dependancy
-charts(FusionCharts);
+ReactFC.fcRoot(FusionCharts, Bar2D, FusionTheme);
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -86,7 +86,7 @@ export default function CardOverview({ title, total, filter, data }) {
   const id = open ? 'simple-popover' : undefined;
 
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }}>
+    <Card sx={{ maxWidth: 400, position: 'relative' }}>
       <CardContent>
         <Box sx={{ display: 'flex' }}>
           <div>
@@ -132,14 +132,14 @@ export default function CardOverview({ title, total, filter, data }) {
           variant="plain"
           color="neutral"
           size="sm"
-          sx={{ position: 'absolute', top: '5px', right: '5px' }}
+          sx={{ position: 'absolute', top: 16, right: 8 }}
           onClick={handleClick}
         >
           <FilterAltIcon />
         </IconButton>
       </CardContent>
 
-      <ReactFusioncharts
+      <ReactFC
         type="bar2d"
         width="100%"
         height="400"
