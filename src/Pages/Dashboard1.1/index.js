@@ -1,0 +1,186 @@
+import React from 'react';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
+
+import LayoutContainer from '../../Containers/NewLayout1';
+import MapBox from './components/MapBox';
+import CardOverview from '../../Components/ChartOverview';
+import Average from './components/Average';
+import TotalVehicle from './components/TotalVehicle';
+import VehiclePerformance from './components/VehiclePerformance';
+
+function Dashboard() {
+  const dataSource = {
+    chart: {
+      showLegend: '1',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: [
+      {
+        label: 'Ice Cream Sandwich',
+        value: '1000'
+      },
+      {
+        label: 'Jelly Bean',
+        value: '5300'
+      },
+      {
+        label: 'Kitkat',
+        value: '10500'
+      },
+      {
+        label: 'Lollipop',
+        value: '18900'
+      },
+      {
+        label: 'Marshmallow',
+        value: '17904'
+      }
+    ]
+  };
+
+  const dataSource1 = {
+    chart: {
+      theme: 'fusion',
+      caption: 'Top 5 Stores by Sales',
+      subCaption: 'Last month',
+      yAxisName: 'Sales (In USD)',
+      numberPrefix: '$',
+      alignCaptionWithCanvas: '0'
+    },
+    data: [
+      {
+        label: 'Bakersfield Central',
+        value: '880000'
+      },
+      {
+        label: 'Garden Groove harbour',
+        value: '730000'
+      },
+      {
+        label: 'Los Angeles Topanga',
+        value: '590000'
+      },
+      {
+        label: 'Compton-Rancho Dom',
+        value: '520000'
+      },
+      {
+        label: 'Daly City Serramonte',
+        value: '330000'
+      }
+    ]
+  };
+
+  return (
+    <div>
+      <LayoutContainer>
+        <Container
+          sx={{
+            paddingTop: '3rem'
+          }}
+        >
+          <MapBox />
+
+          <Grid
+            container
+            spacing={2}
+            sx={{
+              padding: '2rem 0'
+            }}
+          >
+            {/* Total Lifts */}
+            <Grid item xs={6} md={2}>
+              <CardOverview
+                title="Total Lifts"
+                total="3489"
+                filter="Last Week"
+                data={dataSource}
+              />
+            </Grid>
+            {/* Total Bins */}
+            <Grid item xs={6} md={2}>
+              <CardOverview
+                title="Total Bin"
+                total="3489"
+                filter="Last Week"
+                data={dataSource}
+              />
+            </Grid>
+            {/* Bin Position */}
+            <Grid item xs={6} md={2}>
+              <CardOverview
+                title="Bin Position"
+                total="3489"
+                filter="Last Week"
+                data={dataSource}
+              />
+            </Grid>
+            {/* Bin Size */}
+            <Grid item xs={6} md={2}>
+              <CardOverview
+                title="Bin Size"
+                total="3489"
+                filter="Last Week"
+                data={dataSource}
+              />
+            </Grid>
+            {/* Bin Color */}
+            <Grid item xs={6} md={2}>
+              <CardOverview
+                title="Bin Color"
+                total="3489"
+                filter="Last Week"
+                data={dataSource}
+              />
+            </Grid>
+            {/* Bin Capacity */}
+            <Grid item xs={6} md={2}>
+              <CardOverview
+                title="Bin Capacity"
+                total="3489"
+                filter="Last Week"
+                data={dataSource}
+              />
+            </Grid>
+          </Grid>
+
+          <Grid
+            container
+            spacing={2}
+            sx={{
+              padding: '2rem 0'
+            }}
+          >
+            {/* Average */}
+            <Grid item xs={6} md={4}>
+              <Average
+                title="Avg Lifts"
+                total="3489"
+                filter="Last Week"
+                data={dataSource1}
+              />
+            </Grid>
+            {/* Total Vehicle */}
+            <Grid item xs={6} md={4}>
+              <TotalVehicle title="Total Vehicle" data={dataSource1} />
+            </Grid>
+            {/* Vehicle Performance */}
+            <Grid item xs={6} md={4}>
+              <VehiclePerformance
+                title="Vehicle Performance"
+                data={dataSource1}
+              />
+            </Grid>
+          </Grid>
+        </Container>
+      </LayoutContainer>
+    </div>
+  );
+}
+
+export default Dashboard;
