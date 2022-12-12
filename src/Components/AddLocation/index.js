@@ -211,7 +211,7 @@ const AddLocation = (props) => {
         setDescription("");
         setgeofenceRadius(500);
         setCustomerGroups([]);
-        addAssignCustomerRef.current.resetSelectedValues();
+        addAssignCustomerRef?.current?.resetSelectedValues();
       } else {
         handleClose();
       }
