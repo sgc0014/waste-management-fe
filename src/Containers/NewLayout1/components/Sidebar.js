@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Link } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import MuiDrawer from '@mui/material/Drawer';
 import Toolbar from '@mui/material/Toolbar';
@@ -61,24 +62,28 @@ export default function MiniDrawer() {
 
   const items = [
     {
+      key: 1,
       name: 'Dashboard',
       icon: <DashboardIcon />,
-      key: 1
+      href: '/dashboard'
     },
     {
+      key: 2,
       name: 'Projects',
       icon: <BusinessCenterIcon />,
-      key: 2
+      href: '/'
     },
     {
+      key: 3,
       name: 'Analytics',
       icon: <AnalyticsIcon />,
-      key: 3
+      href: '/reports'
     },
     {
+      key: 4,
       name: 'Security',
       icon: <SecurityIcon />,
-      key: 4
+      href: '/'
     }
   ];
 
@@ -89,27 +94,29 @@ export default function MiniDrawer() {
       <List>
         {items.map((item, index) => (
           <ListItem key={item.key} disablePadding sx={{ display: 'block' }}>
-            <ListItemButton
-              sx={{
-                minHeight: 48,
-                justifyContent: open ? 'initial' : 'center',
-                px: 2.5
-              }}
-            >
-              <ListItemIcon
+            <Link to={item.href}>
+              <ListItemButton
                 sx={{
-                  minWidth: 0,
-                  mr: open ? 3 : 'auto',
-                  justifyContent: 'center'
+                  minHeight: 48,
+                  justifyContent: open ? 'initial' : 'center',
+                  px: 2.5
                 }}
               >
-                {item.icon}
-              </ListItemIcon>
-              <ListItemText
-                primary={item.name}
-                sx={{ opacity: open ? 1 : 0 }}
-              />
-            </ListItemButton>
+                <ListItemIcon
+                  sx={{
+                    minWidth: 0,
+                    mr: open ? 3 : 'auto',
+                    justifyContent: 'center'
+                  }}
+                >
+                  {item.icon}
+                </ListItemIcon>
+                <ListItemText
+                  primary={item.name}
+                  sx={{ opacity: open ? 1 : 0 }}
+                />
+              </ListItemButton>
+            </Link>
           </ListItem>
         ))}
       </List>
