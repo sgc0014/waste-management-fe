@@ -10,9 +10,11 @@ import React from 'react';
 import MenuIcon from '@mui/icons-material/Menu';
 import { styled } from '@mui/system';
 import MainTab from './components/mainTab';
+import Sidebar from './components/Sidebar';
+
 import styles from './layout.module.css';
 
-const drawerWidth = 240;
+const drawerWidth = 64;
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -62,7 +64,6 @@ const LayoutContainer = ({ children }) => {
   };
   const toggleExpand = () => {
     setExpand((prev) => !prev);
-   
   };
 
   const handleClickAway = () => {
@@ -74,7 +75,15 @@ const LayoutContainer = ({ children }) => {
   return (
     <Box className={styles.root}>
       <ClickAwayListener onClickAway={handleClickAway}>
-        <AppBar position="fixed" expand={expand} open={open}>
+        <AppBar
+          position="fixed"
+          expand={expand}
+          open={open}
+          sx={{
+            width: `calc(100% - ${drawerWidth}px)`,
+            ml: `${drawerWidth}px`
+          }}
+        >
           <Toolbar>
             <Box
               position="relative"
@@ -99,9 +108,11 @@ const LayoutContainer = ({ children }) => {
           </Toolbar>
         </AppBar>
       </ClickAwayListener>
-      <main>
-        <Toolbar /> {children}
-      </main>
+      <Sidebar />
+      <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
+        <Toolbar />
+        {children}
+      </Box>
     </Box>
   );
 };
