@@ -8,6 +8,8 @@ import { red } from '@mui/material/colors';
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import Popover from '@mui/material/Popover';
 import Button from '@mui/material/Button';
+import CardContent from '@mui/material/CardContent';
+import FormLabel from '@mui/material/FormLabel';
 
 import { useTheme } from '@mui/material/styles';
 import OutlinedInput from '@mui/material/OutlinedInput';
@@ -15,15 +17,13 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 
-import FusionCharts from 'fusioncharts';
-import charts from 'fusioncharts/fusioncharts.charts';
-import ReactFusioncharts from 'react-fusioncharts';
+import FusionCharts from 'fusioncharts/core';
+import Doughnut2D from 'fusioncharts/viz/doughnut2d';
+import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
-import { CardContent } from '@mui/material';
-import { FormLabel } from 'react-bootstrap';
 
 // Resolves charts dependancy
-charts(FusionCharts);
+ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -108,7 +108,7 @@ export default function CardOverview({ title, total, filter, data }) {
         </IconButton>
       </CardContent>
 
-      <ReactFusioncharts
+      <ReactFC
         type="doughnut2d"
         width="100%"
         height="200"

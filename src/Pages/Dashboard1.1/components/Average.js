@@ -15,15 +15,15 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
 import Select from '@mui/material/Select';
+import CardContent from '@mui/material/CardContent';
 
-import FusionCharts from 'fusioncharts';
-import charts from 'fusioncharts/fusioncharts.charts';
-import ReactFusioncharts from 'react-fusioncharts';
+import FusionCharts from 'fusioncharts/core';
+import Bar2D from 'fusioncharts/viz/bar2d';
+import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
-import { CardContent } from '@mui/material';
 
 // Resolves charts dependancy
-charts(FusionCharts);
+ReactFC.fcRoot(FusionCharts, Bar2D, FusionTheme);
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -139,7 +139,7 @@ export default function CardOverview({ title, total, filter, data }) {
         </IconButton>
       </CardContent>
 
-      <ReactFusioncharts
+      <ReactFC
         type="bar2d"
         width="100%"
         height="400"
