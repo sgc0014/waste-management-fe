@@ -160,7 +160,7 @@ function Zones() {
         dispatch(getZoneTypesList());
       })
       .catch((error) => {
-        toast.error("Enter Correct Value.");
+        toast.error(error?.response?.data?.detail);
         // notifyError();
       });
   }
