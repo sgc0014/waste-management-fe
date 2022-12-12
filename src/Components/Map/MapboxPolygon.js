@@ -1,61 +1,102 @@
-import * as React from 'react';
-import { useState, useCallback } from 'react';
-import { render } from 'react-dom';
-import Map from 'react-map-gl';
+import React, { useEffect, useState, useRef } from "react";
+import ReactDOM from "react-dom";
+import ReactMapboxGl, { Marker, GeoJSONLayer } from "react-mapbox-gl";
+import DrawControl from "react-mapbox-gl-draw";
+import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
+import "../../Css/PolygonGoogleMap.css";
+import GeoJsonModel from "./GeoJsonModel";
 
-import DrawControl from './DrawControl';
-// import ControlPanel from './control-panel';
+const Map = ReactMapboxGl({
+  accessToken:
+    "pk.eyJ1IjoicHJvamFpeCIsImEiOiJjbDhqdG5sY3gwY2Q5M3hrbHZjdGdkamJzIn0.mPhWGNCZrBI_oPHREwVNsw"
+});
 
-const TOKEN = ''; // Set your mapbox token here
+const MapboxPolygon = (props) => {
+    const [lat, setlat] = useState(-34.397);
+    const [lng, setlng] = useState(150.644);
 
-export default function MapboxPolygon() {
-    const [features, setFeatures] = useState({});
+    const [FeaturesList, setFeaturesList] = useState([]);
 
-    const onUpdate = useCallback(e => {
-        setFeatures(currFeatures => {
-            const newFeatures = { ...currFeatures };
-            for (const f of e.features) {
-                newFeatures[f.id] = f;
-            }
-            return newFeatures;
-        });
-    }, []);
+  const onDrawCreate = ({ features }) => {
+    setFeaturesList(current => [...current, features[0]]);
+  };
 
-    const onDelete = useCallback(e => {
-        setFeatures(currFeatures => {
-            const newFeatures = { ...currFeatures };
-            for (const f of e.features) {
-                delete newFeatures[f.id];
-            }
-            return newFeatures;
-        });
-    }, []);
+  const onDrawUpdate = ({ features }) => {
+    // let polygonArray = [...FeaturesList];
+    // // FeaturesList.map((data, index) => {
+    // //     if(data.id === features[0].id)
+    // //     {
+    // //         polygonArray[index].geometry = features[0].geometry;
+    // //     }
+    // // });
+    // // setFeaturesList([...polygonArray]);
+    // console.log("datas dsfsf ==> ", FeaturesList, polygonArray);
+    // const newState = FeaturesList.map(obj => {
+    //     console.log("datas ==> ", obj.id, features[0].id);
+    //     if (obj.id === features[0].id) {
+    //       return {...obj, geometry: features[0].geometry};
+    //     }
+  
+    //     return obj;
+    //   });
+  
+    //   setFeaturesList(newState);
+  };
 
-    return (
-        <>
-            <Map
-                initialViewState={{
-                    longitude: -91.874,
-                    latitude: 42.76,
-                    zoom: 12
-                }}
-                mapStyle="mapbox://styles/mapbox/satellite-v9"
-                mapboxAccessToken={TOKEN}
-            >
-                <DrawControl
-                    position="top-left"
-                    displayControlsDefault={false}
-                    controls={{
-                        polygon: true,
-                        trash: true
-                    }}
-                    defaultMode="draw_polygon"
-                    onCreate={onUpdate}
-                    onUpdate={onUpdate}
-                    onDelete={onDelete}
-                />
-            </Map>
-            {/* <ControlPanel polygons={Object.values(features)} /> */}
-        </>
+  const onDrawDelete = ({ features }) => {
+    setFeaturesList((current) =>
+      current.filter((fruit) => fruit.id !== features[0].id)
     );
+  };
+
+  console.log("final features list ==> ", FeaturesList);
+
+  useEffect(() => {
+    if(FeaturesList.length > 0)
+    {
+        const newfeature = new GeoJsonModel(FeaturesList);
+        props.onChange(newfeature);
+    }
+  },[FeaturesList]);
+
+  useEffect(() => {
+    if(props?.coords?.lng)
+    {
+        setlng(props?.coords?.lng);
+    }
+    if(props?.coords?.lat)
+    {
+        setlat(props?.coords?.lat);
+    }
+  },[props?.coords]);
+
+  return (
+    <div>
+      <Map
+        style="mapbox://styles/mapbox/streets-v9" // eslint-disable-line
+        containerStyle={{
+          height: "400px",
+          width: "100%"
+        }}
+        center={[lng, lat]}
+        displayControlsDefault={false}
+        controls={{
+            line_string: true,
+            polygon: false,
+            point: true,
+            trash: true
+        }}
+      >
+        <Marker coordinates={[lng, lat]}>
+            <div className="marker temporary-marker"><span></span></div>
+        </Marker>
+        <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} />
+        {/* {state.layers.map((layer, key) => (
+          <GeoJSONLayer key={key} data={layer} />
+        ))} */}
+      </Map>
+    </div>
+  );
 }
+
+export default MapboxPolygon;

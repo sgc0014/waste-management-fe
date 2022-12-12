@@ -5,6 +5,7 @@ import PolygonGoogleMap from "../../Components/Map/PolygonGoogleMap";
 import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 import GoogleMapComponent from "../../Components/Map/GoogleMapComponent";
+import MapboxPolygon from "../../Components/Map/MapboxPolygon";
 import CustomPagination from "../../CustomPagination";
 import { BiSearch } from "react-icons/bi";
 import { AiOutlineSetting } from "react-icons/ai";
@@ -637,7 +638,8 @@ const AddZone = () => {
                                   setDrawPolygon(true);
                                   document
                                     .querySelector(
-                                      ".new-zone-map .gmnoprint[role='menubar'] div:last-child button"
+                                      // ".new-zone-map .gmnoprint[role='menubar'] div:last-child button"
+                                      ".new-zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_polygon"
                                     )
                                     .click();
                                 }}
@@ -652,7 +654,8 @@ const AddZone = () => {
                                   setDrawPolygon(false);
                                   document
                                     .querySelector(
-                                      ".new-zone-map .delete-polygon"
+                                      // ".new-zone-map .delete-polygon"
+                                      ".new-zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_trash"
                                     )
                                     .click();
                                 }}
@@ -670,13 +673,18 @@ const AddZone = () => {
                                 coords={coords}
                                 feature={feature}
                               /> */}
-                              <PolygonGoogleMap
+                              <MapboxPolygon 
+                                onChange={handlePolygonCoordinates}
+                                handleAddressChange={handleAddressChange}
+                                coords={feature}
+                                MarkerIcon={MarkerIcon} />
+                              {/* <PolygonGoogleMap
                                 onClick={handleMapCoordinates}
                                 onChange={handlePolygonCoordinates}
                                 handleAddressChange={handleAddressChange}
                                 coords={feature}
                                 MarkerIcon={MarkerIcon}
-                              />
+                              /> */}
                               {/* <GoogleMapComponent
                                 isMarkerShown={true}
                                 lat={feature?.lat}
