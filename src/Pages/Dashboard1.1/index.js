@@ -12,6 +12,7 @@ import VehiclePerformance from './components/VehiclePerformance';
 function Dashboard() {
   const dataSource = {
     chart: {
+      showLabels: '0',
       showLegend: '1',
       showPercentValues: '1',
       aligncaptionwithcanvas: '0',
