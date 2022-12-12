@@ -307,12 +307,12 @@ const SideBar = () => {
                             overlay={RoleTooltip}
                           > */}
                           <Nav.Link
-                          // onClick={() => navigate("/dashboard")}
-                          // className={location.pathname.includes("dashboard") ? "active" : ""}
+                            onClick={() => navigate("/reports")}
+                            className={location.pathname.includes("reports") ? "active" : ""}
                           >
                             <img
                               src={
-                                location.pathname.includes("dashboard")
+                                location.pathname.includes("reports")
                                   ? listicon3
                                   : listicon3_inactive
                               }
