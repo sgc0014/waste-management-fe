@@ -13,8 +13,8 @@ const containerStyle = {
 };
 
 const center = {
-  lat: 31.0461,
-  lng: 34.8516
+  lat: 31.3914064,
+  lng: 32.8381368
 };
 const mapData = [
   { "event_id": "event::0139e061-cb63-4078-8e1a-12f949215170", "fileset_id": "fileset::3dc26eca-324e-411e-b332-ea154ef2c993", "plate_id": "345-03-301 dachas", "type": "Waste_Bin_Lift", "gpslat": "32.032793", "gpslng": "34.845308", "city": "unknown", "zone": "unknown", "occurence_time": "2022-10-27 08:25:16", "evidence_time": "2022-10-27 13:19:29", "start_time": "2022-10-27 08:25:12", "end_time": "2022-10-27 08:25:26" }
@@ -36,12 +36,26 @@ export default function MapBox() {
 
   const onLoad = React.useCallback(function callback(map) {
     // This is just an example of getting and using the map instance!!! don't just blindly copy!
-    const bounds = new window.google.maps.LatLngBounds(center);
-    map.fitBounds(bounds);
-    console.log('map', map)
+    const bounds = new window.google.maps.LatLngBounds();
 
+    markers.forEach((pos) => {
+      bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng))
+    })
+
+    map.fitBounds(bounds);
     setMap(map);
   }, []);
+
+  // React.useEffect(() => {
+  //   if (map) {
+
+  //     map.panTo({
+  //       lat: markers[0]?.lat,
+  //       lng: markers[0]?.lng
+  //     });
+  //     setZoom(12);
+  //   }
+  // }, [map]);
 
   const onUnmount = React.useCallback(function callback(map) {
     setMap(null);
@@ -53,6 +67,7 @@ export default function MapBox() {
   const onClickMarker = (e) => {
     console.log('e', e)
   }
+  const bounds = new window.google.maps.LatLngBounds();
 
   return (
     <Card>
@@ -91,7 +106,7 @@ export default function MapBox() {
         <GoogleMap
           mapContainerStyle={containerStyle}
           center={center}
-          zoom={2}
+          zoom={10}
           onLoad={onLoad}
           onUnmount={onUnmount}
         >
@@ -106,8 +121,6 @@ export default function MapBox() {
               onClick={onClickMarker}
             />
           ))}
-
-
         </GoogleMap>
       ) : (
         <></>

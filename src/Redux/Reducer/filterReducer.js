@@ -339,8 +339,8 @@ const initialState = {
       "value": 6
     }
   ],
-
-
+  capacityData: [],
+  sizeData: [],
 
 
 
@@ -348,8 +348,6 @@ const initialState = {
   selectBinPosition: [],
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
-
-
 
 
   capacityOptions:
@@ -412,7 +410,9 @@ const initialState = {
         value: 'CLOSE',
       },
 
-    ]
+    ],
+
+  averageData: null
 
 
 };
@@ -424,8 +424,7 @@ const filterReducer = (state = initialState, action) => {
       return { ...state, [action?.payload?.name]: action?.payload?.value }
     case FETCH_BIN_DATA_COUNT:
       return {
-        ...state, binData: action.payload.binData,
-        liftData: action.payload.liftData
+        ...state, ...action.payload
       }
     default:
       return state;
