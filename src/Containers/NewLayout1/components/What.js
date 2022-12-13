@@ -52,6 +52,7 @@ function What({ toggleExpand, expand,
   console.log(toggleExpand)
   const handleFilter = () => {
     dispatch(filterStart())
+    toggleExpand()
 
   }
   return (
