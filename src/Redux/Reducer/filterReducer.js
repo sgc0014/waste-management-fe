@@ -312,6 +312,44 @@ const initialState = {
 
   liftData: [{ "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }],
   binData: [{ "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }],
+  positionData: [{
+    label: "position_open_sum",
+    value: 6
+  },
+  {
+    "label": "position_close_sum",
+    "value": 24
+  }
+  ],
+  colorData: [
+    {
+      "label": "color_green_sum",
+      "value": 54
+    },
+    {
+      "label": "color_blue_sum",
+      "value": 4
+    },
+    {
+      "label": "color_orange_sum",
+      "value": 26
+    },
+    {
+      "label": "color_unknown_sum",
+      "value": 6
+    }
+  ],
+
+
+
+
+
+  selectedCapacityOptions: [],
+  selectBinPosition: [],
+  selectBinColorOptions: [],
+  selectBinSizeOptions: [],
+
+
 
 
   capacityOptions:
@@ -331,23 +369,22 @@ const initialState = {
 
 
     ],
-
   binColorOptions:
     [
       {
-        name: 'color_green',
+        name: 'green_count',
         value: 'GREEN',
       },
       {
-        name: 'color_blue',
+        name: 'blue_count',
         value: 'BLUE',
       },
       {
-        name: 'color_orange',
+        name: 'orange_count',
         value: 'ORANGE',
       },
       {
-        name: 'color_unknown',
+        name: 'unknown_count',
         value: 'UNKNOWN',
       },
 
@@ -364,6 +401,7 @@ const initialState = {
       },
 
     ],
+
   binPosition:
     [
       {

@@ -9,27 +9,31 @@ import Average from './components/Average';
 import TotalVehicle from './components/TotalVehicle';
 import VehiclePerformance from './components/VehiclePerformance';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchBinDataCount } from '../../Redux/Action/filterAction';
+import { fetchBinDataCount, setFilter } from '../../Redux/Action/filterAction';
 
 function Dashboard() {
   const dispatch = useDispatch()
-  const { binData, liftData } = useSelector(state => state.filterReducer)
+  const { selectedRange, capacityOptions, binColorOptions, binSizeOptions, binPosition, positionData, colorData, binData, liftData } = useSelector((state) => state.filterReducer);
+
 
 
   const liftSource = {
     chart: {
-      showLegend: '1',
+      showLabels: '0',
+      showLegend: '0',
       showPercentValues: '1',
       aligncaptionwithcanvas: '0',
       captionpadding: '0',
       decimals: '1',
-      theme: 'fusion'
+      theme: 'fusion',
+
     },
     data: liftData
   };
   const binSource = {
     chart: {
-      showLegend: '1',
+      showLabels: '0',
+      showLegend: '0',
       showPercentValues: '1',
       aligncaptionwithcanvas: '0',
       captionpadding: '0',
@@ -38,10 +42,34 @@ function Dashboard() {
     },
     data: binData
   };
+  const positionSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: positionData
+  };
+  const colorSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: colorData
+  };
   const dataSource = {
     chart: {
       showLabels: '0',
-      showLegend: '1',
+      showLegend: '0',
       showPercentValues: '1',
       aligncaptionwithcanvas: '0',
       captionpadding: '0',
@@ -103,16 +131,15 @@ function Dashboard() {
   };
 
   useEffect(() => {
-    console.log('123')
     dispatch(fetchBinDataCount())
   }, [])
-  const { selectedDate, selectedRange, capacityOptions, binColorOptions, binSizeOptions, binPosition } = useSelector((state) => state.filterReducer);
 
-
-  console.log(
-    'options',
-    capacityOptions, binColorOptions, binSizeOptions, binPosition,
-  )
+  const handleFilter = (value, name) => {
+    dispatch(setFilter({
+      name: name,
+      value: value
+    }))
+  }
   return (
     <div>
       <LayoutContainer>
@@ -137,8 +164,9 @@ function Dashboard() {
                 title="Total Lifts"
                 total={_.sumBy(liftData, 'value')}
                 filter={selectedRange?.name}
-                chartConfig={dataSource.chart}
-                data={liftSource}
+                chartConfig={liftSource.chart}
+                data={liftSource.data}
+
               />
             </Grid>
             {/* Total Bins */}
@@ -147,9 +175,9 @@ function Dashboard() {
                 title="Total Bin"
                 total={_.sumBy(binData, 'value')}
                 filter={selectedRange?.name}
-                chartConfig={dataSource.chart}
+                chartConfig={binSource.chart}
 
-                data={binSource}
+                data={binSource?.data}
               />
             </Grid>
             {/* Bin Position */}
@@ -158,10 +186,11 @@ function Dashboard() {
                 title="Bin Position"
                 total="3489"
                 filter={selectedRange?.name}
-                data={dataSource}
-                chartConfig={dataSource.chart}
-
+                data={positionSource?.data}
+                chartConfig={positionSource.chart}
+                name={'selectBinPosition'}
                 options={binPosition}
+                handleFilter={handleFilter}
 
               />
             </Grid>
@@ -174,7 +203,8 @@ function Dashboard() {
                 data={dataSource}
                 options={binSizeOptions}
                 chartConfig={dataSource.chart}
-
+                name={'selectBinSizeOptions'}
+                handleFilter={handleFilter}
 
               />
             </Grid>
@@ -184,10 +214,11 @@ function Dashboard() {
                 title="Bin Color"
                 total="3489"
                 filter={selectedRange?.name}
-                data={dataSource}
+                data={colorSource?.data}
                 options={binColorOptions}
-                chartConfig={dataSource.chart}
-
+                chartConfig={colorSource.chart}
+                name={'selectBinColorOptions'}
+                handleFilter={handleFilter}
 
               />
             </Grid>
@@ -200,6 +231,8 @@ function Dashboard() {
                 data={dataSource}
                 options={capacityOptions}
                 chartConfig={dataSource.chart}
+                name={'selectedCapacityOptions'}
+                handleFilter={handleFilter}
 
               />
             </Grid>
@@ -223,7 +256,7 @@ function Dashboard() {
             </Grid>
             {/* Total Vehicle */}
             <Grid item xs={6} md={4}>
-              <TotalVehicle title="Total Vehicle" data={dataSource1} />
+              <TotalVehicle title="Total Vehicle" data={liftSource} />
             </Grid>
             {/* Vehicle Performance */}
             <Grid item xs={6} md={4}>

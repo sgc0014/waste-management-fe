@@ -59,7 +59,7 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({ title, total, filter, data, options, handleReset, handleFilter,chartConfig }) {
+export default function CardOverview({ title, total, filter, data, options, handleReset, handleFilter, chartConfig, name }) {
   const theme = useTheme();
 
 
@@ -96,7 +96,7 @@ export default function CardOverview({ title, total, filter, data, options, hand
   }
   const handleSave = () => {
     if (handleFilter) {
-      handleFilter(personName)
+      handleFilter(personName, name)
     }
   }
 
