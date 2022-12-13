@@ -6,6 +6,8 @@ import charger from '../../../assets/images/charger.svg'
 import styles from "../layout.module.css";
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
+import { useDispatch } from 'react-redux';
+import { filterStart } from '../../../Redux/Action/filterAction';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -45,9 +47,13 @@ function What({ toggleExpand, expand,
 
 }) {
   const anchorRef = React.useRef(null);
+  const dispatch = useDispatch()
 
   console.log(toggleExpand)
+  const handleFilter = () => {
+    dispatch(filterStart())
 
+  }
   return (
     <div ref={anchorRef}>
 
@@ -69,7 +75,9 @@ function What({ toggleExpand, expand,
             <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} flexDirection={'row'} gap={'5px'}>
 
               <Typography color="black">What</Typography>
-              <IconButton sx={{ background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA' }}>
+              <IconButton
+                onClick={handleFilter}
+                sx={{ background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA' }}>
                 <img src={charger} alt={'charger'} />
               </IconButton>
 
@@ -103,7 +111,10 @@ function What({ toggleExpand, expand,
                 <Button sx={{
                   borderRadius: '40px',
                   background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
-                }} variant="contained">
+                }} variant="contained"
+                  onClick={handleFilter}
+
+                >
 
                   <img src={charger} alt="charger" />
                   <Typography
@@ -159,7 +170,9 @@ function What({ toggleExpand, expand,
                     Bins
                   </Typography3>
                   <Box display={'flex'} gap={'4px'}>
-                    <IconButton sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
+                    <IconButton
+
+                      sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
                       <AddIcon />
                     </IconButton>
                     <IconButton sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>

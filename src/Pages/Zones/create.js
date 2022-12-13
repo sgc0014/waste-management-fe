@@ -5,6 +5,7 @@ import PolygonGoogleMap from "../../Components/Map/PolygonGoogleMap";
 import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 import GoogleMapComponent from "../../Components/Map/GoogleMapComponent";
+import MapboxPolygon from "../../Components/Map/MapboxPolygon";
 import CustomPagination from "../../CustomPagination";
 import { BiSearch } from "react-icons/bi";
 import { AiOutlineSetting } from "react-icons/ai";
@@ -529,6 +530,18 @@ const AddZone = () => {
     setMarkerIcon(data.icon);
   }
 
+  const onPolygonDrawUpdate = (features) => {
+    let polygonArray = { ...PolygonFeature };
+    console.log("polygon feature lists ==> ", PolygonFeature);
+    PolygonFeature?.features?.length > 0 && PolygonFeature?.features.map((data, index) => {
+      if (data.id === features.id) {
+        polygonArray[index].geometry = features.geometry;
+      }
+    });
+    console.log("polygon array value ==> ", polygonArray);
+  }
+  console.log("below polygon feature lists ==> ", PolygonFeature);
+
   // ===============================End Zone Add================================
   return (
     <LayoutContainer>
@@ -637,7 +650,8 @@ const AddZone = () => {
                                   setDrawPolygon(true);
                                   document
                                     .querySelector(
-                                      ".new-zone-map .gmnoprint[role='menubar'] div:last-child button"
+                                      // ".new-zone-map .gmnoprint[role='menubar'] div:last-child button"
+                                      ".new-zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_polygon"
                                     )
                                     .click();
                                 }}
@@ -652,7 +666,8 @@ const AddZone = () => {
                                   setDrawPolygon(false);
                                   document
                                     .querySelector(
-                                      ".new-zone-map .delete-polygon"
+                                      // ".new-zone-map .delete-polygon"
+                                      ".new-zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_trash"
                                     )
                                     .click();
                                 }}
@@ -670,13 +685,18 @@ const AddZone = () => {
                                 coords={coords}
                                 feature={feature}
                               /> */}
-                              <PolygonGoogleMap
+                              <MapboxPolygon
+                                onChange={handlePolygonCoordinates}
+                                handleAddressChange={handleAddressChange}
+                                coords={feature}
+                                MarkerIcon={MarkerIcon} />
+                              {/* <PolygonGoogleMap
                                 onClick={handleMapCoordinates}
                                 onChange={handlePolygonCoordinates}
                                 handleAddressChange={handleAddressChange}
                                 coords={feature}
                                 MarkerIcon={MarkerIcon}
-                              />
+                              /> */}
                               {/* <GoogleMapComponent
                                 isMarkerShown={true}
                                 lat={feature?.lat}
@@ -1041,13 +1061,20 @@ const AddZone = () => {
                     editMode={MapEditMode}
                   /> */}
                     {/* <img src={zoneMap} className="img-fluid map-image" alt="" /> */}
-                    <EditPolygonGoogleMap
+                    <MapboxPolygon
+                      onChange={handleEditPolygonCoordinates}
+                      coords={EditFeature}
+                      MarkerIcon={MarkerIcon}
+                      editMode={MapEditMode}
+                      coordinates={EditZonePolygons}
+                      edit />
+                    {/* <EditPolygonGoogleMap
                       onClick={handleEditMapCoordinates}
                       onChange={handleEditPolygonCoordinates}
                       editMode={MapEditMode}
                       coordinates={EditZonePolygons}
                       edit
-                    />
+                    /> */}
                     <Wrapper
                       apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
                     ></Wrapper>
