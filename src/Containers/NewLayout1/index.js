@@ -10,11 +10,12 @@ import React from 'react';
 import MenuIcon from '@mui/icons-material/Menu';
 import { styled } from '@mui/system';
 import MainTab from './components/mainTab';
-import Sidebar from './components/Sidebar';
+import { SideBar } from "../../Components";
+
 
 import styles from './layout.module.css';
 
-const drawerWidth = 64;
+const drawerWidth = 100;
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -45,13 +46,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: 'none',
   ...(expand
     ? {
-        height: '186px',
-        transition: 'all .4s'
-      }
+      height: '186px',
+      transition: 'all .4s'
+    }
     : {
-        height: '80px',
-        transition: 'all .4s'
-      })
+      height: '80px',
+      transition: 'all .4s'
+    })
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -73,7 +74,10 @@ const LayoutContainer = ({ children }) => {
     }, 200);
   };
   return (
-    <Box className={styles.root}>
+    <Box className={styles.root} sx={{
+      display: "flex",
+      flexDirection: "row"
+    }}>
       <ClickAwayListener onClickAway={handleClickAway}>
         <AppBar
           position="fixed"
@@ -108,7 +112,7 @@ const LayoutContainer = ({ children }) => {
           </Toolbar>
         </AppBar>
       </ClickAwayListener>
-      <Sidebar />
+      <SideBar />
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
         <Toolbar />
         {children}
