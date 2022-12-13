@@ -21,6 +21,7 @@ import FusionCharts from 'fusioncharts/core';
 import Doughnut2D from 'fusioncharts/viz/doughnut2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
+import { useSelector } from 'react-redux';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -37,7 +38,7 @@ const MenuProps = {
 };
 
 const names = [
-  'Oliver Hansen',
+  'Last Week',
   'Van Henry',
   'April Tucker',
   'Ralph Hubbard',
@@ -58,14 +59,9 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({
-  title,
-  total,
-  filter,
-  chartConfig,
-  data
-}) {
+export default function CardOverview({ title, total, filter, data, options, handleReset, handleFilter, chartConfig, name }) {
   const theme = useTheme();
+
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -90,6 +86,19 @@ export default function CardOverview({
 
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
+  console.log(personName)
+
+  const handleResetFilter = () => {
+    setPersonName([])
+    if (handleReset) {
+      handleReset()
+    }
+  }
+  const handleSave = () => {
+    if (handleFilter) {
+      handleFilter(personName, name)
+    }
+  }
 
   return (
     <Card sx={{ maxWidth: 345, position: 'relative' }}>
@@ -163,13 +172,13 @@ export default function CardOverview({
               <MenuItem disabled value="">
                 <em>Placeholder</em>
               </MenuItem>
-              {names.map((name) => (
+              {options && options.map((item) => (
                 <MenuItem
-                  key={name}
-                  value={name}
-                  style={getStyles(name, personName, theme)}
+                  key={item?.name}
+                  value={item?.name}
+                  style={getStyles(item?.name, personName, theme)}
                 >
-                  {name}
+                  {item?.name}
                 </MenuItem>
               ))}
             </Select>
@@ -183,6 +192,8 @@ export default function CardOverview({
               color="primary"
               aria-label="Explore Bahamas Islands"
               sx={{ ml: 'auto' }}
+              onClick={handleResetFilter}
+
             >
               Reset
             </Button>
@@ -192,6 +203,7 @@ export default function CardOverview({
               color="primary"
               aria-label="Explore Bahamas Islands"
               sx={{ ml: 'auto', fontWeight: 600 }}
+              onClick={handleSave}
             >
               Apply
             </Button>
