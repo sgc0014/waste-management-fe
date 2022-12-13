@@ -47,7 +47,10 @@ const MapboxPolygon = (props) => {
 
     useEffect(() => {
         if (props?.coordinates?.polygon_latlng.length > 0) {
-            setLayers(props?.coordinates?.polygon_latlng);
+            props?.coordinates?.polygon_latlng.map((data) => {
+                setLayers(current => [...current, new GeoJsonModel(data)]);
+                // setLayers(props?.coordinates?.polygon_latlng);
+            });
         }
     }, [props.coordinates]);
 
