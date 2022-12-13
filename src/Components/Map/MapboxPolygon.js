@@ -7,8 +7,8 @@ import "../../Css/PolygonGoogleMap.css";
 import GeoJsonModel from "./GeoJsonModel";
 
 const Map = ReactMapboxGl({
-  accessToken:
-    "pk.eyJ1IjoicHJvamFpeCIsImEiOiJjbDhqdG5sY3gwY2Q5M3hrbHZjdGdkamJzIn0.mPhWGNCZrBI_oPHREwVNsw"
+    accessToken:
+        "pk.eyJ1IjoicHJvamFpeCIsImEiOiJjbDhqdG5sY3gwY2Q5M3hrbHZjdGdkamJzIn0.mPhWGNCZrBI_oPHREwVNsw"
 });
 
 const MapboxPolygon = (props) => {
@@ -17,86 +17,83 @@ const MapboxPolygon = (props) => {
 
     const [FeaturesList, setFeaturesList] = useState([]);
 
-  const onDrawCreate = ({ features }) => {
-    setFeaturesList(current => [...current, features[0]]);
-  };
+    const onDrawCreate = ({ features }) => {
+        setFeaturesList(current => [...current, features[0]]);
+    };
 
-  const onDrawUpdate = ({ features }) => {
-    // let polygonArray = [...FeaturesList];
-    // // FeaturesList.map((data, index) => {
-    // //     if(data.id === features[0].id)
-    // //     {
-    // //         polygonArray[index].geometry = features[0].geometry;
-    // //     }
-    // // });
-    // // setFeaturesList([...polygonArray]);
-    // console.log("datas dsfsf ==> ", FeaturesList, polygonArray);
-    // const newState = FeaturesList.map(obj => {
-    //     console.log("datas ==> ", obj.id, features[0].id);
-    //     if (obj.id === features[0].id) {
-    //       return {...obj, geometry: features[0].geometry};
-    //     }
-  
-    //     return obj;
-    //   });
-  
-    //   setFeaturesList(newState);
-  };
+    const onDrawUpdate = ({ features }) => {
+        // let polygonArray = [...FeaturesList];
+        // console.log("feature lists ==> ", FeaturesList, polygonArray)
+        // FeaturesList.map((data, index) => {
+        //     if (data.id === features[0].id) {
+        //         polygonArray[index].geometry = features[0].geometry;
+        //     }
+        // });
+        props.onDrawUpdate(features[0]);
+        // console.log("datas dsfsf ==> ", FeaturesList, polygonArray);
+        // const newState = FeaturesList.map(obj => {
+        //     console.log("datas ==> ", obj.id, features[0].id);
+        //     if (obj.id === features[0].id) {
+        //       return {...obj, geometry: features[0].geometry};
+        //     }
 
-  const onDrawDelete = ({ features }) => {
-    setFeaturesList((current) =>
-      current.filter((fruit) => fruit.id !== features[0].id)
-    );
-  };
+        //     return obj;
+        //   });
 
-  console.log("final features list ==> ", FeaturesList);
+        //   setFeaturesList(newState);
+    };
 
-  useEffect(() => {
-    if(FeaturesList.length > 0)
-    {
-        const newfeature = new GeoJsonModel(FeaturesList);
-        props.onChange(newfeature);
-    }
-  },[FeaturesList]);
+    const onDrawDelete = ({ features }) => {
+        setFeaturesList((current) =>
+            current.filter((fruit) => fruit.id !== features[0].id)
+        );
+    };
 
-  useEffect(() => {
-    if(props?.coords?.lng)
-    {
-        setlng(props?.coords?.lng);
-    }
-    if(props?.coords?.lat)
-    {
-        setlat(props?.coords?.lat);
-    }
-  },[props?.coords]);
+    console.log("final features list ==> ", FeaturesList);
 
-  return (
-    <div>
-      <Map
-        style="mapbox://styles/mapbox/streets-v9" // eslint-disable-line
-        containerStyle={{
-          height: "400px",
-          width: "100%"
-        }}
-        center={[lng, lat]}
-        displayControlsDefault={false}
-        controls={{
-            line_string: true,
-            polygon: false,
-            point: true,
-            trash: true
-        }}
-      >
-        <Marker coordinates={[lng, lat]}>
-            <div className="marker temporary-marker"><span></span></div>
-        </Marker>
-        <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} />
-        {/* {state.layers.map((layer, key) => (
+    useEffect(() => {
+        if (FeaturesList.length > 0) {
+            const newfeature = new GeoJsonModel(FeaturesList);
+            props.onChange(newfeature);
+        }
+    }, [FeaturesList]);
+
+    useEffect(() => {
+        if (props?.coords?.lng) {
+            setlng(props?.coords?.lng);
+        }
+        if (props?.coords?.lat) {
+            setlat(props?.coords?.lat);
+        }
+    }, [props?.coords]);
+
+    return (
+        <div>
+            <Map
+                style="mapbox://styles/mapbox/streets-v9" // eslint-disable-line
+                containerStyle={{
+                    height: "400px",
+                    width: "100%"
+                }}
+                center={[lng, lat]}
+                displayControlsDefault={false}
+                controls={{
+                    line_string: true,
+                    polygon: false,
+                    point: true,
+                    trash: true
+                }}
+            >
+                <Marker coordinates={[lng, lat]}>
+                    <div className="marker temporary-marker"><span></span></div>
+                </Marker>
+                <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} />
+                {/* {state.layers.map((layer, key) => (
           <GeoJSONLayer key={key} data={layer} />
         ))} */}
-      </Map>
-    </div>
-  );
+            </Map>
+        </div>
+    );
 }
 
 export default MapboxPolygon;

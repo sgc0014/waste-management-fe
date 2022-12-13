@@ -530,6 +530,10 @@ const AddZone = () => {
     setMarkerIcon(data.icon);
   }
 
+  const onPolygonDrawUpdate = (features) => {
+    console.log("features value ==> ", features);
+  }
+
   // ===============================End Zone Add================================
   return (
     <LayoutContainer>
@@ -673,7 +677,8 @@ const AddZone = () => {
                                 coords={coords}
                                 feature={feature}
                               /> */}
-                              <MapboxPolygon 
+                              <MapboxPolygon
+                                onDrawUpdate={onPolygonDrawUpdate}
                                 onChange={handlePolygonCoordinates}
                                 handleAddressChange={handleAddressChange}
                                 coords={feature}

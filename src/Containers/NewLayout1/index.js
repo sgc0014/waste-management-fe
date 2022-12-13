@@ -45,13 +45,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: 'none',
   ...(expand
     ? {
-        height: '186px',
-        transition: 'all .4s'
-      }
+      height: '186px',
+      transition: 'all .4s'
+    }
     : {
-        height: '80px',
-        transition: 'all .4s'
-      })
+      height: '80px',
+      transition: 'all .4s'
+    })
 }));
 
 const LayoutContainer = ({ children }) => {

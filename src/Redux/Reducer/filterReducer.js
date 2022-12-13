@@ -8,26 +8,13 @@ import {
   ADD_DRIVER_ERROR,
   ADD_DRIVER_SUCCESS,
   SET_FILTER,
+  FETCH_BIN_DATA_COUNT,
 } from "../Action/types.js";
 
 const initialState = {
-  destinations: ['Tel aviv1',
-    'Tel aviv2',
-    'Tel aviv3',
-    'Tel aviv4',
-    'Tel aviv5',
-    'Tel aviv6'
-  ],
-  zones: ['Ha Nam, Viet Nam1',
-    'Ha Nam, Viet Nam2',
-    'Ha Nam, Viet Nam3',
-
-  ],
-  vechiles: ['Vechile1',
-    'Vechile2',
-    'Vechile3',
-
-  ],
+  destinations: ["Ramat Gan", "Givatayim", "Bat Yam", "Tel Aviv-Yafo", "Herzliya", "unknown", "Emek Hefer Regional Council", "Holon", "Modiin-Maccabim-Reut", "Kfar Sava", "Raanana", "יהודה", "Haifa District"],
+  zones: ["unknown", "Av ZONE"],
+  vechiles: ["154-50-402 dachas", "635-07-701", "695-69-102", "34-115-89", "780-19-002 dahas", "310-41-601", "137-97-802", "635-07-801", "11-191-39", "421-91-102", "815-51-401 AI", "154-73-002", "154-73-202", "310-41-501", "70-723-33", "70-207-33", "369-29-501", "659-65-901", "345-03-301 dachas", "70-724-33"],
   dates: [{
     name: 'Last Week',
 
@@ -239,7 +226,9 @@ const initialState = {
   selectedDate: {
     name: 'Week 1',
     year: '2022'
-  }
+  },
+  liftData: [{ "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }],
+  binData: [{ "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }]
 
 };
 
@@ -248,7 +237,11 @@ const filterReducer = (state = initialState, action) => {
     case SET_FILTER:
       console.log('action', action)
       return { ...state, [action?.payload?.name]: action?.payload?.value }
-
+    case FETCH_BIN_DATA_COUNT:
+      return {
+        ...state, binData: action.payload.binData,
+        liftData: action.payload.liftData
+      }
     default:
       return state;
   }

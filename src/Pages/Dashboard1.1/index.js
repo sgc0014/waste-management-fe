@@ -1,17 +1,43 @@
-import React from 'react';
-// import Container from '@mui/material/Container';
+import React, { useEffect } from 'react';
+import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
-import { Col, Row, Container } from "react-bootstrap";
-import Header from "../../Components/Header";
-// import LayoutContainer from '../../Containers/NewLayout1';
-import LayoutContainer from "../../Containers/LayoutContainer";
+import _ from 'lodash'
+import LayoutContainer from '../../Containers/NewLayout1';
 import MapBox from './components/MapBox';
 import CardOverview from '../../Components/ChartOverview';
 import Average from './components/Average';
 import TotalVehicle from './components/TotalVehicle';
 import VehiclePerformance from './components/VehiclePerformance';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchBinDataCount } from '../../Redux/Action/filterAction';
 
 function Dashboard() {
+  const dispatch = useDispatch()
+  const { binData, liftData } = useSelector(state => state.filterReducer)
+
+
+  const liftSource = {
+    chart: {
+      showLegend: '1',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: liftData
+  };
+  const binSource = {
+    chart: {
+      showLegend: '1',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: binData
+  };
   const dataSource = {
     chart: {
       showLabels: '0',
@@ -76,21 +102,89 @@ function Dashboard() {
     ]
   };
 
+  useEffect(() => {
+    console.log('123')
+    dispatch(fetchBinDataCount())
+  }, [])
+
+
   return (
     <div>
       <LayoutContainer>
         <div className="dashboard-view">
           <Container
             sx={{
-              paddingTop: '3rem'
-            }} fluid>
-            <Row>
-              <Col lg={12}>
-                <Header />
-              </Col>
-            </Row>
-            <br />
-            <MapBox />
+              padding: '2rem 0'
+            }}
+          >
+            <Grid
+              container
+              sx={{
+                padding: '2rem 0'
+              }}
+            >
+              {/* Total Lifts */}
+              <Grid item xs={6} md={2}>
+                {console.log('liftData', liftData)}
+                <CardOverview
+                  title="Total Lifts"
+                  total={_.sumBy(liftData, 'value')}
+                  filter="Last Week"
+                  chartConfig={dataSource.chart}
+                  data={liftSource}
+                />
+              </Grid>
+              {/* Total Bins */}
+              <Grid item xs={6} md={2}>
+                <CardOverview
+                  title="Total Bin"
+                  total={_.sumBy(binData, 'value')}
+                  filter="Last Week"
+                  chartConfig={dataSource.chart}
+                  data={binSource}
+                />
+              </Grid>
+              {/* Bin Position */}
+              <Grid item xs={6} md={2}>
+                <CardOverview
+                  title="Bin Position"
+                  total="3489"
+                  filter="Last Week"
+                  chartConfig={dataSource.chart}
+                  data={dataSource.data}
+                />
+              </Grid>
+              {/* Bin Size */}
+              <Grid item xs={6} md={2}>
+                <CardOverview
+                  title="Bin Size"
+                  total="3489"
+                  filter="Last Week"
+                  chartConfig={dataSource.chart}
+                  data={dataSource.data}
+                />
+              </Grid>
+              {/* Bin Color */}
+              <Grid item xs={6} md={2}>
+                <CardOverview
+                  title="Bin Color"
+                  total="3489"
+                  filter="Last Week"
+                  chartConfig={dataSource.chart}
+                  data={dataSource.data}
+                />
+              </Grid>
+              {/* Bin Capacity */}
+              <Grid item xs={6} md={2}>
+                <CardOverview
+                  title="Bin Capacity"
+                  total="3489"
+                  filter="Last Week"
+                  chartConfig={dataSource.chart}
+                  data={dataSource.data}
+                />
+              </Grid>
+            </Grid>
 
             <Grid
               container
@@ -191,8 +285,8 @@ function Dashboard() {
             </Grid>
           </Container>
         </div>
-      </LayoutContainer>
-    </div>
+      </LayoutContainer >
+    </div >
   );
 }
 
