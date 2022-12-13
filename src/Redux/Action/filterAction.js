@@ -2,7 +2,7 @@ import axios from 'axios';
 import { FETCH_BIN_DATA_COUNT, FETCH_MARKER, FILTER_START, SET_FILTER } from './types';
 
 export const API =
-  'http://192.168.1.73:8000/';
+  'http://150.136.10.114:8000/';
 export const setFilter = (data) => ({
   type: SET_FILTER,
   payload: data
@@ -125,7 +125,7 @@ export const filterStartObj = ({
   }))
   const filterState = getState().filterReducer;
   dispatch(filterBegin())
-  
+
 
   const {
     zones,
