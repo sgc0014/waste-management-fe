@@ -40,6 +40,7 @@ function Dashboard() {
   };
   const dataSource = {
     chart: {
+      showLabels: '0',
       showLegend: '1',
       showPercentValues: '1',
       aligncaptionwithcanvas: '0',
@@ -73,12 +74,9 @@ function Dashboard() {
 
   const dataSource1 = {
     chart: {
-      theme: 'fusion',
-      caption: 'Top 5 Stores by Sales',
-      subCaption: 'Last month',
-      yAxisName: 'Sales (In USD)',
-      numberPrefix: '$',
-      alignCaptionWithCanvas: '0'
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion'
     },
     data: [
       {
@@ -134,6 +132,7 @@ function Dashboard() {
                 title="Total Lifts"
                 total={_.sumBy(liftData, 'value')}
                 filter="Last Week"
+                chartConfig={dataSource.chart}
                 data={liftSource}
               />
             </Grid>
@@ -143,6 +142,7 @@ function Dashboard() {
                 title="Total Bin"
                 total={_.sumBy(binData, 'value')}
                 filter="Last Week"
+                chartConfig={dataSource.chart}
                 data={binSource}
               />
             </Grid>
@@ -152,7 +152,8 @@ function Dashboard() {
                 title="Bin Position"
                 total="3489"
                 filter="Last Week"
-                data={dataSource}
+                chartConfig={dataSource.chart}
+                data={dataSource.data}
               />
             </Grid>
             {/* Bin Size */}
@@ -161,7 +162,8 @@ function Dashboard() {
                 title="Bin Size"
                 total="3489"
                 filter="Last Week"
-                data={dataSource}
+                chartConfig={dataSource.chart}
+                data={dataSource.data}
               />
             </Grid>
             {/* Bin Color */}
@@ -170,7 +172,8 @@ function Dashboard() {
                 title="Bin Color"
                 total="3489"
                 filter="Last Week"
-                data={dataSource}
+                chartConfig={dataSource.chart}
+                data={dataSource.data}
               />
             </Grid>
             {/* Bin Capacity */}
@@ -179,7 +182,8 @@ function Dashboard() {
                 title="Bin Capacity"
                 total="3489"
                 filter="Last Week"
-                data={dataSource}
+                chartConfig={dataSource.chart}
+                data={dataSource.data}
               />
             </Grid>
           </Grid>
