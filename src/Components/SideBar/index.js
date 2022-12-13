@@ -216,9 +216,7 @@ const SideBar = () => {
         message={confrimModalMsg}
         okButtonTitle="Delete"
       />
-      <Container className={showSidebar ? "sidebar_root" : "sidebar_root_mini"} style={{
-        zIndex: 1111
-      }}>
+      <Container className={showSidebar ? "sidebar_root" : "sidebar_root_mini"} style={{ zIndex: 1111 }}>
         <div className="dashboard">
           <div className={"dashboard-data"}>
             <div>
@@ -780,7 +778,7 @@ const SideBar = () => {
                                           "menu",
                                           "customer_type"
                                         ))
-                                        // ) 
+                                        // )
                                         ? (
                                           <Accordion.Item eventKey="1">
                                             <Accordion.Header>

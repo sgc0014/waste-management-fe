@@ -10,10 +10,11 @@ import TotalVehicle from './components/TotalVehicle';
 import VehiclePerformance from './components/VehiclePerformance';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchBinDataCount, setFilter } from '../../Redux/Action/filterAction';
+import { Box } from '@mui/material';
 
 function Dashboard() {
   const dispatch = useDispatch()
-  const { selectedRange, capacityOptions, binColorOptions, binSizeOptions, binPosition, positionData, colorData, binData, liftData } = useSelector((state) => state.filterReducer);
+  const { selectedRange, capacityOptions, binColorOptions, binSizeOptions, binPosition, positionData, colorData, binData, liftData, sizeData, capacityData } = useSelector((state) => state.filterReducer);
 
 
 
@@ -65,6 +66,31 @@ function Dashboard() {
       theme: 'fusion'
     },
     data: colorData
+  };
+  const sizeSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: sizeData
+  };
+
+  const capacitySource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: capacityData
   };
   const dataSource = {
     chart: {
@@ -143,7 +169,7 @@ function Dashboard() {
   return (
     <div>
       <LayoutContainer>
-        <Container
+        <Box
           sx={{
             paddingTop: '3rem'
           }}
@@ -266,7 +292,7 @@ function Dashboard() {
               />
             </Grid>
           </Grid>
-        </Container>
+        </Box>
       </LayoutContainer>
     </div>
   );

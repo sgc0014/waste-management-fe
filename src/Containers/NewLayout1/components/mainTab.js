@@ -32,7 +32,7 @@ function MainTab({ toggleExpand, expand
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
         <Tabs value={navValue} onChange={handleChange}>
           <Tab label="Specifications" color='black' />
-          <Tab label="Name" />
+          {/* <Tab label="Name" /> */}
         </Tabs>
       </Box>
       <div role="tabpanel" hidden={navValue !== 0}>
