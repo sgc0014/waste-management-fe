@@ -778,7 +778,7 @@ const SideBar = () => {
                                           "menu",
                                           "customer_type"
                                         ))
-                                        // ) 
+                                        // )
                                         ? (
                                           <Accordion.Item eventKey="1">
                                             <Accordion.Header>

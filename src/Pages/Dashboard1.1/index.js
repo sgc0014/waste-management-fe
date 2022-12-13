@@ -270,73 +270,14 @@ function Dashboard() {
               padding: '2rem 0'
             }}
           >
-            <Grid
-              container
-              spacing={2}
-              sx={{
-                padding: '2rem 0'
-              }}
-            >
-              {/* Total Lifts */}
-              <Grid item xs={6} md={2}>
-                <CardOverview
-                  title="Total Lifts"
-                  total="3489"
-                  filter="Last Week"
-                  chartConfig={dataSource.chart}
-                  data={dataSource.data}
-                />
-              </Grid>
-              {/* Total Bins */}
-              <Grid item xs={6} md={2}>
-                <CardOverview
-                  title="Total Bin"
-                  total="3489"
-                  filter="Last Week"
-                  chartConfig={dataSource.chart}
-                  data={dataSource.data}
-                />
-              </Grid>
-              {/* Bin Position */}
-              <Grid item xs={6} md={2}>
-                <CardOverview
-                  title="Bin Position"
-                  total="3489"
-                  filter="Last Week"
-                  chartConfig={dataSource.chart}
-                  data={dataSource.data}
-                />
-              </Grid>
-              {/* Bin Size */}
-              <Grid item xs={6} md={2}>
-                <CardOverview
-                  title="Bin Size"
-                  total="3489"
-                  filter="Last Week"
-                  chartConfig={dataSource.chart}
-                  data={dataSource.data}
-                />
-              </Grid>
-              {/* Bin Color */}
-              <Grid item xs={6} md={2}>
-                <CardOverview
-                  title="Bin Color"
-                  total="3489"
-                  filter="Last Week"
-                  chartConfig={dataSource.chart}
-                  data={dataSource.data}
-                />
-              </Grid>
-              {/* Bin Capacity */}
-              <Grid item xs={6} md={2}>
-                <CardOverview
-                  title="Bin Capacity"
-                  total="3489"
-                  filter="Last Week"
-                  chartConfig={dataSource.chart}
-                  data={dataSource.data}
-                />
-              </Grid>
+            {/* Average */}
+            <Grid item xs={6} md={4}>
+              <Average
+                title="Avg Lifts"
+                total="3489"
+                filter="Last Week"
+                data={dataSource1}
+              />
             </Grid>
             {/* Total Vehicle */}
             <Grid item xs={6} md={4}>
