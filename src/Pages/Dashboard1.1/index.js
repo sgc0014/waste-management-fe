@@ -210,12 +210,13 @@ function Dashboard() {
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Position"
-                total="3489"
                 filter={selectedRange?.name}
                 data={positionSource?.data}
                 chartConfig={positionSource.chart}
                 name={'selectBinPosition'}
-                options={binPosition}
+                options={positionData}
+                total={_.sumBy(positionData, 'value')}
+
                 handleFilter={handleFilter}
 
               />
@@ -229,6 +230,7 @@ function Dashboard() {
                 data={dataSource}
                 options={binSizeOptions}
                 chartConfig={dataSource.chart}
+
                 name={'selectBinSizeOptions'}
                 handleFilter={handleFilter}
 
@@ -238,7 +240,8 @@ function Dashboard() {
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Color"
-                total="3489"
+                total={_.sumBy(colorData, 'value')}
+
                 filter={selectedRange?.name}
                 data={colorSource?.data}
                 options={binColorOptions}
