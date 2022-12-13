@@ -10,6 +10,8 @@ import {
   ADD_DRIVER_SUCCESS,
   SET_FILTER,
   FETCH_BIN_DATA_COUNT,
+  FETCH_MARKER,
+  FILTER_START,
 } from "../Action/types.js";
 
 const initialState = {
@@ -120,79 +122,79 @@ const initialState = {
   , week: [{
     name: 'Week 1',
     year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('month').format('YYYY-MM-DD'),
+    dateFrom: '2022-01-01',
+    dateTo: moment('2022-01-09').endOf('isoWeek').format('YYYY-MM-DD'),
   },
   {
     name: 'Week 2',
     year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(1, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(1, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(1, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(1, 'weeks').format('YYYY-MM-DD')
 
   },
   {
     name: 'Week 3'
 
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(2, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(2, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(2, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(2, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 4'
 
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(3, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(3, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(3, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(3, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 5'
 
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(4, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(4, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(4, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(4, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 6'
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(5, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(5, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(5, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(5, 'weeks').format('YYYY-MM-DD')
 
   },
   {
     name: 'Week 7'
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(6, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(6, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(6, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(6, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 8'
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(7, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(7, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(7, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(7, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 9'
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(8, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(8, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(8, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(8, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 10'
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(9, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(9, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(9, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(9, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 11'
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(10, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(10, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(10, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(10, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 12'
     , year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').add(11, 'weeks').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('week').add(11, 'weeks').format('YYYY-MM-DD')
+    dateFrom: moment('2022-01-09').startOf('isoWeek').add(11, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-09').endOf('isoWeek').add(11, 'weeks').format('YYYY-MM-DD')
   }
   ]
   , quater: [
@@ -300,18 +302,24 @@ const initialState = {
   selectedZone: [],
   selectedVechile: [],
   selectedRange: {
-    name: 'Last Week',
+    name: 'Last Year',
 
   },
   selectedDate: {
-    name: 'Week 1',
-    year: '2022',
-    dateFrom: moment('2022-01-01').startOf('week').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('month').format('YYYY-MM-DD'),
+
+
+    name: '2022',
+    dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
+
+
   },
 
-  liftData: [{ "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }],
+  liftData:
+    [{ "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }],
   binData: [{ "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }],
+
+
   positionData: [{
     label: "position_open_sum",
     value: 6
@@ -412,8 +420,9 @@ const initialState = {
 
     ],
 
-  averageData: null
-
+  averageData: null,
+  stateMarkers: [],
+  loading: false
 
 };
 
@@ -421,10 +430,21 @@ const filterReducer = (state = initialState, action) => {
   switch (action.type) {
     case SET_FILTER:
       console.log('action', action)
-      return { ...state, [action?.payload?.name]: action?.payload?.value }
+      return { ...state, [action?.payload?.name]: action?.payload?.value, loading: false }
     case FETCH_BIN_DATA_COUNT:
       return {
         ...state, ...action.payload
+      }
+    case FETCH_MARKER:
+      console.log(action.payload)
+      return {
+        ...state, stateMarkers: [...action.payload],
+        loading: false
+      }
+    case FILTER_START:
+      return {
+        ...state,
+        loading: true
       }
     default:
       return state;
