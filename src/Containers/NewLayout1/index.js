@@ -14,6 +14,8 @@ import { SideBar } from "../../Components";
 
 
 import styles from './layout.module.css';
+import Loader from '../LayoutContainer/loader';
+import { useSelector } from 'react-redux';
 
 const drawerWidth = 100;
 
@@ -73,48 +75,57 @@ const LayoutContainer = ({ children }) => {
       setExpand(false);
     }, 200);
   };
+  const { loading } = useSelector((state) => state.filterReducer);
+
   return (
-    <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
-      <ClickAwayListener onClickAway={handleClickAway}>
-        <AppBar
-          position="fixed"
-          expand={expand}
-          open={open}
-          sx={{
-            width: `calc(100% - ${drawerWidth}px)`,
-            ml: `${drawerWidth}px`
-          }}
-        >
-          <Toolbar>
-            <Box
-              position="relative"
-              bottom={expand ? '0px' : '41px'}
-              width={'100%'}
-              display={'flex'}
-              justifyContent={'center'}
-              alignItems={'center'}
-            >
-              {!expand && (
-                <Typography color={'text.primary'}>
-                  Dashboard Analytics
-                </Typography>
-              )}
-              <MainTab
-                expand={expand}
-                activeTab={activeTab}
-                setActiveTab={setActiveTab}
-                toggleExpand={toggleExpand}
-              />
-            </Box>
-          </Toolbar>
-        </AppBar>
-      </ClickAwayListener>
-      <SideBar />
-      <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
-        <Toolbar />
-        {children}
+    <Box>
+      {loading && <Loader />
+      }
+      <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
+
+        <ClickAwayListener onClickAway={handleClickAway}>
+
+          <AppBar
+            position="fixed"
+            expand={expand}
+            open={open}
+            sx={{
+              width: `calc(100% - ${drawerWidth}px)`,
+              ml: `${drawerWidth}px`
+            }}
+          >
+            <Toolbar>
+              <Box
+                position="relative"
+                bottom={expand ? '0px' : '41px'}
+                width={'100%'}
+                display={'flex'}
+                justifyContent={'center'}
+                alignItems={'center'}
+              >
+                {!expand && (
+                  <Typography color={'text.primary'}>
+                    Dashboard Analytics
+                  </Typography>
+                )}
+                <MainTab
+                  expand={expand}
+                  activeTab={activeTab}
+                  setActiveTab={setActiveTab}
+                  toggleExpand={toggleExpand}
+                />
+              </Box>
+            </Toolbar>
+          </AppBar>
+        </ClickAwayListener>
+        <SideBar />
+        <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
+          <Toolbar />
+          {children}
+        </Box>
       </Box>
     </Box>
+
   );
 };
 
