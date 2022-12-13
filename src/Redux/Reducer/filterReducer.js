@@ -1,3 +1,4 @@
+import moment from "moment";
 import {
   GET_ALL_DRIVER,
   UPDATE_DRIVER,
@@ -12,9 +13,13 @@ import {
 } from "../Action/types.js";
 
 const initialState = {
+
   destinations: ["Ramat Gan", "Givatayim", "Bat Yam", "Tel Aviv-Yafo", "Herzliya", "unknown", "Emek Hefer Regional Council", "Holon", "Modiin-Maccabim-Reut", "Kfar Sava", "Raanana", "יהודה", "Haifa District"],
+
   zones: ["unknown", "Av ZONE"],
+
   vechiles: ["154-50-402 dachas", "635-07-701", "695-69-102", "34-115-89", "780-19-002 dahas", "310-41-601", "137-97-802", "635-07-801", "11-191-39", "421-91-102", "815-51-401 AI", "154-73-002", "154-73-202", "310-41-501", "70-723-33", "70-207-33", "369-29-501", "659-65-901", "345-03-301 dachas", "70-724-33"],
+
   dates: [{
     name: 'Last Week',
 
@@ -34,185 +39,260 @@ const initialState = {
     {
       name: 'January',
       year: '2022',
+      dateFrom: moment('2022-01-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-01-01').endOf('month').format('YYYY-MM-DD'),
+
 
     },
     {
       name: 'February',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-02-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-02-01').endOf('month').format('YYYY-MM-DD'),
 
     },
     {
       name: 'March',
       year: '2022'
       ,
+      dateFrom: moment('2022-03-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-03-01').endOf('month').format('YYYY-MM-DD'),
 
     },
     {
       name: 'April',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-04-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-04-01').endOf('month').format('YYYY-MM-DD'),
 
     },
     {
       name: 'May',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-05-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-05-01').endOf('month').format('YYYY-MM-DD'),
 
     },
     {
       name: 'June',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-06-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-06-01').endOf('month').format('YYYY-MM-DD'),
 
     },
     {
       name: 'July',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-07-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-07-01').endOf('month').format('YYYY-MM-DD'),
 
     },
     {
       name: 'August',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-08-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-08-01').endOf('month').format('YYYY-MM-DD'),
 
     },
     {
       name: 'September',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-09-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-09-01').endOf('month').format('YYYY-MM-DD'),
 
     },
     {
       name: 'October',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-10-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-10-01').endOf('month').format('YYYY-MM-DD'),
 
     },
     {
       name: 'November',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-11-01').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment('2022-11-01').endOf('month').format('YYYY-MM-DD'),
 
     },
 
   ]
   , week: [{
     name: 'Week 1',
-    year: '2022'
+    year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('month').format('YYYY-MM-DD'),
   },
   {
     name: 'Week 2',
-    year: '2022'
+    year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(1, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(1, 'weeks').format('YYYY-MM-DD')
 
   },
   {
     name: 'Week 3'
 
-    , year: '2022'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(2, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(2, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 4'
 
-    , year: '2022'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(3, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(3, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 5'
 
-    , year: '2022'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(4, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(4, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 6'
-    , year: '2022'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(5, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(5, 'weeks').format('YYYY-MM-DD')
 
   },
   {
-    name: 'Week 6'
-    , year: '2022'
-  },
-  {
     name: 'Week 7'
-    , year: '2022'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(6, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(6, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 8'
-    , year: '2022'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(7, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(7, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 9'
-    , year: '2022'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(8, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(8, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 10'
-    , year: '2022'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(9, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(9, 'weeks').format('YYYY-MM-DD')
   },
   {
     name: 'Week 11'
-    , year: '2022'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(10, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(10, 'weeks').format('YYYY-MM-DD')
+  },
+  {
+    name: 'Week 12'
+    , year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').add(11, 'weeks').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('week').add(11, 'weeks').format('YYYY-MM-DD')
   }
   ]
   , quater: [
     {
       name: 'Quater 1',
-      year: '2022'
+      year: '2022',
+      dateFrom: moment('2022-01-01').startOf('quarters').format('YYYY-MM-DD'),
+      dateTo: moment('2022-01-01').endOf('quarters').format('YYYY-MM-DD')
 
     },
     {
       name: 'Quater 2'
 
-      , year: '2022'
+      , year: '2022',
+      dateFrom: moment('2022-01-01').startOf('quarters').add(1, "quarters").format('YYYY-MM-DD'),
+      dateTo: moment('2022-01-01').endOf('quarters').add(1, "quarters").format('YYYY-MM-DD')
     },
     {
       name: 'Quater 3'
 
-      , year: '2022'
+      , year: '2022',
+      dateFrom: moment('2022-01-01').startOf('quarters').add(2, "quarters").format('YYYY-MM-DD'),
+      dateTo: moment('2022-01-01').endOf('quarters').add(2, "quarters").format('YYYY-MM-DD')
     },
     {
       name: 'Quater 4'
 
-      , year: '2022'
+      , year: '2022',
+      dateFrom: moment('2022-01-01').startOf('quarters').add(3, "quarters").format('YYYY-MM-DD'),
+      dateTo: moment('2022-01-01').endOf('quarters').add(3, "quarters").format('YYYY-MM-DD')
     },
     {
       name: 'Quater 1',
-      year: '2021'
+      year: '2021',
+      dateFrom: moment('2021-01-01').startOf('quarters').format('YYYY-MM-DD'),
+      dateTo: moment('2021-01-01').endOf('quarters').format('YYYY-MM-DD')
 
     },
     {
       name: 'Quater 2'
 
-      , year: '2021'
+      , year: '2021',
+      dateFrom: moment('2021-01-01').startOf('quarters').add(1, "quarters").format('YYYY-MM-DD'),
+      dateTo: moment('2021-01-01').endOf('quarters').add(1, "quarters").format('YYYY-MM-DD')
     },
     {
       name: 'Quater 3'
 
-      , year: '2021'
+      , year: '2021',
+      dateFrom: moment('2021-01-01').startOf('quarters').add(2, "quarters").format('YYYY-MM-DD'),
+      dateTo: moment('2021-01-01').endOf('quarters').add(2, "quarters").format('YYYY-MM-DD')
     },
     {
       name: 'Quater 4'
 
-      , year: '2021'
+      , year: '2021',
+      dateFrom: moment('2021-01-01').startOf('quarters').add(3, "quarters").format('YYYY-MM-DD'),
+      dateTo: moment('2021-01-01').endOf('quarters').add(3, "quarters").format('YYYY-MM-DD')
     },
 
   ]
   , year: [
     {
 
-      name: '2017'
+      name: '2017',
+      dateFrom: moment('2017-01-01').startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment('2017-01-01').endOf('year').format('YYYY-MM-DD')
     },
     {
 
-      name: '2018'
-    },
-    {
-
-
-      name: '2019'
-    },
-    {
-
-
-      name: '2020'
+      name: '2018',
+      dateFrom: moment('2018-01-01').startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment('2018-01-01').endOf('year').format('YYYY-MM-DD')
     },
     {
 
 
-      name: '2021'
+      name: '2019',
+      dateFrom: moment('2019-01-01').startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment('2019-01-01').endOf('year').format('YYYY-MM-DD')
     },
     {
 
-      name: '2022'
+
+      name: '2020',
+      dateFrom: moment('2020-01-01').startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment('2020-01-01').endOf('year').format('YYYY-MM-DD')
+    },
+    {
+
+
+      name: '2021',
+      dateFrom: moment('2021-01-01').startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment('2021-01-01').endOf('year').format('YYYY-MM-DD')
+    },
+    {
+
+      name: '2022',
+      dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
     },
 
   ],
@@ -225,10 +305,77 @@ const initialState = {
   },
   selectedDate: {
     name: 'Week 1',
-    year: '2022'
+    year: '2022',
+    dateFrom: moment('2022-01-01').startOf('week').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('month').format('YYYY-MM-DD'),
   },
+
   liftData: [{ "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }, { "label": "815-51-401 AI", "value": 55 }],
-  binData: [{ "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }]
+  binData: [{ "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }, { "label": "815-51-401 AI", "value": 3 }],
+
+
+  capacityOptions:
+    [
+      {
+        name: 'capacity_0',
+        value: '0%',
+      },
+      {
+        name: 'capacity_50',
+        value: '50%',
+      },
+      {
+        name: 'capacity_100',
+        value: '100%',
+      },
+
+
+    ],
+
+  binColorOptions:
+    [
+      {
+        name: 'color_green',
+        value: 'GREEN',
+      },
+      {
+        name: 'color_blue',
+        value: 'BLUE',
+      },
+      {
+        name: 'color_orange',
+        value: 'ORANGE',
+      },
+      {
+        name: 'color_unknown',
+        value: 'UNKNOWN',
+      },
+
+    ],
+  binSizeOptions:
+    [
+      {
+        name: 'size_240_360',
+        value: '240/360',
+      },
+      {
+        name: 'size_770_1100',
+        value: '770/1100',
+      },
+
+    ],
+  binPosition:
+    [
+      {
+        name: 'position_open',
+        value: 'OPEN',
+      }, {
+        name: 'position_close',
+        value: 'CLOSE',
+      },
+
+    ]
+
 
 };
 

@@ -106,8 +106,13 @@ function Dashboard() {
     console.log('123')
     dispatch(fetchBinDataCount())
   }, [])
+  const { selectedDate, selectedRange, capacityOptions, binColorOptions, binSizeOptions, binPosition } = useSelector((state) => state.filterReducer);
 
 
+  console.log(
+    'options',
+    capacityOptions, binColorOptions, binSizeOptions, binPosition,
+  )
   return (
     <div>
       <LayoutContainer>
@@ -131,7 +136,7 @@ function Dashboard() {
               <CardOverview
                 title="Total Lifts"
                 total={_.sumBy(liftData, 'value')}
-                filter="Last Week"
+                filter={selectedRange?.name}
                 chartConfig={dataSource.chart}
                 data={liftSource}
               />
@@ -141,8 +146,9 @@ function Dashboard() {
               <CardOverview
                 title="Total Bin"
                 total={_.sumBy(binData, 'value')}
-                filter="Last Week"
+                filter={selectedRange?.name}
                 chartConfig={dataSource.chart}
+
                 data={binSource}
               />
             </Grid>
@@ -151,9 +157,12 @@ function Dashboard() {
               <CardOverview
                 title="Bin Position"
                 total="3489"
-                filter="Last Week"
+                filter={selectedRange?.name}
+                data={dataSource}
                 chartConfig={dataSource.chart}
-                data={dataSource.data}
+
+                options={binPosition}
+
               />
             </Grid>
             {/* Bin Size */}
@@ -161,9 +170,12 @@ function Dashboard() {
               <CardOverview
                 title="Bin Size"
                 total="3489"
-                filter="Last Week"
+                filter={selectedRange?.name}
+                data={dataSource}
+                options={binSizeOptions}
                 chartConfig={dataSource.chart}
-                data={dataSource.data}
+
+
               />
             </Grid>
             {/* Bin Color */}
@@ -171,9 +183,12 @@ function Dashboard() {
               <CardOverview
                 title="Bin Color"
                 total="3489"
-                filter="Last Week"
+                filter={selectedRange?.name}
+                data={dataSource}
+                options={binColorOptions}
                 chartConfig={dataSource.chart}
-                data={dataSource.data}
+
+
               />
             </Grid>
             {/* Bin Capacity */}
@@ -181,9 +196,11 @@ function Dashboard() {
               <CardOverview
                 title="Bin Capacity"
                 total="3489"
-                filter="Last Week"
+                filter={selectedRange?.name}
+                data={dataSource}
+                options={capacityOptions}
                 chartConfig={dataSource.chart}
-                data={dataSource.data}
+
               />
             </Grid>
           </Grid>

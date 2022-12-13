@@ -32,6 +32,23 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
     console.log("error", error)
   }
 };
+export const filterStart = () => async (dispatch, getState) => {
+  const filterState = getState().filterReducer
+  console.log('here', filterState)
+  const { selectedDate } = filterState
+  console.log('here', selectedDate)
+
+  try {
+    const response = await axios
+      .get(API + `/api/filter?bin_type=Waste_Bin_Lift&green_count=2&blue_count=4&orange_count=6&unknown_count=8&position_open=10&position_close=12&occurence_from=${selectedDate?.dateFrom ?? '2022-01-01'}&occurence_to=${selectedDate?.dateTo ?? '2022-12-30'}`)
+    // dispatch(fetchBinDataCountSuccess({
+    //   liftData: liftResponse?.data,
+    //   binData: binResponse?.data
+    // }))
+  } catch (error) {
+    console.log("error", error)
+  }
+};
 
 export const fetchBinDataCountSuccess = (updatedDriver) => {
   return { type: FETCH_BIN_DATA_COUNT, payload: updatedDriver };

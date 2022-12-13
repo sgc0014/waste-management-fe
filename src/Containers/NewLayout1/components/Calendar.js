@@ -12,7 +12,7 @@ import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
 import { useDispatch, useSelector } from 'react-redux';
-import { setFilter } from '../../../Redux/Action/filterAction';
+import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -185,7 +185,7 @@ const FlexibleDate = () => {
     prevArrow: <SamplePrevArrow />
 
   };
-  const selectedType = selectedDate?.name?.includes('Week') ? week : selectedDate?.name?.includes('Month') ? month : selectedDate?.name?.includes('Quater') ? quater : year
+  const selectedType = selectedRange?.name?.includes('Week') ? week : selectedRange?.name?.includes('Month') ? month : selectedRange?.name?.includes('Quater') ? quater : year
 
   return (
     <Box display={'flex'} justifyContent={'center'} flexDirection={'column'} alignItems={'center'}>
@@ -199,7 +199,7 @@ const FlexibleDate = () => {
           <Chip onClick={() => {
             dispatch(setFilter(
               {
-                name: "selectedDate",
+                name: "selectedRange",
                 value: date
               }))
           }} sx={{ opacity: date?.name === selectedRange?.name ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
@@ -223,7 +223,7 @@ const FlexibleDate = () => {
               onClick={() => {
                 dispatch(setFilter(
                   {
-                    name: "selectedRange",
+                    name: "selectedDate",
                     value: data
                   }))
               }}
