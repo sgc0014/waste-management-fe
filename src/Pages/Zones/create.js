@@ -531,8 +531,16 @@ const AddZone = () => {
   }
 
   const onPolygonDrawUpdate = (features) => {
-    console.log("features value ==> ", features);
+    let polygonArray = { ...PolygonFeature };
+    console.log("polygon feature lists ==> ", PolygonFeature);
+    PolygonFeature?.features?.length > 0 && PolygonFeature?.features.map((data, index) => {
+      if (data.id === features.id) {
+        polygonArray[index].geometry = features.geometry;
+      }
+    });
+    console.log("polygon array value ==> ", polygonArray);
   }
+  console.log("below polygon feature lists ==> ", PolygonFeature);
 
   // ===============================End Zone Add================================
   return (
@@ -678,7 +686,6 @@ const AddZone = () => {
                                 feature={feature}
                               /> */}
                               <MapboxPolygon
-                                onDrawUpdate={onPolygonDrawUpdate}
                                 onChange={handlePolygonCoordinates}
                                 handleAddressChange={handleAddressChange}
                                 coords={feature}
@@ -1054,13 +1061,20 @@ const AddZone = () => {
                     editMode={MapEditMode}
                   /> */}
                     {/* <img src={zoneMap} className="img-fluid map-image" alt="" /> */}
-                    <EditPolygonGoogleMap
+                    <MapboxPolygon
+                      onChange={handleEditPolygonCoordinates}
+                      coords={EditFeature}
+                      MarkerIcon={MarkerIcon}
+                      editMode={MapEditMode}
+                      coordinates={EditZonePolygons}
+                      edit />
+                    {/* <EditPolygonGoogleMap
                       onClick={handleEditMapCoordinates}
                       onChange={handleEditPolygonCoordinates}
                       editMode={MapEditMode}
                       coordinates={EditZonePolygons}
                       edit
-                    />
+                    /> */}
                     <Wrapper
                       apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
                     ></Wrapper>

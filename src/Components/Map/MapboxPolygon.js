@@ -14,7 +14,7 @@ const Map = ReactMapboxGl({
 const MapboxPolygon = (props) => {
     const [lat, setlat] = useState(-34.397);
     const [lng, setlng] = useState(150.644);
-
+    const [Layers, setLayers] = useState([]);
     const [FeaturesList, setFeaturesList] = useState([]);
 
     const onDrawCreate = ({ features }) => {
@@ -22,25 +22,14 @@ const MapboxPolygon = (props) => {
     };
 
     const onDrawUpdate = ({ features }) => {
-        // let polygonArray = [...FeaturesList];
-        // console.log("feature lists ==> ", FeaturesList, polygonArray)
-        // FeaturesList.map((data, index) => {
-        //     if (data.id === features[0].id) {
-        //         polygonArray[index].geometry = features[0].geometry;
-        //     }
-        // });
-        props.onDrawUpdate(features[0]);
-        // console.log("datas dsfsf ==> ", FeaturesList, polygonArray);
-        // const newState = FeaturesList.map(obj => {
-        //     console.log("datas ==> ", obj.id, features[0].id);
-        //     if (obj.id === features[0].id) {
-        //       return {...obj, geometry: features[0].geometry};
-        //     }
-
-        //     return obj;
-        //   });
-
-        //   setFeaturesList(newState);
+        setFeaturesList(current =>
+            current.map(obj => {
+                if (obj.id === features[0].id) {
+                    return { ...obj, geometry: features[0].geometry };
+                }
+                return obj;
+            }),
+        );
     };
 
     const onDrawDelete = ({ features }) => {
@@ -49,14 +38,18 @@ const MapboxPolygon = (props) => {
         );
     };
 
-    console.log("final features list ==> ", FeaturesList);
-
     useEffect(() => {
         if (FeaturesList.length > 0) {
             const newfeature = new GeoJsonModel(FeaturesList);
-            props.onChange(newfeature);
+            props.onChange(FeaturesList);
         }
     }, [FeaturesList]);
+
+    useEffect(() => {
+        if (props?.coordinates?.polygon_latlng.length > 0) {
+            setLayers(props?.coordinates?.polygon_latlng);
+        }
+    }, [props.coordinates]);
 
     useEffect(() => {
         if (props?.coords?.lng) {
@@ -65,6 +58,7 @@ const MapboxPolygon = (props) => {
         if (props?.coords?.lat) {
             setlat(props?.coords?.lat);
         }
+        setFeaturesList([]);
     }, [props?.coords]);
 
     return (
@@ -88,11 +82,13 @@ const MapboxPolygon = (props) => {
                     <div className="marker temporary-marker"><span></span></div>
                 </Marker>
                 <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} />
-                {/* {state.layers.map((layer, key) => (
-          <GeoJSONLayer key={key} data={layer} />
-        ))} */}
+                {console.log("layers list ==> ", Layers)}
+                {Layers.map((layer, key) => (
+                    <GeoJSONLayer key={key} data={layer} />
+                ))}
             </Map>
         </div>
+
     );
 }
 
