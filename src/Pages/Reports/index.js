@@ -202,7 +202,10 @@ function EnhancedTableToolbar(props) {
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
       </Button>
-      <CSVLink style={{ textDecoration: 'none' }} data={rows}>
+      <CSVLink style={{ textDecoration: 'none' }} data={rows.map(row => ({
+        ...row,
+        'PIC_URLS': JSON.stringify(row['PIC_URLS'])
+      }))}>
         <Button variant="outlined" sx={{ ml: 2, textDecoration: 'none' }}>
           Save as CSV
         </Button>
@@ -388,7 +391,7 @@ function TreeTable(props) {
                         <TableCell>{row1['class_name']}</TableCell>
                         <TableCell>{row2['value']}</TableCell>
                         <TableCell>{row2['url']}</TableCell>
-                        <TableCell>{}</TableCell>
+                        <TableCell>{ }</TableCell>
                       </TableRow>
                     );
                   });
@@ -427,7 +430,7 @@ export default function EnhancedTable() {
 
       setTotalPage(response.data.count);
       setRows(response.data.data);
-    } catch (err) {}
+    } catch (err) { }
   };
 
   const fetchDataPaginate = async (page, offset) => {
@@ -440,7 +443,7 @@ export default function EnhancedTable() {
       });
 
       setRows(response.data.data);
-    } catch (err) {}
+    } catch (err) { }
   };
 
   const handleRequestSort = (event, property) => {
