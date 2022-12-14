@@ -36,16 +36,9 @@ const MenuProps = {
 };
 
 const names = [
-  'Oliver Hansen',
-  'Van Henry',
-  'April Tucker',
-  'Ralph Hubbard',
-  'Omar Alexander',
-  'Carlos Abbott',
-  'Miriam Wagner',
-  'Bradley Wilkerson',
-  'Virginia Andrews',
-  'Kelly Snyder'
+  'Active',
+  'Inactive'
+
 ];
 
 function getStyles(name, personName, theme) {
@@ -161,7 +154,7 @@ export default function CardOverview({ title, data }) {
           horizontal: 'right'
         }}
       >
-            <FilterMenu handleClose={handleClose} open={open} />
+        <FilterMenu handleClose={handleClose} open={open} />
 
       </Popover>
     </Card>
