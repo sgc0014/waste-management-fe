@@ -33,31 +33,12 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
 import LayoutContainer from '../../Containers/NewLayout1';
 
-function createData(name, calories, fat, carbs, protein) {
-  return {
-    name,
-    calories,
-    fat,
-    carbs,
-    protein
-  };
-}
+const mapData = [
+  { "event_id": "event::0139e061-cb63-4078-8e1a-12f949215170", "fileset_id": "fileset::3dc26eca-324e-411e-b332-ea154ef2c993", "plate_id": "345-03-301 dachas", "type": "Waste_Bin_Lift", "gpslat": "32.032793", "gpslng": "34.845308", "city": "unknown", "zone": "unknown", "occurence_time": "2022-10-27 08:25:16", "evidence_time": "2022-10-27 13:19:29", "start_time": "2022-10-27 08:25:12", "end_time": "2022-10-27 08:25:26" }
+  , { "event_id": "event::00594fac-e7bc-47fa-a026-b55c8b848456", "fileset_id": "fileset::ca23e3c8-a963-47b9-a725-96e858bb125c", "plate_id": "815-51-401 AI", "type": "Waste_Bin_Lift", "gpslat": "32.024886", "gpslng": "34.78221", "city": "Holon", "zone": "unknown", "pic_url": "https:\/\/objectstorage.us-ashburn-1.oraclecloud.com\/n\/axaofjmnfkwc\/b\/projaix-client-data-qa\/o\/genio\/snapshots\/0099029229\/CH04-220925-095541-13775719.jpg", "occurence_time": "2022-09-25 09:55:39", "evidence_time": "2022-09-25 09:59:01", "start_time": "2022-09-25 09:55:34", "end_time": "2022-09-25 09:55:49" }
+  , { "event_id": "event::0020b1e6-2a31-47c6-9081-6a87c2d179cd", "fileset_id": "fileset::bc31d2bb-4f4e-46a1-b8d8-406b1d21010d", "plate_id": "815-51-401 AI", "type": "Waste_Bin_Lift", "gpslat": "31.995608", "gpslng": "34.772375", "city": "Holon", "zone": "unknown", "pic_url": "https:\/\/objectstorage.us-ashburn-1.oraclecloud.com\/n\/axaofjmnfkwc\/b\/projaix-client-data-qa\/o\/genio\/snapshots\/0099029229\/CH04-221021-114427-16135235.jpg", "occurence_time": "2022-10-21 11:44:25", "evidence_time": "2022-10-21 11:46:12", "start_time": "2022-10-21 11:44:20", "end_time": "2022-10-21 11:44:35" }
+]
 
-const rows = [
-  createData('Cupcake', 305, 3.7, 67, 4.3),
-  createData('Donut', 452, 25.0, 51, 4.9),
-  createData('Eclair', 262, 16.0, 24, 6.0),
-  createData('Frozen yoghurt', 159, 6.0, 24, 4.0),
-  createData('Gingerbread', 356, 16.0, 49, 3.9),
-  createData('Honeycomb', 408, 3.2, 87, 6.5),
-  createData('Ice cream sandwich', 237, 9.0, 37, 4.3),
-  createData('Jelly Bean', 375, 0.0, 94, 0.0),
-  createData('KitKat', 518, 26.0, 65, 7.0),
-  createData('Lollipop', 392, 0.2, 98, 0.0),
-  createData('Marshmallow', 318, 0, 81, 2.0),
-  createData('Nougat', 360, 19.0, 9, 37.0),
-  createData('Oreo', 437, 18.0, 63, 4.0)
-];
 
 function descendingComparator(a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
@@ -189,9 +170,36 @@ EnhancedTableHead.propTypes = {
   orderBy: PropTypes.string.isRequired,
   rowCount: PropTypes.number.isRequired
 };
+function TableToDownload(props) {
+  const { row, onClick, isItemSelected, labelId } = props;
 
+
+  return (
+    <>
+      <TableRow
+        hover
+        role="checkbox"
+        aria-checked={isItemSelected}
+        tabIndex={-1}
+        key={row.name}
+        selected={isItemSelected}
+      >
+
+        <TableCell align="right">{row.event_id}</TableCell>
+        <TableCell align="right">{row.plate_id}</TableCell>
+        <TableCell align="right">{row.start_time}</TableCell>
+        <TableCell align="right">{row.end_time}</TableCell>
+        <TableCell align="right">12345</TableCell>
+
+
+      </TableRow>
+
+    </>
+  );
+}
 function EnhancedTableToolbar(props) {
   const { numSelected } = props;
+  const ref = React.useRef();
 
   return (
     <Toolbar
@@ -207,6 +215,7 @@ function EnhancedTableToolbar(props) {
         })
       }}
     >
+
       <Button variant="outlined" startIcon={<FilterListIcon />}>
         Filter
       </Button>
@@ -216,9 +225,11 @@ function EnhancedTableToolbar(props) {
         Share
       </Button>
 
-      <Button variant="outlined" sx={{ ml: 2 }}>
+      <Button
+        variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
       </Button>
+
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as CSV
       </Button>
@@ -324,7 +335,7 @@ function TreeTable(props) {
           />
         </TableCell>
         <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row.name}
+          {row.event_id}
 
           <ExpandMore
             expand={expanded}
@@ -335,10 +346,10 @@ function TreeTable(props) {
             <ExpandMoreIcon />
           </ExpandMore>
         </TableCell>
-        <TableCell align="right">{row.calories}</TableCell>
-        <TableCell align="right">{row.fat}</TableCell>
-        <TableCell align="right">{row.carbs}</TableCell>
-        <TableCell align="right">{row.protein}</TableCell>
+        <TableCell align="right">{row.plate_id}</TableCell>
+        <TableCell align="right">{row.start_time}</TableCell>
+        <TableCell align="right">{row.end_time}</TableCell>
+        <TableCell align="right">123</TableCell>
         <TableCell align="right">
           <Button
             id="demo-customized-button"
@@ -422,7 +433,7 @@ export default function EnhancedTable() {
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n.name);
+      const newSelected = mapData.map((n) => n.name);
       setSelected(newSelected);
       return;
     }
@@ -462,68 +473,69 @@ export default function EnhancedTable() {
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - mapData.length) : 0;
+
+
 
   return (
     <LayoutContainer>
-      <Container>
-        <Box sx={{ width: '100%' }}>
-          <Paper sx={{ width: '100%', mb: 2 }}>
-            <EnhancedTableToolbar numSelected={selected.length} />
-            <TableContainer>
-              <Table
-                sx={{ minWidth: 750 }}
-                aria-labelledby="tableTitle"
-                size={'medium'}
-              >
-                <EnhancedTableHead
-                  numSelected={selected.length}
-                  order={order}
-                  orderBy={orderBy}
-                  onSelectAllClick={handleSelectAllClick}
-                  onRequestSort={handleRequestSort}
-                  rowCount={rows.length}
-                />
-                <TableBody>
-                  {/* if you don't need to support IE11, you can replace the `stableSort` call with:
+
+      <Box sx={{ width: '100%' }}>
+        <Paper sx={{ width: '100%', mb: 2 }}>
+          <EnhancedTableToolbar numSelected={selected.length} />
+          <TableContainer>
+            <Table
+              sx={{ minWidth: 750 }}
+              aria-labelledby="tableTitle"
+              size={'medium'}
+            >
+              <EnhancedTableHead
+                numSelected={selected.length}
+                order={order}
+                orderBy={orderBy}
+                onSelectAllClick={handleSelectAllClick}
+                onRequestSort={handleRequestSort}
+                rowCount={mapData.length}
+              />
+              <TableBody>
+                {/* if you don't need to support IE11, you can replace the `stableSort` call with:
                  rows.sort(getComparator(order, orderBy)).slice() */}
-                  {stableSort(rows, getComparator(order, orderBy))
-                    .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    .map((row, index) => {
-                      return (
-                        <TreeTable
-                          key={row.name}
-                          row={row}
-                          onClick={handleClick}
-                          isItemSelected={isSelected(row.name)}
-                          labelId={`enhanced-table-checkbox-${index}`}
-                        />
-                      );
-                    })}
-                  {emptyRows > 0 && (
-                    <TableRow
-                      style={{
-                        height: 53 * emptyRows
-                      }}
-                    >
-                      <TableCell colSpan={6} />
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </TableContainer>
-            <TablePagination
-              rowsPerPageOptions={[5, 10, 25]}
-              component="div"
-              count={rows.length}
-              rowsPerPage={rowsPerPage}
-              page={page}
-              onPageChange={handleChangePage}
-              onRowsPerPageChange={handleChangeRowsPerPage}
-            />
-          </Paper>
-        </Box>
-      </Container>
+                {stableSort(mapData, getComparator(order, orderBy))
+                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                  .map((row, index) => {
+                    return (
+                      <TreeTable
+                        key={row.name}
+                        row={row}
+                        onClick={handleClick}
+                        isItemSelected={isSelected(row.name)}
+                        labelId={`enhanced-table-checkbox-${index}`}
+                      />
+                    );
+                  })}
+                {emptyRows > 0 && (
+                  <TableRow
+                    style={{
+                      height: 53 * emptyRows
+                    }}
+                  >
+                    <TableCell colSpan={6} />
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <TablePagination
+            rowsPerPageOptions={[5, 10, 25]}
+            component="div"
+            count={mapData.length}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+          />
+        </Paper>
+      </Box>
     </LayoutContainer>
   );
 }
