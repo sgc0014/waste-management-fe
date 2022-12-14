@@ -220,6 +220,13 @@ function Dashboard() {
                 filter={selectedRange?.name}
                 chartConfig={liftSource.chart}
                 data={liftSource.data}
+                options={liftData?.map(el => ({
+                  name: el['LABEL'],
+                }))}
+                name={"selectedVechile"}
+                handleFilter={handleFilter}
+
+
               />
             </Grid>
             {/* Total Bins */}

@@ -131,7 +131,7 @@ export default function MapBox() {
           ))}
         </GoogleMap>
       ) : (
-        <></>
+        <Box sx={{ height: 400 }}></Box>
       )}
     </Card>
   );

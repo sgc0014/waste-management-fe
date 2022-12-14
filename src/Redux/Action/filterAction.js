@@ -42,19 +42,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       selectBinSizeOptions,
       selectedCapacityOptions
     } = filterState;
-    const finalZone = !!selectedZone.length
-      ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-    const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : destinations.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
-    const finalVechile = !!selectedVechile.length
-      ? selectedVechile.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      )
-      : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+
     const [
       liftResponse,
       binResponse,
@@ -63,7 +51,6 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       vechileResponse,
       binFilterResponse,
       averageResponse,
-      mapResponse
     ] = await Promise.all([
       axios.get(API + `api/lift_count`),
       axios.get(API + `api/bin_count`),
@@ -72,29 +59,35 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       axios.get(API + `api/plate_id_list`),
       axios.get(API + `api/waste_bin_sum_count`),
       axios.get(API + `api/avg_bin_lift`),
-      axios.get(
-        API +
-        `api/waste_bin_lists?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '2022-01-01'
-        }&occurence_to=${selectedDate?.dateTo ?? '2022-01-01'
-        }&zone_list='${finalZone}'&plate_id_list='${finalVechile}'&city_list='${finalCity}'${selectBinColorOptions?.includes('green_count')
-          ? '&green_count='
-          : ''
-        }${selectBinColorOptions?.includes('blue_count') ? '&blue_count=1' : ''
-        }${selectBinColorOptions?.includes('orange_count')
-          ? '&orange_count=1'
-          : ''
-        }${selectBinColorOptions?.includes('unknown_count')
-          ? '&unknown_count=1'
-          : ''
-        }${selectBinPosition?.includes('position_open')
-          ? '&position_open=1'
-          : ''
-        }${selectBinPosition?.includes('position_close')
-          ? '&position_close=1'
-          : ''
-        }`
-      )
+
     ]);
+    const finalZone = zoneResponse?.data.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+    const finalCity = cityResponse?.data.reduce(
+      (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+    );
+    const finalVechile = vechileResponse?.data.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+    const mapResponse = await axios.get(
+      API +
+      `api/waste_bin_lists?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '2022-01-01'
+      }&occurence_to=${selectedDate?.dateTo ?? '2022-12-30'
+      }&zone_list='${finalZone}'&plate_id_list='${finalVechile}'&city_list='${finalCity}'${selectBinColorOptions?.includes('green_count')
+        ? '&green_count='
+        : ''
+      }${selectBinColorOptions?.includes('blue_count') ? '&blue_count=1' : ''
+      }${selectBinColorOptions?.includes('orange_count')
+        ? '&orange_count=1'
+        : ''
+      }${selectBinColorOptions?.includes('unknown_count')
+        ? '&unknown_count=1'
+        : ''
+      }${selectBinPosition?.includes('position_open')
+        ? '&position_open=1'
+        : ''
+      }${selectBinPosition?.includes('position_close')
+        ? '&position_close=1'
+        : ''
+      }`
+    )
     console.log('binFilterResponse', binFilterResponse);
 
     let averageBin = [];
