@@ -216,7 +216,7 @@ const SideBar = () => {
         message={confrimModalMsg}
         okButtonTitle="Delete"
       />
-      <Container className={showSidebar ? "sidebar_root" : "sidebar_root_mini"}>
+      <Container className={showSidebar ? "sidebar_root" : "sidebar_root_mini"} style={{ zIndex: 1111 }}>
         <div className="dashboard">
           <div className={"dashboard-data"}>
             <div>
@@ -307,12 +307,12 @@ const SideBar = () => {
                             overlay={RoleTooltip}
                           > */}
                           <Nav.Link
-                          // onClick={() => navigate("/dashboard")}
-                          // className={location.pathname.includes("dashboard") ? "active" : ""}
+                            onClick={() => navigate("/reports")}
+                            className={location.pathname.includes("reports") ? "active" : ""}
                           >
                             <img
                               src={
-                                location.pathname.includes("dashboard")
+                                location.pathname.includes("reports")
                                   ? listicon3
                                   : listicon3_inactive
                               }
@@ -778,7 +778,7 @@ const SideBar = () => {
                                           "menu",
                                           "customer_type"
                                         ))
-                                        // ) 
+                                        // )
                                         ? (
                                           <Accordion.Item eventKey="1">
                                             <Accordion.Header>

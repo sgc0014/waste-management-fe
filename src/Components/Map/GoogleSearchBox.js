@@ -81,9 +81,11 @@ class GoogleSearchBox extends React.Component {
   }
 
   componentDidMount() {
-    this.autocomplete = new window.google.maps.places.Autocomplete(this.autocompleteInput.current,
-      { "types": ["geocode"] });
-    this.autocomplete.addListener('place_changed', this.handlePlaceChanged);
+    if (window.google.maps) {
+      this.autocomplete = new window.google.maps.places.Autocomplete(this.autocompleteInput.current,
+        { "types": ["geocode"] });
+      this.autocomplete.addListener('place_changed', this.handlePlaceChanged);
+    }
   }
 
   handlePlaceChanged() {
