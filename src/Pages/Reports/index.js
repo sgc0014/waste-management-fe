@@ -329,7 +329,7 @@ function TreeTable(props) {
           />
         </TableCell>
         <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row['id']}
+          {row['EVENT_ID']}
 
           {row['pic_urls'] && row['pic_urls'].length > 0 ? (
             <ExpandMore
@@ -342,9 +342,10 @@ function TreeTable(props) {
             </ExpandMore>
           ) : null}
         </TableCell>
-        <TableCell align="right">{row['plate_id']}</TableCell>
-        <TableCell align="right">{row['start_time']}</TableCell>
-        <TableCell align="right">{row['evidence_time']}</TableCell>
+        <TableCell align="right">{row['PLATE_ID']}</TableCell>
+        <TableCell align="right">{row['START_TIME']}</TableCell>
+        <TableCell align="right">{row['END_TIME']}</TableCell>
+        <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
         <TableCell align="right">{}</TableCell>
         <TableCell align="right">
           <Button
@@ -401,7 +402,7 @@ function TreeTable(props) {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {row['pic_urls'].map((row1) => {
+                {row['PIC_URLS'].map((row1) => {
                   return row1['urls'].map((row2) => {
                     return (
                       <TableRow>
