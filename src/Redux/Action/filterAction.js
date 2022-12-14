@@ -43,6 +43,11 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       selectedCapacityOptions
     } = filterState;
 
+    const filterParams = {
+      occurence_from: selectedDate?.dateFrom ?? '1000-01-01',
+      occurence_to: selectedDate?.dateTo ?? '3000-01-01'
+    }
+
     const [
       liftResponse,
       binResponse,
@@ -52,13 +57,27 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       binFilterResponse,
       averageResponse,
     ] = await Promise.all([
-      axios.get(API + `api/lift_count`),
-      axios.get(API + `api/bin_count`),
-      axios.get(API + `api/city_list`),
-      axios.get(API + `api/zone_list`),
-      axios.get(API + `api/plate_id_list`),
-      axios.get(API + `api/waste_bin_sum_count`),
-      axios.get(API + `api/avg_bin_lift`),
+      axios.get(API + `api/lift_count`, {
+        params: filterParams
+      }),
+      axios.get(API + `api/bin_count`, {
+        params: filterParams
+      }),
+      axios.get(API + `api/city_list`, {
+        params: filterParams
+      }),
+      axios.get(API + `api/zone_list`, {
+        params: filterParams
+      }),
+      axios.get(API + `api/plate_id_list`, {
+        params: filterParams
+      }),
+      axios.get(API + `api/waste_bin_sum_count`, {
+        params: filterParams
+      }),
+      axios.get(API + `api/avg_bin_lift`, {
+        params: filterParams
+      }),
 
     ]);
     const finalZone = zoneResponse?.data.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
@@ -66,10 +85,11 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
     );
     const finalVechile = vechileResponse?.data.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+
     const mapResponse = await axios.get(
       API +
-      `api/waste_bin_lists?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '2022-01-01'
-      }&occurence_to=${selectedDate?.dateTo ?? '2022-12-30'
+      `api/waste_bin_lists?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '1000-01-01'
+      }&occurence_to=${selectedDate?.dateTo ?? '3000-12-30'
       }&zone_list='${finalZone}'&plate_id_list='${finalVechile}'&city_list='${finalCity}'${selectBinColorOptions?.includes('green_count')
         ? '&green_count='
         : ''
@@ -195,8 +215,8 @@ export const filterStartObj =
         const [filterResponse, mapResponse] = await Promise.all([
           axios.get(
             API +
-            `api/filter?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '2022-01-01'
-            }&occurence_to=${selectedDate?.dateTo ?? '2022-01-01'
+            `api/filter?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '1000-01-01'
+            }&occurence_to=${selectedDate?.dateTo ?? '3000-01-01'
             }&zone_list='${finalZone}'&plate_id_list='${finalVechile}'&city_list='${finalCity}'${selectBinColorOptions?.includes('green_count')
               ? '&green_count=1'
               : ''
