@@ -125,15 +125,16 @@ function Calendar() {
   const handleCalendarChipClick = (calendarData) => {
     if (calendarData && calendarData?.value) {
       setSelectedCalendarChip(calendarData)
+      setDate(calendarData?.value)
+
     } else {
       setSelectedCalendarChip({
         name: 'Exact Dates',
       })
-
+      setDate([null, null])
     }
 
   }
-
   return (
     <Box >
       <StyledTabs
@@ -160,7 +161,7 @@ function Calendar() {
                   displayStaticWrapperAs="desktop"
                   value={date}
                   onChange={(newValue) => {
-                    setDate(newValue);
+                    setDate(newValue)
                   }}
                   renderInput={(startProps, endProps) => (
                     <React.Fragment>
@@ -173,18 +174,18 @@ function Calendar() {
 
               </Box>
             </LocalizationProvider>
-            {/* <Box p={'10px 0'} display={'flex'} gap={'27px'}>
+            <Box p={'20px 0'} display={'flex'} gap={'27px'} justifyContent={'center'} margin={'0 auto'}>
               {calendarChip.map(calendarData => (
                 <Chip
                   onClick={() => handleCalendarChipClick(calendarData)}
                   sx={{ opacity: calendarData?.name === selectedCalendarChip?.name ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
-                    <Typography1>{date?.name}</Typography1>
+                    <Typography1>{calendarData?.name}</Typography1>
                   } />
               ))}
 
 
 
-            </Box> */}
+            </Box>
           </Box>
       }
 

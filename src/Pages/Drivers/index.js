@@ -906,7 +906,7 @@ function Drivers() {
                                     )}
                                     {CheckIsItAccessible(
                                       "edit",
-                                      "customer_type"
+                                      "driver"
                                     ) && (
                                         <Dropdown.Item
                                           onClick={() => {
@@ -918,7 +918,7 @@ function Drivers() {
                                       )}
                                     {CheckIsItAccessible(
                                       "delete",
-                                      "customer_type"
+                                      "driver"
                                     ) && (
                                         <Dropdown.Item
                                           onClick={() => {

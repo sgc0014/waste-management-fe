@@ -19,7 +19,7 @@ function Dashboard() {
     capacityOptions,
     binColorOptions,
     binSizeOptions,
-    binPosition,
+    binPositionOptions,
     positionData,
     colorData,
     binData,
@@ -89,7 +89,7 @@ function Dashboard() {
     },
     data: sizeData
   };
-
+  console.log("capacityData", capacityData)
   const capacitySource = {
     chart: {
       showLabels: '0',
@@ -216,7 +216,7 @@ function Dashboard() {
               {console.log('liftData', liftData)}
               <CardOverview
                 title="Total Lifts"
-                total={_.sumBy(liftData, 'value')}
+                total={_.sumBy(liftData, 'value') ?? 0}
                 filter={selectedRange?.name}
                 chartConfig={liftSource.chart}
                 data={liftSource.data}
@@ -226,7 +226,7 @@ function Dashboard() {
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Total Bin"
-                total={_.sumBy(binData, 'value')}
+                total={_.sumBy(binData, 'value') ?? 0}
                 filter={selectedRange?.name}
                 chartConfig={binSource.chart}
                 data={binSource?.data}
@@ -240,8 +240,8 @@ function Dashboard() {
                 data={positionSource?.data}
                 chartConfig={positionSource.chart}
                 name={'selectBinPosition'}
-                options={positionData}
-                total={_.sumBy(positionData, 'value')}
+                options={binPositionOptions}
+                total={_.sumBy(positionData, 'value') ?? 0}
                 handleFilter={handleFilter}
               />
             </Grid>
@@ -249,7 +249,8 @@ function Dashboard() {
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Size"
-                total="3489"
+                total={_.sumBy(binData, 'value') ?? 0}
+
                 filter={selectedRange?.name}
                 data={sizeSource?.data}
                 options={binSizeOptions}
@@ -262,26 +263,28 @@ function Dashboard() {
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Color"
-                total={_.sumBy(colorData, 'value')}
+                total={_.sumBy(colorData, 'value') ?? 0}
                 filter={selectedRange?.name}
                 data={colorSource?.data}
                 options={binColorOptions}
                 chartConfig={colorSource.chart}
                 name={'selectBinColorOptions'}
                 handleFilter={handleFilter}
+
               />
             </Grid>
             {/* Bin Capacity */}
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Capacity"
-                total="3489"
                 filter={selectedRange?.name}
                 data={capacitySource?.data}
                 options={capacityOptions}
                 chartConfig={capacitySource?.chart}
                 name={'selectedCapacityOptions'}
                 handleFilter={handleFilter}
+                total={_.sumBy(capacityData, 'value') ?? 0}
+
               />
             </Grid>
           </Grid>

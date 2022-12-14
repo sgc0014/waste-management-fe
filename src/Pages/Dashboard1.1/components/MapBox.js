@@ -30,12 +30,13 @@ export default function MapBox() {
     id: 'google-map-script',
     googleMapsApiKey: 'AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU'
   });
-  const { stateMarkers } = useSelector((state) => state.filterReducer);
+  const { stateMarkers, loading } = useSelector((state) => state.filterReducer);
+
 
   const markers = stateMarkers.filter(el => el?.GPSLAT !== 0)
     .map(el => { return { lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) } })
   console.log('markers', markers)
-
+  const { selectedCity, selectedZone, selectedVechile, } = useSelector((state) => state.filterReducer);
   const [map, setMap] = React.useState(null);
 
   const onLoad = React.useCallback(function callback(map) {
@@ -94,22 +95,22 @@ export default function MapBox() {
         {/* Total Vehicle */}
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            City: { }
+            City: {selectedCity?.join(', ')}
           </Typography>
         </Grid>
         {/* Vehicle Performance */}
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            Zones: { }
+            Zones: {selectedZone?.join(', ')}
           </Typography>
         </Grid>
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            Vehicles: { }
+            Vehicles: {selectedVechile?.join(', ')}
           </Typography>
         </Grid>
       </Grid>
-      {isLoaded ? (
+      {isLoaded && !loading ? (
         <GoogleMap
           mapContainerStyle={containerStyle}
           center={center}

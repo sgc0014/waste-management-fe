@@ -13,6 +13,8 @@ import {
   FETCH_MARKER,
   FILTER_START,
   FILTER_FAIL,
+  FETCH_BIN_DATA_COUNT_START,
+  FETCH_BIN_DATA_COUNT_FAIL,
 } from "../Action/types.js";
 
 const initialState = {
@@ -354,7 +356,7 @@ const initialState = {
 
 
   selectedCapacityOptions: [],
-  selectBinPosition: [],
+  selectBinPositionOptions: [],
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
 
@@ -409,7 +411,7 @@ const initialState = {
 
     ],
 
-  binPosition:
+  binPositionOptions:
     [
       {
         name: 'position_open',
@@ -435,9 +437,12 @@ const filterReducer = (state = initialState, action) => {
     case SET_FILTER:
       console.log('action', action)
       return { ...state, [action?.payload?.name]: action?.payload?.value, loading: false }
+
     case FETCH_BIN_DATA_COUNT:
       return {
-        ...state, ...action.payload
+        ...state, ...action.payload,
+        loading: false
+
       }
     case FETCH_MARKER:
       console.log(action.payload)
@@ -445,16 +450,19 @@ const filterReducer = (state = initialState, action) => {
         ...state, stateMarkers: [...action.payload],
         loading: false
       }
+
+    case FETCH_BIN_DATA_COUNT_START:
     case FILTER_START:
       return {
         ...state,
         loading: true
       }
-      case FILTER_FAIL:
-        return {
-          ...state,
-          loading: false
-        }
+    case FETCH_BIN_DATA_COUNT_FAIL:
+    case FILTER_FAIL:
+      return {
+        ...state,
+        loading: false
+      }
     default:
       return state;
   }
