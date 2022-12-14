@@ -86,28 +86,29 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
     );
     const finalVechile = vechileResponse?.data.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
 
-    const mapResponse = await axios.get(
-      API +
-      `api/waste_bin_lists?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '1000-01-01'
-      }&occurence_to=${selectedDate?.dateTo ?? '3000-12-30'
-      }&zone_list='${finalZone}'&plate_id_list='${finalVechile}'&city_list='${finalCity}'${selectBinColorOptions?.includes('green_count')
-        ? '&green_count='
-        : ''
-      }${selectBinColorOptions?.includes('blue_count') ? '&blue_count=1' : ''
-      }${selectBinColorOptions?.includes('orange_count')
-        ? '&orange_count=1'
-        : ''
-      }${selectBinColorOptions?.includes('unknown_count')
-        ? '&unknown_count=1'
-        : ''
-      }${selectBinPosition?.includes('position_open')
-        ? '&position_open=1'
-        : ''
-      }${selectBinPosition?.includes('position_close')
-        ? '&position_close=1'
-        : ''
-      }`
-    )
+
+
+    const filterQueryParams = {
+      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+      green_count: selectBinColorOptions?.includes('green_count') ? 1 : undefined,
+      orange_count: selectBinColorOptions?.includes('orange_count') ? 1 : undefined,
+      unknown_count: selectBinColorOptions?.includes('unknown_count') ? 1 : undefined,
+      position_open: selectBinPosition?.includes('position_open') ? 1 : undefined,
+      position_close: selectBinPosition?.includes('position_close') ? 1 : undefined,
+      size_240_360: selectBinSizeOptions?.includes('size_240_360') ? 1 : undefined,
+      size_770_1100: selectBinSizeOptions?.includes('size_770_1100') ? 1 : undefined,
+      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
+      capacity_50: selectedCapacityOptions?.includes('capacity_50') ? 1 : undefined,
+      capacity_100: selectedCapacityOptions?.includes('capacity_100') ? 1 : undefined,
+      zone_list: "'" + finalZone + "'",
+      city_list: "'" + finalCity + "'",
+      plate_id_list: "'" + finalVechile + "'",
+      bin_type: 'Waste_Bin_Lift'
+    }
+
+    const mapResponse = await axios.get(API + `api/waste_bin_lists`,
+      { params: filterQueryParams })
     console.log('binFilterResponse', binFilterResponse);
 
     let averageBin = [];
@@ -160,124 +161,6 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
   }
 };
 
-export const filterStartObj =
-  ({ name, value }) =>
-    async (dispatch, getState) => {
-      dispatch(
-        setFilter({
-          name: name,
-          value: value
-        })
-      );
-      const filterState = getState().filterReducer;
-      dispatch(filterBegin());
-
-      const {
-        zones,
-        destinations,
-        vechiles,
-        selectedDate,
-        selectedCity,
-        selectedZone,
-        selectedVechile,
-        selectBinPosition,
-        selectBinColorOptions,
-        selectBinSizeOptions,
-        selectedCapacityOptions
-      } = filterState;
-
-      try {
-        const finalZone = !!selectedZone.length
-          ? selectedZone.reduce(
-            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-          )
-          : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-        const finalCity = !!selectedCity.length
-          ? selectedCity.reduce(
-            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-          )
-          : destinations.reduce(
-            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-          );
-        const finalVechile = !!selectedVechile.length
-          ? selectedVechile.reduce(
-            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-          )
-          : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-        console.log(
-          'finalZone',
-          finalZone,
-          'finalCity',
-          finalCity,
-          'finalVechile',
-          finalVechile
-        );
-        const [filterResponse, mapResponse] = await Promise.all([
-          axios.get(
-            API +
-            `api/filter?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '1000-01-01'
-            }&occurence_to=${selectedDate?.dateTo ?? '3000-01-01'
-            }&zone_list='${finalZone}'&plate_id_list='${finalVechile}'&city_list='${finalCity}'${selectBinColorOptions?.includes('green_count')
-              ? '&green_count=1'
-              : ''
-            }${selectBinColorOptions?.includes('blue_count')
-              ? '&blue_count=1'
-              : ''
-            }${selectBinColorOptions?.includes('orange_count')
-              ? '&orange_count=1'
-              : ''
-            }${selectBinColorOptions?.includes('unknown_count')
-              ? '&unknown_count=1'
-              : ''
-            }${selectBinPosition?.includes('position_open')
-              ? '&position_open=1'
-              : ''
-            }${selectBinPosition?.includes('position_close')
-              ? '&position_close=1'
-              : ''
-            }`
-          ),
-          axios.get(
-            API +
-            `api/waste_bin_lists?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '2022-01-01'
-            }&occurence_to=${selectedDate?.dateTo ?? '2022-01-01'
-            }&zone_list='${finalZone}'&plate_id_list='${finalVechile}'&city_list='${finalCity}'${selectBinColorOptions?.includes('green_count')
-              ? '&green_count='
-              : ''
-            }${selectBinColorOptions?.includes('blue_count')
-              ? '&blue_count=1'
-              : ''
-            }${selectBinColorOptions?.includes('orange_count')
-              ? '&orange_count=1'
-              : ''
-            }${selectBinColorOptions?.includes('unknown_count')
-              ? '&unknown_count=1'
-              : ''
-            }${selectBinPosition?.includes('position_open')
-              ? '&position_open=1'
-              : ''
-            }${selectBinPosition?.includes('position_close')
-              ? '&position_close=1'
-              : ''
-            }`
-          )
-        ]);
-        // let binData = filterResponse?.data?.bin_unique ?? [];
-        let positionData = filterResponse?.data?.position ?? [];
-        let colorData = filterResponse?.data?.color ?? [];
-
-        dispatch(
-          fetchBinDataCountSuccess({
-            positionData,
-            colorData,
-          })
-        );
-        dispatch(fetchMarker(mapResponse?.data));
-      } catch (error) {
-        console.log('error', error);
-      }
-    };
-
 export const filterStart = () => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   dispatch(filterBegin());
@@ -310,67 +193,47 @@ export const filterStart = () => async (dispatch, getState) => {
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
       )
       : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-    console.log(
-      'finalZone',
-      finalZone,
-      'finalCity',
-      finalCity,
-      'finalVechile',
-      finalVechile
-    );
+
+
+    const filterQueryParams = {
+      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+      green_count: selectBinColorOptions?.includes('green_count') ? 1 : undefined,
+      orange_count: selectBinColorOptions?.includes('orange_count') ? 1 : undefined,
+      unknown_count: selectBinColorOptions?.includes('unknown_count') ? 1 : undefined,
+      position_open: selectBinPosition?.includes('position_open') ? 1 : undefined,
+      position_close: selectBinPosition?.includes('position_close') ? 1 : undefined,
+      size_240_360: selectBinSizeOptions?.includes('size_240_360') ? 1 : undefined,
+      size_770_1100: selectBinSizeOptions?.includes('size_770_1100') ? 1 : undefined,
+      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
+      capacity_50: selectedCapacityOptions?.includes('capacity_50') ? 1 : undefined,
+      capacity_100: selectedCapacityOptions?.includes('capacity_100') ? 1 : undefined,
+      zone_list: "'" + finalZone + "'",
+      city_list: "'" + finalCity + "'",
+      plate_id_list: "'" + finalVechile + "'",
+      bin_type: 'Waste_Bin_Lift'
+    }
+
     const [filterResponse, mapResponse] = await Promise.all([
-      axios.get(
-        API +
-        `api/filter?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '2022-01-01'
-        }&occurence_to=${selectedDate?.dateTo ?? '2022-01-01'
-        }&zone_list='${finalZone}'&plate_id_list='${finalVechile}'&city_list='${finalCity}'${selectBinColorOptions?.includes('green_count')
-          ? '&green_count=1'
-          : ''
-        }${selectBinColorOptions?.includes('blue_count') ? '&blue_count=1' : ''
-        }${selectBinColorOptions?.includes('orange_count')
-          ? '&orange_count=1'
-          : ''
-        }${selectBinColorOptions?.includes('unknown_count')
-          ? '&unknown_count=1'
-          : ''
-        }${selectBinPosition?.includes('position_open')
-          ? '&position_open=1'
-          : ''
-        }${selectBinPosition?.includes('position_close')
-          ? '&position_close=1'
-          : ''
-        }`
+      axios.get(API + `api/filter`,
+        { params: filterQueryParams }
       ),
-      axios.get(
-        API +
-        `api/waste_bin_lists?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '2022-01-01'
-        }&occurence_to=${selectedDate?.dateTo ?? '2022-01-01'
-        }&zone_list='${finalZone}'&plate_id_list='${finalVechile}'&city_list='${finalCity}'${selectBinColorOptions?.includes('green_count')
-          ? '&green_count='
-          : ''
-        }${selectBinColorOptions?.includes('blue_count') ? '&blue_count=1' : ''
-        }${selectBinColorOptions?.includes('orange_count')
-          ? '&orange_count=1'
-          : ''
-        }${selectBinColorOptions?.includes('unknown_count')
-          ? '&unknown_count=1'
-          : ''
-        }${selectBinPosition?.includes('position_open')
-          ? '&position_open=1'
-          : ''
-        }${selectBinPosition?.includes('position_close')
-          ? '&position_close=1'
-          : ''
-        }`
+      axios.get(API + `api/waste_bin_lists`,
+        { params: filterQueryParams }
       )
     ]);
     let positionData = filterResponse?.data?.position ?? [];
     let colorData = filterResponse?.data?.color ?? [];
+    let capacityData = filterResponse?.data?.capacity ?? [];
+    let sizeData = filterResponse?.data?.size ?? [];
+
 
     dispatch(
       fetchBinDataCountSuccess({
         positionData,
         colorData,
+        capacityData,
+        sizeData
       })
     );
     dispatch(fetchMarker(mapResponse?.data));
