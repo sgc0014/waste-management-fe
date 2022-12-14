@@ -171,28 +171,7 @@ EnhancedTableHead.propTypes = {
   orderBy: PropTypes.string.isRequired,
   rowCount: PropTypes.number.isRequired
 };
-function TableToDownload(props) {
-  const { row, onClick, isItemSelected, labelId } = props;
 
-  return (
-    <>
-      <TableRow
-        hover
-        role="checkbox"
-        aria-checked={isItemSelected}
-        tabIndex={-1}
-        key={row.name}
-        selected={isItemSelected}
-      >
-        <TableCell align="right">{row.event_id}</TableCell>
-        <TableCell align="right">{row.plate_id}</TableCell>
-        <TableCell align="right">{row.start_time}</TableCell>
-        <TableCell align="right">{row.end_time}</TableCell>
-        <TableCell align="right">12345</TableCell>
-      </TableRow>
-    </>
-  );
-}
 function EnhancedTableToolbar(props) {
   const { numSelected, rows } = props;
   const ref = React.useRef();
@@ -321,7 +300,7 @@ function TreeTable(props) {
       >
         <TableCell padding="checkbox">
           <Checkbox
-            onClick={(event) => onClick(event, row.name)}
+            onClick={(event) => onClick(event, row.EVENT_ID)}
             color="primary"
             checked={isItemSelected}
             inputProps={{
@@ -347,7 +326,7 @@ function TreeTable(props) {
         <TableCell align="right">{row['START_TIME']}</TableCell>
         <TableCell align="right">{row['END_TIME']}</TableCell>
         <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
-        <TableCell align="right">{}</TableCell>
+        <TableCell align="right">{ }</TableCell>
         <TableCell align="right">
           <Button
             id="demo-customized-button"
@@ -410,7 +389,7 @@ function TreeTable(props) {
                         <TableCell>{row1['class_name']}</TableCell>
                         <TableCell>{row2['value']}</TableCell>
                         <TableCell>{row2['url']}</TableCell>
-                        <TableCell>{}</TableCell>
+                        <TableCell>{ }</TableCell>
                       </TableRow>
                     );
                   });
@@ -449,7 +428,7 @@ export default function EnhancedTable() {
 
       setTotalPage(response.data.count);
       setRows(response.data.data);
-    } catch (err) {}
+    } catch (err) { }
   };
 
   const fetchDataPaginate = async (page, offset) => {
@@ -462,7 +441,7 @@ export default function EnhancedTable() {
       });
 
       setRows(response.data.data);
-    } catch (err) {}
+    } catch (err) { }
   };
 
   const handleRequestSort = (event, property) => {
@@ -473,19 +452,19 @@ export default function EnhancedTable() {
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n.name);
+      const newSelected = rows.map((n) => n['EVENT_ID']);
       setSelected(newSelected);
       return;
     }
     setSelected([]);
   };
 
-  const handleClick = (event, name) => {
-    const selectedIndex = selected.indexOf(name);
+  const handleClick = (event, EVENT_ID) => {
+    const selectedIndex = selected.indexOf(EVENT_ID);
     let newSelected = [];
-
+    console.log(newSelected)
     if (selectedIndex === -1) {
-      newSelected = newSelected.concat(selected, name);
+      newSelected = newSelected.concat(selected, EVENT_ID);
     } else if (selectedIndex === 0) {
       newSelected = newSelected.concat(selected.slice(1));
     } else if (selectedIndex === selected.length - 1) {
@@ -496,6 +475,7 @@ export default function EnhancedTable() {
         selected.slice(selectedIndex + 1)
       );
     }
+    console.log(newSelected)
 
     setSelected(newSelected);
   };
@@ -541,10 +521,10 @@ export default function EnhancedTable() {
                 {rows.map((row, index) => {
                   return (
                     <TreeTable
-                      key={row.name}
+                      key={row['EVENT_ID']}
                       row={row}
                       onClick={handleClick}
-                      isItemSelected={isSelected(row.name)}
+                      isItemSelected={isSelected(row['EVENT_ID'])}
                       labelId={`enhanced-table-checkbox-${index}`}
                     />
                   );
