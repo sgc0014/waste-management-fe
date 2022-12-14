@@ -32,6 +32,7 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
+import { CSVLink, CSVDownload } from "react-csv";
 
 import axios from 'axios';
 
@@ -192,7 +193,7 @@ function TableToDownload(props) {
   );
 }
 function EnhancedTableToolbar(props) {
-  const { numSelected } = props;
+  const { numSelected, rows } = props;
   const ref = React.useRef();
 
   return (
@@ -221,10 +222,11 @@ function EnhancedTableToolbar(props) {
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
       </Button>
-
-      <Button variant="outlined" sx={{ ml: 2 }}>
-        Save as CSV
-      </Button>
+      <CSVLink style={{ textDecoration: 'none' }} data={rows}>
+        <Button variant="outlined" sx={{ ml: 2, textDecoration: "none" }}>
+          Save as CSV
+        </Button>
+      </CSVLink>
     </Toolbar>
   );
 }
@@ -343,7 +345,7 @@ function TreeTable(props) {
         <TableCell align="right">{row['plate_id']}</TableCell>
         <TableCell align="right">{row['start_time']}</TableCell>
         <TableCell align="right">{row['evidence_time']}</TableCell>
-        <TableCell align="right">{}</TableCell>
+        <TableCell align="right">{ }</TableCell>
         <TableCell align="right">
           <Button
             id="demo-customized-button"
@@ -406,7 +408,7 @@ function TreeTable(props) {
                         <TableCell>{row1['class_name']}</TableCell>
                         <TableCell>{row2['value']}</TableCell>
                         <TableCell>{row2['url']}</TableCell>
-                        <TableCell>{}</TableCell>
+                        <TableCell>{ }</TableCell>
                       </TableRow>
                     );
                   });
@@ -424,8 +426,8 @@ export default function EnhancedTable() {
   const [order, setOrder] = React.useState('asc');
   const [orderBy, setOrderBy] = React.useState('calories');
   const [selected, setSelected] = React.useState([]);
-  const [page, setPage] = React.useState(0);
-  const [rowsPerPage, setRowsPerPage] = React.useState(5);
+  const [page, setPage] = React.useState(1);
+  const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
   const [rows, setRows] = React.useState([]);
 
@@ -445,7 +447,7 @@ export default function EnhancedTable() {
       console.log(response);
 
       setRows(response.data);
-    } catch (err) {}
+    } catch (err) { }
   };
 
   const handleRequestSort = (event, property) => {
@@ -502,7 +504,7 @@ export default function EnhancedTable() {
     <LayoutContainer>
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
-          <EnhancedTableToolbar numSelected={selected.length} />
+          <EnhancedTableToolbar numSelected={selected.length} rows={rows} />
           <TableContainer>
             <Table
               sx={{ minWidth: 750 }}

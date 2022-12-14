@@ -89,7 +89,7 @@ function Dashboard() {
     },
     data: sizeData
   };
-
+  console.log("capacityData", capacityData)
   const capacitySource = {
     chart: {
       showLabels: '0',
