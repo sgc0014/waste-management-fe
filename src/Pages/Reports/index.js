@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { styled, alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
@@ -31,14 +32,12 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
+
+import axios from 'axios';
+
 import LayoutContainer from '../../Containers/NewLayout1';
 
-const mapData = [
-  { "event_id": "event::0139e061-cb63-4078-8e1a-12f949215170", "fileset_id": "fileset::3dc26eca-324e-411e-b332-ea154ef2c993", "plate_id": "345-03-301 dachas", "type": "Waste_Bin_Lift", "gpslat": "32.032793", "gpslng": "34.845308", "city": "unknown", "zone": "unknown", "occurence_time": "2022-10-27 08:25:16", "evidence_time": "2022-10-27 13:19:29", "start_time": "2022-10-27 08:25:12", "end_time": "2022-10-27 08:25:26" }
-  , { "event_id": "event::00594fac-e7bc-47fa-a026-b55c8b848456", "fileset_id": "fileset::ca23e3c8-a963-47b9-a725-96e858bb125c", "plate_id": "815-51-401 AI", "type": "Waste_Bin_Lift", "gpslat": "32.024886", "gpslng": "34.78221", "city": "Holon", "zone": "unknown", "pic_url": "https:\/\/objectstorage.us-ashburn-1.oraclecloud.com\/n\/axaofjmnfkwc\/b\/projaix-client-data-qa\/o\/genio\/snapshots\/0099029229\/CH04-220925-095541-13775719.jpg", "occurence_time": "2022-09-25 09:55:39", "evidence_time": "2022-09-25 09:59:01", "start_time": "2022-09-25 09:55:34", "end_time": "2022-09-25 09:55:49" }
-  , { "event_id": "event::0020b1e6-2a31-47c6-9081-6a87c2d179cd", "fileset_id": "fileset::bc31d2bb-4f4e-46a1-b8d8-406b1d21010d", "plate_id": "815-51-401 AI", "type": "Waste_Bin_Lift", "gpslat": "31.995608", "gpslng": "34.772375", "city": "Holon", "zone": "unknown", "pic_url": "https:\/\/objectstorage.us-ashburn-1.oraclecloud.com\/n\/axaofjmnfkwc\/b\/projaix-client-data-qa\/o\/genio\/snapshots\/0099029229\/CH04-221021-114427-16135235.jpg", "occurence_time": "2022-10-21 11:44:25", "evidence_time": "2022-10-21 11:46:12", "start_time": "2022-10-21 11:44:20", "end_time": "2022-10-21 11:44:35" }
-]
-
+export const API = process.env.NEW_BACKEND_URL;
 
 function descendingComparator(a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
@@ -335,21 +334,23 @@ function TreeTable(props) {
           />
         </TableCell>
         <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row.event_id}
+          {row['event_id']}
 
-          <ExpandMore
-            expand={expanded}
-            onClick={handleExpandClick}
-            aria-expanded={expanded}
-            aria-label="show more"
-          >
-            <ExpandMoreIcon />
-          </ExpandMore>
+          {row['pic_urls'] && row['pic_urls'].length > 0 ? (
+            <ExpandMore
+              expand={expanded}
+              onClick={handleExpandClick}
+              aria-expanded={expanded}
+              aria-label="show more"
+            >
+              <ExpandMoreIcon />
+            </ExpandMore>
+          ) : null}
         </TableCell>
-        <TableCell align="right">{row.plate_id}</TableCell>
-        <TableCell align="right">{row.start_time}</TableCell>
-        <TableCell align="right">{row.end_time}</TableCell>
-        <TableCell align="right">123</TableCell>
+        <TableCell align="right">{row['plate_id']}</TableCell>
+        <TableCell align="right">{row['start_time']}</TableCell>
+        <TableCell align="right">{row['evidence_time']}</TableCell>
+        <TableCell align="right">{}</TableCell>
         <TableCell align="right">
           <Button
             id="demo-customized-button"
@@ -398,17 +399,25 @@ function TreeTable(props) {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>One</TableCell>
-                  <TableCell>Two</TableCell>
-                  <TableCell>Three</TableCell>
+                  <TableCell>Category</TableCell>
+                  <TableCell>Value</TableCell>
+                  <TableCell>Category Picture Url</TableCell>
+                  <TableCell>Category Video Url</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                <TableRow>
-                  <TableCell>1</TableCell>
-                  <TableCell>2</TableCell>
-                  <TableCell>3</TableCell>
-                </TableRow>
+                {row['pic_urls'].map((row1) => {
+                  return row1['urls'].map((row2) => {
+                    return (
+                      <TableRow>
+                        <TableCell>{row1['class_name']}</TableCell>
+                        <TableCell>{row2['value']}</TableCell>
+                        <TableCell>{row2['url']}</TableCell>
+                        <TableCell>{}</TableCell>
+                      </TableRow>
+                    );
+                  });
+                })}
               </TableBody>
             </Table>
           </TableCell>
@@ -425,6 +434,24 @@ export default function EnhancedTable() {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
+  const [rows, setRows] = React.useState([]);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      const response = axios.get(API + `api/event_raw_list`, {
+        params: {
+          page,
+          offset: rowsPerPage
+        }
+      });
+      setRows(response.data);
+    } catch (err) {}
+  };
+
   const handleRequestSort = (event, property) => {
     const isAsc = orderBy === property && order === 'asc';
     setOrder(isAsc ? 'desc' : 'asc');
@@ -433,7 +460,7 @@ export default function EnhancedTable() {
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = mapData.map((n) => n.name);
+      const newSelected = rows.map((n) => n.name);
       setSelected(newSelected);
       return;
     }
@@ -473,7 +500,7 @@ export default function EnhancedTable() {
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - mapData.length) : 0;
+    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
 
 
@@ -495,12 +522,12 @@ export default function EnhancedTable() {
                 orderBy={orderBy}
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
-                rowCount={mapData.length}
+                rowCount={rows.length}
               />
               <TableBody>
                 {/* if you don't need to support IE11, you can replace the `stableSort` call with:
                  rows.sort(getComparator(order, orderBy)).slice() */}
-                {stableSort(mapData, getComparator(order, orderBy))
+                {stableSort(rows, getComparator(order, orderBy))
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                   .map((row, index) => {
                     return (
@@ -528,7 +555,7 @@ export default function EnhancedTable() {
           <TablePagination
             rowsPerPageOptions={[5, 10, 25]}
             component="div"
-            count={mapData.length}
+            count={rows.length}
             rowsPerPage={rowsPerPage}
             page={page}
             onPageChange={handleChangePage}
