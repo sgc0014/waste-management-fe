@@ -196,4 +196,5 @@ export const FETCH_BIN_DATA_COUNT = 'FETCH_BIN_DATA_COUNT'
 export const FETCH_MARKER = 'FETCH_MARKER'
 
 export const FILTER_START = 'FILTER_START'
+export const FILTER_FAIL = "FILTER_FAIL"
 

@@ -1,0 +1,225 @@
+import {
+  defaultReduceAnimations,
+  MobileKeyboardInputView,
+  useCalendarState,
+  useUtils,
+  WrapperVariantContext
+} from '@mui/x-date-pickers/internals';
+import PropTypes from 'prop-types';
+import * as React from 'react';
+import { isRangeValid } from '../internal/utils/date-utils';
+import { getReleaseInfo } from '../internal/utils/releaseInfo';
+import { calculateRangeChange } from './date-range-manager';
+import {
+  DateRangePickerInput
+} from './DateRangePickerInput';
+import { DateRangePickerToolbar } from './DateRangePickerToolbar';
+import {
+  DateRangePickerViewDesktop
+} from './DateRangePickerViewDesktop';
+import {
+  DateRangePickerViewMobile
+} from './DateRangePickerViewMobile';
+
+const releaseInfo = getReleaseInfo();
+
+/**
+ * @ignore - internal component.
+ */
+function DateRangePickerViewRaw(props) {
+  const {
+    calendars,
+    className,
+    currentlySelectingRangeEnd,
+    parsedValue,
+    DateInputProps,
+    defaultCalendarMonth,
+    disableAutoMonthSwitching = false,
+    disableFuture,
+    disableHighlightToday,
+    disablePast,
+    endText,
+    isMobileKeyboardViewOpen,
+    maxDate,
+    minDate,
+    onDateChange,
+    onMonthChange,
+    open,
+    reduceAnimations = defaultReduceAnimations,
+    setCurrentlySelectingRangeEnd,
+    shouldDisableDate,
+    showToolbar,
+    startText,
+    toggleMobileKeyboardView,
+    toolbarFormat,
+    toolbarTitle,
+    ...other
+  } = props;
+
+  const utils = useUtils();
+  const wrapperVariant = React.useContext(WrapperVariantContext);
+
+  const [start, end] = parsedValue;
+  const {
+    changeMonth,
+    calendarState,
+    isDateDisabled,
+    onMonthSwitchingAnimationEnd,
+    changeFocusedDay
+  } = useCalendarState({
+    date: start || end,
+    defaultCalendarMonth,
+    disableFuture,
+    disablePast,
+    disableSwitchToMonthOnDayFocus: true,
+    maxDate,
+    minDate,
+    onMonthChange,
+    reduceAnimations,
+    shouldDisableDate
+  });
+
+  const toShowToolbar = showToolbar ?? wrapperVariant !== 'desktop';
+
+  const scrollToDayIfNeeded = (day) => {
+    if (!day || !utils.isValid(day) || isDateDisabled(day)) {
+      return;
+    }
+
+    const currentlySelectedDate =
+      currentlySelectingRangeEnd === 'start' ? start : end;
+    if (currentlySelectedDate === null) {
+      // do not scroll if one of ages is not selected
+      return;
+    }
+
+    const displayingMonthRange =
+      wrapperVariant === 'mobile' ? 0 : calendars - 1;
+    const currentMonthNumber = utils.getMonth(calendarState.currentMonth);
+    const requestedMonthNumber = utils.getMonth(day);
+
+    if (
+      !utils.isSameYear(calendarState.currentMonth, day) ||
+      requestedMonthNumber < currentMonthNumber ||
+      requestedMonthNumber > currentMonthNumber + displayingMonthRange
+    ) {
+      const newMonth =
+        currentlySelectingRangeEnd === 'start'
+          ? currentlySelectedDate
+          : // If need to focus end, scroll to the state when "end" is displaying in the last calendar
+            utils.addMonths(currentlySelectedDate, -displayingMonthRange);
+
+      changeMonth(newMonth);
+    }
+  };
+
+  React.useEffect(() => {
+    if (disableAutoMonthSwitching || !open) {
+      return;
+    }
+
+    scrollToDayIfNeeded(currentlySelectingRangeEnd === 'start' ? start : end);
+  }, [currentlySelectingRangeEnd, parsedValue]); // eslint-disable-line
+
+  const handleSelectedDayChange = React.useCallback(
+    (newDate) => {
+      const { nextSelection, newRange } = calculateRangeChange({
+        newDate,
+        utils,
+        range: parsedValue,
+        currentlySelectingRangeEnd
+      });
+
+      setCurrentlySelectingRangeEnd(nextSelection);
+
+      const isFullRangeSelected =
+        currentlySelectingRangeEnd === 'end' && isRangeValid(utils, newRange);
+
+      onDateChange(
+        newRange,
+        wrapperVariant,
+        isFullRangeSelected ? 'finish' : 'partial'
+      );
+    },
+    [
+      currentlySelectingRangeEnd,
+      parsedValue,
+      onDateChange,
+      setCurrentlySelectingRangeEnd,
+      utils,
+      wrapperVariant
+    ]
+  );
+
+  const renderView = () => {
+    const sharedCalendarProps = {
+      parsedValue,
+      changeFocusedDay,
+      onSelectedDaysChange: handleSelectedDayChange,
+      reduceAnimations,
+      disableHighlightToday,
+      onMonthSwitchingAnimationEnd,
+      changeMonth,
+      currentlySelectingRangeEnd,
+      disableFuture,
+      disablePast,
+      minDate,
+      maxDate,
+      shouldDisableDate,
+      ...calendarState,
+      ...other
+    };
+
+    switch (wrapperVariant) {
+      case 'desktop': {
+        return (
+          <DateRangePickerViewDesktop
+            calendars={calendars}
+            {...sharedCalendarProps}
+          />
+        );
+      }
+
+      default: {
+        return <DateRangePickerViewMobile {...sharedCalendarProps} />;
+      }
+    }
+  };
+
+  return (
+    <div className={className}>
+      {toShowToolbar && (
+        <DateRangePickerToolbar
+          parsedValue={parsedValue}
+          isMobileKeyboardViewOpen={isMobileKeyboardViewOpen}
+          toggleMobileKeyboardView={toggleMobileKeyboardView}
+          currentlySelectingRangeEnd={currentlySelectingRangeEnd}
+          setCurrentlySelectingRangeEnd={setCurrentlySelectingRangeEnd}
+          startText={startText}
+          endText={endText}
+          toolbarTitle={toolbarTitle}
+          toolbarFormat={toolbarFormat}
+        />
+      )}
+
+      {isMobileKeyboardViewOpen ? (
+        <MobileKeyboardInputView>
+          <DateRangePickerInput
+            disableOpenPicker
+            ignoreInvalidInputs
+            {...DateInputProps}
+          />
+        </MobileKeyboardInputView>
+      ) : (
+        renderView()
+      )}
+    </div>
+  );
+}
+
+export const DateRangePickerView = DateRangePickerViewRaw;
+
+DateRangePickerViewRaw.propTypes = {
+  calendars: PropTypes.oneOf([1, 2, 3]),
+  disableAutoMonthSwitching: PropTypes.bool
+};

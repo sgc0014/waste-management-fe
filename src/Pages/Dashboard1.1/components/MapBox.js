@@ -14,8 +14,8 @@ const containerStyle = {
 };
 
 const center = {
-  lat: 31.0461,
-  lng: 34.8516
+  lat: 32.0879994,
+  lng: 34.7622266
 };
 const mapData = [
   { "event_id": "event::0139e061-cb63-4078-8e1a-12f949215170", "fileset_id": "fileset::3dc26eca-324e-411e-b332-ea154ef2c993", "plate_id": "345-03-301 dachas", "type": "Waste_Bin_Lift", "gpslat": "32.032793", "gpslng": "34.845308", "city": "unknown", "zone": "unknown", "occurence_time": "2022-10-27 08:25:16", "evidence_time": "2022-10-27 13:19:29", "start_time": "2022-10-27 08:25:12", "end_time": "2022-10-27 08:25:26" }

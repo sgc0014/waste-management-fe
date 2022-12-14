@@ -21,6 +21,9 @@ import FusionCharts from 'fusioncharts/core';
 import Bar2D from 'fusioncharts/viz/bar2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
+import { useDispatch, useSelector } from 'react-redux';
+import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
+import FilterMenu from './FilterMenu';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Bar2D, FusionTheme);
@@ -58,19 +61,38 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({ title, total, filter, data }) {
+export default function CardOverview({ title, total, filter, data, options, currentValue, setCurrentValue }) {
   const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [averageOption, setAverageOption] = React.useState('Average Bin');
   const [personName, setPersonName] = React.useState([]);
+  const [filterCity, setFilterCity] = React.useState([]);
+  const [filterZone, setFilterZone] = React.useState([]);
+  const [filterVechile, setFilterVechile] = React.useState([]);
 
-  const handleChange = (event) => {
+
+
+  const { zones, destinations, vechiles } = useSelector((state) => state.filterReducer);
+
+  React.useEffect(() => {
+    if (currentValue) {
+      setAverageOption(currentValue)
+    }
+  }, [currentValue])
+
+
+  const handleAverageChange = (event) => {
     const {
       target: { value }
     } = event;
-    setPersonName(
-      // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value
+
+    if (setCurrentValue) {
+      setCurrentValue(value)
+      return
+    }
+    setAverageOption(
+      value
     );
   };
 
@@ -82,9 +104,77 @@ export default function CardOverview({ title, total, filter, data }) {
     setAnchorEl(null);
   };
 
+  const dispatch = useDispatch()
+  const handleCityFilter = (event, name) => {
+    const {
+      target: { value }
+    } = event;
+    if (name === 'destination') {
+
+      dispatch(
+        setFilter({
+          name: 'selectedCity',
+          value: value
+        })
+      );
+      setFilterCity(
+        // On autofill we get a stringified value.
+        typeof value === 'string' ? value.split(',') : value
+      );
+    }
+    if (name === 'vechile') {
+      dispatch(
+        setFilter({
+          name: 'selectedVechile',
+          value: value
+        })
+      );
+      setFilterVechile(
+        // On autofill we get a stringified value.
+        typeof value === 'string' ? value.split(',') : value
+      );
+    }
+    if (name === 'zone') {
+      dispatch(
+        setFilter({
+          name: 'selectedZone',
+          value: value
+        })
+      );
+      setFilterZone(
+        // On autofill we get a stringified value.
+        typeof value === 'string' ? value.split(',') : value
+      );
+    }
+
+  };
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
 
+  const handleReset = () => {
+    dispatch(
+      setFilter({
+        name: 'selectedCity',
+        value: []
+      })
+    );
+    dispatch(
+      setFilter({
+        name: 'selectedVechile',
+        value: []
+      })
+    );
+    dispatch(
+      setFilter({
+        name: 'selectedZone',
+        value: []
+      })
+    );
+  }
+  const handleApply = () => {
+    handleClose()
+    dispatch(filterStart())
+  }
   return (
     <Card sx={{ maxWidth: 400, position: 'relative' }}>
       <CardContent>
@@ -98,15 +188,15 @@ export default function CardOverview({ title, total, filter, data }) {
             <Select
               size="small"
               displayEmpty
-              value={personName}
-              onChange={handleChange}
+              value={averageOption}
+              onChange={handleAverageChange}
               input={<OutlinedInput />}
               renderValue={(selected) => {
                 if (selected.length === 0) {
                   return <em>Placeholder</em>;
                 }
 
-                return selected.join(', ');
+                return selected;
               }}
               MenuProps={MenuProps}
               inputProps={{ 'aria-label': 'Without label' }}
@@ -114,7 +204,7 @@ export default function CardOverview({ title, total, filter, data }) {
               <MenuItem disabled value="">
                 <em>Placeholder</em>
               </MenuItem>
-              {names.map((name) => (
+              {options.map((name) => (
                 <MenuItem
                   key={name}
                   value={name}
@@ -161,103 +251,7 @@ export default function CardOverview({ title, total, filter, data }) {
           horizontal: 'right'
         }}
       >
-        <Box sx={{ p: 1 }}>
-          <Typography sx={{ p: 2 }}>Filter Option</Typography>
-
-          <Grid container direction="column" spacing={2}>
-            <Grid item xs={6}>
-              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>Sort</FormLabel>
-                <Select
-                  multiple
-                  displayEmpty
-                  value={personName}
-                  onChange={handleChange}
-                  input={<OutlinedInput />}
-                  renderValue={(selected) => {
-                    if (selected.length === 0) {
-                      return <em>Placeholder</em>;
-                    }
-
-                    return selected.join(', ');
-                  }}
-                  MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
-                >
-                  <MenuItem disabled value="">
-                    <em>Placeholder</em>
-                  </MenuItem>
-                  {names.map((name) => (
-                    <MenuItem
-                      key={name}
-                      value={name}
-                      style={getStyles(name, personName, theme)}
-                    >
-                      {name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Grid>
-
-            <Grid item xs={6}>
-              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>Select</FormLabel>
-                <Select
-                  multiple
-                  displayEmpty
-                  value={personName}
-                  onChange={handleChange}
-                  input={<OutlinedInput />}
-                  renderValue={(selected) => {
-                    if (selected.length === 0) {
-                      return <em>Placeholder</em>;
-                    }
-
-                    return selected.join(', ');
-                  }}
-                  MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
-                >
-                  <MenuItem disabled value="">
-                    <em>Placeholder</em>
-                  </MenuItem>
-                  {names.map((name) => (
-                    <MenuItem
-                      key={name}
-                      value={name}
-                      style={getStyles(name, personName, theme)}
-                    >
-                      {name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Grid>
-          </Grid>
-
-          <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
-            <Box sx={{ flexGrow: 1 }} />
-            <Button
-              variant="text"
-              size="sm"
-              color="primary"
-              aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto' }}
-            >
-              Reset
-            </Button>
-            <Button
-              variant="contained"
-              size="sm"
-              color="primary"
-              aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto', fontWeight: 600 }}
-            >
-              Apply
-            </Button>
-          </Box>
-        </Box>
+        <FilterMenu handleClose={handleClose} open={open} />
       </Popover>
     </Card>
   );
