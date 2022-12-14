@@ -93,6 +93,8 @@ export default function CardOverview({ title, total, filter, data, options, hand
 
   const handleResetFilter = () => {
     setPersonName([])
+    handleFilter([], name)
+
     if (handleReset) {
       handleReset()
     }

@@ -21,7 +21,8 @@ import FusionCharts from 'fusioncharts/core';
 import Bar2D from 'fusioncharts/viz/bar2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Bar2D, FusionTheme);
@@ -93,17 +94,6 @@ export default function CardOverview({ title, total, filter, data, options, curr
       value
     );
   };
-  const handleChange = (event) => {
-    const {
-      target: { value }
-    } = event;
-
-
-    setPersonName(
-      // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value
-    );
-  };
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -113,24 +103,43 @@ export default function CardOverview({ title, total, filter, data, options, curr
     setAnchorEl(null);
   };
 
-
+  const dispatch = useDispatch()
   const handleCityFilter = (event, name) => {
     const {
       target: { value }
     } = event;
     if (name === 'destination') {
+
+      dispatch(
+        setFilter({
+          name: 'selectedCity',
+          value: value
+        })
+      );
       setFilterCity(
         // On autofill we get a stringified value.
         typeof value === 'string' ? value.split(',') : value
       );
     }
     if (name === 'vechile') {
+      dispatch(
+        setFilter({
+          name: 'selectedVechile',
+          value: value
+        })
+      );
       setFilterVechile(
         // On autofill we get a stringified value.
         typeof value === 'string' ? value.split(',') : value
       );
     }
     if (name === 'zone') {
+      dispatch(
+        setFilter({
+          name: 'selectedZone',
+          value: value
+        })
+      );
       setFilterZone(
         // On autofill we get a stringified value.
         typeof value === 'string' ? value.split(',') : value
@@ -141,6 +150,30 @@ export default function CardOverview({ title, total, filter, data, options, curr
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
 
+  const handleReset = () => {
+    dispatch(
+      setFilter({
+        name: 'selectedCity',
+        value: []
+      })
+    );
+    dispatch(
+      setFilter({
+        name: 'selectedVechile',
+        value: []
+      })
+    );
+    dispatch(
+      setFilter({
+        name: 'selectedZone',
+        value: []
+      })
+    );
+  }
+  const handleApply = () => {
+    handleClose()
+    dispatch(filterStart())
+  }
   return (
     <Card sx={{ maxWidth: 400, position: 'relative' }}>
       <CardContent>
@@ -334,6 +367,7 @@ export default function CardOverview({ title, total, filter, data, options, curr
               color="primary"
               aria-label="Explore Bahamas Islands"
               sx={{ ml: 'auto' }}
+              onClick={handleReset}
             >
               Reset
             </Button>
@@ -343,6 +377,7 @@ export default function CardOverview({ title, total, filter, data, options, curr
               color="primary"
               aria-label="Explore Bahamas Islands"
               sx={{ ml: 'auto', fontWeight: 600 }}
+              onClick={handleApply}
             >
               Apply
             </Button>
