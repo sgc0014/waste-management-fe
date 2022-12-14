@@ -351,7 +351,6 @@ export const filterStart = () => async (dispatch, getState) => {
         }`
       )
     ]);
-    let binData = filterResponse?.data?.bin_unique ?? [];
     let positionData = filterResponse?.data?.position ?? [];
     let colorData = filterResponse?.data?.color ?? [];
 
@@ -359,7 +358,6 @@ export const filterStart = () => async (dispatch, getState) => {
       fetchBinDataCountSuccess({
         positionData,
         colorData,
-        binData
       })
     );
     dispatch(fetchMarker(mapResponse?.data));

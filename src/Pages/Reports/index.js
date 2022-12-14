@@ -326,7 +326,6 @@ function TreeTable(props) {
         <TableCell align="right">{row['START_TIME']}</TableCell>
         <TableCell align="right">{row['END_TIME']}</TableCell>
         <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
-        <TableCell align="right">{}</TableCell>
         <TableCell align="right">
           <Button
             id="demo-customized-button"
@@ -371,7 +370,7 @@ function TreeTable(props) {
       </TableRow>
       {expanded ? (
         <TableRow>
-          <TableCell colSpan="7">
+          <TableCell colSpan="6">
             <Table>
               <TableHead>
                 <TableRow>
