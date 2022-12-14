@@ -249,7 +249,7 @@ export const filterStartObj =
             }`
           )
         ]);
-        let binData = filterResponse?.data?.bin_unique ?? [];
+        // let binData = filterResponse?.data?.bin_unique ?? [];
         let positionData = filterResponse?.data?.position ?? [];
         let colorData = filterResponse?.data?.color ?? [];
 
@@ -257,7 +257,6 @@ export const filterStartObj =
           fetchBinDataCountSuccess({
             positionData,
             colorData,
-            binData
           })
         );
         dispatch(fetchMarker(mapResponse?.data));
