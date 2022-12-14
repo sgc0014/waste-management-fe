@@ -305,17 +305,14 @@ const initialState = {
   selectedZone: [],
   selectedVechile: [],
   selectedRange: {
-    name: 'Last Week',
+    name: 'Last Year',
 
 
   },
   selectedDate: {
-
-    name: 'Week 1',
-    year: '2022',
-    dateFrom: '2022-01-01',
-    dateTo: moment('2022-01-09').endOf('isoWeek').format('YYYY-MM-DD'),
-
+    name: '2022',
+    dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
   },
 
   liftData:
