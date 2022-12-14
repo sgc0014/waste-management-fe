@@ -30,7 +30,8 @@ export default function MapBox() {
     id: 'google-map-script',
     googleMapsApiKey: 'AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU'
   });
-  const { stateMarkers } = useSelector((state) => state.filterReducer);
+  const { stateMarkers, loading } = useSelector((state) => state.filterReducer);
+
 
   const markers = stateMarkers.filter(el => el?.GPSLAT !== 0)
     .map(el => { return { lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) } })
@@ -109,7 +110,7 @@ export default function MapBox() {
           </Typography>
         </Grid>
       </Grid>
-      {isLoaded ? (
+      {isLoaded && !loading ? (
         <GoogleMap
           mapContainerStyle={containerStyle}
           center={center}
