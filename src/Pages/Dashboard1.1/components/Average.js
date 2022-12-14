@@ -58,16 +58,41 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({ title, total, filter, data }) {
+export default function CardOverview({ title, total, filter, data, options, currentValue, setCurrentValue }) {
   const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [averageOption, setAverageOption] = React.useState('Average Bin');
   const [personName, setPersonName] = React.useState([]);
 
+
+
+  React.useEffect(() => {
+    if (currentValue) {
+      setAverageOption(currentValue)
+    }
+  }, [currentValue])
+
+
+  const handleAverageChange = (event) => {
+    const {
+      target: { value }
+    } = event;
+
+    if (setCurrentValue) {
+      setCurrentValue(value)
+      return
+    }
+    setAverageOption(
+      value
+    );
+  };
   const handleChange = (event) => {
     const {
       target: { value }
     } = event;
+
+
     setPersonName(
       // On autofill we get a stringified value.
       typeof value === 'string' ? value.split(',') : value
@@ -98,15 +123,15 @@ export default function CardOverview({ title, total, filter, data }) {
             <Select
               size="small"
               displayEmpty
-              value={personName}
-              onChange={handleChange}
+              value={averageOption}
+              onChange={handleAverageChange}
               input={<OutlinedInput />}
               renderValue={(selected) => {
                 if (selected.length === 0) {
                   return <em>Placeholder</em>;
                 }
 
-                return selected.join(', ');
+                return selected;
               }}
               MenuProps={MenuProps}
               inputProps={{ 'aria-label': 'Without label' }}
@@ -114,7 +139,7 @@ export default function CardOverview({ title, total, filter, data }) {
               <MenuItem disabled value="">
                 <em>Placeholder</em>
               </MenuItem>
-              {names.map((name) => (
+              {options.map((name) => (
                 <MenuItem
                   key={name}
                   value={name}
@@ -169,7 +194,6 @@ export default function CardOverview({ title, total, filter, data }) {
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
                 <FormLabel>Sort</FormLabel>
                 <Select
-                  multiple
                   displayEmpty
                   value={personName}
                   onChange={handleChange}

@@ -420,7 +420,10 @@ const initialState = {
 
     ],
 
-  averageData: null,
+  averageData: {
+    averageBin: [],
+    averageLift: []
+  },
   stateMarkers: [],
   loading: false
 

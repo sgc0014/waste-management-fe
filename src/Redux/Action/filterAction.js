@@ -2,7 +2,7 @@ import axios from 'axios';
 import { FETCH_BIN_DATA_COUNT, FETCH_MARKER, FILTER_START, SET_FILTER } from './types';
 
 export const API =
-  'http://150.136.10.114:8000/';
+  'http://192.168.1.73:8000/';
 export const setFilter = (data) => ({
   type: SET_FILTER,
   payload: data
@@ -15,7 +15,7 @@ export const fetchMarker = (data) => ({
 
 export const fetchBinDataCount = () => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
-  console.log('here', filterState);
+  // console.log('here', filterState);
   try {
     // const liftResponse = await axios.get(API + `api/lift_count`)
 
@@ -80,6 +80,26 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       )
     ]);
     console.log('binFilterResponse', binFilterResponse)
+
+    let averageBin = []
+    let averageLift = []
+
+    if (averageResponse?.data) {
+      averageResponse?.data?.forEach(data => {
+        averageBin.push(
+          {
+            label: data?.PLATE_ID,
+            value: data?.AVERAGE_BINS
+          }
+        )
+        averageLift.push(
+          {
+            label: data?.PLATE_ID,
+            value: data?.AVERAGE_LIFTS
+          }
+        )
+      })
+    }
     let binData = binFilterResponse?.data?.bin_unique ?? []
     let positionData = binFilterResponse?.data?.position ?? []
     let colorData = binFilterResponse?.data?.color ?? []
@@ -100,7 +120,10 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
         zones: zoneResponse?.data,
         vechiles: vechileResponse?.data,
         binFilterData: binFilterResponse?.data,
-        averageData: averageResponse?.data,
+        averageData: {
+          averageBin,
+          averageLift
+        },
         positionData,
         colorData,
         capacityData,
