@@ -920,7 +920,7 @@ function VehicleGroups() {
                           </div>
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Zone</Form.Label>
                           <Multiselect
@@ -938,7 +938,7 @@ function VehicleGroups() {
                             </button>
                           </div>
                         </Form.Group>
-                      </Col>
+                      </Col> */}
 
                       {/* <p class="model-fields-title mt-4">Driver Information</p>
                       <Col lg={6}>

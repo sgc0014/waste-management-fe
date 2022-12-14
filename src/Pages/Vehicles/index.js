@@ -1117,7 +1117,7 @@ function Vehicles() {
                               </div>
                             </Form.Group>
                           </Col>
-                          <Col lg={6}>
+                          {/* <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Zone</Form.Label>
                               <Multiselect
@@ -1141,7 +1141,7 @@ function Vehicles() {
                                 </button>{" "}
                               </div>
                             </Form.Group>
-                          </Col>
+                          </Col> */}
                         </Row>
                       </div>
                       <Row>

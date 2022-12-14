@@ -620,11 +620,10 @@ function Cities() {
   }
 
   useEffect(() => {
-    if(allCity?.results?.length > 0)
-    {
+    if (allCity?.results?.length > 0) {
       setFilteredCities(allCity?.results);
     }
-  },[allCity]);
+  }, [allCity]);
 
   return (
     <LayoutContainer>
@@ -1143,7 +1142,7 @@ function Cities() {
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search"  onChange={(e) => searchContracts(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => searchContracts(e.target.value)} />
                     </Form.Group>
                     <Button variant="" className="filter-icon">
                       <HiFilter />
@@ -1264,7 +1263,7 @@ function Cities() {
                       <div className="city-details-tabs">
                         <Tab.Container
                           id="left-tabs-example"
-                          defaultActiveKey="overview"
+                          defaultActiveKey="contacts"
                         >
                           <Row>
                             <Col sm={12}>
@@ -1273,11 +1272,11 @@ function Cities() {
                                 activeKey="overview"
                                 className="city-details-tabs-list"
                               >
-                                <Nav.Item>
+                                {/* <Nav.Item>
                                   <Nav.Link eventKey="overview">
                                     Overview
                                   </Nav.Link>
-                                </Nav.Item>
+                                </Nav.Item> */}
                                 <Nav.Item>
                                   <Nav.Link eventKey="contacts">
                                     Contacts
@@ -1354,7 +1353,7 @@ function Cities() {
                                             checked
                                           />
                                         </li>
-                                        <li>
+                                        {/* <li>
                                           <span className="grey"></span>{" "}
                                           <h5>Zone (5)</h5>
                                           <Form.Check
@@ -1375,7 +1374,7 @@ function Cities() {
                                             id="custom-switch"
                                             disabled={ActionType === 'view'}
                                           />
-                                        </li>
+                                        </li> */}
                                       </ul>
                                     </Col>
                                     <Col lg={8} md={8}>
