@@ -12,6 +12,7 @@ import {
   FETCH_BIN_DATA_COUNT,
   FETCH_MARKER,
   FILTER_START,
+  FILTER_FAIL,
 } from "../Action/types.js";
 
 const initialState = {
@@ -449,6 +450,11 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: true
       }
+      case FILTER_FAIL:
+        return {
+          ...state,
+          loading: false
+        }
     default:
       return state;
   }

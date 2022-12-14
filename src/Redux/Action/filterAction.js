@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { FETCH_BIN_DATA_COUNT, FETCH_MARKER, FILTER_START, SET_FILTER } from './types';
+import { FETCH_BIN_DATA_COUNT, FETCH_MARKER, FILTER_FAIL, FILTER_START, SET_FILTER } from './types';
 
 export const API = process.env.NEW_BACKEND_URL;
 export const setFilter = (data) => ({
@@ -284,6 +284,8 @@ export const filterStart = () => async (dispatch, getState) => {
     dispatch(fetchMarker(mapResponse?.data))
   } catch (error) {
     console.log('error', error);
+    dispatch(filterFail())
+
   }
 };
 
@@ -294,6 +296,14 @@ export const fetchBinDataCountSuccess = (updatedDriver) => {
 export const filterBegin = (updatedDriver) => {
   return {
     type: FILTER_START, payload: {
+
+    }
+  };
+};
+
+export const filterFail = (updatedDriver) => {
+  return {
+    type: FILTER_FAIL, payload: {
 
     }
   };

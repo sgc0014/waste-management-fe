@@ -130,6 +130,7 @@ function FilterMenu({ open, handleClose }) {
         <Grid item xs={6}>
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>City</FormLabel>
+            
             <Select
               multiple
               displayEmpty
