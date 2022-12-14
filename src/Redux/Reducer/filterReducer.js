@@ -12,6 +12,7 @@ import {
   FETCH_BIN_DATA_COUNT,
   FETCH_MARKER,
   FILTER_START,
+  FILTER_FAIL,
 } from "../Action/types.js";
 
 const initialState = {
@@ -302,16 +303,16 @@ const initialState = {
   selectedZone: [],
   selectedVechile: [],
   selectedRange: {
-    name: 'Last Year',
+    name: 'Last Week',
+
 
   },
   selectedDate: {
 
-
-    name: '2022',
-    dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
-
+    name: 'Week 1',
+    year: '2022',
+    dateFrom: '2022-01-01',
+    dateTo: moment('2022-01-09').endOf('isoWeek').format('YYYY-MM-DD'),
 
   },
 
@@ -420,7 +421,10 @@ const initialState = {
 
     ],
 
-  averageData: null,
+  averageData: {
+    averageBin: [],
+    averageLift: []
+  },
   stateMarkers: [],
   loading: false
 
@@ -446,6 +450,11 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: true
       }
+      case FILTER_FAIL:
+        return {
+          ...state,
+          loading: false
+        }
     default:
       return state;
   }

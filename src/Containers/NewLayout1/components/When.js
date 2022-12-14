@@ -3,6 +3,7 @@ import { Box } from '@mui/system';
 import clsx from 'clsx';
 import moment from 'moment';
 import React from 'react';
+import { useDispatch } from 'react-redux';
 import styles from "../layout.module.css";
 import Calendar from './Calendar';
 
@@ -36,6 +37,7 @@ function When({ toggleExpand, expand,
 
 }) {
   const anchorRef = React.useRef(null);
+  const dispatch = useDispatch()
 
   console.log(toggleExpand)
   return (
@@ -46,6 +48,7 @@ function When({ toggleExpand, expand,
           <Box
             onClick={() => {
               toggleExpand();
+              
               setTimeout(() => {
                 setActiveTab('when');
               }, 200);
@@ -114,6 +117,7 @@ function When({ toggleExpand, expand,
               sx={{ borderRadius: '30px' }}
               width={"860px"}
               boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
+
             >
               <Calendar />
             </Box>

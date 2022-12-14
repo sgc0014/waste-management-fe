@@ -21,7 +21,8 @@ import FusionCharts from 'fusioncharts/core';
 import Doughnut2D from 'fusioncharts/viz/doughnut2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { filterStart } from '../../Redux/Action/filterAction';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -61,7 +62,7 @@ function getStyles(name, personName, theme) {
 
 export default function CardOverview({ title, total, filter, data, options, handleReset, handleFilter, chartConfig, name }) {
   const theme = useTheme();
-
+  const dispatch = useDispatch()
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -70,6 +71,8 @@ export default function CardOverview({ title, total, filter, data, options, hand
     const {
       target: { value }
     } = event;
+    handleFilter(value, name)
+
     setPersonName(
       // On autofill we get a stringified value.
       typeof value === 'string' ? value.split(',') : value
@@ -90,14 +93,15 @@ export default function CardOverview({ title, total, filter, data, options, hand
 
   const handleResetFilter = () => {
     setPersonName([])
+    handleFilter([], name)
+
     if (handleReset) {
       handleReset()
     }
   }
   const handleSave = () => {
-    if (handleFilter) {
-      handleFilter(personName, name)
-    }
+    handleClose()
+    dispatch(filterStart())
   }
 
   return (
