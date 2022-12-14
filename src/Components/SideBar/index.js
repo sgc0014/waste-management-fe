@@ -216,7 +216,7 @@ const SideBar = () => {
         message={confrimModalMsg}
         okButtonTitle="Delete"
       />
-      <Container className={showSidebar ? "sidebar_root" : "sidebar_root_mini"} style={{ zIndex: 1111 }}>
+      <Container className={showSidebar ? "sidebar_root" : "sidebar_root_mini"}>
         <div className="dashboard">
           <div className={"dashboard-data"}>
             <div>
@@ -473,7 +473,7 @@ const SideBar = () => {
                                               alt="settings_sidebar"
                                             />
                                           </button>
-                                          <button
+                                          {/* <button
                                             onClick={() =>
                                               handleDeleteContract(data?.id)
                                             }
@@ -482,7 +482,7 @@ const SideBar = () => {
                                               src={delete_sidebar}
                                               alt="delete_sidebar"
                                             />{" "}
-                                          </button>
+                                          </button> */}
                                         </div>
                                       </div>
                                     );
