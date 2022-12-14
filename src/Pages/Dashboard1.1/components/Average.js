@@ -23,6 +23,7 @@ import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
+import FilterMenu from './FilterMenu';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Bar2D, FusionTheme);
@@ -250,139 +251,7 @@ export default function CardOverview({ title, total, filter, data, options, curr
           horizontal: 'right'
         }}
       >
-        <Box sx={{ p: 1 }}>
-          <Typography sx={{ p: 2 }}>Filter Option</Typography>
-
-          <Grid container direction="column" spacing={2}>
-            <Grid item xs={6}>
-              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>City</FormLabel>
-                <Select
-                  multiple
-                  displayEmpty
-                  value={filterCity}
-                  onChange={(e) => handleCityFilter(e, 'destination')}
-                  input={<OutlinedInput />}
-                  renderValue={(selected) => {
-                    if (selected.length === 0) {
-                      return <em>Placeholder</em>;
-                    }
-
-                    return selected.join(', ');
-                  }}
-                  MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
-                >
-                  <MenuItem disabled value="">
-                    <em>Placeholder</em>
-                  </MenuItem>
-                  {destinations.map((name) => (
-                    <MenuItem
-                      key={name}
-                      value={name}
-                      style={getStyles(name, filterCity, theme)}
-                    >
-                      {name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Grid>
-
-            <Grid item xs={6}>
-              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>Zones</FormLabel>
-                <Select
-                  multiple
-                  displayEmpty
-                  value={filterZone}
-                  onChange={(e) => handleCityFilter(e, 'zone')}
-                  input={<OutlinedInput />}
-                  renderValue={(selected) => {
-                    if (selected.length === 0) {
-                      return <em>Placeholder</em>;
-                    }
-
-                    return selected.join(', ');
-                  }}
-                  MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
-                >
-                  <MenuItem disabled value="">
-                    <em>Placeholder</em>
-                  </MenuItem>
-                  {zones.map((name) => (
-                    <MenuItem
-                      key={name}
-                      value={name}
-                      style={getStyles(name, filterZone, theme)}
-                    >
-                      {name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Grid>
-            <Grid item xs={6}>
-              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>Vechile</FormLabel>
-                <Select
-                  multiple
-                  displayEmpty
-                  value={filterVechile}
-                  onChange={(e) => handleCityFilter(e, 'vechile')}
-                  input={<OutlinedInput />}
-                  renderValue={(selected) => {
-                    if (selected.length === 0) {
-                      return <em>Placeholder</em>;
-                    }
-
-                    return selected.join(', ');
-                  }}
-                  MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
-                >
-                  <MenuItem disabled value="">
-                    <em>Placeholder</em>
-                  </MenuItem>
-                  {vechiles.map((name) => (
-                    <MenuItem
-                      key={name}
-                      value={name}
-                      style={getStyles(name, filterVechile, theme)}
-                    >
-                      {name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Grid>
-          </Grid>
-
-          <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
-            <Box sx={{ flexGrow: 1 }} />
-            <Button
-              variant="text"
-              size="sm"
-              color="primary"
-              aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto' }}
-              onClick={handleReset}
-            >
-              Reset
-            </Button>
-            <Button
-              variant="contained"
-              size="sm"
-              color="primary"
-              aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto', fontWeight: 600 }}
-              onClick={handleApply}
-            >
-              Apply
-            </Button>
-          </Box>
-        </Box>
+        <FilterMenu handleClose={handleClose} open={open} />
       </Popover>
     </Card>
   );
