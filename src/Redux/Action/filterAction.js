@@ -62,7 +62,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       zoneResponse,
       vechileResponse,
       binFilterResponse,
-      averageResponse,
+      // averageResponse,
       mapResponse
     ] = await Promise.all([
       axios.get(API + `api/lift_count`),
@@ -71,7 +71,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       axios.get(API + `api/zone_list`),
       axios.get(API + `api/plate_id_list`),
       axios.get(API + `api/waste_bin_sum_count`),
-      axios.get(API + `api/avg_bin_lift`),
+      // axios.get(API + `api/avg_bin_lift`),
       axios.get(
         API +
         `api/waste_bin_lists?bin_type=Waste_Bin_Lift&occurence_from=${selectedDate?.dateFrom ?? '2022-01-01'
@@ -84,27 +84,27 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
     let averageBin = []
     let averageLift = []
 
-    if (averageResponse?.data) {
-      averageResponse?.data?.forEach(data => {
-        averageBin.push(
-          {
-            label: data?.PLATE_ID,
-            value: data?.AVERAGE_BINS
-          }
-        )
-        averageLift.push(
-          {
-            label: data?.PLATE_ID,
-            value: data?.AVERAGE_LIFTS
-          }
-        )
-      })
-    }
+    // if (averageResponse?.data) {
+    //   averageResponse?.data?.forEach(data => {
+    //     averageBin.push(
+    //       {
+    //         label: data?.PLATE_ID,
+    //         value: data?.AVERAGE_BINS
+    //       }
+    //     )
+    //     averageLift.push(
+    //       {
+    //         label: data?.PLATE_ID,
+    //         value: data?.AVERAGE_LIFTS
+    //       }
+    //     )
+    //   })
+    // }
     let binData = binFilterResponse?.data?.bin_unique ?? []
     let positionData = binFilterResponse?.data?.position ?? []
     let colorData = binFilterResponse?.data?.color ?? []
-    let capacityData = []
-    let sizeData = []
+    let capacityData = binFilterResponse?.data?.capacity ?? []
+    let sizeData = binFilterResponse?.data?.size ?? []
 
 
 

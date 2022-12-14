@@ -251,9 +251,9 @@ function Dashboard() {
                 title="Bin Size"
                 total="3489"
                 filter={selectedRange?.name}
-                data={dataSource}
+                data={sizeSource?.data}
                 options={binSizeOptions}
-                chartConfig={dataSource.chart}
+                chartConfig={sizeSource.chart}
                 name={'selectBinSizeOptions'}
                 handleFilter={handleFilter}
               />
@@ -277,9 +277,9 @@ function Dashboard() {
                 title="Bin Capacity"
                 total="3489"
                 filter={selectedRange?.name}
-                data={dataSource}
+                data={capacitySource?.data}
                 options={capacityOptions}
-                chartConfig={dataSource.chart}
+                chartConfig={capacitySource?.chart}
                 name={'selectedCapacityOptions'}
                 handleFilter={handleFilter}
               />

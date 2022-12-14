@@ -21,6 +21,7 @@ import FusionCharts from 'fusioncharts/core';
 import Bar2D from 'fusioncharts/viz/bar2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
+import { useSelector } from 'react-redux';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Bar2D, FusionTheme);
@@ -64,8 +65,13 @@ export default function CardOverview({ title, total, filter, data, options, curr
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [averageOption, setAverageOption] = React.useState('Average Bin');
   const [personName, setPersonName] = React.useState([]);
+  const [filterCity, setFilterCity] = React.useState([]);
+  const [filterZone, setFilterZone] = React.useState([]);
+  const [filterVechile, setFilterVechile] = React.useState([]);
 
 
+
+  const { zones, destinations, vechiles } = useSelector((state) => state.filterReducer);
 
   React.useEffect(() => {
     if (currentValue) {
@@ -107,6 +113,31 @@ export default function CardOverview({ title, total, filter, data, options, curr
     setAnchorEl(null);
   };
 
+
+  const handleCityFilter = (event, name) => {
+    const {
+      target: { value }
+    } = event;
+    if (name === 'destination') {
+      setFilterCity(
+        // On autofill we get a stringified value.
+        typeof value === 'string' ? value.split(',') : value
+      );
+    }
+    if (name === 'vechile') {
+      setFilterVechile(
+        // On autofill we get a stringified value.
+        typeof value === 'string' ? value.split(',') : value
+      );
+    }
+    if (name === 'zone') {
+      setFilterZone(
+        // On autofill we get a stringified value.
+        typeof value === 'string' ? value.split(',') : value
+      );
+    }
+
+  };
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
 
@@ -192,11 +223,12 @@ export default function CardOverview({ title, total, filter, data, options, curr
           <Grid container direction="column" spacing={2}>
             <Grid item xs={6}>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>Sort</FormLabel>
+                <FormLabel>City</FormLabel>
                 <Select
+                  multiple
                   displayEmpty
-                  value={personName}
-                  onChange={handleChange}
+                  value={filterCity}
+                  onChange={(e) => handleCityFilter(e, 'destination')}
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
@@ -211,11 +243,11 @@ export default function CardOverview({ title, total, filter, data, options, curr
                   <MenuItem disabled value="">
                     <em>Placeholder</em>
                   </MenuItem>
-                  {names.map((name) => (
+                  {destinations.map((name) => (
                     <MenuItem
                       key={name}
                       value={name}
-                      style={getStyles(name, personName, theme)}
+                      style={getStyles(name, filterCity, theme)}
                     >
                       {name}
                     </MenuItem>
@@ -226,12 +258,12 @@ export default function CardOverview({ title, total, filter, data, options, curr
 
             <Grid item xs={6}>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>Select</FormLabel>
+                <FormLabel>Zones</FormLabel>
                 <Select
                   multiple
                   displayEmpty
-                  value={personName}
-                  onChange={handleChange}
+                  value={filterZone}
+                  onChange={(e) => handleCityFilter(e, 'zone')}
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
@@ -246,11 +278,45 @@ export default function CardOverview({ title, total, filter, data, options, curr
                   <MenuItem disabled value="">
                     <em>Placeholder</em>
                   </MenuItem>
-                  {names.map((name) => (
+                  {zones.map((name) => (
                     <MenuItem
                       key={name}
                       value={name}
-                      style={getStyles(name, personName, theme)}
+                      style={getStyles(name, filterZone, theme)}
+                    >
+                      {name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid item xs={6}>
+              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                <FormLabel>Vechile</FormLabel>
+                <Select
+                  multiple
+                  displayEmpty
+                  value={filterVechile}
+                  onChange={(e) => handleCityFilter(e, 'vechile')}
+                  input={<OutlinedInput />}
+                  renderValue={(selected) => {
+                    if (selected.length === 0) {
+                      return <em>Placeholder</em>;
+                    }
+
+                    return selected.join(', ');
+                  }}
+                  MenuProps={MenuProps}
+                  inputProps={{ 'aria-label': 'Without label' }}
+                >
+                  <MenuItem disabled value="">
+                    <em>Placeholder</em>
+                  </MenuItem>
+                  {vechiles.map((name) => (
+                    <MenuItem
+                      key={name}
+                      value={name}
+                      style={getStyles(name, filterVechile, theme)}
                     >
                       {name}
                     </MenuItem>
