@@ -37,7 +37,7 @@ import axios from 'axios';
 
 import LayoutContainer from '../../Containers/NewLayout1';
 
-export const API = process.env.NEW_BACKEND_URL;
+export const API = 'https://bi.projaix.com/';
 
 function descendingComparator(a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
@@ -172,7 +172,6 @@ EnhancedTableHead.propTypes = {
 function TableToDownload(props) {
   const { row, onClick, isItemSelected, labelId } = props;
 
-
   return (
     <>
       <TableRow
@@ -183,16 +182,12 @@ function TableToDownload(props) {
         key={row.name}
         selected={isItemSelected}
       >
-
         <TableCell align="right">{row.event_id}</TableCell>
         <TableCell align="right">{row.plate_id}</TableCell>
         <TableCell align="right">{row.start_time}</TableCell>
         <TableCell align="right">{row.end_time}</TableCell>
         <TableCell align="right">12345</TableCell>
-
-
       </TableRow>
-
     </>
   );
 }
@@ -214,7 +209,6 @@ function EnhancedTableToolbar(props) {
         })
       }}
     >
-
       <Button variant="outlined" startIcon={<FilterListIcon />}>
         Filter
       </Button>
@@ -224,8 +218,7 @@ function EnhancedTableToolbar(props) {
         Share
       </Button>
 
-      <Button
-        variant="outlined" sx={{ ml: 2 }}>
+      <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
       </Button>
 
@@ -334,7 +327,7 @@ function TreeTable(props) {
           />
         </TableCell>
         <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row['event_id']}
+          {row['id']}
 
           {row['pic_urls'] && row['pic_urls'].length > 0 ? (
             <ExpandMore
@@ -442,12 +435,15 @@ export default function EnhancedTable() {
 
   const fetchData = async () => {
     try {
-      const response = axios.get(API + `api/event_raw_list`, {
+      const response = await axios.get(API + `api/event_raw_list`, {
         params: {
           page,
           offset: rowsPerPage
         }
       });
+
+      console.log(response);
+
       setRows(response.data);
     } catch (err) {}
   };
@@ -502,11 +498,8 @@ export default function EnhancedTable() {
   const emptyRows =
     page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
-
-
   return (
     <LayoutContainer>
-
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
           <EnhancedTableToolbar numSelected={selected.length} />
@@ -527,19 +520,17 @@ export default function EnhancedTable() {
               <TableBody>
                 {/* if you don't need to support IE11, you can replace the `stableSort` call with:
                  rows.sort(getComparator(order, orderBy)).slice() */}
-                {stableSort(rows, getComparator(order, orderBy))
-                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((row, index) => {
-                    return (
-                      <TreeTable
-                        key={row.name}
-                        row={row}
-                        onClick={handleClick}
-                        isItemSelected={isSelected(row.name)}
-                        labelId={`enhanced-table-checkbox-${index}`}
-                      />
-                    );
-                  })}
+                {rows.map((row, index) => {
+                  return (
+                    <TreeTable
+                      key={row.name}
+                      row={row}
+                      onClick={handleClick}
+                      isItemSelected={isSelected(row.name)}
+                      labelId={`enhanced-table-checkbox-${index}`}
+                    />
+                  );
+                })}
                 {emptyRows > 0 && (
                   <TableRow
                     style={{
