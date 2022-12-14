@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { styled, alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
@@ -31,33 +32,12 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
+
+import axios from 'axios';
+
 import LayoutContainer from '../../Containers/NewLayout1';
 
-function createData(name, calories, fat, carbs, protein) {
-  return {
-    name,
-    calories,
-    fat,
-    carbs,
-    protein
-  };
-}
-
-const rows = [
-  createData('Cupcake', 305, 3.7, 67, 4.3),
-  createData('Donut', 452, 25.0, 51, 4.9),
-  createData('Eclair', 262, 16.0, 24, 6.0),
-  createData('Frozen yoghurt', 159, 6.0, 24, 4.0),
-  createData('Gingerbread', 356, 16.0, 49, 3.9),
-  createData('Honeycomb', 408, 3.2, 87, 6.5),
-  createData('Ice cream sandwich', 237, 9.0, 37, 4.3),
-  createData('Jelly Bean', 375, 0.0, 94, 0.0),
-  createData('KitKat', 518, 26.0, 65, 7.0),
-  createData('Lollipop', 392, 0.2, 98, 0.0),
-  createData('Marshmallow', 318, 0, 81, 2.0),
-  createData('Nougat', 360, 19.0, 9, 37.0),
-  createData('Oreo', 437, 18.0, 63, 4.0)
-];
+export const API = process.env.NEW_BACKEND_URL;
 
 function descendingComparator(a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
@@ -324,21 +304,23 @@ function TreeTable(props) {
           />
         </TableCell>
         <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row.name}
+          {row['event_id']}
 
-          <ExpandMore
-            expand={expanded}
-            onClick={handleExpandClick}
-            aria-expanded={expanded}
-            aria-label="show more"
-          >
-            <ExpandMoreIcon />
-          </ExpandMore>
+          {row['pic_urls'] && row['pic_urls'].length > 0 ? (
+            <ExpandMore
+              expand={expanded}
+              onClick={handleExpandClick}
+              aria-expanded={expanded}
+              aria-label="show more"
+            >
+              <ExpandMoreIcon />
+            </ExpandMore>
+          ) : null}
         </TableCell>
-        <TableCell align="right">{row.calories}</TableCell>
-        <TableCell align="right">{row.fat}</TableCell>
-        <TableCell align="right">{row.carbs}</TableCell>
-        <TableCell align="right">{row.protein}</TableCell>
+        <TableCell align="right">{row['plate_id']}</TableCell>
+        <TableCell align="right">{row['start_time']}</TableCell>
+        <TableCell align="right">{row['evidence_time']}</TableCell>
+        <TableCell align="right">{}</TableCell>
         <TableCell align="right">
           <Button
             id="demo-customized-button"
@@ -387,17 +369,25 @@ function TreeTable(props) {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>One</TableCell>
-                  <TableCell>Two</TableCell>
-                  <TableCell>Three</TableCell>
+                  <TableCell>Category</TableCell>
+                  <TableCell>Value</TableCell>
+                  <TableCell>Category Picture Url</TableCell>
+                  <TableCell>Category Video Url</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                <TableRow>
-                  <TableCell>1</TableCell>
-                  <TableCell>2</TableCell>
-                  <TableCell>3</TableCell>
-                </TableRow>
+                {row['pic_urls'].map((row1) => {
+                  return row1['urls'].map((row2) => {
+                    return (
+                      <TableRow>
+                        <TableCell>{row1['class_name']}</TableCell>
+                        <TableCell>{row2['value']}</TableCell>
+                        <TableCell>{row2['url']}</TableCell>
+                        <TableCell>{}</TableCell>
+                      </TableRow>
+                    );
+                  });
+                })}
               </TableBody>
             </Table>
           </TableCell>
@@ -413,6 +403,24 @@ export default function EnhancedTable() {
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
+
+  const [rows, setRows] = React.useState([]);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      const response = axios.get(API + `api/event_raw_list`, {
+        params: {
+          page,
+          offset: rowsPerPage
+        }
+      });
+      setRows(response.data);
+    } catch (err) {}
+  };
 
   const handleRequestSort = (event, property) => {
     const isAsc = orderBy === property && order === 'asc';

@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { FETCH_BIN_DATA_COUNT, FETCH_MARKER, FILTER_START, SET_FILTER } from './types';
 
-export const API =
-  'http://150.136.10.114:8000/';
+export const API = process.env.NEW_BACKEND_URL;
 export const setFilter = (data) => ({
   type: SET_FILTER,
   payload: data
