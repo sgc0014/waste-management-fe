@@ -37,9 +37,9 @@ import { ToastContainer, toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { Multiselect } from "multiselect-react-dropdown";
 import "react-toastify/dist/ReactToastify.css";
-import Tooltip from "@material-ui/core/Tooltip";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import { Tooltip } from "@mui/material";
 let PageSize = 10;
 
 function LocationTypeGroup() {

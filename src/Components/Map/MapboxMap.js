@@ -107,9 +107,9 @@ const MapboxMap = (props) => {
         )} */}
         {props.edit && props?.polygons
           ? // <Source id="my-data" type="geojson" data={geojson}>
-            //   <Layer {...layerStyle} />
-            // </Source>
-            ""
+          //   <Layer {...layerStyle} />
+          // </Source>
+          ""
           : ""}
       </Map>
     </div>
