@@ -33,7 +33,7 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
-import { CSVLink, CSVDownload } from "react-csv";
+import { CSVLink, CSVDownload } from 'react-csv';
 
 import axios from 'axios';
 
@@ -224,7 +224,7 @@ function EnhancedTableToolbar(props) {
         Save as PDF
       </Button>
       <CSVLink style={{ textDecoration: 'none' }} data={rows}>
-        <Button variant="outlined" sx={{ ml: 2, textDecoration: "none" }}>
+        <Button variant="outlined" sx={{ ml: 2, textDecoration: 'none' }}>
           Save as CSV
         </Button>
       </CSVLink>
@@ -346,7 +346,7 @@ function TreeTable(props) {
         <TableCell align="right">{row['plate_id']}</TableCell>
         <TableCell align="right">{row['start_time']}</TableCell>
         <TableCell align="right">{row['evidence_time']}</TableCell>
-        <TableCell align="right">{ }</TableCell>
+        <TableCell align="right">{}</TableCell>
         <TableCell align="right">
           <Button
             id="demo-customized-button"
@@ -409,7 +409,7 @@ function TreeTable(props) {
                         <TableCell>{row1['class_name']}</TableCell>
                         <TableCell>{row2['value']}</TableCell>
                         <TableCell>{row2['url']}</TableCell>
-                        <TableCell>{ }</TableCell>
+                        <TableCell>{}</TableCell>
                       </TableRow>
                     );
                   });
@@ -428,6 +428,7 @@ export default function EnhancedTable() {
   const [orderBy, setOrderBy] = React.useState('calories');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
+  const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
   const [rows, setRows] = React.useState([]);
@@ -445,10 +446,22 @@ export default function EnhancedTable() {
         }
       });
 
-      console.log(response);
+      setTotalPage(response.data.count);
+      setRows(response.data.data);
+    } catch (err) {}
+  };
 
-      setRows(response.data);
-    } catch (err) { }
+  const fetchDataPaginate = async (page, offset) => {
+    try {
+      const response = await axios.get(API + `api/event_raw_list`, {
+        params: {
+          page,
+          offset
+        }
+      });
+
+      setRows(response.data.data);
+    } catch (err) {}
   };
 
   const handleRequestSort = (event, property) => {
@@ -487,19 +500,22 @@ export default function EnhancedTable() {
   };
 
   const handleChangePage = (event, newPage) => {
+    newPage = newPage + 1;
     setPage(newPage);
+    fetchDataPaginate(newPage, rowsPerPage);
   };
 
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
+    setPage(1);
+    fetchDataPaginate(1, rowsPerPage);
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+    page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
   return (
     <LayoutContainer>
@@ -508,7 +524,7 @@ export default function EnhancedTable() {
           <EnhancedTableToolbar numSelected={selected.length} rows={rows} />
           <TableContainer>
             <Table
-              sx={{ minWidth: 750 }}
+              sx={{ minWidth: 500 }}
               aria-labelledby="tableTitle"
               size={'medium'}
             >
@@ -521,8 +537,6 @@ export default function EnhancedTable() {
                 rowCount={rows.length}
               />
               <TableBody>
-                {/* if you don't need to support IE11, you can replace the `stableSort` call with:
-                 rows.sort(getComparator(order, orderBy)).slice() */}
                 {rows.map((row, index) => {
                   return (
                     <TreeTable
@@ -534,24 +548,24 @@ export default function EnhancedTable() {
                     />
                   );
                 })}
-                {emptyRows > 0 && (
+                {emptyRows && !rows.length > 0 && (
                   <TableRow
                     style={{
                       height: 53 * emptyRows
                     }}
                   >
-                    <TableCell colSpan={6} />
+                    <TableCell colSpan={7} />
                   </TableRow>
                 )}
               </TableBody>
             </Table>
           </TableContainer>
           <TablePagination
-            rowsPerPageOptions={[5, 10, 25]}
+            rowsPerPageOptions={[10, 25, 50]}
             component="div"
-            count={rows.length}
+            count={totalPage}
             rowsPerPage={rowsPerPage}
-            page={page}
+            page={page - 1}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
           />

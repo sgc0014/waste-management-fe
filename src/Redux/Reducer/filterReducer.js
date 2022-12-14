@@ -356,7 +356,7 @@ const initialState = {
 
 
   selectedCapacityOptions: [],
-  selectBinPosition: [],
+  selectBinPositionOptions: [],
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
 
@@ -411,7 +411,7 @@ const initialState = {
 
     ],
 
-  binPosition:
+  binPositionOptions:
     [
       {
         name: 'position_open',

@@ -1,6 +1,6 @@
-import { Button, FormControl, FormLabel, Grid, MenuItem, OutlinedInput, Select, Typography } from '@mui/material';
+import { Autocomplete, Button, FormControl, FormLabel, Grid, MenuItem, OutlinedInput, Select, TextField, Typography } from '@mui/material';
 import { Box, useTheme } from '@mui/system';
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
 
@@ -49,15 +49,20 @@ function FilterMenu({ open, handleClose }) {
 
 
 
-  const { zones, destinations, vechiles } = useSelector((state) => state.filterReducer);
 
+  const { zones, destinations, vechiles, selectedCity, selectedZone, selectedVechile } = useSelector((state) => state.filterReducer);
 
+  useEffect(() => {
+    setFilterCity(selectedCity)
+    setFilterZone(selectedZone)
+    setFilterVechile(selectedVechile)
+
+  }, [selectedCity, selectedVechile, selectedZone])
 
   const dispatch = useDispatch()
-  const handleCityFilter = (event, name) => {
-    const {
-      target: { value }
-    } = event;
+
+  const handleCityFilter = (value, name) => {
+
     if (name === 'destination') {
 
       dispatch(
@@ -122,6 +127,7 @@ function FilterMenu({ open, handleClose }) {
     handleClose()
     dispatch(filterStart())
   }
+
   return (
     <Box sx={{ p: 1 }}>
       <Typography sx={{ p: 2 }}>Filter Option</Typography>
@@ -130,105 +136,80 @@ function FilterMenu({ open, handleClose }) {
         <Grid item xs={6}>
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>City</FormLabel>
-            
-            <Select
+            <Autocomplete
               multiple
-              displayEmpty
+              fullWidth
+              id="destination-select-demo"
+              options={destinations}
+              autoHighlight
+              getOptionLabel={(option) => option}
               value={filterCity}
-              onChange={(e) => handleCityFilter(e, 'destination')}
-              input={<OutlinedInput />}
-              renderValue={(selected) => {
-                if (selected.length === 0) {
-                  return <em>Placeholder</em>;
-                }
-
-                return selected.join(', ');
+              onChange={(e, value) => {
+                handleCityFilter(value, 'destination')
               }}
-              MenuProps={MenuProps}
-              inputProps={{ 'aria-label': 'Without label' }}
-            >
-              <MenuItem disabled value="">
-                <em>Placeholder</em>
-              </MenuItem>
-              {destinations.map((name) => (
-                <MenuItem
-                  key={name}
-                  value={name}
-                  style={getStyles(name, filterCity, theme)}
-                >
-                  {name}
-                </MenuItem>
-              ))}
-            </Select>
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  inputProps={{
+                    ...params.inputProps,
+                  }}
+                />
+              )}
+            />
+
           </FormControl>
         </Grid>
 
         <Grid item xs={6}>
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>Zones</FormLabel>
-            <Select
+            <Autocomplete
               multiple
-              displayEmpty
+              fullWidth
+              id="zone-select-demo"
+              options={zones}
+              autoHighlight
+              getOptionLabel={(option) => option}
               value={filterZone}
-              onChange={(e) => handleCityFilter(e, 'zone')}
-              input={<OutlinedInput />}
-              renderValue={(selected) => {
-                if (selected.length === 0) {
-                  return <em>Placeholder</em>;
-                }
-
-                return selected.join(', ');
+              onChange={(e, value) => {
+                handleCityFilter(value, 'zone')
               }}
-              MenuProps={MenuProps}
-              inputProps={{ 'aria-label': 'Without label' }}
-            >
-              <MenuItem disabled value="">
-                <em>Placeholder</em>
-              </MenuItem>
-              {zones.map((name) => (
-                <MenuItem
-                  key={name}
-                  value={name}
-                  style={getStyles(name, filterZone, theme)}
-                >
-                  {name}
-                </MenuItem>
-              ))}
-            </Select>
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  inputProps={{
+                    ...params.inputProps,
+                  }}
+                />
+              )}
+            />
+
           </FormControl>
         </Grid>
         <Grid item xs={6}>
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>Vechile</FormLabel>
-            <Select
+            <Autocomplete
               multiple
-              displayEmpty
+              fullWidth
+              id="vechile-select-demo"
+              options={vechiles}
+              autoHighlight
+              getOptionLabel={(option) => option}
               value={filterVechile}
-              onChange={(e) => handleCityFilter(e, 'vechile')}
-              input={<OutlinedInput />}
-              renderValue={(selected) => {
-                if (selected.length === 0) {
-                  return <em>Placeholder</em>;
-                }
-
-                return selected.join(', ');
+              onChange={(e, value) => {
+                handleCityFilter(value, 'vechile')
               }}
-              MenuProps={MenuProps}
-              inputProps={{ 'aria-label': 'Without label' }}
-            >
-              <MenuItem disabled value="">
-                <em>Placeholder</em>
-              </MenuItem>
-              {vechiles.map((name) => (
-                <MenuItem
-                  key={name}
-                  value={name}
-                  style={getStyles(name, filterVechile, theme)}
-                >
-                  {name}
-                </MenuItem>
-              ))}
-            </Select>
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  inputProps={{
+                    ...params.inputProps,
+                  }}
+                />
+              )}
+            />
+
           </FormControl>
         </Grid>
       </Grid>
