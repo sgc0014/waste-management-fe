@@ -104,11 +104,11 @@ const MapboxPolygon = (props) => {
                 </Marker>
                 <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} />
                 {console.log("layers list ==> ", Layers)}
-                {Layers.length > 0 && Layers.map((layer, key) => (
+                {/* {Layers.length > 0 && Layers.map((layer, key) => (
                     <Source id="my-data" type="geojson" data={layer}>
                         <Layer {...layerStyle} />
                     </Source>
-                ))}
+                ))} */}
             </Map>
         </div>
 
