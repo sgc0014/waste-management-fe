@@ -216,7 +216,7 @@ function Dashboard() {
               {console.log('liftData', liftData)}
               <CardOverview
                 title="Total Lifts"
-                total={_.sumBy(liftData, 'value') ?? 0}
+                total={_.sumBy(liftData, 'VALUE') ?? 0}
                 filter={selectedRange?.name}
                 chartConfig={liftSource.chart}
                 data={liftSource.data}
@@ -249,7 +249,7 @@ function Dashboard() {
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Size"
-                total={_.sumBy(binData, 'value') ?? 0}
+                total={_.sumBy(sizeData, 'value') ?? 0}
 
                 filter={selectedRange?.name}
                 data={sizeSource?.data}
