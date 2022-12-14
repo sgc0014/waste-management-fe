@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { styled, alpha } from '@mui/material/styles';
-import Header from "../../Components/Header";
+import Header from '../../Components/Header';
 // import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
@@ -311,7 +311,7 @@ function TreeTable(props) {
         <TableCell component="th" id={labelId} scope="row" padding="none">
           {row['EVENT_ID']}
 
-          {row['pic_urls'] && row['pic_urls'].length > 0 ? (
+          {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
             <ExpandMore
               expand={expanded}
               onClick={handleExpandClick}
@@ -326,7 +326,7 @@ function TreeTable(props) {
         <TableCell align="right">{row['START_TIME']}</TableCell>
         <TableCell align="right">{row['END_TIME']}</TableCell>
         <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
-        <TableCell align="right">{ }</TableCell>
+        <TableCell align="right">{}</TableCell>
         <TableCell align="right">
           <Button
             id="demo-customized-button"
@@ -389,7 +389,7 @@ function TreeTable(props) {
                         <TableCell>{row1['class_name']}</TableCell>
                         <TableCell>{row2['value']}</TableCell>
                         <TableCell>{row2['url']}</TableCell>
-                        <TableCell>{ }</TableCell>
+                        <TableCell>{}</TableCell>
                       </TableRow>
                     );
                   });
@@ -428,7 +428,7 @@ export default function EnhancedTable() {
 
       setTotalPage(response.data.count);
       setRows(response.data.data);
-    } catch (err) { }
+    } catch (err) {}
   };
 
   const fetchDataPaginate = async (page, offset) => {
@@ -441,7 +441,7 @@ export default function EnhancedTable() {
       });
 
       setRows(response.data.data);
-    } catch (err) { }
+    } catch (err) {}
   };
 
   const handleRequestSort = (event, property) => {
@@ -462,7 +462,7 @@ export default function EnhancedTable() {
   const handleClick = (event, EVENT_ID) => {
     const selectedIndex = selected.indexOf(EVENT_ID);
     let newSelected = [];
-    console.log(newSelected)
+    console.log(newSelected);
     if (selectedIndex === -1) {
       newSelected = newSelected.concat(selected, EVENT_ID);
     } else if (selectedIndex === 0) {
@@ -475,7 +475,7 @@ export default function EnhancedTable() {
         selected.slice(selectedIndex + 1)
       );
     }
-    console.log(newSelected)
+    console.log(newSelected);
 
     setSelected(newSelected);
   };
