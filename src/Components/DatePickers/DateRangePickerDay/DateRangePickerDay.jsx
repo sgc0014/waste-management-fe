@@ -85,8 +85,8 @@ const DateRangePickerDayRoot = styled('div', {
   ...(ownerState.isHighlighting &&
     !ownerState.outsideCurrentMonth && {
       borderRadius: 0,
-      color: theme.palette.primary.contrastText,
-      backgroundColor: alpha(theme.palette.primary.light, 0.6),
+      color: theme.palette.text.primary,
+      backgroundColor: '#F1F1F1',
       '&:first-of-type': startBorderStyle,
       '&:last-of-type': endBorderStyle
     }),
@@ -153,16 +153,16 @@ const DateRangePickerDayDay = styled(PickersDay, {
   ...(!ownerState.selected && {
     backgroundColor: 'transparent'
   }),
+
   ...(!ownerState.isHighlighting && {
     '&:hover': {
       border: `1px solid ${theme.palette.grey[500]}`
     }
   }),
+
   ...(!ownerState.selected &&
     ownerState.isHighlighting && {
-      color: theme.palette.getContrastText(
-        alpha(theme.palette.primary.light, 0.6)
-      )
+      color: theme.palette.text.primary
     })
 }));
 

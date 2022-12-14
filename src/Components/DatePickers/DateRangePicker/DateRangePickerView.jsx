@@ -1,36 +1,25 @@
-import * as React from 'react';
-import PropTypes from 'prop-types';
 import {
-  useUtils,
-  WrapperVariantContext,
-  MobileKeyboardInputView,
   defaultReduceAnimations,
-  ExportedCalendarPickerProps,
+  MobileKeyboardInputView,
   useCalendarState,
-  PickerStatePickerProps,
-  DayPickerProps
+  useUtils,
+  WrapperVariantContext
 } from '@mui/x-date-pickers/internals';
-import {
-  DateRange,
-  CurrentlySelectingRangeEndProps
-} from '../internal/models/dateRange';
+import PropTypes from 'prop-types';
+import * as React from 'react';
 import { isRangeValid } from '../internal/utils/date-utils';
+import { getReleaseInfo } from '../internal/utils/releaseInfo';
 import { calculateRangeChange } from './date-range-manager';
+import {
+  DateRangePickerInput
+} from './DateRangePickerInput';
 import { DateRangePickerToolbar } from './DateRangePickerToolbar';
 import {
-  DateRangePickerViewMobile,
-  DateRangePickerViewMobileSlotsComponent,
-  DateRangePickerViewMobileSlotsComponentsProps
-} from './DateRangePickerViewMobile';
-import {
-  DateRangePickerInput,
-  DateRangeInputProps
-} from './DateRangePickerInput';
-import {
-  DateRangePickerViewDesktop,
-  ExportedDesktopDateRangeCalendarProps
+  DateRangePickerViewDesktop
 } from './DateRangePickerViewDesktop';
-import { getReleaseInfo } from '../internal/utils/releaseInfo';
+import {
+  DateRangePickerViewMobile
+} from './DateRangePickerViewMobile';
 
 const releaseInfo = getReleaseInfo();
 

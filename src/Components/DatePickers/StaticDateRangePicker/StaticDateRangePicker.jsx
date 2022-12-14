@@ -1,25 +1,16 @@
-import * as React from 'react';
-import PropTypes from 'prop-types';
 import {
   PickerStaticWrapper,
-  usePickerState,
-  StaticPickerProps,
-  PickersStaticWrapperSlotsComponent,
-  DateInputSlotsComponent,
-  PickersStaticWrapperSlotsComponentsProps
+  usePickerState
 } from '@mui/x-date-pickers/internals';
-import { useDateRangeValidation } from '../internal/hooks/validation/useDateRangeValidation';
+import PropTypes from 'prop-types';
+import * as React from 'react';
+import { DateRangePickerView } from '../DateRangePicker/DateRangePickerView';
 import {
-  DateRangePickerView, 
-  DateRangePickerViewSlotsComponent,
-  DateRangePickerViewSlotsComponentsProps
-} from '../DateRangePicker/DateRangePickerView';
-import { getReleaseInfo } from '../internal/utils/releaseInfo';
-import {
-  useDateRangePickerDefaultizedProps,
-  BaseDateRangePickerProps,
-  dateRangePickerValueManager
+  dateRangePickerValueManager,
+  useDateRangePickerDefaultizedProps
 } from '../DateRangePicker/shared';
+import { useDateRangeValidation } from '../internal/hooks/validation/useDateRangeValidation';
+import { getReleaseInfo } from '../internal/utils/releaseInfo';
 
 const releaseInfo = getReleaseInfo();
 
@@ -34,14 +25,14 @@ const releaseInfo = getReleaseInfo();
  * - [StaticDateRangePicker API](https://mui.com/x/api/date-pickers/static-date-range-picker/)
  */
 export const StaticDateRangePicker = React.forwardRef(
-  function StaticDateRangePicker(
-    inProps,
-    ref 
-  ) {
-    const props = useDateRangePickerDefaultizedProps(inProps, 'MuiStaticDateRangePicker');
+  function StaticDateRangePicker(inProps, ref) {
+    const props = useDateRangePickerDefaultizedProps(
+      inProps,
+      'MuiStaticDateRangePicker'
+    );
 
     const [currentlySelectingRangeEnd, setCurrentlySelectingRangeEnd] =
-      React.useState<'start' | 'end'>('start');
+      React.useState('start');
 
     const validationError = useDateRangeValidation(props);
 

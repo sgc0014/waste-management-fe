@@ -1,18 +1,19 @@
-import { Chip, IconButton, styled, Tab, Tabs, Typography as MuiTypography } from '@mui/material';
+import { Chip, IconButton, styled, Tab, Tabs, TextField, Typography as MuiTypography } from '@mui/material';
 import { Box } from '@mui/system'
-import React, { Fragment, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import Slider from "react-slick";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { CalendarPicker, LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
+import { CalendarPicker, LocalizationProvider, StaticDateRangePicker } from '../../../Components/DatePickers';
+import { AdapterMoment } from '../../../Components/DatePickers/AdapterMoment';
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
+import moment from 'moment';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -67,16 +68,75 @@ const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
 );
 function Calendar() {
   const [value, setValue] = useState(0);
-  const [date, setDate] = useState();
+  const [date, setDate] = useState([null, null]);
+  const [selectedCalendarChip, setSelectedCalendarChip] = useState({
+    name: 'Exact Dates',
+  });
 
+  const dispatch = useDispatch()
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
   const { dates, selectedDate } = useSelector((state) => state.filterReducer);
+  useEffect(() => {
+    if (value === 1 && date.length === 2 && date[0] && date[1]) {
+
+      dispatch(setFilter(
+        {
+          name: "selectedDate",
+          value: {
+            name: '2022',
+            dateFrom: date[0].format('YYYY-MM-DD'),
+            dateTo: date[1].format('YYYY-MM-DD')
+          }
+        }))
+    }
+  }, [date])
+
+  const calendarChip = [
+    {
+      name: 'Exact Dates',
+    },
+    {
+      name: 'Last 7 Days',
+      value: [
+        moment().subtract(7, 'days'),
+        moment(),
+
+      ]
+    },
+    {
+      name: 'Last 14 Days',
+      value: [
+        moment().subtract(14, 'days'),
+        moment(),
+
+      ]
+    },
+    {
+      name: 'Last 30 Days',
+      value: [
+        moment().subtract(30, 'days'),
+        moment(),
+
+      ]
+    }
+  ]
+  const handleCalendarChipClick = (calendarData) => {
+    if (calendarData && calendarData?.value) {
+      setSelectedCalendarChip(calendarData)
+    } else {
+      setSelectedCalendarChip({
+        name: 'Exact Dates',
+      })
+
+    }
+
+  }
 
   return (
     <Box >
-      {/* <StyledTabs
+      <StyledTabs
         value={value}
         onChange={handleChange}
       >
@@ -84,7 +144,7 @@ function Calendar() {
         />
         <StyledTab label="Choose Start & End Date" />
 
-      </StyledTabs> */}
+      </StyledTabs>
       {
         value === 0 ?
           <Box>
@@ -93,31 +153,38 @@ function Calendar() {
           :
           <Box>
             <LocalizationProvider dateAdapter={AdapterMoment}>
-              <Box display={'flex'}>
+              <Box display={'flex'} justifyContent={'center'} pt={'46px'}>
 
-                <CalendarPicker
-                  date={date} onChange={(newDate) => setDate(newDate)}
-
-
+                <StaticDateRangePicker
+                  disableFuture
+                  displayStaticWrapperAs="desktop"
+                  value={date}
+                  onChange={(newValue) => {
+                    setDate(newValue);
+                  }}
+                  renderInput={(startProps, endProps) => (
+                    <React.Fragment>
+                      <TextField {...startProps} />
+                      <Box sx={{ mx: 2 }}> to </Box>
+                      <TextField {...endProps} />
+                    </React.Fragment>
+                  )}
                 />
-                <CalendarPicker
-                  date={date} onChange={(newDate) => setDate(newDate)}
 
-
-                />
               </Box>
             </LocalizationProvider>
-            {console.log("selectedDate", selectedDate)}
-            <Box p={'10px 0'} display={'flex'} gap={'27px'}>
-              {dates.map(date => (
-                <Chip sx={{ opacity: date?.name === selectedDate?.name ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
-                  <Typography1>{date?.name}</Typography1>
-                } />
+            {/* <Box p={'10px 0'} display={'flex'} gap={'27px'}>
+              {calendarChip.map(calendarData => (
+                <Chip
+                  onClick={() => handleCalendarChipClick(calendarData)}
+                  sx={{ opacity: calendarData?.name === selectedCalendarChip?.name ? '1' : '0.2', border: '1px solid #181C32' }} variant="outlined" label={
+                    <Typography1>{date?.name}</Typography1>
+                  } />
               ))}
 
 
 
-            </Box>
+            </Box> */}
           </Box>
       }
 

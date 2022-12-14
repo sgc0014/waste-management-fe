@@ -1,31 +1,26 @@
-import * as React from 'react';
 import { styled } from '@mui/material/styles';
 import {
-  useDefaultDates,
-  useUtils,
-  useLocaleText,
-  ExportedDateValidationProps,
-  PickersArrowSwitcher,
-  ExportedArrowSwitcherProps,
-  usePreviousMonthDisabled,
-  useNextMonthDisabled,
-  DayPicker,
   buildDeprecatedPropsWarning,
-  DayPickerProps,
-  DAY_MARGIN
+  DayPicker,
+  DAY_MARGIN,
+  PickersArrowSwitcher,
+  useDefaultDates,
+  useLocaleText,
+  useNextMonthDisabled,
+  usePreviousMonthDisabled,
+  useUtils
 } from '@mui/x-date-pickers/internals';
-import { calculateRangePreview } from './date-range-manager';
-import { DateRange } from '../internal/models';
+import * as React from 'react';
 import {
-  DateRangePickerDay,
-  DateRangePickerDayProps
+  DateRangePickerDay
 } from '../DateRangePickerDay';
 import {
-  isWithinRange,
+  isEndOfRange,
   isStartOfRange,
-  isEndOfRange
+  isWithinRange
 } from '../internal/utils/date-utils';
 import { doNothing } from '../internal/utils/utils';
+import { calculateRangePreview } from './date-range-manager';
 
 const DateRangePickerViewDesktopRoot = styled('div')({
   display: 'flex',
