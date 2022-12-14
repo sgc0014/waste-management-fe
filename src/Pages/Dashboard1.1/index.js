@@ -19,7 +19,7 @@ function Dashboard() {
     capacityOptions,
     binColorOptions,
     binSizeOptions,
-    binPosition,
+    binPositionOptions,
     positionData,
     colorData,
     binData,
@@ -240,7 +240,7 @@ function Dashboard() {
                 data={positionSource?.data}
                 chartConfig={positionSource.chart}
                 name={'selectBinPosition'}
-                options={positionData}
+                options={binPositionOptions}
                 total={_.sumBy(positionData, 'value') ?? 0}
                 handleFilter={handleFilter}
               />
