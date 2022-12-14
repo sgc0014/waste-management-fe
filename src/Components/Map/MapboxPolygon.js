@@ -4,12 +4,29 @@ import ReactMapboxGl, { Marker, GeoJSONLayer } from "react-mapbox-gl";
 import DrawControl from "react-mapbox-gl-draw";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import "../../Css/PolygonGoogleMap.css";
+import { Source, Layer } from 'react-map-gl';
 import GeoJsonModel from "./GeoJsonModel";
 
 const Map = ReactMapboxGl({
     accessToken:
         "pk.eyJ1IjoicHJvamFpeCIsImEiOiJjbDhqdG5sY3gwY2Q5M3hrbHZjdGdkamJzIn0.mPhWGNCZrBI_oPHREwVNsw"
 });
+
+const layerStyle = {
+    id: 'point',
+    type: 'circle',
+    paint: {
+        'circle-radius': 10,
+        'circle-color': '#007cbf'
+    }
+};
+
+const geojson = {
+    type: 'FeatureCollection',
+    features: [
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [-122.4, 37.8] } }
+    ]
+};
 
 const MapboxPolygon = (props) => {
     const [lat, setlat] = useState(-34.397);
@@ -47,6 +64,7 @@ const MapboxPolygon = (props) => {
 
     useEffect(() => {
         if (props?.coordinates?.polygon_latlng.length > 0) {
+            setLayers([]);
             props?.coordinates?.polygon_latlng.map((data) => {
                 setLayers(current => [...current, new GeoJsonModel(data)]);
                 // setLayers(props?.coordinates?.polygon_latlng);
@@ -86,9 +104,11 @@ const MapboxPolygon = (props) => {
                 </Marker>
                 <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} />
                 {console.log("layers list ==> ", Layers)}
-                {Layers.map((layer, key) => (
-                    <GeoJSONLayer key={key} data={layer} />
-                ))}
+                {/* {Layers.length > 0 && Layers.map((layer, key) => (
+                    <Source id="my-data" type="geojson" data={layer}>
+                        <Layer {...layerStyle} />
+                    </Source>
+                ))} */}
             </Map>
         </div>
 

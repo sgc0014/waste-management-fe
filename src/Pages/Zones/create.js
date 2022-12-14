@@ -1034,7 +1034,8 @@ const AddZone = () => {
                         onClick={(e) => {
                           document
                             .querySelector(
-                              ".zone-map .gmnoprint[role='menubar'] div:last-child button"
+                              // ".zone-map .gmnoprint[role='menubar'] div:last-child button"
+                              ".zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_polygon"
                             )
                             .click();
                         }}
@@ -1045,7 +1046,10 @@ const AddZone = () => {
                       <button
                         onClick={(e) => {
                           document
-                            .querySelector(".zone-map .delete-polygon")
+                            .querySelector(
+                              // ".zone-map .delete-polygon"
+                              ".zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_trash"
+                            )
                             .click();
                         }}
                         className={!MapEditMode ? "anchorDisabled" : ""}
