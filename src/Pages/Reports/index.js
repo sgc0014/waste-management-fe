@@ -363,6 +363,8 @@ function TreeTable(props) {
                 endIcon={<ExpandMoreIcon />}
                 aria-expanded={expanded}
                 aria-label="show more"
+                disableRipple
+
               >
                 {row['EVENT_ID']}
               </ExpandMore>
