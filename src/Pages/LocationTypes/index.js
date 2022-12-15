@@ -272,7 +272,7 @@ function LocationTypes() {
         }
       )
       .then((response) => {
-        setcreatedbyLocationTypeEdit(response?.data?.created_by?.username  + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
+        setcreatedbyLocationTypeEdit(response?.data?.created_by?.username + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
         setlocationTypeAttributeEdit(response.data.attribute);
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);
@@ -1214,7 +1214,7 @@ function LocationTypes() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={CurrentPageLocationTypes}
-                        totalCount={allLocationType?.results?.length}
+                        totalCount={FilteredLocationTypes?.length}
                         pageSize={PageSize}
                         onPageChange={(page) =>
                           setCurrentPageLocationTypes(page)

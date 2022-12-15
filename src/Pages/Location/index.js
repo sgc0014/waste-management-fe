@@ -751,28 +751,29 @@ function Location() {
     }));
   }
 
-  useEffect(() => {
+  const handleAssignCustomer = (data) => {
+    setCustomerGroups(data);
     let tempCustomers = [];
-    CustomerGroups &&
-      CustomerGroups?.map((data) => tempCustomers.push(data.id));
+    data &&
+      data?.map((singleData) => tempCustomers.push(singleData.id));
     let queryString = "";
     if (tempCustomers.length > 0) {
       queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
     }
     dispatch(getLocationTypesList(queryString));
-  }, [CustomerGroups])
+  }
 
-  useEffect(() => {
+  const handleEditAssignCustomer = (data) => {
+    setEditCustomerGroups(data);
     let tempCustomers = [];
-    if (EditCustomerGroups) {
-      EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
-      let queryString = "";
-      if (tempCustomers.length > 0) {
-        queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
-      }
-      dispatch(getLocationTypesList(queryString));
+    data &&
+      data?.map((singleData) => tempCustomers.push(singleData.id));
+    let queryString = "";
+    if (tempCustomers.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
     }
-  }, [EditCustomerGroups])
+    dispatch(getLocationTypesList(queryString));
+  }
 
   return (
     <LayoutContainer>
@@ -816,8 +817,8 @@ function Location() {
                             displayValue="name"
                             ref={addAssignCustomerRef}
                             selectedValues={CustomerGroups}
-                            onSelect={(data) => setCustomerGroups(data)}
-                            onRemove={(data) => setCustomerGroups(data)}
+                            onSelect={(data) => handleAssignCustomer(data)}
+                            onRemove={(data) => handleAssignCustomer(data)}
                           />
                           <div className="position-relative">
                             {" "}
@@ -1085,8 +1086,8 @@ function Location() {
                                 displayValue="name"
                                 ref={editAssignCustomerRef}
                                 selectedValues={EditCustomerGroups}
-                                onSelect={(data) => setEditCustomerGroups(data)}
-                                onRemove={(data) => setEditCustomerGroups(data)}
+                                onSelect={(data) => handleEditAssignCustomer(data)}
+                                onRemove={(data) => handleEditAssignCustomer(data)}
                               />
                             )}
                             <div className="position-relative">
@@ -1657,7 +1658,7 @@ function Location() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={allLocation?.results?.length}
+                        totalCount={FilteredLocations?.length}
                         pageSize={PageSize}
                         onPageChange={(page) => setCurrentPage(page)}
                       />

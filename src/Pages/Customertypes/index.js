@@ -667,7 +667,7 @@ function Customertypes() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={allCustomerType?.results?.length}
+                        totalCount={FilteredCustomerTypes?.length}
                         pageSize={PageSize}
                         onPageChange={(page) => setCurrentPage(page)}
                       />
