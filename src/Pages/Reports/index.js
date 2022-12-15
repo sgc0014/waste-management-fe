@@ -33,6 +33,8 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
+import Avatar from '@mui/material/Avatar';
+
 import { CSVLink, CSVDownload } from 'react-csv';
 
 import axios from 'axios';
@@ -202,10 +204,13 @@ function EnhancedTableToolbar(props) {
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
       </Button>
-      <CSVLink style={{ textDecoration: 'none' }} data={rows.map(row => ({
-        ...row,
-        'PIC_URLS': JSON.stringify(row['PIC_URLS'])
-      }))}>
+      <CSVLink
+        style={{ textDecoration: 'none' }}
+        data={rows.map((row) => ({
+          ...row,
+          PIC_URLS: JSON.stringify(row['PIC_URLS'])
+        }))}
+      >
         <Button variant="outlined" sx={{ ml: 2, textDecoration: 'none' }}>
           Save as CSV
         </Button>
@@ -390,8 +395,21 @@ function TreeTable(props) {
                       <TableRow>
                         <TableCell>{row1['class_name']}</TableCell>
                         <TableCell>{row2['value']}</TableCell>
-                        <TableCell>{row2['url']}</TableCell>
-                        <TableCell>{ }</TableCell>
+                        <TableCell>
+                          <a
+                            href={row2['url']}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <Avatar
+                              alt={row2['value']}
+                              src={row2['url']}
+                              sx={{ width: 148, height: 148 }}
+                              variant="rounded"
+                            />
+                          </a>
+                        </TableCell>
+                        <TableCell>{}</TableCell>
                       </TableRow>
                     );
                   });
@@ -430,7 +448,7 @@ export default function EnhancedTable() {
 
       setTotalPage(response.data.count);
       setRows(response.data.data);
-    } catch (err) { }
+    } catch (err) {}
   };
 
   const fetchDataPaginate = async (page, offset) => {
@@ -443,7 +461,7 @@ export default function EnhancedTable() {
       });
 
       setRows(response.data.data);
-    } catch (err) { }
+    } catch (err) {}
   };
 
   const handleRequestSort = (event, property) => {
