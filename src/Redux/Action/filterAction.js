@@ -156,7 +156,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
         });
       });
     }
-    let binData = binFilterResponse?.data?.bin_unique ?? [];
+
     let positionData = binFilterResponse?.data?.position ?? [];
     let colorData = binFilterResponse?.data?.color ?? [];
     let capacityData = binFilterResponse?.data?.capacity ?? [];
@@ -179,8 +179,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
         positionData,
         colorData,
         capacityData,
-        sizeData,
-        binData
+        sizeData
       })
     );
   } catch (error) {
