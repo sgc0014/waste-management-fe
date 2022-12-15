@@ -411,7 +411,7 @@ function TreeTable(props) {
                               />
                             </a>
                           </TableCell>
-                          <TableCell>{}</TableCell>
+                          <TableCell>{ }</TableCell>
                         </TableRow>
                       );
                     });
@@ -420,9 +420,9 @@ function TreeTable(props) {
                   return (
                     <TableRow>
                       <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
                     </TableRow>
                   );
                 })}
@@ -463,7 +463,7 @@ export default function EnhancedTable() {
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [destinations]);
 
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
@@ -472,8 +472,8 @@ export default function EnhancedTable() {
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : destinations.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        );
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      );
 
     let finalVechile = [];
 
@@ -484,8 +484,8 @@ export default function EnhancedTable() {
     } else {
       finalVechile = !!selectedVechile.length
         ? selectedVechile.reduce(
-            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-          )
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        )
         : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
     }
 
@@ -545,7 +545,7 @@ export default function EnhancedTable() {
 
       setTotalPage(response.data.count);
       setRows(response.data.data);
-    } catch (err) {}
+    } catch (err) { }
   };
 
   const fetchDataPaginate = async (page, offset) => {
@@ -561,7 +561,7 @@ export default function EnhancedTable() {
       });
 
       setRows(response.data.data);
-    } catch (err) {}
+    } catch (err) { }
   };
 
   const handleRequestSort = async (event, property) => {
@@ -583,7 +583,7 @@ export default function EnhancedTable() {
       });
 
       setRows(response.data.data);
-    } catch (err) {}
+    } catch (err) { }
   };
 
   const handleSelectAllClick = (event) => {
@@ -667,7 +667,7 @@ export default function EnhancedTable() {
                     />
                   );
                 })}
-                {emptyRows && !rows.length > 0 && (
+                {!!emptyRows && !rows.length > 0 && (
                   <TableRow
                     style={{
                       height: 53 * emptyRows
