@@ -194,25 +194,26 @@ function EnhancedTableToolbar(props) {
   const ref = React.useRef();
 
   const generateCSV = async () => {
-    console.log('generateCSV');
-    const csvData = rows.map((row) => {
-      return {
-        EVENT_ID: row.EVENT_ID,
-        PLATE_ID: row.PLATE_ID,
-        EVENT_START: row.EVENT_START,
-        EVENT_END: row.EVENT_END,
-        TOTAL_BINS: row.TOTAL_BINS
-      };
-    });
-    console.log(csvData);
+    alert('Generating CSV');
 
     const filterQueryParams = props.filterParamsData();
 
-    await axios.get('/api/get_csv', {
-      params: {
-        ...filterQueryParams
-      }
-    });
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.download = 'report_' + new Date().getTime();
+    axios
+      .get('/api/get_csv', {
+        params: {
+          ...filterQueryParams
+        },
+        responseType: 'blob'
+      })
+      .then((res) => {
+        link.href = URL.createObjectURL(
+          new Blob([res.data], { type: 'text/csv' })
+        );
+        link.click();
+      });
   };
 
   return (
@@ -660,7 +661,11 @@ export default function EnhancedTable() {
     <LayoutContainer>
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
-          <EnhancedTableToolbar numSelected={selected.length} rows={rows} />
+          <EnhancedTableToolbar
+            numSelected={selected.length}
+            rows={rows}
+            filterParamsData={filterParamsData}
+          />
           <TableContainer>
             <Table
               sx={{ minWidth: 500 }}
@@ -674,7 +679,6 @@ export default function EnhancedTable() {
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
                 rowCount={rows.length}
-                filterParamsData={filterParamsData}
               />
               <TableBody>
                 {rows.map((row, index) => {

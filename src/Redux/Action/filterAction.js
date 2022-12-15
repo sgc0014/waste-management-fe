@@ -293,10 +293,29 @@ export const filterStart = () => async (dispatch, getState) => {
         params: filterQueryParams
       })
     ]);
+
+    let averageBin = [];
+    let averageLift = [];
+
+    if (averageResponse?.data) {
+      averageResponse?.data?.forEach((data) => {
+        averageBin.push({
+          label: data?.PLATE_ID,
+          value: data?.AVERAGE_BINS
+        });
+        averageLift.push({
+          label: data?.PLATE_ID,
+          value: data?.AVERAGE_LIFTS
+        });
+      });
+    }
+
     let positionData = filterResponse?.data?.position ?? [];
     let colorData = filterResponse?.data?.color ?? [];
     let capacityData = filterResponse?.data?.capacity ?? [];
     let sizeData = filterResponse?.data?.size ?? [];
+
+    dispatch(fetchMarker(mapResponse?.data));
 
     dispatch(
       fetchBinDataCountSuccess({
@@ -305,10 +324,13 @@ export const filterStart = () => async (dispatch, getState) => {
         positionData,
         colorData,
         capacityData,
-        sizeData
+        sizeData,
+        averageData: {
+          averageBin,
+          averageLift
+        }
       })
     );
-    dispatch(fetchMarker(mapResponse?.data));
   } catch (error) {
     console.log('error', error);
     dispatch(filterFail());
