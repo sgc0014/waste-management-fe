@@ -193,6 +193,29 @@ function EnhancedTableToolbar(props) {
   const { numSelected, rows } = props;
   const ref = React.useRef();
 
+  const generateCSV = async () => {
+    alert('Generating CSV');
+
+    const filterQueryParams = props.filterParamsData();
+
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.download = 'report_' + new Date().getTime();
+    axios
+      .get('/api/get_csv', {
+        params: {
+          ...filterQueryParams
+        },
+        responseType: 'blob'
+      })
+      .then((res) => {
+        link.href = URL.createObjectURL(
+          new Blob([res.data], { type: 'text/csv' })
+        );
+        link.click();
+      });
+  };
+
   return (
     <Toolbar
       sx={{
@@ -219,17 +242,14 @@ function EnhancedTableToolbar(props) {
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
       </Button>
-      <CSVLink
-        style={{ textDecoration: 'none' }}
-        data={rows.map((row) => ({
-          ...row,
-          PIC_URLS: JSON.stringify(row['PIC_URLS'])
-        }))}
+
+      <Button
+        variant="outlined"
+        sx={{ ml: 2, textDecoration: 'none' }}
+        onClick={generateCSV}
       >
-        <Button variant="outlined" sx={{ ml: 2, textDecoration: 'none' }}>
-          Save as CSV
-        </Button>
-      </CSVLink>
+        Save as CSV
+      </Button>
     </Toolbar>
   );
 }
@@ -578,7 +598,7 @@ export default function EnhancedTable() {
       const response = await axios.get(`api/event_raw_list`, {
         params: {
           ...filterQueryParams,
-          page: 0,
+          page: 1,
           offset: rowsPerPage,
           order: isAsc ? 'desc' : 'asc',
           sort: property
@@ -641,7 +661,11 @@ export default function EnhancedTable() {
     <LayoutContainer>
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
-          <EnhancedTableToolbar numSelected={selected.length} rows={rows} />
+          <EnhancedTableToolbar
+            numSelected={selected.length}
+            rows={rows}
+            filterParamsData={filterParamsData}
+          />
           <TableContainer>
             <Table
               sx={{ minWidth: 500 }}
