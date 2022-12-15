@@ -12,6 +12,28 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchBinDataCount, setFilter } from '../../Redux/Action/filterAction';
 import { Box } from '@mui/material';
 
+function AverageChart(props) {
+  const [currentValue, setCurrentValue] = useState('Average Bin');
+
+  const { averageBinSource, averageLiftSource } = props;
+
+  const final =
+    currentValue === 'Average Bin' ? averageBinSource : averageLiftSource;
+
+  return (
+    <Average
+      title="Avg"
+      total="3489"
+      filter="Last Week"
+      chartConfig={final.chart}
+      data={_.chain(final.data).orderBy('value', 'desc').value()}
+      currentValue={currentValue}
+      setCurrentValue={setCurrentValue}
+      options={['Average Bin', 'Average Lift']}
+    />
+  );
+}
+
 function Dashboard() {
   const dispatch = useDispatch();
   const {
@@ -199,14 +221,6 @@ function Dashboard() {
     );
   };
 
-
-  console.log(
-    'total::',
-    _.chain(binData)
-      .filter((item) => !_.isNil(item['VALUE']))
-      .value()
-  );
-
   return (
     <div>
       <LayoutContainer>
@@ -372,17 +386,25 @@ function Dashboard() {
           >
             {/* Average */}
             <Grid item xs={6} md={4}>
-              {AverageChart()}
+              <AverageChart
+                averageBinSource={averageBinSource}
+                averageLiftSource={averageLiftSource}
+              />
             </Grid>
             {/* Total Vehicle */}
             <Grid item xs={6} md={4}>
-              <TotalVehicle title="Total Vehicle" data={liftSource} />
+              <TotalVehicle
+                title="Total Vehicle"
+                chartConfig={liftSource.chart}
+                data={_.chain(liftSource.data).orderBy('VALUE', 'desc').value()}
+              />
             </Grid>
             {/* Vehicle Performance */}
             <Grid item xs={6} md={4}>
               <VehiclePerformance
                 title="Vehicle Performance"
-                data={dataSource1}
+                chartConfig={dataSource1.chart}
+                data={dataSource1.data}
               />
             </Grid>
           </Grid>
@@ -390,23 +412,6 @@ function Dashboard() {
       </LayoutContainer>
     </div>
   );
-
-  function AverageChart() {
-    const [currentValue, setCurrentValue] = useState('Average Bin');
-    return (
-      <Average
-        title="Avg"
-        total="3489"
-        filter="Last Week"
-        data={
-          currentValue === 'Average Bin' ? averageBinSource : averageLiftSource
-        }
-        currentValue={currentValue}
-        setCurrentValue={setCurrentValue}
-        options={['Average Bin', 'Average Lift']}
-      />
-    );
-  }
 }
 
 export default Dashboard;

@@ -38,7 +38,6 @@ const CustomMarker = (props) => {
 
   const { data, lat, lng } = props;
 
-
   return (
     <Marker
       position={{ lat, lng }}
@@ -123,7 +122,6 @@ export default function MapBox() {
 
     // const bounds = new window.google.maps.LatLngBounds(center);
     // map.fitBounds(bounds);
-    // console.log('map', map)
 
     setMap(map);
   }, []);
@@ -190,7 +188,6 @@ export default function MapBox() {
           {/* Child components, such as markers, info windows, etc. */}
           {markers &&
             markers?.map((mark) => {
-              console.log({ mark });
               return (
                 <CustomMarker
                   key={mark['EVENT_ID']}
