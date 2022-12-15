@@ -10,6 +10,18 @@ import {
 
 import axios from '../../axiosConfig1';
 
+
+export const onClickChart = (label, name) => async (dispatch, getState) => {
+  const filterState = getState().filterReducer;
+  if (filterState[name].includes(label)) {
+    dispatch(setFilter({ name: name, value: filterState[name].filter(el => el !== String(label)), }))
+  } else {
+    dispatch(setFilter({ name: name, value: [label], }))
+
+  }
+  dispatch(filterStart())
+
+}
 export const setFilter = (data) => ({
   type: SET_FILTER,
   payload: data
@@ -205,7 +217,7 @@ export const filterStart = () => async (dispatch, getState) => {
     selectedCity,
     selectedZone,
     selectedVechile,
-    selectBinPosition,
+    selectBinPositionOptions,
     selectBinColorOptions,
     selectBinSizeOptions,
     selectedCapacityOptions
@@ -218,8 +230,8 @@ export const filterStart = () => async (dispatch, getState) => {
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : destinations.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        );
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      );
 
     let finalVechile = [];
 
@@ -230,8 +242,8 @@ export const filterStart = () => async (dispatch, getState) => {
     } else {
       finalVechile = !!selectedVechile.length
         ? selectedVechile.reduce(
-            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-          )
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        )
         : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
     }
 
@@ -242,19 +254,19 @@ export const filterStart = () => async (dispatch, getState) => {
       plate_id_list: "'" + finalVechile + "'",
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      green_count: selectBinColorOptions?.includes('green_count')
+      green_count: selectBinColorOptions?.includes('color_green')
         ? 1
         : undefined,
-      orange_count: selectBinColorOptions?.includes('orange_count')
+      orange_count: selectBinColorOptions?.includes('color_orange')
         ? 1
         : undefined,
-      unknown_count: selectBinColorOptions?.includes('unknown_count')
+      unknown_count: selectBinColorOptions?.includes('color_unknown')
         ? 1
         : undefined,
-      position_open: selectBinPosition?.includes('position_open')
+      position_open: selectBinPositionOptions?.includes('position_open')
         ? 1
         : undefined,
-      position_close: selectBinPosition?.includes('position_close')
+      position_close: selectBinPositionOptions?.includes('position_close')
         ? 1
         : undefined,
       size_240_360: selectBinSizeOptions?.includes('size_240_360')

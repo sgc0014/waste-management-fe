@@ -58,7 +58,13 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({ title, total, filter, data }) {
+export default function CardOverview({
+  title,
+  total,
+  filter,
+  chartConfig,
+  data
+}) {
   const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -108,7 +114,10 @@ export default function CardOverview({ title, total, filter, data }) {
         width="100%"
         height="400"
         dataFormat="JSON"
-        dataSource={data}
+        dataSource={{
+          chart: chartConfig,
+          data
+        }}
       />
 
       <Popover
@@ -126,7 +135,6 @@ export default function CardOverview({ title, total, filter, data }) {
         }}
       >
         <FilterMenu handleClose={handleClose} open={open} />
-
       </Popover>
     </Card>
   );
