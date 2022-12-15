@@ -72,7 +72,6 @@ export default function CardOverview({ title, total, filter, data, options, hand
       target: { value }
     } = event;
     handleFilter(value, name)
-
     setPersonName(
       // On autofill we get a stringified value.
       typeof value === 'string' ? value.split(',') : value
@@ -103,6 +102,13 @@ export default function CardOverview({ title, total, filter, data, options, hand
     handleClose()
     dispatch(filterStart())
   }
+  const chartClickEvent = (eventObj, dataObj) => {
+    let label = dataObj?.categoryLabel
+    handleFilter([label], name)
+    dispatch(filterStart())
+
+
+  }
 
   return (
     <Card sx={{ maxWidth: 345, position: 'relative' }}>
@@ -130,12 +136,14 @@ export default function CardOverview({ title, total, filter, data, options, hand
       <ReactFC
         type="doughnut2d"
         width="100%"
-        height="200"
+        height="300"
         dataFormat="JSON"
         dataSource={{
           chart: chartConfig,
           data: data
         }}
+        fcEvent-dataplotClick={chartClickEvent}
+
       />
 
       <Popover
