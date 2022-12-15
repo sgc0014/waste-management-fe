@@ -303,13 +303,16 @@ const StyledMenu = styled((props) => (
 
 const ExpandMore = styled((props) => {
   const { expand, ...other } = props;
-  return <IconButton {...other} />;
+  return <Button {...other} />;
 })(({ theme, expand }) => ({
-  transform: !expand ? 'rotate(0deg)' : 'rotate(180deg)',
-  marginLeft: 'auto',
-  transition: theme.transitions.create('transform', {
-    duration: theme.transitions.duration.shortest
-  })
+  textTransform: 'none',
+  '& .MuiButton-endIcon': {
+    transform: !expand ? 'rotate(0deg)' : 'rotate(180deg)',
+    marginLeft: 'auto',
+    transition: theme.transitions.create('transform', {
+      duration: theme.transitions.duration.shortest
+    })
+  }
 }));
 
 function TreeTable(props) {
@@ -352,18 +355,21 @@ function TreeTable(props) {
           />
         </TableCell>
         <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row['EVENT_ID']}
-
           {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
-            <ExpandMore
-              expand={expanded}
-              onClick={handleExpandClick}
-              aria-expanded={expanded}
-              aria-label="show more"
-            >
-              <ExpandMoreIcon />
-            </ExpandMore>
-          ) : null}
+            <>
+              <ExpandMore
+                expand={expanded}
+                onClick={handleExpandClick}
+                endIcon={<ExpandMoreIcon />}
+                aria-expanded={expanded}
+                aria-label="show more"
+              >
+                {row['EVENT_ID']}
+              </ExpandMore>
+            </>
+          ) : (
+            row['EVENT_ID']
+          )}
         </TableCell>
         <TableCell align="right">{row['PLATE_ID']}</TableCell>
         <TableCell align="right">{row['START_TIME']}</TableCell>
