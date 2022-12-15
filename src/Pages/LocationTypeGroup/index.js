@@ -93,6 +93,7 @@ function LocationTypeGroup() {
   const [LocationGroupCreatedByFilter, setLocationGroupCreatedByFilter] = useState([]);
   const [SearchFilter, setSearchFilter] = useState("");
   const [LocationFilter, setLocationFilter] = useState([]);
+  const [FilteredLocationGroups, setFilteredLocationGroups] = useState([]);
 
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
@@ -120,8 +121,6 @@ function LocationTypeGroup() {
   //Start Location Type Group
   useEffect(() => {
     dispatch(getLocationGroupsList());
-    dispatch(getAllCustomers());
-    dispatch(getLocationDetail());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
   //End Location Type Group
@@ -129,12 +128,13 @@ function LocationTypeGroup() {
   const LocationTypeGroupTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allLocationGroup?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageLocationTypes, allLocationGroup]);
+    return FilteredLocationGroups?.slice(firstPageIndex, lastPageIndex);
+  }, [CurrentPageLocationTypes, FilteredLocationGroups]);
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
+    setFilteredLocationGroups(allLocationGroup?.results);
     allLocationGroup?.results?.map((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
@@ -200,7 +200,7 @@ function LocationTypeGroup() {
       }
       setLocationTypeGroupEditNameM(singleLocationGroup.name);
       setLocationTypeGroupEditDescM(singleLocationGroup.description);
-      setCreatedByEdit(singleLocationGroup?.created_by?.username  + " " + moment(singleLocationGroup?.createdAt).format("DD-MM-YYYY"));
+      setCreatedByEdit(singleLocationGroup?.created_by?.username + " " + moment(singleLocationGroup?.createdAt).format("DD-MM-YYYY"));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleLocationGroup, allLocation, customerRef]);
 
@@ -310,16 +310,16 @@ function LocationTypeGroup() {
     setFilterModal(false);
   };
 
-  useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getLocationGroupsList(queryString));
-    }
-    else {
-      dispatch(getLocationGroupsList());
-    }
-  }, [SearchFilter]);
+  // useEffect(() => {
+  //   let queryString = "";
+  //   if (SearchFilter != "") {
+  //     queryString = '?q=' + SearchFilter;
+  //     dispatch(getLocationGroupsList(queryString));
+  //   }
+  //   else {
+  //     dispatch(getLocationGroupsList());
+  //   }
+  // }, [SearchFilter]);
 
   useEffect(() => {
     let temp = [];
@@ -374,6 +374,15 @@ function LocationTypeGroup() {
       toast.success("Location Groups Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successSelectedDeleteLocationGroup]);
+
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    let result = [];
+    result = allLocationGroup?.results?.filter((data) => {
+      return data.name.toLowerCase().indexOf(value) !== -1;
+    });
+    setFilteredLocationGroups(result);
+  }
 
   return (
     <LayoutContainer>
@@ -673,7 +682,8 @@ function LocationTypeGroup() {
                       <Form.Control
                         type="search"
                         placeholder="Search"
-                        onKeyUp={(e) => setSearchFilter(e.target.value)}
+                        onChange={(e) => handleSearch(e.target.value)}
+                      // onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
                     </Form.Group>
                     <div className="filter-box">
@@ -829,6 +839,8 @@ function LocationTypeGroup() {
                             onClick={() => {
                               setFilterModal(false);
                               handleShow();
+                              dispatch(getAllCustomers());
+                              dispatch(getLocationDetail());
                             }}
                             icon={addIconColor}
                             name="Add Location Group"
@@ -963,6 +975,8 @@ function LocationTypeGroup() {
                                               data.id
                                             );
                                             setCustomers([]);
+                                            dispatch(getAllCustomers());
+                                            dispatch(getLocationDetail());
                                             // setCustomersOptions([]);
                                           }}
                                         >
@@ -1005,7 +1019,7 @@ function LocationTypeGroup() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={CurrentPageLocationTypes}
-                        totalCount={allLocationGroup?.results?.length}
+                        totalCount={FilteredLocationGroups?.length}
                         pageSize={PageSize}
                         onPageChange={(page) =>
                           setCurrentPageLocationTypes(page)

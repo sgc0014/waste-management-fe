@@ -97,6 +97,7 @@ const AddZone = () => {
   const [DrawPolygon, setDrawPolygon] = useState(false);
   const [DeletePolygon, setDeletePolygon] = useState(false);
   const [MarkerIcon, setMarkerIcon] = useState("");
+  const [FilteredZones, setFilteredZones] = useState([]);
 
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
@@ -115,6 +116,8 @@ const AddZone = () => {
     setSelectedVehicles([]);
     setSelectedVehicleGroups([]);
     setCustomers([]);
+    dispatch(getAllCustomers());
+    dispatch(getAllVehicles());
     dispatch(getZoneTypesList());
     dispatch(getAllVehicleGroups());
     handleShow();
@@ -235,9 +238,6 @@ const AddZone = () => {
 
   useEffect(() => {
     dispatch(getZoneList());
-    dispatch(getAllCustomers());
-    dispatch(getAllVehicles());
-    dispatch(getAllVehicleGroups());
     return () => {
       dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -487,9 +487,9 @@ const AddZone = () => {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageZone - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allZone?.results?.slice(firstPageIndex, lastPageIndex);
+    return FilteredZones?.slice(firstPageIndex, lastPageIndex);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [CurrentPageZone, allZone?.results]);
+  }, [CurrentPageZone, FilteredZones]);
 
   useEffect(() => {
     if (allVehicle?.results?.length > 0) {
@@ -513,15 +513,19 @@ const AddZone = () => {
   }, [allVehicleGroup]);
 
   useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getZoneList(queryString));
+    if (allZone?.results) {
+      setFilteredZones(allZone?.results);
     }
-    else {
-      dispatch(getZoneList());
-    }
-  }, [SearchFilter]);
+  }, [allZone]);
+
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    let result = [];
+    result = allZone?.results?.filter((data) => {
+      return data.name.toLowerCase().indexOf(value) !== -1;
+    });
+    setFilteredZones(result);
+  }
 
   const handleAddressCoords = (data) => {
     setAddress(data.address);
@@ -558,7 +562,7 @@ const AddZone = () => {
                 <div className="zone-top">
                   <Form.Group className="search-box" controlId="">
                     <BiSearch />
-                    <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
+                    <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
                   </Form.Group>
 
                   {/* <Button className="zone-btn" onClick={handleShow}> + Add Zone</Button> */}
@@ -914,14 +918,14 @@ const AddZone = () => {
                 <div className="zone-pagination">
                   <div className="pagination-left">
                     <p className="total-zone">
-                      {allZone?.results?.length} Zones
+                      {FilteredZones?.length} Zones
                     </p>
                   </div>
                   <div className="pagination-right">
                     <CustomPagination
                       className="pagination-bar"
                       currentPage={CurrentPageZone}
-                      totalCount={allZone?.results?.length}
+                      totalCount={FilteredZones?.length}
                       pageSize={PageSize}
                       onPageChange={(page) => setCurrentPageZone(page)}
                     />
