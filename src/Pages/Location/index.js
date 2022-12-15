@@ -346,6 +346,7 @@ function Location() {
     setCustomerGroups([]);
     addAssignCustomerRef?.current?.resetSelectedValues();
     dispatch(getLocationTypesList());
+    dispatch(getLocationGroupsList());
     dispatch(getAllCustomers());
     seteditAction(false);
     handleShow();
@@ -631,13 +632,13 @@ function Location() {
     }));
   };
 
-  useEffect(() => {
-    getLocation();
-    dispatch(getLocationGroupsList());
-    dispatch(getLocationTypesList());
-    dispatch(getAllCustomers());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // useEffect(() => {
+  // getLocation();
+  // dispatch(getLocationGroupsList());
+  // dispatch(getLocationTypesList());
+  // dispatch(getAllCustomers());
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, []);
 
   useEffect(() => {
     if (deleteLocationById === 204) {
