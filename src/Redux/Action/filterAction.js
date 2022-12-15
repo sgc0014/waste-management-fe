@@ -130,7 +130,11 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
         params: filterQueryParams
       }),
       axios.get(`api/waste_bin_lists`, {
-        params: filterQueryParams
+        params: {
+          ...filterQueryParams,
+          page: 1,
+          offset: 100
+        }
       }),
       axios.get(`api/filter`, {
         params: filterQueryParams
@@ -284,7 +288,11 @@ export const filterStart = () => async (dispatch, getState) => {
         params: filterQueryParams
       }),
       axios.get(`api/waste_bin_lists`, {
-        params: filterQueryParams
+        params: {
+          ...filterQueryParams,
+          page: 1,
+          offset: 100
+        }
       }),
       axios.get(`api/filter`, {
         params: filterQueryParams
