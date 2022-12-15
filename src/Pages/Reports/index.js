@@ -597,7 +597,7 @@ export default function EnhancedTable() {
       const response = await axios.get(`api/event_raw_list`, {
         params: {
           ...filterQueryParams,
-          page: 0,
+          page: 1,
           offset: rowsPerPage,
           order: isAsc ? 'desc' : 'asc',
           sort: property
