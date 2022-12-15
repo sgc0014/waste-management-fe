@@ -26,9 +26,14 @@ function Dashboard() {
     liftData,
     sizeData,
     capacityData,
+    selectedCapacityOptions,
+    selectBinPositionOptions,
+    selectBinColorOptions,
+    selectBinSizeOptions,
+    selectedVechile,
+
     averageData: { averageBin, averageLift }
   } = useSelector((state) => state.filterReducer);
-
   const liftSource = {
     chart: {
       showLabels: '0',
@@ -89,7 +94,6 @@ function Dashboard() {
     },
     data: sizeData
   };
-  console.log('capacityData', capacityData);
   const capacitySource = {
     chart: {
       showLabels: '0',
@@ -195,7 +199,6 @@ function Dashboard() {
     );
   };
 
-  console.log('total', binData);
 
   console.log(
     'total::',
@@ -240,6 +243,8 @@ function Dashboard() {
                 }))}
                 name={'selectedVechile'}
                 handleFilter={handleFilter}
+                filterTitle={'Select Vechile'}
+                currentFilterStateData={selectedVechile}
               />
             </Grid>
             {/* Total Bins */}
@@ -256,6 +261,14 @@ function Dashboard() {
                 filter={selectedRange?.name}
                 chartConfig={binSource.chart}
                 data={binSource?.data}
+                options={liftData?.map((el) => ({
+                  name: el['LABEL']
+                }))}
+                name={'selectedVechile'}
+                handleFilter={handleFilter}
+                filterTitle={'Select Vechile'}
+                currentFilterStateData={selectedVechile}
+
               />
             </Grid>
             {/* Bin Position */}
@@ -265,7 +278,7 @@ function Dashboard() {
                 filter={selectedRange?.name}
                 data={positionSource?.data}
                 chartConfig={positionSource.chart}
-                name={'selectBinPosition'}
+                name={'selectBinPositionOptions'}
                 options={binPositionOptions}
                 total={
                   _.chain(positionData)
@@ -275,6 +288,10 @@ function Dashboard() {
                     .value() ?? 0
                 }
                 handleFilter={handleFilter}
+                filterTitle={'Select Position'}
+                currentFilterStateData={selectBinPositionOptions}
+
+
               />
             </Grid>
             {/* Bin Size */}
@@ -294,6 +311,10 @@ function Dashboard() {
                 chartConfig={sizeSource.chart}
                 name={'selectBinSizeOptions'}
                 handleFilter={handleFilter}
+                filterTitle={'Select Size'}
+                currentFilterStateData={selectBinSizeOptions}
+
+
               />
             </Grid>
             {/* Bin Color */}
@@ -313,6 +334,9 @@ function Dashboard() {
                 chartConfig={colorSource.chart}
                 name={'selectBinColorOptions'}
                 handleFilter={handleFilter}
+                filterTitle={'Select Color'}
+                currentFilterStateData={selectBinColorOptions}
+
               />
             </Grid>
             {/* Bin Capacity */}
@@ -332,6 +356,10 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
+                filterTitle={'Select Capacity'}
+                currentFilterStateData={selectedCapacityOptions}
+
+
               />
             </Grid>
           </Grid>
