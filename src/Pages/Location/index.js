@@ -430,7 +430,7 @@ function Location() {
         // setPost(response.data);
         dispatch(getAllCustomers());
         setNameEdit(response.data.name);
-        setCreatedbyEdit(response.data.created_by.username);
+        setCreatedbyEdit(response?.data?.created_by?.username);
         setLocationTypeEdit(response.data.type.id);
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
@@ -1539,7 +1539,7 @@ function Location() {
                                   {data.description}
                                 </p>
                               </td>
-                              <td>{data.created_by.username}</td>
+                              <td>{data?.created_by?.username}</td>
                               <td>
                                 <p className="date-data">
                                   {moment(data.updatedAt).format(
