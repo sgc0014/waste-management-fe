@@ -89,6 +89,7 @@ function Customers() {
   const [FilterModal, setFilterModal] = useState(false);
   const [SearchFilter, setSearchFilter] = useState("");
   const [CustomerCreatedByFilter, setCustomerCreatedByFilter] = useState([]);
+  const [FilteredCustomers, setFilteredCustomers] = useState([]);
   // const handleFilterModalClose = () => setshowFilterModal(false);
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -185,8 +186,8 @@ function Customers() {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allCustomer?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allCustomer?.results]);
+    return FilteredCustomers?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, FilteredCustomers]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -436,31 +437,42 @@ function Customers() {
     handleClose();
   };
 
-  useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getAllCustomers(queryString));
-    }
-    else {
-      dispatch(getAllCustomers());
-    }
-  }, [SearchFilter]);
+  // const handleSearch = (search) => {
+  //   let queryString = "";
+  //   if (search != "") {
+  //     queryString = '?q=' + search;
+  //     dispatch(getAllCustomers(queryString));
+  //   }
+  //   else {
+  //     dispatch(getAllCustomers());
+  //   }
+  // };
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    let result = [];
+    result = allCustomer?.results?.filter((data) => {
+      return data.customer_name.toLowerCase().indexOf(value) !== -1;
+    });
+    setFilteredCustomers(result);
+  }
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allCustomer?.results?.map((data) => {
-      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
-        repeatedTempCreatedBy.push(data?.created_by?.username);
-        tempCreatedBy.push({
-          id: data?.created_by?.id,
-          name: data?.created_by?.username,
-        });
+    if (allCustomer?.results?.length > 0) {
+      setFilteredCustomers(allCustomer?.results);
+      allCustomer?.results?.map((data) => {
+        if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
+          repeatedTempCreatedBy.push(data?.created_by?.username);
+          tempCreatedBy.push({
+            id: data?.created_by?.id,
+            name: data?.created_by?.username,
+          });
+        }
+      });
+      if (CreatedByFilter.length === 0) {
+        setCustomerCreatedByFilter(tempCreatedBy);
       }
-    });
-    if (CreatedByFilter.length === 0) {
-      setCustomerCreatedByFilter(tempCreatedBy);
     }
   }, [allCustomer]);
 
@@ -772,7 +784,7 @@ function Customers() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
 
                     {/* <Button
