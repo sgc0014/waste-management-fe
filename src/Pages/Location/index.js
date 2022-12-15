@@ -144,6 +144,7 @@ function Location() {
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
   const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
   const [SearchFilter, setSearchFilter] = useState("");
+  const [FilteredLocations, setFilteredLocations] = useState([]);
   // const [showFilterModal1, setShowFilterModal1] = useState(false);
   // let customerIDs = [];
 
@@ -166,18 +167,27 @@ function Location() {
     setFilterModal(false);
   };
 
-  useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getLocationDetail(queryString));
-    }
-    else {
-      dispatch(getLocationDetail());
-    }
-    // dispatch(getLocationDetail({}, SearchFilter));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SearchFilter]);
+  // useEffect(() => {
+  //   let queryString = "";
+  //   if (SearchFilter != "") {
+  //     queryString = '?q=' + SearchFilter;
+  //     dispatch(getLocationDetail(queryString));
+  //   }
+  //   else {
+  //     dispatch(getLocationDetail());
+  //   }
+  //   // dispatch(getLocationDetail({}, SearchFilter));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [SearchFilter]);
+
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    let result = [];
+    result = allLocation?.results?.filter((data) => {
+      return data.name.toLowerCase().indexOf(value) !== -1;
+    });
+    setFilteredLocations(result);
+  }
 
   useEffect(() => {
     if (
@@ -188,6 +198,7 @@ function Location() {
     }
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
+    setFilteredLocations(allLocation?.results);
     allLocation?.results?.map((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
@@ -268,7 +279,7 @@ function Location() {
   // ===========================End Location Type Group====================================
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
-    // dispatch(getLocationDetail());
+    dispatch(getLocationDetail());
     getLocation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -307,8 +318,8 @@ function Location() {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allLocation?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allLocation?.results]);
+    return FilteredLocations?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, FilteredLocations]);
 
   //Start Delete Function Location
   function deleteLocation() {
@@ -1279,7 +1290,8 @@ function Location() {
                       <Form.Control
                         type="search"
                         placeholder="Search"
-                        onKeyUp={(e) => setSearchFilter(e.target.value)}
+                        onChange={(e) => handleSearch(e.target.value)}
+                      // onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
                     </Form.Group>
                     {/* <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(true)}>
