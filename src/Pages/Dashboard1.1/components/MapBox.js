@@ -38,8 +38,6 @@ const CustomMarker = (props) => {
 
   const { data, lat, lng } = props;
 
-  console.log({ data });
-
   return (
     <Marker
       position={{ lat, lng }}
@@ -106,7 +104,6 @@ export default function MapBox() {
     .map((el) => {
       return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
     });
-  console.log('markers', markers);
   const { selectedCity, selectedZone, selectedVechile } = useSelector(
     (state) => state.filterReducer
   );
@@ -125,7 +122,6 @@ export default function MapBox() {
 
     // const bounds = new window.google.maps.LatLngBounds(center);
     // map.fitBounds(bounds);
-    // console.log('map', map)
 
     setMap(map);
   }, []);
@@ -192,7 +188,6 @@ export default function MapBox() {
           {/* Child components, such as markers, info windows, etc. */}
           {markers &&
             markers?.map((mark) => {
-              console.log({ mark });
               return (
                 <CustomMarker
                   key={mark['EVENT_ID']}
@@ -207,29 +202,29 @@ export default function MapBox() {
                     position: mark['POSITION_OPEN']
                       ? 'Open'
                       : mark['POSITION_CLOSE']
-                      ? 'Close'
-                      : '',
+                        ? 'Close'
+                        : '',
                     size: mark['SIZE_240_360']
                       ? '240/360'
                       : mark['SIZE_770_1100']
-                      ? '770/1100'
-                      : '',
+                        ? '770/1100'
+                        : '',
                     color: mark['COLOR_BLUE']
                       ? 'BLUE'
                       : mark['COLOR_GREEN']
-                      ? 'GREEN'
-                      : mark['COLOR_ORANGE']
-                      ? 'ORANGE'
-                      : mark['COLOR_UNKNOWN']
-                      ? 'UNKNOWN'
-                      : '',
+                        ? 'GREEN'
+                        : mark['COLOR_ORANGE']
+                          ? 'ORANGE'
+                          : mark['COLOR_UNKNOWN']
+                            ? 'UNKNOWN'
+                            : '',
                     capacity: mark['CAPACITY_0']
                       ? '0%'
                       : mark['CAPACITY_50']
-                      ? '50%'
-                      : mark['CAPACITY_100']
-                      ? '100%'
-                      : '',
+                        ? '50%'
+                        : mark['CAPACITY_100']
+                          ? '100%'
+                          : '',
                     img_url: mark['PIC_URL']
                   }}
                 />
