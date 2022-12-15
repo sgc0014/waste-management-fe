@@ -19,11 +19,11 @@ import {
 
 const initialState = {
 
-  destinations: ["Ramat Gan", "Givatayim", "Bat Yam", "Tel Aviv-Yafo", "Herzliya", "unknown", "Emek Hefer Regional Council", "Holon", "Modiin-Maccabim-Reut", "Kfar Sava", "Raanana", "יהודה", "Haifa District"],
+  destinations: [],
 
   zones: ["unknown", "Av ZONE"],
 
-  vechiles: ["154-50-402 dachas", "635-07-701", "695-69-102", "34-115-89", "780-19-002 dahas", "310-41-601", "137-97-802", "635-07-801", "11-191-39", "421-91-102", "815-51-401 AI", "154-73-002", "154-73-202", "310-41-501", "70-723-33", "70-207-33", "369-29-501", "659-65-901", "345-03-301 dachas", "70-724-33"],
+  vechiles: [],
 
   dates: [{
     name: 'Last Week',
@@ -331,19 +331,19 @@ const initialState = {
   ],
   colorData: [
     {
-      "label": "color_green_sum",
+      "label": "color_green",
       "value": 54
     },
     {
-      "label": "color_blue_sum",
+      "label": "color_blue",
       "value": 4
     },
     {
-      "label": "color_orange_sum",
+      "label": "color_orange",
       "value": 26
     },
     {
-      "label": "color_unknown_sum",
+      "label": "color_unknown",
       "value": 6
     }
   ],

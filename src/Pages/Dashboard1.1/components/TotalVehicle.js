@@ -35,11 +35,7 @@ const MenuProps = {
   }
 };
 
-const names = [
-  'Active',
-  'Inactive'
-
-];
+const names = ['Active', 'Inactive'];
 
 function getStyles(name, personName, theme) {
   return {
@@ -50,7 +46,7 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({ title, data }) {
+export default function CardOverview({ title, chartConfig, data }) {
   const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -137,7 +133,10 @@ export default function CardOverview({ title, data }) {
         width="100%"
         height="400"
         dataFormat="JSON"
-        dataSource={data}
+        dataSource={{
+          chart: chartConfig,
+          data
+        }}
       />
 
       <Popover
@@ -155,7 +154,6 @@ export default function CardOverview({ title, data }) {
         }}
       >
         <FilterMenu handleClose={handleClose} open={open} />
-
       </Popover>
     </Card>
   );
