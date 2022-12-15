@@ -917,7 +917,7 @@ function LocationTypeGroup() {
                                   ""
                                 )}
                               </td>
-                              <td>{data.created_by.username}</td>
+                              <td>{data?.created_by?.username}</td>
                               <td>
                                 <p className="date-data">
                                   {moment(data.updatedAt).format(
