@@ -86,7 +86,7 @@ function Customertypes() {
   // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
   //   useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
-  const [setFilteredCustomerTypes, setFilteredCustomerTypes] = useState([]);
+  const [FilteredCustomerTypes, setFilteredCustomerTypes] = useState([]);
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -123,10 +123,16 @@ function Customertypes() {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allCustomerType?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allCustomerType?.results]);
+    return FilteredCustomerTypes?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, FilteredCustomerTypes]);
 
   /* start checkbox */
+  useEffect(() => {
+    if (allCustomerType?.results?.length > 0) {
+      setFilteredCustomerTypes(allCustomerType?.results);
+    }
+  }, [allCustomerType]);
+
   const handleAllChange = (e) => {
     let newDatas = [];
     currentTableData?.forEach((data) => {
@@ -324,17 +330,6 @@ function Customertypes() {
       setshowAddCustomer(true);
     }
   };
-
-  // useEffect(() => {
-  //   let queryString = "";
-  //   if (SearchFilter != "") {
-  //     queryString = '?q=' + SearchFilter;
-  //     dispatch(getAllCustomerTypes(queryString));
-  //   }
-  //   else {
-  //     dispatch(getAllCustomerTypes());
-  //   }
-  // }, [SearchFilter]);
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
