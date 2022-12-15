@@ -1,8 +1,9 @@
 import * as React from 'react';
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 import { styled, alpha } from '@mui/material/styles';
-import Header from '../../Components/Header';
+import { visuallyHidden } from '@mui/utils';
 // import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
@@ -14,17 +15,12 @@ import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
 import Checkbox from '@mui/material/Checkbox';
-import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
-import DeleteIcon from '@mui/icons-material/Delete';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import Button from '@mui/material/Button';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { visuallyHidden } from '@mui/utils';
 import Divider from '@mui/material/Divider';
 import EditIcon from '@mui/icons-material/Edit';
 import ArchiveIcon from '@mui/icons-material/Archive';
@@ -35,42 +31,8 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
 import Avatar from '@mui/material/Avatar';
 
-import { useSelector } from 'react-redux';
-
-import { CSVLink, CSVDownload } from 'react-csv';
-
 import axios from '../../axiosConfig1';
 import LayoutContainer from '../../Containers/NewLayout1';
-
-function descendingComparator(a, b, orderBy) {
-  if (b[orderBy] < a[orderBy]) {
-    return -1;
-  }
-  if (b[orderBy] > a[orderBy]) {
-    return 1;
-  }
-  return 0;
-}
-
-function getComparator(order, orderBy) {
-  return order === 'desc'
-    ? (a, b) => descendingComparator(a, b, orderBy)
-    : (a, b) => -descendingComparator(a, b, orderBy);
-}
-
-// This method is created for cross-browser compatibility, if you don't
-// need to support IE11, you can use Array.prototype.sort() directly
-function stableSort(array, comparator) {
-  const stabilizedThis = array.map((el, index) => [el, index]);
-  stabilizedThis.sort((a, b) => {
-    const order = comparator(a[0], b[0]);
-    if (order !== 0) {
-      return order;
-    }
-    return a[1] - b[1];
-  });
-  return stabilizedThis.map((el) => el[0]);
-}
 
 const headCells = [
   {
@@ -128,9 +90,6 @@ function EnhancedTableHead(props) {
   } = props;
 
   const createSortHandler = (property) => (event) => {
-    console.log('createSortHandler');
-    console.log(property);
-    console.log(event);
     onRequestSort(event, property);
   };
 
@@ -364,7 +323,6 @@ function TreeTable(props) {
                 aria-expanded={expanded}
                 aria-label="show more"
                 disableRipple
-
               >
                 {row['EVENT_ID']}
               </ExpandMore>
@@ -433,29 +391,40 @@ function TreeTable(props) {
               </TableHead>
               <TableBody>
                 {row['PIC_URLS'].map((row1) => {
-                  return row1['urls'].map((row2) => {
-                    return (
-                      <TableRow>
-                        <TableCell>{row1['class_name']}</TableCell>
-                        <TableCell>{row2['value']}</TableCell>
-                        <TableCell>
-                          <a
-                            href={row2['url']}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <Avatar
-                              alt={row2['value']}
-                              src={row2['url']}
-                              sx={{ width: 148, height: 148 }}
-                              variant="rounded"
-                            />
-                          </a>
-                        </TableCell>
-                        <TableCell>{}</TableCell>
-                      </TableRow>
-                    );
-                  });
+                  if (row1['urls'].length > 0) {
+                    return row1['urls'].map((row2) => {
+                      return (
+                        <TableRow>
+                          <TableCell>{row1['class_name']}</TableCell>
+                          <TableCell>{row2['value']}</TableCell>
+                          <TableCell>
+                            <a
+                              href={row2['url']}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <Avatar
+                                alt={row2['value']}
+                                src={row2['url']}
+                                sx={{ width: 148, height: 148 }}
+                                variant="rounded"
+                              />
+                            </a>
+                          </TableCell>
+                          <TableCell>{}</TableCell>
+                        </TableRow>
+                      );
+                    });
+                  }
+
+                  return (
+                    <TableRow>
+                      <TableCell>{row1['class_name']}</TableCell>
+                      <TableCell>{}</TableCell>
+                      <TableCell>{}</TableCell>
+                      <TableCell>{}</TableCell>
+                    </TableRow>
+                  );
                 })}
               </TableBody>
             </Table>
