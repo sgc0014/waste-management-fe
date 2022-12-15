@@ -22,7 +22,7 @@ import Doughnut2D from 'fusioncharts/viz/doughnut2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart } from '../../Redux/Action/filterAction';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -60,9 +60,12 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({ title, total, filter, data, options, handleReset, handleFilter, chartConfig, name }) {
+export default function CardOverview({ title, total, filter, data, options, handleReset, handleFilter, chartConfig, name,
+  filterTitle,
+  currentFilterStateData }) {
   const theme = useTheme();
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
+  const filterState = useSelector((state) => state.filterReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -72,7 +75,6 @@ export default function CardOverview({ title, total, filter, data, options, hand
       target: { value }
     } = event;
     handleFilter(value, name)
-
     setPersonName(
       // On autofill we get a stringified value.
       typeof value === 'string' ? value.split(',') : value
@@ -103,6 +105,13 @@ export default function CardOverview({ title, total, filter, data, options, hand
     handleClose()
     dispatch(filterStart())
   }
+  const chartClickEvent = (eventObj, dataObj) => {
+    let label = dataObj?.categoryLabel
+
+    dispatch(onClickChart(label, name))
+
+
+  }
 
   return (
     <Card sx={{ maxWidth: 345, position: 'relative' }}>
@@ -130,12 +139,14 @@ export default function CardOverview({ title, total, filter, data, options, hand
       <ReactFC
         type="doughnut2d"
         width="100%"
-        height="200"
+        height="300"
         dataFormat="JSON"
         dataSource={{
           chart: chartConfig,
           data: data
         }}
+        fcEvent-dataplotClick={chartClickEvent}
+
       />
 
       <Popover
@@ -156,7 +167,7 @@ export default function CardOverview({ title, total, filter, data, options, hand
           <Typography sx={{ p: 2 }}>Filter Option</Typography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>Select Graph</FormLabel>
+            <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>
             <Select
               multiple
               displayEmpty
