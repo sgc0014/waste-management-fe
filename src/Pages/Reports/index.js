@@ -35,6 +35,8 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
 import Avatar from '@mui/material/Avatar';
 
+import { useSelector } from 'react-redux';
+
 import { CSVLink, CSVDownload } from 'react-csv';
 
 import axios from 'axios';
@@ -75,38 +77,44 @@ function stableSort(array, comparator) {
 
 const headCells = [
   {
-    id: 'event_id',
+    id: 'EVENT_ID',
     numeric: false,
     disablePadding: true,
+    sortable: true,
     label: 'Event ID'
   },
   {
-    id: 'license_plate_id',
+    id: 'PLATE_ID',
     numeric: true,
     disablePadding: false,
+    sortable: true,
     label: 'License Plate ID'
   },
   {
-    id: 'event_start',
+    id: 'EVENT_START',
     numeric: true,
     disablePadding: false,
+    sortable: true,
     label: 'Event Start'
   },
   {
-    id: 'event_end',
+    id: 'EVENT_END',
     numeric: true,
     disablePadding: false,
+    sortable: true,
     label: 'Event End'
   },
   {
-    id: 'total_bins',
+    id: 'TOTAL_BINS',
     numeric: true,
     disablePadding: false,
+    sortable: false,
     label: 'Total Bins'
   },
   {
     id: 'actions',
     numeric: true,
+    sortable: false,
     disablePadding: false,
     label: 'Actions'
   }
@@ -121,7 +129,11 @@ function EnhancedTableHead(props) {
     rowCount,
     onRequestSort
   } = props;
+
   const createSortHandler = (property) => (event) => {
+    console.log('createSortHandler');
+    console.log(property);
+    console.log(event);
     onRequestSort(event, property);
   };
 
@@ -146,18 +158,24 @@ function EnhancedTableHead(props) {
             padding={headCell.disablePadding ? 'none' : 'normal'}
             sortDirection={orderBy === headCell.id ? order : false}
           >
-            <TableSortLabel
-              active={orderBy === headCell.id}
-              direction={orderBy === headCell.id ? order : 'asc'}
-              onClick={createSortHandler(headCell.id)}
-            >
-              {headCell.label}
-              {orderBy === headCell.id ? (
-                <Box component="span" sx={visuallyHidden}>
-                  {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
-                </Box>
-              ) : null}
-            </TableSortLabel>
+            {headCell.sortable ? (
+              <TableSortLabel
+                active={orderBy === headCell.id}
+                direction={orderBy === headCell.id ? order : 'asc'}
+                onClick={createSortHandler(headCell.id)}
+              >
+                {headCell.label}
+                {orderBy === headCell.id ? (
+                  <Box component="span" sx={visuallyHidden}>
+                    {order === 'desc'
+                      ? 'sorted descending'
+                      : 'sorted ascending'}
+                  </Box>
+                ) : null}
+              </TableSortLabel>
+            ) : (
+              headCell.label
+            )}
           </TableCell>
         ))}
       </TableRow>
@@ -433,14 +451,99 @@ export default function EnhancedTable() {
 
   const [rows, setRows] = React.useState([]);
 
+  const { AuthData: authData } = useSelector((state) => state.filterReducer);
+
+  const {
+    zones,
+    destinations,
+    vechiles,
+    selectedDate,
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectBinPosition,
+    selectBinColorOptions,
+    selectBinSizeOptions,
+    selectedCapacityOptions
+  } = useSelector((state) => state.filterReducer);
+
   useEffect(() => {
     fetchData();
   }, []);
 
   const fetchData = async () => {
     try {
+      const finalZone = !!selectedZone.length
+        ? selectedZone.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          )
+        : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+      const finalCity = !!selectedCity.length
+        ? selectedCity.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          )
+        : destinations.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          );
+
+      let finalVechile = [];
+
+      if (authData?.is_customer) {
+        finalVechile = authData?.liscense_plate.reduce(
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        );
+      } else {
+        finalVechile = !!selectedVechile.length
+          ? selectedVechile.reduce(
+              (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+            )
+          : vechiles.reduce(
+              (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+            );
+      }
+
+      const filterQueryParams = {
+        bin_type: 'Waste_Bin_Lift',
+        zone_list: "'" + finalZone + "'",
+        city_list: "'" + finalCity + "'",
+        plate_id_list: "'" + finalVechile + "'",
+        occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+        occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+        green_count: selectBinColorOptions?.includes('green_count')
+          ? 1
+          : undefined,
+        orange_count: selectBinColorOptions?.includes('orange_count')
+          ? 1
+          : undefined,
+        unknown_count: selectBinColorOptions?.includes('unknown_count')
+          ? 1
+          : undefined,
+        position_open: selectBinPosition?.includes('position_open')
+          ? 1
+          : undefined,
+        position_close: selectBinPosition?.includes('position_close')
+          ? 1
+          : undefined,
+        size_240_360: selectBinSizeOptions?.includes('size_240_360')
+          ? 1
+          : undefined,
+        size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
+          ? 1
+          : undefined,
+        capacity_0: selectedCapacityOptions?.includes('capacity_0')
+          ? 1
+          : undefined,
+        capacity_50: selectedCapacityOptions?.includes('capacity_50')
+          ? 1
+          : undefined,
+        capacity_100: selectedCapacityOptions?.includes('capacity_100')
+          ? 1
+          : undefined
+      };
+
       const response = await axios.get(API + `api/event_raw_list`, {
         params: {
+          ...filterQueryParams,
           page,
           offset: rowsPerPage
         }
@@ -453,8 +556,77 @@ export default function EnhancedTable() {
 
   const fetchDataPaginate = async (page, offset) => {
     try {
+      const finalZone = !!selectedZone.length
+        ? selectedZone.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          )
+        : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+      const finalCity = !!selectedCity.length
+        ? selectedCity.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          )
+        : destinations.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          );
+
+      let finalVechile = [];
+
+      if (authData?.is_customer) {
+        finalVechile = authData?.liscense_plate.reduce(
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        );
+      } else {
+        finalVechile = !!selectedVechile.length
+          ? selectedVechile.reduce(
+              (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+            )
+          : vechiles.reduce(
+              (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+            );
+      }
+
+      const filterQueryParams = {
+        bin_type: 'Waste_Bin_Lift',
+        zone_list: "'" + finalZone + "'",
+        city_list: "'" + finalCity + "'",
+        plate_id_list: "'" + finalVechile + "'",
+        occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+        occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+        green_count: selectBinColorOptions?.includes('green_count')
+          ? 1
+          : undefined,
+        orange_count: selectBinColorOptions?.includes('orange_count')
+          ? 1
+          : undefined,
+        unknown_count: selectBinColorOptions?.includes('unknown_count')
+          ? 1
+          : undefined,
+        position_open: selectBinPosition?.includes('position_open')
+          ? 1
+          : undefined,
+        position_close: selectBinPosition?.includes('position_close')
+          ? 1
+          : undefined,
+        size_240_360: selectBinSizeOptions?.includes('size_240_360')
+          ? 1
+          : undefined,
+        size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
+          ? 1
+          : undefined,
+        capacity_0: selectedCapacityOptions?.includes('capacity_0')
+          ? 1
+          : undefined,
+        capacity_50: selectedCapacityOptions?.includes('capacity_50')
+          ? 1
+          : undefined,
+        capacity_100: selectedCapacityOptions?.includes('capacity_100')
+          ? 1
+          : undefined
+      };
+
       const response = await axios.get(API + `api/event_raw_list`, {
         params: {
+          ...filterQueryParams,
           page,
           offset
         }
@@ -464,10 +636,92 @@ export default function EnhancedTable() {
     } catch (err) {}
   };
 
-  const handleRequestSort = (event, property) => {
+  const handleRequestSort = async (event, property) => {
     const isAsc = orderBy === property && order === 'asc';
     setOrder(isAsc ? 'desc' : 'asc');
     setOrderBy(property);
+    setPage(0);
+    try {
+      const finalZone = !!selectedZone.length
+        ? selectedZone.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          )
+        : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+      const finalCity = !!selectedCity.length
+        ? selectedCity.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          )
+        : destinations.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          );
+
+      let finalVechile = [];
+
+      if (authData?.is_customer) {
+        finalVechile = authData?.liscense_plate.reduce(
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        );
+      } else {
+        finalVechile = !!selectedVechile.length
+          ? selectedVechile.reduce(
+              (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+            )
+          : vechiles.reduce(
+              (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+            );
+      }
+
+      const filterQueryParams = {
+        bin_type: 'Waste_Bin_Lift',
+        zone_list: "'" + finalZone + "'",
+        city_list: "'" + finalCity + "'",
+        plate_id_list: "'" + finalVechile + "'",
+        occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+        occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+        green_count: selectBinColorOptions?.includes('green_count')
+          ? 1
+          : undefined,
+        orange_count: selectBinColorOptions?.includes('orange_count')
+          ? 1
+          : undefined,
+        unknown_count: selectBinColorOptions?.includes('unknown_count')
+          ? 1
+          : undefined,
+        position_open: selectBinPosition?.includes('position_open')
+          ? 1
+          : undefined,
+        position_close: selectBinPosition?.includes('position_close')
+          ? 1
+          : undefined,
+        size_240_360: selectBinSizeOptions?.includes('size_240_360')
+          ? 1
+          : undefined,
+        size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
+          ? 1
+          : undefined,
+        capacity_0: selectedCapacityOptions?.includes('capacity_0')
+          ? 1
+          : undefined,
+        capacity_50: selectedCapacityOptions?.includes('capacity_50')
+          ? 1
+          : undefined,
+        capacity_100: selectedCapacityOptions?.includes('capacity_100')
+          ? 1
+          : undefined
+      };
+
+      const response = await axios.get(API + `api/event_raw_list`, {
+        params: {
+          ...filterQueryParams,
+          page: 0,
+          offset: rowsPerPage,
+          order: isAsc ? 'desc' : 'asc',
+          sort: property
+        }
+      });
+
+      setRows(response.data.data);
+    } catch (err) {}
   };
 
   const handleSelectAllClick = (event) => {
