@@ -424,7 +424,7 @@ function Location() {
       setviewAction(true);
       seteditAction(false);
     }
-    dispatch(getLocationTypesList());
+    // dispatch(getLocationTypesList());
     setEditId(id);
     setshowEditModal(true);
     axios
@@ -442,7 +442,7 @@ function Location() {
         // setPost(response.data);
         dispatch(getAllCustomers());
         setNameEdit(response.data.name);
-        setCreatedbyEdit(response?.data?.created_by?.username);
+        setCreatedbyEdit(response?.data?.created_by?.username + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
         setLocationTypeEdit(response.data.type.id);
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
@@ -751,6 +751,29 @@ function Location() {
     }));
   }
 
+  useEffect(() => {
+    let tempCustomers = [];
+    CustomerGroups &&
+      CustomerGroups?.map((data) => tempCustomers.push(data.id));
+    let queryString = "";
+    if (tempCustomers.length > 0) {
+      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+    }
+    dispatch(getLocationTypesList(queryString));
+  }, [CustomerGroups])
+
+  useEffect(() => {
+    let tempCustomers = [];
+    if (EditCustomerGroups) {
+      EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
+      let queryString = "";
+      if (tempCustomers.length > 0) {
+        queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      }
+      dispatch(getLocationTypesList(queryString));
+    }
+  }, [EditCustomerGroups])
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -771,7 +794,7 @@ function Location() {
                 <Modal.Body>
                   <Form>
                     <Row>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3">
                           <Form.Label>
                             Name <span className="require-star">*</span>
@@ -784,7 +807,29 @@ function Location() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+
+                      {CheckIsItAccessible("assignCustomer", "location") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <Multiselect
+                            options={CustomersOptions}
+                            displayValue="name"
+                            ref={addAssignCustomerRef}
+                            selectedValues={CustomerGroups}
+                            onSelect={(data) => setCustomerGroups(data)}
+                            onRemove={(data) => setCustomerGroups(data)}
+                          />
+                          <div className="position-relative">
+                            {" "}
+                            <button className="add-location-icon">
+                              {" "}
+                              <img src={addLocation} className alt="" />{" "}
+                            </button>{" "}
+                          </div>
+                        </Col>
+                      )}
+
+                      <Col lg={12}>
                         <Form.Group className=" ">
                           <Form.Label>
                             {" "}
@@ -894,26 +939,6 @@ function Location() {
                           </div>
                         </div>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "location") && (
-                        <Col lg={12} className="my-3">
-                          <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
-                            options={CustomersOptions}
-                            displayValue="name"
-                            ref={addAssignCustomerRef}
-                            selectedValues={CustomerGroups}
-                            onSelect={(data) => setCustomerGroups(data)}
-                            onRemove={(data) => setCustomerGroups(data)}
-                          />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addLocation} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
-                        </Col>
-                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -1020,7 +1045,7 @@ function Location() {
                       ) : (
                         ""
                       )}
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3">
                           <Form.Label>
                             {" "}
@@ -1036,7 +1061,44 @@ function Location() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+
+                      {CheckIsItAccessible("assignCustomer", "location") && (
+                        <Col lg={12}>
+                          <Form.Group className="mb-3">
+                            <Form.Label>Assign Customer(s)</Form.Label>
+                            {viewAction ? (
+                              <div className="model-customer-box">
+                                <ul>
+                                  {CustomersEdit.length > 0 &&
+                                    CustomersEdit?.map((row, key) => (
+                                      <li key={key}>
+                                        <span class="customer-list mb-1">
+                                          {row.name}
+                                        </span>
+                                      </li>
+                                    ))}
+                                </ul>
+                              </div>
+                            ) : (
+                              <Multiselect
+                                options={CustomersOptions}
+                                displayValue="name"
+                                ref={editAssignCustomerRef}
+                                selectedValues={EditCustomerGroups}
+                                onSelect={(data) => setEditCustomerGroups(data)}
+                                onRemove={(data) => setEditCustomerGroups(data)}
+                              />
+                            )}
+                            <div className="position-relative">
+                              <button className="add-location-icon">
+                                <img src={addLocation} className alt="" />
+                              </button>
+                            </div>
+                          </Form.Group>
+                        </Col>
+                      )}
+
+                      <Col lg={12}>
                         <Form.Group className=" ">
                           <Form.Label>
                             Location Type{" "}
@@ -1171,7 +1233,7 @@ function Location() {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Created by</Form.Label>
+                          <Form.Label>Created by asd</Form.Label>
                           <Form.Control
                             type="text"
                             placeholder=""
@@ -1180,41 +1242,7 @@ function Location() {
                           />
                         </Form.Group>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "location") && (
-                        <Col lg={12}>
-                          <Form.Group className="mb-3">
-                            <Form.Label>Assign Customer(s)</Form.Label>
-                            {viewAction ? (
-                              <div className="model-customer-box">
-                                <ul>
-                                  {CustomersEdit.length > 0 &&
-                                    CustomersEdit?.map((row, key) => (
-                                      <li key={key}>
-                                        <span class="customer-list mb-1">
-                                          {row.name}
-                                        </span>
-                                      </li>
-                                    ))}
-                                </ul>
-                              </div>
-                            ) : (
-                              <Multiselect
-                                options={CustomersOptions}
-                                displayValue="name"
-                                ref={editAssignCustomerRef}
-                                selectedValues={EditCustomerGroups}
-                                onSelect={(data) => setEditCustomerGroups(data)}
-                                onRemove={(data) => setEditCustomerGroups(data)}
-                              />
-                            )}
-                            <div className="position-relative">
-                              <button className="add-location-icon">
-                                <img src={addLocation} className alt="" />
-                              </button>
-                            </div>
-                          </Form.Group>
-                        </Col>
-                      )}
+
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -1585,7 +1613,7 @@ function Location() {
                                         href="#"
                                         onClick={() => {
                                           handleLocationEdit(data.id, "Edit");
-                                          setEditCustomerGroups([]);
+                                          // setEditCustomerGroups([]);
                                           editAssignCustomerRef?.current?.resetSelectedValues();
                                           setCustomersOptions([]);
                                         }}
