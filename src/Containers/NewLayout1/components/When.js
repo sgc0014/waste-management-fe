@@ -39,7 +39,7 @@ function When({ toggleExpand, expand,
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch()
 
-  console.log(toggleExpand)
+
   return (
     <div ref={anchorRef}>
 

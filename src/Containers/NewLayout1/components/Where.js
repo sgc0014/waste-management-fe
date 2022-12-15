@@ -100,7 +100,6 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
   // const [selectedZone, setSelectedZone] = useState(['Ha Nam, Viet Nam1'])
   // const [selectedVechile, setSelectedVechile] = useState(['Vechile1'])
 
-  // console.log(toggleExpand);
   // const destinations = ['Tel aviv1',
   //   'Tel aviv2',
   //   'Tel aviv3',
