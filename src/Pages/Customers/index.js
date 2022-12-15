@@ -437,16 +437,6 @@ function Customers() {
     handleClose();
   };
 
-  // const handleSearch = (search) => {
-  //   let queryString = "";
-  //   if (search != "") {
-  //     queryString = '?q=' + search;
-  //     dispatch(getAllCustomers(queryString));
-  //   }
-  //   else {
-  //     dispatch(getAllCustomers());
-  //   }
-  // };
   const handleSearch = (search) => {
     let value = search.toLowerCase();
     let result = [];

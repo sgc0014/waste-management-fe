@@ -86,6 +86,7 @@ function Customertypes() {
   // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
   //   useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [setFilteredCustomerTypes, setFilteredCustomerTypes] = useState([]);
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -324,16 +325,25 @@ function Customertypes() {
     }
   };
 
-  useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getAllCustomerTypes(queryString));
-    }
-    else {
-      dispatch(getAllCustomerTypes());
-    }
-  }, [SearchFilter]);
+  // useEffect(() => {
+  //   let queryString = "";
+  //   if (SearchFilter != "") {
+  //     queryString = '?q=' + SearchFilter;
+  //     dispatch(getAllCustomerTypes(queryString));
+  //   }
+  //   else {
+  //     dispatch(getAllCustomerTypes());
+  //   }
+  // }, [SearchFilter]);
+
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    let result = [];
+    result = allCustomerType?.results?.filter((data) => {
+      return data.name.toLowerCase().indexOf(value) !== -1;
+    });
+    setFilteredCustomerTypes(result);
+  }
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
@@ -397,7 +407,7 @@ function Customertypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
                     {/* <Button
                       variant=""
