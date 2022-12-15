@@ -300,6 +300,8 @@ export const filterStart = () => async (dispatch, getState) => {
 
     dispatch(
       fetchBinDataCountSuccess({
+        liftData: liftResponse?.data,
+        binData: binResponse?.data,
         positionData,
         colorData,
         capacityData,
