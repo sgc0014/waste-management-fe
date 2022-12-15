@@ -272,7 +272,7 @@ function LocationTypes() {
         }
       )
       .then((response) => {
-        setcreatedbyLocationTypeEdit(response.data.created_by.username);
+        setcreatedbyLocationTypeEdit(response?.data?.created_by?.username);
         setlocationTypeAttributeEdit(response.data.attribute);
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);

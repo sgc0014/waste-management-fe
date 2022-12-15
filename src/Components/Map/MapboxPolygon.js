@@ -175,9 +175,19 @@ const MapboxPolygon = (props) => {
                         "text-offset": [0, 0.6],
                         "text-anchor": "top"
                     }} /> */}
+                        <Layer
+                            type="fill"
+                            paint={{ "fill-color": "#3bb2d0", "fill-opacity": .5 }}
+                            id="testing"
+                            sourceOptions={['religious', {
+                                "type": 'geojson',
+                                "data": { layer }
+                            }]}
+                            sourceId={'religious'}>
+                        </Layer>
                     </>
                 ))}
-                {/* <Source id="source_id" geoJsonSource={geojson} /> */}
+                <Source id="source_id" geoJsonSource={geojson} />
                 {/* <Layer type="fill" id="layer_id" sourceId="source_id" /> */}
                 {/* <Feature coordinates={[-0.13235092163085938, 51.518250335096376]} /> */}
             </Map>

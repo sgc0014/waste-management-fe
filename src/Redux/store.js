@@ -5,7 +5,7 @@ import rootReducer from "./Reducer/index.js";
 const store = configureStore({
   reducer: rootReducer,
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({ serializableCheck: false }).concat(thunk),
+    getDefaultMiddleware({ serializableCheck: false, immutableCheck: false }).concat(thunk),
 });
 
 export default store;
