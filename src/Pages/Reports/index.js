@@ -193,6 +193,28 @@ function EnhancedTableToolbar(props) {
   const { numSelected, rows } = props;
   const ref = React.useRef();
 
+  const generateCSV = async () => {
+    console.log('generateCSV');
+    const csvData = rows.map((row) => {
+      return {
+        EVENT_ID: row.EVENT_ID,
+        PLATE_ID: row.PLATE_ID,
+        EVENT_START: row.EVENT_START,
+        EVENT_END: row.EVENT_END,
+        TOTAL_BINS: row.TOTAL_BINS
+      };
+    });
+    console.log(csvData);
+
+    const filterQueryParams = props.filterParamsData();
+
+    await axios.get('/api/get_csv', {
+      params: {
+        ...filterQueryParams
+      }
+    });
+  };
+
   return (
     <Toolbar
       sx={{
@@ -219,17 +241,14 @@ function EnhancedTableToolbar(props) {
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
       </Button>
-      <CSVLink
-        style={{ textDecoration: 'none' }}
-        data={rows.map((row) => ({
-          ...row,
-          PIC_URLS: JSON.stringify(row['PIC_URLS'])
-        }))}
+
+      <Button
+        variant="outlined"
+        sx={{ ml: 2, textDecoration: 'none' }}
+        onClick={generateCSV}
       >
-        <Button variant="outlined" sx={{ ml: 2, textDecoration: 'none' }}>
-          Save as CSV
-        </Button>
-      </CSVLink>
+        Save as CSV
+      </Button>
     </Toolbar>
   );
 }
@@ -578,7 +597,7 @@ export default function EnhancedTable() {
       const response = await axios.get(`api/event_raw_list`, {
         params: {
           ...filterQueryParams,
-          page: 0,
+          page: 1,
           offset: rowsPerPage,
           order: isAsc ? 'desc' : 'asc',
           sort: property
@@ -655,6 +674,7 @@ export default function EnhancedTable() {
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
                 rowCount={rows.length}
+                filterParamsData={filterParamsData}
               />
               <TableBody>
                 {rows.map((row, index) => {
