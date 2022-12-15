@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
+import Avatar from '@mui/material/Avatar';
 
 import moment from 'moment';
 
@@ -74,7 +75,14 @@ const CustomMarker = (props) => {
             </tr>
             <tr>
               <th>Image</th>
-              <td>{data.img_url ? <img src={data.img_url} /> : ''}</td>
+              <td>
+                <Avatar
+                  alt={data.plate_id}
+                  src={data.img_url}
+                  sx={{ width: 78, height: 78 }}
+                  variant="rounded"
+                />
+              </td>
             </tr>
           </table>
         </InfoWindow>
