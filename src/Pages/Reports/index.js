@@ -598,7 +598,6 @@ export default function EnhancedTable() {
   const handleClick = (event, EVENT_ID) => {
     const selectedIndex = selected.indexOf(EVENT_ID);
     let newSelected = [];
-    console.log(newSelected);
     if (selectedIndex === -1) {
       newSelected = newSelected.concat(selected, EVENT_ID);
     } else if (selectedIndex === 0) {
@@ -611,7 +610,6 @@ export default function EnhancedTable() {
         selected.slice(selectedIndex + 1)
       );
     }
-    console.log(newSelected);
 
     setSelected(newSelected);
   };

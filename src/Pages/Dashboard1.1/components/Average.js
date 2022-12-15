@@ -61,7 +61,16 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({ title, total, filter, data, options, currentValue, setCurrentValue }) {
+export default function CardOverview({
+  title,
+  total,
+  filter,
+  chartConfig,
+  data,
+  options,
+  currentValue,
+  setCurrentValue
+}) {
   const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -71,16 +80,15 @@ export default function CardOverview({ title, total, filter, data, options, curr
   const [filterZone, setFilterZone] = React.useState([]);
   const [filterVechile, setFilterVechile] = React.useState([]);
 
-
-
-  const { zones, destinations, vechiles } = useSelector((state) => state.filterReducer);
+  const { zones, destinations, vechiles } = useSelector(
+    (state) => state.filterReducer
+  );
 
   React.useEffect(() => {
     if (currentValue) {
-      setAverageOption(currentValue)
+      setAverageOption(currentValue);
     }
-  }, [currentValue])
-
+  }, [currentValue]);
 
   const handleAverageChange = (event) => {
     const {
@@ -88,12 +96,10 @@ export default function CardOverview({ title, total, filter, data, options, curr
     } = event;
 
     if (setCurrentValue) {
-      setCurrentValue(value)
-      return
+      setCurrentValue(value);
+      return;
     }
-    setAverageOption(
-      value
-    );
+    setAverageOption(value);
   };
 
   const handleClick = (event) => {
@@ -104,13 +110,12 @@ export default function CardOverview({ title, total, filter, data, options, curr
     setAnchorEl(null);
   };
 
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   const handleCityFilter = (event, name) => {
     const {
       target: { value }
     } = event;
     if (name === 'destination') {
-
       dispatch(
         setFilter({
           name: 'selectedCity',
@@ -146,7 +151,6 @@ export default function CardOverview({ title, total, filter, data, options, curr
         typeof value === 'string' ? value.split(',') : value
       );
     }
-
   };
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
@@ -170,11 +174,11 @@ export default function CardOverview({ title, total, filter, data, options, curr
         value: []
       })
     );
-  }
+  };
   const handleApply = () => {
-    handleClose()
-    dispatch(filterStart())
-  }
+    handleClose();
+    dispatch(filterStart());
+  };
   return (
     <Card sx={{ maxWidth: 400, position: 'relative' }}>
       <CardContent>
@@ -234,7 +238,10 @@ export default function CardOverview({ title, total, filter, data, options, curr
         width="100%"
         height="400"
         dataFormat="JSON"
-        dataSource={data}
+        dataSource={{
+          chart: chartConfig,
+          data
+        }}
       />
 
       <Popover
