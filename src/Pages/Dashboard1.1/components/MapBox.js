@@ -187,6 +187,7 @@ export default function MapBox() {
               console.log({ mark });
               return (
                 <CustomMarker
+                  key={mark['EVENT_ID']}
                   lat={mark?.lat}
                   lng={mark?.lng}
                   onClick={onClickMarker}
