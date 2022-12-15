@@ -1,4 +1,3 @@
-import axios from 'axios';
 import {
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
@@ -9,7 +8,8 @@ import {
   SET_FILTER
 } from './types';
 
-export const API = 'https://bi.projaix.com/';
+import axios from '../../axiosConfig1';
+
 export const setFilter = (data) => ({
   type: SET_FILTER,
   payload: data
@@ -26,7 +26,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
 
   // console.log('here', filterState);
   try {
-    // const liftResponse = await axios.get(API + `api/lift_count`)
+    // const liftResponse = await axios.get(`api/lift_count`)
     dispatch(fetchBinDataCountStart());
     const filterState = getState().filterReducer;
     const {
@@ -49,13 +49,13 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
     };
 
     const [cityResponse, zoneResponse, vechileResponse] = await Promise.all([
-      axios.get(API + `api/city_list`, {
+      axios.get(`api/city_list`, {
         params: filterParams
       }),
-      axios.get(API + `api/zone_list`, {
+      axios.get(`api/zone_list`, {
         params: filterParams
       }),
-      axios.get(API + `api/plate_id_list`, {
+      axios.get(`api/plate_id_list`, {
         params: filterParams
       })
     ]);
@@ -123,19 +123,19 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       binFilterResponse,
       averageResponse
     ] = await Promise.all([
-      axios.get(API + `api/lift_count`, {
+      axios.get(`api/lift_count`, {
         params: filterQueryParams
       }),
-      axios.get(API + `api/bin_count`, {
+      axios.get(`api/bin_count`, {
         params: filterQueryParams
       }),
-      axios.get(API + `api/waste_bin_lists`, {
+      axios.get(`api/waste_bin_lists`, {
         params: filterQueryParams
       }),
-      axios.get(API + `api/filter`, {
+      axios.get(`api/filter`, {
         params: filterQueryParams
       }),
-      axios.get(API + `api/avg_bin_lift`, {
+      axios.get(`api/avg_bin_lift`, {
         params: filterQueryParams
       })
     ]);
@@ -277,19 +277,19 @@ export const filterStart = () => async (dispatch, getState) => {
       filterResponse,
       averageResponse
     ] = await Promise.all([
-      axios.get(API + `api/lift_count`, {
+      axios.get(`api/lift_count`, {
         params: filterQueryParams
       }),
-      axios.get(API + `api/bin_count`, {
+      axios.get(`api/bin_count`, {
         params: filterQueryParams
       }),
-      axios.get(API + `api/waste_bin_lists`, {
+      axios.get(`api/waste_bin_lists`, {
         params: filterQueryParams
       }),
-      axios.get(API + `api/filter`, {
+      axios.get(`api/filter`, {
         params: filterQueryParams
       }),
-      axios.get(API + `api/avg_bin_lift`, {
+      axios.get(`api/avg_bin_lift`, {
         params: filterQueryParams
       })
     ]);

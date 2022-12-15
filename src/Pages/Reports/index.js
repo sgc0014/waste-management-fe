@@ -39,11 +39,8 @@ import { useSelector } from 'react-redux';
 
 import { CSVLink, CSVDownload } from 'react-csv';
 
-import axios from 'axios';
-
+import axios from '../../axiosConfig1';
 import LayoutContainer from '../../Containers/NewLayout1';
-
-export const API = 'https://bi.projaix.com/';
 
 function descendingComparator(a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
@@ -541,7 +538,7 @@ export default function EnhancedTable() {
     try {
       const filterQueryParams = filterParamsData();
 
-      const response = await axios.get(API + `api/event_raw_list`, {
+      const response = await axios.get(`api/event_raw_list`, {
         params: {
           ...filterQueryParams,
           page,
@@ -558,7 +555,7 @@ export default function EnhancedTable() {
     try {
       const filterQueryParams = filterParamsData();
 
-      const response = await axios.get(API + `api/event_raw_list`, {
+      const response = await axios.get(`api/event_raw_list`, {
         params: {
           ...filterQueryParams,
           page,
@@ -578,7 +575,7 @@ export default function EnhancedTable() {
     try {
       const filterQueryParams = filterParamsData();
 
-      const response = await axios.get(API + `api/event_raw_list`, {
+      const response = await axios.get(`api/event_raw_list`, {
         params: {
           ...filterQueryParams,
           page: 0,

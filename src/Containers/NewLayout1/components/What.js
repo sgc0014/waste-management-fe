@@ -49,7 +49,7 @@ function What({ toggleExpand, expand,
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch()
 
-  console.log(toggleExpand)
+
   const handleFilter = () => {
     dispatch(filterStart())
     toggleExpand()
