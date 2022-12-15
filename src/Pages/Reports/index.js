@@ -50,14 +50,14 @@ const headCells = [
     label: 'License Plate ID'
   },
   {
-    id: 'EVENT_START',
+    id: 'START_TIME',
     numeric: true,
     disablePadding: false,
     sortable: true,
     label: 'Event Start'
   },
   {
-    id: 'EVENT_END',
+    id: 'END_TIME',
     numeric: true,
     disablePadding: false,
     sortable: true,
