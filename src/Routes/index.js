@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Location from '../Pages/Location';
 import Drivers from '../Pages/Drivers';
@@ -38,9 +38,14 @@ import Users from '../Pages/Users';
 
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
+import { fetchBinDataCount } from '../Redux/Action/filterAction';
 
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
+  const dispatch = useDispatch()
+  useEffect(() => {
+    dispatch(fetchBinDataCount());
+  }, []);
   return (
     <div className="App">
       <Routes>

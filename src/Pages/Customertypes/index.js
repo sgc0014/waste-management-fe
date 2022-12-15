@@ -217,7 +217,7 @@ function Customertypes() {
   }, [successDeleteCustomerType]);
 
   useEffect(() => {
-    if (successAddCustomerType === 201) {
+    if (successAddCustomerType?.status === 201) {
       toast.success("Customer type create successfully");
       dispatch(getAllCustomerTypes());
       dispatch(setInitialVal());

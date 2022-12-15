@@ -200,7 +200,7 @@ function LocationTypeGroup() {
       }
       setLocationTypeGroupEditNameM(singleLocationGroup.name);
       setLocationTypeGroupEditDescM(singleLocationGroup.description);
-      setCreatedByEdit(singleLocationGroup?.created_by?.username);
+      setCreatedByEdit(singleLocationGroup?.created_by?.username  + " " + moment(singleLocationGroup?.createdAt).format("DD-MM-YYYY"));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleLocationGroup, allLocation, customerRef]);
 
