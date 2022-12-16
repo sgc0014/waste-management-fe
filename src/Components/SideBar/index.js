@@ -473,7 +473,7 @@ const SideBar = () => {
                                               alt="settings_sidebar"
                                             />
                                           </button>
-                                          <button
+                                          {/* <button
                                             onClick={() =>
                                               handleDeleteContract(data?.id)
                                             }
@@ -482,7 +482,7 @@ const SideBar = () => {
                                               src={delete_sidebar}
                                               alt="delete_sidebar"
                                             />{" "}
-                                          </button>
+                                          </button> */}
                                         </div>
                                       </div>
                                     );
@@ -706,7 +706,7 @@ const SideBar = () => {
                                           ) : (
                                             ""
                                           )}
-                                          {CheckIsItAccessible(
+                                          {/* {CheckIsItAccessible(
                                             "menu",
                                             "zone"
                                           ) ? (
@@ -763,7 +763,7 @@ const SideBar = () => {
                                             </Nav.Link>
                                           ) : (
                                             ""
-                                          )}
+                                          )} */}
                                         </Nav>
                                       </Accordion.Body>
                                     </Accordion.Item>
@@ -934,7 +934,7 @@ const SideBar = () => {
                                       "OBJECTS"
                                     )}
                                   >
-                                    {localStorage.getItem("role") === "admin" &&
+                                    {/* {localStorage.getItem("role") === "admin" &&
                                       (CheckIsItAccessible("menu", "object") ||
                                         CheckIsItAccessible(
                                           "menu",
@@ -1017,7 +1017,7 @@ const SideBar = () => {
                                       </Accordion.Item>
                                     ) : (
                                       ""
-                                    )}
+                                    )} */}
                                     {CheckIsItAccessible("menu", "city") ? (
                                       <Accordion.Item
                                         eventKey="4"
