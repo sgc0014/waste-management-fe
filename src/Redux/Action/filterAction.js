@@ -2,6 +2,9 @@ import {
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
+  FETCH_DEFAULT_DATA_FAIL,
+  FETCH_DEFAULT_DATA_START,
+  FETCH_DEFAULT_DATA_SUCCESS,
   FETCH_MARKER,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -37,21 +40,19 @@ export const fetchMarker = (data) => ({
   payload: data
 });
 
-export const fetchBinDataCount = () => async (dispatch, getState) => {
+export const fetchDefaultData = () => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
 
-  // console.log('here', filterState);
+  dispatch(fetchDefaultStart());
+
+  const { selectedDate } = filterState;
+
+  const filterParams = {
+    occurence_from: selectedDate?.dateFrom ?? '1000-01-01',
+    occurence_to: selectedDate?.dateTo ?? '3000-01-01'
+  };
+
   try {
-    // const liftResponse = await axios.get(`api/lift_count`)
-    dispatch(fetchBinDataCountStart());
-
-    const { selectedDate } = filterState;
-
-    const filterParams = {
-      occurence_from: selectedDate?.dateFrom ?? '1000-01-01',
-      occurence_to: selectedDate?.dateTo ?? '3000-01-01'
-    };
-
     const [cityResponse, zoneResponse, vechileResponse] = await Promise.all([
       axios.get(`api/city_list`, {
         params: filterParams
@@ -65,7 +66,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
     ]);
 
     dispatch(
-      fetchBinDataCountSuccess({
+      fetchDefaultSuccess({
         destinations: cityResponse?.data,
         zones: zoneResponse?.data,
         vechiles: vechileResponse?.data
@@ -73,7 +74,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
     );
   } catch (error) {
     console.log('error', error);
-    dispatch(fetchBinDataCountFail());
+    dispatch(fetchDefaultFail());
   }
 };
 
@@ -321,6 +322,24 @@ export const fetchBinDataCountStart = () => {
 export const fetchBinDataCountFail = () => {
   return {
     type: FETCH_BIN_DATA_COUNT_FAIL,
+    payload: {}
+  };
+};
+
+export const fetchDefaultStart = () => {
+  return {
+    type: FETCH_DEFAULT_DATA_START,
+    payload: {}
+  };
+};
+
+export const fetchDefaultSuccess = (updatedDriver) => {
+  return { type: FETCH_DEFAULT_DATA_SUCCESS, payload: updatedDriver };
+};
+
+export const fetchDefaultFail = () => {
+  return {
+    type: FETCH_DEFAULT_DATA_FAIL,
     payload: {}
   };
 };

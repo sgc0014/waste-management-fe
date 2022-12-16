@@ -17,7 +17,10 @@ import {
   FETCH_BIN_DATA_COUNT_FAIL,
   FILTER_REPORT_START,
   FILTER_REPORT_FAIL,
-  FILTER_REPORT_SUCCESS
+  FILTER_REPORT_SUCCESS,
+  FETCH_DEFAULT_DATA_START,
+  FETCH_DEFAULT_DATA_FAIL,
+  FETCH_DEFAULT_DATA_SUCCESS
 } from '../Action/types.js';
 
 const initialState = {
@@ -574,6 +577,12 @@ const filterReducer = (state = initialState, action) => {
         ...action.payload,
         loading: false
       };
+    case FETCH_DEFAULT_DATA_SUCCESS:
+      return {
+        ...state,
+        ...action.payload,
+        loading: false
+      };
     case FILTER_REPORT_SUCCESS:
       return {
         ...state,
@@ -591,6 +600,7 @@ const filterReducer = (state = initialState, action) => {
         loading: false
       };
 
+    case FETCH_DEFAULT_DATA_START:
     case FETCH_BIN_DATA_COUNT_START:
     case FILTER_START:
     case FILTER_REPORT_START:
@@ -598,6 +608,7 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: true
       };
+    case FETCH_DEFAULT_DATA_FAIL:
     case FETCH_BIN_DATA_COUNT_FAIL:
     case FILTER_FAIL:
     case FILTER_REPORT_FAIL:
