@@ -240,6 +240,17 @@ export const filterQueryParams = (authState, filterState) => {
       (f, s) => `${f}','${s}`
     )
     : undefined
+  let showAllData = [
+    ...selectBinColorOptions,
+    ...selectBinSizeOptions,
+    ...selectedCapacityOptions,
+    ...selectBinPositionOptions
+  ]
+  const finalShowAll = !!showAllData.length
+    ? showAllData.reduce(
+      (f, s) => `${f}','${s}`
+    )
+    : undefined
   const params = {
     bin_type: 'Waste_Bin_Lift',
     zone_list: "'" + finalZone + "'",
@@ -273,7 +284,8 @@ export const filterQueryParams = (authState, filterState) => {
     capacity_100: selectedCapacityOptions?.includes('capacity_100')
       ? 1
       : undefined,
-    measures: finalMeasure ? "'" + finalMeasure + "'" : undefined
+    measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
+    show_only: "'" + finalShowAll + "'",
 
   };
 
