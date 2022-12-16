@@ -45,6 +45,20 @@ const headCells = [
     label: 'Event ID'
   },
   {
+    id: 'ZONE',
+    numeric: false,
+    disablePadding: true,
+    sortable: true,
+    label: 'Zone'
+  },
+  {
+    id: 'CITY',
+    numeric: false,
+    disablePadding: true,
+    sortable: true,
+    label: 'City'
+  },
+  {
     id: 'PLATE_ID',
     numeric: true,
     disablePadding: false,
@@ -332,6 +346,8 @@ function TreeTable(props) {
             row['EVENT_ID']
           )}
         </TableCell>
+        <TableCell align="right">{row['ZONE']}</TableCell>
+        <TableCell align="right">{row['CITY']}</TableCell>
         <TableCell align="right">{row['PLATE_ID']}</TableCell>
         <TableCell align="right">{row['START_TIME']}</TableCell>
         <TableCell align="right">{row['END_TIME']}</TableCell>
@@ -380,7 +396,7 @@ function TreeTable(props) {
       </TableRow>
       {expanded ? (
         <TableRow>
-          <TableCell colSpan="6">
+          <TableCell colSpan="8">
             <Table>
               <TableHead>
                 <TableRow>
@@ -412,7 +428,7 @@ function TreeTable(props) {
                               />
                             </a>
                           </TableCell>
-                          <TableCell>{ }</TableCell>
+                          <TableCell>{}</TableCell>
                         </TableRow>
                       );
                     });
@@ -421,9 +437,9 @@ function TreeTable(props) {
                   return (
                     <TableRow>
                       <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
+                      <TableCell>{}</TableCell>
+                      <TableCell>{}</TableCell>
+                      <TableCell>{}</TableCell>
                     </TableRow>
                   );
                 })}
@@ -473,8 +489,8 @@ export default function EnhancedTable() {
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : destinations.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        );
 
     let finalVechile = [];
 
@@ -485,8 +501,8 @@ export default function EnhancedTable() {
     } else {
       finalVechile = !!selectedVechile.length
         ? selectedVechile.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        )
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          )
         : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
     }
 
