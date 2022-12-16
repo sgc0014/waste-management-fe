@@ -52,7 +52,7 @@ const CustomMarker = (props) => {
         <InfoWindow
           visible={showInfoWindow}
           onCloseClick={handleMouseExit}
-          options={{ minWidth: 100, maxWidth: 200 }}
+          options={{ minWidth: 150, maxWidth: 250 }}
         >
           <table>
             <tr>
