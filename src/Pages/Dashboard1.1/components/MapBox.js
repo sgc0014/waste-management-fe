@@ -12,7 +12,8 @@ import {
   GoogleMap,
   useJsApiLoader,
   Marker,
-  InfoWindow
+  InfoWindow,
+  Polygon,
 } from '@react-google-maps/api';
 import { useSelector } from 'react-redux';
 
@@ -128,10 +129,16 @@ export default function MapBox() {
 
   React.useEffect(() => {
     if (map) {
-      map.panTo(center);
+      const bounds = new window.google.maps.LatLngBounds();
+
+      markers.forEach((pos) => {
+        bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng))
+      })
+      map.fitBounds(bounds);
+
       setZoom(7);
     }
-  }, [map]);
+  }, [map, markers]);
 
   const onUnmount = React.useCallback(function callback(map) {
     setMap(null);
@@ -144,6 +151,26 @@ export default function MapBox() {
     console.log('e', e);
   };
 
+  /* polygon */
+  // const paths = [
+  //   { lat: 25.774, lng: -80.19 },
+  //   { lat: 18.466, lng: -66.118 },
+  //   { lat: 32.321, lng: -64.757 },
+  //   { lat: 25.774, lng: -80.19 }
+  // ]
+
+  // const options = {
+  //   fillColor: "lightblue",
+  //   fillOpacity: 1,
+  //   strokeColor: "red",
+  //   strokeOpacity: 1,
+  //   strokeWeight: 2,
+  //   clickable: false,
+  //   draggable: false,
+  //   editable: false,
+  //   geodesic: false,
+  //   zIndex: 1
+  // }
   return (
     <Card>
       <Grid
@@ -177,7 +204,7 @@ export default function MapBox() {
           </Typography>
         </Grid>
       </Grid>
-      {isLoaded && !loading ? (
+      {isLoaded ? (
         <GoogleMap
           mapContainerStyle={containerStyle}
           center={center}
@@ -185,6 +212,11 @@ export default function MapBox() {
           onLoad={onLoad}
           onUnmount={onUnmount}
         >
+
+          {/* <Polygon
+            paths={paths}
+            options={options}
+          /> */}
           {/* Child components, such as markers, info windows, etc. */}
           {markers &&
             markers?.map((mark) => {
