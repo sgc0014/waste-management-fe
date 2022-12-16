@@ -25,6 +25,7 @@ import "../../Css/Roles.css";
 import { ToastContainer, toast } from "react-toastify";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -550,7 +551,7 @@ const Roles = () => {
               </div>
               <Form.Group className="mb-3" controlId="formBasicEmail">
                 <Form.Label>Assign to Customer</Form.Label>
-                <Multiselect
+                <CustomMultiSelect
                   options={CustomerOptions}
                   displayValue="name"
                   selectedValues={AssignCustomer}
@@ -565,7 +566,7 @@ const Roles = () => {
               </Form.Group>
               <Form.Group className="mb-3" controlId="formBasicEmail">
                 <Form.Label>Assign to Contract</Form.Label>
-                <Multiselect
+                <CustomMultiSelect
                   options={ContractOptions}
                   displayValue="name"
                   selectedValues={Contract}

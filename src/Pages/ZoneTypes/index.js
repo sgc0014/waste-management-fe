@@ -36,6 +36,7 @@ import {
 import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 
 function Zones() {
   const browserLocation = useLocation();
@@ -413,7 +414,7 @@ function Zones() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
@@ -564,7 +565,7 @@ function Zones() {
                                   <Form.Label>
                                     Assign Cutomer(s) to Zone(s)
                                   </Form.Label>
-                                  <Multiselect
+                                  <CustomMultiSelect
                                     options={CustomersOptions}
                                     displayValue="name"
                                     selectedValues={Customers}
@@ -824,7 +825,7 @@ function Zones() {
                 </Col>
                 <Col lg={12}>
                   <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
-                  <Multiselect
+                  <CustomMultiSelect
                     options={CustomersOptions}
                     displayValue="name"
                     selectedValues={Customers}

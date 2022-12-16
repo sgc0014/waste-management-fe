@@ -59,8 +59,6 @@ let PageSize = 10;
 // ];
 
 function Location() {
-  const addAssignCustomerRef = React.createRef(null);
-  const editAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
 
@@ -345,7 +343,6 @@ function Location() {
     setDescription("");
     setgeofenceRadius(500);
     setCustomerGroups([]);
-    addAssignCustomerRef?.current?.resetSelectedValues();
     dispatch(getLocationTypesList());
     dispatch(getLocationGroupsList());
     dispatch(getAllCustomers());
@@ -398,7 +395,6 @@ function Location() {
         setDescription("");
         setgeofenceRadius(500);
         setCustomerGroups([]);
-        addAssignCustomerRef?.current?.resetSelectedValues();
       } else {
         handleClose();
       }
@@ -813,10 +809,9 @@ function Location() {
                       {CheckIsItAccessible("assignCustomer", "location") && (
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={CustomersOptions}
                             displayValue="name"
-                            ref={addAssignCustomerRef}
                             selectedValues={CustomerGroups}
                             onSelect={(data) => handleAssignCustomer(data)}
                             onRemove={(data) => handleAssignCustomer(data)}
@@ -941,29 +936,6 @@ function Location() {
                           </div>
                         </div>
                       </Col>
-                      <Col lg={12}>
-                        <CustomMultiSelect />
-                      </Col>
-                      {CheckIsItAccessible("assignCustomer", "location") && (
-                        <Col lg={12} className="my-3">
-                          <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
-                            options={CustomersOptions}
-                            displayValue="name"
-                            ref={addAssignCustomerRef}
-                            selectedValues={CustomerGroups}
-                            onSelect={(data) => setCustomerGroups(data)}
-                            onRemove={(data) => setCustomerGroups(data)}
-                          />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addLocation} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
-                        </Col>
-                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -1105,10 +1077,9 @@ function Location() {
                                 </ul>
                               </div>
                             ) : (
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomersOptions}
                                 displayValue="name"
-                                ref={editAssignCustomerRef}
                                 selectedValues={EditCustomerGroups}
                                 onSelect={(data) => handleEditAssignCustomer(data)}
                                 onRemove={(data) => handleEditAssignCustomer(data)}
@@ -1368,7 +1339,7 @@ function Location() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
@@ -1639,7 +1610,6 @@ function Location() {
                                         onClick={() => {
                                           handleLocationEdit(data.id, "Edit");
                                           // setEditCustomerGroups([]);
-                                          editAssignCustomerRef?.current?.resetSelectedValues();
                                           setCustomersOptions([]);
                                         }}
                                       >

@@ -40,11 +40,11 @@ import "react-toastify/dist/ReactToastify.css";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { Tooltip } from "@mui/material";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 let PageSize = 10;
 
 function LocationTypeGroup() {
   const browserLocation = useLocation();
-  const customerRef = React.useRef(null);
 
   const {
     suceessDeleteLocationGroup,
@@ -195,14 +195,11 @@ function LocationTypeGroup() {
           });
         });
       setCustomers([...tempCustomers]);
-      if (tempCustomers.length === 0) {
-        customerRef?.current?.resetSelectedValues();
-      }
       setLocationTypeGroupEditNameM(singleLocationGroup.name);
       setLocationTypeGroupEditDescM(singleLocationGroup.description);
       setCreatedByEdit(singleLocationGroup?.created_by?.username + " " + moment(singleLocationGroup?.createdAt).format("DD-MM-YYYY"));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [singleLocationGroup, allLocation, customerRef]);
+  }, [singleLocationGroup, allLocation]);
 
   const editLocationTypeGroup = () => {
     let tempLocation = [];
@@ -446,7 +443,7 @@ function LocationTypeGroup() {
                             Add Location(s)
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={location}
                             displayValue="name"
                             selectedValues={locationTypeGroupLocation}
@@ -471,9 +468,8 @@ function LocationTypeGroup() {
                       {CheckIsItAccessible("assignCustomer", "location_group") && (
                         <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={CustomersOptions}
-                            ref={customerRef}
                             displayValue="name"
                             selectedValues={Customers}
                             onSelect={(data) => setCustomers(data)}
@@ -598,19 +594,6 @@ function LocationTypeGroup() {
                           </div>
                         </Form.Group>
                       </Col>
-                      {/* {CheckIsItAccessible("assignCustomer", "location_group") && (
-                        <Col lg={6}>
-                          <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
-                            options={CustomersOptions}
-                            displayValue="name"
-                            selectedValues={Customers}
-                            onSelect={(data) => setCustomers(data)}
-                            onRemove={(data) => setCustomers(data)}
-                            disable
-                          />
-                        </Col>
-                      )} */}
                       <Col lg={6}>
                         <Form.Group
                           className="mb-3 zone-type-created"
@@ -706,7 +689,7 @@ function LocationTypeGroup() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
@@ -731,7 +714,7 @@ function LocationTypeGroup() {
                                   controlId=""
                                 >
                                   <Form.Label>Location</Form.Label>
-                                  <Multiselect
+                                  <CustomMultiSelect
                                     options={allLocation?.results}
                                     displayValue="name"
                                     selectedValues={LocationFilter}
