@@ -826,7 +826,7 @@ function VehicleGroups() {
                           </div>
                         </Form.Group>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
+                      {CheckIsItAccessible("assignCustomer", "vehicle_group") && (
                         <>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
@@ -1471,7 +1471,7 @@ function VehicleGroups() {
                         </th>
                         <th>Group Name</th>
                         <th>Vehicles</th>
-                        <th>Customer</th>
+                        {CheckIsItAccessible("assignCustomer", "vehicle_group") && (<th>Customer</th>)}
                         {/* <th>Driver</th> */}
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -1530,13 +1530,14 @@ function VehicleGroups() {
                                   ""
                                 )}
                               </td>
-                              <td>
-                                <div className="customer-detail">
-                                  {data?.customer.map((custData) => {
-                                    return <p>{custData.name}</p>;
-                                  })}
-                                </div>
-                              </td>
+                              {CheckIsItAccessible("assignCustomer", "vehicle_group") && (
+                                <td>
+                                  <div className="customer-detail">
+                                    {data?.customer.map((custData) => {
+                                      return <p>{custData.name}</p>;
+                                    })}
+                                  </div>
+                                </td>)}
                               {/* <td>
                                 <span className="driver-name">Andrew Thjomaski</span>{" "}
                               </td> */}

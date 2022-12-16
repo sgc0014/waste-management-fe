@@ -90,7 +90,7 @@ function LocationTypes() {
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [LocationTypeCreatedByFilter, setLocationTypeCreatedByFilter] = useState([]);
   const [SearchFilter, setSearchFilter] = useState("");
-
+  const [FilteredLocationTypes, setFilteredLocationTypes] = useState([]);
   const { allCustomer } = useSelector((state) => state.userReducer);
   // const [showFilterModal1, setShowFilterModal1] = useState(false);
   // const [LocationTypeFilter, setLocationTypeFilter] = useState("");
@@ -199,23 +199,23 @@ function LocationTypes() {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allLocationType?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageLocationTypes, allLocationType?.results]);
+    return FilteredLocationTypes?.slice(firstPageIndex, lastPageIndex);
+  }, [CurrentPageLocationTypes, FilteredLocationTypes]);
 
-  useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getLocationTypesList(queryString));
-    }
-    else {
-      dispatch(getLocationTypesList());
-    }
-  }, [SearchFilter]);
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    let result = [];
+    result = allLocationType?.results?.filter((data) => {
+      return data.name.toLowerCase().indexOf(value) !== -1;
+    });
+    console.log("result lists ==> ", result);
+    setFilteredLocationTypes(result);
+  }
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
+    setFilteredLocationTypes(allLocationType?.results);
     allLocationType?.results?.map((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
@@ -272,7 +272,7 @@ function LocationTypes() {
         }
       )
       .then((response) => {
-        setcreatedbyLocationTypeEdit(response.data.created_by.username);
+        setcreatedbyLocationTypeEdit(response?.data?.created_by?.username + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
         setlocationTypeAttributeEdit(response.data.attribute);
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);
@@ -876,7 +876,9 @@ function LocationTypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)}
+                      // onKeyUp={(e) => setSearchFilter(e.target.value)} 
+                      />
                     </Form.Group>
                     <div className="filter-box">
                       <Button
@@ -1212,7 +1214,7 @@ function LocationTypes() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={CurrentPageLocationTypes}
-                        totalCount={allLocationType?.results?.length}
+                        totalCount={FilteredLocationTypes?.length}
                         pageSize={PageSize}
                         onPageChange={(page) =>
                           setCurrentPageLocationTypes(page)

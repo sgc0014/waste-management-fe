@@ -4,8 +4,17 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
+import Avatar from '@mui/material/Avatar';
 
-import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
+import moment from 'moment';
+
+import {
+  GoogleMap,
+  useJsApiLoader,
+  Marker,
+  InfoWindow,
+  Polygon,
+} from '@react-google-maps/api';
 import { useSelector } from 'react-redux';
 
 const containerStyle = {
@@ -17,11 +26,70 @@ const center = {
   lat: 32.0879994,
   lng: 34.7622266
 };
-const mapData = [
-  { "event_id": "event::0139e061-cb63-4078-8e1a-12f949215170", "fileset_id": "fileset::3dc26eca-324e-411e-b332-ea154ef2c993", "plate_id": "345-03-301 dachas", "type": "Waste_Bin_Lift", "gpslat": "32.032793", "gpslng": "34.845308", "city": "unknown", "zone": "unknown", "occurence_time": "2022-10-27 08:25:16", "evidence_time": "2022-10-27 13:19:29", "start_time": "2022-10-27 08:25:12", "end_time": "2022-10-27 08:25:26" }
-  , { "event_id": "event::00594fac-e7bc-47fa-a026-b55c8b848456", "fileset_id": "fileset::ca23e3c8-a963-47b9-a725-96e858bb125c", "plate_id": "815-51-401 AI", "type": "Waste_Bin_Lift", "gpslat": "32.024886", "gpslng": "34.78221", "city": "Holon", "zone": "unknown", "pic_url": "https:\/\/objectstorage.us-ashburn-1.oraclecloud.com\/n\/axaofjmnfkwc\/b\/projaix-client-data-qa\/o\/genio\/snapshots\/0099029229\/CH04-220925-095541-13775719.jpg", "occurence_time": "2022-09-25 09:55:39", "evidence_time": "2022-09-25 09:59:01", "start_time": "2022-09-25 09:55:34", "end_time": "2022-09-25 09:55:49" }
-  , { "event_id": "event::0020b1e6-2a31-47c6-9081-6a87c2d179cd", "fileset_id": "fileset::bc31d2bb-4f4e-46a1-b8d8-406b1d21010d", "plate_id": "815-51-401 AI", "type": "Waste_Bin_Lift", "gpslat": "31.995608", "gpslng": "34.772375", "city": "Holon", "zone": "unknown", "pic_url": "https:\/\/objectstorage.us-ashburn-1.oraclecloud.com\/n\/axaofjmnfkwc\/b\/projaix-client-data-qa\/o\/genio\/snapshots\/0099029229\/CH04-221021-114427-16135235.jpg", "occurence_time": "2022-10-21 11:44:25", "evidence_time": "2022-10-21 11:46:12", "start_time": "2022-10-21 11:44:20", "end_time": "2022-10-21 11:44:35" }
-]
+
+const CustomMarker = (props) => {
+  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
+
+  const handleMouseOver = (e) => {
+    setShowInfoWindow(true);
+  };
+  const handleMouseExit = (e) => {
+    setShowInfoWindow(false);
+  };
+
+  const { data, lat, lng } = props;
+
+  return (
+    <Marker
+      position={{ lat, lng }}
+      onMouseOver={handleMouseOver}
+      onMouseOut={handleMouseExit}
+    >
+      {showInfoWindow && (
+        <InfoWindow>
+          <table>
+            <tr>
+              <th>Truck No</th>
+              <td>{data.plate_id}</td>
+            </tr>
+            <tr>
+              <th>Date</th>
+              <td>{moment(data.datetime).format('YYYY-MM-DD')}</td>
+            </tr>
+            <tr>
+              <th>Time</th>
+              <td>{moment(data.datetime).format('hh:mm:ss')}</td>
+            </tr>
+            <tr>
+              <th>Color</th>
+              <td>{data.color}</td>
+            </tr>
+            <tr>
+              <th>Size</th>
+              <td>{data.size}</td>
+            </tr>
+            <tr>
+              <th>Capacity</th>
+              <td>{data.capcity}</td>
+            </tr>
+            <tr>
+              <th>Image</th>
+              <td>
+                <Avatar
+                  alt={data.plate_id}
+                  src={data.img_url}
+                  sx={{ width: 78, height: 78 }}
+                  variant="rounded"
+                />
+              </td>
+            </tr>
+          </table>
+        </InfoWindow>
+      )}
+    </Marker>
+  );
+};
+
 export default function MapBox() {
   const [expanded, setExpanded] = React.useState(false);
   const [zoom, setZoom] = React.useState(6);
@@ -32,11 +100,14 @@ export default function MapBox() {
   });
   const { stateMarkers, loading } = useSelector((state) => state.filterReducer);
 
-
-  const markers = stateMarkers.filter(el => el?.GPSLAT !== 0)
-    .map(el => { return { lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) } })
-  console.log('markers', markers)
-  const { selectedCity, selectedZone, selectedVechile, } = useSelector((state) => state.filterReducer);
+  const markers = stateMarkers
+    .filter((el) => el?.GPSLAT !== 0)
+    .map((el) => {
+      return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
+    });
+  const { selectedCity, selectedZone, selectedVechile } = useSelector(
+    (state) => state.filterReducer
+  );
   const [map, setMap] = React.useState(null);
 
   const onLoad = React.useCallback(function callback(map) {
@@ -52,19 +123,22 @@ export default function MapBox() {
 
     // const bounds = new window.google.maps.LatLngBounds(center);
     // map.fitBounds(bounds);
-    // console.log('map', map)
 
     setMap(map);
-
   }, []);
 
   React.useEffect(() => {
     if (map) {
+      const bounds = new window.google.maps.LatLngBounds();
 
-      map.panTo(center);
+      markers.forEach((pos) => {
+        bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng))
+      })
+      map.fitBounds(bounds);
+
       setZoom(7);
     }
-  }, [map]);
+  }, [map, markers]);
 
   const onUnmount = React.useCallback(function callback(map) {
     setMap(null);
@@ -74,9 +148,29 @@ export default function MapBox() {
     setExpanded(!expanded);
   };
   const onClickMarker = (e) => {
-    console.log('e', e)
-  }
+    console.log('e', e);
+  };
 
+  /* polygon */
+  // const paths = [
+  //   { lat: 25.774, lng: -80.19 },
+  //   { lat: 18.466, lng: -66.118 },
+  //   { lat: 32.321, lng: -64.757 },
+  //   { lat: 25.774, lng: -80.19 }
+  // ]
+
+  // const options = {
+  //   fillColor: "lightblue",
+  //   fillOpacity: 1,
+  //   strokeColor: "red",
+  //   strokeOpacity: 1,
+  //   strokeWeight: 2,
+  //   clickable: false,
+  //   draggable: false,
+  //   editable: false,
+  //   geodesic: false,
+  //   zIndex: 1
+  // }
   return (
     <Card>
       <Grid
@@ -110,7 +204,7 @@ export default function MapBox() {
           </Typography>
         </Grid>
       </Grid>
-      {isLoaded && !loading ? (
+      {isLoaded ? (
         <GoogleMap
           mapContainerStyle={containerStyle}
           center={center}
@@ -118,20 +212,59 @@ export default function MapBox() {
           onLoad={onLoad}
           onUnmount={onUnmount}
         >
+
+          {/* <Polygon
+            paths={paths}
+            options={options}
+          /> */}
           {/* Child components, such as markers, info windows, etc. */}
-          {markers && markers?.map(mark => (
-            <Marker
-              position={
-                {
-                  lat: mark?.lat,
-                  lng: mark?.lng
-                }}
-              onClick={onClickMarker}
-            />
-          ))}
+          {markers &&
+            markers?.map((mark) => {
+              return (
+                <CustomMarker
+                  key={mark['EVENT_ID']}
+                  lat={mark?.lat}
+                  lng={mark?.lng}
+                  onClick={onClickMarker}
+                  data={{
+                    lat: mark?.lat,
+                    lng: mark?.lng,
+                    plate_id: mark['PLATE_ID'],
+                    datetime: mark['OCCURENCE_TIME'],
+                    position: mark['POSITION_OPEN']
+                      ? 'Open'
+                      : mark['POSITION_CLOSE']
+                        ? 'Close'
+                        : '',
+                    size: mark['SIZE_240_360']
+                      ? '240/360'
+                      : mark['SIZE_770_1100']
+                        ? '770/1100'
+                        : '',
+                    color: mark['COLOR_BLUE']
+                      ? 'BLUE'
+                      : mark['COLOR_GREEN']
+                        ? 'GREEN'
+                        : mark['COLOR_ORANGE']
+                          ? 'ORANGE'
+                          : mark['COLOR_UNKNOWN']
+                            ? 'UNKNOWN'
+                            : '',
+                    capacity: mark['CAPACITY_0']
+                      ? '0%'
+                      : mark['CAPACITY_50']
+                        ? '50%'
+                        : mark['CAPACITY_100']
+                          ? '100%'
+                          : '',
+                    img_url: mark['PIC_URL']
+                  }}
+                />
+              );
+            })}
         </GoogleMap>
       ) : (
-        <></>
+        <Box sx={{ height: 400 }}></Box>
       )}
     </Card>
   );

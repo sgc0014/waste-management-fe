@@ -1,8 +1,9 @@
 import * as React from 'react';
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux';
 import { styled, alpha } from '@mui/material/styles';
-import Header from '../../Components/Header';
+import { visuallyHidden } from '@mui/utils';
 // import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
@@ -14,17 +15,12 @@ import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
 import Checkbox from '@mui/material/Checkbox';
-import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
-import DeleteIcon from '@mui/icons-material/Delete';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import Button from '@mui/material/Button';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { visuallyHidden } from '@mui/utils';
 import Divider from '@mui/material/Divider';
 import EditIcon from '@mui/icons-material/Edit';
 import ArchiveIcon from '@mui/icons-material/Archive';
@@ -33,78 +29,53 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
-import { CSVLink, CSVDownload } from 'react-csv';
+import Avatar from '@mui/material/Avatar';
 
-import axios from 'axios';
+import { filterReport } from '../../Redux/Action/filterAction';
 
+import axios from '../../axiosConfig1';
 import LayoutContainer from '../../Containers/NewLayout1';
-
-export const API = 'https://bi.projaix.com/';
-
-function descendingComparator(a, b, orderBy) {
-  if (b[orderBy] < a[orderBy]) {
-    return -1;
-  }
-  if (b[orderBy] > a[orderBy]) {
-    return 1;
-  }
-  return 0;
-}
-
-function getComparator(order, orderBy) {
-  return order === 'desc'
-    ? (a, b) => descendingComparator(a, b, orderBy)
-    : (a, b) => -descendingComparator(a, b, orderBy);
-}
-
-// This method is created for cross-browser compatibility, if you don't
-// need to support IE11, you can use Array.prototype.sort() directly
-function stableSort(array, comparator) {
-  const stabilizedThis = array.map((el, index) => [el, index]);
-  stabilizedThis.sort((a, b) => {
-    const order = comparator(a[0], b[0]);
-    if (order !== 0) {
-      return order;
-    }
-    return a[1] - b[1];
-  });
-  return stabilizedThis.map((el) => el[0]);
-}
 
 const headCells = [
   {
-    id: 'event_id',
+    id: 'EVENT_ID',
     numeric: false,
     disablePadding: true,
+    sortable: true,
     label: 'Event ID'
   },
   {
-    id: 'license_plate_id',
+    id: 'PLATE_ID',
     numeric: true,
     disablePadding: false,
+    sortable: true,
     label: 'License Plate ID'
   },
   {
-    id: 'event_start',
+    id: 'START_TIME',
     numeric: true,
     disablePadding: false,
+    sortable: true,
     label: 'Event Start'
   },
   {
-    id: 'event_end',
+    id: 'END_TIME',
     numeric: true,
     disablePadding: false,
+    sortable: true,
     label: 'Event End'
   },
   {
-    id: 'total_bins',
+    id: 'TOTAL_BINS',
     numeric: true,
     disablePadding: false,
+    sortable: false,
     label: 'Total Bins'
   },
   {
     id: 'actions',
     numeric: true,
+    sortable: false,
     disablePadding: false,
     label: 'Actions'
   }
@@ -119,6 +90,7 @@ function EnhancedTableHead(props) {
     rowCount,
     onRequestSort
   } = props;
+
   const createSortHandler = (property) => (event) => {
     onRequestSort(event, property);
   };
@@ -144,18 +116,24 @@ function EnhancedTableHead(props) {
             padding={headCell.disablePadding ? 'none' : 'normal'}
             sortDirection={orderBy === headCell.id ? order : false}
           >
-            <TableSortLabel
-              active={orderBy === headCell.id}
-              direction={orderBy === headCell.id ? order : 'asc'}
-              onClick={createSortHandler(headCell.id)}
-            >
-              {headCell.label}
-              {orderBy === headCell.id ? (
-                <Box component="span" sx={visuallyHidden}>
-                  {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
-                </Box>
-              ) : null}
-            </TableSortLabel>
+            {headCell.sortable ? (
+              <TableSortLabel
+                active={orderBy === headCell.id}
+                direction={orderBy === headCell.id ? order : 'asc'}
+                onClick={createSortHandler(headCell.id)}
+              >
+                {headCell.label}
+                {orderBy === headCell.id ? (
+                  <Box component="span" sx={visuallyHidden}>
+                    {order === 'desc'
+                      ? 'sorted descending'
+                      : 'sorted ascending'}
+                  </Box>
+                ) : null}
+              </TableSortLabel>
+            ) : (
+              headCell.label
+            )}
           </TableCell>
         ))}
       </TableRow>
@@ -173,8 +151,30 @@ EnhancedTableHead.propTypes = {
 };
 
 function EnhancedTableToolbar(props) {
-  const { numSelected, rows } = props;
-  const ref = React.useRef();
+  const { numSelected } = props;
+
+  const generateCSV = async () => {
+    alert('Generating CSV');
+
+    const filterQueryParams = props.filterParamsData();
+
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.download = 'report_' + new Date().getTime();
+    axios
+      .get('/api/get_csv', {
+        params: {
+          ...filterQueryParams
+        },
+        responseType: 'blob'
+      })
+      .then((res) => {
+        link.href = URL.createObjectURL(
+          new Blob([res.data], { type: 'text/csv' })
+        );
+        link.click();
+      });
+  };
 
   return (
     <Toolbar
@@ -202,11 +202,14 @@ function EnhancedTableToolbar(props) {
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
       </Button>
-      <CSVLink style={{ textDecoration: 'none' }} data={rows}>
-        <Button variant="outlined" sx={{ ml: 2, textDecoration: 'none' }}>
-          Save as CSV
-        </Button>
-      </CSVLink>
+
+      <Button
+        variant="outlined"
+        sx={{ ml: 2, textDecoration: 'none' }}
+        onClick={generateCSV}
+      >
+        Save as CSV
+      </Button>
     </Toolbar>
   );
 }
@@ -260,13 +263,16 @@ const StyledMenu = styled((props) => (
 
 const ExpandMore = styled((props) => {
   const { expand, ...other } = props;
-  return <IconButton {...other} />;
+  return <Button {...other} />;
 })(({ theme, expand }) => ({
-  transform: !expand ? 'rotate(0deg)' : 'rotate(180deg)',
-  marginLeft: 'auto',
-  transition: theme.transitions.create('transform', {
-    duration: theme.transitions.duration.shortest
-  })
+  textTransform: 'none',
+  '& .MuiButton-endIcon': {
+    transform: !expand ? 'rotate(0deg)' : 'rotate(180deg)',
+    marginLeft: 'auto',
+    transition: theme.transitions.create('transform', {
+      duration: theme.transitions.duration.shortest
+    })
+  }
 }));
 
 function TreeTable(props) {
@@ -309,24 +315,27 @@ function TreeTable(props) {
           />
         </TableCell>
         <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row['EVENT_ID']}
-
           {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
-            <ExpandMore
-              expand={expanded}
-              onClick={handleExpandClick}
-              aria-expanded={expanded}
-              aria-label="show more"
-            >
-              <ExpandMoreIcon />
-            </ExpandMore>
-          ) : null}
+            <>
+              <ExpandMore
+                expand={expanded}
+                onClick={handleExpandClick}
+                endIcon={<ExpandMoreIcon />}
+                aria-expanded={expanded}
+                aria-label="show more"
+                disableRipple
+              >
+                {row['EVENT_ID']}
+              </ExpandMore>
+            </>
+          ) : (
+            row['EVENT_ID']
+          )}
         </TableCell>
         <TableCell align="right">{row['PLATE_ID']}</TableCell>
         <TableCell align="right">{row['START_TIME']}</TableCell>
         <TableCell align="right">{row['END_TIME']}</TableCell>
         <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
-        <TableCell align="right">{}</TableCell>
         <TableCell align="right">
           <Button
             id="demo-customized-button"
@@ -371,7 +380,7 @@ function TreeTable(props) {
       </TableRow>
       {expanded ? (
         <TableRow>
-          <TableCell colSpan="7">
+          <TableCell colSpan="6">
             <Table>
               <TableHead>
                 <TableRow>
@@ -383,16 +392,40 @@ function TreeTable(props) {
               </TableHead>
               <TableBody>
                 {row['PIC_URLS'].map((row1) => {
-                  return row1['urls'].map((row2) => {
-                    return (
-                      <TableRow>
-                        <TableCell>{row1['class_name']}</TableCell>
-                        <TableCell>{row2['value']}</TableCell>
-                        <TableCell>{row2['url']}</TableCell>
-                        <TableCell>{}</TableCell>
-                      </TableRow>
-                    );
-                  });
+                  if (row1['urls'].length > 0) {
+                    return row1['urls'].map((row2) => {
+                      return (
+                        <TableRow>
+                          <TableCell>{row1['class_name']}</TableCell>
+                          <TableCell>{row2['value']}</TableCell>
+                          <TableCell>
+                            <a
+                              href={row2['url']}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <Avatar
+                                alt={row2['value']}
+                                src={row2['url']}
+                                sx={{ width: 148, height: 148 }}
+                                variant="rounded"
+                              />
+                            </a>
+                          </TableCell>
+                          <TableCell>{ }</TableCell>
+                        </TableRow>
+                      );
+                    });
+                  }
+
+                  return (
+                    <TableRow>
+                      <TableCell>{row1['class_name']}</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
+                    </TableRow>
+                  );
                 })}
               </TableBody>
             </Table>
@@ -404,55 +437,113 @@ function TreeTable(props) {
 }
 
 export default function EnhancedTable() {
-  const [order, setOrder] = React.useState('asc');
-  const [orderBy, setOrderBy] = React.useState('calories');
+  const [order, setOrder] = React.useState(null);
+  const [orderBy, setOrderBy] = React.useState(null);
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
-  const [rows, setRows] = React.useState([]);
+  const {
+    zones,
+    destinations,
+    vechiles,
+    selectedDate,
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectBinPosition,
+    selectBinColorOptions,
+    selectBinSizeOptions,
+    selectedCapacityOptions,
+    reportsData
+  } = useSelector((state) => state.filterReducer);
+
+  const { AuthData: authData } = useSelector((state) => state.filterReducer);
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    dispatch(filterReport());
+  }, [destinations]);
 
-  const fetchData = async () => {
-    try {
-      const response = await axios.get(API + `api/event_raw_list`, {
-        params: {
-          page,
-          offset: rowsPerPage
-        }
-      });
+  const filterParamsData = () => {
+    const finalZone = !!selectedZone.length
+      ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+    const finalCity = !!selectedCity.length
+      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      : destinations.reduce(
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      );
 
-      setTotalPage(response.data.count);
-      setRows(response.data.data);
-    } catch (err) {}
+    let finalVechile = [];
+
+    if (authData?.is_customer) {
+      finalVechile = authData?.liscense_plate.reduce(
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      );
+    } else {
+      finalVechile = !!selectedVechile.length
+        ? selectedVechile.reduce(
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        )
+        : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+    }
+
+    const filterQueryParams = {
+      bin_type: 'Waste_Bin_Lift',
+      zone_list: "'" + finalZone + "'",
+      city_list: "'" + finalCity + "'",
+      plate_id_list: "'" + finalVechile + "'",
+      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+      green_count: selectBinColorOptions?.includes('green_count')
+        ? 1
+        : undefined,
+      orange_count: selectBinColorOptions?.includes('orange_count')
+        ? 1
+        : undefined,
+      unknown_count: selectBinColorOptions?.includes('unknown_count')
+        ? 1
+        : undefined,
+      position_open: selectBinPosition?.includes('position_open')
+        ? 1
+        : undefined,
+      position_close: selectBinPosition?.includes('position_close')
+        ? 1
+        : undefined,
+      size_240_360: selectBinSizeOptions?.includes('size_240_360')
+        ? 1
+        : undefined,
+      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
+        ? 1
+        : undefined,
+      capacity_0: selectedCapacityOptions?.includes('capacity_0')
+        ? 1
+        : undefined,
+      capacity_50: selectedCapacityOptions?.includes('capacity_50')
+        ? 1
+        : undefined,
+      capacity_100: selectedCapacityOptions?.includes('capacity_100')
+        ? 1
+        : undefined
+    };
+
+    return filterQueryParams;
   };
 
-  const fetchDataPaginate = async (page, offset) => {
-    try {
-      const response = await axios.get(API + `api/event_raw_list`, {
-        params: {
-          page,
-          offset
-        }
-      });
-
-      setRows(response.data.data);
-    } catch (err) {}
-  };
-
-  const handleRequestSort = (event, property) => {
+  const handleRequestSort = async (event, property) => {
     const isAsc = orderBy === property && order === 'asc';
     setOrder(isAsc ? 'desc' : 'asc');
     setOrderBy(property);
+    setPage(1);
+
+    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property));
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n['EVENT_ID']);
+      const newSelected = reportsData.data.map((n) => n['EVENT_ID']);
       setSelected(newSelected);
       return;
     }
@@ -462,7 +553,6 @@ export default function EnhancedTable() {
   const handleClick = (event, EVENT_ID) => {
     const selectedIndex = selected.indexOf(EVENT_ID);
     let newSelected = [];
-    console.log(newSelected);
     if (selectedIndex === -1) {
       newSelected = newSelected.concat(selected, EVENT_ID);
     } else if (selectedIndex === 0) {
@@ -475,7 +565,6 @@ export default function EnhancedTable() {
         selected.slice(selectedIndex + 1)
       );
     }
-    console.log(newSelected);
 
     setSelected(newSelected);
   };
@@ -483,26 +572,29 @@ export default function EnhancedTable() {
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    fetchDataPaginate(newPage, rowsPerPage);
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy));
   };
 
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(1);
-    fetchDataPaginate(1, rowsPerPage);
+    dispatch(filterReport(1, rowsPerPage, order, orderBy));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
 
   // Avoid a layout jump when reaching the last page with empty rows.
-  const emptyRows =
-    page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+  // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
   return (
     <LayoutContainer>
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
-          <EnhancedTableToolbar numSelected={selected.length} rows={rows} />
+          <EnhancedTableToolbar
+            numSelected={selected.length}
+            rows={reportsData.data}
+            filterParamsData={filterParamsData}
+          />
           <TableContainer>
             <Table
               sx={{ minWidth: 500 }}
@@ -515,10 +607,10 @@ export default function EnhancedTable() {
                 orderBy={orderBy}
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
-                rowCount={rows.length}
+                rowCount={reportsData.count}
               />
               <TableBody>
-                {rows.map((row, index) => {
+                {reportsData.data.map((row, index) => {
                   return (
                     <TreeTable
                       key={row['EVENT_ID']}
@@ -529,22 +621,13 @@ export default function EnhancedTable() {
                     />
                   );
                 })}
-                {emptyRows && !rows.length > 0 && (
-                  <TableRow
-                    style={{
-                      height: 53 * emptyRows
-                    }}
-                  >
-                    <TableCell colSpan={7} />
-                  </TableRow>
-                )}
               </TableBody>
             </Table>
           </TableContainer>
           <TablePagination
             rowsPerPageOptions={[10, 25, 50]}
             component="div"
-            count={totalPage}
+            count={reportsData.count}
             rowsPerPage={rowsPerPage}
             page={page - 1}
             onPageChange={handleChangePage}

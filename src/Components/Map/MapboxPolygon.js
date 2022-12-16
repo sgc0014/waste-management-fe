@@ -13,6 +13,42 @@ const Map = ReactMapboxGl({
         "pk.eyJ1IjoicHJvamFpeCIsImEiOiJjbDhqdG5sY3gwY2Q5M3hrbHZjdGdkamJzIn0.mPhWGNCZrBI_oPHREwVNsw"
 });
 
+const polygonPaint = {
+    'fill-color': '#dde4df',
+    'fill-opacity': 0.8,
+    'fill-outline-color': '#3bb2d0',
+    // 'fill-outline-style': 'dashed'
+};
+
+const AllShapesPolygonCoords = [
+    [
+        [
+            72.8113397900249,
+            21.180222892670983
+        ],
+        [
+            72.83021551813997,
+            21.19939847177106
+        ],
+        [
+            72.86036033766837,
+            21.177858607931455
+        ],
+        [
+            72.84063942769652,
+            21.166036617327322
+        ],
+        [
+            72.80964942631269,
+            21.167612937324336
+        ],
+        [
+            72.8113397900249,
+            21.180222892670983
+        ]
+    ]
+];
+
 const layerStyle = {
     id: 'point',
     type: 'circle',
@@ -99,11 +135,10 @@ const MapboxPolygon = (props) => {
         if (props?.coordinates?.polygon_latlng.length > 0) {
             setLayers([]);
             props?.coordinates?.polygon_latlng.map((data) => {
-                setLayers(current => [...current, new GeoJsonModel(data)]);
-                // setLayers(props?.coordinates?.polygon_latlng);
+                setLayers(current => [...current, data?.geometry?.coordinates]);
             });
         }
-    }, [props.coordinates]);
+    }, [props]);
 
     useEffect(() => {
         if (props?.coords?.lng) {
@@ -164,17 +199,28 @@ const MapboxPolygon = (props) => {
                     <div className="marker temporary-marker"><span></span></div>
                 </Marker>
                 <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} />
+                {console.log("layers list ==> ", Layers)}
                 {Layers.length > 0 && Layers.map((layer, key) => (
-                    // <Source id="my-data" type="geojson" data={layer}>
-                    //     <Layer {...layerStyle} />
-                    // </Source>
                     <>
+                        <Layer type="fill" paint={polygonPaint}>
+                            <Feature coordinates={layer ? layer : []} />
+                        </Layer>
                         {/* <GeoJSONLayer key={key} data={layer} symbolLayout={{
                         "text-field": "{place}",
                         "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
                         "text-offset": [0, 0.6],
                         "text-anchor": "top"
                     }} /> */}
+                        {/* <Layer
+                            type="fill"
+                            paint={{ "fill-color": "#3bb2d0", "fill-opacity": .5 }}
+                            id="testing"
+                            sourceOptions={['religious', {
+                                "type": 'geojson',
+                                "data": { layer }
+                            }]}
+                            sourceId={'religious'}>
+                        </Layer> */}
                     </>
                 ))}
                 {/* <Source id="source_id" geoJsonSource={geojson} /> */}

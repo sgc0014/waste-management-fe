@@ -86,6 +86,7 @@ function Customertypes() {
   // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
   //   useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [FilteredCustomerTypes, setFilteredCustomerTypes] = useState([]);
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -122,10 +123,16 @@ function Customertypes() {
   const currentTableData = useMemo(() => {
     const firstPageIndex = (currentPage - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
-    return allCustomerType?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allCustomerType?.results]);
+    return FilteredCustomerTypes?.slice(firstPageIndex, lastPageIndex);
+  }, [currentPage, FilteredCustomerTypes]);
 
   /* start checkbox */
+  useEffect(() => {
+    if (allCustomerType?.results?.length > 0) {
+      setFilteredCustomerTypes(allCustomerType?.results);
+    }
+  }, [allCustomerType]);
+
   const handleAllChange = (e) => {
     let newDatas = [];
     currentTableData?.forEach((data) => {
@@ -210,7 +217,7 @@ function Customertypes() {
   }, [successDeleteCustomerType]);
 
   useEffect(() => {
-    if (successAddCustomerType === 201) {
+    if (successAddCustomerType?.status === 201) {
       toast.success("Customer type create successfully");
       dispatch(getAllCustomerTypes());
       dispatch(setInitialVal());
@@ -324,16 +331,14 @@ function Customertypes() {
     }
   };
 
-  useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getAllCustomerTypes(queryString));
-    }
-    else {
-      dispatch(getAllCustomerTypes());
-    }
-  }, [SearchFilter]);
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    let result = [];
+    result = allCustomerType?.results?.filter((data) => {
+      return data.name.toLowerCase().indexOf(value) !== -1;
+    });
+    setFilteredCustomerTypes(result);
+  }
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
@@ -397,7 +402,7 @@ function Customertypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
                     {/* <Button
                       variant=""
@@ -662,7 +667,7 @@ function Customertypes() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={allCustomerType?.results?.length}
+                        totalCount={FilteredCustomerTypes?.length}
                         pageSize={PageSize}
                         onPageChange={(page) => setCurrentPage(page)}
                       />

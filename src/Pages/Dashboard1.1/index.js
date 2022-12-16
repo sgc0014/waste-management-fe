@@ -12,6 +12,28 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchBinDataCount, setFilter } from '../../Redux/Action/filterAction';
 import { Box } from '@mui/material';
 
+function AverageChart(props) {
+  const [currentValue, setCurrentValue] = useState('Average Bin');
+
+  const { averageBinSource, averageLiftSource } = props;
+
+  const final =
+    currentValue === 'Average Bin' ? averageBinSource : averageLiftSource;
+
+  return (
+    <Average
+      title="Avg"
+      total="3489"
+      filter="Last Week"
+      chartConfig={final.chart}
+      data={_.chain(final.data).orderBy('value', 'desc').value()}
+      currentValue={currentValue}
+      setCurrentValue={setCurrentValue}
+      options={['Average Bin', 'Average Lift']}
+    />
+  );
+}
+
 function Dashboard() {
   const dispatch = useDispatch();
   const {
@@ -26,9 +48,14 @@ function Dashboard() {
     liftData,
     sizeData,
     capacityData,
+    selectedCapacityOptions,
+    selectBinPositionOptions,
+    selectBinColorOptions,
+    selectBinSizeOptions,
+    selectedVechile,
+
     averageData: { averageBin, averageLift }
   } = useSelector((state) => state.filterReducer);
-
   const liftSource = {
     chart: {
       showLabels: '0',
@@ -89,7 +116,6 @@ function Dashboard() {
     },
     data: sizeData
   };
-  console.log("capacityData", capacityData)
   const capacitySource = {
     chart: {
       showLabels: '0',
@@ -194,6 +220,7 @@ function Dashboard() {
       })
     );
   };
+
   return (
     <div>
       <LayoutContainer>
@@ -213,23 +240,49 @@ function Dashboard() {
           >
             {/* Total Lifts */}
             <Grid item xs={6} md={2}>
-              {console.log('liftData', liftData)}
               <CardOverview
                 title="Total Lifts"
-                total={_.sumBy(liftData, 'VALUE') ?? 0}
+                total={
+                  _.chain(liftData)
+                    .filter((item) => !_.isNil(item['VALUE']))
+                    .map((item) => item['VALUE'])
+                    .sum()
+                    .value() ?? 0
+                }
                 filter={selectedRange?.name}
                 chartConfig={liftSource.chart}
                 data={liftSource.data}
+                options={liftData?.map((el) => ({
+                  name: el['LABEL']
+                }))}
+                name={'selectedVechile'}
+                handleFilter={handleFilter}
+                filterTitle={'Select Vechile'}
+                currentFilterStateData={selectedVechile}
               />
             </Grid>
             {/* Total Bins */}
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Total Bin"
-                total={_.sumBy(binData, 'value') ?? 0}
+                total={
+                  _.chain(binData)
+                    .filter((item) => !_.isNil(item['VALUE']))
+                    .map((item) => item['VALUE'])
+                    .sum()
+                    .value() ?? 0
+                }
                 filter={selectedRange?.name}
                 chartConfig={binSource.chart}
                 data={binSource?.data}
+                options={liftData?.map((el) => ({
+                  name: el['LABEL']
+                }))}
+                name={'selectedVechile'}
+                handleFilter={handleFilter}
+                filterTitle={'Select Vechile'}
+                currentFilterStateData={selectedVechile}
+
               />
             </Grid>
             {/* Bin Position */}
@@ -239,37 +292,64 @@ function Dashboard() {
                 filter={selectedRange?.name}
                 data={positionSource?.data}
                 chartConfig={positionSource.chart}
-                name={'selectBinPosition'}
+                name={'selectBinPositionOptions'}
                 options={binPositionOptions}
-                total={_.sumBy(positionData, 'value') ?? 0}
+                total={
+                  _.chain(positionData)
+                    .filter((item) => !_.isNil(item['value']))
+                    .map((item) => item['value'])
+                    .sum()
+                    .value() ?? 0
+                }
                 handleFilter={handleFilter}
+                filterTitle={'Select Position'}
+                currentFilterStateData={selectBinPositionOptions}
+
+
               />
             </Grid>
             {/* Bin Size */}
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Size"
-                total={_.sumBy(sizeData, 'value') ?? 0}
-
+                total={
+                  _.chain(sizeData)
+                    .filter((item) => !_.isNil(item['value']))
+                    .map((item) => item['value'])
+                    .sum()
+                    .value() ?? 0
+                }
                 filter={selectedRange?.name}
                 data={sizeSource?.data}
                 options={binSizeOptions}
                 chartConfig={sizeSource.chart}
                 name={'selectBinSizeOptions'}
                 handleFilter={handleFilter}
+                filterTitle={'Select Size'}
+                currentFilterStateData={selectBinSizeOptions}
+
+
               />
             </Grid>
             {/* Bin Color */}
             <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Color"
-                total={_.sumBy(colorData, 'value') ?? 0}
+                total={
+                  _.chain(colorData)
+                    .filter((item) => !_.isNil(item['value']))
+                    .map((item) => item['value'])
+                    .sum()
+                    .value() ?? 0
+                }
                 filter={selectedRange?.name}
                 data={colorSource?.data}
                 options={binColorOptions}
                 chartConfig={colorSource.chart}
                 name={'selectBinColorOptions'}
                 handleFilter={handleFilter}
+                filterTitle={'Select Color'}
+                currentFilterStateData={selectBinColorOptions}
 
               />
             </Grid>
@@ -283,7 +363,16 @@ function Dashboard() {
                 chartConfig={capacitySource?.chart}
                 name={'selectedCapacityOptions'}
                 handleFilter={handleFilter}
-                total={_.sumBy(capacityData, 'value') ?? 0}
+                total={
+                  _.chain(capacityData)
+                    .filter((item) => !_.isNil(item['value']))
+                    .map((item) => item['value'])
+                    .sum()
+                    .value() ?? 0
+                }
+                filterTitle={'Select Capacity'}
+                currentFilterStateData={selectedCapacityOptions}
+
 
               />
             </Grid>
@@ -297,17 +386,25 @@ function Dashboard() {
           >
             {/* Average */}
             <Grid item xs={6} md={4}>
-              {AverageChart()}
+              <AverageChart
+                averageBinSource={averageBinSource}
+                averageLiftSource={averageLiftSource}
+              />
             </Grid>
             {/* Total Vehicle */}
             <Grid item xs={6} md={4}>
-              <TotalVehicle title="Total Vehicle" data={liftSource} />
+              <TotalVehicle
+                title="Total Vehicle"
+                chartConfig={liftSource.chart}
+                data={_.chain(liftSource.data).orderBy('VALUE', 'desc').value()}
+              />
             </Grid>
             {/* Vehicle Performance */}
             <Grid item xs={6} md={4}>
               <VehiclePerformance
                 title="Vehicle Performance"
-                data={dataSource1}
+                chartConfig={dataSource1.chart}
+                data={dataSource1.data}
               />
             </Grid>
           </Grid>
@@ -315,22 +412,6 @@ function Dashboard() {
       </LayoutContainer>
     </div>
   );
-
-  function AverageChart() {
-    const [currentValue, setCurrentValue] = useState('Average Bin')
-    return <Average
-      title="Avg"
-      total="3489"
-      filter="Last Week"
-      data={currentValue === 'Average Bin' ? averageBinSource : averageLiftSource}
-      currentValue={currentValue}
-      setCurrentValue={setCurrentValue}
-      options={["Average Bin", "Average Lift"]} />;
-  }
-
-
 }
-
-
 
 export default Dashboard;

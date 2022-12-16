@@ -60,6 +60,8 @@ import moment from "moment";
 let PageSize = 10;
 
 function Vehicles() {
+  const addAssignCustomerRef = React.createRef(null);
+  const editAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allObject } = useSelector((state) => state.objectReducer);
@@ -98,7 +100,7 @@ function Vehicles() {
   const [VehicleIdentiNumber, setVehicleIdentiNumber] = useState("");
   const [ScheduleDataId, setScheduleDataId] = useState("");
   const [VehicleCity, setVehicleCity] = useState("");
-  const [VehicleCustomer, setVehicleCustomer] = useState("");
+  const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [VehicleStatus, setVehicleStatus] = useState("");
   const [VehicleObject, setVehicleObject] = useState(null);
   const [VehicleLocationType, setVehicleLocationType] = useState([]);
@@ -174,7 +176,8 @@ function Vehicles() {
     setVehicleLocationType([]);
     setVehicleObject("");
     setVehicleStatus("");
-    setVehicleCustomer("");
+    setVehicleCustomer([]);
+    addAssignCustomerRef?.current?.resetSelectedValues();
     setVehicleCity("");
     setScheduleDataId("");
     setVehicleIdentiNumber("");
@@ -239,7 +242,7 @@ function Vehicles() {
       tempZones = [],
       tempZoneGroups = [],
       tempLinkLocation = [],
-      tempLinkLocationType = [];
+      tempLinkLocationType = [], tempObject = [];
     VehicleCity && VehicleCity?.forEach((data) => tempCities.push(data.id));
     VehicleCustomer &&
       VehicleCustomer?.forEach((data) => tempCustomers.push(data.id));
@@ -251,6 +254,10 @@ function Vehicles() {
     VehicleLocationType &&
       VehicleLocationType?.forEach((data) =>
         tempLinkLocationType.push(data.id)
+      );
+    VehicleObject &&
+      VehicleObject?.forEach((data) =>
+        tempObject.push(data.id)
       );
 
     var scheduleData = {};
@@ -277,7 +284,7 @@ function Vehicles() {
       link_zonegroup: tempZoneGroups,
       link_location_type: tempLinkLocationType,
       link_location: tempLinkLocation,
-      link_object: VehicleObject,
+      link_object: tempObject,
     };
     dispatch(AddVehicle(vehicleData));
   };
@@ -299,7 +306,8 @@ function Vehicles() {
         setVehicleLocationType([]);
         setVehicleObject("");
         setVehicleStatus("");
-        setVehicleCustomer("");
+        setVehicleCustomer([]);
+        addAssignCustomerRef?.current?.resetSelectedValues();
         setVehicleCity("");
         setScheduleDataId("");
         setVehicleIdentiNumber("");
@@ -481,7 +489,8 @@ function Vehicles() {
     setVehicleLocationType([]);
     setVehicleObject("");
     setVehicleStatus("");
-    setVehicleCustomer("");
+    setVehicleCustomer([]);
+    addAssignCustomerRef?.current?.resetSelectedValues();
     setVehicleCity("");
     setScheduleDataId("");
     setVehicleIdentiNumber("");
@@ -697,6 +706,7 @@ function Vehicles() {
     let tempZoneGroups = [];
     let tempLinkLocation = [];
     let tempLinkLocationType = [];
+    let tempObject = [];
     VehicleCity && VehicleCity?.map((data) => tempCities.push(data.id));
     VehicleCustomer &&
       VehicleCustomer?.map((data) => tempCustomers.push(data.id));
@@ -708,6 +718,10 @@ function Vehicles() {
     VehicleLocationType &&
       VehicleLocationType?.forEach((data) =>
         tempLinkLocationType.push(data.id)
+      );
+    VehicleObject &&
+      VehicleObject?.forEach((data) =>
+        tempObject.push(data.id)
       );
 
     var scheduleData = {};
@@ -734,7 +748,7 @@ function Vehicles() {
       link_zonegroup: tempZoneGroups,
       link_location_type: tempLinkLocationType,
       link_location: tempLinkLocation,
-      link_object: VehicleObject,
+      link_object: tempObject,
     };
     dispatch(updateVehicle(vehicleData, ActionId));
   };
@@ -1005,6 +1019,7 @@ function Vehicles() {
                               </Form.Label>
                               <Multiselect
                                 options={CustomerOptions}
+                                ref={addAssignCustomerRef}
                                 displayValue="name"
                                 selectedValues={VehicleCustomer}
                                 onSelect={(data) => setVehicleCustomer(data)}
@@ -1709,7 +1724,7 @@ function Vehicles() {
                         <th>Name</th>
                         <th>Type</th>
                         <th>Working Shift</th>
-                        <th>Customer</th>
+                        {CheckIsItAccessible("assignCustomer", "vehicle") && (<th>Customer</th>)}
                         {/* <th>Driver</th> */}
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -1784,13 +1799,14 @@ function Vehicles() {
                                   ""
                                 )}
                               </td>
-                              <td>
-                                {data.customer.map((custData) => (
-                                  <div className="customer-detail">
-                                    <p>{custData?.name}</p>
-                                  </div>
-                                ))}
-                              </td>
+                              {CheckIsItAccessible("assignCustomer", "vehicle") && (
+                                <td>
+                                  {data.customer.map((custData) => (
+                                    <div className="customer-detail">
+                                      <p>{custData?.name}</p>
+                                    </div>
+                                  ))}
+                                </td>)}
                               <td>{data?.created_by?.email}</td>
                               <td>
                                 <p className="date-data">
