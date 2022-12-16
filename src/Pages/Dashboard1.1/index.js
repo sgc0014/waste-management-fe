@@ -9,7 +9,7 @@ import Average from './components/Average';
 import TotalVehicle from './components/TotalVehicle';
 import VehiclePerformance from './components/VehiclePerformance';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchBinDataCount, setFilter } from '../../Redux/Action/filterAction';
+import { filterStart, setFilter } from '../../Redux/Action/filterAction';
 import { Box } from '@mui/material';
 
 function AverageChart(props) {
@@ -37,6 +37,7 @@ function AverageChart(props) {
 function Dashboard() {
   const dispatch = useDispatch();
   const {
+    destinations,
     selectedRange,
     capacityOptions,
     binColorOptions,
@@ -209,8 +210,8 @@ function Dashboard() {
   };
 
   useEffect(() => {
-    dispatch(fetchBinDataCount());
-  }, []);
+    dispatch(filterStart());
+  }, [destinations]);
 
   const handleFilter = (value, name) => {
     dispatch(
@@ -282,7 +283,6 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Vechile'}
                 currentFilterStateData={selectedVechile}
-
               />
             </Grid>
             {/* Bin Position */}
@@ -304,8 +304,6 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Position'}
                 currentFilterStateData={selectBinPositionOptions}
-
-
               />
             </Grid>
             {/* Bin Size */}
@@ -327,8 +325,6 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Size'}
                 currentFilterStateData={selectBinSizeOptions}
-
-
               />
             </Grid>
             {/* Bin Color */}
@@ -350,7 +346,6 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Color'}
                 currentFilterStateData={selectBinColorOptions}
-
               />
             </Grid>
             {/* Bin Capacity */}
@@ -372,8 +367,6 @@ function Dashboard() {
                 }
                 filterTitle={'Select Capacity'}
                 currentFilterStateData={selectedCapacityOptions}
-
-
               />
             </Grid>
           </Grid>
