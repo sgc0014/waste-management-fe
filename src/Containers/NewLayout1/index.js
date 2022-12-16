@@ -76,12 +76,11 @@ const LayoutContainer = ({ children }) => {
     }, 200);
   };
   const { loading } = useSelector((state) => state.filterReducer);
-  const { loading: reportLoading } = useSelector((state) => state.reportReducer);
 
 
   return (
     <Box>
-      {(loading || reportLoading) && <Loader />
+      {(loading) && <Loader />
       }
       <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
 
