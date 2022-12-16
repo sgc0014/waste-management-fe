@@ -1709,7 +1709,7 @@ function Vehicles() {
                         <th>Name</th>
                         <th>Type</th>
                         <th>Working Shift</th>
-                        <th>Customer</th>
+                        {CheckIsItAccessible("assignCustomer", "vehicle") && (<th>Customer</th>)}
                         {/* <th>Driver</th> */}
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -1784,13 +1784,14 @@ function Vehicles() {
                                   ""
                                 )}
                               </td>
-                              <td>
-                                {data.customer.map((custData) => (
-                                  <div className="customer-detail">
-                                    <p>{custData?.name}</p>
-                                  </div>
-                                ))}
-                              </td>
+                              {CheckIsItAccessible("assignCustomer", "vehicle") && (
+                                <td>
+                                  {data.customer.map((custData) => (
+                                    <div className="customer-detail">
+                                      <p>{custData?.name}</p>
+                                    </div>
+                                  ))}
+                                </td>)}
                               <td>{data?.created_by?.email}</td>
                               <td>
                                 <p className="date-data">
