@@ -1353,7 +1353,7 @@ function Cities() {
                                             checked
                                           />
                                         </li>
-                                        {/* <li>
+                                        <li>
                                           <span className="grey"></span>{" "}
                                           <h5>Zone (5)</h5>
                                           <Form.Check
@@ -1374,7 +1374,7 @@ function Cities() {
                                             id="custom-switch"
                                             disabled={ActionType === 'view'}
                                           />
-                                        </li> */}
+                                        </li>
                                       </ul>
                                     </Col>
                                     <Col lg={8} md={8}>
