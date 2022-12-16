@@ -73,6 +73,10 @@ const CustomMarker = (props) => {
               <td>{data.capcity}</td>
             </tr>
             <tr>
+              <th>Bin Count</th>
+              <td>{data.binCount}</td>
+            </tr>
+            <tr>
               <th>Image</th>
               <td>
                 <Avatar
@@ -257,7 +261,10 @@ export default function MapBox() {
                         : mark['CAPACITY_100']
                           ? '100%'
                           : '',
-                    img_url: mark['PIC_URL']
+                    binCount: mark['BIN_UNIQUE'],
+
+                    img_url: mark['PIC_URL'],
+
                   }}
                 />
               );
