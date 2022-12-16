@@ -448,7 +448,9 @@ export const filterReport =
         params: {
           ...filterQueryParams,
           page: page ?? reportsData.page,
-          offset: offset ?? reportsData.limit
+          offset: offset ?? reportsData.limit,
+          order,
+          sort
         }
       });
 

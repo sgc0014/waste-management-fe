@@ -437,8 +437,8 @@ function TreeTable(props) {
 }
 
 export default function EnhancedTable() {
-  const [order, setOrder] = React.useState('asc');
-  const [orderBy, setOrderBy] = React.useState('calories');
+  const [order, setOrder] = React.useState(null);
+  const [orderBy, setOrderBy] = React.useState(null);
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -572,13 +572,13 @@ export default function EnhancedTable() {
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy));
   };
 
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(1);
-    dispatch(filterReport(1, rowsPerPage));
+    dispatch(filterReport(1, rowsPerPage, order, orderBy));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
