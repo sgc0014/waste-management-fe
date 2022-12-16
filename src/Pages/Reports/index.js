@@ -45,18 +45,18 @@ const headCells = [
     label: 'Event ID'
   },
   {
-    id: 'ZONE',
-    numeric: false,
-    disablePadding: true,
-    sortable: true,
-    label: 'Zone'
-  },
-  {
     id: 'CITY',
     numeric: false,
     disablePadding: true,
     sortable: true,
     label: 'City'
+  },
+  {
+    id: 'ZONE',
+    numeric: false,
+    disablePadding: true,
+    sortable: true,
+    label: 'Zone'
   },
   {
     id: 'PLATE_ID',
@@ -113,6 +113,7 @@ function EnhancedTableHead(props) {
     <TableHead>
       <TableRow>
         <TableCell padding="checkbox">
+          
           <Checkbox
             color="primary"
             indeterminate={numSelected > 0 && numSelected < rowCount}
@@ -346,8 +347,8 @@ function TreeTable(props) {
             row['EVENT_ID']
           )}
         </TableCell>
-        <TableCell align="right">{row['ZONE']}</TableCell>
         <TableCell align="right">{row['CITY']}</TableCell>
+        <TableCell align="right">{row['ZONE']}</TableCell>
         <TableCell align="right">{row['PLATE_ID']}</TableCell>
         <TableCell align="right">{row['START_TIME']}</TableCell>
         <TableCell align="right">{row['END_TIME']}</TableCell>
@@ -428,7 +429,7 @@ function TreeTable(props) {
                               />
                             </a>
                           </TableCell>
-                          <TableCell>{}</TableCell>
+                          <TableCell>{ }</TableCell>
                         </TableRow>
                       );
                     });
@@ -437,9 +438,9 @@ function TreeTable(props) {
                   return (
                     <TableRow>
                       <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
                     </TableRow>
                   );
                 })}
@@ -489,8 +490,8 @@ export default function EnhancedTable() {
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : destinations.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        );
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      );
 
     let finalVechile = [];
 
@@ -501,8 +502,8 @@ export default function EnhancedTable() {
     } else {
       finalVechile = !!selectedVechile.length
         ? selectedVechile.reduce(
-            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-          )
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        )
         : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
     }
 
@@ -602,6 +603,7 @@ export default function EnhancedTable() {
   // Avoid a layout jump when reaching the last page with empty rows.
   // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
+
   return (
     <LayoutContainer>
       <Box sx={{ width: '100%' }}>
@@ -623,7 +625,7 @@ export default function EnhancedTable() {
                 orderBy={orderBy}
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
-                rowCount={reportsData.count}
+                rowCount={reportsData.data.length}
               />
               <TableBody>
                 {reportsData.data.map((row, index) => {
