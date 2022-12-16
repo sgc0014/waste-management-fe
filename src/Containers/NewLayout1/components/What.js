@@ -6,8 +6,11 @@ import charger from '../../../assets/images/charger.svg'
 import styles from "../layout.module.css";
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { filterStart } from '../../../Redux/Action/filterAction';
+import { filterReportData, setFilter } from '../../../Redux/Action/reportAction';
+import DoneIcon from '@mui/icons-material/Done';
+import { useLocation } from 'react-router-dom';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -48,13 +51,22 @@ function What({ toggleExpand, expand,
 }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch()
+  const router = useLocation()
+  const { measureOptions, selectedMeasures } = useSelector((state) => state.reportReducer);
 
-
+  console.log('router', router)
   const handleFilter = () => {
-    dispatch(filterStart())
+    if (router.pathname.includes('reports')) {
+      dispatch(filterReportData({ page: 1, offset: 10, }))
+
+    } else {
+      dispatch(filterStart())
+
+    }
     toggleExpand()
 
   }
+  const checkifAlreadyExists = (value) => selectedMeasures.includes(value)
   return (
     <div ref={anchorRef}>
 
@@ -98,7 +110,7 @@ function What({ toggleExpand, expand,
 
               <Box>
 
-                <Typography1 color="black">Select</Typography1>
+                <Typography1 color="black">Measure</Typography1>
                 {activeTab !== 'what' ?
                   <Typography1 color="black">
                     Measure
@@ -166,36 +178,39 @@ function What({ toggleExpand, expand,
 
             >
               <Box display={'flex'} flexDirection={'column'}>
-                <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} p={'16px 0'} borderBottom={'1px solid #E2E2E2'}>
-                  <Typography3>
-                    Bins
-                  </Typography3>
-                  <Box display={'flex'} gap={'4px'}>
-                    <IconButton
+                {measureOptions.map((option) => (
+                  <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} p={'16px 0'} borderBottom={'1px solid #E2E2E2'}>
+                    <Typography3>
+                      {option?.name}
+                      {checkifAlreadyExists(option?.value) && <DoneIcon fontSize='small' style={{ color: '#41C76D', marginLeft: '9px' }} />}
+                    </Typography3>
+                    <Box display={'flex'} gap={'4px'}>
+                      <IconButton
+                        disabled={checkifAlreadyExists(option?.value)}
+                        onClick={() => {
+                          dispatch(setFilter({
+                            name: 'selectedMeasures',
+                            value: [...selectedMeasures, option?.value]
+                          }))
+                        }}
+                        sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
+                        <AddIcon />
+                      </IconButton>
+                      <IconButton
+                        disabled={!checkifAlreadyExists(option?.value)}
 
-                      sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
-                      <AddIcon />
-                    </IconButton>
-                    <IconButton sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
+                        onClick={() => {
+                          dispatch(setFilter({
+                            name: 'selectedMeasures',
+                            value: selectedMeasures?.filter(value => value !== option?.value)
+                          }))
+                        }} sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
 
-                      <RemoveIcon />
-                    </IconButton>
+                        <RemoveIcon />
+                      </IconButton>
+                    </Box>
                   </Box>
-                </Box>
-                <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} p={'16px 0'} borderBottom={'1px solid #E2E2E2'}>
-                  <Typography3>
-                    Bins
-                  </Typography3>
-                  <Box display={'flex'} gap={'4px'}>
-                    <IconButton sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
-                      <AddIcon />
-                    </IconButton>
-                    <IconButton sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
-
-                      <RemoveIcon />
-                    </IconButton>
-                  </Box>
-                </Box>
+                ))}
               </Box>
             </Box>
           </Grow>

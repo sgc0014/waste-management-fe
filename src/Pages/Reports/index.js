@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { styled, alpha } from '@mui/material/styles';
 import { visuallyHidden } from '@mui/utils';
 // import Container from '@mui/material/Container';
@@ -33,6 +33,7 @@ import Avatar from '@mui/material/Avatar';
 
 import axios from '../../axiosConfig1';
 import LayoutContainer from '../../Containers/NewLayout1';
+import { filterReportData } from '../../Redux/Action/reportAction';
 
 const headCells = [
   {
@@ -436,6 +437,11 @@ function TreeTable(props) {
 }
 
 export default function EnhancedTable() {
+
+  const {
+    events,
+    total
+  } = useSelector((state) => state.reportReducer);
   const [order, setOrder] = React.useState('asc');
   const [orderBy, setOrderBy] = React.useState('calories');
   const [selected, setSelected] = React.useState([]);
@@ -443,8 +449,8 @@ export default function EnhancedTable() {
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
-  const [rows, setRows] = React.useState([]);
-
+  const [rows, setRows] = React.useState(events);
+  console.log('rows', rows, events)
   const { AuthData: authData } = useSelector((state) => state.filterReducer);
 
   const {
@@ -461,8 +467,17 @@ export default function EnhancedTable() {
     selectedCapacityOptions
   } = useSelector((state) => state.filterReducer);
 
+  const dispatch = useDispatch()
+
   useEffect(() => {
-    fetchData();
+    setRows(events)
+    setTotalPage(total)
+  }, [events])
+  useEffect(() => {
+    // fetchData();
+
+    dispatch(filterReportData({ page: 1, offset: 10, }))
+
   }, [destinations]);
 
   const filterParamsData = () => {
@@ -543,24 +558,25 @@ export default function EnhancedTable() {
         }
       });
 
-      setTotalPage(response.data.count);
-      setRows(response.data.data);
+      // setTotalPage(response.data.count);
+      // setRows(response.data.data);
     } catch (err) { }
   };
 
   const fetchDataPaginate = async (page, offset) => {
     try {
       const filterQueryParams = filterParamsData();
+      dispatch(filterReportData({ page: page, offset: rowsPerPage, }))
 
-      const response = await axios.get(`api/event_raw_list`, {
-        params: {
-          ...filterQueryParams,
-          page,
-          offset
-        }
-      });
+      // const response = await axios.get(`api/event_raw_list`, {
+      //   params: {
+      //     ...filterQueryParams,
+      //     page,
+      //     offset
+      //   }
+      // });
 
-      setRows(response.data.data);
+      // setRows(response.data.data);
     } catch (err) { }
   };
 
@@ -571,18 +587,19 @@ export default function EnhancedTable() {
     setPage(0);
     try {
       const filterQueryParams = filterParamsData();
+      dispatch(filterReportData({ page: 1, offset: rowsPerPage, order: isAsc ? 'desc' : 'asc', orderBy: property }))
 
-      const response = await axios.get(`api/event_raw_list`, {
-        params: {
-          ...filterQueryParams,
-          page: 1,
-          offset: rowsPerPage,
-          order: isAsc ? 'desc' : 'asc',
-          sort: property
-        }
-      });
+      // const response = await axios.get(`api/event_raw_list`, {
+      //   params: {
+      //     ...filterQueryParams,
+      //     page: 1,
+      //     offset: rowsPerPage,
+      //     order: isAsc ? 'desc' : 'asc',
+      //     sort: property
+      //   }
+      // });
 
-      setRows(response.data.data);
+      // setRows(response.data.data);
     } catch (err) { }
   };
 
