@@ -31,9 +31,10 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
 import Avatar from '@mui/material/Avatar';
 
+import { filterReport } from '../../Redux/Action/filterAction';
+
 import axios from '../../axiosConfig1';
 import LayoutContainer from '../../Containers/NewLayout1';
-import { filterReportData } from '../../Redux/Action/reportAction';
 
 const headCells = [
   {
@@ -150,8 +151,7 @@ EnhancedTableHead.propTypes = {
 };
 
 function EnhancedTableToolbar(props) {
-  const { numSelected, rows } = props;
-  const ref = React.useRef();
+  const { numSelected } = props;
 
   const generateCSV = async () => {
     alert('Generating CSV');
@@ -437,21 +437,12 @@ function TreeTable(props) {
 }
 
 export default function EnhancedTable() {
-
-  const {
-    events,
-    total
-  } = useSelector((state) => state.reportReducer);
-  const [order, setOrder] = React.useState('asc');
-  const [orderBy, setOrderBy] = React.useState('calories');
+  const [order, setOrder] = React.useState(null);
+  const [orderBy, setOrderBy] = React.useState(null);
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-
-  const [rows, setRows] = React.useState(events);
-  console.log('rows', rows, events)
-  const { AuthData: authData } = useSelector((state) => state.filterReducer);
 
   const {
     zones,
@@ -464,20 +455,15 @@ export default function EnhancedTable() {
     selectBinPosition,
     selectBinColorOptions,
     selectBinSizeOptions,
-    selectedCapacityOptions
+    selectedCapacityOptions,
+    reportsData
   } = useSelector((state) => state.filterReducer);
 
-  const dispatch = useDispatch()
+  const { AuthData: authData } = useSelector((state) => state.filterReducer);
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    setRows(events)
-    setTotalPage(total)
-  }, [events])
-  useEffect(() => {
-    // fetchData();
-
-    dispatch(filterReportData({ page: 1, offset: 10, }))
-
+    dispatch(filterReport());
   }, [destinations]);
 
   const filterParamsData = () => {
@@ -546,66 +532,18 @@ export default function EnhancedTable() {
     return filterQueryParams;
   };
 
-  const fetchData = async () => {
-    try {
-      const filterQueryParams = filterParamsData();
-
-      const response = await axios.get(`api/event_raw_list`, {
-        params: {
-          ...filterQueryParams,
-          page,
-          offset: rowsPerPage
-        }
-      });
-
-      // setTotalPage(response.data.count);
-      // setRows(response.data.data);
-    } catch (err) { }
-  };
-
-  const fetchDataPaginate = async (page, offset) => {
-    try {
-      const filterQueryParams = filterParamsData();
-      dispatch(filterReportData({ page: page, offset: rowsPerPage, }))
-
-      // const response = await axios.get(`api/event_raw_list`, {
-      //   params: {
-      //     ...filterQueryParams,
-      //     page,
-      //     offset
-      //   }
-      // });
-
-      // setRows(response.data.data);
-    } catch (err) { }
-  };
-
   const handleRequestSort = async (event, property) => {
     const isAsc = orderBy === property && order === 'asc';
     setOrder(isAsc ? 'desc' : 'asc');
     setOrderBy(property);
-    setPage(0);
-    try {
-      const filterQueryParams = filterParamsData();
-      dispatch(filterReportData({ page: 1, offset: rowsPerPage, order: isAsc ? 'desc' : 'asc', orderBy: property }))
+    setPage(1);
 
-      // const response = await axios.get(`api/event_raw_list`, {
-      //   params: {
-      //     ...filterQueryParams,
-      //     page: 1,
-      //     offset: rowsPerPage,
-      //     order: isAsc ? 'desc' : 'asc',
-      //     sort: property
-      //   }
-      // });
-
-      // setRows(response.data.data);
-    } catch (err) { }
+    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property));
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n['EVENT_ID']);
+      const newSelected = reportsData.data.map((n) => n['EVENT_ID']);
       setSelected(newSelected);
       return;
     }
@@ -634,20 +572,19 @@ export default function EnhancedTable() {
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    fetchDataPaginate(newPage, rowsPerPage);
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy));
   };
 
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(1);
-    fetchDataPaginate(1, rowsPerPage);
+    dispatch(filterReport(1, rowsPerPage, order, orderBy));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
 
   // Avoid a layout jump when reaching the last page with empty rows.
-  const emptyRows =
-    page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+  // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
   return (
     <LayoutContainer>
@@ -655,7 +592,7 @@ export default function EnhancedTable() {
         <Paper sx={{ width: '100%', mb: 2 }}>
           <EnhancedTableToolbar
             numSelected={selected.length}
-            rows={rows}
+            rows={reportsData.data}
             filterParamsData={filterParamsData}
           />
           <TableContainer>
@@ -670,10 +607,10 @@ export default function EnhancedTable() {
                 orderBy={orderBy}
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
-                rowCount={rows.length}
+                rowCount={reportsData.count}
               />
               <TableBody>
-                {rows.map((row, index) => {
+                {reportsData.data.map((row, index) => {
                   return (
                     <TreeTable
                       key={row['EVENT_ID']}
@@ -684,22 +621,13 @@ export default function EnhancedTable() {
                     />
                   );
                 })}
-                {!!emptyRows && !rows.length > 0 && (
-                  <TableRow
-                    style={{
-                      height: 53 * emptyRows
-                    }}
-                  >
-                    <TableCell colSpan={7} />
-                  </TableRow>
-                )}
               </TableBody>
             </Table>
           </TableContainer>
           <TablePagination
             rowsPerPageOptions={[10, 25, 50]}
             component="div"
-            count={totalPage}
+            count={reportsData.count}
             rowsPerPage={rowsPerPage}
             page={page - 1}
             onPageChange={handleChangePage}

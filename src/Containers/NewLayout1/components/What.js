@@ -1,75 +1,72 @@
-import { Button, Grow, IconButton, Paper, Popper, styled, Typography as MuiTypography } from '@mui/material';
-import { Box } from '@mui/system';
-import clsx from 'clsx';
 import React from 'react';
-import charger from '../../../assets/images/charger.svg'
-import styles from "../layout.module.css";
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router-dom';
+import clsx from 'clsx';
+import {
+  Button,
+  Grow,
+  IconButton,
+  Paper,
+  Popper,
+  styled,
+  Typography as MuiTypography
+} from '@mui/material';
+import { Box } from '@mui/system';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
-import { useDispatch, useSelector } from 'react-redux';
-import { filterStart } from '../../../Redux/Action/filterAction';
-import { filterReportData, setFilter } from '../../../Redux/Action/reportAction';
+
+import { filterStart, filterReport, setFilter } from '../../../Redux/Action/filterAction';
+import charger from '../../../assets/images/charger.svg';
+import styles from '../layout.module.css';
 import DoneIcon from '@mui/icons-material/Done';
-import { useLocation } from 'react-router-dom';
+
 
 const Typography = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'open',
+  shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
   fontSize: '15px',
   fontWeight: 400,
   lineHeight: '22.5px'
-
 }));
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active',
+  shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
   fontSize: '14px',
   fontWeight: 500,
   lineHeight: '18px'
-
 }));
 const Typography2 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active',
+  shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
   fontSize: '12px',
   fontWeight: 500,
   lineHeight: '18px'
-
 }));
 const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active',
+  shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
   fontSize: '16px',
   fontWeight: 500,
   lineHeight: '18.72px'
-
 }));
 
-function What({ toggleExpand, expand,
-  activeTab, setActiveTab,
-
-}) {
+function What({ toggleExpand, expand, activeTab, setActiveTab }) {
   const anchorRef = React.useRef(null);
-  const dispatch = useDispatch()
-  const router = useLocation()
-  const { measureOptions, selectedMeasures } = useSelector((state) => state.reportReducer);
-
-  console.log('router', router)
+  const dispatch = useDispatch();
+  const location = useLocation();
+  const { measureOptions, selectedMeasures } = useSelector(state => state.filterReducer)
   const handleFilter = () => {
-    if (router.pathname.includes('reports')) {
-      dispatch(filterReportData({ page: 1, offset: 10, }))
-
-    } else {
-      dispatch(filterStart())
-
+    if (location.pathname === '/dashboard') {
+      dispatch(filterStart());
+    } else if (location.pathname === '/reports') {
+      dispatch(filterReport());
     }
-    toggleExpand()
-
-  }
+    toggleExpand();
+  };
   const checkifAlreadyExists = (value) => selectedMeasures.includes(value)
+
   return (
     <div ref={anchorRef}>
-
       <Box>
         {!expand ? (
           <Box
@@ -82,18 +79,24 @@ function What({ toggleExpand, expand,
             position={'relative'}
             sx={{}}
             className={styles.whatBox}
-
-
           >
-            <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} flexDirection={'row'} gap={'5px'}>
-
+            <Box
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              flexDirection={'row'}
+              gap={'5px'}
+            >
               <Typography color="black">What</Typography>
               <IconButton
                 onClick={handleFilter}
-                sx={{ background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA' }}>
+                sx={{
+                  background:
+                    'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
+                }}
+              >
                 <img src={charger} alt={'charger'} />
               </IconButton>
-
             </Box>
           </Box>
         ) : (
@@ -106,39 +109,37 @@ function What({ toggleExpand, expand,
               [styles.active]: activeTab === 'what'
             })}
           >
-            <Box display={'flex'} gap={'32px'} justifyContent="space-between" alignItems={"center"}>
-
+            <Box
+              display={'flex'}
+              gap={'32px'}
+              justifyContent="space-between"
+              alignItems={'center'}
+            >
               <Box>
-
-                <Typography1 color="black">Measure</Typography1>
-                {activeTab !== 'what' ?
-                  <Typography1 color="black">
-                    Measure
-
-                  </Typography1>
-                  :
+                <Typography1 color="black">Select</Typography1>
+                {activeTab !== 'what' ? (
+                  <Typography1 color="black">Measure</Typography1>
+                ) : (
                   <Typography2 color="black">Bins</Typography2>
-                }
+                )}
               </Box>
               <Box>
-                <Button sx={{
-                  borderRadius: '40px',
-                  background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
-                }} variant="contained"
+                <Button
+                  sx={{
+                    borderRadius: '40px',
+                    background:
+                      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
+                  }}
+                  variant="contained"
                   onClick={handleFilter}
-
                 >
-
                   <img src={charger} alt="charger" />
-                  <Typography
-                    variant={"subtitle1"}
-                    sx={{ marginLeft: '6px' }}
-                  >Show</Typography>
-
+                  <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>
+                    Show
+                  </Typography>
                 </Button>
               </Box>
             </Box>
-
           </Box>
         )}
       </Box>
@@ -148,7 +149,6 @@ function What({ toggleExpand, expand,
         role={undefined}
         transition
         placement="bottom-end"
-
         disablePortal={false}
         style={{ zIndex: 99999, paddingTop: '40px' }}
         modifiers={{
@@ -175,7 +175,6 @@ function What({ toggleExpand, expand,
               style={{ borderRadius: '30px' }}
               width={'392px'}
               boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
-
             >
               <Box display={'flex'} flexDirection={'column'}>
                 {measureOptions.map((option) => (
