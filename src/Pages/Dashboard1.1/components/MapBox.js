@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useSelector } from 'react-redux';
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -13,9 +14,10 @@ import {
   useJsApiLoader,
   Marker,
   InfoWindow,
-  Polygon,
+  Polygon
 } from '@react-google-maps/api';
-import { useSelector } from 'react-redux';
+
+import './custom.css';
 
 const containerStyle = {
   width: '100%',
@@ -28,6 +30,7 @@ const center = {
 };
 
 const CustomMarker = (props) => {
+  const [hoverInfoWindow, setHoverInfoWindow] = React.useState(false);
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
 
   const handleMouseOver = (e) => {
@@ -46,7 +49,11 @@ const CustomMarker = (props) => {
       onMouseOut={handleMouseExit}
     >
       {showInfoWindow && (
-        <InfoWindow>
+        <InfoWindow
+          visible={showInfoWindow}
+          onCloseClick={handleMouseExit}
+          options={{ minWidth: 150, maxWidth: 250 }}
+        >
           <table>
             <tr>
               <th>Truck No</th>
@@ -136,8 +143,8 @@ export default function MapBox() {
       const bounds = new window.google.maps.LatLngBounds();
 
       markers.forEach((pos) => {
-        bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng))
-      })
+        bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+      });
       map.fitBounds(bounds);
 
       setZoom(7);
@@ -216,7 +223,6 @@ export default function MapBox() {
           onLoad={onLoad}
           onUnmount={onUnmount}
         >
-
           {/* <Polygon
             paths={paths}
             options={options}
@@ -238,33 +244,32 @@ export default function MapBox() {
                     position: mark['POSITION_OPEN']
                       ? 'Open'
                       : mark['POSITION_CLOSE']
-                        ? 'Close'
-                        : '',
+                      ? 'Close'
+                      : '',
                     size: mark['SIZE_240_360']
                       ? '240/360'
                       : mark['SIZE_770_1100']
-                        ? '770/1100'
-                        : '',
+                      ? '770/1100'
+                      : '',
                     color: mark['COLOR_BLUE']
                       ? 'BLUE'
                       : mark['COLOR_GREEN']
-                        ? 'GREEN'
-                        : mark['COLOR_ORANGE']
-                          ? 'ORANGE'
-                          : mark['COLOR_UNKNOWN']
-                            ? 'UNKNOWN'
-                            : '',
+                      ? 'GREEN'
+                      : mark['COLOR_ORANGE']
+                      ? 'ORANGE'
+                      : mark['COLOR_UNKNOWN']
+                      ? 'UNKNOWN'
+                      : '',
                     capacity: mark['CAPACITY_0']
                       ? '0%'
                       : mark['CAPACITY_50']
-                        ? '50%'
-                        : mark['CAPACITY_100']
-                          ? '100%'
-                          : '',
+                      ? '50%'
+                      : mark['CAPACITY_100']
+                      ? '100%'
+                      : '',
                     binCount: mark['BIN_UNIQUE'],
 
-                    img_url: mark['PIC_URL'],
-
+                    img_url: mark['PIC_URL']
                   }}
                 />
               );

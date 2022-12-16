@@ -202,9 +202,9 @@ const MapboxPolygon = (props) => {
                 {console.log("layers list ==> ", Layers)}
                 {Layers.length > 0 && Layers.map((layer, key) => (
                     <>
-                        <Layer type="fill" paint={polygonPaint}>
+                        {/* <Layer type="fill" paint={polygonPaint}>
                             <Feature coordinates={layer ? layer : []} />
-                        </Layer>
+                        </Layer> */}
                         {/* <GeoJSONLayer key={key} data={layer} symbolLayout={{
                         "text-field": "{place}",
                         "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
