@@ -4,24 +4,29 @@ import {
   FETCH_BIN_DATA_COUNT_START,
   FETCH_MARKER,
   FILTER_FAIL,
+  FILTER_REPORT_FAIL,
+  FILTER_REPORT_START,
+  FILTER_REPORT_SUCCESS,
   FILTER_START,
   SET_FILTER
 } from './types';
 
 import axios from '../../axiosConfig1';
 
-
 export const onClickChart = (label, name) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   if (filterState[name].includes(label)) {
-    dispatch(setFilter({ name: name, value: filterState[name].filter(el => el !== String(label)), }))
+    dispatch(
+      setFilter({
+        name: name,
+        value: filterState[name].filter((el) => el !== String(label))
+      })
+    );
   } else {
-    dispatch(setFilter({ name: name, value: [label], }))
-
+    dispatch(setFilter({ name: name, value: [label] }));
   }
-  dispatch(filterStart())
-
-}
+  dispatch(filterStart());
+};
 export const setFilter = (data) => ({
   type: SET_FILTER,
   payload: data
@@ -40,15 +45,9 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
   try {
     // const liftResponse = await axios.get(`api/lift_count`)
     dispatch(fetchBinDataCountStart());
-    const filterState = getState().filterReducer;
+
     const {
-      zones,
-      destinations,
-      vechiles,
       selectedDate,
-      selectedCity,
-      selectedZone,
-      selectedVechile,
       selectBinPosition,
       selectBinColorOptions,
       selectBinSizeOptions,
@@ -89,7 +88,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       );
     }
 
-    const filterQueryParams = {
+    const queryParams = {
       bin_type: 'Waste_Bin_Lift',
       zone_list: "'" + finalZone + "'",
       city_list: "'" + finalCity + "'",
@@ -136,23 +135,23 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
       averageResponse
     ] = await Promise.all([
       axios.get(`api/lift_count`, {
-        params: filterQueryParams
+        params: queryParams
       }),
       axios.get(`api/bin_count`, {
-        params: filterQueryParams
+        params: queryParams
       }),
       axios.get(`api/waste_bin_lists`, {
         params: {
-          ...filterQueryParams,
+          ...queryParams,
           page: 1,
           offset: 100
         }
       }),
       axios.get(`api/filter`, {
-        params: filterQueryParams
+        params: queryParams
       }),
       axios.get(`api/avg_bin_lift`, {
-        params: filterQueryParams
+        params: queryParams
       })
     ]);
     console.log('binFilterResponse', binFilterResponse);
@@ -204,11 +203,7 @@ export const fetchBinDataCount = () => async (dispatch, getState) => {
   }
 };
 
-export const filterStart = () => async (dispatch, getState) => {
-  const filterState = getState().filterReducer;
-  const authState = getState().authReducer;
-  dispatch(filterBegin());
-
+export const filterQueryParams = (authState, filterState) => {
   const {
     zones,
     destinations,
@@ -220,71 +215,91 @@ export const filterStart = () => async (dispatch, getState) => {
     selectBinPositionOptions,
     selectBinColorOptions,
     selectBinSizeOptions,
-    selectedCapacityOptions
+    selectedCapacityOptions,
+    selectedMeasures
   } = filterState;
 
+  const finalZone = !!selectedZone.length
+    ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+    : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+  const finalCity = !!selectedCity.length
+    ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+    : destinations.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+
+  const finalVechile = !!selectedVechile.length
+    ? selectedVechile.reduce(
+      (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+    )
+    : authState?.AuthData?.is_customer
+      ? authState?.AuthData?.liscense_plate.reduce(
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      )
+      : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+  const finalMeasure = !!selectedMeasures.length
+    ? selectedMeasures.reduce(
+      (f, s) => `${f}','${s}`
+    )
+    : undefined
+  let showAllData = [
+    ...selectBinColorOptions,
+    ...selectBinSizeOptions,
+    ...selectedCapacityOptions,
+    ...selectBinPositionOptions
+  ]
+  const finalShowAll = !!showAllData.length
+    ? showAllData.reduce(
+      (f, s) => `${f}','${s}`
+    )
+    : undefined
+  const params = {
+    bin_type: 'Waste_Bin_Lift',
+    zone_list: "'" + finalZone + "'",
+    city_list: "'" + finalCity + "'",
+    plate_id_list: "'" + finalVechile + "'",
+    occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+    occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+    green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
+    orange_count: selectBinColorOptions?.includes('color_orange')
+      ? 1
+      : undefined,
+    unknown_count: selectBinColorOptions?.includes('color_unknown')
+      ? 1
+      : undefined,
+    position_open: selectBinPositionOptions?.includes('position_open')
+      ? 1
+      : undefined,
+    position_close: selectBinPositionOptions?.includes('position_close')
+      ? 1
+      : undefined,
+    size_240_360: selectBinSizeOptions?.includes('size_240_360')
+      ? 1
+      : undefined,
+    size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
+      ? 1
+      : undefined,
+    capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
+    capacity_50: selectedCapacityOptions?.includes('capacity_50')
+      ? 1
+      : undefined,
+    capacity_100: selectedCapacityOptions?.includes('capacity_100')
+      ? 1
+      : undefined,
+    measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
+    show_only: "'" + finalShowAll + "'",
+
+  };
+
+  return params;
+};
+
+export const filterStart = () => async (dispatch, getState) => {
+  const filterState = getState().filterReducer;
+  const authState = getState().authReducer;
+
+  dispatch(filterBegin());
+
   try {
-    const finalZone = !!selectedZone.length
-      ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-    const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : destinations.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
-
-    let finalVechile = [];
-
-    if (authState?.AuthData?.is_customer) {
-      finalVechile = authState?.AuthData?.liscense_plate.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
-    } else {
-      finalVechile = !!selectedVechile.length
-        ? selectedVechile.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        )
-        : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-    }
-
-    const filterQueryParams = {
-      bin_type: 'Waste_Bin_Lift',
-      zone_list: "'" + finalZone + "'",
-      city_list: "'" + finalCity + "'",
-      plate_id_list: "'" + finalVechile + "'",
-      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
-      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      green_count: selectBinColorOptions?.includes('color_green')
-        ? 1
-        : undefined,
-      orange_count: selectBinColorOptions?.includes('color_orange')
-        ? 1
-        : undefined,
-      unknown_count: selectBinColorOptions?.includes('color_unknown')
-        ? 1
-        : undefined,
-      position_open: selectBinPositionOptions?.includes('position_open')
-        ? 1
-        : undefined,
-      position_close: selectBinPositionOptions?.includes('position_close')
-        ? 1
-        : undefined,
-      size_240_360: selectBinSizeOptions?.includes('size_240_360')
-        ? 1
-        : undefined,
-      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
-        ? 1
-        : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0')
-        ? 1
-        : undefined,
-      capacity_50: selectedCapacityOptions?.includes('capacity_50')
-        ? 1
-        : undefined,
-      capacity_100: selectedCapacityOptions?.includes('capacity_100')
-        ? 1
-        : undefined
-    };
+    const queryParams = filterQueryParams(authState, filterState);
 
     const [
       liftResponse,
@@ -294,23 +309,23 @@ export const filterStart = () => async (dispatch, getState) => {
       averageResponse
     ] = await Promise.all([
       axios.get(`api/lift_count`, {
-        params: filterQueryParams
+        params: queryParams
       }),
       axios.get(`api/bin_count`, {
-        params: filterQueryParams
+        params: queryParams
       }),
       axios.get(`api/waste_bin_lists`, {
         params: {
-          ...filterQueryParams,
+          ...queryParams,
           page: 1,
           offset: 100
         }
       }),
       axios.get(`api/filter`, {
-        params: filterQueryParams
+        params: queryParams
       }),
       axios.get(`api/avg_bin_lift`, {
-        params: filterQueryParams
+        params: queryParams
       })
     ]);
 
@@ -357,8 +372,59 @@ export const filterStart = () => async (dispatch, getState) => {
   }
 };
 
+export const filterReport =
+  (page = 1, offset = 10, order = undefined, sort = undefined) =>
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
+
+      dispatch(filterReportStart());
+
+      const { reportsData } = filterState;
+
+      try {
+        const queryParams = filterQueryParams(authState, filterState);
+
+        const response = await axios.get(`api/event_raw_list`, {
+          params: {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort
+          }
+        });
+
+        dispatch(
+          filterReportSuccess({
+            count: response.data.count,
+            data: response.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort
+          })
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(filterReportFail());
+      }
+    };
+
 export const fetchBinDataCountSuccess = (updatedDriver) => {
   return { type: FETCH_BIN_DATA_COUNT, payload: updatedDriver };
+};
+
+export const filterReportStart = () => {
+  return { type: FILTER_REPORT_START, payload: {} };
+};
+
+export const filterReportSuccess = (updatedDriver) => {
+  return { type: FILTER_REPORT_SUCCESS, payload: updatedDriver };
+};
+
+export const filterReportFail = (updatedDriver) => {
+  return { type: FILTER_REPORT_FAIL, payload: {} };
 };
 
 export const filterBegin = (updatedDriver) => {
