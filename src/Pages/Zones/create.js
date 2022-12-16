@@ -38,6 +38,7 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 const AddZone = () => {
   const browserLocation = useLocation();
@@ -726,7 +727,7 @@ const AddZone = () => {
                                 controlId=""
                               >
                                 <Form.Label>Add Vehicles to Zone</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={MultipleVehicle}
                                   displayValue="name"
                                   selectedValues={SelectedVehicles}
@@ -746,7 +747,7 @@ const AddZone = () => {
                                 <Form.Label>
                                   Add Vehicle Group(s) to Zone
                                 </Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={VehicleGroupOptions}
                                   displayValue="name"
                                   selectedValues={SelectedVehicleGroups}
@@ -774,7 +775,7 @@ const AddZone = () => {
                                     <Form.Label>
                                       Assign Cutomer(s) to Zone(s)
                                     </Form.Label>
-                                    <Multiselect
+                                    <CustomMultiSelect
                                       options={CustomersOptions}
                                       displayValue="name"
                                       selectedValues={Customers}
@@ -1095,7 +1096,7 @@ const AddZone = () => {
                         controlId=""
                       >
                         <Form.Label>Add Vehicles to Zone</Form.Label>
-                        <Multiselect
+                        <CustomMultiSelect
                           options={MultipleVehicle}
                           displayValue="name"
                           selectedValues={EditSelectedVehicle}
@@ -1114,7 +1115,7 @@ const AddZone = () => {
                         controlId=""
                       >
                         <Form.Label>Add Vehicle Group(s) to Zone</Form.Label>
-                        <Multiselect
+                        <CustomMultiSelect
                           options={VehicleGroupOptions}
                           displayValue="name"
                           selectedValues={editSelectedVehicleGroups}
@@ -1138,7 +1139,7 @@ const AddZone = () => {
                           controlId=""
                         >
                           <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={CustomersOptions}
                             displayValue="name"
                             selectedValues={EditCustomers}

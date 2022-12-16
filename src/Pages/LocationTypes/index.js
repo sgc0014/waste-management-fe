@@ -38,6 +38,7 @@ import "../../Css/LocationTypes.css";
 import { getAllCustomers } from "../../Redux/Action/userAction";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 
 let PageSize = 10;
 function LocationTypes() {
@@ -523,7 +524,7 @@ function LocationTypes() {
                       ) && (
                           <Col lg={12} className="my-3">
                             <Form.Label>Assign Customer(s)</Form.Label>
-                            <Multiselect
+                            <CustomMultiSelect
                               options={CustomersOptions}
                               displayValue="name"
                               selectedValues={CustomerGroups}
@@ -652,7 +653,7 @@ function LocationTypes() {
                         ) && (
                             <Col lg={12} className="my-3">
                               <Form.Label>Assign Customer(s)</Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomersOptions}
                                 displayValue="name"
                                 selectedValues={CustomerGroupsEdit}
@@ -798,7 +799,7 @@ function LocationTypes() {
                       ) && (
                           <Col lg={12} className="my-3">
                             <Form.Label>Assign Customer(s)</Form.Label>
-                            <Multiselect
+                            <CustomMultiSelect
                               options={CustomersOptions}
                               displayValue="name"
                               selectedValues={CustomerGroupsEdit}
@@ -900,7 +901,7 @@ function LocationTypes() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
