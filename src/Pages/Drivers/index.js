@@ -37,6 +37,7 @@ import {
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 
 let PageSize = 10;
 
@@ -749,7 +750,7 @@ function Drivers() {
                               <Form.Group className="" controlId="">
                                 <Form.Label>Assign Vehicle(s)</Form.Label>
                                 <div className="custom-search">
-                                  <Multiselect
+                                  <CustomMultiSelect
                                     options={Vehicles}
                                     displayValue="name"
                                     selectedValues={DriverVehicle}
@@ -771,7 +772,7 @@ function Drivers() {
                                     <br />
                                     <Form.Group className="" controlId="">
                                       <Form.Label>Assign Customer(s)</Form.Label>
-                                      <Multiselect
+                                      <CustomMultiSelect
                                         options={CustomersOptions}
                                         displayValue="name"
                                         selectedValues={Customers}
@@ -1059,7 +1060,7 @@ function Drivers() {
                       <Form.Group className="" controlId="">
                         <Form.Label>Assign Vehicle(s)</Form.Label>
                         <div className="custom-search">
-                          <Multiselect
+                          <CustomMultiSelect
                             options={Vehicles}
                             displayValue="name"
                             selectedValues={DriverVehicle}
@@ -1078,7 +1079,7 @@ function Drivers() {
                           <br />
                           <Form.Group className="" controlId="">
                             <Form.Label>Assign Customer(s)</Form.Label>
-                            <Multiselect
+                            <CustomMultiSelect
                               options={CustomersOptions}
                               displayValue="name"
                               selectedValues={EditDriverCustomer}
@@ -1101,34 +1102,6 @@ function Drivers() {
                     ""
                   )}
                 </Row>
-                {/* {viewAction && CheckIsItAccessible("assignCustomer", "zone_group") && (
-                <Col lg={6}>
-                  <Form.Label>Assign Customer(s)</Form.Label>
-                  <Multiselect
-                    options={CustomersOptions}
-                    displayValue="name"
-                    selectedValues={EditDriverCustomer}
-                    onSelect={(data) => setEditDriverCustomer(data)}
-                    onRemove={(data) => setEditDriverCustomer(data)}
-                    disable={viewAction}
-                  />
-                </Col>
-                )} */}
-                {/* {viewAction && !editAction ? (
-                  <Col lg={6}>
-                    <Form.Group className="mt-3" controlId="">
-                      <Form.Label>Created by</Form.Label>
-                      <Form.Control
-                        type="name"
-                        placeholder=""
-                        value={singleDriver?.created_by?.username}
-                        defaultValue={singleDriver?.created_by?.username}              
-                      />
-                    </Form.Group>
-                  </Col>
-                ) : (
-                  ""
-                )} */}
                 <Col lg={6}>
                   <Form.Group className="my-3" controlId="">
                     <Form.Label>Created by</Form.Label>

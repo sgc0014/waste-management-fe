@@ -38,6 +38,7 @@ import CustomPagination from "../../CustomPagination";
 import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 let PageSize = 10;
 
 function ZoneGroup() {
@@ -473,7 +474,7 @@ function ZoneGroup() {
                           <Form.Label>
                             Add Zone(s)<span className="require-star">*</span>
                           </Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={zoneGorups}
                             displayValue="name"
                             selectedValues={locationTypeGroupLocation}
@@ -496,7 +497,7 @@ function ZoneGroup() {
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={CustomersOptions}
                             displayValue="name"
                             selectedValues={Customers}
@@ -602,7 +603,7 @@ function ZoneGroup() {
                             <Form.Label>
                               Add Zone(s)<span className="require-star">*</span>
                             </Form.Label>
-                            <Multiselect
+                            <CustomMultiSelect
                               options={zoneGorups}
                               displayValue="name"
                               selectedValues={EditZoneGroupedList}
@@ -625,7 +626,7 @@ function ZoneGroup() {
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={CustomersOptions}
                             displayValue="name"
                             selectedValues={EditCustomers}
@@ -733,7 +734,7 @@ function ZoneGroup() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
@@ -755,7 +756,7 @@ function ZoneGroup() {
                               <Col lg={12}>
                                 <Form.Group className=" " controlId="">
                                   <Form.Label>Zone(s)</Form.Label>
-                                  <Multiselect
+                                  <CustomMultiSelect
                                     options={allZone?.results}
                                     displayValue="name"
                                     selectedValues={ZonesFilter}

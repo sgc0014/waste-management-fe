@@ -784,25 +784,6 @@ const SLA = () => {
                 </div>
                 <div className="sla-assigned-customer-list">
                   <Row>
-                    {/* <Col lg={6} className="my-3">
-                                        <Form.Group className=" " controlId="">
-                                            <Form.Label>
-                                                Assigned Customer(s) to SLA
-                                                <span className="require-star">*</span>{' '}
-                                            </Form.Label>
-                                            <Multiselect
-                                                options={CustomersOptions}
-                                                displayValue="name"
-                                                selectedValues={Customers}
-                                                onSelect={(data) => setCustomers(data)}
-                                                onRemove={(data) => setCustomers(data)}
-                                            />
-                                        </Form.Group>
-                                        <div className="position-relative">
-                                            <a href="#" className="add-location-icon">
-                                                <img src={addLocation} className alt="" /> </a>
-                                        </div>
-                                    </Col> */}
                     <Col lg={6}>
                       <Form.Group className="custom-input mb-3" controlId="">
                         <Form.Label>
@@ -1424,25 +1405,6 @@ const SLA = () => {
                 </div>
                 <div className="sla-assigned-customer-list">
                   <Row>
-                    {/* <Col lg={6} className="my-3">
-                                        <Form.Group className=" " controlId="">
-                                            <Form.Label>
-                                                Assigned Customer(s) to SLA
-                                                <span className="require-star">*</span>{' '}
-                                            </Form.Label>
-                                            <Multiselect
-                                                options={CustomersOptions}
-                                                displayValue="name"
-                                                selectedValues={Customers}
-                                                onSelect={(data) => setCustomers(data)}
-                                                onRemove={(data) => setCustomers(data)}
-                                            />
-                                        </Form.Group>
-                                        <div className="position-relative">
-                                            <a href="#" className="add-location-icon">
-                                                <img src={addLocation} className alt="" /> </a>
-                                        </div>
-                                    </Col> */}
                     <Col lg={6}>
                       <Form.Group className="custom-input mb-3" controlId="">
                         <Form.Label>

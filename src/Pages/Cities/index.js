@@ -51,11 +51,10 @@ import { useLocation } from "react-router-dom";
 import ConfrimModal from "../../Components/ConfirmModal/ConfirmModal";
 import { getAllVehicles } from "../../Redux/Action/fleetAction";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 let PageSize = 10;
 
 function Cities() {
-  const customerRef = React.useRef(null);
-
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -620,11 +619,10 @@ function Cities() {
   }
 
   useEffect(() => {
-    if(allCity?.results?.length > 0)
-    {
+    if (allCity?.results?.length > 0) {
       setFilteredCities(allCity?.results);
     }
-  },[allCity]);
+  }, [allCity]);
 
   return (
     <LayoutContainer>
@@ -953,15 +951,12 @@ function Cities() {
                                 Assign to Customer{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomerOptions}
                                 displayValue="name"
-                                ref={customerRef}
                                 selectedValues={CityCustomer}
                                 onSelect={(data) => setCityCustomer(data)}
                                 onRemove={(data) => setCityCustomer(data)}
-                              // disablePreSelectedValues={ActionType === "view"}
-                              // disable={ActionType === "view"}
                               />
                               <div className="position-relative">
                                 <button className="add-location-icon">
@@ -1097,15 +1092,12 @@ function Cities() {
                                     Assign to Customer{" "}
                                     <span className="require-star">*</span>{" "}
                                   </Form.Label>
-                                  <Multiselect
+                                  <CustomMultiSelect
                                     options={CustomerOptions}
                                     displayValue="name"
-                                    ref={customerRef}
                                     selectedValues={CityCustomer}
                                     onSelect={(data) => setCityCustomer(data)}
                                     onRemove={(data) => setCityCustomer(data)}
-                                  // disablePreSelectedValues={ActionType === "view"}
-                                  // disable={ActionType === "view"}
                                   />
                                   <div className="position-relative">
                                     <button className="add-location-icon">
@@ -1143,7 +1135,7 @@ function Cities() {
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search"  onChange={(e) => searchContracts(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => searchContracts(e.target.value)} />
                     </Form.Group>
                     <Button variant="" className="filter-icon">
                       <HiFilter />

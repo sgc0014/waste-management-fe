@@ -78,7 +78,10 @@
     right: -10px;
     transform: translateY(-50%);
 }
-
+.dashboard-table .dropdown-toggle::after {
+    content: "";
+    top: 23px;
+}
 .dashboard-header-right p {
     font-size: 10px;
     line-height: 23px;

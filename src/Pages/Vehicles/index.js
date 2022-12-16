@@ -56,6 +56,7 @@ import "../../Css/HomeScreen.css";
 import { Link, useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import moment from "moment";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 
 let PageSize = 10;
 
@@ -993,7 +994,7 @@ function Vehicles() {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link City</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={allCity?.results}
                             displayValue="name"
                             selectedValues={VehicleCity}
@@ -1017,7 +1018,7 @@ function Vehicles() {
                                 Assign to Customer{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomerOptions}
                                 ref={addAssignCustomerRef}
                                 displayValue="name"
@@ -1058,7 +1059,7 @@ function Vehicles() {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Object</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={ObjectOptions}
                             displayValue="name"
                             selectedValues={VehicleObject}
@@ -1081,7 +1082,7 @@ function Vehicles() {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location Type </Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={allLocationType?.results}
                                 displayValue="name"
                                 selectedValues={VehicleLocationType}
@@ -1110,7 +1111,7 @@ function Vehicles() {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Location </Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={allLocation?.results}
                                 displayValue="name"
                                 selectedValues={VehicleLocation}
@@ -1135,7 +1136,7 @@ function Vehicles() {
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>Link Zone</Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={allZone?.results}
                                 displayValue="name"
                                 selectedValues={VehicleZone}
@@ -1581,7 +1582,7 @@ function Vehicles() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
@@ -1602,7 +1603,7 @@ function Vehicles() {
                               </Col>
                               <Col lg={12}>
                                 <Form.Label>Cities</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={allCity?.results}
                                   displayValue="name"
                                   selectedValues={FilterVehicleCity}
