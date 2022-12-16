@@ -5,6 +5,8 @@ import store from "./Redux/store.js";
 import RoutesWrapper from "./Routes";
 import { PersistGate } from "redux-persist/integration/react";
 import { persistStore } from "redux-persist";
+import { ThemeProvider } from "@mui/system";
+import { appTheme } from "./styles/theme";
 
 
 let persistor = persistStore(store);
@@ -13,7 +15,9 @@ function App() {
   return (
     <Provider store={store}>
       <PersistGate persistor={persistor} loading={<>Loading...</>}>
+        <ThemeProvider theme={appTheme}>
           <RoutesWrapper />
+        </ThemeProvider>
       </PersistGate>
     </Provider>
   );

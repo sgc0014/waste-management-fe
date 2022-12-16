@@ -30,6 +30,10 @@ import {
   updateSingleUser,
   deleteSingleUser,
   deleteSelectedUsers,
+  getAllCustomerOwners,
+  getAllServiceProviderOwners,
+  getAllServiceProviderAdmins,
+  getAllCustomerAdmins
 } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -94,6 +98,10 @@ const Users = () => {
 
   useEffect(() => {
     dispatch(getAllCustomerUsers());
+    dispatch(getAllCustomerAdmins());
+    dispatch(getAllServiceProviderAdmins());
+    dispatch(getAllServiceProviderOwners());
+    dispatch(getAllCustomerOwners());
     var roleVal = localStorage.getItem("role").trim();
     setRoleVal(roleVal);
     // eslint-disable-next-line react-hooks/exhaustive-deps

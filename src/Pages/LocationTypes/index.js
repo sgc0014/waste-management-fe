@@ -206,8 +206,11 @@ function LocationTypes() {
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
+      dispatch(getLocationTypesList(queryString));
     }
-    dispatch(getLocationTypesList(queryString));
+    else {
+      dispatch(getLocationTypesList());
+    }
   }, [SearchFilter]);
 
   useEffect(() => {
@@ -1125,7 +1128,7 @@ function LocationTypes() {
                                     {data.description}
                                   </p>
                                 </td>
-                                <td>{data.created_by.username}</td>
+                                <td>{data?.created_by?.username}</td>
                                 <td>
                                   <p className="date-data">
                                     {moment(data.updatedAt).format(

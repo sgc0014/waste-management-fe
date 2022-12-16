@@ -1,4 +1,5 @@
 import axios from "../../axiosConfig.js";
+import axios1 from "axios";
 import {
   GET_ALL_CUSTOMERS,
   GET_DELETE_CUSTOMER_RESPONSE,
@@ -30,7 +31,11 @@ import {
   POST_ADD_COMPANY_DETAILS,
   GET_SUCCESS_VERIFY_PASSWORD,
   GET_SUCCESS_FORGOT_PASSWORD,
-  GET_SUCCESS_RESET_PASSWORD
+  GET_SUCCESS_RESET_PASSWORD,
+  GET_ALL_SERVICE_PROVIDER_ADMINS,
+  GET_ALL_SERVICE_PROVIDER_OWNERS,
+  GET_ALL_CUSTOMER_OWNERS,
+  GET_ALL_CUSTOMER_ADMINS
 } from "./types.js";
 
 // Get all customers
@@ -51,6 +56,46 @@ export const getAllCustomerUsers = () => (dispatch) =>
 
 export const getAllCustomerUsersResponse = (allCustomerUsers) => {
   return { type: GET_ALL_CUSTOMER_USERS, payload: allCustomerUsers };
+};
+
+// Get all service provider admins
+export const getAllServiceProviderAdmins = () => (dispatch) =>
+  axios
+    .get("/contract/get_service_provider_admins/")
+    .then((response) => dispatch(getAllServiceProviderAdminsResponse(response.data)));
+
+export const getAllServiceProviderAdminsResponse = (allServiceProviderAdmins) => {
+  return { type: GET_ALL_SERVICE_PROVIDER_ADMINS, payload: allServiceProviderAdmins };
+};
+
+// Get all service provider owners
+export const getAllServiceProviderOwners = () => (dispatch) =>
+  axios
+    .get("/contract/get_service_provider_owners/")
+    .then((response) => dispatch(getAllServiceProviderOwnersResponse(response.data)));
+
+export const getAllServiceProviderOwnersResponse = (allServiceProviderOwners) => {
+  return { type: GET_ALL_SERVICE_PROVIDER_OWNERS, payload: allServiceProviderOwners };
+};
+
+// Get all customer owners
+export const getAllCustomerOwners = () => (dispatch) =>
+  axios
+    .get("/contract/get_customer_owners/")
+    .then((response) => dispatch(getAllCustomerOwnersResponse(response.data)));
+
+export const getAllCustomerOwnersResponse = (allServiceProviderOwners) => {
+  return { type: GET_ALL_CUSTOMER_OWNERS, payload: allServiceProviderOwners };
+};
+
+// Get all customer admins
+export const getAllCustomerAdmins = () => (dispatch) =>
+  axios
+    .get("/contract/get_customer_admins/")
+    .then((response) => dispatch(getAllCustomerAdminsResponse(response.data)));
+
+export const getAllCustomerAdminsResponse = (allServiceProviderAdmins) => {
+  return { type: GET_ALL_CUSTOMER_ADMINS, payload: allServiceProviderAdmins };
 };
 
 // Add customer
@@ -76,8 +121,8 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
 
 // Add customer
 export const VerifyUserPassword = (data, UrlCheck) => (dispatch) =>
-  axios
-    .post(UrlCheck ? "/contract/VerifyUser/" : "/contract/verify_password/", data)
+  axios1
+    .post(process.env.REACT_APP_BASE_API_URL + (UrlCheck ? "contract/VerifyUser/" : "contract/verify_password/"), data)
     .then((response) => dispatch(getVerifyUserResponse(response)))
     .catch((e) => dispatch(getVerifyUserResponse(e.response)));
 
@@ -173,9 +218,9 @@ export const getSelectedUserDeleteResponse = (AddedCustomer) => {
 };
 
 // Get all customer types
-export const getAllCustomerTypes = () => (dispatch) =>
+export const getAllCustomerTypes = (queryString = "") => (dispatch) =>
   axios
-    .get("/contract/allCustomerType/")
+    .get("/contract/allCustomerType/" + queryString)
     .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));
 
 export const getAllCustomerTypesResponse = (allCustomerTypes) => {
