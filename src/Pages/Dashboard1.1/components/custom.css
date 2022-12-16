@@ -1,3 +1,8 @@
+.gm-style .gm-style-iw-d table > tr > th {
+  text-align: left;
+}
+
 .gm-style .gm-style-iw-d table > tr > td {
   padding: 0 8px !important;
+  text-align: right;
 }

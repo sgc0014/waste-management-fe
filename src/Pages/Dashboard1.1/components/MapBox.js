@@ -56,83 +56,35 @@ const CustomMarker = (props) => {
         >
           <table>
             <tr>
-              <th
-                style={{
-                  textAlign: 'left'
-                }}
-              >
-                Truck No
-              </th>
+              <th>Truck No</th>
               <td>{data.plate_id}</td>
             </tr>
             <tr>
-              <th
-                style={{
-                  textAlign: 'left'
-                }}
-              >
-                Date
-              </th>
+              <th>Date</th>
               <td>{moment(data.datetime).format('YYYY-MM-DD')}</td>
             </tr>
             <tr>
-              <th
-                style={{
-                  textAlign: 'left'
-                }}
-              >
-                Time
-              </th>
+              <th>Time</th>
               <td>{moment(data.datetime).format('hh:mm:ss')}</td>
             </tr>
             <tr>
-              <th
-                style={{
-                  textAlign: 'left'
-                }}
-              >
-                Color
-              </th>
+              <th>Color</th>
               <td>{data.color}</td>
             </tr>
             <tr>
-              <th
-                style={{
-                  textAlign: 'left'
-                }}
-              >
-                Size
-              </th>
+              <th>Size</th>
               <td>{data.size}</td>
             </tr>
             <tr>
-              <th
-                style={{
-                  textAlign: 'left'
-                }}
-              >
-                Capacity
-              </th>
+              <th>Capacity</th>
               <td>{data.capcity}</td>
             </tr>
             <tr>
-              <th
-                style={{
-                  textAlign: 'left'
-                }}
-              >
-                Bin Count
-              </th>
+              <th>Bin Count</th>
               <td>{data.binCount}</td>
             </tr>
             <tr>
-              <th
-                style={{
-                  textAlign: 'left'
-                }}
-              >
-                Image
-              </th>
+              <th>Image</th>
               <td>
                 <Avatar
                   alt={data.plate_id}
