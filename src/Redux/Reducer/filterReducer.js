@@ -433,6 +433,25 @@ const initialState = {
     { label: '815-51-401 AI', value: 3 },
     { label: '815-51-401 AI', value: 3 }
   ],
+  measureOptions: [
+    {
+      name: 'Position',
+      value: 'Home_Waste_Bin_Position'
+    },
+    {
+      name: 'Capacity',
+      value: 'Home_Waste_Bin_Capacity'
+    },
+    {
+      name: 'Color',
+      value: 'Home_Waste_Bin_Color'
+    },
+    {
+      name: 'Size',
+      value: 'Home_Waste_Bin_Size'
+    }
+  ],
+  selectedMeasures: [],
 
   positionData: [
     {

@@ -215,7 +215,8 @@ export const filterQueryParams = (authState, filterState) => {
     selectBinPositionOptions,
     selectBinColorOptions,
     selectBinSizeOptions,
-    selectedCapacityOptions
+    selectedCapacityOptions,
+    selectedMeasures
   } = filterState;
 
   const finalZone = !!selectedZone.length
@@ -227,14 +228,18 @@ export const filterQueryParams = (authState, filterState) => {
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      )
+      (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+    )
     : authState?.AuthData?.is_customer
-    ? authState?.AuthData?.liscense_plate.reduce(
+      ? authState?.AuthData?.liscense_plate.reduce(
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
       )
-    : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-
+      : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+  const finalMeasure = !!selectedMeasures.length
+    ? selectedMeasures.reduce(
+      (f, s) => `${f}','${s}`
+    )
+    : undefined
   const params = {
     bin_type: 'Waste_Bin_Lift',
     zone_list: "'" + finalZone + "'",
@@ -267,7 +272,9 @@ export const filterQueryParams = (authState, filterState) => {
       : undefined,
     capacity_100: selectedCapacityOptions?.includes('capacity_100')
       ? 1
-      : undefined
+      : undefined,
+    measures: finalMeasure ? "'" + finalMeasure + "'" : undefined
+
   };
 
   return params;
@@ -355,42 +362,42 @@ export const filterStart = () => async (dispatch, getState) => {
 
 export const filterReport =
   (page = 1, offset = 10, order = undefined, sort = undefined) =>
-  async (dispatch, getState) => {
-    const authState = getState().authReducer;
-    const filterState = getState().filterReducer;
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
 
-    dispatch(filterReportStart());
+      dispatch(filterReportStart());
 
-    const { reportsData } = filterState;
+      const { reportsData } = filterState;
 
-    try {
-      const queryParams = filterQueryParams(authState, filterState);
+      try {
+        const queryParams = filterQueryParams(authState, filterState);
 
-      const response = await axios.get(`api/event_raw_list`, {
-        params: {
-          ...queryParams,
-          page: page ?? reportsData.page,
-          offset: offset ?? reportsData.limit,
-          order,
-          sort
-        }
-      });
+        const response = await axios.get(`api/event_raw_list`, {
+          params: {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort
+          }
+        });
 
-      dispatch(
-        filterReportSuccess({
-          count: response.data.count,
-          data: response.data.data,
-          page: page ?? reportsData.page,
-          limit: offset ?? reportsData.limit,
-          order,
-          sort
-        })
-      );
-    } catch (error) {
-      console.log('error', error);
-      dispatch(filterReportFail());
-    }
-  };
+        dispatch(
+          filterReportSuccess({
+            count: response.data.count,
+            data: response.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort
+          })
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(filterReportFail());
+      }
+    };
 
 export const fetchBinDataCountSuccess = (updatedDriver) => {
   return { type: FETCH_BIN_DATA_COUNT, payload: updatedDriver };

@@ -412,7 +412,7 @@ function TreeTable(props) {
                               />
                             </a>
                           </TableCell>
-                          <TableCell>{}</TableCell>
+                          <TableCell>{ }</TableCell>
                         </TableRow>
                       );
                     });
@@ -421,9 +421,9 @@ function TreeTable(props) {
                   return (
                     <TableRow>
                       <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
                     </TableRow>
                   );
                 })}
@@ -473,8 +473,8 @@ export default function EnhancedTable() {
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : destinations.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        );
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      );
 
     let finalVechile = [];
 
@@ -485,8 +485,8 @@ export default function EnhancedTable() {
     } else {
       finalVechile = !!selectedVechile.length
         ? selectedVechile.reduce(
-            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-          )
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        )
         : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
     }
 
