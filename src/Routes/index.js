@@ -38,14 +38,16 @@ import Users from '../Pages/Users';
 
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
-import { fetchBinDataCount } from '../Redux/Action/filterAction';
+import { fetchDefaultData } from '../Redux/Action/filterAction';
 
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
+
   useEffect(() => {
-    dispatch(fetchBinDataCount());
+    dispatch(fetchDefaultData());
   }, []);
+
   return (
     <div className="App">
       <Routes>

@@ -44,6 +44,7 @@ import {
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
 // const locationUrl =
@@ -58,8 +59,6 @@ let PageSize = 10;
 // ];
 
 function Location() {
-  const addAssignCustomerRef = React.createRef(null);
-  const editAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
 
@@ -344,7 +343,6 @@ function Location() {
     setDescription("");
     setgeofenceRadius(500);
     setCustomerGroups([]);
-    addAssignCustomerRef?.current?.resetSelectedValues();
     dispatch(getLocationTypesList());
     dispatch(getLocationGroupsList());
     dispatch(getAllCustomers());
@@ -397,7 +395,6 @@ function Location() {
         setDescription("");
         setgeofenceRadius(500);
         setCustomerGroups([]);
-        addAssignCustomerRef?.current?.resetSelectedValues();
       } else {
         handleClose();
       }
@@ -812,10 +809,9 @@ function Location() {
                       {CheckIsItAccessible("assignCustomer", "location") && (
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={CustomersOptions}
                             displayValue="name"
-                            ref={addAssignCustomerRef}
                             selectedValues={CustomerGroups}
                             onSelect={(data) => handleAssignCustomer(data)}
                             onRemove={(data) => handleAssignCustomer(data)}
@@ -927,7 +923,7 @@ function Location() {
                         </p>
                       </Col>
 
-                      <Col lg={12}>
+                      <Col lg={12} className="mb-3">
                         {/* Here  Map Component */}
                         <div className="map-view">
                           <div className="map-control">
@@ -1081,10 +1077,9 @@ function Location() {
                                 </ul>
                               </div>
                             ) : (
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomersOptions}
                                 displayValue="name"
-                                ref={editAssignCustomerRef}
                                 selectedValues={EditCustomerGroups}
                                 onSelect={(data) => handleEditAssignCustomer(data)}
                                 onRemove={(data) => handleEditAssignCustomer(data)}
@@ -1344,7 +1339,7 @@ function Location() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
@@ -1615,7 +1610,6 @@ function Location() {
                                         onClick={() => {
                                           handleLocationEdit(data.id, "Edit");
                                           // setEditCustomerGroups([]);
-                                          editAssignCustomerRef?.current?.resetSelectedValues();
                                           setCustomersOptions([]);
                                         }}
                                       >

@@ -40,6 +40,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 let PageSize = 10;
 function Customers() {
@@ -567,7 +568,7 @@ function Customers() {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>City </Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={allCity?.results}
                             displayValue="name"
                             selectedValues={CustCity}
@@ -604,7 +605,7 @@ function Customers() {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Zone </Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={allZone?.results}
                             displayValue="name"
                             selectedValues={CustZone}
@@ -983,8 +984,8 @@ function Customers() {
                         <th>CUSTOMER Name</th>
                         <th>Type</th>
                         <th>City</th>
-                        <th>ZONE</th>
-                        <th>ZONE GROUP</th>
+                        {/* <th>ZONE</th>
+                        <th>ZONE GROUP</th> */}
                         <th>CONTACT INFORMATION</th>
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -1022,7 +1023,7 @@ function Customers() {
                                   ""
                                 )}
                               </td>
-                              <td>
+                              {/* <td>
                                 {data.zones.length > 0 ? (
                                   <span class="table-badge">
                                     {data?.zones?.map((singleZone) => (
@@ -1049,7 +1050,7 @@ function Customers() {
                                 ) : (
                                   ""
                                 )}
-                              </td>
+                              </td> */}
                               <td>
                                 {/* Jhone | 23, street London +30 5678 445 454 */}
                                 {data.name} | {data.address} {data.mobile}

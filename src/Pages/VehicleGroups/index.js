@@ -47,12 +47,12 @@ import {
 import { getZoneList } from "../../Redux/Action/zoneAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 let PageSize = 10;
 
 function VehicleGroups() {
   const dispatch = useDispatch();
   const browserLocation = useLocation();
-  const customerRef = React.useRef(null);
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allObject } = useSelector((state) => state.objectReducer);
@@ -552,9 +552,6 @@ function VehicleGroups() {
       setVehicleLocationType([...tempVehicleLocationType]);
       setVehicleStatus(singleVehicleGroup.status);
       setVehicleCustomer([...tempcustomer]);
-      if (tempcustomer.length === 0) {
-        customerRef?.current?.resetSelectedValues();
-      }
       setScheduleName(singleVehicleGroup.schedule_name);
 
       AddVehicleWorkingHours &&
@@ -763,7 +760,7 @@ function VehicleGroups() {
                             >
                               <Form.Label>Add vehicle(s)</Form.Label>{" "}
                               <span className="require-star">*</span>{" "}
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={Vehicles}
                                 displayValue="name"
                                 selectedValues={SelectedVehicle}
@@ -810,7 +807,7 @@ function VehicleGroups() {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link City</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={allCity?.results}
                             displayValue="name"
                             selectedValues={VehicleCity}
@@ -826,7 +823,7 @@ function VehicleGroups() {
                           </div>
                         </Form.Group>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
+                      {CheckIsItAccessible("assignCustomer", "vehicle_group") && (
                         <>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
@@ -834,10 +831,9 @@ function VehicleGroups() {
                                 Assign to Customer
                                 <span className="require-star">*</span>
                               </Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomerOptions}
                                 displayValue="name"
-                                ref={customerRef}
                                 selectedValues={VehicleCustomer}
                                 onSelect={(data) => setVehicleCustomer(data)}
                                 onRemove={(data) => setVehicleCustomer(data)}
@@ -871,7 +867,7 @@ function VehicleGroups() {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Object</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={ObjectOptions}
                             displayValue="name"
                             selectedValues={VehicleObject}
@@ -889,7 +885,7 @@ function VehicleGroups() {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Location Type</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={allLocationType?.results}
                             displayValue="name"
                             selectedValues={VehicleLocationType}
@@ -906,7 +902,7 @@ function VehicleGroups() {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Location</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={allLocation?.results}
                             displayValue="name"
                             selectedValues={VehicleLocation}
@@ -923,7 +919,7 @@ function VehicleGroups() {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Zone</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={allZone?.results}
                             displayValue="name"
                             selectedValues={VehicleZone}
@@ -1471,7 +1467,7 @@ function VehicleGroups() {
                         </th>
                         <th>Group Name</th>
                         <th>Vehicles</th>
-                        <th>Customer</th>
+                        {CheckIsItAccessible("assignCustomer", "vehicle_group") && (<th>Customer</th>)}
                         {/* <th>Driver</th> */}
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -1530,13 +1526,14 @@ function VehicleGroups() {
                                   ""
                                 )}
                               </td>
-                              <td>
-                                <div className="customer-detail">
-                                  {data?.customer.map((custData) => {
-                                    return <p>{custData.name}</p>;
-                                  })}
-                                </div>
-                              </td>
+                              {CheckIsItAccessible("assignCustomer", "vehicle_group") && (
+                                <td>
+                                  <div className="customer-detail">
+                                    {data?.customer.map((custData) => {
+                                      return <p>{custData.name}</p>;
+                                    })}
+                                  </div>
+                                </td>)}
                               {/* <td>
                                 <span className="driver-name">Andrew Thjomaski</span>{" "}
                               </td> */}
