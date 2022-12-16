@@ -44,6 +44,7 @@ import {
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
 // const locationUrl =
@@ -869,7 +870,7 @@ function Location() {
                         </p>
                       </Col>
 
-                      <Col lg={12}>
+                      <Col lg={12} className="mb-3">
                         {/* Here  Map Component */}
                         <div className="map-view">
                           <div className="map-control">
@@ -881,6 +882,9 @@ function Location() {
                             />
                           </div>
                         </div>
+                      </Col>
+                      <Col lg={12}>
+                        <CustomMultiSelect />
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "location") && (
                         <Col lg={12} className="my-3">
