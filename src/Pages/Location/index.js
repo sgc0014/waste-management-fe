@@ -34,6 +34,7 @@ import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getLocationTypesList,
+  getLocationTypesListByCustomer,
   getLocationDetail,
   getLocationGroupsList,
   saveLocationToGroup,
@@ -343,7 +344,9 @@ function Location() {
     setDescription("");
     setgeofenceRadius(500);
     setCustomerGroups([]);
-    dispatch(getLocationTypesList());
+    if(!CheckIsItAccessible("assignCustomer", "location")){
+      dispatch(getLocationTypesList());
+    }  
     dispatch(getLocationGroupsList());
     dispatch(getAllCustomers());
     seteditAction(false);
@@ -399,7 +402,9 @@ function Location() {
         handleClose();
       }
       dispatch(setInitialVal());
-      dispatch(getLocationTypesList());
+      if(!CheckIsItAccessible("assignCustomer", "location")){
+        dispatch(getLocationTypesList());
+      }
       dispatch(getAllCustomers());
       dispatch(getLocationDetail());
     } else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
@@ -436,7 +441,6 @@ function Location() {
         }
       )
       .then((response) => {
-        // setPost(response.data);
         dispatch(getAllCustomers());
         setNameEdit(response.data.name);
         setCreatedbyEdit(response?.data?.created_by?.username + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
@@ -444,14 +448,14 @@ function Location() {
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
         setgeofenceRadiusEdit(response.data.geofence_radius);
-        // setlatitudeEdit(response.data.latitude);
-        // setlongtitudeEdit(response.data.longitude);
         setCustomersEdit(response.data.customers);
         let temp = [];
+        let tempCustomers = [];
         response.data.customers &&
           response.data.customers.forEach((custdata) => {
             allCustomer?.results?.forEach((data) => {
               if (data.id === custdata.id) {
+                tempCustomers.push(custdata.id)
                 temp.push({
                   id: data.id,
                   name: data.customer_name,
@@ -460,6 +464,11 @@ function Location() {
             });
           });
         setEditCustomerGroups(temp);
+        let selectedCustomers = "";
+        if (tempCustomers.length > 0) {
+          selectedCustomers = tempCustomers.join(",");
+          dispatch(getLocationTypesListByCustomer(selectedCustomers));
+        }  
         allLocationType?.results?.forEach((locationtypedata) => {
           if (response.data.type.id === locationtypedata.id) {
             setlocationTypeEditName(locationtypedata.name);
@@ -750,26 +759,26 @@ function Location() {
 
   const handleAssignCustomer = (data) => {
     setCustomerGroups(data);
+    let selectedCustomers = "";
     let tempCustomers = [];
     data &&
       data?.map((singleData) => tempCustomers.push(singleData.id));
-    let queryString = "";
-    if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
-    }
-    dispatch(getLocationTypesList(queryString));
+    if (tempCustomers.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+      selectedCustomers = tempCustomers.join(",");
+      dispatch(getLocationTypesListByCustomer(selectedCustomers));
+    }   
   }
 
   const handleEditAssignCustomer = (data) => {
     setEditCustomerGroups(data);
+    let selectedCustomers = "";
     let tempCustomers = [];
     data &&
       data?.map((singleData) => tempCustomers.push(singleData.id));
-    let queryString = "";
-    if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
-    }
-    dispatch(getLocationTypesList(queryString));
+    if (tempCustomers.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+      selectedCustomers = tempCustomers.join(",");
+      dispatch(getLocationTypesListByCustomer(selectedCustomers));
+    } 
   }
 
   return (
