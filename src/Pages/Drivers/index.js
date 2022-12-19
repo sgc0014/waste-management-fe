@@ -99,8 +99,8 @@ function Drivers() {
 
   useEffect(() => {
     dispatch(getDrivers());
-    dispatch(getAllVehicles());
-    dispatch(getAllCustomers());
+    // dispatch(getAllVehicles());
+    // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
   // start update driver
