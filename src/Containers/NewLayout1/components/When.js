@@ -1,4 +1,4 @@
-import { Grow, Paper, Popper, styled, Typography as MuiTypography } from '@mui/material';
+import { Grow, Paper, Popper, styled, Typography as MuiTypography, Button, IconButton } from '@mui/material';
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import moment from 'moment';
@@ -6,6 +6,7 @@ import React from 'react';
 import { useDispatch } from 'react-redux';
 import styles from "../layout.module.css";
 import Calendar from './Calendar';
+import ResetButton from './ResetButton';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -35,6 +36,7 @@ const Typography2 = styled(MuiTypography, {
 function When({ toggleExpand, expand,
   activeTab, setActiveTab,
 
+  handleReset
 }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch()
@@ -48,7 +50,7 @@ function When({ toggleExpand, expand,
           <Box
             onClick={() => {
               toggleExpand();
-              
+
               setTimeout(() => {
                 setActiveTab('when');
               }, 200);
@@ -58,7 +60,7 @@ function When({ toggleExpand, expand,
             className={styles.box}
 
           >
-            <Typography color="black">Compare</Typography>
+            <Typography color="black">When</Typography>
           </Box>
         ) : (
           <Box
@@ -119,7 +121,10 @@ function When({ toggleExpand, expand,
               boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
 
             >
-              <Calendar />
+              <Calendar handleReset={handleReset} />
+              <ResetButton buttonProps={{ marginLeft: '24px' }} handleReset={handleReset} />
+
+
             </Box>
           </Grow>
         )}

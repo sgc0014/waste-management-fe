@@ -142,12 +142,13 @@ export default function MapBox() {
     if (map) {
       const bounds = new window.google.maps.LatLngBounds();
 
-      markers.forEach((pos) => {
-        bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
-      });
-      map.fitBounds(bounds);
-
-      setZoom(7);
+      if (markers.length) {
+        markers.forEach((pos) => {
+          bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+        });
+        map.fitBounds(bounds);
+        setZoom(7);
+      }
     }
   }, [map, markers]);
 
