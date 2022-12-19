@@ -45,8 +45,10 @@ export default function RoutesWrapper() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(fetchDefaultData());
-  }, []);
+    if (isLoggedIn) {
+      dispatch(fetchDefaultData());
+    }
+  }, [isLoggedIn]);
 
   return (
     <div className="App">

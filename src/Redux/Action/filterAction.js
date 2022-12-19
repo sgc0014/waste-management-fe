@@ -43,15 +43,13 @@ export const reset = () => ({
 });
 export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   dispatch(reset());
-  console.log(router)
+  console.log(router);
   if (router.pathname.includes('reports')) {
-
-    dispatch(filterReport())
+    dispatch(filterReport());
   } else {
     dispatch(filterStart());
-
   }
-}
+};
 
 export const fetchMarker = (data) => ({
   type: FETCH_MARKER,
@@ -59,6 +57,7 @@ export const fetchMarker = (data) => ({
 });
 
 export const fetchDefaultData = () => async (dispatch, getState) => {
+  const authState = getState().authReducer;
   const filterState = getState().filterReducer;
 
   dispatch(fetchDefaultStart());
@@ -71,25 +70,47 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   };
 
   try {
-    const [cityResponse, zoneResponse, vechileResponse] = await Promise.all([
-      axios.get(`api/city_list`, {
-        params: filterParams
-      }),
-      axios.get(`api/zone_list`, {
-        params: filterParams
-      }),
-      axios.get(`api/plate_id_list`, {
-        params: filterParams
-      })
-    ]);
+    if (
+      !authState?.AuthData?.is_admin ||
+      !authState?.AuthData?.is_customer_admin
+    ) {
+      const [cityResponse, zoneResponse] = await Promise.all([
+        axios.get(`api/city_list`, {
+          params: filterParams
+        }),
+        axios.get(`api/zone_list`, {
+          params: filterParams
+        })
+      ]);
 
-    dispatch(
-      fetchDefaultSuccess({
-        destinations: cityResponse?.data,
-        zones: zoneResponse?.data,
-        vechiles: vechileResponse?.data
-      })
-    );
+      dispatch(
+        fetchDefaultSuccess({
+          destinations: cityResponse?.data,
+          zones: zoneResponse?.data,
+          vechiles: authState?.AuthData?.liscense_plate
+        })
+      );
+    } else {
+      const [cityResponse, zoneResponse, vechileResponse] = await Promise.all([
+        axios.get(`api/city_list`, {
+          params: filterParams
+        }),
+        axios.get(`api/zone_list`, {
+          params: filterParams
+        }),
+        axios.get(`api/plate_id_list`, {
+          params: filterParams
+        })
+      ]);
+
+      dispatch(
+        fetchDefaultSuccess({
+          destinations: cityResponse?.data,
+          zones: zoneResponse?.data,
+          vechiles: vechileResponse?.data
+        })
+      );
+    }
   } catch (error) {
     console.log('error', error);
     dispatch(fetchDefaultFail());
@@ -121,13 +142,11 @@ export const filterQueryParams = (authState, filterState) => {
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce(
-      (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-    )
-    : authState?.AuthData?.is_customer
-      ? authState?.AuthData?.liscense_plate.reduce(
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
       )
-      : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+    : !!vechiles.length
+    ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+    : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -144,7 +163,7 @@ export const filterQueryParams = (authState, filterState) => {
     bin_type: 'Waste_Bin_Lift',
     zone_list: "'" + finalZone + "'",
     city_list: "'" + finalCity + "'",
-    plate_id_list: "'" + finalVechile + "'",
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
@@ -263,42 +282,42 @@ export const filterStart = () => async (dispatch, getState) => {
 
 export const filterReport =
   (page = 1, offset = 10, order = undefined, sort = undefined) =>
-    async (dispatch, getState) => {
-      const authState = getState().authReducer;
-      const filterState = getState().filterReducer;
+  async (dispatch, getState) => {
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
 
-      dispatch(filterReportStart());
+    dispatch(filterReportStart());
 
-      const { reportsData } = filterState;
+    const { reportsData } = filterState;
 
-      try {
-        const queryParams = filterQueryParams(authState, filterState);
+    try {
+      const queryParams = filterQueryParams(authState, filterState);
 
-        const response = await axios.get(`api/event_raw_list`, {
-          params: {
-            ...queryParams,
-            page: page ?? reportsData.page,
-            offset: offset ?? reportsData.limit,
-            order,
-            sort
-          }
-        });
+      const response = await axios.get(`api/event_raw_list`, {
+        params: {
+          ...queryParams,
+          page: page ?? reportsData.page,
+          offset: offset ?? reportsData.limit,
+          order,
+          sort
+        }
+      });
 
-        dispatch(
-          filterReportSuccess({
-            count: response.data.count,
-            data: response.data.data,
-            page: page ?? reportsData.page,
-            limit: offset ?? reportsData.limit,
-            order,
-            sort
-          })
-        );
-      } catch (error) {
-        console.log('error', error);
-        dispatch(filterReportFail());
-      }
-    };
+      dispatch(
+        filterReportSuccess({
+          count: response.data.count,
+          data: response.data.data,
+          page: page ?? reportsData.page,
+          limit: offset ?? reportsData.limit,
+          order,
+          sort
+        })
+      );
+    } catch (error) {
+      console.log('error', error);
+      dispatch(filterReportFail());
+    }
+  };
 
 export const fetchBinDataCountSuccess = (updatedDriver) => {
   return { type: FETCH_BIN_DATA_COUNT, payload: updatedDriver };
