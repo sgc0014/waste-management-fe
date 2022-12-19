@@ -1,3 +1,5 @@
+import _ from 'lodash';
+
 import {
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
@@ -87,7 +89,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         fetchDefaultSuccess({
           destinations: cityResponse?.data,
           zones: zoneResponse?.data,
-          vechiles: authState?.AuthData?.liscense_plate
+          vechiles: _.uniq(authState?.AuthData?.liscense_plate)
         })
       );
     } else {
