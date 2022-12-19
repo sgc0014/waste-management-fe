@@ -26,7 +26,6 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import addLocation from "../../assets/images/add_location.svg";
 import deletec from "../../assets/images/deletec.png";
 import CustomPagination from "../../CustomPagination";
-import { Multiselect } from "multiselect-react-dropdown";
 import {
   getAllCities,
   getCityDetails,
@@ -73,7 +72,7 @@ function Cities() {
     addCustomerToCityResponse,
     //addVehicleToCityResponse,
     currentAction,
-    successUpdatedCity,
+    // successUpdatedCity,
     singleCityLoading,
     updateCityDetailsError,
     addCustomerToCityError,
@@ -129,6 +128,7 @@ function Cities() {
     setAutocompleteList([]);
     setCityCustomer([]);
     setaddCiteyshow(true);
+    dispatch(getAllCustomers());
   };
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
@@ -277,8 +277,8 @@ function Cities() {
   useEffect(() => {
     dispatch(setInitialVal());
     dispatch(getAllCities());
-    dispatch(getAllCustomers());
-    dispatch(getAllVehicles());
+    // dispatch(getAllCustomers());
+    // dispatch(getAllVehicles());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -1227,7 +1227,7 @@ function Cities() {
                               <Button
                                 className="city-location-btn-delete"
                                 variant=""
-                                onClick={() => seteditCityshow(true)}
+                                onClick={() => { seteditCityshow(true); dispatch(getAllCustomers()) }}
                                 disabled={ActionType === 'view'}
                               >
                                 Edit
@@ -2087,9 +2087,10 @@ function Cities() {
                                             <Button
                                               variant=""
                                               className="btn btn-fill"
-                                              onClick={() =>
-                                                setshowVehicleModal(true)
-                                              }
+                                              onClick={() => {
+                                                setshowVehicleModal(true);
+                                                dispatch(getAllVehicles());
+                                              }}
                                               disabled={ActionType === 'view'}
                                             >
                                               <img src={addIconColor} alt="" />{" "}

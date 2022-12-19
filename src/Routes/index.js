@@ -46,6 +46,7 @@ export default function RoutesWrapper() {
 
   useEffect(() => {
     dispatch(fetchDefaultData());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

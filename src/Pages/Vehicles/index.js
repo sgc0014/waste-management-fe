@@ -187,11 +187,11 @@ function Vehicles() {
     setScheduleName("");
   };
 
-  useEffect(() => {
-    dispatch(getAllVehicles());
-    dispatch(handleShowLoader(true));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
+  // useEffect(() => {
+  //   dispatch(getAllVehicles());
+  //   dispatch(handleShowLoader(true));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [browserLocation]);
 
   useEffect(() => {
     var tempCustomers = [];
@@ -837,6 +837,7 @@ function Vehicles() {
   }, [allCustomer]);
 
   useEffect(() => {
+    dispatch(handleShowLoader(true));
     let queryString = "";
     if (SearchFilter != "") {
       queryString = '?q=' + SearchFilter;
@@ -845,7 +846,7 @@ function Vehicles() {
     else {
       dispatch(getAllVehicles());
     }
-  }, [SearchFilter]);
+  }, [SearchFilter, browserLocation]);
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
