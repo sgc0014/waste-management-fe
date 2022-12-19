@@ -24,6 +24,7 @@ import DoneIcon from '@mui/icons-material/Done';
 import { useDispatch, useSelector } from 'react-redux';
 import { setFilter } from '../../../Redux/Action/filterAction';
 import { inWords } from '../../../Helper';
+import ResetButton from './ResetButton';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -77,7 +78,8 @@ const Typography4 = styled(MuiTypography, {
   fontWeight: 400,
   lineHeight: '18.75px'
 }));
-function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
+function Where({ toggleExpand, expand, activeTab, setActiveTab,
+  handleReset }) {
   const anchorRef = React.useRef(null);
 
   const [searchCity, setSearchCity] = useState('');
@@ -117,6 +119,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
   //   'Vechile3',
 
   // ]
+
   return (
     <div ref={anchorRef}>
       <Box>
@@ -158,7 +161,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
           </Box>
         )}
         <Popper
-          open={expand && activeTab === 'where'}
+          open={expand && activeTab === 'where' && anchorRef.current}
           anchorEl={anchorRef.current}
           role={undefined}
           transition
@@ -451,6 +454,91 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                     >
                       {authData?.is_customer
                         ? authData?.liscense_plate?.map((item) => (
+                          <Box
+                            sx={{ cursor: 'pointer' }}
+                            onClick={() => {
+                              if (selectedVechile.includes(item)) {
+                                dispatch(
+                                  setFilter({
+                                    name: 'selectedVechile',
+                                    value: selectedVechile.filter(
+                                      (name) => name !== item
+                                    )
+                                  })
+                                );
+                              } else {
+                                dispatch(
+                                  setFilter({
+                                    name: 'selectedVechile',
+                                    value: [...selectedVechile, item]
+                                  })
+                                );
+                              }
+                            }}
+                          >
+                            <Box
+                              display="flex"
+                              alignItems={'center'}
+                              gap={'12px'}
+                            >
+                              <Box
+                                display="flex"
+                                justifyContent={'center'}
+                                alignItems="center"
+                                width="48px"
+                                borderRadius={'12px'}
+                                height="48px"
+                                bgcolor="#F8F8F8"
+                                sx={{
+                                  border: selectedVechile.includes(item)
+                                    ? '1px solid'
+                                    : 'none',
+                                  borderColor: selectedVechile.includes(item)
+                                    ? 'success.main'
+                                    : 'none'
+                                }}
+                              >
+                                <DirectionsCarFilledIcon
+                                  sx={{
+                                    color: selectedVechile.includes(item)
+                                      ? 'success.main'
+                                      : 'black',
+                                    width: '12px',
+                                    height: '15px'
+                                  }}
+                                />
+                              </Box>
+                              <Typography4
+                                color={
+                                  selectedVechile.includes(item)
+                                    ? 'success.main'
+                                    : 'text.primary.main'
+                                }
+                              >
+                                {item}
+                              </Typography4>
+                              {selectedVechile.includes(item) && (
+                                <IconButton>
+                                  <DoneIcon sx={{ color: 'success.main' }} />
+                                </IconButton>
+                              )}
+                              {selectedVechile.includes(item) && (
+                                <IconButton sx={{ margin: '0 auto' }}>
+                                  <CloseIcon
+                                    sx={{ width: '12px', height: '12px' }}
+                                  />
+                                </IconButton>
+                              )}
+                            </Box>
+                          </Box>
+                        ))
+                        : vechiles
+                          ?.filter((el) =>
+                            el
+                              ?.toLowerCase()
+                              .includes(searchVechile.toLowerCase())
+                          )
+                          .map((item) => (
                             <Box
                               sx={{ cursor: 'pointer' }}
                               onClick={() => {
@@ -490,7 +578,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                                     border: selectedVechile.includes(item)
                                       ? '1px solid'
                                       : 'none',
-                                    borderColor: selectedVechile.includes(item)
+                                    borderColor: selectedVechile.includes(
+                                      item
+                                    )
                                       ? 'success.main'
                                       : 'none'
                                   }}
@@ -516,7 +606,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                                 </Typography4>
                                 {selectedVechile.includes(item) && (
                                   <IconButton>
-                                    <DoneIcon sx={{ color: 'success.main' }} />
+                                    <DoneIcon
+                                      sx={{ color: 'success.main' }}
+                                    />
                                   </IconButton>
                                 )}
                                 {selectedVechile.includes(item) && (
@@ -528,96 +620,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                                 )}
                               </Box>
                             </Box>
-                          ))
-                        : vechiles
-                            ?.filter((el) =>
-                              el
-                                ?.toLowerCase()
-                                .includes(searchVechile.toLowerCase())
-                            )
-                            .map((item) => (
-                              <Box
-                                sx={{ cursor: 'pointer' }}
-                                onClick={() => {
-                                  if (selectedVechile.includes(item)) {
-                                    dispatch(
-                                      setFilter({
-                                        name: 'selectedVechile',
-                                        value: selectedVechile.filter(
-                                          (name) => name !== item
-                                        )
-                                      })
-                                    );
-                                  } else {
-                                    dispatch(
-                                      setFilter({
-                                        name: 'selectedVechile',
-                                        value: [...selectedVechile, item]
-                                      })
-                                    );
-                                  }
-                                }}
-                              >
-                                <Box
-                                  display="flex"
-                                  alignItems={'center'}
-                                  gap={'12px'}
-                                >
-                                  <Box
-                                    display="flex"
-                                    justifyContent={'center'}
-                                    alignItems="center"
-                                    width="48px"
-                                    borderRadius={'12px'}
-                                    height="48px"
-                                    bgcolor="#F8F8F8"
-                                    sx={{
-                                      border: selectedVechile.includes(item)
-                                        ? '1px solid'
-                                        : 'none',
-                                      borderColor: selectedVechile.includes(
-                                        item
-                                      )
-                                        ? 'success.main'
-                                        : 'none'
-                                    }}
-                                  >
-                                    <DirectionsCarFilledIcon
-                                      sx={{
-                                        color: selectedVechile.includes(item)
-                                          ? 'success.main'
-                                          : 'black',
-                                        width: '12px',
-                                        height: '15px'
-                                      }}
-                                    />
-                                  </Box>
-                                  <Typography4
-                                    color={
-                                      selectedVechile.includes(item)
-                                        ? 'success.main'
-                                        : 'text.primary.main'
-                                    }
-                                  >
-                                    {item}
-                                  </Typography4>
-                                  {selectedVechile.includes(item) && (
-                                    <IconButton>
-                                      <DoneIcon
-                                        sx={{ color: 'success.main' }}
-                                      />
-                                    </IconButton>
-                                  )}
-                                  {selectedVechile.includes(item) && (
-                                    <IconButton sx={{ margin: '0 auto' }}>
-                                      <CloseIcon
-                                        sx={{ width: '12px', height: '12px' }}
-                                      />
-                                    </IconButton>
-                                  )}
-                                </Box>
-                              </Box>
-                            ))}
+                          ))}
                     </Box>
                     <Box pt={'26px'}>
                       <Typography5 sx={{ color: '#717171' }}>
@@ -627,12 +630,13 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab }) {
                     </Box>
                   </Grid>
                 </Grid>
+               <ResetButton handleReset={handleReset} />
               </Box>
             </Grow>
           )}
         </Popper>
       </Box>
-    </div>
+    </div >
   );
 }
 const DestinationHeader = ({
