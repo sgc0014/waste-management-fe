@@ -58,7 +58,7 @@ function When({ toggleExpand, expand,
             className={styles.box}
 
           >
-            <Typography color="black">Compare</Typography>
+            <Typography color="black">When</Typography>
           </Box>
         ) : (
           <Box
