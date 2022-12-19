@@ -1,3 +1,5 @@
+import _ from 'lodash';
+
 import {
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
@@ -11,6 +13,8 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  RESET_AND_FETCH,
+  RESET_FILTER,
   SET_FILTER
 } from './types';
 
@@ -35,12 +39,27 @@ export const setFilter = (data) => ({
   payload: data
 });
 
+export const reset = () => ({
+  type: RESET_FILTER,
+  payload: {}
+});
+export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
+  dispatch(reset());
+  console.log(router);
+  if (router.pathname.includes('reports')) {
+    dispatch(filterReport());
+  } else {
+    dispatch(filterStart());
+  }
+};
+
 export const fetchMarker = (data) => ({
   type: FETCH_MARKER,
   payload: data
 });
 
 export const fetchDefaultData = () => async (dispatch, getState) => {
+  const authState = getState().authReducer;
   const filterState = getState().filterReducer;
 
   dispatch(fetchDefaultStart());
@@ -53,25 +72,47 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   };
 
   try {
-    const [cityResponse, zoneResponse, vechileResponse] = await Promise.all([
-      axios.get(`api/city_list`, {
-        params: filterParams
-      }),
-      axios.get(`api/zone_list`, {
-        params: filterParams
-      }),
-      axios.get(`api/plate_id_list`, {
-        params: filterParams
-      })
-    ]);
+    if (
+      !authState?.AuthData?.is_admin ||
+      !authState?.AuthData?.is_customer_admin
+    ) {
+      const [cityResponse, zoneResponse] = await Promise.all([
+        axios.get(`api/city_list`, {
+          params: filterParams
+        }),
+        axios.get(`api/zone_list`, {
+          params: filterParams
+        })
+      ]);
 
-    dispatch(
-      fetchDefaultSuccess({
-        destinations: cityResponse?.data,
-        zones: zoneResponse?.data,
-        vechiles: vechileResponse?.data
-      })
-    );
+      dispatch(
+        fetchDefaultSuccess({
+          destinations: cityResponse?.data,
+          zones: zoneResponse?.data,
+          vechiles: _.uniq(authState?.AuthData?.liscense_plate)
+        })
+      );
+    } else {
+      const [cityResponse, zoneResponse, vechileResponse] = await Promise.all([
+        axios.get(`api/city_list`, {
+          params: filterParams
+        }),
+        axios.get(`api/zone_list`, {
+          params: filterParams
+        }),
+        axios.get(`api/plate_id_list`, {
+          params: filterParams
+        })
+      ]);
+
+      dispatch(
+        fetchDefaultSuccess({
+          destinations: cityResponse?.data,
+          zones: zoneResponse?.data,
+          vechiles: vechileResponse?.data
+        })
+      );
+    }
   } catch (error) {
     console.log('error', error);
     dispatch(fetchDefaultFail());
@@ -105,11 +146,9 @@ export const filterQueryParams = (authState, filterState) => {
     ? selectedVechile.reduce(
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
       )
-    : authState?.AuthData?.is_customer
-    ? authState?.AuthData?.liscense_plate.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      )
-    : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+    : !!vechiles.length
+    ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+    : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -126,7 +165,7 @@ export const filterQueryParams = (authState, filterState) => {
     bin_type: 'Waste_Bin_Lift',
     zone_list: "'" + finalZone + "'",
     city_list: "'" + finalCity + "'",
-    plate_id_list: "'" + finalVechile + "'",
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,

@@ -49,6 +49,16 @@ export const getAllLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
 };
 
+// Get location types customers wise
+export const getLocationTypesListByCustomer = (ids) => (dispatch) =>
+  axios
+    .get("/location/allLocationTypesByCustomer/" + ids)
+    .then((response) => dispatch(getAllcustomersLocationTypes(response.data)));
+
+export const getAllcustomersLocationTypes = (allLocationTypes) => {
+  return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
+};
+
 // Get single location group
 export const getSingleLocationGroup = (id) => (dispatch) =>
   axios

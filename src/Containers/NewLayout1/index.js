@@ -60,7 +60,7 @@ const AppBar = styled(MuiAppBar, {
 const LayoutContainer = ({ children }) => {
   const [open, setOpen] = React.useState(false);
   const [expand, setExpand] = React.useState(false);
-  const [activeTab, setActiveTab] = React.useState('where');
+  const [activeTab, setActiveTab] = React.useState(null);
 
   const handleDrawerOpen = () => {
     setOpen(true);

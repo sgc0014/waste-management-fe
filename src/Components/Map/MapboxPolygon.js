@@ -5,6 +5,7 @@ import DrawControl from "react-mapbox-gl-draw";
 // import * as turf from "@turf/turf";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import "../../Css/PolygonGoogleMap.css";
+import 'mapbox-gl/dist/mapbox-gl.css';
 // import { Source, Layer } from 'react-map-gl';
 import GeoJsonModel from "./GeoJsonModel";
 
@@ -14,49 +15,40 @@ const Map = ReactMapboxGl({
 });
 
 const polygonPaint = {
-    'fill-color': '#dde4df',
-    'fill-opacity': 0.8,
+    'fill-color': '#75cff0',
+    'fill-opacity': 0.5,
     'fill-outline-color': '#3bb2d0',
+    // 'line-color': '#000',
+    // 'line-width': 3
     // 'fill-outline-style': 'dashed'
 };
 
-const AllShapesPolygonCoords = [
-    [
-        [
-            72.8113397900249,
-            21.180222892670983
-        ],
-        [
-            72.83021551813997,
-            21.19939847177106
-        ],
-        [
-            72.86036033766837,
-            21.177858607931455
-        ],
-        [
-            72.84063942769652,
-            21.166036617327322
-        ],
-        [
-            72.80964942631269,
-            21.167612937324336
-        ],
-        [
-            72.8113397900249,
-            21.180222892670983
-        ]
-    ]
-];
+const linePaint = {
+    "line-color": "#000",
+    "line-width": 2,
+};
 
 const layerStyle = {
-    id: 'point',
-    type: 'circle',
-    paint: {
-        'circle-radius': 10,
-        'circle-color': '#007cbf'
+    'id': 'my-data',
+    'type': 'fill',
+    'source': 'my-data', // reference the data source
+    'layout': {},
+    'paint': {
+    'fill-color': '#0080ff', // blue color fill
+    'fill-opacity': 0.5
     }
-};
+    };
+
+const layerStyle1 = {
+    'id': 'outline',
+    'type': 'line',
+    'source': 'my-data',
+    'layout': {},
+    'paint': {
+    'line-color': '#000',
+    'line-width': 3
+    }
+    };    
 
 const geojson = {
     "type": "Feature",
@@ -135,7 +127,10 @@ const MapboxPolygon = (props) => {
         if (props?.coordinates?.polygon_latlng.length > 0) {
             setLayers([]);
             props?.coordinates?.polygon_latlng.map((data) => {
-                setLayers(current => [...current, data?.geometry?.coordinates]);
+                if(data?.geometry?.coordinates)
+                {
+                    setLayers(current => [...current, data?.geometry?.coordinates]);
+                }    
             });
         }
     }, [props]);
@@ -193,7 +188,7 @@ const MapboxPolygon = (props) => {
                     point: true,
                     trash: true
                 }}
-                zoom={[10]}
+                zoom={[11]}
             >
                 <Marker coordinates={[lng, lat]}>
                     <div className="marker temporary-marker"><span></span></div>
@@ -202,9 +197,10 @@ const MapboxPolygon = (props) => {
                 {console.log("layers list ==> ", Layers)}
                 {Layers.length > 0 && Layers.map((layer, key) => (
                     <>
-                        {/* <Layer type="fill" paint={polygonPaint}>
+                        <Layer type="fill" paint={polygonPaint}>
+                            {/* <Layer type="line" pain={linePaint}></Layer> */}
                             <Feature coordinates={layer ? layer : []} />
-                        </Layer> */}
+                        </Layer>
                         {/* <GeoJSONLayer key={key} data={layer} symbolLayout={{
                         "text-field": "{place}",
                         "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],

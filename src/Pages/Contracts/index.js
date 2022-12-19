@@ -462,11 +462,10 @@ function Contracts() {
             process: "add",
             role: row.role
           };
-          if (successAddedContract?.data?.customer) {
-            InviteData.customer = successAddedContract?.data?.customer?.id;
+          if (successAddedContract?.data?.contract_type === 'service_provider') {
+            InviteData.service_provider = successAddedContract?.data?.service_provider?.id;
           } else {
-            InviteData.service_provider =
-              successAddedContract?.data?.service_provider?.id;
+            InviteData.customer = successAddedContract?.data?.customer?.id;
           }
           dispatch(InviteContractUserMember(InviteData));
         }
@@ -542,11 +541,10 @@ function Contracts() {
             role: row.role,
             // process: "add"
           };
-          if (successUpdateContract?.data?.customer) {
-            InviteData.customer = successUpdateContract?.data?.customer?.id;
+          if (successUpdateContract?.data?.contract_type === 'service_provider') {
+            InviteData.service_provider = successUpdateContract?.data?.service_provider?.id;
           } else {
-            InviteData.service_provider =
-              successUpdateContract?.data?.service_provider?.id;
+            InviteData.customer = successUpdateContract?.data?.customer?.id;
           }
           // if (row.added) {
           //   InviteData.process = "update";
@@ -1920,9 +1918,9 @@ function Contracts() {
                                                       ? "Invited"
                                                       : "Invite"}
                                                   </Button>
-                                                  <Button className="delete-invite">
+                                                  {/* <Button className="delete-invite">
                                                     <img src={trashsolid} className="img-fluid" alt="" />
-                                                  </Button>
+                                                  </Button> */}
                                                 </div> :
                                                 (<>
                                                   <div className="password-btn-box ">

@@ -45,9 +45,10 @@ export default function RoutesWrapper() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(fetchDefaultData());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (isLoggedIn) {
+      dispatch(fetchDefaultData());
+    }   // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoggedIn]);
 
   return (
     <div className="App">
