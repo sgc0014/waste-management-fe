@@ -19,6 +19,7 @@ import { filterStart, filterReport, setFilter } from '../../../Redux/Action/filt
 import charger from '../../../assets/images/charger.svg';
 import styles from '../layout.module.css';
 import DoneIcon from '@mui/icons-material/Done';
+import ResetButton from './ResetButton';
 
 
 const Typography = styled(MuiTypography, {
@@ -50,7 +51,7 @@ const Typography3 = styled(MuiTypography, {
   lineHeight: '18.72px'
 }));
 
-function What({ toggleExpand, expand, activeTab, setActiveTab }) {
+function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
   const location = useLocation();
@@ -144,7 +145,7 @@ function What({ toggleExpand, expand, activeTab, setActiveTab }) {
         )}
       </Box>
       <Popper
-        open={expand && activeTab === 'what'}
+        open={expand && activeTab === 'what' && anchorRef}
         anchorEl={anchorRef.current}
         role={undefined}
         transition
@@ -176,6 +177,8 @@ function What({ toggleExpand, expand, activeTab, setActiveTab }) {
               width={'392px'}
               boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
             >
+              <ResetButton handleReset={handleReset} />
+
               <Box display={'flex'} flexDirection={'column'}>
                 {measureOptions.map((option) => (
                   <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} p={'16px 0'} borderBottom={'1px solid #E2E2E2'}>
