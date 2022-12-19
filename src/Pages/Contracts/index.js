@@ -1913,7 +1913,7 @@ function Contracts() {
                                                     onClick={() =>
                                                       handleMemberInvitation(index)
                                                     }
-                                                  > 
+                                                  >
                                                     {data.invited
                                                       ? "Invited"
                                                       : "Invite"}
