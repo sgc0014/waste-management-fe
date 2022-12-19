@@ -41,9 +41,16 @@ export const reset = () => ({
   type: RESET_FILTER,
   payload: {}
 });
-export const resetFilterAndFilter = () => async (dispatch, getState) => {
+export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   dispatch(reset());
-  dispatch(filterStart());
+  console.log(router)
+  if (router.pathname.includes('reports')) {
+
+    dispatch(filterReport())
+  } else {
+    dispatch(filterStart());
+
+  }
 }
 
 export const fetchMarker = (data) => ({

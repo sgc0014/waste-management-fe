@@ -7,6 +7,7 @@ import Where from './Where'
 import styles from "../layout.module.css";
 import { useDispatch } from 'react-redux'
 import { resetFilterAndFilter } from '../../../Redux/Action/filterAction'
+import { useLocation } from 'react-router-dom'
 
 
 function Filter({ expand, toggleExpand,
@@ -14,8 +15,9 @@ function Filter({ expand, toggleExpand,
 
 }) {
   const dispatch = useDispatch()
+  const router = useLocation()
   const handleReset = () => {
-    dispatch(resetFilterAndFilter())
+    dispatch(resetFilterAndFilter(router))
     toggleExpand()
   }
   return (
