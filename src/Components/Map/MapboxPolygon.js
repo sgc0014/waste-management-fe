@@ -13,7 +13,6 @@ const MapboxPolygon = (props) => {
     const [lat, setlat] = useState(-34.397);
     const [lng, setlng] = useState(150.644);
     const [Layers, setLayers] = useState([]);
-    const [mode, setMode] = useState('simple_select');
     const [layerdata, setlayerdata] = useState({
         type: 'FeatureCollection',
         features: [
@@ -88,11 +87,11 @@ const MapboxPolygon = (props) => {
             //   dispatch(selectLayer(null));
         }
     };
-    console.log("get current mode ==> ", mode);
+
     return (
         <div>
             <MapGL
-                style={{ width: '100%', height: '400px', cursor: (mode === 'draw_polygon' ? 'crosshair' : '') }}
+                style={{ width: '100%', height: '400px' }}
                 mapStyle='mapbox://styles/mapbox/streets-v9'
                 accessToken={MAPBOX_ACCESS_TOKEN}
                 latitude={lat}
@@ -105,7 +104,7 @@ const MapboxPolygon = (props) => {
                 >
                     <div className="marker temporary-marker"><span></span></div>
                 </Marker>
-                <Draw data={layerdata} mode={mode} onDrawModeChange={({ mode }) => setMode(mode)} onChange={(data) => setlayerdata(data)} onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
+                <Draw data={layerdata} onChange={(data) => setlayerdata(data)} onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
             </MapGL>
         </div>
 
