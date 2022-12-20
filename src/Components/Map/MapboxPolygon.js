@@ -84,7 +84,6 @@ const MapboxPolygon = (props) => {
         if (features.length > 0) {
             const feature = new GeoJsonModel(features[0]);
             setSelectedFeatureId(feature.getId());
-            console.log("get id of polygon ==> ", feature.getId());
             //   dispatch(selectLayer(feature.getId()));
         } else {
             //   dispatch(selectLayer(null));
