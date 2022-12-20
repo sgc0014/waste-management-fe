@@ -479,8 +479,10 @@ export default function EnhancedTable() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(filterReport());
-  }, [destinations]);
+    if (vechiles.length) {
+      dispatch(filterReport());
+    }
+  }, [vechiles]);
 
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length

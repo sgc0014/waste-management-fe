@@ -473,7 +473,7 @@ const SideBar = () => {
                                               alt="settings_sidebar"
                                             />
                                           </button>
-                                          {/* <button
+                                          <button
                                             onClick={() =>
                                               handleDeleteContract(data?.id)
                                             }
@@ -482,7 +482,7 @@ const SideBar = () => {
                                               src={delete_sidebar}
                                               alt="delete_sidebar"
                                             />{" "}
-                                          </button> */}
+                                          </button>
                                         </div>
                                       </div>
                                     );

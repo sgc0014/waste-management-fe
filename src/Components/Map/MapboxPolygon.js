@@ -13,6 +13,8 @@ const MapboxPolygon = (props) => {
     const [lat, setlat] = useState(-34.397);
     const [lng, setlng] = useState(150.644);
     const [Layers, setLayers] = useState([]);
+    const [mode, setMode] = useState('simple_select');
+    const [selectedFeatureId, setSelectedFeatureId] = useState("");
     const [layerdata, setlayerdata] = useState({
         type: 'FeatureCollection',
         features: [
@@ -81,7 +83,7 @@ const MapboxPolygon = (props) => {
     const onDrawSelectionChange = ({ features }) => {
         if (features.length > 0) {
             const feature = new GeoJsonModel(features[0]);
-            console.log("get id of polygon ==> ", feature.getId());
+            setSelectedFeatureId(feature.getId());
             //   dispatch(selectLayer(feature.getId()));
         } else {
             //   dispatch(selectLayer(null));
@@ -91,7 +93,7 @@ const MapboxPolygon = (props) => {
     return (
         <div>
             <MapGL
-                style={{ width: '100%', height: '400px' }}
+                style={{ width: '100%', height: '400px', cursor: (mode === 'draw_polygon' ? 'crosshair' : '') }}
                 mapStyle='mapbox://styles/mapbox/streets-v9'
                 accessToken={MAPBOX_ACCESS_TOKEN}
                 latitude={lat}
@@ -104,7 +106,10 @@ const MapboxPolygon = (props) => {
                 >
                     <div className="marker temporary-marker"><span></span></div>
                 </Marker>
-                <Draw data={layerdata} onChange={(data) => setlayerdata(data)} onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
+                <Draw data={layerdata}
+                    mode={mode} modeOptions={{ featureId: selectedFeatureId || '' }}
+                    onDrawModeChange={({ mode }) => setMode(mode)}
+                    onChange={(data) => setlayerdata(data)} onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
             </MapGL>
         </div>
     );
