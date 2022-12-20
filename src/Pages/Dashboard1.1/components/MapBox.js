@@ -116,7 +116,7 @@ export default function MapBox() {
     .map((el) => {
       return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
     });
-  const { selectedCity, selectedZone, selectedVechile } = useSelector(
+  const { selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures } = useSelector(
     (state) => state.filterReducer
   );
   const [map, setMap] = React.useState(null);
@@ -215,6 +215,22 @@ export default function MapBox() {
             Vehicles: {selectedVechile?.join(', ')}
           </Typography>
         </Grid>
+        <Grid item xs={6} md={2}>
+          {(selectedDate?.dateFrom && selectedDate?.dateTo) && (<Typography variant="body2" color="text.secondary">
+            Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} - {moment(selectedDate?.dateTo).format('D MMM YYYY')}
+          </Typography>)}
+        </Grid>
+        {/* <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            Measure: {selectedVechile?.join(', ')}
+          </Typography>
+        </Grid>
+        <Grid item xs={6} md={2}>
+          {console.log(
+            selectedMeasures.map(el => el.includes('Position') ? 'Position' : el.includes('Capacity') ? 'Capacity' : el.includes('Color') ? 'Color' : 'Size').join(', ')
+          )}
+          {selectedMeasures && selectedMeasures.map(el => el.includes('Position') ? 'Position' : el.includes('Capacity') ? 'Capacity' : el.includes('Color') ? 'Color' : 'Size').join(', ')}
+        </Grid> */}
       </Grid>
       {isLoaded ? (
         <GoogleMap
@@ -245,29 +261,29 @@ export default function MapBox() {
                     position: mark['POSITION_OPEN']
                       ? 'Open'
                       : mark['POSITION_CLOSE']
-                      ? 'Close'
-                      : '',
+                        ? 'Close'
+                        : '',
                     size: mark['SIZE_240_360']
                       ? '240/360'
                       : mark['SIZE_770_1100']
-                      ? '770/1100'
-                      : '',
+                        ? '770/1100'
+                        : '',
                     color: mark['COLOR_BLUE']
                       ? 'BLUE'
                       : mark['COLOR_GREEN']
-                      ? 'GREEN'
-                      : mark['COLOR_ORANGE']
-                      ? 'ORANGE'
-                      : mark['COLOR_UNKNOWN']
-                      ? 'UNKNOWN'
-                      : '',
+                        ? 'GREEN'
+                        : mark['COLOR_ORANGE']
+                          ? 'ORANGE'
+                          : mark['COLOR_UNKNOWN']
+                            ? 'UNKNOWN'
+                            : '',
                     capacity: mark['CAPACITY_0']
                       ? '0%'
                       : mark['CAPACITY_50']
-                      ? '50%'
-                      : mark['CAPACITY_100']
-                      ? '100%'
-                      : '',
+                        ? '50%'
+                        : mark['CAPACITY_100']
+                          ? '100%'
+                          : '',
                     binCount: mark['BIN_UNIQUE'],
 
                     img_url: mark['PIC_URL']
