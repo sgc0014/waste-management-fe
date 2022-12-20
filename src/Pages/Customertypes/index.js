@@ -39,6 +39,7 @@ import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 let PageSize = 10;
 function Customertypes() {
@@ -793,7 +794,7 @@ function Customertypes() {
               <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>City </Form.Label>
-                  <Multiselect
+                  <CustomMultiSelect
                     options={allCity?.results}
                     displayValue="name"
                     selectedValues={CustCity}
@@ -814,7 +815,7 @@ function Customertypes() {
               <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>Zone </Form.Label>
-                  <Multiselect
+                  <CustomMultiSelect
                     options={allZone?.results}
                     displayValue="name"
                     selectedValues={CustZone}

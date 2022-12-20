@@ -34,6 +34,7 @@ import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getLocationTypesList,
+  getLocationTypesListByCustomer,
   getLocationDetail,
   getLocationGroupsList,
   saveLocationToGroup,
@@ -44,6 +45,7 @@ import {
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 // const baseURL = "http://127.0.0.1:8000/api/location";
 // const locationUrl =
@@ -58,8 +60,6 @@ let PageSize = 10;
 // ];
 
 function Location() {
-  const addAssignCustomerRef = React.createRef(null);
-  const editAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
 
@@ -344,8 +344,9 @@ function Location() {
     setDescription("");
     setgeofenceRadius(500);
     setCustomerGroups([]);
-    addAssignCustomerRef?.current?.resetSelectedValues();
-    dispatch(getLocationTypesList());
+    if(!CheckIsItAccessible("assignCustomer", "location")){
+      dispatch(getLocationTypesList());
+    }  
     dispatch(getLocationGroupsList());
     dispatch(getAllCustomers());
     seteditAction(false);
@@ -397,12 +398,13 @@ function Location() {
         setDescription("");
         setgeofenceRadius(500);
         setCustomerGroups([]);
-        addAssignCustomerRef?.current?.resetSelectedValues();
       } else {
         handleClose();
       }
       dispatch(setInitialVal());
-      dispatch(getLocationTypesList());
+      if(!CheckIsItAccessible("assignCustomer", "location")){
+        dispatch(getLocationTypesList());
+      }
       dispatch(getAllCustomers());
       dispatch(getLocationDetail());
     } else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
@@ -439,7 +441,6 @@ function Location() {
         }
       )
       .then((response) => {
-        // setPost(response.data);
         dispatch(getAllCustomers());
         setNameEdit(response.data.name);
         setCreatedbyEdit(response?.data?.created_by?.username + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
@@ -447,14 +448,14 @@ function Location() {
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
         setgeofenceRadiusEdit(response.data.geofence_radius);
-        // setlatitudeEdit(response.data.latitude);
-        // setlongtitudeEdit(response.data.longitude);
         setCustomersEdit(response.data.customers);
         let temp = [];
+        let tempCustomers = [];
         response.data.customers &&
           response.data.customers.forEach((custdata) => {
             allCustomer?.results?.forEach((data) => {
               if (data.id === custdata.id) {
+                tempCustomers.push(custdata.id)
                 temp.push({
                   id: data.id,
                   name: data.customer_name,
@@ -463,6 +464,11 @@ function Location() {
             });
           });
         setEditCustomerGroups(temp);
+        let selectedCustomers = "";
+        if (tempCustomers.length > 0) {
+          selectedCustomers = tempCustomers.join(",");
+          dispatch(getLocationTypesListByCustomer(selectedCustomers));
+        }  
         allLocationType?.results?.forEach((locationtypedata) => {
           if (response.data.type.id === locationtypedata.id) {
             setlocationTypeEditName(locationtypedata.name);
@@ -753,26 +759,26 @@ function Location() {
 
   const handleAssignCustomer = (data) => {
     setCustomerGroups(data);
+    let selectedCustomers = "";
     let tempCustomers = [];
     data &&
       data?.map((singleData) => tempCustomers.push(singleData.id));
-    let queryString = "";
-    if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
-    }
-    dispatch(getLocationTypesList(queryString));
+    if (tempCustomers.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+      selectedCustomers = tempCustomers.join(",");
+      dispatch(getLocationTypesListByCustomer(selectedCustomers));
+    }   
   }
 
   const handleEditAssignCustomer = (data) => {
     setEditCustomerGroups(data);
+    let selectedCustomers = "";
     let tempCustomers = [];
     data &&
       data?.map((singleData) => tempCustomers.push(singleData.id));
-    let queryString = "";
-    if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
-    }
-    dispatch(getLocationTypesList(queryString));
+    if (tempCustomers.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+      selectedCustomers = tempCustomers.join(",");
+      dispatch(getLocationTypesListByCustomer(selectedCustomers));
+    } 
   }
 
   return (
@@ -812,10 +818,9 @@ function Location() {
                       {CheckIsItAccessible("assignCustomer", "location") && (
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={CustomersOptions}
                             displayValue="name"
-                            ref={addAssignCustomerRef}
                             selectedValues={CustomerGroups}
                             onSelect={(data) => handleAssignCustomer(data)}
                             onRemove={(data) => handleAssignCustomer(data)}
@@ -927,7 +932,7 @@ function Location() {
                         </p>
                       </Col>
 
-                      <Col lg={12}>
+                      <Col lg={12} className="mb-3">
                         {/* Here  Map Component */}
                         <div className="map-view">
                           <div className="map-control">
@@ -1081,10 +1086,9 @@ function Location() {
                                 </ul>
                               </div>
                             ) : (
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomersOptions}
                                 displayValue="name"
-                                ref={editAssignCustomerRef}
                                 selectedValues={EditCustomerGroups}
                                 onSelect={(data) => handleEditAssignCustomer(data)}
                                 onRemove={(data) => handleEditAssignCustomer(data)}
@@ -1344,7 +1348,7 @@ function Location() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
@@ -1615,7 +1619,6 @@ function Location() {
                                         onClick={() => {
                                           handleLocationEdit(data.id, "Edit");
                                           // setEditCustomerGroups([]);
-                                          editAssignCustomerRef?.current?.resetSelectedValues();
                                           setCustomersOptions([]);
                                         }}
                                       >

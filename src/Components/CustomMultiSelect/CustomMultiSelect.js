@@ -1,0 +1,91 @@
+import React, { useRef } from "react";
+import { Form } from "react-bootstrap"
+import styles from "./CustomMultiSelect.module.css"
+import closeIcon from "../../assets/images/close.svg";
+import { useState } from "react";
+
+function useOutsideAlerter(ref, setState) {
+    React.useEffect(() => {
+        function handleClickOutside(event) {
+            if (ref.current && !ref.current.contains(event.target)) {
+                setState(false);
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        }; // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [ref]);
+}
+
+const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () => { }, onRemove = () => { }, placeholder, displayValue, label, disabled }) => {
+    const [openSelectMenu, setOpenSelectMenu] = useState(false)
+    const [searchString, setSearchString] = useState("")
+    const menuRef = useRef(null)
+    useOutsideAlerter(menuRef, setOpenSelectMenu)
+
+    const hanldeSelect = (option) => {
+        let newSelectedValues = [...selectedValues]
+        if (!newSelectedValues.includes(option)) {
+            newSelectedValues.push(option)
+            onSelect(newSelectedValues)
+        }
+    }
+
+    const hanldeRemove = (option) => {
+        let newSelectedValues = [...selectedValues]
+        if (newSelectedValues.includes(option)) {
+            let index = newSelectedValues.findIndex((x) => x.id === option.id)
+            if (index > -1) {
+                newSelectedValues.splice(index, 1)
+                onRemove(newSelectedValues)
+            }
+        }
+    }
+
+    return (
+        <div className={styles.custom_select_box}>
+            <Form.Label>{label}</Form.Label>
+            <div className={styles.selected_item_list}>
+                {selectedValues && selectedValues.length > 0 &&
+                    selectedValues.map((value, key) => {
+                        if (value.hasOwnProperty(displayValue))
+                            return (<span key={key}>{value[displayValue]} <span className={styles.close_selected_item}><img onClick={() => hanldeRemove(value)} src={closeIcon} alt="close" /></span></span>)
+                    })
+                }
+            </div>
+            <Form.Control
+                className={styles.custom_select_input}
+                type="text"
+                placeholder={placeholder || "Select"}
+                value={searchString}
+                disabled={disabled}
+                onChange={(e) => setSearchString(e.target.value)}
+                onClick={() => setOpenSelectMenu(true)}
+            />
+            {
+                openSelectMenu &&
+                <>
+                    <div className={styles.custom_select_items_box} ref={menuRef}>
+                        <div className={styles.custom_select_list}>
+                            {
+                                options && options.length > 0 &&
+                                options.map((option, index) => {
+                                    if (option.hasOwnProperty(displayValue) &&
+                                        option[displayValue].toLowerCase().includes(searchString.toLocaleLowerCase())
+                                        && !selectedValues.some((x) => x.id === option.id)) {
+                                        return (
+                                            <span key={index} onClick={() => hanldeSelect(option)}> {option[displayValue]}</span>
+                                        )
+                                    } else return null
+                                })
+                            }
+                        </div>
+                    </div>
+                </>
+            }
+        </div >
+    )
+}
+
+export default CustomMultiSelect

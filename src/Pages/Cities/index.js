@@ -26,7 +26,6 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import addLocation from "../../assets/images/add_location.svg";
 import deletec from "../../assets/images/deletec.png";
 import CustomPagination from "../../CustomPagination";
-import { Multiselect } from "multiselect-react-dropdown";
 import {
   getAllCities,
   getCityDetails,
@@ -51,11 +50,10 @@ import { useLocation } from "react-router-dom";
 import ConfrimModal from "../../Components/ConfirmModal/ConfirmModal";
 import { getAllVehicles } from "../../Redux/Action/fleetAction";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 let PageSize = 10;
 
 function Cities() {
-  const customerRef = React.useRef(null);
-
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -74,7 +72,7 @@ function Cities() {
     addCustomerToCityResponse,
     //addVehicleToCityResponse,
     currentAction,
-    successUpdatedCity,
+    // successUpdatedCity,
     singleCityLoading,
     updateCityDetailsError,
     addCustomerToCityError,
@@ -130,6 +128,7 @@ function Cities() {
     setAutocompleteList([]);
     setCityCustomer([]);
     setaddCiteyshow(true);
+    dispatch(getAllCustomers());
   };
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
@@ -278,8 +277,8 @@ function Cities() {
   useEffect(() => {
     dispatch(setInitialVal());
     dispatch(getAllCities());
-    dispatch(getAllCustomers());
-    dispatch(getAllVehicles());
+    // dispatch(getAllCustomers());
+    // dispatch(getAllVehicles());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -952,15 +951,12 @@ function Cities() {
                                 Assign to Customer{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomerOptions}
                                 displayValue="name"
-                                ref={customerRef}
                                 selectedValues={CityCustomer}
                                 onSelect={(data) => setCityCustomer(data)}
                                 onRemove={(data) => setCityCustomer(data)}
-                              // disablePreSelectedValues={ActionType === "view"}
-                              // disable={ActionType === "view"}
                               />
                               <div className="position-relative">
                                 <button className="add-location-icon">
@@ -1096,15 +1092,12 @@ function Cities() {
                                     Assign to Customer{" "}
                                     <span className="require-star">*</span>{" "}
                                   </Form.Label>
-                                  <Multiselect
+                                  <CustomMultiSelect
                                     options={CustomerOptions}
                                     displayValue="name"
-                                    ref={customerRef}
                                     selectedValues={CityCustomer}
                                     onSelect={(data) => setCityCustomer(data)}
                                     onRemove={(data) => setCityCustomer(data)}
-                                  // disablePreSelectedValues={ActionType === "view"}
-                                  // disable={ActionType === "view"}
                                   />
                                   <div className="position-relative">
                                     <button className="add-location-icon">
@@ -1234,7 +1227,7 @@ function Cities() {
                               <Button
                                 className="city-location-btn-delete"
                                 variant=""
-                                onClick={() => seteditCityshow(true)}
+                                onClick={() => { seteditCityshow(true); dispatch(getAllCustomers()) }}
                                 disabled={ActionType === 'view'}
                               >
                                 Edit
@@ -1353,7 +1346,7 @@ function Cities() {
                                             checked
                                           />
                                         </li>
-                                        {/* <li>
+                                        <li>
                                           <span className="grey"></span>{" "}
                                           <h5>Zone (5)</h5>
                                           <Form.Check
@@ -1374,7 +1367,7 @@ function Cities() {
                                             id="custom-switch"
                                             disabled={ActionType === 'view'}
                                           />
-                                        </li> */}
+                                        </li>
                                       </ul>
                                     </Col>
                                     <Col lg={8} md={8}>
@@ -2094,9 +2087,10 @@ function Cities() {
                                             <Button
                                               variant=""
                                               className="btn btn-fill"
-                                              onClick={() =>
-                                                setshowVehicleModal(true)
-                                              }
+                                              onClick={() => {
+                                                setshowVehicleModal(true);
+                                                dispatch(getAllVehicles());
+                                              }}
                                               disabled={ActionType === 'view'}
                                             >
                                               <img src={addIconColor} alt="" />{" "}

@@ -31,11 +31,11 @@ import {
 import CustomPagination from "../../CustomPagination";
 import {
   getAllCustomers,
-  getAllCustomerTypes,
+  // getAllCustomerTypes,
 } from "../../Redux/Action/userAction";
-import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 
 function Zones() {
   const browserLocation = useLocation();
@@ -73,7 +73,7 @@ function Zones() {
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
   // const [showFilterModal1, setShowFilterModal1] = useState(false);
-  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
+  // const [LocationTypeFilter, setLocationTypeFilter] = useState("");
   // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
   //   useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
@@ -92,8 +92,11 @@ function Zones() {
   }, [zoneTypes]);
 
   useEffect(() => {
-    dispatch(getZoneTypesList());
     dispatch(getAllCustomers());
+  }, [])
+
+  useEffect(() => {
+    // dispatch(getZoneTypesList());
     return () => {
       dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -313,14 +316,14 @@ function Zones() {
 
   useEffect(() => {
     let queryString = "";
-    if (SearchFilter != "") {
+    if (SearchFilter !== "") {
       queryString = '?q=' + SearchFilter;
       dispatch(getZoneTypesList(queryString));
     }
     else {
       dispatch(getZoneTypesList());
-    }
-  }, [SearchFilter]);
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [SearchFilter, browserLocation]);
 
   const handleMultipleZoneTypeDelete = () => {
     const Ids = SelectedZoneType.join(",");
@@ -359,7 +362,7 @@ function Zones() {
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allZoneType?.results?.map((data) => {
+    allZoneType?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -371,7 +374,7 @@ function Zones() {
     if (ZoneTypeCreatedByFilter.length === 0) {
       setZoneTypeCreatedByFilter(tempCreatedBy);
     }
-  }, [allZoneType]);
+  }, [allZoneType, ZoneTypeCreatedByFilter]);
 
   return (
     <LayoutContainer>
@@ -413,7 +416,7 @@ function Zones() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
@@ -564,7 +567,7 @@ function Zones() {
                                   <Form.Label>
                                     Assign Cutomer(s) to Zone(s)
                                   </Form.Label>
-                                  <Multiselect
+                                  <CustomMultiSelect
                                     options={CustomersOptions}
                                     displayValue="name"
                                     selectedValues={Customers}
@@ -824,7 +827,7 @@ function Zones() {
                 </Col>
                 <Col lg={12}>
                   <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
-                  <Multiselect
+                  <CustomMultiSelect
                     options={CustomersOptions}
                     displayValue="name"
                     selectedValues={Customers}

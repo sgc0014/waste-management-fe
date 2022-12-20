@@ -45,18 +45,18 @@ const headCells = [
     label: 'Event ID'
   },
   {
-    id: 'ZONE',
-    numeric: false,
-    disablePadding: true,
-    sortable: true,
-    label: 'Zone'
-  },
-  {
     id: 'CITY',
     numeric: false,
     disablePadding: true,
     sortable: true,
     label: 'City'
+  },
+  {
+    id: 'ZONE',
+    numeric: false,
+    disablePadding: true,
+    sortable: true,
+    label: 'Zone'
   },
   {
     id: 'PLATE_ID',
@@ -346,8 +346,8 @@ function TreeTable(props) {
             row['EVENT_ID']
           )}
         </TableCell>
-        <TableCell align="right">{row['ZONE']}</TableCell>
         <TableCell align="right">{row['CITY']}</TableCell>
+        <TableCell align="right">{row['ZONE']}</TableCell>
         <TableCell align="right">{row['PLATE_ID']}</TableCell>
         <TableCell align="right">{row['START_TIME']}</TableCell>
         <TableCell align="right">{row['END_TIME']}</TableCell>
@@ -486,25 +486,20 @@ export default function EnhancedTable() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : destinations.reduce(
           (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
         );
 
-    let finalVechile = [];
-
-    if (authData?.is_customer) {
-      finalVechile = authData?.liscense_plate.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
-    } else {
-      finalVechile = !!selectedVechile.length
-        ? selectedVechile.reduce(
-            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-          )
-        : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-    }
+    const finalVechile = !!selectedVechile.length
+      ? selectedVechile.reduce(
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        )
+      : !!vechiles.length
+      ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      : [];
 
     const filterQueryParams = {
       bin_type: 'Waste_Bin_Lift',
@@ -623,7 +618,7 @@ export default function EnhancedTable() {
                 orderBy={orderBy}
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
-                rowCount={reportsData.count}
+                rowCount={reportsData.data.length}
               />
               <TableBody>
                 {reportsData.data.map((row, index) => {

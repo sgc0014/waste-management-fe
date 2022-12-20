@@ -1,10 +1,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { Col, Row, Form, Container, Button, Nav, Modal } from "react-bootstrap";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
-import PolygonGoogleMap from "../../Components/Map/PolygonGoogleMap";
-import EditPolygonGoogleMap from "../../Components/Map/EditPolygonGoogleMap";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
-import GoogleMapComponent from "../../Components/Map/GoogleMapComponent";
 import MapboxPolygon from "../../Components/Map/MapboxPolygon";
 import CustomPagination from "../../CustomPagination";
 import { BiSearch } from "react-icons/bi";
@@ -21,7 +18,6 @@ import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
 import { CheckIsItAccessible } from "../../Helper.js";
-import { Multiselect } from "multiselect-react-dropdown";
 import {
   getZoneTypesList,
   getZoneList,
@@ -38,6 +34,7 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 const AddZone = () => {
   const browserLocation = useLocation();
@@ -93,9 +90,9 @@ const AddZone = () => {
   const [editSelectedVehicleGroups, seteditSelectedVehicleGroups] = useState(
     []
   );
-  const [SearchFilter, setSearchFilter] = useState("");
-  const [DrawPolygon, setDrawPolygon] = useState(false);
-  const [DeletePolygon, setDeletePolygon] = useState(false);
+  // const [SearchFilter, setSearchFilter] = useState("");
+  // const [DrawPolygon, setDrawPolygon] = useState(false);
+  // const [DeletePolygon, setDeletePolygon] = useState(false);
   const [MarkerIcon, setMarkerIcon] = useState("");
   const [FilteredZones, setFilteredZones] = useState([]);
 
@@ -269,17 +266,17 @@ const AddZone = () => {
     setZoneType(val);
   };
 
-  const handleMapCoordinates = (val) => {
-    setFeature(val);
-  };
+  // const handleMapCoordinates = (val) => {
+  //   setFeature(val);
+  // };
 
   const handlePolygonCoordinates = (val) => {
     setPolygonFeature(val);
   };
 
-  const handleEditMapCoordinates = (val) => {
-    setEditFeature(val);
-  };
+  // const handleEditMapCoordinates = (val) => {
+  //   setEditFeature(val);
+  // };
 
   const handleEditPolygonCoordinates = (val) => {
     setEditPolygonFeature(val);
@@ -534,17 +531,17 @@ const AddZone = () => {
     setMarkerIcon(data.icon);
   }
 
-  const onPolygonDrawUpdate = (features) => {
-    let polygonArray = { ...PolygonFeature };
-    console.log("polygon feature lists ==> ", PolygonFeature);
-    PolygonFeature?.features?.length > 0 && PolygonFeature?.features.map((data, index) => {
-      if (data.id === features.id) {
-        polygonArray[index].geometry = features.geometry;
-      }
-    });
-    console.log("polygon array value ==> ", polygonArray);
-  }
-  console.log("below polygon feature lists ==> ", PolygonFeature);
+  // const onPolygonDrawUpdate = (features) => {
+  //   let polygonArray = { ...PolygonFeature };
+  //   console.log("polygon feature lists ==> ", PolygonFeature);
+  //   PolygonFeature?.features?.length > 0 && PolygonFeature?.features.map((data, index) => {
+  //     if (data.id === features.id) {
+  //       polygonArray[index].geometry = features.geometry;
+  //     }
+  //   });
+  //   console.log("polygon array value ==> ", polygonArray);
+  // }
+  // console.log("below polygon feature lists ==> ", PolygonFeature);
 
   // ===============================End Zone Add================================
   return (
@@ -651,7 +648,7 @@ const AddZone = () => {
                                 variant=""
                                 className="btn-dark"
                                 onClick={(e) => {
-                                  setDrawPolygon(true);
+                                  // setDrawPolygon(true);
                                   document
                                     .querySelector(
                                       // ".new-zone-map .gmnoprint[role='menubar'] div:last-child button"
@@ -667,7 +664,7 @@ const AddZone = () => {
                                 variant=""
                                 className="btn-dark"
                                 onClick={(e) => {
-                                  setDrawPolygon(false);
+                                  // setDrawPolygon(false);
                                   document
                                     .querySelector(
                                       // ".new-zone-map .delete-polygon"
@@ -726,7 +723,7 @@ const AddZone = () => {
                                 controlId=""
                               >
                                 <Form.Label>Add Vehicles to Zone</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={MultipleVehicle}
                                   displayValue="name"
                                   selectedValues={SelectedVehicles}
@@ -746,7 +743,7 @@ const AddZone = () => {
                                 <Form.Label>
                                   Add Vehicle Group(s) to Zone
                                 </Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={VehicleGroupOptions}
                                   displayValue="name"
                                   selectedValues={SelectedVehicleGroups}
@@ -774,7 +771,7 @@ const AddZone = () => {
                                     <Form.Label>
                                       Assign Cutomer(s) to Zone(s)
                                     </Form.Label>
-                                    <Multiselect
+                                    <CustomMultiSelect
                                       options={CustomersOptions}
                                       displayValue="name"
                                       selectedValues={Customers}
@@ -1095,7 +1092,7 @@ const AddZone = () => {
                         controlId=""
                       >
                         <Form.Label>Add Vehicles to Zone</Form.Label>
-                        <Multiselect
+                        <CustomMultiSelect
                           options={MultipleVehicle}
                           displayValue="name"
                           selectedValues={EditSelectedVehicle}
@@ -1114,7 +1111,7 @@ const AddZone = () => {
                         controlId=""
                       >
                         <Form.Label>Add Vehicle Group(s) to Zone</Form.Label>
-                        <Multiselect
+                        <CustomMultiSelect
                           options={VehicleGroupOptions}
                           displayValue="name"
                           selectedValues={editSelectedVehicleGroups}
@@ -1138,7 +1135,7 @@ const AddZone = () => {
                           controlId=""
                         >
                           <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={CustomersOptions}
                             displayValue="name"
                             selectedValues={EditCustomers}

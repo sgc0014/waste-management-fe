@@ -40,6 +40,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 let PageSize = 10;
 function Customers() {
@@ -567,7 +568,7 @@ function Customers() {
                       <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>City </Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={allCity?.results}
                             displayValue="name"
                             selectedValues={CustCity}
@@ -601,10 +602,10 @@ function Customers() {
                           </Form.Select> */}
                         </Form.Group>
                       </Col>
-                      {/* <Col lg={12}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Zone </Form.Label>
-                          <Multiselect
+                          <CustomMultiSelect
                             options={allZone?.results}
                             displayValue="name"
                             selectedValues={CustZone}
@@ -621,7 +622,7 @@ function Customers() {
                             </button>{" "}
                           </div>
                         </Form.Group>
-                      </Col> */}
+                      </Col>
 
                       <p className="model-fields-title">Contact information</p>
                       <Col lg={6}>

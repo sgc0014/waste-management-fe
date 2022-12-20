@@ -14,6 +14,7 @@ import {
 
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import CustomMultiSelect from "../CustomMultiSelect/CustomMultiSelect";
 
 const AddGroup = (props) => {
   const { show, handleClose } = props;
@@ -164,7 +165,7 @@ const AddGroup = (props) => {
                     Add Location(s)
                     <span className="require-star">*</span>{" "}
                   </Form.Label>
-                  <Multiselect
+                  <CustomMultiSelect
                     options={location}
                     displayValue="name"
                     selectedValues={locationTypeGroupLocation}
@@ -183,7 +184,7 @@ const AddGroup = (props) => {
               {CheckIsItAccessible("assignCustomer", "location_group") && (
                 <Col lg={12} className="my-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
-                  <Multiselect
+                  <CustomMultiSelect
                     options={CustomersOptions}
                     displayValue="name"
                     selectedValues={Customers}
