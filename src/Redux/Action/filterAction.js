@@ -195,7 +195,7 @@ export const filterQueryParams = (authState, filterState) => {
       ? 1
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-    show_only: "'" + finalShowAll + "'"
+    show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined
   };
 
   return params;
