@@ -220,17 +220,12 @@ export default function MapBox() {
             Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} - {moment(selectedDate?.dateTo).format('D MMM YYYY')}
           </Typography>)}
         </Grid>
-        {/* <Grid item xs={6} md={2}>
+        <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            Measure: {selectedVechile?.join(', ')}
+            Measure: {selectedMeasures && selectedMeasures.map(el => el.includes('Position') ? 'Position' : el.includes('Capacity') ? 'Capacity' : el.includes('Color') ? 'Color' : 'Size').join(', ')}
           </Typography>
         </Grid>
-        <Grid item xs={6} md={2}>
-          {console.log(
-            selectedMeasures.map(el => el.includes('Position') ? 'Position' : el.includes('Capacity') ? 'Capacity' : el.includes('Color') ? 'Color' : 'Size').join(', ')
-          )}
-          {selectedMeasures && selectedMeasures.map(el => el.includes('Position') ? 'Position' : el.includes('Capacity') ? 'Capacity' : el.includes('Color') ? 'Color' : 'Size').join(', ')}
-        </Grid> */}
+
       </Grid>
       {isLoaded ? (
         <GoogleMap
