@@ -37,7 +37,6 @@ import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
 import { ToastContainer, toast } from "react-toastify";
-import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";

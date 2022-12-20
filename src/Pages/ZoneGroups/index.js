@@ -35,18 +35,13 @@ import {
 } from "../../Redux/Action/zoneAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomPagination from "../../CustomPagination";
-import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 let PageSize = 10;
 
 function ZoneGroup() {
-  // All Urls
   const browserLocation = useLocation();
-  const alllocationTypeGroupUrl =
-    process.env.REACT_APP_BASE_API_URL + `location/allLocationGroups/`;
-
   const dispatch = useDispatch();
   const {
     allZoneGroups,
@@ -269,19 +264,19 @@ function ZoneGroup() {
 
   useEffect(() => {
     let queryString = "";
-    if (SearchFilter != "") {
+    if (SearchFilter !== "") {
       queryString = '?q=' + SearchFilter;
       dispatch(getZoneGroupList(queryString));
     }
     else {
       dispatch(getZoneGroupList());
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SearchFilter, browserLocation]);
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allZoneGroups?.results?.map((data) => {
+    allZoneGroups?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -293,7 +288,7 @@ function ZoneGroup() {
     if (ZoneGroupCreatedByFilter.length === 0) {
       setZoneGroupCreatedByFilter(tempCreatedBy);
     }
-  }, [allZoneGroups]);
+  }, [allZoneGroups, ZoneGroupCreatedByFilter]);
 
 
   /* end checkbox */
@@ -818,59 +813,6 @@ function ZoneGroup() {
                         </div>
                       ) : null}
                     </div>
-
-                    {/* <Modal
-                      show={showFilterModal}
-                      className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}
-                    >
-                      <Modal.Header closeButton>
-                        <Modal.Title>Filter Options</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>
-                        <Form>
-                          <Row>
-                            <Col lg={12}>
-                              <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  <option value="1">One</option>
-                                  <option value="2">Two</option>
-                                  <option value="3">Three</option>
-                                </Form.Select>
-                              </Form.Group>
-                            </Col>
-
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
-                              <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
-                              </Form.Select>
-                            </Col>
-                          </Row>
-                        </Form>
-                      </Modal.Body>
-                      <Modal.Footer>
-                        <div className="model-footer-right">
-                          <Button
-                            className="btn-null"
-                            variant=""
-                            onClick={handleFilterModalClose}
-                          >
-                            Reset
-                          </Button>
-                          <Button
-                            className="btn-fill"
-                            variant=""
-                            onClick={() => {}}
-                          >
-                            Apply
-                          </Button>
-                        </div>
-                      </Modal.Footer>
-                    </Modal> */}
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (

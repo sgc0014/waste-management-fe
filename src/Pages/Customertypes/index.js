@@ -36,7 +36,6 @@ import {
 } from "../../Redux/Action/zoneAction.js";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
-import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
@@ -78,14 +77,8 @@ function Customertypes() {
   const [ButtonType, setButtonType] = useState("");
   const [CustZone, setCustZone] = useState([]);
   const [showAddCustomer, setshowAddCustomer] = useState(false);
-  const [SearchFilter, setSearchFilter] = useState("");
   const [CustomerCreatedByFilter, setCustomerCreatedByFilter] = useState([]);
-  // const [CustZoneGroup, setCustZoneGroup] = useState([]);
-
   const [showFilterModal1, setShowFilterModal1] = useState(false);
-  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
-  // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
-  //   useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [FilteredCustomerTypes, setFilteredCustomerTypes] = useState([]);
 
@@ -344,7 +337,7 @@ function Customertypes() {
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allCustomerType?.results?.map((data) => {
+    allCustomerType?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -356,7 +349,7 @@ function Customertypes() {
     if (CreatedByFilter.length === 0) {
       setCustomerCreatedByFilter(tempCreatedBy);
     }
-  }, [allCustomerType]);
+  }, [allCustomerType, CreatedByFilter]);
 
   const applyFilter = (event) => {
     let queryString = "";

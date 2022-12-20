@@ -30,12 +30,10 @@ import {
   getLocationDetail,
   updateSingleLocationGroup,
   deleteSelectedLocationGroups,
-  getAllLocationTypes,
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
-import { Multiselect } from "multiselect-react-dropdown";
 import "react-toastify/dist/ReactToastify.css";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -56,10 +54,7 @@ function LocationTypeGroup() {
   } = useSelector((state) => state.locationReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
-  // const [options] = useState(data);
-  // const [currentPage, setCurrentPage] = useState(1);
   const [show, setShow] = useState(false);
-
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
@@ -91,7 +86,6 @@ function LocationTypeGroup() {
   const [FilterModal, setFilterModal] = useState(false);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [LocationGroupCreatedByFilter, setLocationGroupCreatedByFilter] = useState([]);
-  const [SearchFilter, setSearchFilter] = useState("");
   const [LocationFilter, setLocationFilter] = useState([]);
   const [FilteredLocationGroups, setFilteredLocationGroups] = useState([]);
 
@@ -135,7 +129,7 @@ function LocationTypeGroup() {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
     setFilteredLocationGroups(allLocationGroup?.results);
-    allLocationGroup?.results?.map((data) => {
+    allLocationGroup?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -147,7 +141,7 @@ function LocationTypeGroup() {
     if (CreatedByFilter.length === 0) {
       setLocationGroupCreatedByFilter(tempCreatedBy);
     }
-  }, [allLocationGroup])
+  }, [allLocationGroup, CreatedByFilter])
 
   // Start Location Type Group  Edit
   const handleLocationTypeGroupEdit = (type, editId) => {

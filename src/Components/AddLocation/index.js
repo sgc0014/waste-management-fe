@@ -8,7 +8,6 @@ import addLocation from "../../assets/images/add_location.svg";
 import { toast } from "react-toastify";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { useDispatch, useSelector } from "react-redux";
-import { Multiselect } from "multiselect-react-dropdown";
 import {
   getLocationDetail,
   getLocationTypesList,
