@@ -76,12 +76,27 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       !authState?.AuthData?.is_admin ||
       !authState?.AuthData?.is_customer_admin
     ) {
+      const finalVechile = !!authState?.AuthData?.liscense_plate
+        ? authState?.AuthData?.liscense_plate.reduce(
+            (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+          )
+        : undefined;
+
+      if (!finalVechile) {
+        dispatch(fetchDefaultFail());
+        return;
+      }
+
       const [cityResponse, zoneResponse] = await Promise.all([
         axios.get(`api/city_list`, {
-          params: filterParams
+          params: {
+            ...filterParams,
+            plate_id: finalVechile ? "'" + finalVechile + "'" : undefined
+          }
         }),
         axios.get(`api/zone_list`, {
-          params: filterParams
+          params: filterParams,
+          plate_id: finalVechile ? "'" + finalVechile + "'" : undefined
         })
       ]);
 
