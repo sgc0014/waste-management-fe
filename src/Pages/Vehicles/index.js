@@ -21,7 +21,6 @@ import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
 import ImportCSV from "../../assets/images/Import-CSV.svg";
-import { Multiselect } from "multiselect-react-dropdown";
 import {
   getAllVehicles,
   getAllVehicleTypes,
@@ -39,10 +38,7 @@ import {
   getLocationTypesList,
   getLocationDetail,
 } from "../../Redux/Action/locationAction.js";
-import {
-  getAllCustomers,
-  getAllCustomerTypes,
-} from "../../Redux/Action/userAction.js";
+import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import {
   getZoneList,
   getZoneGroupList,
@@ -62,7 +58,6 @@ let PageSize = 10;
 
 function Vehicles() {
   const addAssignCustomerRef = React.createRef(null);
-  const editAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allObject } = useSelector((state) => state.objectReducer);
@@ -81,7 +76,6 @@ function Vehicles() {
     allVehicle,
     allVehicleType,
     singleVehicle,
-    successUpdatedVehicle,
     deletedSingleVehicle,
     deletedSelectedVehicles,
     addNewVehicleError,
@@ -335,7 +329,7 @@ function Vehicles() {
     const firstPageIndex = (CurrentPageVehicles - 1) * PageSize;
     const lastPageIndex = firstPageIndex + PageSize;
     return allVehicle?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageVehicles, allVehicle?.results]);
+  }, [CurrentPageVehicles, allVehicle?.results, dispatch]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -357,9 +351,6 @@ function Vehicles() {
   };
 
   const [showFilterModal1, setShowFilterModal1] = useState(false);
-  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
-  // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
-  //   useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
 
   const clearAllCheckbox = () => {
@@ -839,19 +830,19 @@ function Vehicles() {
   useEffect(() => {
     dispatch(handleShowLoader(true));
     let queryString = "";
-    if (SearchFilter != "") {
+    if (SearchFilter !== "") {
       queryString = '?q=' + SearchFilter;
       dispatch(getAllVehicles(queryString));
     }
     else {
       dispatch(getAllVehicles());
-    }
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SearchFilter, browserLocation]);
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allVehicle?.results?.map((data) => {
+    allVehicle?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -863,7 +854,7 @@ function Vehicles() {
     if (CreatedByFilter.length === 0) {
       setVehicleCreatedByFilter(tempCreatedBy);
     }
-  }, [allVehicle]);
+  }, [allVehicle, CreatedByFilter]);
 
   const applyFilter = (event) => {
     let tempCustomers = [];

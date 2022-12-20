@@ -19,7 +19,6 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
-import { Multiselect } from "multiselect-react-dropdown";
 import moment from "moment";
 import addLocation from "../../assets/images/add_location.svg";
 import {
