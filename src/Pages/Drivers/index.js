@@ -766,7 +766,7 @@ function Drivers() {
                               </Form.Group>
                               {CheckIsItAccessible(
                                 "assignCustomer",
-                                "zone_group"
+                                "driver"
                               ) && (
                                   <>
                                     <br />
@@ -1074,7 +1074,7 @@ function Drivers() {
                           </div>
                         </div>
                       </Form.Group>
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
+                      {CheckIsItAccessible("assignCustomer", "driver") && (
                         <>
                           <br />
                           <Form.Group className="" controlId="">
