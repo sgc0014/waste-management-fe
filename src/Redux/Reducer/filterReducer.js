@@ -1,13 +1,5 @@
 import moment from 'moment';
 import {
-  GET_ALL_DRIVER,
-  UPDATE_DRIVER,
-  GET_SINGLE_DRIVER,
-  DELETE_DRIVER,
-  DELETE_SELECTED_DRIVER,
-  ADD_DRIVER_REQUEST,
-  ADD_DRIVER_ERROR,
-  ADD_DRIVER_SUCCESS,
   SET_FILTER,
   FETCH_BIN_DATA_COUNT,
   FETCH_MARKER,
@@ -20,7 +12,8 @@ import {
   FILTER_REPORT_SUCCESS,
   FETCH_DEFAULT_DATA_START,
   FETCH_DEFAULT_DATA_FAIL,
-  FETCH_DEFAULT_DATA_SUCCESS
+  FETCH_DEFAULT_DATA_SUCCESS,
+  RESET_FILTER
 } from '../Action/types.js';
 
 const initialState = {
@@ -380,61 +373,13 @@ const initialState = {
       dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
     }
   ],
-  selectedCity: [],
-  selectedZone: [],
-  selectedVechile: [],
-  selectedRange: {
-    name: 'Last Year'
-  },
-  selectedDate: {
-    name: '2022',
-    dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
-  },
+
 
   liftData: [
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 },
-    { label: '815-51-401 AI', value: 55 }
+
   ],
   binData: [
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 },
-    { label: '815-51-401 AI', value: 3 }
+
   ],
   measureOptions: [
     {
@@ -454,7 +399,6 @@ const initialState = {
       value: 'Home_Waste_Bin_Size'
     }
   ],
-  selectedMeasures: [],
 
   positionData: [
     {
@@ -487,6 +431,19 @@ const initialState = {
   capacityData: [],
   sizeData: [],
 
+  selectedMeasures: [],
+
+  selectedCity: [],
+  selectedZone: [],
+  selectedVechile: [],
+  selectedRange: {
+    name: 'Last Year'
+  },
+  selectedDate: {
+    name: '2022',
+    dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
+    dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
+  },
   selectedCapacityOptions: [],
   selectBinPositionOptions: [],
   selectBinColorOptions: [],
@@ -592,6 +549,28 @@ const filterReducer = (state = initialState, action) => {
         },
         loading: false
       };
+
+    case RESET_FILTER:
+      return {
+        ...state,
+        selectedMeasures: initialState.selectedMeasures,
+        selectedCity: initialState.selectedCity,
+        selectedZone: initialState.selectedZone,
+        selectedVechile: initialState.selectedVechile,
+        selectedRange: {
+          name: 'Last Year'
+        },
+        selectedDate: {
+          name: '2022',
+          dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
+          dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
+        },
+        selectedCapacityOptions: initialState.selectedCapacityOptions,
+        selectBinPositionOptions: initialState.selectBinPositionOptions,
+        selectBinColorOptions: initialState.selectBinColorOptions,
+        selectBinSizeOptions: initialState.selectBinSizeOptions,
+
+      }
     case FETCH_MARKER:
       console.log(action.payload);
       return {

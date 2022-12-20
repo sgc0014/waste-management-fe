@@ -113,7 +113,6 @@ function EnhancedTableHead(props) {
     <TableHead>
       <TableRow>
         <TableCell padding="checkbox">
-          
           <Checkbox
             color="primary"
             indeterminate={numSelected > 0 && numSelected < rowCount}
@@ -429,7 +428,7 @@ function TreeTable(props) {
                               />
                             </a>
                           </TableCell>
-                          <TableCell>{ }</TableCell>
+                          <TableCell>{}</TableCell>
                         </TableRow>
                       );
                     });
@@ -438,9 +437,9 @@ function TreeTable(props) {
                   return (
                     <TableRow>
                       <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
+                      <TableCell>{}</TableCell>
+                      <TableCell>{}</TableCell>
+                      <TableCell>{}</TableCell>
                     </TableRow>
                   );
                 })}
@@ -487,25 +486,20 @@ export default function EnhancedTable() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : destinations.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
+          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        );
 
-    let finalVechile = [];
-
-    if (authData?.is_customer) {
-      finalVechile = authData?.liscense_plate.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
-    } else {
-      finalVechile = !!selectedVechile.length
-        ? selectedVechile.reduce(
+    const finalVechile = !!selectedVechile.length
+      ? selectedVechile.reduce(
           (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
         )
-        : vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-    }
+      : !!vechiles.length
+      ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      : [];
 
     const filterQueryParams = {
       bin_type: 'Waste_Bin_Lift',
@@ -602,7 +596,6 @@ export default function EnhancedTable() {
 
   // Avoid a layout jump when reaching the last page with empty rows.
   // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
-
 
   return (
     <LayoutContainer>

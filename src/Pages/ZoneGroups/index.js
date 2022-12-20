@@ -95,6 +95,7 @@ function ZoneGroup() {
   // const { allCustomer } = useSelector((state) => state.userReducer);
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => {
+    dispatch(getZoneList());
     dispatch(getAllCustomers());
     addZonesetShow(true);
   };
@@ -115,8 +116,8 @@ function ZoneGroup() {
   }, [allZone]);
 
   useEffect(() => {
-    dispatch(getZoneList());
-    dispatch(getZoneGroupList());
+    // dispatch(getZoneList());
+    // dispatch(getZoneGroupList());
 
     return () => {
       dispatch(setInitialVal());
@@ -275,7 +276,7 @@ function ZoneGroup() {
     else {
       dispatch(getZoneGroupList());
     }
-  }, [SearchFilter]);
+  }, [SearchFilter, browserLocation]);
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
