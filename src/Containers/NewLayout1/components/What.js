@@ -90,7 +90,8 @@ function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
             >
               <Typography color="black">What</Typography>
               <IconButton
-                onClick={handleFilter}
+                onClick={handleReset
+                }
                 sx={{
                   background:
                     'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
