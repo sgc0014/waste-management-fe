@@ -13,19 +13,20 @@ const MapboxPolygon = (props) => {
     const [lat, setlat] = useState(-34.397);
     const [lng, setlng] = useState(150.644);
     const [Layers, setLayers] = useState([]);
+    const [mode, setMode] = useState('simple_select');
     const [layerdata, setlayerdata] = useState({
         type: 'FeatureCollection',
         features: [
-          {
-            type: 'Feature',
-            properties: {},
-            geometry: {
-              coordinates: [-122.41411987304815, 37.792209769935084],
-              type: 'Polygon'
+            {
+                type: 'Feature',
+                properties: {},
+                geometry: {
+                    coordinates: [-122.41411987304815, 37.792209769935084],
+                    type: 'Polygon'
+                }
             }
-          }
         ]
-      });
+    });
 
     const onDrawCreate = ({ features }) => {
         setLayers(current => [...current, features[0]]);
@@ -52,10 +53,9 @@ const MapboxPolygon = (props) => {
         if (props?.coordinates?.polygon_latlng.length > 0) {
             setLayers([]);
             props?.coordinates?.polygon_latlng.map((data) => {
-                if(data?.geometry?.coordinates)
-                {
+                if (data?.geometry?.coordinates) {
                     setLayers(current => [...current, data]);
-                }    
+                }
             });
         }
     }, [props?.coordinates?.polygon_latlng]);
@@ -67,8 +67,8 @@ const MapboxPolygon = (props) => {
         setlayerdata({
             type: 'FeatureCollection',
             features: Layers
-          });
-    },[Layers]);
+        });
+    }, [Layers]);
 
     useEffect(() => {
         if (props?.coords?.lng) {
@@ -78,21 +78,21 @@ const MapboxPolygon = (props) => {
             setlat(props?.coords?.lat);
         }
     }, [props?.coords]);
- 
-      const onDrawSelectionChange = ({ features }) => {
-        if (features.length > 0) {
-          const feature = new GeoJsonModel(features[0]);
-          console.log("get id of polygon ==> ", feature.getId());
-        //   dispatch(selectLayer(feature.getId()));
-        } else {
-        //   dispatch(selectLayer(null));
-        }
-      };
 
+    const onDrawSelectionChange = ({ features }) => {
+        if (features.length > 0) {
+            const feature = new GeoJsonModel(features[0]);
+            console.log("get id of polygon ==> ", feature.getId());
+            //   dispatch(selectLayer(feature.getId()));
+        } else {
+            //   dispatch(selectLayer(null));
+        }
+    };
+    console.log("get current mode ==> ", mode);
     return (
         <div>
             <MapGL
-                style={{ width: '100%', height: '400px' }}
+                style={{ width: '100%', height: '400px', cursor: (mode === 'draw_polygon' ? 'crosshair' : '') }}
                 mapStyle='mapbox://styles/mapbox/streets-v9'
                 accessToken={MAPBOX_ACCESS_TOKEN}
                 latitude={lat}
@@ -105,7 +105,7 @@ const MapboxPolygon = (props) => {
                 >
                     <div className="marker temporary-marker"><span></span></div>
                 </Marker>
-                <Draw data={layerdata} onChange={(data) => setlayerdata(data)}  onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
+                <Draw data={layerdata} mode={mode} onDrawModeChange={({ mode }) => setMode(mode)} onChange={(data) => setlayerdata(data)} onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
             </MapGL>
         </div>
 
