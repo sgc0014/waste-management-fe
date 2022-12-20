@@ -107,7 +107,6 @@ const MapboxPolygon = (props) => {
                 <Draw data={layerdata} onChange={(data) => setlayerdata(data)} onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
             </MapGL>
         </div>
-
     );
 }
 
