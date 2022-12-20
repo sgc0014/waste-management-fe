@@ -7,8 +7,8 @@ RUN yarn install
 COPY public/ ./public/
 COPY src/ ./src/
 ENV RUN_TIME=123
-ENV REACT_APP_SERVER_URL=https://api.genio.co.il/
-ENV REACT_APP_BASE_API_URL=https://api.genio.co.il/api/
-ENV REACT_APP_FILE_URL=https://api.genio.co.il
+ENV REACT_APP_SERVER_URL=http://150.136.100.81:3000/
+ENV REACT_APP_BASE_API_URL=http://150.136.100.81:3000/api/
+ENV REACT_APP_FILE_URL=http://150.136.100.81:3000
 EXPOSE 3000
 CMD yarn run start
