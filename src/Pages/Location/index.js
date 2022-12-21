@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Col,
   Row,
@@ -30,7 +30,6 @@ import locationicon from "../../assets/images/locationicon.svg";
 import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/LocationTable.css";
 import CustomPagination from "../../CustomPagination";
-import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getLocationTypesList,
@@ -46,25 +45,17 @@ import {
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
-
-// const baseURL = "http://127.0.0.1:8000/api/location";
-// const locationUrl =
-//   process.env.REACT_APP_BASE_API_URL + `location/addLocation/`;
-// let id = 10;
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 let PageSize = 10;
-// const data = [
-//   { Country: "India", id: 1 },
-//   { Country: "America", id: 2 },
-//   { Country: "France", id: 3 },
-// ];
 
 function Location() {
   const dispatch = useDispatch();
-  const [show, setShow] = useState(false);
 
+  const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+
   const {
     allLocation,
     allLocationGroup,
@@ -74,8 +65,8 @@ function Location() {
     successSelectedDeleteLocation,
     successAddLocation,
   } = useSelector((state) => state.locationReducer);
+  const { total = 0, page = 1 } = allLocation
   const { allCustomer } = useSelector((state) => state.userReducer);
-  // const handleFilterModalClose = () => setshowFilterModal(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
   const handleLocationGroupModalCloseLG = () =>
@@ -85,27 +76,19 @@ function Location() {
     setShowMultipleDeleteModal(false);
   const [showGroupModal, setshowGroupModal] = useState(false);
   const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
-  // const [cancelValue, setCancelValue] = useState("");
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
-    useState(false);
-
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
   const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
-  // const [showFilterModal, setshowFilterModal] = useState(false);
-  const [AutocompleteList, setAutocompleteList] = useState([]);
   const [Address, setAddress] = useState("");
   const [Name, setName] = useState("");
   const [locationType, setlocationType] = useState("");
   const [geofenceRadius, setgeofenceRadius] = useState(500);
   const [Description, setDescription] = useState("");
   const [coords, setcoords] = useState({ lat: "", lng: "" });
-  // const [LocationData, setLocationData] = useState([]);
   const [getAccessToken, setAccessToken] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  // const [post, setPost] = React.useState(null);
-  // const [location, setLocation] = useState(null);
   const [viewAction, setviewAction] = useState(false);
   const [editAction, seteditAction] = useState(false);
   const [addressEdit, setAddressEdit] = useState("");
@@ -116,16 +99,8 @@ function Location() {
   const [descriptionEdit, setDescriptionEdit] = useState("");
   const [createdbyEdit, setCreatedbyEdit] = useState("");
   const [CustomersEdit, setCustomersEdit] = useState("");
-  // const [coordsEdit, setCoordsEdit] = useState({ lat: "", lng: "" });
-  // const [locationDataEdit, setLocationDataEdit] = useState([]);
-  const [AutocompleteListEdit, setAutocompleteListEdit] = useState([]);
-  // const [latitudeEdit, setlatitudeEdit] = useState("");
-  // const [longtitudeEdit, setlongtitudeEdit] = useState("");
   const [deleteIdByModel, setDeleteIdByModel] = useState("");
   const [editId, setEditId] = useState("");
-  // const [descriptionLocationType, setdescriptionLoationType] = useState("");
-  // const [nameLocationType, setnameLocationType] = useState("");
-  // const [locationTypeAttribute, setlocationTypeAttribute] = useState("");
   const [LocationGroup, setLocationGroup] = useState("");
   const [currentFormType, setcurrentFormType] = useState("");
   const [CheckboxList, setCheckboxList] = useState([]);
@@ -143,53 +118,43 @@ function Location() {
   const [FilterModal, setFilterModal] = useState(false);
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
   const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
-  const [SearchFilter, setSearchFilter] = useState("");
-  const [FilteredLocations, setFilteredLocations] = useState([]);
-  // const [showFilterModal1, setShowFilterModal1] = useState(false);
-  // let customerIDs = [];
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
 
-  const applyFilter = (event) => {
+  const applyFilter = () => {
+    setPaginationMode("filter")
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
     let queryString = "";
     if (LocationTypeFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'location_type=' + LocationTypeFilter;
+      queryString += '&location_type=' + LocationTypeFilter;
     }
     if (CreatedByFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      queryString += '&customer=' + tempCustomers.join(",");
     }
-    // setFilterModal(true);
-    dispatch(getLocationDetail(queryString));
+    setQueryString(queryString)
+    dispatch(getLocationDetail(1, PageSize, queryString));
     setFilterModal(false);
   };
 
-  // useEffect(() => {
-  //   let queryString = "";
-  //   if (SearchFilter != "") {
-  //     queryString = '?q=' + SearchFilter;
-  //     dispatch(getLocationDetail(queryString));
-  //   }
-  //   else {
-  //     dispatch(getLocationDetail());
-  //   }
-  //   // dispatch(getLocationDetail({}, SearchFilter));
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [SearchFilter]);
-
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    let result = [];
-    result = allLocation?.results?.filter((data) => {
-      return data.name.toLowerCase().indexOf(value) !== -1;
-    });
-    setFilteredLocations(result);
+    setSearchString(value)
   }
 
   useEffect(() => {
+    dispatch(getLocationDetail(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search")
+  }, [debouncedSearch])
+
+  useEffect(() => {
+    setCurrentPage(page)
     if (
       LocationTypeAndCreatedByFilter.length === 0 &&
       Object.keys(allLocation).length !== 0
@@ -198,8 +163,7 @@ function Location() {
     }
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    setFilteredLocations(allLocation?.results);
-    allLocation?.results?.map((data) => {
+    allLocation?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -218,7 +182,7 @@ function Location() {
     setCreatedByFilter("");
     setLocationTypeFilter("");
     setFilterModal(false);
-    dispatch(getLocationDetail());
+    dispatch(getLocationDetail(1, PageSize, "", ""));
   };
 
   const handleDeleteModalCloseLT = () => {
@@ -248,38 +212,8 @@ function Location() {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocationToGroup]);
 
-  // var Token = "";
-  const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-  // const baseURL = process.env.REACT_APP_BASE_API_URL + `user/login/`;
-
-  // let config = {
-  //   headers: {
-  //     Accept: "application/json",
-  //     Authorization: `Bearer ${getAccessToken}`,
-  //   },
-  // };
-
-  // ======================Start Add Location Type Handle==================================
-  // const baseLocationTypeurl =
-  //   process.env.REACT_APP_BASE_API_URL + `location/addLocationType/`;
-
-  // const locationtypeData = {
-  //   name: nameLocationType,
-  //   attribute: locationTypeAttribute,
-  //   description: descriptionLocationType,
-  // };
-
-  // ======================End Add Location Type Handle====================================
-
-  // ===========================Start Location Type Group====================================
-  // let tempLocation = [];
-  // const locationTypeGroupUrl =
-  //   process.env.REACT_APP_BASE_API_URL + `location/addLocationGroup/`;
-
-  // ===========================End Location Type Group====================================
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
-    dispatch(getLocationDetail());
     getLocation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -306,36 +240,22 @@ function Location() {
     }
   }, [CheckboxList]);
 
-  // getallLocations();
-  // currentTableData
-  // allLocation
-
   // <!---- start add group in view location --->
   const handleAddToGroup = () => {
     setshowGroupModal(true);
   };
 
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return FilteredLocations?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, FilteredLocations]);
+  // const currentTableData = useMemo(() => {
+  //   const firstPageIndex = (currentPage - 1) * PageSize;
+  //   const lastPageIndex = firstPageIndex + PageSize;
+  //   return FilteredLocations?.slice(firstPageIndex, lastPageIndex);
+  // }, [currentPage, FilteredLocations]);
 
   //Start Delete Function Location
   function deleteLocation() {
     dispatch(deleteLocationByModelId(deleteIdByModel));
   }
   //End  Delete Function Location
-
-  // Start Add Location function
-  // function clearValue() {
-  //   setName("");
-  //   setAddress("");
-  //   setlocationType("");
-  //   setDescription("");
-  //   setgeofenceRadius(500);
-  //   dispatch(getLocationTypesList());
-  // }
 
   function handleAddLocation() {
     setName("");
@@ -344,9 +264,9 @@ function Location() {
     setDescription("");
     setgeofenceRadius(500);
     setCustomerGroups([]);
-    if(!CheckIsItAccessible("assignCustomer", "location")){
+    if (!CheckIsItAccessible("assignCustomer", "location")) {
       dispatch(getLocationTypesList());
-    }  
+    }
     dispatch(getLocationGroupsList());
     dispatch(getAllCustomers());
     seteditAction(false);
@@ -402,11 +322,12 @@ function Location() {
         handleClose();
       }
       dispatch(setInitialVal());
-      if(!CheckIsItAccessible("assignCustomer", "location")){
+      if (!CheckIsItAccessible("assignCustomer", "location")) {
         dispatch(getLocationTypesList());
       }
       dispatch(getAllCustomers());
-      dispatch(getLocationDetail());
+      dispatch(getLocationDetail(1, PageSize, "", ""));
+      
     } else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
       toast.error(successAddLocation.data.detail);
       dispatch(setInitialVal());
@@ -468,7 +389,7 @@ function Location() {
         if (tempCustomers.length > 0) {
           selectedCustomers = tempCustomers.join(",");
           dispatch(getLocationTypesListByCustomer(selectedCustomers));
-        }  
+        }
         allLocationType?.results?.forEach((locationtypedata) => {
           if (response.data.type.id === locationtypedata.id) {
             setlocationTypeEditName(locationtypedata.name);
@@ -538,7 +459,7 @@ function Location() {
         // setPost(response.data);
         // setName();
         toast.success("Location Updated Sucessfully.");
-        dispatch(getLocationDetail());
+        dispatch(getLocationDetail(1, PageSize, "", ""));
         handleEditModalClose();
       });
   }
@@ -549,50 +470,12 @@ function Location() {
     setshowPopup(val);
   };
 
-  const autosuggest = (e) => {
-    let searchString = e.target.value;
-    if (editAction) {
-      setAddressEdit(searchString);
-    } else {
-      setAddress(searchString);
-    }
-    if (searchString !== "") {
-      fetch(
-        `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
-      )
-        .then((res) => res.json())
-        .then((json) => {
-          var innerHTML = [];
-          var innerHTMLEdit = [];
-          if (json.length !== 0) {
-            json.items.forEach((item) => {
-              if ((item.position !== undefined) & (item.position !== ""))
-                innerHTML.push({
-                  lat: item.position.lat,
-                  lng: item.position.lng,
-                  title: item.title,
-                });
-              innerHTMLEdit.push({
-                lat: item.position.lat,
-                lng: item.position.lng,
-                title: item.title,
-              });
-            });
-          }
-          setAutocompleteList([...innerHTML]);
-          setAutocompleteListEdit([...innerHTMLEdit]);
-        });
-    }
-  };
-
   const addMarkerToMap = (lat, lng, title) => {
     if (editAction) {
       setAddressEdit(title);
     } else {
       setAddress(title);
     }
-    setAutocompleteList([]);
-    setAutocompleteListEdit([]);
 
     let updatedValue = {};
     updatedValue = { lat: lat, lng: lng };
@@ -638,17 +521,9 @@ function Location() {
     }));
   };
 
-  // useEffect(() => {
-  // getLocation();
-  // dispatch(getLocationGroupsList());
-  // dispatch(getLocationTypesList());
-  // dispatch(getAllCustomers());
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, []);
-
   useEffect(() => {
     if (deleteLocationById === 204) {
-      dispatch(getLocationDetail());
+      dispatch(getLocationDetail(1, PageSize, "", ""));
       handleDeleteModalClose();
       handleEditModalClose();
       dispatch(setInitialVal());
@@ -666,7 +541,7 @@ function Location() {
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    currentTableData?.forEach((data) => {
+    allLocation?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -714,7 +589,7 @@ function Location() {
   useEffect(() => {
     if (successSelectedDeleteLocation === 204) {
       toast.success("Location deleted successfully");
-      dispatch(getLocationDetail());
+      dispatch(getLocationDetail(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
@@ -766,7 +641,7 @@ function Location() {
     if (tempCustomers.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
       selectedCustomers = tempCustomers.join(",");
       dispatch(getLocationTypesListByCustomer(selectedCustomers));
-    }   
+    }
   }
 
   const handleEditAssignCustomer = (data) => {
@@ -778,7 +653,22 @@ function Location() {
     if (tempCustomers.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
       selectedCustomers = tempCustomers.join(",");
       dispatch(getLocationTypesListByCustomer(selectedCustomers));
-    } 
+    }
+  }
+
+  const hanldePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getLocationDetail(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getLocationDetail(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getLocationDetail(page, PageSize));
+    }
   }
 
   return (
@@ -1324,6 +1214,7 @@ function Location() {
                       <Form.Control
                         type="search"
                         placeholder="Search"
+                        value={searchString}
                         onChange={(e) => handleSearch(e.target.value)}
                       // onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
@@ -1529,8 +1420,8 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.length > 0 ?
-                        currentTableData?.map((data, index) => {
+                      {allLocation?.results?.length > 0 ?
+                        allLocation?.results?.map((data, index) => {
                           return (
                             <tr key={index}>
                               <td>
@@ -1661,9 +1552,9 @@ function Location() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={FilteredLocations?.length}
+                        totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) => setCurrentPage(page)}
+                        onPageChange={(page) => hanldePageChange(page)}
                       />
                     </Col>
                   </Row>

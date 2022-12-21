@@ -18,8 +18,8 @@ import {
 } from "./types.js";
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
-export const getLocationDetail = (queryString = "") => (dispatch) => {
-  var baseurl = "/location/allLocations/" + queryString;
+export const getLocationDetail = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+  var baseurl = `/location/allLocations/?` + queryString +(searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
   axios
     .get(baseurl)
     .then((response) => dispatch(getAllLocation(response.data)));

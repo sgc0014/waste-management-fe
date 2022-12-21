@@ -3,7 +3,6 @@ import { Col, Row, Form, Button, Modal } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
-import { Multiselect } from "multiselect-react-dropdown";
 import addLocation from "../../assets/images/add_location.svg";
 import {
   getLocationDetail,
