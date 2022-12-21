@@ -31,10 +31,14 @@ import {
   getAllVehicles,
   getAllVehicleGroups,
 } from "../../Redux/Action/fleetAction.js";
+import {
+  handleShowLoader
+} from "../../Redux/Action/contractAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 const AddZone = () => {
   const browserLocation = useLocation();
@@ -51,7 +55,10 @@ const AddZone = () => {
   const { allVehicle, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
   );
+  const { total = 0, page = 1 } = allZone;
+  const { showLoader } = useSelector((state) => state.contractReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
+  const isLoading = showLoader;
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
@@ -90,11 +97,12 @@ const AddZone = () => {
   const [editSelectedVehicleGroups, seteditSelectedVehicleGroups] = useState(
     []
   );
-  // const [SearchFilter, setSearchFilter] = useState("");
-  // const [DrawPolygon, setDrawPolygon] = useState(false);
-  // const [DeletePolygon, setDeletePolygon] = useState(false);
+  const [paginationMode, setPaginationMode] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [queryString, setQueryString] = useState("")
   const [MarkerIcon, setMarkerIcon] = useState("");
   const [FilteredZones, setFilteredZones] = useState([]);
+  const debouncedSearch = useDebounce(searchString, 600)
 
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
@@ -119,90 +127,6 @@ const AddZone = () => {
     dispatch(getAllVehicleGroups());
     handleShow();
   };
-
-  // useEffect(() => {
-  //   const accessToken =
-  //     "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
-  //   setMapBoxToken(accessToken);
-  //   config.accessToken = accessToken;
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, []);
-  // const handleRetrieve = useCallback(
-  //   (res) => {
-  //     const feature = res.features[0];
-  //     setAddress(feature.properties.address_line1);
-  //     setFeature(feature);
-  //     setShowMinimap(true);
-  //     setShowFormExpanded(true);
-  //   },
-  //   [setFeature, setShowMinimap]
-  // );
-
-  // const autosuggest = (e) => {
-  //   let searchString = e.target.value;
-  //   const mapBoxAPIkey =
-  //     "sk.eyJ1IjoiZGV2ZWxvcG1lbnQwMjYxIiwiYSI6ImNsODhvcHpwMTBzZWY0M3BnZTA1bGNqcDEifQ.vshK_RaK32f2VVaUypPocw";
-  //   const googleAPI = "AIzaSyB8Srbyo1bcu5i2PWHXdECuFhZwml5YD7U";
-  //   const session_token = uuidv4();
-  //   setAddress(searchString);
-  //   if (searchString != "") {
-  //     fetch(
-  //       // `https://api.mapbox.com/geocoding/v5/mapbox.places/${searchString}.json?access_token=${mapBoxAPIkey}&types=address&limit=10&autocomplete=true`
-  //       // `https://api.mapbox.com/search/v1/suggest/${searchString}?language=en&limit=5&session_token=${session_token}&proximity=33.738045,73.084488&country=US&access_token=${mapBoxAPIkey}`
-  //       `https://api.mapbox.com/autofill/v1/suggest/${searchString}?access_token=${mapBoxAPIkey}&language=en-US&session_token=${session_token}&proximity=ip`
-  //     )
-  //       .then((res) => res.json())
-  //       .then((json) => {
-  //         console.log("auto complete response ==> ", json);
-  //         var innerHTML = [];
-  //         var innerHTMLEdit = [];
-  //         if (json.length != 0) {
-  //           json.features.map((item) => {
-  //             if ((item.center != undefined) & (item.center != ""))
-  //               innerHTML.push({
-  //                 title: item.place_name,
-  //                 center: item.center,
-  //               });
-  //             innerHTMLEdit.push({
-  //               title: item.place_name,
-  //               center: item.center,
-  //             });
-  //           });
-  //         }
-  //         setAutocompleteList([...innerHTML]);
-  //       });
-  //   }
-  // };
-  /* End Autocomplete code */
-
-  // const requestLocation = () => {
-  //   if ("geolocation" in navigator) {
-  //     navigator.geolocation.getCurrentPosition(showPosition);
-  //   }
-  // };
-
-  // const showPosition = (position) => {
-  // const coordsdata1 = {
-  //   lat: position.coords.latitude,
-  //   lng: position.coords.longitude,
-  // };
-  // setcoords((coordsData) => ({
-  //   ...coordsData,
-  //   ...coordsdata1,
-  // }));
-  // };
-
-  // const addMarkerToMap = (center, title) => {
-  //   setAddress(title);
-  //   setAutocompleteList([]);
-
-  //   let updatedValue = {};
-  //   updatedValue = { center: center };
-  //   setcoords((coords) => ({
-  //     ...coords,
-  //     ...updatedValue,
-  //   }));
-  // };
 
   // useEffect(() => {
   //   setAccessTokenZoneTypes(localStorage.getItem("token"));
@@ -233,12 +157,12 @@ const AddZone = () => {
     }
   }, [allCustomer]);
 
-  useEffect(() => {
-    dispatch(getZoneList());
-    return () => {
-      dispatch(setInitialVal());
-    }; // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
+  // useEffect(() => {
+  //   dispatch(getZoneList(1, PageSize, "", ""));
+  //   return () => {
+  //     dispatch(setInitialVal());
+  //   }; // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [browserLocation]);
 
   const handledeleteZone = (deleteId) => {
     setDeleteId(deleteId);
@@ -252,7 +176,7 @@ const AddZone = () => {
   useEffect(() => {
     if (SuccessDeleteZone === 204) {
       toast.success("Zone Deleted Successfully.");
-      dispatch(getZoneList());
+      dispatch(getZoneList(1, PageSize, "", ""));
       dispatch(setInitialVal());
       setshowDeleteModal(false);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -331,7 +255,7 @@ const AddZone = () => {
     if (SuccessAddZone.status === 201) {
       toast.success("Zone created sucessfully.");
       handleClose();
-      dispatch(getZoneList());
+      dispatch(getZoneList(1, PageSize, "", ""));
       dispatch(setInitialVal());
     } else if (SuccessAddZone?.data?.detail) {
       toast.error(SuccessAddZone?.data?.detail);
@@ -346,6 +270,7 @@ const AddZone = () => {
   //};
 
   const handleEditZone = (id) => {
+    dispatch(handleShowLoader(true));
     setUpdatedZone(false);
     setZoneEdit(true);
     setEditId(id);
@@ -402,6 +327,7 @@ const AddZone = () => {
           });
         });
       seteditSelectedVehicleGroups(tempVehicleGroups);
+      dispatch(handleShowLoader(false));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleZone]);
 
@@ -453,7 +379,7 @@ const AddZone = () => {
     if (currentAction === "UPDATE_SINGLE_ZONE_DETAIL") {
       setUpdatedZone(true);
       saveModelHandleClose();
-      dispatch(getZoneList());
+      dispatch(getZoneList(1, PageSize, "", ""));
       dispatch(setInitialVal());
       setMapEditMode(false);
       toast.success("Zone updated successfully.");
@@ -510,25 +436,42 @@ const AddZone = () => {
   }, [allVehicleGroup]);
 
   useEffect(() => {
-    if (allZone?.results) {
-      setFilteredZones(allZone?.results);
-    }
+    dispatch(handleShowLoader(false));
+    setCurrentPageZone(page)
   }, [allZone]);
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    let result = [];
-    result = allZone?.results?.filter((data) => {
-      return data.name.toLowerCase().indexOf(value) !== -1;
-    });
-    setFilteredZones(result);
+    setSearchString(value)
+    setPaginationMode("search")
   }
+
+  useEffect(() => {
+    dispatch(setInitialVal());
+    dispatch(getZoneList(1, PageSize, "", debouncedSearch));
+  }, [browserLocation, debouncedSearch])
 
   const handleAddressCoords = (data) => {
     setAddress(data.address);
     const featureData = { lat: data.lat, lng: data.lng };
     setFeature(featureData);
     setMarkerIcon(data.icon);
+  }
+
+  const hanldePageChange = (page) => {
+    dispatch(handleShowLoader(true));
+    if (page !== CurrentPageZone) {
+      setCurrentPageZone(page)
+      if (paginationMode === "search") {
+        dispatch(getZoneList(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getZoneList(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getZoneList(page, PageSize));
+    }
   }
 
   // const onPolygonDrawUpdate = (features) => {
@@ -547,6 +490,11 @@ const AddZone = () => {
   return (
     <LayoutContainer>
       <div className="dashboard-view">
+        {isLoading ? (
+          <div className="loader-box">
+            <div className="loader"></div>
+          </div>
+        ) : null}
         <Container fluid>
           <Row>
             <Col lg={12}>
@@ -559,7 +507,7 @@ const AddZone = () => {
                 <div className="zone-top">
                   <Form.Group className="search-box" controlId="">
                     <BiSearch />
-                    <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
+                    <Form.Control type="search" placeholder="Search" value={searchString} onChange={(e) => handleSearch(e.target.value)} />
                   </Form.Group>
 
                   {/* <Button className="zone-btn" onClick={handleShow}> + Add Zone</Button> */}
@@ -866,7 +814,7 @@ const AddZone = () => {
                         <p>Zone Name</p>
                       </div>
                     </li>
-                    {currentTableData?.map((data) => {
+                    {allZone?.results?.length > 0 && allZone?.results?.map((data) => {
                       return (
                         <>
                           <li>
@@ -915,16 +863,16 @@ const AddZone = () => {
                 <div className="zone-pagination">
                   <div className="pagination-left">
                     <p className="total-zone">
-                      {FilteredZones?.length} Zones
+                      {total} Zones
                     </p>
                   </div>
                   <div className="pagination-right">
                     <CustomPagination
                       className="pagination-bar"
                       currentPage={CurrentPageZone}
-                      totalCount={FilteredZones?.length}
+                      totalCount={total}
                       pageSize={PageSize}
-                      onPageChange={(page) => setCurrentPageZone(page)}
+                      onPageChange={(page) => hanldePageChange(page)}
                     />
                   </div>
                 </div>

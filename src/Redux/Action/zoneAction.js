@@ -28,10 +28,12 @@ export const getAllZoneTypes = (allZoneTypes) => {
 };
 
 // Get zones
-export const getZoneList = (queryString = "") => (dispatch) =>
+export const getZoneList = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+  let baseurl = `/zone/allZones/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
   axios
-    .get("/zone/allZones/" + queryString)
+    .get(baseurl)
     .then((response) => dispatch(getAllZones(response.data)));
+}
 
 export const getAllZones = (allZones) => {
   return { type: GET_ALL_ZONE_DETAIL, payload: allZones };
