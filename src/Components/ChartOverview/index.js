@@ -60,9 +60,19 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({ title, total, filter, data, options, handleReset, handleFilter, chartConfig, name,
+export default function CardOverview({
+  title,
+  total,
+  filter,
+  data,
+  options,
+  handleReset,
+  handleFilter,
+  chartConfig,
+  name,
   filterTitle,
-  currentFilterStateData }) {
+  currentFilterStateData
+}) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const filterState = useSelector((state) => state.filterReducer);
@@ -74,7 +84,7 @@ export default function CardOverview({ title, total, filter, data, options, hand
     const {
       target: { value }
     } = event;
-    handleFilter(value, name)
+    handleFilter(value, name);
     setPersonName(
       // On autofill we get a stringified value.
       typeof value === 'string' ? value.split(',') : value
@@ -91,27 +101,25 @@ export default function CardOverview({ title, total, filter, data, options, hand
 
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
-  console.log(personName)
+  console.log(personName);
 
   const handleResetFilter = () => {
-    setPersonName([])
-    handleFilter([], name)
+    setPersonName([]);
+    handleFilter([], name);
 
     if (handleReset) {
-      handleReset()
+      handleReset();
     }
-  }
+  };
   const handleSave = () => {
-    handleClose()
-    dispatch(filterStart())
-  }
+    handleClose();
+    dispatch(filterStart());
+  };
   const chartClickEvent = (eventObj, dataObj) => {
-    let label = dataObj?.categoryLabel
+    let label = dataObj?.categoryLabel;
 
-    dispatch(onClickChart(label, name))
-
-
-  }
+    dispatch(onClickChart(label, name));
+  };
 
   return (
     <Card sx={{ maxWidth: 345, position: 'relative' }}>
@@ -142,11 +150,14 @@ export default function CardOverview({ title, total, filter, data, options, hand
         height="300"
         dataFormat="JSON"
         dataSource={{
-          chart: chartConfig,
+          chart: {
+            ...chartConfig,
+            showLabels: '0',
+            showValues: '0'
+          },
           data: data
         }}
         fcEvent-dataplotClick={chartClickEvent}
-
       />
 
       <Popover
@@ -187,15 +198,16 @@ export default function CardOverview({ title, total, filter, data, options, hand
               <MenuItem disabled value="">
                 <em>Placeholder</em>
               </MenuItem>
-              {options && options.map((item) => (
-                <MenuItem
-                  key={item?.name}
-                  value={item?.name}
-                  style={getStyles(item?.name, personName, theme)}
-                >
-                  {item?.name}
-                </MenuItem>
-              ))}
+              {options &&
+                options.map((item) => (
+                  <MenuItem
+                    key={item?.name}
+                    value={item?.name}
+                    style={getStyles(item?.name, personName, theme)}
+                  >
+                    {item?.name}
+                  </MenuItem>
+                ))}
             </Select>
           </FormControl>
 
@@ -208,7 +220,6 @@ export default function CardOverview({ title, total, filter, data, options, hand
               aria-label="Explore Bahamas Islands"
               sx={{ ml: 'auto' }}
               onClick={handleResetFilter}
-
             >
               Reset
             </Button>
