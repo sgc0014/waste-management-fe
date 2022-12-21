@@ -20,10 +20,12 @@ import {
 } from "./types.js";
 
 // Get all vehicles
-export const getAllVehicles = (queryString = "") => (dispatch) =>
+export const getAllVehicles = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+  let baseurl = `/fleet/allVehicles/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
   axios
-    .get("/fleet/allVehicles/" + queryString)
+    .get(baseurl)
     .then((response) => dispatch(getAllVehiclesResponse(response.data)));
+}
 
 export const getAllVehiclesResponse = (allVehicles) => {
   return { type: GET_ALL_VEHICLES, payload: allVehicles };

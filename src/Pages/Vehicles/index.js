@@ -53,6 +53,7 @@ import { Link, useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import moment from "moment";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 let PageSize = 10;
 
@@ -82,6 +83,7 @@ function Vehicles() {
     updateVehicleError,
     currentAction,
   } = useSelector((state) => state.fleetReducer);
+  const { total = 0, page = 1 } = allVehicle;
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [showText, setShowText] = useState(false);
   const [CurrentPageVehicles, SetCurrentPageVehicles] = useState(1);
@@ -120,6 +122,13 @@ function Vehicles() {
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterVehicleStatus, setFilterVehicleStatus] = useState("");
   const [FilterVehicleCity, setFilterVehicleCity] = useState([]);
+  const [showFilterModal1, setShowFilterModal1] = useState(false);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [paginationMode, setPaginationMode] = useState("");
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [currentPage, setCurrentPage] = useState(1);
+  const debouncedSearch = useDebounce(searchString, 600)
 
   const scheValue = {
     Sunday: { split: false, Checked: false, working_hours: [] },
@@ -287,7 +296,7 @@ function Vehicles() {
   useEffect(() => {
     if (currentAction === "ADD_NEW_VEHICLE_SUCCESS") {
       toast.success("Vehicle created successfully");
-      dispatch(getAllVehicles());
+      dispatch(getAllVehicles(1, PageSize, "", ""));
       dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
@@ -324,17 +333,17 @@ function Vehicles() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
 
-  const currentTableData = useMemo(() => {
-    dispatch(handleShowLoader(false));
-    const firstPageIndex = (CurrentPageVehicles - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return allVehicle?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageVehicles, allVehicle?.results, dispatch]);
+  // const currentTableData = useMemo(() => {
+  //   dispatch(handleShowLoader(false));
+  //   const firstPageIndex = (CurrentPageVehicles - 1) * PageSize;
+  //   const lastPageIndex = firstPageIndex + PageSize;
+  //   return allVehicle?.results?.slice(firstPageIndex, lastPageIndex);
+  // }, [CurrentPageVehicles, allVehicle?.results, dispatch]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    currentTableData?.forEach((data) => {
+    allVehicle?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -349,9 +358,6 @@ function Vehicles() {
   const handleSingleChecked = (e, id) => {
     setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
   };
-
-  const [showFilterModal1, setShowFilterModal1] = useState(false);
-  const [CreatedByFilter, setCreatedByFilter] = useState("");
 
   const clearAllCheckbox = () => {
     setCheckboxList([]);
@@ -632,7 +638,7 @@ function Vehicles() {
   useEffect(() => {
     if (deletedSingleVehicle?.status === 204) {
       toast.success("Vehicle Deleted successfully!");
-      dispatch(getAllVehicles());
+      dispatch(getAllVehicles(1, PageSize, "", ""));
       dispatch(setInitialVal());
       clearAllCheckbox();
       deleteModalHandleClose();
@@ -652,7 +658,7 @@ function Vehicles() {
   useEffect(() => {
     if (deletedSelectedVehicles?.status === 204) {
       toast.success("Selected Vehicles Deleted Successfully!");
-      dispatch(getAllVehicles());
+      dispatch(getAllVehicles(1, PageSize, "", ""));
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
@@ -748,7 +754,7 @@ function Vehicles() {
   useEffect(() => {
     if (currentAction === "GET_SUCCESS_SINGLE_VEHICLE_UPDATE") {
       toast.success("Vehicle updated successfully");
-      dispatch(getAllVehicles());
+      dispatch(getAllVehicles(1, PageSize, "", ""));
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
@@ -816,6 +822,16 @@ function Vehicles() {
     });
   };
 
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    setSearchString(value)
+  }
+
+  useEffect(() => {
+    dispatch(getAllVehicles(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search")
+  }, [browserLocation, debouncedSearch])
+
   useEffect(() => {
     let temp = [];
     allCustomer?.results?.forEach((data) => {
@@ -827,21 +843,15 @@ function Vehicles() {
     setCustomersOptions(temp);
   }, [allCustomer]);
 
-  useEffect(() => {
-    dispatch(handleShowLoader(true));
-    let queryString = "";
-    if (SearchFilter !== "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getAllVehicles(queryString));
-    }
-    else {
-      dispatch(getAllVehicles());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SearchFilter, browserLocation]);
+  // useEffect(() => {
+  //   dispatch(getAllVehicles(1, PageSize, "", ""));
+  // }, [browserLocation]);
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
+    SetCurrentPageVehicles(page);
+    dispatch(handleShowLoader(false));
     allVehicle?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
@@ -854,9 +864,12 @@ function Vehicles() {
     if (CreatedByFilter.length === 0) {
       setVehicleCreatedByFilter(tempCreatedBy);
     }
+    dispatch(handleShowLoader(false));
   }, [allVehicle, CreatedByFilter]);
 
   const applyFilter = (event) => {
+    dispatch(handleShowLoader(true));
+    setPaginationMode("filter");
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
@@ -865,21 +878,37 @@ function Vehicles() {
       FilterVehicleCity?.map((data) => tempCities.push(data.id));
     let queryString = "";
     if (FilterVehicleStatus !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'status=' + FilterVehicleStatus;
+      queryString += '&status=' + FilterVehicleStatus;
     }
     if (tempCities.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'link_city=' + tempCities.join(",");
+      queryString += '&link_city=' + tempCities.join(",");
     }
     if (CreatedByFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      queryString += '&customer=' + tempCustomers.join(",");
     }
-    // setFilterModal(true);
-    dispatch(getAllVehicles(queryString));
+    setQueryString(queryString)
+    dispatch(getAllVehicles(1, PageSize, queryString));
     setShowFilterModal1(false);
   };
+
+  const hanldePageChange = (page) => {
+    dispatch(handleShowLoader(true));
+    if (page !== CurrentPageVehicles) {
+      SetCurrentPageVehicles(page)
+      if (paginationMode === "search") {
+        dispatch(getAllVehicles(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getAllVehicles(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getAllVehicles(page, PageSize));
+    }
+  }
 
   return (
     <LayoutContainer>
@@ -1551,7 +1580,7 @@ function Vehicles() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" value={searchString} onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
 
                     <div className="filter-box">
@@ -1725,7 +1754,7 @@ function Vehicles() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.map((data, index) => {
+                      {allVehicle?.results?.length > 0 && allVehicle?.results?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -1865,9 +1894,9 @@ function Vehicles() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={CurrentPageVehicles}
-                        totalCount={allVehicle?.results?.length}
+                        totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) => SetCurrentPageVehicles(page)}
+                        onPageChange={(page) => hanldePageChange(page)}
                       />
                     </Col>
                   </Row>
