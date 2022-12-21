@@ -32,6 +32,8 @@ const center = {
 const CustomMarker = (props) => {
   const [hoverInfoWindow, setHoverInfoWindow] = React.useState(false);
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
+  const [showInfoWindowOnClick, setShowInfoWindowOnClick] = React.useState(false);
+
 
   const handleMouseOver = (e) => {
     setShowInfoWindow(true);
@@ -39,6 +41,10 @@ const CustomMarker = (props) => {
   const handleMouseExit = (e) => {
     setShowInfoWindow(false);
   };
+  const handleMouseClick = (e) => {
+    setShowInfoWindowOnClick((prev) => !prev);
+  };
+
 
   const { data, lat, lng } = props;
 
@@ -47,8 +53,9 @@ const CustomMarker = (props) => {
       position={{ lat, lng }}
       onMouseOver={handleMouseOver}
       onMouseOut={handleMouseExit}
+      onClick={handleMouseClick}
     >
-      {showInfoWindow && (
+      {(showInfoWindow || showInfoWindowOnClick) && (
         <InfoWindow
           visible={showInfoWindow}
           onCloseClick={handleMouseExit}
@@ -89,7 +96,7 @@ const CustomMarker = (props) => {
                 <Avatar
                   alt={data.plate_id}
                   src={data.img_url}
-                  sx={{ width: 78, height: 78 }}
+                  sx={{ width: 78, height: 78, marginTop: '10px' }}
                   variant="rounded"
                 />
               </td>

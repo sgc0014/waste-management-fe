@@ -15,21 +15,95 @@ import { Box } from '@mui/material';
 function AverageChart(props) {
   const [currentValue, setCurrentValue] = useState('Average Bin');
 
-  const { averageBinSource, averageLiftSource } = props;
+  const { averageBin, averageLift } = props;
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion'
+    },
+  };
 
   const final =
-    currentValue === 'Average Bin' ? averageBinSource : averageLiftSource;
-
+    currentValue === 'Average Bin' ? averageBin : averageLift;
   return (
     <Average
       title="Avg"
       total="3489"
       filter="Last Week"
-      chartConfig={final.chart}
-      data={_.chain(final.data).orderBy('value', 'desc').value()}
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('value', 'desc').value()}
       currentValue={currentValue}
       setCurrentValue={setCurrentValue}
       options={['Average Bin', 'Average Lift']}
+    />
+  );
+}
+function VechileChart(props) {
+  const [currentValue, setCurrentValue] = useState('Bins');
+
+  const {
+    vechileBin,
+    vechileLift,
+    vechileWorkingDays,
+    vechileWorkingHours, } = props;
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion'
+    },
+  };
+
+
+
+
+  const final =
+    currentValue?.includes('Bins') ? vechileBin : currentValue?.includes('Lift') ? vechileLift : currentValue.includes('Hours') ? vechileWorkingHours : vechileWorkingDays
+  return (
+    <Average
+      title="Vechile Performance"
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('value', 'desc').value()}
+      currentValue={currentValue}
+      setCurrentValue={setCurrentValue}
+      options={['Bins Collected', 'Lift Completed', 'Working Days', 'Working Hours']}
+      dateFilter
+    />
+  );
+}
+function TotalChart(props) {
+  const [currentValue, setCurrentValue] = useState('Active');
+
+  const {
+    liftData,
+  } = props;
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion'
+    },
+  };
+
+
+
+
+  const final =
+    liftData
+  console.log(_.chain(final).orderBy('value', 'desc').value(), final)
+  return (
+    <Average
+      title="Total Vechile"
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('VALUE', 'desc').value()}
+      currentValue={currentValue}
+      setCurrentValue={setCurrentValue}
+      options={['Active', 'InActive']}
     />
   );
 }
@@ -54,7 +128,10 @@ function Dashboard() {
     selectBinColorOptions,
     selectBinSizeOptions,
     selectedVechile,
-
+    vechilePerformance: { vechileBin,
+      vechileLift,
+      vechileWorkingDays,
+      vechileWorkingHours, },
     averageData: { averageBin, averageLift }
   } = useSelector((state) => state.filterReducer);
   const liftSource = {
@@ -163,51 +240,8 @@ function Dashboard() {
     ]
   };
 
-  const averageBinSource = {
-    chart: {
-      showLabels: '0',
-      alignCaptionWithCanvas: '0',
-      theme: 'fusion'
-    },
-    data: averageBin
-  };
-  const averageLiftSource = {
-    chart: {
-      showLabels: '0',
-      alignCaptionWithCanvas: '0',
-      theme: 'fusion'
-    },
-    data: averageLift
-  };
-  const dataSource1 = {
-    chart: {
-      showLabels: '0',
-      alignCaptionWithCanvas: '0',
-      theme: 'fusion'
-    },
-    data: [
-      {
-        label: 'Bakersfield Central',
-        value: '880000'
-      },
-      {
-        label: 'Garden Groove harbour',
-        value: '730000'
-      },
-      {
-        label: 'Los Angeles Topanga',
-        value: '590000'
-      },
-      {
-        label: 'Compton-Rancho Dom',
-        value: '520000'
-      },
-      {
-        label: 'Daly City Serramonte',
-        value: '330000'
-      }
-    ]
-  };
+
+
 
   useEffect(() => {
     if (vechiles.length) {
@@ -382,24 +416,23 @@ function Dashboard() {
             {/* Average */}
             <Grid item xs={6} md={4}>
               <AverageChart
-                averageBinSource={averageBinSource}
-                averageLiftSource={averageLiftSource}
+                averageBin={averageBin}
+                averageLift={averageLift}
               />
             </Grid>
             {/* Total Vehicle */}
             <Grid item xs={6} md={4}>
-              <TotalVehicle
-                title="Total Vehicle"
-                chartConfig={liftSource.chart}
-                data={_.chain(liftSource.data).orderBy('VALUE', 'desc').value()}
+              <TotalChart
+                liftData={liftData}
               />
             </Grid>
             {/* Vehicle Performance */}
             <Grid item xs={6} md={4}>
-              <VehiclePerformance
-                title="Vehicle Performance"
-                chartConfig={dataSource1.chart}
-                data={dataSource1.data}
+              <VechileChart
+                vechileBin={vechileBin}
+                vechileLift={vechileLift}
+                vechileWorkingDays={vechileWorkingDays}
+                vechileWorkingHours={vechileWorkingHours}
               />
             </Grid>
           </Grid>
