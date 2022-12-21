@@ -824,12 +824,12 @@ function Vehicles() {
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    setSearchString(value)
+    setSearchString(value);
+    setPaginationMode("search")
   }
 
   useEffect(() => {
     dispatch(getAllVehicles(1, PageSize, "", debouncedSearch));
-    setPaginationMode("search")
   }, [browserLocation, debouncedSearch])
 
   useEffect(() => {
