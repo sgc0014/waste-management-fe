@@ -51,6 +51,11 @@ import ConfrimModal from "../../Components/ConfirmModal/ConfirmModal";
 import { getAllVehicles } from "../../Redux/Action/fleetAction";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import {
+  handleShowLoader
+} from "../../Redux/Action/contractAction.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
+
 let PageSize = 10;
 
 function Cities() {
@@ -77,6 +82,9 @@ function Cities() {
     updateCityDetailsError,
     addCustomerToCityError,
   } = useSelector((state) => state.cityReducer);
+  const { showLoader } = useSelector((state) => state.contractReducer);
+  const { total = 0, page = 1 } = allCity;
+  const isLoading = showLoader;
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const [addCiteyshow, setaddCiteyshow] = useState(false);
@@ -112,13 +120,15 @@ function Cities() {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [confrimModalTitle, setConfirmModalTitle] = useState("");
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
-
-  //
+  const [paginationMode, setPaginationMode] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [queryString, setQueryString] = useState("")
   const [selectedCustomers, setSelectedCustomers] = useState([]);
   const [selectedVehicles, setSelectedVehicles] = useState([]);
   const [cityCustomerID, setCityCustomerID] = useState(null);
   const [cityVehicleID, setCityVehicleID] = useState(null);
   const [FilteredCities, setFilteredCities] = useState([]);
+  const debouncedSearch = useDebounce(searchString, 600)
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
@@ -208,7 +218,7 @@ function Cities() {
   useEffect(() => {
     if (successAddedCities.status === 201) {
       toast.success("City created successfully");
-      dispatch(getAllCities());
+      dispatch(getAllCities(1, PageSize, "", ""));
       dispatch(setInitialVal());
       addCityHandleClose();
     } else if (successAddedCities?.data?.detail) {
@@ -246,7 +256,7 @@ function Cities() {
   useEffect(() => {
     if (currentAction === "GET_UPDATED_CITY_DETAILS") {
       toast.success("City updated successfully");
-      dispatch(getAllCities());
+      dispatch(getAllCities(1, PageSize, "", ""));
       dispatch(getCityDetails(ActionId));
       dispatch(setInitialVal());
       editCityHandleClose();
@@ -273,14 +283,6 @@ function Cities() {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
-
-  useEffect(() => {
-    dispatch(setInitialVal());
-    dispatch(getAllCities());
-    // dispatch(getAllCustomers());
-    // dispatch(getAllVehicles());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
 
   useEffect(() => {
     var tempCustomers = [];
@@ -337,9 +339,9 @@ function Cities() {
   const handleGetCityChange = (id) => {
     setActionId(id);
     dispatch(getCityDetails(id));
-    dispatch(getCityContacts(id));
+    // dispatch(getCityContacts(id));
     // dispatch(getCityCustomers(id))
-    dispatch(getCityVehicles(id));
+    // dispatch(getCityVehicles(id));
   };
 
   const DeleteCity = () => {
@@ -349,7 +351,7 @@ function Cities() {
   useEffect(() => {
     if (successDeletedCity === 204) {
       toast.success("City deleted successfully");
-      dispatch(getAllCities());
+      dispatch(getAllCities(1, PageSize, "", ""));
       deleteModalHandleClose();
       dispatch(setInitialVal());
       // clearAllCheckbox();
@@ -609,20 +611,37 @@ function Cities() {
     dispatch(postAddVehicleToCity(payload));
   };
 
-  const searchContracts = (search) => {
+  const handleSearch = (search) => {
     let value = search.toLowerCase();
-    let result = [];
-    result = allCity?.results?.filter((data) => {
-      return data.name.toLowerCase().indexOf(value) !== -1;
-    });
-    setFilteredCities(result);
+    setSearchString(value)
+    setPaginationMode("search")
   }
 
   useEffect(() => {
-    if (allCity?.results?.length > 0) {
-      setFilteredCities(allCity?.results);
-    }
+    dispatch(setInitialVal());
+    dispatch(getAllCities(1, PageSize, "", debouncedSearch));
+  }, [browserLocation, debouncedSearch])
+
+  useEffect(() => {
+    dispatch(handleShowLoader(false));
+    setCurrentPage(page)
   }, [allCity]);
+
+  const hanldePageChange = (page) => {
+    dispatch(handleShowLoader(true));
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getAllCities(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getAllCities(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getAllCities(page, PageSize));
+    }
+  }
 
   return (
     <LayoutContainer>
@@ -635,7 +654,7 @@ function Cities() {
         okButtonTitle="Delete"
       />
       <div className="dashboard-view">
-        {singleCityLoading ? (
+        {singleCityLoading || isLoading ? (
           <div className="loader-box">
             <div className="loader"></div>
           </div>
@@ -1135,7 +1154,8 @@ function Cities() {
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onChange={(e) => searchContracts(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" value={searchString}
+                        onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
                     <Button variant="" className="filter-icon">
                       <HiFilter />
@@ -1149,7 +1169,7 @@ function Cities() {
                         <p>CITY Name</p>
                       </div>
                     </li>
-                    {currentTableData?.map((data, index) => {
+                    {allCity?.results?.length > 0 && allCity?.results?.map((data, index) => {
                       return (
                         <>
                           <li>
@@ -1193,9 +1213,9 @@ function Cities() {
                     <CustomPagination
                       className="pagination-bar"
                       currentPage={currentPage}
-                      totalCount={FilteredCities?.length}
+                      totalCount={total}
                       pageSize={PageSize}
-                      onPageChange={(page) => setCurrentPage(page)}
+                      onPageChange={(page) => hanldePageChange(page)}
                     />
                   </div>
                 </div>
@@ -1256,7 +1276,7 @@ function Cities() {
                       <div className="city-details-tabs">
                         <Tab.Container
                           id="left-tabs-example"
-                          defaultActiveKey="contacts"
+                          defaultActiveKey="overview"
                         >
                           <Row>
                             <Col sm={12}>
@@ -1265,13 +1285,13 @@ function Cities() {
                                 activeKey="overview"
                                 className="city-details-tabs-list"
                               >
-                                {/* <Nav.Item>
+                                <Nav.Item>
                                   <Nav.Link eventKey="overview">
                                     Overview
                                   </Nav.Link>
-                                </Nav.Item> */}
+                                </Nav.Item>
                                 <Nav.Item>
-                                  <Nav.Link eventKey="contacts">
+                                  <Nav.Link eventKey="contacts" onClick={() => { if (!selectedCityContacts) { dispatch(getCityContacts(ActionId)); } }}>
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
@@ -1283,7 +1303,7 @@ function Cities() {
                                   </Nav.Item>
                                 )}
                                 <Nav.Item>
-                                  <Nav.Link eventKey="vehicles">
+                                  <Nav.Link eventKey="vehicles" onClick={() => { if (!selectedCityVehicles) { dispatch(getCityVehicles(ActionId)) } }}>
                                     Vehicles
                                   </Nav.Link>
                                 </Nav.Item>
@@ -1804,7 +1824,6 @@ function Cities() {
                                     </Row>
                                   </Row>
                                 </Tab.Pane>
-                                {console.log("check is customer ==> ", localStorage.getItem("showCustomer"))}
                                 {localStorage.getItem("showCustomer") && (
                                   <Tab.Pane eventKey="customers" id="customers">
                                     <Row>
