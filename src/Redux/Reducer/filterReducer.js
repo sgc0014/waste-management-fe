@@ -411,29 +411,29 @@ const initialState = {
   positionData: [
     {
       label: 'position_open_sum',
-      value: 6
+      value: 0
     },
     {
       label: 'position_close_sum',
-      value: 24
+      value: 0
     }
   ],
   colorData: [
     {
       label: 'color_green',
-      value: 54
+      value: 0
     },
     {
       label: 'color_blue',
-      value: 4
+      value: 0
     },
     {
       label: 'color_orange',
-      value: 26
+      value: 0
     },
     {
       label: 'color_unknown',
-      value: 6
+      value: 0
     }
   ],
   capacityData: [],

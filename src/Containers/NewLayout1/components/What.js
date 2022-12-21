@@ -15,12 +15,15 @@ import { Box } from '@mui/system';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 
-import { filterStart, filterReport, setFilter } from '../../../Redux/Action/filterAction';
+import {
+  filterStart,
+  filterReport,
+  setFilter
+} from '../../../Redux/Action/filterAction';
 import charger from '../../../assets/images/charger.svg';
 import styles from '../layout.module.css';
 import DoneIcon from '@mui/icons-material/Done';
 import ResetButton from './ResetButton';
-
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -55,16 +58,22 @@ function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
   const location = useLocation();
-  const { measureOptions, selectedMeasures } = useSelector(state => state.filterReducer)
+  const { vechiles, measureOptions, selectedMeasures } = useSelector(
+    (state) => state.filterReducer
+  );
   const handleFilter = () => {
     if (location.pathname === '/dashboard') {
-      dispatch(filterStart());
+      if (vechiles.length) {
+        dispatch(filterStart());
+      }
     } else if (location.pathname === '/reports') {
-      dispatch(filterReport());
+      if (vechiles.length) {
+        dispatch(filterReport());
+      }
     }
     toggleExpand();
   };
-  const checkifAlreadyExists = (value) => selectedMeasures.includes(value)
+  const checkifAlreadyExists = (value) => selectedMeasures.includes(value);
 
   return (
     <div ref={anchorRef}>
@@ -90,8 +99,7 @@ function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
             >
               <Typography color="black">What</Typography>
               <IconButton
-                onClick={handleReset
-                }
+                onClick={handleReset}
                 sx={{
                   background:
                     'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
@@ -182,33 +190,60 @@ function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
 
               <Box display={'flex'} flexDirection={'column'}>
                 {measureOptions.map((option) => (
-                  <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} p={'16px 0'} borderBottom={'1px solid #E2E2E2'}>
+                  <Box
+                    width={'100%'}
+                    display={'flex'}
+                    alignItems={'center'}
+                    justifyContent={'space-between'}
+                    p={'16px 0'}
+                    borderBottom={'1px solid #E2E2E2'}
+                  >
                     <Typography3>
                       {option?.name}
-                      {checkifAlreadyExists(option?.value) && <DoneIcon fontSize='small' style={{ color: '#41C76D', marginLeft: '9px' }} />}
+                      {checkifAlreadyExists(option?.value) && (
+                        <DoneIcon
+                          fontSize="small"
+                          style={{ color: '#41C76D', marginLeft: '9px' }}
+                        />
+                      )}
                     </Typography3>
                     <Box display={'flex'} gap={'4px'}>
                       <IconButton
                         disabled={checkifAlreadyExists(option?.value)}
                         onClick={() => {
-                          dispatch(setFilter({
-                            name: 'selectedMeasures',
-                            value: [...selectedMeasures, option?.value]
-                          }))
+                          dispatch(
+                            setFilter({
+                              name: 'selectedMeasures',
+                              value: [...selectedMeasures, option?.value]
+                            })
+                          );
                         }}
-                        sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
+                        sx={{
+                          border: '1px solid #5E5E5E',
+                          width: '32px',
+                          height: '32px'
+                        }}
+                      >
                         <AddIcon />
                       </IconButton>
                       <IconButton
                         disabled={!checkifAlreadyExists(option?.value)}
-
                         onClick={() => {
-                          dispatch(setFilter({
-                            name: 'selectedMeasures',
-                            value: selectedMeasures?.filter(value => value !== option?.value)
-                          }))
-                        }} sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
-
+                          dispatch(
+                            setFilter({
+                              name: 'selectedMeasures',
+                              value: selectedMeasures?.filter(
+                                (value) => value !== option?.value
+                              )
+                            })
+                          );
+                        }}
+                        sx={{
+                          border: '1px solid #5E5E5E',
+                          width: '32px',
+                          height: '32px'
+                        }}
+                      >
                         <RemoveIcon />
                       </IconButton>
                     </Box>

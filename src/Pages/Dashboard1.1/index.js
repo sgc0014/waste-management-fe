@@ -37,7 +37,7 @@ function AverageChart(props) {
 function Dashboard() {
   const dispatch = useDispatch();
   const {
-    destinations,
+    vechiles,
     selectedRange,
     capacityOptions,
     binColorOptions,
@@ -210,8 +210,10 @@ function Dashboard() {
   };
 
   useEffect(() => {
-    dispatch(filterStart());
-  }, [destinations]);
+    if (vechiles.length) {
+      dispatch(filterStart());
+    }
+  }, [vechiles]);
 
   const handleFilter = (value, name) => {
     dispatch(
