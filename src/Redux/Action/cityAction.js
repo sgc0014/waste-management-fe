@@ -110,10 +110,11 @@ const getAllCitiesRequest = () => ({
   type: GET_ALL_CITIES_REQUEST,
 });
 
-export const getAllCities = () => (dispatch) => {
+export const getAllCities = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
   dispatch(getAllCitiesRequest());
+  let baseurl = `/city/allCities/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
   axios
-    .get("/city/allCities/")
+    .get(baseurl)
     .then((response) => dispatch(getAllCitiesResponse(response.data)));
 };
 
