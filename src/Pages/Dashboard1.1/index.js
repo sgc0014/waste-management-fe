@@ -56,6 +56,8 @@ function VechileChart(props) {
   };
 
 
+
+
   const final =
     currentValue?.includes('Bins') ? vechileBin : currentValue?.includes('Lift') ? vechileLift : currentValue.includes('Hours') ? vechileWorkingHours : vechileWorkingDays
   return (
@@ -69,6 +71,39 @@ function VechileChart(props) {
       setCurrentValue={setCurrentValue}
       options={['Bins Collected', 'Lift Completed', 'Working Days', 'Working Hours']}
       dateFilter
+    />
+  );
+}
+function TotalChart(props) {
+  const [currentValue, setCurrentValue] = useState('Active');
+
+  const {
+    liftData,
+  } = props;
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion'
+    },
+  };
+
+
+
+
+  const final =
+    liftData
+  console.log(_.chain(final).orderBy('value', 'desc').value(), final)
+  return (
+    <Average
+      title="Total Vechile"
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('VALUE', 'desc').value()}
+      currentValue={currentValue}
+      setCurrentValue={setCurrentValue}
+      options={['Active', 'InActive']}
     />
   );
 }
@@ -387,10 +422,8 @@ function Dashboard() {
             </Grid>
             {/* Total Vehicle */}
             <Grid item xs={6} md={4}>
-              <TotalVehicle
-                title="Total Vehicle"
-                chartConfig={liftSource.chart}
-                data={_.chain(liftSource.data).orderBy('VALUE', 'desc').value()}
+              <TotalChart
+                liftData={liftData}
               />
             </Grid>
             {/* Vehicle Performance */}

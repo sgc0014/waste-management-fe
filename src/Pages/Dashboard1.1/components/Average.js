@@ -115,7 +115,7 @@ export default function CardOverview({
       <CardContent>
         <Box sx={{ display: 'flex' }}>
           <div>
-            <Typography level="h2" fontSize="10px" sx={{ mt: 1, mb: 0.5 }}>
+            <Typography level="h2" fontSize="md" sx={{ mt: 1, mb: 0.5 }}>
               {title}
             </Typography>
           </div>
