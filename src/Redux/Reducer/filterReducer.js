@@ -515,6 +515,13 @@ const initialState = {
     averageBin: [],
     averageLift: []
   },
+  vechilePerformance: {
+    vechileBin: [],
+    vechileLift: [],
+    vechileWorkingDays: [],
+    vechileWorkingHours: [],
+
+  },
 
   reportsData: {
     count: 0,
