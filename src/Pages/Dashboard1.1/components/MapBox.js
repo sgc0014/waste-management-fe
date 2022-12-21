@@ -30,10 +30,9 @@ const center = {
 };
 
 const CustomMarker = (props) => {
-  const [hoverInfoWindow, setHoverInfoWindow] = React.useState(false);
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-  const [showInfoWindowOnClick, setShowInfoWindowOnClick] = React.useState(false);
 
+  const { data, lat, lng, id, selectedMarker, setSelectedMarker } = props;
 
   const handleMouseOver = (e) => {
     setShowInfoWindow(true);
@@ -41,24 +40,23 @@ const CustomMarker = (props) => {
   const handleMouseExit = (e) => {
     setShowInfoWindow(false);
   };
-  const handleMouseClick = (e) => {
-    setShowInfoWindowOnClick((prev) => !prev);
-  };
-
-
-  const { data, lat, lng } = props;
 
   return (
     <Marker
       position={{ lat, lng }}
       onMouseOver={handleMouseOver}
       onMouseOut={handleMouseExit}
-      onClick={handleMouseClick}
+      onClick={() => {
+        setSelectedMarker(id);
+      }}
     >
-      {(showInfoWindow || showInfoWindowOnClick) && (
+      {(showInfoWindow || selectedMarker === id) && (
         <InfoWindow
           visible={showInfoWindow}
-          onCloseClick={handleMouseExit}
+          onCloseClick={() => {
+            handleMouseExit();
+            setSelectedMarker(null);
+          }}
           options={{ minWidth: 150, maxWidth: 250 }}
         >
           <table>
@@ -111,6 +109,7 @@ const CustomMarker = (props) => {
 export default function MapBox() {
   const [expanded, setExpanded] = React.useState(false);
   const [zoom, setZoom] = React.useState(6);
+  const [selectedMarker, setSelectedMarker] = React.useState(null);
 
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
@@ -123,9 +122,13 @@ export default function MapBox() {
     .map((el) => {
       return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
     });
-  const { selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures } = useSelector(
-    (state) => state.filterReducer
-  );
+  const {
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectedDate,
+    selectedMeasures
+  } = useSelector((state) => state.filterReducer);
   const [map, setMap] = React.useState(null);
 
   const onLoad = React.useCallback(function callback(map) {
@@ -223,16 +226,30 @@ export default function MapBox() {
           </Typography>
         </Grid>
         <Grid item xs={6} md={2}>
-          {(selectedDate?.dateFrom && selectedDate?.dateTo) && (<Typography variant="body2" color="text.secondary">
-            Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} - {moment(selectedDate?.dateTo).format('D MMM YYYY')}
-          </Typography>)}
+          {selectedDate?.dateFrom && selectedDate?.dateTo && (
+            <Typography variant="body2" color="text.secondary">
+              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
+              {moment(selectedDate?.dateTo).format('D MMM YYYY')}
+            </Typography>
+          )}
         </Grid>
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            Measure: {selectedMeasures && selectedMeasures.map(el => el.includes('Position') ? 'Position' : el.includes('Capacity') ? 'Capacity' : el.includes('Color') ? 'Color' : 'Size').join(', ')}
+            Measure:{' '}
+            {selectedMeasures &&
+              selectedMeasures
+                .map((el) =>
+                  el.includes('Position')
+                    ? 'Position'
+                    : el.includes('Capacity')
+                    ? 'Capacity'
+                    : el.includes('Color')
+                    ? 'Color'
+                    : 'Size'
+                )
+                .join(', ')}
           </Typography>
         </Grid>
-
       </Grid>
       {isLoaded ? (
         <GoogleMap
@@ -255,6 +272,7 @@ export default function MapBox() {
                   lat={mark?.lat}
                   lng={mark?.lng}
                   onClick={onClickMarker}
+                  id={mark['EVENT_ID']}
                   data={{
                     lat: mark?.lat,
                     lng: mark?.lng,
@@ -263,33 +281,35 @@ export default function MapBox() {
                     position: mark['POSITION_OPEN']
                       ? 'Open'
                       : mark['POSITION_CLOSE']
-                        ? 'Close'
-                        : '',
+                      ? 'Close'
+                      : '',
                     size: mark['SIZE_240_360']
                       ? '240/360'
                       : mark['SIZE_770_1100']
-                        ? '770/1100'
-                        : '',
+                      ? '770/1100'
+                      : '',
                     color: mark['COLOR_BLUE']
                       ? 'BLUE'
                       : mark['COLOR_GREEN']
-                        ? 'GREEN'
-                        : mark['COLOR_ORANGE']
-                          ? 'ORANGE'
-                          : mark['COLOR_UNKNOWN']
-                            ? 'UNKNOWN'
-                            : '',
+                      ? 'GREEN'
+                      : mark['COLOR_ORANGE']
+                      ? 'ORANGE'
+                      : mark['COLOR_UNKNOWN']
+                      ? 'UNKNOWN'
+                      : '',
                     capacity: mark['CAPACITY_0']
                       ? '0%'
                       : mark['CAPACITY_50']
-                        ? '50%'
-                        : mark['CAPACITY_100']
-                          ? '100%'
-                          : '',
+                      ? '50%'
+                      : mark['CAPACITY_100']
+                      ? '100%'
+                      : '',
                     binCount: mark['BIN_UNIQUE'],
 
                     img_url: mark['PIC_URL']
                   }}
+                  selectedMarker={selectedMarker}
+                  setSelectedMarker={setSelectedMarker}
                 />
               );
             })}
