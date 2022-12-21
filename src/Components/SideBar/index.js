@@ -154,7 +154,8 @@ const SideBar = () => {
         );
         if (deletedIndex > -1) {
           currentContracts.splice(deletedIndex, 1);
-          allContracts["results"] = currentContracts;
+          // allContracts["results"] = currentContracts;
+          setFilteredContracts(currentContracts);
           setSelectedContractID(null);
         }
       }
