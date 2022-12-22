@@ -7,6 +7,7 @@ import { useDispatch } from 'react-redux';
 import styles from "../layout.module.css";
 import Calendar from './Calendar';
 import ResetButton from './ResetButton';
+import CustomDay from './test';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -122,6 +123,7 @@ function When({ toggleExpand, expand,
 
             >
               <Calendar handleReset={handleReset} />
+              {/* <CustomDay /> */}
               <ResetButton buttonProps={{ marginLeft: '24px' }} handleReset={handleReset} />
 
 
