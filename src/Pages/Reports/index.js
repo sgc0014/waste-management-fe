@@ -36,65 +36,9 @@ import { filterReport } from '../../Redux/Action/filterAction';
 
 import axios from '../../axiosConfig1';
 import LayoutContainer from '../../Containers/NewLayout1';
+import { Popover, Typography } from '@mui/material';
 
-const headCells = [
-  {
-    id: 'EVENT_ID',
-    numeric: false,
-    disablePadding: true,
-    sortable: true,
-    label: 'Event ID'
-  },
-  {
-    id: 'CITY',
-    numeric: false,
-    disablePadding: true,
-    sortable: true,
-    label: 'City'
-  },
-  {
-    id: 'ZONE',
-    numeric: false,
-    disablePadding: true,
-    sortable: true,
-    label: 'Zone'
-  },
-  {
-    id: 'PLATE_ID',
-    numeric: true,
-    disablePadding: false,
-    sortable: true,
-    label: 'License Plate ID'
-  },
-  {
-    id: 'START_TIME',
-    numeric: true,
-    disablePadding: false,
-    sortable: true,
-    label: 'Event Start'
-  },
-  {
-    id: 'END_TIME',
-    numeric: true,
-    disablePadding: false,
-    sortable: true,
-    label: 'Event End'
-  },
-  {
-    id: 'TOTAL_BINS',
-    numeric: true,
-    disablePadding: false,
-    sortable: false,
-    label: 'Total Bins'
-  },
-  {
-    id: 'actions',
-    numeric: true,
-    sortable: false,
-    disablePadding: false,
-    label: 'Actions'
-  }
-];
+
 
 function EnhancedTableHead(props) {
   const {
@@ -103,7 +47,9 @@ function EnhancedTableHead(props) {
     orderBy,
     numSelected,
     rowCount,
-    onRequestSort
+    onRequestSort,
+    headCells,
+    setHeadCells
   } = props;
 
   const createSortHandler = (property) => (event) => {
@@ -124,7 +70,7 @@ function EnhancedTableHead(props) {
             }}
           />
         </TableCell>
-        {headCells.map((headCell) => (
+        {headCells.filter(elem => elem?.visible).map((headCell) => (
           <TableCell
             key={headCell.id}
             align={headCell.numeric ? 'right' : 'left'}
@@ -166,7 +112,10 @@ EnhancedTableHead.propTypes = {
 };
 
 function EnhancedTableToolbar(props) {
-  const { numSelected } = props;
+  const { numSelected,
+    headCells,
+    setHeadCells
+  } = props;
 
   const generateCSV = async () => {
     alert('Generating CSV');
@@ -190,7 +139,27 @@ function EnhancedTableToolbar(props) {
         link.click();
       });
   };
+  const [anchorEl, setAnchorEl] = React.useState(null);
 
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popover' : undefined;
+
+  const hideHeader = (selected) => {
+    setHeadCells(headCells.map(head => {
+      return {
+        ...head,
+        visible: head?.id === selected?.id ? !selected?.visible : head?.visible
+      }
+    }))
+  }
   return (
     <Toolbar
       sx={{
@@ -205,9 +174,35 @@ function EnhancedTableToolbar(props) {
         })
       }}
     >
-      <Button variant="outlined" startIcon={<FilterListIcon />}>
+      <Button variant="outlined" startIcon={<FilterListIcon />}
+        onClick={handleClick}
+      >
         Filter
       </Button>
+      <Popover
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left',
+        }}
+      >
+        <Box p={'24px 7px'} display={'flex'} flexDirection={'column'}>
+          {headCells?.map(head => (
+            <Box display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
+              <Typography>
+                {head?.label}
+              </Typography>
+              <Checkbox checked={head?.visible} onClick={() => hideHeader(head)} />
+            </Box>
+
+          ))}
+
+
+        </Box>
+      </Popover>
       <div style={{ flexGrow: 1 }} />
 
       <Button variant="contained" endIcon={<ShareIcon />} sx={{ ml: 2 }}>
@@ -291,7 +286,7 @@ const ExpandMore = styled((props) => {
 }));
 
 function TreeTable(props) {
-  const { row, onClick, isItemSelected, labelId } = props;
+  const { row, onClick, isItemSelected, labelId, headCells } = props;
 
   const [expanded, setExpanded] = React.useState(false);
 
@@ -329,7 +324,77 @@ function TreeTable(props) {
             }}
           />
         </TableCell>
-        <TableCell component="th" id={labelId} scope="row" padding="none">
+        {headCells?.filter(el => el?.visible).map(head => (
+          head?.id === 'EVENT_ID' ?
+            <TableCell component="th" id={labelId} scope="row" padding="none">
+              {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
+                <>
+                  <ExpandMore
+                    expand={expanded}
+                    onClick={handleExpandClick}
+                    endIcon={<ExpandMoreIcon />}
+                    aria-expanded={expanded}
+                    aria-label="show more"
+                    disableRipple
+                  >
+                    {row[head?.id]}
+                  </ExpandMore>
+                </>
+              ) : (
+                row[head?.id]
+              )}
+            </TableCell>
+            :
+            head?.id === 'TOTAL_BINS' ?
+              <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
+              :
+              head?.id === 'actions' ?
+                <TableCell align="right">
+                  <Button
+                    id="demo-customized-button"
+                    aria-controls={open ? 'demo-customized-menu' : undefined}
+                    aria-haspopup="true"
+                    aria-expanded={open ? 'true' : undefined}
+                    variant="contained"
+                    disableElevation
+                    onClick={handleClick}
+                    endIcon={<KeyboardArrowDownIcon />}
+                  >
+                    Options
+                  </Button>
+                  <StyledMenu
+                    id="demo-customized-menu"
+                    MenuListProps={{
+                      'aria-labelledby': 'demo-customized-button'
+                    }}
+                    anchorEl={anchorEl}
+                    open={open}
+                    onClose={handleClose}
+                  >
+                    <MenuItem onClick={handleClose} disableRipple>
+                      <EditIcon />
+                      Edit
+                    </MenuItem>
+                    <MenuItem onClick={handleClose} disableRipple>
+                      <FileCopyIcon />
+                      Duplicate
+                    </MenuItem>
+                    <Divider sx={{ my: 0.5 }} />
+                    <MenuItem onClick={handleClose} disableRipple>
+                      <ArchiveIcon />
+                      Archive
+                    </MenuItem>
+                    <MenuItem onClick={handleClose} disableRipple>
+                      <MoreHorizIcon />
+                      More
+                    </MenuItem>
+                  </StyledMenu>
+                </TableCell>
+                :
+                <TableCell align="right">{row[head?.id]}</TableCell>
+        ))}
+
+        {/* <TableCell component="th" id={labelId} scope="row" padding="none">
           {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
             <>
               <ExpandMore
@@ -393,7 +458,7 @@ function TreeTable(props) {
               More
             </MenuItem>
           </StyledMenu>
-        </TableCell>
+        </TableCell> */}
       </TableRow>
       {expanded ? (
         <TableRow>
@@ -431,7 +496,7 @@ function TreeTable(props) {
                               </Avatar>
                             </a>
                           </TableCell>
-                          <TableCell>{}</TableCell>
+                          <TableCell>{ }</TableCell>
                         </TableRow>
                       );
                     });
@@ -440,9 +505,9 @@ function TreeTable(props) {
                   return (
                     <TableRow>
                       <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
                     </TableRow>
                   );
                 })}
@@ -462,6 +527,81 @@ export default function EnhancedTable() {
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const [headCells, setHeadCells] = React.useState([
+    {
+      id: 'EVENT_ID',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Event ID',
+      visible: true
+    },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'City',
+      visible: true
+
+    },
+    {
+      id: 'ZONE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Zone',
+      visible: true
+
+    },
+    {
+      id: 'PLATE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: 'License Plate ID',
+      visible: true
+
+    },
+    {
+      id: 'START_TIME',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: 'Event Start',
+      visible: true
+
+    },
+    {
+      id: 'END_TIME',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: 'Event End',
+      visible: true
+
+    },
+    {
+      id: 'TOTAL_BINS',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: 'Total Bins',
+      visible: true
+
+    },
+    {
+      id: 'actions',
+      numeric: true,
+      sortable: false,
+      disablePadding: false,
+      label: 'Actions',
+      visible: true
+
+    }
+  ]
+  )
+
 
   const {
     zones,
@@ -495,16 +635,16 @@ export default function EnhancedTable() {
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : destinations.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        );
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      );
 
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        )
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      )
       : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : [];
+        ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+        : [];
 
     const filterQueryParams = {
       bin_type: 'Waste_Bin_Lift',
@@ -611,6 +751,8 @@ export default function EnhancedTable() {
             numSelected={selected.length}
             rows={reportsData.data}
             filterParamsData={filterParamsData}
+            headCells={headCells}
+            setHeadCells={setHeadCells}
           />
           <TableContainer>
             <Table
@@ -625,6 +767,8 @@ export default function EnhancedTable() {
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
                 rowCount={reportsData.data.length}
+                headCells={headCells}
+                setHeadCells={setHeadCells}
               />
               <TableBody>
                 {reportsData.data.map((row, index) => {
@@ -635,6 +779,7 @@ export default function EnhancedTable() {
                       onClick={handleClick}
                       isItemSelected={isSelected(row['EVENT_ID'])}
                       labelId={`enhanced-table-checkbox-${index}`}
+                      headCells={headCells}
                     />
                   );
                 })}
