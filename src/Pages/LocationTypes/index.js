@@ -37,6 +37,7 @@ import { getAllCustomers } from "../../Redux/Action/userAction";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 let PageSize = 10;
 function LocationTypes() {
@@ -89,7 +90,9 @@ function LocationTypes() {
   const [LocationTypeCreatedByFilter, setLocationTypeCreatedByFilter] = useState([]);
   // const [SearchFilter, setSearchFilter] = useState("");
   const [FilteredLocationTypes, setFilteredLocationTypes] = useState([]);
+  const [searchString, setSearchString] = useState("")
   const { allCustomer } = useSelector((state) => state.userReducer);
+  const debouncedSearch = useDebounce(searchString, 600);
   // const [showFilterModal1, setShowFilterModal1] = useState(false);
   // const [LocationTypeFilter, setLocationTypeFilter] = useState("");
   // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
@@ -121,9 +124,9 @@ function LocationTypes() {
   const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
 
   /* start get list of location type */
-  const getLocationType = () => {
-    dispatch(getLocationTypesList());
-  };
+  // const getLocationType = () => {
+  //   dispatch(getLocationTypesList());
+  // };
   /* end get list of location type */
 
   function openLocationGroupModal() {
@@ -132,7 +135,7 @@ function LocationTypes() {
 
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
-    getLocationType();
+    // getLocationType();
     // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locationType, browserLocation]);
@@ -201,13 +204,12 @@ function LocationTypes() {
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    let result = [];
-    result = allLocationType?.results?.filter((data) => {
-      return data.name.toLowerCase().indexOf(value) !== -1;
-    });
-    console.log("result lists ==> ", result);
-    setFilteredLocationTypes(result);
+    setSearchString(value)
   }
+
+  useEffect(() => {
+    dispatch(getLocationTypesList("?q=" + searchString));
+  }, [debouncedSearch, browserLocation])
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
@@ -881,7 +883,7 @@ function LocationTypes() {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setFilterModal(!FilterModal)}
+                        onClick={() => { setFilterModal(!FilterModal); dispatch(getAllCustomers()); }}
                       >
                         <HiFilter /> Filter
                       </Button>
