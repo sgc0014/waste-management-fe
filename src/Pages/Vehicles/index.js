@@ -1599,7 +1599,7 @@ function Vehicles() {
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
-                          <div className="filter-body">
+                          <div className="filter-body filterScroll">
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
