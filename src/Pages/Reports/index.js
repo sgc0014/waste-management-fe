@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { styled, alpha } from '@mui/material/styles';
 import { visuallyHidden } from '@mui/utils';
 // import Container from '@mui/material/Container';
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -29,7 +30,7 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ShareIcon from '@mui/icons-material/Share';
-import Avatar from '@mui/material/Avatar';
+import ImageIcon from '@mui/icons-material/Image';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
@@ -425,7 +426,9 @@ function TreeTable(props) {
                                 src={row2['url']}
                                 sx={{ width: 148, height: 148 }}
                                 variant="rounded"
-                              />
+                              >
+                                <ImageIcon />
+                              </Avatar>
                             </a>
                           </TableCell>
                           <TableCell>{}</TableCell>
