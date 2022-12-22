@@ -825,16 +825,20 @@ function Zones() {
                     </FloatingLabel>
                   </Form.Group>
                 </Col>
-                <Col lg={12}>
-                  <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
-                  <CustomMultiSelect
-                    options={CustomersOptions}
-                    displayValue="name"
-                    selectedValues={Customers}
-                    onSelect={(data) => setCustomers(data)}
-                    onRemove={(data) => setCustomers(data)}
-                  />
-                </Col>
+                {CheckIsItAccessible(
+                  "assignCustomer",
+                  "zone_type"
+                ) && (
+                    <Col lg={12}>
+                      <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
+                      <CustomMultiSelect
+                        options={CustomersOptions}
+                        displayValue="name"
+                        selectedValues={Customers}
+                        onSelect={(data) => setCustomers(data)}
+                        onRemove={(data) => setCustomers(data)}
+                      />
+                    </Col>)}
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>Created by</Form.Label>
