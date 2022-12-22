@@ -6,6 +6,7 @@ import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
 import Avatar from '@mui/material/Avatar';
+import ImageIcon from '@mui/icons-material/Image';
 
 import moment from 'moment';
 
@@ -96,7 +97,9 @@ const CustomMarker = (props) => {
                   src={data.img_url}
                   sx={{ width: 78, height: 78, marginTop: '10px' }}
                   variant="rounded"
-                />
+                >
+                  <ImageIcon />
+                </Avatar>
               </td>
             </tr>
           </table>
