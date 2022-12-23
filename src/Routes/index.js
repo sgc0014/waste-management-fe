@@ -76,7 +76,6 @@ export default function RoutesWrapper() {
       let filteredNullValues = Object.fromEntries(
         Object.entries(queryParams).filter(([_, v]) => v != null)
       );
-      console.log('router', router)
 
       dispatch(setAllFilter(filteredNullValues))
       if (router.pathname.includes('dashboard')) {
@@ -89,7 +88,7 @@ export default function RoutesWrapper() {
         }
       }
     }
-  }, [vechiles]);
+  }, [vechiles, router.pathname]);
 
 
   useEffect(() => {
