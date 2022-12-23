@@ -36,9 +36,30 @@ import { filterReport } from '../../Redux/Action/filterAction';
 
 import axios from '../../axiosConfig1';
 import LayoutContainer from '../../Containers/NewLayout1';
-import { Popover, Typography } from '@mui/material';
+import { FormControlLabel, Popover, Typography } from '@mui/material';
+import Share from './components/Share';
 
 
+const StyledCheckbox = styled((props) => {
+  const { isActive, ...other } = props;
+  return <Checkbox {...other} />;
+})(({ theme, isActive }) => ({
+  borderRadius: '4px'
+  ,
+  '&>svg': {
+    color: isActive ? theme.palette.purple : theme.palette.grey.main,
+  }
+}));
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme, }) => ({
+  fontWeight: 400,
+  fontSize: '14px',
+  lineHeight: '19px',
+  color: '#7E8299',
+  textTransform: 'uppercase'
+}));
 
 function EnhancedTableHead(props) {
   const {
@@ -188,15 +209,32 @@ function EnhancedTableToolbar(props) {
           vertical: 'bottom',
           horizontal: 'left',
         }}
+
+        PaperProps={{
+          sx: {
+            boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
+            borderRadius: '6px',
+            marginTop: '6px',
+            padding: '24px 2px 2px 19px',
+            width: '209px'
+
+          }
+        }}
       >
-        <Box p={'24px 7px'} display={'flex'} flexDirection={'column'}>
+        <Box display={'flex'} flexDirection={'column'}>
           {headCells?.map(head => (
-            <Box display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-              <Typography>
-                {head?.label}
-              </Typography>
-              <Checkbox checked={head?.visible} onClick={() => hideHeader(head)} />
-            </Box>
+            <FormControlLabel sx={{
+              flexDirection: 'row-reverse',
+              marginRight: 0,
+              marginLeft: '0',
+              justifyContent: 'space-between'
+
+            }} control={<StyledCheckbox isActive={head?.visible} checked={head?.visible} onClick={() => hideHeader(head)}
+            />}
+              label={<CheckboxLabel>{head?.label}
+              </CheckboxLabel>
+              }
+            />
 
           ))}
 
@@ -205,9 +243,7 @@ function EnhancedTableToolbar(props) {
       </Popover>
       <div style={{ flexGrow: 1 }} />
 
-      <Button variant="contained" endIcon={<ShareIcon />} sx={{ ml: 2 }}>
-        Share
-      </Button>
+      <Share />
 
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
@@ -220,7 +256,7 @@ function EnhancedTableToolbar(props) {
       >
         Save as CSV
       </Button>
-    </Toolbar>
+    </Toolbar >
   );
 }
 
