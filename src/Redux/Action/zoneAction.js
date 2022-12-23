@@ -18,9 +18,9 @@ import {
 } from "./types.js";
 
 // Get zone types
-export const getZoneTypesList = (queryString = "") => (dispatch) =>
+export const getZoneTypesList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/zone/allZoneTypes/" + queryString)
+    .get("/zone/allZoneTypes/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllZoneTypes(response.data)));
 
 export const getAllZoneTypes = (allZoneTypes) => {
@@ -123,9 +123,9 @@ export const getDeleteZoneGroupResponse = (updateSingleZone) => {
 };
 
 // get zone gorup list
-export const getZoneGroupList = (queryString = "") => (dispatch) =>
+export const getZoneGroupList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/zone/allZoneGroups/" + queryString)
+    .get("/zone/allZoneGroups/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllZoneGroups(response.data)));
 
 export const getAllZoneGroups = (allZoneGroups) => {

@@ -19,7 +19,7 @@ import {
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
 export const getLocationDetail = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  var baseurl = `/location/allLocations/?` + queryString +(searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
+  var baseurl = `/location/allLocations/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
   axios
     .get(baseurl)
     .then((response) => dispatch(getAllLocation(response.data)));
@@ -30,9 +30,9 @@ export const getAllLocation = (allLocation) => {
 };
 
 // Get location group lists
-export const getLocationGroupsList = (queryString = "") => (dispatch) =>
+export const getLocationGroupsList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/location/allLocationGroups/" + queryString)
+    .get(`/location/allLocationGroups/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllLocationGroups(response.data)));
 
 export const getAllLocationGroups = (allLocationGroups) => {
@@ -40,9 +40,9 @@ export const getAllLocationGroups = (allLocationGroups) => {
 };
 
 // Get location types
-export const getLocationTypesList = (queryString = "") => (dispatch) =>
+export const getLocationTypesList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/location/allLocationTypes/" + queryString)
+    .get("/location/allLocationTypes/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllLocationTypes(response.data)));
 
 export const getAllLocationTypes = (allLocationTypes) => {
