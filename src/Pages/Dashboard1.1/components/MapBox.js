@@ -30,6 +30,22 @@ const center = {
   lng: 34.7622266
 };
 
+const StyledTypo = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 600,
+  fontSize: '12px',
+  lineHeight: '19px'
+}));
+const Content = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontSize: '12px',
+  lineHeight: '19px'
+}));
+
 const CustomMarker = (props) => {
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
 
@@ -60,49 +76,81 @@ const CustomMarker = (props) => {
           }}
           options={{ minWidth: 150, maxWidth: 250 }}
         >
-          <table>
-            <tr>
-              <th>Truck No</th>
-              <td>{data.plate_id}</td>
-            </tr>
-            <tr>
-              <th>Date</th>
-              <td>{moment(data.datetime).format('YYYY-MM-DD')}</td>
-            </tr>
-            <tr>
-              <th>Time</th>
-              <td>{moment(data.datetime).format('hh:mm:ss')}</td>
-            </tr>
-            <tr>
-              <th>Color</th>
-              <td>{data.color}</td>
-            </tr>
-            <tr>
-              <th>Size</th>
-              <td>{data.size}</td>
-            </tr>
-            <tr>
-              <th>Capacity</th>
-              <td>{data.capcity}</td>
-            </tr>
-            <tr>
-              <th>Bin Count</th>
-              <td>{data.binCount}</td>
-            </tr>
-            <tr>
-              <th>Image</th>
-              <td>
-                <Avatar
-                  alt={data.plate_id}
-                  src={data.img_url}
-                  sx={{ width: 78, height: 78, marginTop: '10px' }}
-                  variant="rounded"
-                >
-                  <ImageIcon />
-                </Avatar>
-              </td>
-            </tr>
-          </table>
+          <Box>
+            <Avatar
+              alt={data.plate_id}
+              src={data.img_url}
+              sx={{
+                width: '100%',
+                height: 90,
+                marginTop: '10px',
+                marginBottom: '10px'
+              }}
+              variant="rounded"
+            >
+              <ImageIcon />
+            </Avatar>
+            <table>
+              <tr>
+                <th>
+                  <StyledTypo>Truck No</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.plate_id}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Date</StyledTypo>
+                </th>
+                <td>
+                  <Content>
+                    {moment(data.datetime).format('YYYY-MM-DD')}
+                  </Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Time</StyledTypo>
+                </th>
+                <td>
+                  <Content>{moment(data.datetime).format('hh:mm:ss')}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Color</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.color}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Size</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.size}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Capacity</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.capcity ?? '-'}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Bin Count</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.binCount}</Content>
+                </td>
+              </tr>
+            </table>
+          </Box>
         </InfoWindow>
       )}
     </Marker>
@@ -245,10 +293,10 @@ export default function MapBox() {
                   el.includes('Position')
                     ? 'Position'
                     : el.includes('Capacity')
-                    ? 'Capacity'
-                    : el.includes('Color')
-                    ? 'Color'
-                    : 'Size'
+                      ? 'Capacity'
+                      : el.includes('Color')
+                        ? 'Color'
+                        : 'Size'
                 )
                 .join(', ')}
           </Typography>
@@ -284,29 +332,29 @@ export default function MapBox() {
                     position: mark['POSITION_OPEN']
                       ? 'Open'
                       : mark['POSITION_CLOSE']
-                      ? 'Close'
-                      : '',
+                        ? 'Close'
+                        : '',
                     size: mark['SIZE_240_360']
                       ? '240/360'
                       : mark['SIZE_770_1100']
-                      ? '770/1100'
-                      : '',
+                        ? '770/1100'
+                        : '',
                     color: mark['COLOR_BLUE']
                       ? 'BLUE'
                       : mark['COLOR_GREEN']
-                      ? 'GREEN'
-                      : mark['COLOR_ORANGE']
-                      ? 'ORANGE'
-                      : mark['COLOR_UNKNOWN']
-                      ? 'UNKNOWN'
-                      : '',
+                        ? 'GREEN'
+                        : mark['COLOR_ORANGE']
+                          ? 'ORANGE'
+                          : mark['COLOR_UNKNOWN']
+                            ? 'UNKNOWN'
+                            : '',
                     capacity: mark['CAPACITY_0']
                       ? '0%'
                       : mark['CAPACITY_50']
-                      ? '50%'
-                      : mark['CAPACITY_100']
-                      ? '100%'
-                      : '',
+                        ? '50%'
+                        : mark['CAPACITY_100']
+                          ? '100%'
+                          : '',
                     binCount: mark['BIN_UNIQUE'],
 
                     img_url: mark['PIC_URL']
