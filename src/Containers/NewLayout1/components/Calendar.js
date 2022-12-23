@@ -7,7 +7,7 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import Slider from "react-slick";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { CalendarPicker, LocalizationProvider, StaticDateRangePicker } from '../../../Components/DatePickers';
+import { CalendarPicker, LocalizationProvider, StaticDateRangePicker, DateRangePickerDay as PickersDay } from '../../../Components/DatePickers';
 import { AdapterMoment } from '../../../Components/DatePickers/AdapterMoment';
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
@@ -66,6 +66,68 @@ const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
     },
   }),
 );
+
+const CustomPickersDay = styled(PickersDay, {
+  shouldForwardProp: (prop) =>
+    prop !== 'isExact' && prop !== 'isFirstDay' && prop !== 'isLastDay',
+})(({ theme, dayIsBetween, isFirstDay, isLastDay, isExact }) => ({
+
+  ...(!isExact && {
+    '.Mui-selected': {
+      background: '#8260CA',
+      color: '#fff'
+
+    },
+    '&.Mui-selected:hover': {
+      background: '#8260CA',
+      color: '#fff'
+
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight': {
+      background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff',
+
+      }
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover': {
+      background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff',
+
+      }
+    },
+  }),
+
+  ...(isExact && {
+    '.Mui-selected': {
+      background: '#000000',
+      color: '#fff'
+
+    },
+    '.Mui-selected:hover': {
+      background: '#000000',
+      color: '#fff'
+
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight': {
+      background: '#F1F1F1',
+      color: '#000'
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval': {
+      color: '#000'
+
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover': {
+      color: '#000'
+
+    }
+  })
+
+
+}));
 function Calendar() {
   const [value, setValue] = useState(0);
   const [date, setDate] = useState([null, null]);
@@ -96,6 +158,14 @@ function Calendar() {
   const calendarChip = [
     {
       name: 'Exact Dates',
+    },
+    {
+      name: 'Last Day',
+      value: [
+        moment().subtract(1, 'days'),
+        moment(),
+
+      ]
     },
     {
       name: 'Last 7 Days',
@@ -135,6 +205,12 @@ function Calendar() {
     }
 
   }
+
+  const renderWeekPickerDay = (day, DateRangeDayProps) => {
+    return <CustomPickersDay
+      isExact={selectedCalendarChip?.name?.includes('Exact')}
+      {...DateRangeDayProps} />;
+  };
   return (
     <Box >
       <StyledTabs
@@ -155,15 +231,22 @@ function Calendar() {
           <Box>
             <LocalizationProvider dateAdapter={AdapterMoment}>
               <Box display={'flex'} justifyContent={'center'} pt={'46px'}>
-
+                {console.log('date', date)}
                 <StaticDateRangePicker
                   disableFuture
                   displayStaticWrapperAs="desktop"
                   value={date}
+                  renderDay={renderWeekPickerDay}
                   onChange={(newValue) => {
-                    setDate(newValue)
+                    console.log('newValue', newValue, newValue[0] && !newValue[1])
+                    if (newValue[0] && !newValue[1]) {
+                      setDate([newValue[0], newValue[0]])
+
+                    } else {
+                      setDate(newValue)
+
+                    }
                   }}
-                  
                   renderInput={(startProps, endProps) => (
                     <React.Fragment>
                       <TextField {...startProps} />

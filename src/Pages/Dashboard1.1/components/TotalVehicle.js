@@ -74,7 +74,7 @@ export default function CardOverview({ title, chartConfig, data }) {
   const id = open ? 'simple-popover' : undefined;
 
   return (
-    <Card sx={{ maxWidth: 400, position: 'relative' }}>
+    <Card sx={{ position: 'relative' }}>
       <CardContent>
         <Box sx={{ display: 'flex' }}>
           <div>

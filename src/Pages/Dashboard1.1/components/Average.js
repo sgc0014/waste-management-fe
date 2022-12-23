@@ -78,7 +78,6 @@ export default function CardOverview({
   const [averageOption, setAverageOption] = React.useState('Average Bin');
   const [personName, setPersonName] = React.useState([]);
 
-
   React.useEffect(() => {
     if (currentValue) {
       setAverageOption(currentValue);
@@ -111,7 +110,7 @@ export default function CardOverview({
   const id = open ? 'simple-popover' : undefined;
 
   return (
-    <Card sx={{ maxWidth: 400, position: 'relative' }}>
+    <Card sx={{ position: 'relative' }}>
       <CardContent>
         <Box sx={{ display: 'flex' }}>
           <div>
@@ -189,7 +188,11 @@ export default function CardOverview({
           horizontal: 'right'
         }}
       >
-        <FilterMenu dateFilter={dateFilter} handleClose={handleClose} open={open} />
+        <FilterMenu
+          dateFilter={dateFilter}
+          handleClose={handleClose}
+          open={open}
+        />
       </Popover>
     </Card>
   );
