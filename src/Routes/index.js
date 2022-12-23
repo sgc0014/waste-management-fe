@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useSearchParams, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Location from '../Pages/Location';
@@ -38,11 +38,59 @@ import Users from '../Pages/Users';
 
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
-import { fetchDefaultData } from '../Redux/Action/filterAction';
+import { fetchDefaultData, filterReport, filterStart, setAllFilter } from '../Redux/Action/filterAction';
 
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
+  const router = useLocation()
+  const {
+    vechiles
+  } = useSelector((state) => state.filterReducer);
+
+  let [searchParams, setSearchParams] = useSearchParams();
+
+
+
+
+
+  useEffect(() => {
+    if (vechiles.length) {
+      const getDataFromQuery = (name) => {
+        const data = searchParams.get(name)
+        if (data) {
+
+          return data.split(',')
+        }
+        return null
+      }
+      const queryParams = ({
+        selectedZone: getDataFromQuery('selectedZone'),
+        selectedCity: getDataFromQuery('selectedCity'),
+        selectedVechile: getDataFromQuery('selectedVechile'),
+        selectedMeasures: getDataFromQuery('selectedMeasures'),
+        selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
+        selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
+        selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
+      })
+      let filteredNullValues = Object.fromEntries(
+        Object.entries(queryParams).filter(([_, v]) => v != null)
+      );
+      console.log('router', router)
+
+      dispatch(setAllFilter(filteredNullValues))
+      if (router.pathname.includes('dashboard')) {
+        if (vechiles.length) {
+          dispatch(filterStart());
+        }
+      } else if (router.pathname.includes('reports')) {
+        if (vechiles.length) {
+          dispatch(filterReport());
+        }
+      }
+    }
+  }, [vechiles]);
+
 
   useEffect(() => {
     if (isLoggedIn) {
