@@ -1,13 +1,5 @@
 import moment from 'moment';
 import {
-  GET_ALL_DRIVER,
-  UPDATE_DRIVER,
-  GET_SINGLE_DRIVER,
-  DELETE_DRIVER,
-  DELETE_SELECTED_DRIVER,
-  ADD_DRIVER_REQUEST,
-  ADD_DRIVER_ERROR,
-  ADD_DRIVER_SUCCESS,
   SET_FILTER,
   FETCH_BIN_DATA_COUNT,
   FETCH_MARKER,
@@ -22,7 +14,8 @@ import {
   FETCH_DEFAULT_DATA_FAIL,
   FETCH_DEFAULT_DATA_SUCCESS,
   RESET_FILTER,
-  SET_ALL_FILTER
+  SET_ALL_FILTER,
+  SET_FILTER_CONTROL
 } from '../Action/types.js';
 
 const initialState = {
@@ -531,11 +524,27 @@ const initialState = {
     limit: 10
   },
   stateMarkers: [],
-  loading: false
+  loading: false,
+  filterControl: {
+    totalLifts: true,
+    totalBins: true,
+    binPosition: true,
+    binSize: true,
+    binColor: true,
+    binCapacity: true,
+    average: true,
+    totalVechile: true,
+    vechilePerformance: true
+  }
 };
 
 const filterReducer = (state = initialState, action) => {
   switch (action.type) {
+    case SET_FILTER_CONTROL:
+      return {
+        ...state,
+        filterControl: { ...state.filterControl, ...action.payload }
+      };
     case SET_FILTER:
       console.log('action', action);
       return {

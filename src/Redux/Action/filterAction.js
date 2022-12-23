@@ -16,7 +16,8 @@ import {
   RESET_AND_FETCH,
   RESET_FILTER,
   SET_ALL_FILTER,
-  SET_FILTER
+  SET_FILTER,
+  SET_FILTER_CONTROL
 } from './types';
 
 import axios from '../../axiosConfig1';
@@ -41,6 +42,10 @@ export const setFilter = (data) => ({
 });
 export const setAllFilter = (data) => ({
   type: SET_ALL_FILTER,
+  payload: data
+});
+export const setFilterControl = (data) => ({
+  type: SET_FILTER_CONTROL,
   payload: data
 });
 
