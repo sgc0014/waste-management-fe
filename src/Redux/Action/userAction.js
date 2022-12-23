@@ -39,9 +39,9 @@ import {
 } from "./types.js";
 
 // Get all customers
-export const getAllCustomers = (queryString = "") => (dispatch) =>
+export const getAllCustomers = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/contract/listCustomers/" + queryString)
+    .get(`/contract/listCustomers/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllCustomersResponse(response.data)));
 
 export const getAllCustomersResponse = (allCustomers) => {
@@ -218,9 +218,9 @@ export const getSelectedUserDeleteResponse = (AddedCustomer) => {
 };
 
 // Get all customer types
-export const getAllCustomerTypes = (queryString = "") => (dispatch) =>
+export const getAllCustomerTypes = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/contract/allCustomerType/" + queryString)
+    .get("/contract/allCustomerType/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));
 
 export const getAllCustomerTypesResponse = (allCustomerTypes) => {

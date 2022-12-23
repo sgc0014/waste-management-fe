@@ -327,7 +327,7 @@ function Location() {
       }
       dispatch(getAllCustomers());
       dispatch(getLocationDetail(1, PageSize, "", ""));
-      
+
     } else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
       toast.error(successAddLocation.data.detail);
       dispatch(setInitialVal());

@@ -39,6 +39,7 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { Tooltip } from "@mui/material";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import useDebounce from "../../Components/useDebounce/useDebounce";
 let PageSize = 10;
 
 function LocationTypeGroup() {
@@ -52,6 +53,7 @@ function LocationTypeGroup() {
     successUpdatedSingleLocationGroup,
     successSelectedDeleteLocationGroup,
   } = useSelector((state) => state.locationReducer);
+  const { total = 0, page = 1 } = allLocationGroup
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
@@ -89,6 +91,12 @@ function LocationTypeGroup() {
   const [LocationFilter, setLocationFilter] = useState([]);
   const [FilteredLocationGroups, setFilteredLocationGroups] = useState([]);
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
+
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
@@ -114,18 +122,20 @@ function LocationTypeGroup() {
 
   //Start Location Type Group
   useEffect(() => {
-    dispatch(getLocationGroupsList());
+    dispatch(getLocationGroupsList(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search")
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
+  }, [browserLocation, debouncedSearch]);
   //End Location Type Group
 
-  const LocationTypeGroupTableData = useMemo(() => {
-    const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return FilteredLocationGroups?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageLocationTypes, FilteredLocationGroups]);
+  // const LocationTypeGroupTableData = useMemo(() => {
+  //   const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
+  //   const lastPageIndex = firstPageIndex + PageSize;
+  //   return FilteredLocationGroups?.slice(firstPageIndex, lastPageIndex);
+  // }, [CurrentPageLocationTypes, FilteredLocationGroups]);
 
   useEffect(() => {
+    setCurrentPage(page)
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
     setFilteredLocationGroups(allLocationGroup?.results);
@@ -224,7 +234,7 @@ function LocationTypeGroup() {
 
   useEffect(() => {
     if (successUpdatedSingleLocationGroup === 200) {
-      dispatch(getLocationGroupsList());
+      dispatch(getLocationGroupsList(1, PageSize, "", ""));
       handleEditModalClose();
       dispatch(setInitialVal());
       toast.success("Location Group Updated Sucessfully.");
@@ -247,7 +257,7 @@ function LocationTypeGroup() {
   useEffect(() => {
     if (suceessDeleteLocationGroup === 204) {
       toast.success("Location Group Deleted Successfully");
-      dispatch(getLocationGroupsList());
+      dispatch(getLocationGroupsList(1, PageSize));
       handleDeleteModalClose();
       handleEditModalClose();
       handleViewModalClose();
@@ -259,7 +269,7 @@ function LocationTypeGroup() {
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    LocationTypeGroupTableData?.forEach((data) => {
+    allLocationGroup?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -280,7 +290,8 @@ function LocationTypeGroup() {
     setbuttonVisible(false);
   };
 
-  const applyFilter = (event) => {
+  const applyFilter = () => {
+    setPaginationMode("filter")
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
@@ -289,28 +300,18 @@ function LocationTypeGroup() {
       LocationFilter?.map((data) => tempLocations.push(data.id));
     let queryString = "";
     if (tempLocations.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'location=' + tempLocations.join(",");
+      queryString += '&location=' + tempLocations.join(",");
     }
     if (CreatedByFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      queryString += '&customer=' + tempCustomers.join(",");
     }
-    dispatch(getLocationGroupsList(queryString));
+    setQueryString(queryString)
+    dispatch(getLocationGroupsList(1, PageSize, queryString));
     setFilterModal(false);
   };
-
-  // useEffect(() => {
-  //   let queryString = "";
-  //   if (SearchFilter != "") {
-  //     queryString = '?q=' + SearchFilter;
-  //     dispatch(getLocationGroupsList(queryString));
-  //   }
-  //   else {
-  //     dispatch(getLocationGroupsList());
-  //   }
-  // }, [SearchFilter]);
 
   useEffect(() => {
     let temp = [];
@@ -320,14 +321,6 @@ function LocationTypeGroup() {
     setLocation(temp);
   }, [allLocation]);
   /* end checkbox */
-
-  // const handleRemoveGroupedLocation = (id) => {
-  //   setLocationTypeGroupLocation((locationTypeGroupLocation) =>
-  //     locationTypeGroupLocation.filter((locationGroupLoc) => {
-  //       return locationGroupLoc.id !== id;
-  //     })
-  //   );
-  // };
 
   useEffect(() => {
     if (CheckboxList) {
@@ -358,7 +351,7 @@ function LocationTypeGroup() {
 
   useEffect(() => {
     if (successSelectedDeleteLocationGroup === 204) {
-      dispatch(getLocationGroupsList());
+      dispatch(getLocationGroupsList(1, PageSize));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -368,11 +361,22 @@ function LocationTypeGroup() {
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    let result = [];
-    result = allLocationGroup?.results?.filter((data) => {
-      return data.name.toLowerCase().indexOf(value) !== -1;
-    });
-    setFilteredLocationGroups(result);
+    setSearchString(value)
+  }
+
+  const hanldePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getLocationGroupsList(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getLocationGroupsList(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getLocationGroupsList(page, PageSize));
+    }
   }
 
   return (
@@ -872,7 +876,7 @@ function LocationTypeGroup() {
                       </tr>
                     </thead>
                     <tbody>
-                      {LocationTypeGroupTableData?.length > 0 ? LocationTypeGroupTableData?.map((data, index) => {
+                      {allLocationGroup?.results?.length > 0 ? allLocationGroup?.results?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -995,12 +999,10 @@ function LocationTypeGroup() {
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
-                        currentPage={CurrentPageLocationTypes}
-                        totalCount={FilteredLocationGroups?.length}
+                        currentPage={currentPage}
+                        totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) =>
-                          setCurrentPageLocationTypes(page)
-                        }
+                        onPageChange={(page) => hanldePageChange(page)}
                       />
                     </Col>
                   </Row>

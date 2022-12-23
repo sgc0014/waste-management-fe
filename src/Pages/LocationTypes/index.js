@@ -49,6 +49,7 @@ function LocationTypes() {
     successSelectedDeleteLocationType,
     successAddLocationType,
   } = useSelector((state) => state.locationReducer);
+  const { total = 0, page = 1 } = allLocationType
   const dispatch = useDispatch();
 
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
@@ -90,14 +91,13 @@ function LocationTypes() {
   const [LocationTypeCreatedByFilter, setLocationTypeCreatedByFilter] = useState([]);
   // const [SearchFilter, setSearchFilter] = useState("");
   const [FilteredLocationTypes, setFilteredLocationTypes] = useState([]);
-  const [searchString, setSearchString] = useState("")
   const { allCustomer } = useSelector((state) => state.userReducer);
-  const debouncedSearch = useDebounce(searchString, 600);
-  // const [showFilterModal1, setShowFilterModal1] = useState(false);
-  // const [LocationTypeFilter, setLocationTypeFilter] = useState("");
-  // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
-  //   useState([]);
-  // const [CreatedByFilter, setCreatedByFilter] = useState("");
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
 
   const handleAddTypeModalClose = () =>
     showAddTypeModal ? setshowAddTypeModal(false) : setshowAddTypeModal(true);
@@ -179,7 +179,7 @@ function LocationTypes() {
         setdescriptionLoationType("");
       } else {
         handleClose();
-        dispatch(getLocationTypesList());
+        dispatch(getLocationTypesList(1, PageSize));
       }
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -196,22 +196,18 @@ function LocationTypes() {
     setCustomersOptions(temp);
   }, [allCustomer]);
 
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return FilteredLocationTypes?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageLocationTypes, FilteredLocationTypes]);
-
   const handleSearch = (search) => {
     let value = search.toLowerCase();
     setSearchString(value)
   }
 
   useEffect(() => {
-    dispatch(getLocationTypesList("?q=" + searchString));
+    dispatch(getLocationTypesList(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search")
   }, [debouncedSearch, browserLocation])
 
   useEffect(() => {
+    setCurrentPage(page)
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
     setFilteredLocationTypes(allLocationType?.results);
@@ -229,19 +225,21 @@ function LocationTypes() {
     }
   }, [allLocationType, CreatedByFilter]);
 
-  const applyFilter = (event) => {
+  const applyFilter = () => {
+    setPaginationMode("filter")
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
     let queryString = "";
     if (CreatedByFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      queryString += '&customer=' + tempCustomers.join(",");
     }
     // setFilterModal(true);
-    dispatch(getLocationTypesList(queryString));
+    setQueryString(queryString)
+    dispatch(getLocationTypesList(1, PageSize, queryString));
     setFilterModal(false);
   };
 
@@ -340,7 +338,7 @@ function LocationTypes() {
         setLocationType(response);
         toast.success("Location Type Updated Succesfully.");
         handleEditModalClose();
-        dispatch(getLocationTypesList());
+        dispatch(getLocationTypesList(1, PageSize));
       })
       .catch((error) => {
         toast.error("Please Enter Correct Value.");
@@ -350,7 +348,7 @@ function LocationTypes() {
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    currentTableData?.forEach((data) => {
+    allLocationType?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -379,7 +377,7 @@ function LocationTypes() {
 
   useEffect(() => {
     if (suceessDeleteLocationType === 204) {
-      dispatch(getLocationTypesList());
+      dispatch(getLocationTypesList(1, PageSize));
       handleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -397,7 +395,7 @@ function LocationTypes() {
 
   useEffect(() => {
     if (successSelectedDeleteLocationType === 204) {
-      dispatch(getLocationTypesList());
+      dispatch(getLocationTypesList(1, PageSize));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -436,6 +434,21 @@ function LocationTypes() {
     setlocationTypeAttribute("");
     setnameLocationType("");
   };
+
+  const hanldePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getLocationTypesList(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getLocationTypesList(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getLocationTypesList(page, PageSize));
+    }
+  }
 
   return (
     <LayoutContainer>
@@ -1107,8 +1120,8 @@ function LocationTypes() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.length > 0
-                        ? currentTableData?.map((data, index) => {
+                      {allLocationType?.results?.length > 0
+                        ? allLocationType?.results?.map((data, index) => {
                           return (
                             <>
                               <tr>
@@ -1212,11 +1225,11 @@ function LocationTypes() {
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
-                        currentPage={CurrentPageLocationTypes}
-                        totalCount={FilteredLocationTypes?.length}
+                        currentPage={currentPage}
+                        totalCount={total}
                         pageSize={PageSize}
                         onPageChange={(page) =>
-                          setCurrentPageLocationTypes(page)
+                          hanldePageChange(page)
                         }
                       />
                     </Col>
