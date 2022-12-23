@@ -129,8 +129,20 @@ function Dashboard() {
       vechileLift,
       vechileWorkingDays,
       vechileWorkingHours, },
-    averageData: { averageBin, averageLift }
+    averageData: { averageBin, averageLift },
+    filterControl: {
+      average,
+      totalVechile,
+      vechilePerformance,
+      totalLifts,
+      totalBins,
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+    }
   } = useSelector((state) => state.filterReducer);
+
   const liftSource = {
     chart: {
       showLabels: '0',
@@ -265,7 +277,7 @@ function Dashboard() {
             }}
           >
             {/* Total Lifts */}
-            <Grid item xs={6} md={2}>
+            {totalLifts && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Total Lifts"
                 total={
@@ -286,9 +298,9 @@ function Dashboard() {
                 filterTitle={'Select Vechile'}
                 currentFilterStateData={selectedVechile}
               />
-            </Grid>
+            </Grid>}
             {/* Total Bins */}
-            <Grid item xs={6} md={2}>
+            {totalBins && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Total Bin"
                 total={
@@ -309,9 +321,9 @@ function Dashboard() {
                 filterTitle={'Select Vechile'}
                 currentFilterStateData={selectedVechile}
               />
-            </Grid>
+            </Grid>}
             {/* Bin Position */}
-            <Grid item xs={6} md={2}>
+            {binPosition && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Position"
                 filter={selectedRange?.name}
@@ -330,9 +342,9 @@ function Dashboard() {
                 filterTitle={'Select Position'}
                 currentFilterStateData={selectBinPositionOptions}
               />
-            </Grid>
+            </Grid>}
             {/* Bin Size */}
-            <Grid item xs={6} md={2}>
+            {binSize && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Size"
                 total={
@@ -351,9 +363,9 @@ function Dashboard() {
                 filterTitle={'Select Size'}
                 currentFilterStateData={selectBinSizeOptions}
               />
-            </Grid>
+            </Grid>}
             {/* Bin Color */}
-            <Grid item xs={6} md={2}>
+            {binColor && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Color"
                 total={
@@ -372,9 +384,9 @@ function Dashboard() {
                 filterTitle={'Select Color'}
                 currentFilterStateData={selectBinColorOptions}
               />
-            </Grid>
+            </Grid>}
             {/* Bin Capacity */}
-            <Grid item xs={6} md={2}>
+            {binCapacity && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Capacity"
                 filter={selectedRange?.name}
@@ -393,7 +405,7 @@ function Dashboard() {
                 filterTitle={'Select Capacity'}
                 currentFilterStateData={selectedCapacityOptions}
               />
-            </Grid>
+            </Grid>}
           </Grid>
           <Grid
             container
@@ -403,31 +415,31 @@ function Dashboard() {
             }}
           >
             {/* Average */}
-            <Grid item xs={6} md={4}>
+            {average && <Grid item xs={6} md={4}>
               <AverageChart
                 averageBin={averageBin}
                 averageLift={averageLift}
               />
-            </Grid>
+            </Grid>}
             {/* Total Vehicle */}
-            <Grid item xs={6} md={4}>
+            {totalVechile && <Grid item xs={6} md={4}>
               <TotalChart
                 liftData={liftData}
               />
-            </Grid>
+            </Grid>}
             {/* Vehicle Performance */}
-            <Grid item xs={6} md={4}>
+            {vechilePerformance && <Grid item xs={6} md={4}>
               <VechileChart
                 vechileBin={vechileBin}
                 vechileLift={vechileLift}
                 vechileWorkingDays={vechileWorkingDays}
                 vechileWorkingHours={vechileWorkingHours}
               />
-            </Grid>
+            </Grid>}
           </Grid>
         </Box>
       </LayoutContainer>
-    </div>
+    </div >
   );
 }
 
