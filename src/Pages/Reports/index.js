@@ -1,12 +1,25 @@
-import * as React from 'react';
-import { useEffect } from 'react';
-import PropTypes from 'prop-types';
-import { useDispatch, useSelector } from 'react-redux';
-import { styled, alpha } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 import { visuallyHidden } from '@mui/utils';
+import PropTypes from 'prop-types';
+import * as React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 // import Container from '@mui/material/Container';
+import ArchiveIcon from '@mui/icons-material/Archive';
+import EditIcon from '@mui/icons-material/Edit';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import FileCopyIcon from '@mui/icons-material/FileCopy';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import ImageIcon from '@mui/icons-material/Image';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Checkbox from '@mui/material/Checkbox';
+import Divider from '@mui/material/Divider';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Paper from '@mui/material/Paper';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -16,27 +29,12 @@ import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
-import Paper from '@mui/material/Paper';
-import Checkbox from '@mui/material/Checkbox';
-import FilterListIcon from '@mui/icons-material/FilterList';
-import Button from '@mui/material/Button';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import Divider from '@mui/material/Divider';
-import EditIcon from '@mui/icons-material/Edit';
-import ArchiveIcon from '@mui/icons-material/Archive';
-import FileCopyIcon from '@mui/icons-material/FileCopy';
-import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import ShareIcon from '@mui/icons-material/Share';
-import ImageIcon from '@mui/icons-material/Image';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
-import axios from '../../axiosConfig1';
-import LayoutContainer from '../../Containers/NewLayout1';
 import { FormControlLabel, Popover, Typography } from '@mui/material';
+import LayoutContainer from '../../Containers/NewLayout1';
+import axios from '../../axiosConfig1';
 import Share from './components/Share';
 
 
@@ -569,7 +567,7 @@ export default function EnhancedTable() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: 'Event ID',
+      label: 'Lift ID',
       visible: true
     },
     {
@@ -657,11 +655,7 @@ export default function EnhancedTable() {
   const { AuthData: authData } = useSelector((state) => state.filterReducer);
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    if (vechiles.length) {
-      dispatch(filterReport());
-    }
-  }, [vechiles]);
+  
 
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length

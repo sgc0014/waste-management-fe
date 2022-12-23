@@ -13,7 +13,9 @@ import {
   FETCH_DEFAULT_DATA_START,
   FETCH_DEFAULT_DATA_FAIL,
   FETCH_DEFAULT_DATA_SUCCESS,
-  RESET_FILTER
+  RESET_FILTER,
+  SET_ALL_FILTER,
+  SET_FILTER_CONTROL
 } from '../Action/types.js';
 
 const initialState = {
@@ -522,11 +524,27 @@ const initialState = {
     limit: 10
   },
   stateMarkers: [],
-  loading: false
+  loading: false,
+  filterControl: {
+    totalLifts: true,
+    totalBins: true,
+    binPosition: true,
+    binSize: true,
+    binColor: true,
+    binCapacity: true,
+    average: true,
+    totalVechile: true,
+    vechilePerformance: true
+  }
 };
 
 const filterReducer = (state = initialState, action) => {
   switch (action.type) {
+    case SET_FILTER_CONTROL:
+      return {
+        ...state,
+        filterControl: { ...state.filterControl, ...action.payload }
+      };
     case SET_FILTER:
       console.log('action', action);
       return {
@@ -534,6 +552,11 @@ const filterReducer = (state = initialState, action) => {
         [action?.payload?.name]: action?.payload?.value,
         loading: false
       };
+    case SET_ALL_FILTER:
+      return {
+        ...state,
+        ...action.payload
+      }
 
     case FETCH_BIN_DATA_COUNT:
       return {

@@ -14,6 +14,7 @@ import DoneIcon from '@mui/icons-material/Done';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
 import moment from 'moment';
+import { StyledTab, StyledTabs } from '../../../Components/CustomTabs';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open',
@@ -23,49 +24,7 @@ const Typography = styled(MuiTypography, {
   lineHeight: '23.5px'
 
 }));
-const StyledTabs = styled((props) => (
-  <Tabs
-    {...props}
-    TabIndicatorProps={{ children: <span className="MuiTabs-indicatorSpan" /> }}
-  />
-))({
-  background: '#EBEBEB',
-  borderRadius: '29px',
-  padding: '4px 6px',
-  width: '708px',
-  margin: '0 auto',
-  '& .MuiTabs-indicator': {
-    display: 'flex',
-    justifyContent: 'center',
-    backgroundColor: 'transparent',
-    display: 'none'
-  },
-  '& .MuiTabs-indicatorSpan': {
-    maxWidth: 0,
-    width: '100%',
-  },
-});
 
-const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
-  ({ theme }) => ({
-    textTransform: 'none',
-    fontWeight: theme.typography.fontWeightRegular,
-    fontSize: theme.typography.pxToRem(15),
-    marginRight: theme.spacing(1),
-    color: theme.palette.text.primary,
-    paddingTop: '17px',
-    paddingBottom: '17px',
-    borderRadius: '29px',
-    width: '50%',
-    '&.Mui-selected': {
-      color: theme.palette.text.primary,
-      background: '#fff'
-    },
-    '&.Mui-focusVisible': {
-      backgroundColor: 'rgba(100, 95, 228, 0.32)',
-    },
-  }),
-);
 
 const CustomPickersDay = styled(PickersDay, {
   shouldForwardProp: (prop) =>
