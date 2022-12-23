@@ -569,7 +569,7 @@ export default function EnhancedTable() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: 'Event ID',
+      label: 'Lift ID',
       visible: true
     },
     {
