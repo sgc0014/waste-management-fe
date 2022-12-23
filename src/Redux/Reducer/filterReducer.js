@@ -21,7 +21,8 @@ import {
   FETCH_DEFAULT_DATA_START,
   FETCH_DEFAULT_DATA_FAIL,
   FETCH_DEFAULT_DATA_SUCCESS,
-  RESET_FILTER
+  RESET_FILTER,
+  SET_ALL_FILTER
 } from '../Action/types.js';
 
 const initialState = {
@@ -542,6 +543,11 @@ const filterReducer = (state = initialState, action) => {
         [action?.payload?.name]: action?.payload?.value,
         loading: false
       };
+    case SET_ALL_FILTER:
+      return {
+        ...state,
+        ...action.payload
+      }
 
     case FETCH_BIN_DATA_COUNT:
       return {

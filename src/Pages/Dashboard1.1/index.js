@@ -9,8 +9,9 @@ import Average from './components/Average';
 import TotalVehicle from './components/TotalVehicle';
 import VehiclePerformance from './components/VehiclePerformance';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setFilter } from '../../Redux/Action/filterAction';
+import { filterStart, setAllFilter, setFilter } from '../../Redux/Action/filterAction';
 import { Box } from '@mui/material';
+import { useSearchParams } from 'react-router-dom';
 
 function AverageChart(props) {
   const [currentValue, setCurrentValue] = useState('Average Bin');
@@ -241,10 +242,35 @@ function Dashboard() {
   };
 
 
+  let [searchParams, setSearchParams] = useSearchParams();
+
+ 
+
 
 
   useEffect(() => {
     if (vechiles.length) {
+      const getDataFromQuery = (name) => {
+        const data = searchParams.get(name)
+        if (data) {
+
+          return data.split(',')
+        }
+        return null
+      }
+      const queryParams = ({
+        selectedZone: getDataFromQuery('selectedZone'),
+        selectedCity: getDataFromQuery('selectedCity'),
+        selectedVechile: getDataFromQuery('selectedVechile'),
+        selectedMeasures: getDataFromQuery('selectedMeasures'),
+        selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
+        selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
+        selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
+      })
+      let filteredNullValues = Object.fromEntries(
+        Object.entries(queryParams).filter(([_, v]) => v != null)
+      );
+      dispatch(setAllFilter(filteredNullValues))
       dispatch(filterStart());
     }
   }, [vechiles]);

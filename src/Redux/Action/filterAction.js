@@ -15,6 +15,7 @@ import {
   FILTER_START,
   RESET_AND_FETCH,
   RESET_FILTER,
+  SET_ALL_FILTER,
   SET_FILTER
 } from './types';
 
@@ -36,6 +37,10 @@ export const onClickChart = (label, name) => async (dispatch, getState) => {
 };
 export const setFilter = (data) => ({
   type: SET_FILTER,
+  payload: data
+});
+export const setAllFilter = (data) => ({
+  type: SET_ALL_FILTER,
   payload: data
 });
 
@@ -136,7 +141,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   }
 };
 
-export const filterQueryParams = (authState, filterState) => {
+export const filterQueryParams = (authState, filterState,) => {
   const {
     zones,
     destinations,
@@ -151,6 +156,30 @@ export const filterQueryParams = (authState, filterState) => {
     selectedCapacityOptions,
     selectedMeasures
   } = filterState;
+  const queryParams = ({
+    selectedZone: !!selectedZone.length ? selectedZone.join(',') : undefined,
+    selectedCity: !!selectedCity.length ? selectedCity.join(',') : undefined,
+    selectedVechile: !!selectedVechile.length ? selectedVechile.join(',') : undefined,
+    selectedMeasures: !!selectedMeasures.length ? selectedMeasures.join(',') : undefined,
+    selectBinPositionOptions: !!selectBinPositionOptions.length ? selectBinPositionOptions.join(',') : undefined,
+    selectBinColorOptions: !!selectBinColorOptions.length ? selectBinColorOptions.join(',') : undefined,
+    selectedCapacityOptions: !!selectedCapacityOptions.length ? selectedCapacityOptions.join(',') : undefined,
+  })
+
+
+  const queryString = Object.keys(queryParams)
+    .filter((key) => queryParams[key] !== undefined)
+    .map((key) => key + '=' + queryParams[key])
+    .join('&');
+  let currentURL =
+    window &&
+    window.location.protocol +
+    '//' +
+    window.location.host +
+    window.location.pathname +
+    `?${queryString}`;
+  //update query
+  window.history.pushState({ path: currentURL }, '', currentURL);
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
@@ -224,8 +253,9 @@ export const filterStart = () => async (dispatch, getState) => {
 
   dispatch(filterBegin());
 
+
   try {
-    const queryParams = filterQueryParams(authState, filterState);
+    const queryParams = filterQueryParams(authState, filterState,);
 
     const [
       liftResponse,
