@@ -73,7 +73,10 @@ function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
         dispatch(filterReport());
       }
     }
+
     toggleExpand();
+    setActiveTab(null);
+
   };
 
   const [value, setValue] = useState(0);
