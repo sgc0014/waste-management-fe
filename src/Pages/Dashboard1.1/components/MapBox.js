@@ -212,7 +212,7 @@ export default function MapBox() {
           bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
         });
         map.fitBounds(bounds);
-        setZoom(7);
+        // setZoom(7);
       }
     }
   }, [isLoaded, markers]);
