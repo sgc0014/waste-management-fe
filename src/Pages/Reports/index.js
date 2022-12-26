@@ -179,6 +179,16 @@ function EnhancedTableToolbar(props) {
       }
     }))
   }
+  const handleSelect = () => {
+    setHeadCells(headCells.map(head => {
+      return {
+        ...head,
+        visible: !isAllSelected ? false : true
+      }
+    }))
+  }
+  const isAllSelected = headCells?.find(el => !el?.visible)
+  console.log('isAllSelected', isAllSelected)
   return (
     <Toolbar
       sx={{
@@ -235,6 +245,10 @@ function EnhancedTableToolbar(props) {
             />
 
           ))}
+          <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'10px 19px 10px 0'}>
+            <Button onClick={handleSelect} fullWidth variant={'contained'}>{isAllSelected ? 'Select' : 'Deselect'} all</Button>
+
+          </Box>
 
 
         </Box>
@@ -655,7 +669,7 @@ export default function EnhancedTable() {
   const { AuthData: authData } = useSelector((state) => state.filterReducer);
   const dispatch = useDispatch();
 
-  
+
 
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
