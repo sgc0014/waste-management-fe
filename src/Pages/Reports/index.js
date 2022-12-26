@@ -230,6 +230,10 @@ function EnhancedTableToolbar(props) {
         }}
       >
         <Box display={'flex'} flexDirection={'column'}>
+          <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
+            <Button onClick={handleSelect} fullWidth variant={'contained'}>{isAllSelected ? 'Select' : 'Deselect'} all</Button>
+
+          </Box>
           {headCells?.map(head => (
             <FormControlLabel sx={{
               flexDirection: 'row-reverse',
@@ -245,10 +249,7 @@ function EnhancedTableToolbar(props) {
             />
 
           ))}
-          <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'10px 19px 10px 0'}>
-            <Button onClick={handleSelect} fullWidth variant={'contained'}>{isAllSelected ? 'Select' : 'Deselect'} all</Button>
 
-          </Box>
 
 
         </Box>
