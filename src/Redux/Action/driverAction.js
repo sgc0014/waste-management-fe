@@ -30,16 +30,16 @@ const addNewVehicleSucess = (response) => ({
 export const saveDriver = (data) => (dispatch) => {
   dispatch(addNewDriverRequest())
   axios.post("/fleet/AddDriver/", data).then((response) => {
-    if(response.status === 200 || response.status === 201){
+    if (response.status === 200 || response.status === 201) {
       dispatch(addNewVehicleSucess(response));
     } else dispatch(addNewDriverError(response))
   }).catch((error) => dispatch(addNewDriverError(error.response)))
 };
 
 //GET ALL DRIVERS
-export const getDrivers = () => (dispatch) =>
+export const getDrivers = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/fleet/allDriver/")
+    .get(`/fleet/allDriver/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllDrivers(response.data)));
 
 export const getAllDrivers = (allDrivers) => {

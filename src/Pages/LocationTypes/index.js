@@ -542,13 +542,6 @@ function LocationTypes() {
                               onSelect={(data) => setCustomerGroups(data)}
                               onRemove={(data) => setCustomerGroups(data)}
                             />
-                            <div className="position-relative">
-                              {" "}
-                              <button className="add-location-icon">
-                                {" "}
-                                <img src={addLocation} className alt="" />{" "}
-                              </button>{" "}
-                            </div>
                           </Col>
                         )}
                     </Row>
@@ -671,13 +664,6 @@ function LocationTypes() {
                                 onSelect={(data) => setCustomerGroupsEdit(data)}
                                 onRemove={(data) => setCustomerGroupsEdit(data)}
                               />
-                              <div className="position-relative">
-                                {" "}
-                                <button className="add-location-icon">
-                                  {" "}
-                                  <img src={addLocation} className alt="" />{" "}
-                                </button>{" "}
-                              </div>
                             </Col>
                           )}
                       </Col>
@@ -818,13 +804,6 @@ function LocationTypes() {
                               onRemove={(data) => setCustomerGroupsEdit(data)}
                               disable
                             />
-                            <div className="position-relative">
-                              {" "}
-                              <button className="add-location-icon">
-                                {" "}
-                                <img src={addLocation} className alt="" />{" "}
-                              </button>{" "}
-                            </div>
                           </Col>
                         )}
                       <Col lg={6}>
@@ -919,17 +898,6 @@ function LocationTypes() {
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addLocation}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
 
                               <Col lg={12}>

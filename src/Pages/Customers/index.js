@@ -592,29 +592,6 @@ function Customers() {
                             // disablePreSelectedValues={ActionType === "view"}
                             disable={ActionType === "view"}
                           />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addLocation} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
-                          {/* <Form.Select
-                            onChange={(e) => setCustCity(e.target.value)}
-                            value={CustCity}
-                            disabled={ActionType === "view"}
-                          >
-                            <option>Select City</option>
-                            {allCity?.results?.map((cityData) => {
-                              return (
-                                <>
-                                  <option value={cityData.id}>
-                                    {cityData.name}
-                                  </option>
-                                </>
-                              );
-                            })}
-                          </Form.Select> */}
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
@@ -629,13 +606,6 @@ function Customers() {
                             // disablePreSelectedValues={ActionType === "view"}
                             disable={ActionType === "view"}
                           />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addLocation} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
                         </Form.Group>
                       </Col>
 

@@ -977,11 +977,6 @@ function Cities() {
                                 onSelect={(data) => setCityCustomer(data)}
                                 onRemove={(data) => setCityCustomer(data)}
                               />
-                              <div className="position-relative">
-                                <button className="add-location-icon">
-                                  <img src={addLocation} className alt="" />
-                                </button>
-                              </div>
                             </Form.Group>
                           </Col>
                         </>
@@ -1118,11 +1113,6 @@ function Cities() {
                                     onSelect={(data) => setCityCustomer(data)}
                                     onRemove={(data) => setCityCustomer(data)}
                                   />
-                                  <div className="position-relative">
-                                    <button className="add-location-icon">
-                                      <img src={addLocation} className alt="" />
-                                    </button>
-                                  </div>
                                 </Form.Group>
                               </Col>
                             </>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import {
   Col,
@@ -16,7 +16,6 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import moment from "moment";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import addListIcon from "../../assets/images/add_location.svg";
 import Header from "../../Components/Header";
 import "../../Css/ZoneTypes.css";
 import "react-toastify/dist/ReactToastify.css";
@@ -51,7 +50,6 @@ function Zones() {
   const { total = 0, page = 1 } = allZoneType
   const { allCustomer } = useSelector((state) => state.userReducer);
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
-  const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const [show, setShow] = useState(false);
 
   const handleClose = () => setShow(false);
@@ -100,6 +98,7 @@ function Zones() {
 
   useEffect(() => {
     dispatch(getAllCustomers());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -390,6 +389,8 @@ function Zones() {
     }
   }, [allZoneType, ZoneTypeCreatedByFilter]);
 
+  useEffect(() => { setCurrentPage(page) }, [page])
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -437,17 +438,6 @@ function Zones() {
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addListIcon}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
                               <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>

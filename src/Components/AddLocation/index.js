@@ -382,13 +382,6 @@ const AddLocation = (props) => {
                       onSelect={(data) => setCustomerGroups(data)}
                       onRemove={(data) => setCustomerGroups(data)}
                     />
-                    <div className="position-relative">
-                      {" "}
-                      <button className="add-location-icon">
-                        {" "}
-                        <img src={addLocation} className alt="" />{" "}
-                      </button>{" "}
-                    </div>
                   </Col>
                 )}
               </Row>

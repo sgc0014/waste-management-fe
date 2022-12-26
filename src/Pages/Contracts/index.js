@@ -686,7 +686,7 @@ function Contracts() {
           inx++;
         }
       }
-      InviteData.process = "update";
+      InviteData.process = oldemail === email ? "resend" : "update";
       setexistContactActionType("resend");
       dispatch(handleShowLoader(true));
       if (type === 'customerUser') {
@@ -1655,7 +1655,7 @@ function Contracts() {
                                     {
                                       <>
                                         <Row style={{ marginBottom: "8px" }}>
-                                          <Col lg={4}>
+                                          <Col lg={4} className="mb-3 mb-lg-0">
                                             <Form.Group
                                               className=" align-items-center"
                                               controlId=""
@@ -1675,7 +1675,7 @@ function Contracts() {
                                               />
                                             </Form.Group>
                                           </Col>
-                                          <Col lg={3}>
+                                          <Col lg={3} className="mb-3 mb-lg-0">
                                             <Form.Control
                                               disabled={ContractReadOnly}
                                               type="role"
@@ -1712,7 +1712,7 @@ function Contracts() {
                                                     variant=""
                                                     disabled={
                                                       contractActionType ===
-                                                      "view" || disableCutomerResend
+                                                      "view"
                                                     }
                                                     onClick={() =>
                                                       handleResendMemberInvitation(
@@ -1723,8 +1723,7 @@ function Contracts() {
                                                       )
                                                     }
                                                   >
-                                                    {" "}
-                                                    Resend{" "}
+                                                    Resend
                                                   </Button>
                                                   <Button
                                                     className="btn reset-password"
@@ -1759,7 +1758,7 @@ function Contracts() {
                                       </Col >
                                     </Row >
                                     <Row style={{ marginBottom: "8px" }}>
-                                      <Col lg={4}>
+                                      <Col lg={4} className="mb-3 mb-lg-0">
                                         <Form.Group
                                           className=" align-items-center"
                                           controlId=""
@@ -1779,7 +1778,7 @@ function Contracts() {
                                           />
                                         </Form.Group>
                                       </Col>
-                                      <Col lg={3}>
+                                      <Col lg={3} className="mb-3 mb-lg-0">
                                         <Form.Control
                                           disabled={ContractReadOnly}
                                           type="role"
@@ -1816,7 +1815,7 @@ function Contracts() {
                                                 variant=""
                                                 disabled={
                                                   contractActionType ===
-                                                  "view" || disableCutomerAdminResend
+                                                  "view"
                                                 }
                                                 onClick={() =>
                                                   handleResendMemberInvitation(
@@ -1827,8 +1826,7 @@ function Contracts() {
                                                   )
                                                 }
                                               >
-                                                {" "}
-                                                Resend{" "}
+                                                Resend
                                               </Button>
                                               <Button
                                                 className="btn reset-password"
@@ -1929,7 +1927,7 @@ function Contracts() {
                                                       variant=""
                                                       disabled={
                                                         contractActionType ===
-                                                        "view" || !data?.resend
+                                                        "view"
                                                       }
                                                       onClick={() =>
                                                         handleResendMemberInvitation(
@@ -1941,8 +1939,7 @@ function Contracts() {
                                                         )
                                                       }
                                                     >
-                                                      {" "}
-                                                      Resend{" "}
+                                                      Resend
                                                     </Button>
                                                     <Button
                                                       className="btn reset-password"
@@ -2817,7 +2814,7 @@ function Contracts() {
                                           {
                                             <>
                                               <Row style={{ marginBottom: "8px" }}>
-                                                <Col lg={5}>
+                                                <Col lg={5} className="mb-3 mb-lg-0">
                                                   <Form.Group
                                                     className=" align-items-center"
                                                     controlId=""
@@ -2836,7 +2833,7 @@ function Contracts() {
                                                     />
                                                   </Form.Group>
                                                 </Col>
-                                                <Col lg={5}>
+                                                <Col lg={5} className="mb-3 mb-lg-0">
                                                   <Form.Control
                                                     disabled={ContractReadOnly}
                                                     type="role"
@@ -2883,7 +2880,7 @@ function Contracts() {
                                             </Col >
                                           </Row >
                                           <Row style={{ marginBottom: "8px" }}>
-                                            <Col lg={5}>
+                                            <Col lg={5} className="mb-3 mb-lg-0">
                                               <Form.Group
                                                 className=" align-items-center"
                                                 controlId=""
@@ -2902,7 +2899,7 @@ function Contracts() {
                                                 />
                                               </Form.Group>
                                             </Col>
-                                            <Col lg={5}>
+                                            <Col lg={5} className="mb-3 mb-lg-0">
                                               <Form.Control
                                                 disabled={ContractReadOnly}
                                                 type="role"

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Col,
   Row,
@@ -14,7 +14,6 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import { CheckIsItAccessible } from "../../Helper.js";
-import addLocation from "../../assets/images/add_location.svg";
 import { MdOutlineAdd } from "react-icons/md";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -116,7 +115,6 @@ function Vehicles() {
   const [ActionType, setActionType] = useState("");
   const [SelectedSchedule, setSelectedSchedule] = useState("");
   const [ObjectOptions, setObjectOptions] = useState([]);
-  const [SearchFilter, setSearchFilter] = useState("");
   const [VehicleCreatedByFilter, setVehicleCreatedByFilter] = useState([]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [CustomersFilter, setCustomersFilter] = useState([]);
@@ -127,7 +125,6 @@ function Vehicles() {
   const [paginationMode, setPaginationMode] = useState("");
   const [queryString, setQueryString] = useState("")
   const [searchString, setSearchString] = useState("")
-  const [currentPage, setCurrentPage] = useState(1);
   const debouncedSearch = useDebounce(searchString, 600)
 
   const scheValue = {
@@ -332,13 +329,6 @@ function Vehicles() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
-
-  // const currentTableData = useMemo(() => {
-  //   dispatch(handleShowLoader(false));
-  //   const firstPageIndex = (CurrentPageVehicles - 1) * PageSize;
-  //   const lastPageIndex = firstPageIndex + PageSize;
-  //   return allVehicle?.results?.slice(firstPageIndex, lastPageIndex);
-  // }, [CurrentPageVehicles, allVehicle?.results, dispatch]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -830,6 +820,7 @@ function Vehicles() {
 
   useEffect(() => {
     dispatch(getAllVehicles(1, PageSize, "", debouncedSearch));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch])
 
   useEffect(() => {
@@ -850,7 +841,6 @@ function Vehicles() {
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    SetCurrentPageVehicles(page);
     dispatch(handleShowLoader(false));
     allVehicle?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
@@ -865,7 +855,10 @@ function Vehicles() {
       setVehicleCreatedByFilter(tempCreatedBy);
     }
     dispatch(handleShowLoader(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicle, CreatedByFilter]);
+
+  useEffect(() => { SetCurrentPageVehicles(page) }, [page])
 
   const applyFilter = (event) => {
     dispatch(handleShowLoader(true));
@@ -1024,11 +1017,6 @@ function Vehicles() {
                             // disablePreSelectedValues={ActionType === "view"}
                             disable={ActionType === "view"}
                           />
-                          <div className="position-relative">
-                            <button className="add-location-icon">
-                              <img src={addLocation} className alt="" />
-                            </button>
-                          </div>
                         </Form.Group>
                       </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
@@ -1049,15 +1037,6 @@ function Vehicles() {
                                 // disablePreSelectedValues={ActionType === "view"}
                                 disable={ActionType === "view"}
                               />
-                              <div className="position-relative">
-                                <button className="add-location-icon">
-                                  <img
-                                    src={addLocation}
-                                    className
-                                    alt="addLocation"
-                                  />
-                                </button>
-                              </div>
                             </Form.Group>
                           </Col>
                         </>
@@ -1088,13 +1067,6 @@ function Vehicles() {
                             onRemove={(data) => setVehicleObject(data)}
                             disable={ActionType === "view"}
                           />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addLocation} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
                         </Form.Group>
                       </Col>
 
@@ -1116,17 +1088,6 @@ function Vehicles() {
                                 // disablePreSelectedValues={ActionType === "view"}
                                 disable={ActionType === "view"}
                               />
-                              <div className="position-relative">
-                                {" "}
-                                <button className="add-location-icon">
-                                  {" "}
-                                  <img
-                                    src={addLocation}
-                                    className
-                                    alt=""
-                                  />{" "}
-                                </button>{" "}
-                              </div>
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
@@ -1141,17 +1102,6 @@ function Vehicles() {
                                 // disablePreSelectedValues={ActionType === "view"}
                                 disable={ActionType === "view"}
                               />
-                              <div className="position-relative">
-                                {" "}
-                                <button className="add-location-icon">
-                                  {" "}
-                                  <img
-                                    src={addLocation}
-                                    className
-                                    alt=""
-                                  />{" "}
-                                </button>{" "}
-                              </div>
                             </Form.Group>
                           </Col>
                           <Col lg={6}>
@@ -1166,17 +1116,6 @@ function Vehicles() {
                                 // disablePreSelectedValues={ActionType === "view"}
                                 disable={ActionType === "view"}
                               />
-                              <div className="position-relative">
-                                {" "}
-                                <button className="add-location-icon">
-                                  {" "}
-                                  <img
-                                    src={addLocation}
-                                    className
-                                    alt=""
-                                  />{" "}
-                                </button>{" "}
-                              </div>
                             </Form.Group>
                           </Col>
                         </Row>
@@ -1592,10 +1531,7 @@ function Vehicles() {
                         <HiFilter /> Filter
                       </Button>
                       {showFilterModal1 === true ? (
-                        <div
-                          className="filter-model filter-model-detail"
-                          show={showFilterModal1}
-                        >
+                        <div className="filter-model filter-model-detail">
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
@@ -1610,17 +1546,6 @@ function Vehicles() {
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addLocation}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
                               <Col lg={12}>
                                 <Form.Label>Cities</Form.Label>
@@ -1631,11 +1556,6 @@ function Vehicles() {
                                   onSelect={(data) => setFilterVehicleCity(data)}
                                   onRemove={(data) => setFilterVehicleCity(data)}
                                 />
-                                <div className="position-relative">
-                                  <button className="add-location-icon">
-                                    <img src={addLocation} className alt="" />
-                                  </button>
-                                </div>
                               </Col>
                               <Col lg={12}>
                                 <Form.Label>Status</Form.Label>

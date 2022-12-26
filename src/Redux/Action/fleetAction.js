@@ -32,9 +32,9 @@ export const getAllVehiclesResponse = (allVehicles) => {
 };
 
 // Get all vehicle groups
-export const getAllVehicleGroups = () => (dispatch) =>
+export const getAllVehicleGroups = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/fleet/allVehicleGroup/")
+    .get(`/fleet/allVehicleGroup/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllVehicleGroupsResponse(response.data)));
 
 export const getAllVehicleGroupsResponse = (allVehicleGroups) => {
