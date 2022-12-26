@@ -48,6 +48,14 @@ const StyledCheckbox = styled((props) => {
     color: isActive ? theme.palette.purple : theme.palette.grey.main,
   }
 }));
+const Typography5 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '12px',
+  fontWeight: 400,
+  lineHeight: '21.45px',
+  color: '#B5B5C3'
+}));
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
@@ -231,7 +239,12 @@ function EnhancedTableToolbar(props) {
       >
         <Box display={'flex'} flexDirection={'column'}>
           <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
-            <Button onClick={handleSelect} fullWidth variant={'contained'}>{isAllSelected ? 'Select' : 'Deselect'} all</Button>
+            <Button onClick={handleSelect} fullWidth >
+              <Typography5>
+
+                {isAllSelected ? 'Select' : 'Deselect'} all
+              </Typography5>
+            </Button>
 
           </Box>
           {headCells?.map(head => (
