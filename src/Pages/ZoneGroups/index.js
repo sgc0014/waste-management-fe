@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 // import axios from "axios";
 import {
   Col,
@@ -18,7 +18,6 @@ import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import addListIcon from "../../assets/images/add_location.svg";
 import "../../Css/LocationTypeGroup.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -285,7 +284,7 @@ function ZoneGroup() {
     if (ZoneGroupCreatedByFilter.length === 0) {
       setZoneGroupCreatedByFilter(tempCreatedBy);
     }
-  }, [allZoneGroups, ZoneGroupCreatedByFilter]);
+  }, [allZoneGroups, ZoneGroupCreatedByFilter, page]);
 
 
   /* end checkbox */
@@ -498,12 +497,6 @@ function ZoneGroup() {
                           //   setLocationTypeGroupLocation(data)
                           // }
                           />
-
-                          <div className="position-relative">
-                            <button className="add-location-icon">
-                              <img src={addListIcon} className alt="" />
-                            </button>
-                          </div>
                         </Form.Group>
                       </Col>
 
@@ -517,13 +510,6 @@ function ZoneGroup() {
                             onSelect={(data) => setCustomers(data)}
                             onRemove={(data) => setCustomers(data)}
                           />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addListIcon} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
                         </Col>
                       )}
                     </Row>
@@ -623,13 +609,6 @@ function ZoneGroup() {
                               onSelect={(data) => setEditZoneGroupedList(data)}
                               onRemove={(data) => setEditZoneGroupedList(data)}
                             />
-                            <div className="position-relative">
-                              {" "}
-                              <button className="add-location-icon">
-                                {" "}
-                                <img src={addListIcon} className alt="" />{" "}
-                              </button>{" "}
-                            </div>
                           </Form.Group>
                         </Col>
                       ) : (
@@ -647,13 +626,6 @@ function ZoneGroup() {
                             onRemove={(data) => setEditCustomers(data)}
                             disable={ActionType === "view"}
                           />
-                          <div className="position-relative">
-                            {" "}
-                            <div className="add-location-icon">
-                              {" "}
-                              <img src={addListIcon} className alt="" />{" "}
-                            </div>{" "}
-                          </div>
                         </Col>
                       )}
                     </Row>
@@ -754,17 +726,6 @@ function ZoneGroup() {
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addListIcon}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
                               <Col lg={12}>
                                 <Form.Group className=" " controlId="">
@@ -776,17 +737,6 @@ function ZoneGroup() {
                                     onSelect={(data) => setZonesFilter(data)}
                                     onRemove={(data) => setZonesFilter(data)}
                                   />
-                                  <div className="position-relative">
-                                    {" "}
-                                    <button className="add-location-icon">
-                                      {" "}
-                                      <img
-                                        src={addListIcon}
-                                        className
-                                        alt=""
-                                      />{" "}
-                                    </button>{" "}
-                                  </div>
                                 </Form.Group>
                               </Col>
                               <Col lg={12}>

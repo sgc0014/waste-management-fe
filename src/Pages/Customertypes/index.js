@@ -749,13 +749,6 @@ function Customertypes() {
                     // disablePreSelectedValues={ActionType === "view"}
                     disable={ActionType === "view"}
                   />
-                  <div className="position-relative">
-                    {" "}
-                    <button className="add-location-icon">
-                      {" "}
-                      <img src={addLocation} className alt="" />{" "}
-                    </button>{" "}
-                  </div>
                 </Form.Group>
               </Col>
               <Col lg={12}>
@@ -770,13 +763,6 @@ function Customertypes() {
                     // disablePreSelectedValues={ActionType === "view"}
                     disable={ActionType === "view"}
                   />
-                  <div className="position-relative">
-                    {" "}
-                    <button className="add-location-icon">
-                      {" "}
-                      <img src={addLocation} className alt="" />{" "}
-                    </button>{" "}
-                  </div>
                 </Form.Group>
               </Col>
 

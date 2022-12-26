@@ -163,7 +163,6 @@ const AddType = (props) => {
                       onSelect={(data) => setCustomerGroups(data)}
                       onRemove={(data) => setCustomerGroups(data)}
                     />
-                    <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                   </Col>
                 )}
               </Row>

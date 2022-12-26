@@ -537,16 +537,17 @@ const SideBar = () => {
                                 <img src={profileImage} alt="" />
                               </div>
                               <div className="user-detail-txt">
+                                <p>{localStorage.getItem("email")}</p>
                                 <h5>
-                                  <div>
+                                  {/* <div>
                                     {localStorage.getItem("first_name")}{" "}
                                     {localStorage.getItem("last_name")}
-                                  </div>
+                                  </div> */}
                                   <div className="user-admin">
                                     <p>{localStorage.getItem("userrole")}</p>
                                   </div>
                                 </h5>
-                                <p>{localStorage.getItem("email")}</p>
+
                               </div>
 
                             </div>

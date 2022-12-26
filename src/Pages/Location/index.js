@@ -27,7 +27,6 @@ import autoLocation from "../../assets/images/autoLocation.svg";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import locationicon from "../../assets/images/locationicon.svg";
-import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/LocationTable.css";
 import CustomPagination from "../../CustomPagination";
 import { useDispatch, useSelector } from "react-redux";
@@ -151,6 +150,7 @@ function Location() {
   useEffect(() => {
     dispatch(getLocationDetail(1, PageSize, "", debouncedSearch));
     setPaginationMode("search")
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch])
 
   useEffect(() => {
@@ -715,13 +715,6 @@ function Location() {
                             onSelect={(data) => handleAssignCustomer(data)}
                             onRemove={(data) => handleAssignCustomer(data)}
                           />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addLocation} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
                         </Col>
                       )}
 
@@ -984,11 +977,6 @@ function Location() {
                                 onRemove={(data) => handleEditAssignCustomer(data)}
                               />
                             )}
-                            <div className="position-relative">
-                              <button className="add-location-icon">
-                                <img src={addLocation} className alt="" />
-                              </button>
-                            </div>
                           </Form.Group>
                         </Col>
                       )}
@@ -1246,17 +1234,6 @@ function Location() {
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addLocation}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
                               <Col lg={12}>
                                 <Form.Label>Location Type</Form.Label>

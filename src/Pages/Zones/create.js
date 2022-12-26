@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Row, Form, Container, Button, Nav, Modal } from "react-bootstrap";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
@@ -13,7 +13,6 @@ import zoneIcon from "../../assets/images/activity_zone.svg";
 import deleteIcon from "../../assets/images/delete.svg";
 import activityZone from "../../assets/images/zone-polygon.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
-import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
@@ -99,9 +98,8 @@ const AddZone = () => {
   );
   const [paginationMode, setPaginationMode] = useState("")
   const [searchString, setSearchString] = useState("")
-  const [queryString, setQueryString] = useState("")
+  const [queryString] = useState("")
   const [MarkerIcon, setMarkerIcon] = useState("");
-  const [FilteredZones, setFilteredZones] = useState([]);
   const debouncedSearch = useDebounce(searchString, 600)
 
   const saveModelHandleClose = () => setModalShow(false);
@@ -128,22 +126,6 @@ const AddZone = () => {
     handleShow();
   };
 
-  // useEffect(() => {
-  //   setAccessTokenZoneTypes(localStorage.getItem("token"));
-  //   axios
-  //     .get(`${allZoneTypesUrl}`, {
-  //       headers: {
-  //         Accept: "application/json",
-  //         Authorization: `Bearer ${Token}`,
-  //       },
-  //     })
-  //     .then((response) => {
-  //       setallZoneTypes([...response.data.results]);
-  //     });
-  //   // getLocation();
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [zone]);
-
   useEffect(() => {
     if (allCustomer?.results?.length > 0) {
       let temp = [];
@@ -156,13 +138,6 @@ const AddZone = () => {
       setCustomersOptions(temp);
     }
   }, [allCustomer]);
-
-  // useEffect(() => {
-  //   dispatch(getZoneList(1, PageSize, "", ""));
-  //   return () => {
-  //     dispatch(setInitialVal());
-  //   }; // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [browserLocation]);
 
   const handledeleteZone = (deleteId) => {
     setDeleteId(deleteId);
@@ -407,13 +382,6 @@ const AddZone = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
 
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (CurrentPageZone - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return FilteredZones?.slice(firstPageIndex, lastPageIndex);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [CurrentPageZone, FilteredZones]);
-
   useEffect(() => {
     if (allVehicle?.results?.length > 0) {
       let temp = [];
@@ -438,6 +406,7 @@ const AddZone = () => {
   useEffect(() => {
     dispatch(handleShowLoader(false));
     setCurrentPageZone(page)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allZone]);
 
   const handleSearch = (search) => {
@@ -449,6 +418,10 @@ const AddZone = () => {
   useEffect(() => {
     dispatch(setInitialVal());
     dispatch(getZoneList(1, PageSize, "", debouncedSearch));
+    // return () => {
+    //   dispatch(setInitialVal());
+    // };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch])
 
   const handleAddressCoords = (data) => {
@@ -678,11 +651,6 @@ const AddZone = () => {
                                   onSelect={(data) => setSelectedVehicles(data)}
                                   onRemove={(data) => setSelectedVehicles(data)}
                                 />
-                                <div className="position-relative">
-                                  <button className="add-location-icon">
-                                    <img src={addLocation} className alt="" />
-                                  </button>
-                                </div>
                               </Form.Group>
                               <Form.Group
                                 className="mb-3 zone-type-created add-location-field"
@@ -702,11 +670,6 @@ const AddZone = () => {
                                     setSelectedVehicleGroups(data)
                                   }
                                 />
-                                <div className="position-relative">
-                                  <button className="add-location-icon">
-                                    <img src={addLocation} className alt="" />
-                                  </button>
-                                </div>
                               </Form.Group>
                               {CheckIsItAccessible(
                                 "assignCustomer",
@@ -726,17 +689,6 @@ const AddZone = () => {
                                       onSelect={(data) => setCustomers(data)}
                                       onRemove={(data) => setCustomers(data)}
                                     />
-                                    <div className="position-relative">
-                                      {" "}
-                                      <button className="add-location-icon">
-                                        {" "}
-                                        <img
-                                          src={addLocation}
-                                          className
-                                          alt=""
-                                        />{" "}
-                                      </button>{" "}
-                                    </div>
                                   </Form.Group>
                                 )}
                             </Col>
@@ -1048,11 +1000,6 @@ const AddZone = () => {
                           onRemove={(data) => setEditSelectedVehicle(data)}
                           disable={!MapEditMode}
                         />
-                        <div className="position-relative">
-                          <button className="add-location-icon">
-                            <img src={addLocation} className alt="" />
-                          </button>
-                        </div>
                       </Form.Group>
                       <Form.Group
                         className="mb-3 zone-type-created add-location-field vehicle-label"
@@ -1071,11 +1018,6 @@ const AddZone = () => {
                           }
                           disable={!MapEditMode}
                         />
-                        <div className="position-relative">
-                          <button href="#" className="add-location-icon">
-                            <img src={addLocation} className alt="" />
-                          </button>
-                        </div>
                       </Form.Group>
                       {CheckIsItAccessible("assignCustomer", "zone") && (
                         <Form.Group
@@ -1091,11 +1033,6 @@ const AddZone = () => {
                             onRemove={(data) => setEditCustomers(data)}
                             disable={!MapEditMode}
                           />
-                          <div className="position-relative">
-                            <button className="add-location-icon">
-                              <img src={addLocation} className alt="" />{" "}
-                            </button>
-                          </div>
                         </Form.Group>
                       )}
                     </Col>

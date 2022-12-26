@@ -452,13 +452,6 @@ function LocationTypeGroup() {
                               setLocationTypeGroupLocation(data)
                             }
                           />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addLocation} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
                         </Form.Group>
                       </Col>
 
@@ -694,17 +687,6 @@ function LocationTypeGroup() {
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addLocation}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
                               <Col lg={12}>
                                 <Form.Group
@@ -719,17 +701,6 @@ function LocationTypeGroup() {
                                     onSelect={(data) => setLocationFilter(data)}
                                     onRemove={(data) => setLocationFilter(data)}
                                   />
-                                  <div className="position-relative">
-                                    {" "}
-                                    <button className="add-location-icon">
-                                      {" "}
-                                      <img
-                                        src={addLocation}
-                                        className
-                                        alt=""
-                                      />{" "}
-                                    </button>{" "}
-                                  </div>
                                 </Form.Group>
                               </Col>
                               <Col lg={12}>
