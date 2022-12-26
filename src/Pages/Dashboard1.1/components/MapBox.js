@@ -19,6 +19,7 @@ import {
 } from '@react-google-maps/api';
 
 import './custom.css';
+import { useMemo } from 'react';
 
 const containerStyle = {
   width: '100%',
@@ -168,11 +169,14 @@ export default function MapBox() {
   });
   const { stateMarkers, loading } = useSelector((state) => state.filterReducer);
 
-  const markers = stateMarkers
-    .filter((el) => el?.GPSLAT !== 0)
-    .map((el) => {
-      return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
-    });
+  const markers = useMemo(() => {
+    return stateMarkers
+      .filter((el) => el?.GPSLAT !== 0)
+      .map((el) => {
+        return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
+      });
+  }, [stateMarkers]);
+
   const {
     selectedCity,
     selectedZone,
@@ -200,7 +204,7 @@ export default function MapBox() {
   }, []);
 
   React.useEffect(() => {
-    if (map) {
+    if (isLoaded) {
       const bounds = new window.google.maps.LatLngBounds();
 
       if (markers.length) {
@@ -208,14 +212,18 @@ export default function MapBox() {
           bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
         });
         map.fitBounds(bounds);
-        setZoom(7);
+        // setZoom(7);
       }
     }
-  }, [map, markers]);
+  }, [isLoaded, markers]);
 
   const onUnmount = React.useCallback(function callback(map) {
     setMap(null);
   }, []);
+
+  function handleZoomChanged() {
+    setZoom(this.getZoom());
+  }
 
   const handleExpandClick = () => {
     setExpanded(!expanded);
@@ -293,10 +301,10 @@ export default function MapBox() {
                   el.includes('Position')
                     ? 'Position'
                     : el.includes('Capacity')
-                      ? 'Capacity'
-                      : el.includes('Color')
-                        ? 'Color'
-                        : 'Size'
+                    ? 'Capacity'
+                    : el.includes('Color')
+                    ? 'Color'
+                    : 'Size'
                 )
                 .join(', ')}
           </Typography>
@@ -309,6 +317,7 @@ export default function MapBox() {
           zoom={zoom}
           onLoad={onLoad}
           onUnmount={onUnmount}
+          onZoomChanged={handleZoomChanged}
         >
           {/* <Polygon
             paths={paths}
@@ -332,29 +341,29 @@ export default function MapBox() {
                     position: mark['POSITION_OPEN']
                       ? 'Open'
                       : mark['POSITION_CLOSE']
-                        ? 'Close'
-                        : '',
+                      ? 'Close'
+                      : '',
                     size: mark['SIZE_240_360']
                       ? '240/360'
                       : mark['SIZE_770_1100']
-                        ? '770/1100'
-                        : '',
+                      ? '770/1100'
+                      : '',
                     color: mark['COLOR_BLUE']
                       ? 'BLUE'
                       : mark['COLOR_GREEN']
-                        ? 'GREEN'
-                        : mark['COLOR_ORANGE']
-                          ? 'ORANGE'
-                          : mark['COLOR_UNKNOWN']
-                            ? 'UNKNOWN'
-                            : '',
+                      ? 'GREEN'
+                      : mark['COLOR_ORANGE']
+                      ? 'ORANGE'
+                      : mark['COLOR_UNKNOWN']
+                      ? 'UNKNOWN'
+                      : '',
                     capacity: mark['CAPACITY_0']
                       ? '0%'
                       : mark['CAPACITY_50']
-                        ? '50%'
-                        : mark['CAPACITY_100']
-                          ? '100%'
-                          : '',
+                      ? '50%'
+                      : mark['CAPACITY_100']
+                      ? '100%'
+                      : '',
                     binCount: mark['BIN_UNIQUE'],
 
                     img_url: mark['PIC_URL']
