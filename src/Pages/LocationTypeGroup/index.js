@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Col,
   Row,
@@ -19,7 +19,6 @@ import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/LocationTypeGroup.css";
 import { AddLocation, AddType, AddGroup } from "../../Components";
 import {
@@ -30,6 +29,7 @@ import {
   getLocationDetail,
   updateSingleLocationGroup,
   deleteSelectedLocationGroups,
+  getAllCreatedByLocationGroup,
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import { ToastContainer, toast } from "react-toastify";
@@ -52,6 +52,7 @@ function LocationTypeGroup() {
     allLocation,
     successUpdatedSingleLocationGroup,
     successSelectedDeleteLocationGroup,
+    createdByLocationGroupList
   } = useSelector((state) => state.locationReducer);
   const { total = 0, page = 1 } = allLocationGroup
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -78,7 +79,6 @@ function LocationTypeGroup() {
   const [locationTypeGroupDeleteId, setLocationTypeGroupDeleteId] =
     useState("");
   const [CheckboxList, setCheckboxList] = useState([]);
-  const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const [createdByEdit, setCreatedByEdit] = useState("");
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
@@ -87,9 +87,7 @@ function LocationTypeGroup() {
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
-  const [LocationGroupCreatedByFilter, setLocationGroupCreatedByFilter] = useState([]);
   const [LocationFilter, setLocationFilter] = useState([]);
-  const [FilteredLocationGroups, setFilteredLocationGroups] = useState([]);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [queryString, setQueryString] = useState("")
@@ -126,32 +124,16 @@ function LocationTypeGroup() {
     setPaginationMode("search")
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch]);
-  //End Location Type Group
 
-  // const LocationTypeGroupTableData = useMemo(() => {
-  //   const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
-  //   const lastPageIndex = firstPageIndex + PageSize;
-  //   return FilteredLocationGroups?.slice(firstPageIndex, lastPageIndex);
-  // }, [CurrentPageLocationTypes, FilteredLocationGroups]);
+  useEffect(() => {
+    dispatch(getAllCreatedByLocationGroup())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  //End Location Type Group
 
   useEffect(() => {
     setCurrentPage(page)
-    let repeatedTempCreatedBy = [];
-    let tempCreatedBy = [];
-    setFilteredLocationGroups(allLocationGroup?.results);
-    allLocationGroup?.results?.forEach((data) => {
-      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
-        repeatedTempCreatedBy.push(data?.created_by?.username);
-        tempCreatedBy.push({
-          id: data?.created_by?.id,
-          name: data?.created_by?.username,
-        });
-      }
-    });
-    if (CreatedByFilter.length === 0) {
-      setLocationGroupCreatedByFilter(tempCreatedBy);
-    }
-  }, [allLocationGroup, CreatedByFilter])
+  }, [page])
 
   // Start Location Type Group  Edit
   const handleLocationTypeGroupEdit = (type, editId) => {
@@ -713,12 +695,12 @@ function LocationTypeGroup() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {LocationGroupCreatedByFilter?.map((data, key) => (
+                                  {createdByLocationGroupList?.map((data, key) => (
                                     <option
                                       key={key}
                                       value={data?.id}
                                     >
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Col,
   Row,
@@ -28,6 +28,7 @@ import {
   setInitialVal,
   deleteSelectedLocationTypes,
   saveLocationType,
+  getAllCreatedByLocationTypes,
 } from "../../Redux/Action/locationAction.js";
 import addLocation from "../../assets/images/add_location.svg";
 import { useDispatch, useSelector } from "react-redux";
@@ -48,13 +49,13 @@ function LocationTypes() {
     allLocationType,
     successSelectedDeleteLocationType,
     successAddLocationType,
+    createdByLocationTypeList
   } = useSelector((state) => state.locationReducer);
   const { total = 0, page = 1 } = allLocationType
   const dispatch = useDispatch();
 
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
     useState(false);
-  const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
 
   const [show, setShow] = useState(false);
 
@@ -139,6 +140,11 @@ function LocationTypes() {
     // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locationType, browserLocation]);
+
+  useEffect(() => {
+    dispatch(getAllCreatedByLocationTypes())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // Get All Location Types API
 
@@ -910,12 +916,12 @@ function LocationTypes() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {LocationTypeCreatedByFilter?.map((data, key) => (
+                                  {createdByLocationTypeList?.map((data, key) => (
                                     <option
                                       key={key}
                                       value={data?.id}
                                     >
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>

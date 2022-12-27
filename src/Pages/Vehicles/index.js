@@ -29,6 +29,7 @@ import {
   updateVehicle,
   deleteSingleVehicle,
   deleteSelectedVehicles,
+  getAllCreatedByVehicles,
 } from "../../Redux/Action/fleetAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import CustomPagination from "../../CustomPagination";
@@ -81,6 +82,7 @@ function Vehicles() {
     addNewVehicleError,
     updateVehicleError,
     currentAction,
+    createdByOfVehiclesList
   } = useSelector((state) => state.fleetReducer);
   const { total = 0, page = 1 } = allVehicle;
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -115,7 +117,6 @@ function Vehicles() {
   const [ActionType, setActionType] = useState("");
   const [SelectedSchedule, setSelectedSchedule] = useState("");
   const [ObjectOptions, setObjectOptions] = useState([]);
-  const [VehicleCreatedByFilter, setVehicleCreatedByFilter] = useState([]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterVehicleStatus, setFilterVehicleStatus] = useState("");
@@ -824,6 +825,11 @@ function Vehicles() {
   }, [browserLocation, debouncedSearch])
 
   useEffect(() => {
+    dispatch(getAllCreatedByVehicles())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
     let temp = [];
     allCustomer?.results?.forEach((data) => {
       temp.push({
@@ -837,26 +843,6 @@ function Vehicles() {
   // useEffect(() => {
   //   dispatch(getAllVehicles(1, PageSize, "", ""));
   // }, [browserLocation]);
-
-  useEffect(() => {
-    let repeatedTempCreatedBy = [];
-    let tempCreatedBy = [];
-    dispatch(handleShowLoader(false));
-    allVehicle?.results?.forEach((data) => {
-      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
-        repeatedTempCreatedBy.push(data?.created_by?.username);
-        tempCreatedBy.push({
-          id: data?.created_by?.id,
-          name: data?.created_by?.username,
-        });
-      }
-    });
-    if (CreatedByFilter.length === 0) {
-      setVehicleCreatedByFilter(tempCreatedBy);
-    }
-    dispatch(handleShowLoader(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allVehicle, CreatedByFilter]);
 
   useEffect(() => { SetCurrentPageVehicles(page) }, [page])
 
@@ -1580,11 +1566,11 @@ function Vehicles() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {VehicleCreatedByFilter?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
-                                      {data?.created_by?.email}
+                                  {createdByOfVehiclesList?.map((data) => {
+                                    return <option value={data?.id}>
+                                      {data?.username}
                                     </option>
-                                  ))}
+                                  })}
                                 </Form.Select>
                               </Col>
                             </Row>

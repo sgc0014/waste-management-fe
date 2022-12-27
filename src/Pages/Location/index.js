@@ -40,6 +40,7 @@ import {
   deleteLocationByModelId,
   deleteSelectedLocations,
   saveLocation,
+  getAllCreatedByLocation,
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -63,6 +64,7 @@ function Location() {
     deleteLocationById,
     successSelectedDeleteLocation,
     successAddLocation,
+    createdByLocationList
   } = useSelector((state) => state.locationReducer);
   const { total = 0, page = 1 } = allLocation
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -215,6 +217,7 @@ function Location() {
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
     getLocation();
+    dispatch(getAllCreatedByLocation())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -1264,12 +1267,12 @@ function Location() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {LocationCreatedByFilter?.map((data, key) => (
+                                  {createdByLocationList?.map((data, key) => (
                                     <option
                                       key={key}
                                       value={data?.id}
                                     >
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>
