@@ -15,7 +15,8 @@ import {
   useJsApiLoader,
   Marker,
   InfoWindow,
-  Polygon
+  Polygon,
+  LoadScript
 } from '@react-google-maps/api';
 
 import './custom.css';
@@ -186,7 +187,7 @@ export default function MapBox() {
   } = useSelector((state) => state.filterReducer);
   const [map, setMap] = React.useState(null);
 
-  const onLoad = React.useCallback(function callback(map) {
+  const onLoad = (map) => {
     // This is just an example of getting and using the map instance!!! don't just blindly copy!
     // const bounds = new window.google.maps.LatLngBounds();
 
@@ -201,10 +202,10 @@ export default function MapBox() {
     // map.fitBounds(bounds);
 
     setMap(map);
-  }, []);
+  };
 
   React.useEffect(() => {
-    if (isLoaded) {
+    if (isLoaded && map !== null) {
       const bounds = new window.google.maps.LatLngBounds();
 
       if (markers.length) {
@@ -215,11 +216,11 @@ export default function MapBox() {
         // setZoom(7);
       }
     }
-  }, [isLoaded, markers]);
+  }, [isLoaded, map, markers]);
 
-  const onUnmount = React.useCallback(function callback(map) {
+  const onUnmount = (map) => {
     setMap(null);
-  }, []);
+  };
 
   function handleZoomChanged() {
     setZoom(this.getZoom());
