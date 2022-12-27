@@ -126,6 +126,11 @@ function LocationTypeGroup() {
     setPaginationMode("search")
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch]);
+
+  useEffect(() => {
+    dispatch(getAllCreatedByLocationGroup())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   //End Location Type Group
 
   // const LocationTypeGroupTableData = useMemo(() => {

@@ -15,6 +15,15 @@ import {
   DELETE_SELECTED_LOCATION_TYPE,
   DELETE_SELECTED_LOCATION_GROUP,
   SUCCESS_ADD_LOCATION_DETAIL,
+  GET_ALL_CREATEDBY_OF_LOCATION_START,
+  GET_ALL_CREATEDBY_OF_LOCATION_ERROR,
+  GET_ALL_CREATEDBY_OF_LOCATION_SUCCESS,
+  GET_ALL_CREATEDBY_OF_LOCATION_TYPE_START,
+  GET_ALL_CREATEDBY_OF_LOCATION_TYPE_ERROR,
+  GET_ALL_CREATEDBY_OF_LOCATION_TYPE_SUCCESS,
+  GET_ALL_CREATEDBY_OF_LOCATION_GROUP_SUCCESS,
+  GET_ALL_CREATEDBY_OF_LOCATION_GROUP_ERROR,
+  GET_ALL_CREATEDBY_OF_LOCATION_GROUP_START,
 } from "./types.js";
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
@@ -206,6 +215,93 @@ export const getSelectedDeletedLocationGroupResponse = (
     type: DELETE_SELECTED_LOCATION_GROUP,
     payload: deleteSelectedLocationGroup,
   };
+};
+
+// GET ALL CREATED BY OF LOCATION
+const getAllCreatedByOfLocationStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_START,
+});
+
+const getAllCreatedByOfLocationError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_ERROR,
+  allCreatedByOfLocationError: error,
+});
+
+const getAllCreatedByOfLocationSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_SUCCESS,
+  createdByLocationList: response,
+});
+
+export const getAllCreatedByLocation = () => (dispatch) => {
+  dispatch(getAllCreatedByOfLocationStart());
+  axios
+    .get(`location/allUserOfLocation/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfLocationSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfLocationError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfLocationError(error.response));
+    });
+};
+
+// GET ALL CREATED BY OF LOCATION TYPE
+const getAllCreatedByOfLocationTypeStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_TYPE_START,
+});
+
+const getAllCreatedByOfLocationTypeError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_TYPE_ERROR,
+  allCreatedByOfLocationTypeError: error,
+});
+
+const getAllCreatedByOfLocationTypeSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_TYPE_SUCCESS,
+  createdByLocationTypeList: response,
+});
+
+export const getAllCreatedByLocationTypes = () => (dispatch) => {
+  dispatch(getAllCreatedByOfLocationTypeStart());
+  axios
+    .get(`location/allUserOfLocationType/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfLocationTypeSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfLocationTypeError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfLocationTypeError(error.response));
+    });
+};
+
+// GET ALL CREATED BY OF LOCATION GROUP
+const getAllCreatedByOfLocationGroupStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_GROUP_START,
+});
+
+const getAllCreatedByOfLocationGroupError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_GROUP_ERROR,
+  allCreatedByOfLocationGroupError: error,
+});
+
+const getAllCreatedByOfLocationGroupSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_GROUP_SUCCESS,
+  createdByLocationGroupList: response,
+});
+
+export const getAllCreatedByLocationGroup = () => (dispatch) => {
+  dispatch(getAllCreatedByOfLocationGroupStart());
+  axios
+    .get(`location/allUserOfLocationGroup/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfLocationGroupSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfLocationGroupError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfLocationGroupError(error.response));
+    });
 };
 
 export const setInitialVal = () => (dispatch) => {
