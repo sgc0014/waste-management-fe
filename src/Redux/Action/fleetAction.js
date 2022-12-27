@@ -17,6 +17,12 @@ import {
   ADD_NEW_VEHICLE_SUCCESS,
   UPDATE_VEHICLE_REQUEST,
   UPDATE_VEHICLE_ERROR,
+  GET_ALL_CREATEDBY_OF_VEHICLE_START,
+  GET_ALL_CREATEDBY_OF_VEHICLE_ERROR,
+  GET_ALL_CREATEDBY_OF_VEHICLE_SUCCESS,
+  GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_START,
+  GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_ERROR,
+  GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_SUCCESS,
 } from "./types.js";
 
 // Get all vehicles
@@ -208,6 +214,63 @@ export const deletedSelectedVehicles = (deleteSelectedVehicles) => {
   return { type: DELETE_MULTIPLE_VEHICLES, payload: deleteSelectedVehicles };
 };
 
+// GET ALL CREATED BY OF VEHICLE
+const getAllCreatedByOfVehiclesStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_VEHICLE_START,
+});
+
+const getAllCreatedByOfVehiclesError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_VEHICLE_ERROR,
+  allCreatedByOfVehiclesError: error,
+});
+
+const getAllCreatedByOfVehiclesSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_VEHICLE_SUCCESS,
+  createdByOfVehiclesList: response,
+});
+
+export const getAllCreatedByVehicles = () => (dispatch) => {
+  dispatch(getAllCreatedByOfVehiclesStart());
+  axios
+    .get(`fleet/allUserOfVehicle/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfVehiclesSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfVehiclesError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfVehiclesError(error.response));
+    });
+};
+
+// GET ALL CREATED BY OF VEHICLE GROUP
+const getAllCreatedByOfVehiclesGroupsStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_START,
+});
+
+const getAllCreatedByOfVehiclesGroupsError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_ERROR,
+  allCreatedByOfVehiclesGroupsError: error,
+});
+
+const getAllCreatedByOfVehiclesGroupsSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_SUCCESS,
+  createdByOfVehiclesGroupsList: response,
+});
+
+export const getAllCreatedByVehiclesGroups = () => (dispatch) => {
+  dispatch(getAllCreatedByOfVehiclesGroupsStart());
+  axios
+    .get(`fleet/allUserOfVehicleGroup/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfVehiclesGroupsSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfVehiclesGroupsError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfVehiclesGroupsError(error.response));
+    });
+};
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     // dispatch({ type: GET_SUCCESS_ADDED_VEHICLE, payload: {} }),

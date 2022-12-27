@@ -31,6 +31,7 @@ import {
   updateZoneGroup,
   getSingleZoneGroup,
   deleteSingleZoneGroup,
+  getAllCreatedByZoneGroup,
 } from "../../Redux/Action/zoneAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomPagination from "../../CustomPagination";
@@ -51,6 +52,7 @@ function ZoneGroup() {
     SuccessUpdateZoneGroup,
     SingleZoneGroup,
     SuccessDeleteZoneGroup,
+    createdByOfZoneGroupList
   } = useSelector((state) => state.zoneReducer);
   const { total = 0, page = 1 } = allZoneGroups
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -269,6 +271,11 @@ function ZoneGroup() {
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
+    dispatch(getAllCreatedByZoneGroup())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
     setCurrentPage(page)
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
@@ -305,24 +312,7 @@ function ZoneGroup() {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessDeleteSelectedZoneGroup]);
   /* end checkbox functionality */
-  // ---------------
 
-  // ---------------
-  // const handleRemoveGroupedLocation = (id) => {
-  //   setLocationTypeGroupLocation((locationTypeGroupLocation) =>
-  //     locationTypeGroupLocation.filter((locationGroupLoc) => {
-  //       return locationGroupLoc.id !== id;
-  //     })
-  //   );
-  // };
-
-  // const handleRemoveEditGroupedLocation = (id) => {
-  //   setEditZoneGroupedList((EditZoneGroupedList) =>
-  //     EditZoneGroupedList.filter((locationGroupLoc) => {
-  //       return locationGroupLoc.id !== id;
-  //     })
-  //   );
-  // };
 
   const handleCreateZoneGroup = (buttontype) => {
     setZoneGroupBtnType(buttontype);
@@ -749,9 +739,9 @@ function ZoneGroup() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {ZoneGroupCreatedByFilter?.map((data) => (
+                                  {createdByOfZoneGroupList?.map((data) => (
                                     <option value={data?.id}>
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>

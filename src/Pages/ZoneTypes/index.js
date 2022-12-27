@@ -26,6 +26,7 @@ import {
   getZoneTypesList,
   setInitialVal,
   deleteSelectedZoneType,
+  getAllCreatedByZoneType,
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
 import {
@@ -44,7 +45,7 @@ function Zones() {
   const baseZoneTypesurl =
     process.env.REACT_APP_BASE_API_URL + `zone/addZoneType/`;
   const dispatch = useDispatch();
-  const { allZoneType, SuccessDeleteSelectedZoneType } = useSelector(
+  const { allZoneType, SuccessDeleteSelectedZoneType, createdByOfZoneTypeList } = useSelector(
     (state) => state.zoneReducer
   );
   const { total = 0, page = 1 } = allZoneType
@@ -98,6 +99,7 @@ function Zones() {
 
   useEffect(() => {
     dispatch(getAllCustomers());
+    dispatch(getAllCreatedByZoneType())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -449,9 +451,9 @@ function Zones() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {ZoneTypeCreatedByFilter?.map((data) => (
+                                  {createdByOfZoneTypeList?.map((data) => (
                                     <option value={data?.id}>
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>

@@ -29,6 +29,7 @@ import {
   updateSingleVehicleGroup,
   deleteSingleVehicleGroup,
   deleteSelectedVehicleGroups,
+  getAllCreatedByVehiclesGroups,
 } from "../../Redux/Action/fleetAction.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { ToastContainer, toast } from "react-toastify";
@@ -72,6 +73,7 @@ function VehicleGroups() {
     successUpdatedVehicleGroup,
     deletedSingleVehicleGroup,
     deletedSelectedVehicleGroup,
+    createdByOfVehiclesGroupsList
   } = useSelector((state) => state.fleetReducer);
 
   const { total = 0, page = 1 } = allVehicleGroup
@@ -107,7 +109,6 @@ function VehicleGroups() {
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterVehicleCity, setFilterVehicleCity] = useState([]);
   const [FilterVehicleStatus, setFilterVehicleStatus] = useState("");
-  const [VehicleCreatedByFilter, setVehicleCreatedByFilter] = useState([]);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [queryString, setQueryString] = useState("")
@@ -152,6 +153,11 @@ function VehicleGroups() {
     setPaginationMode("search")
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
+
+  useEffect(() => {
+    dispatch(getAllCreatedByVehiclesGroups())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     let temp = [];
@@ -1418,9 +1424,9 @@ function VehicleGroups() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {VehicleCreatedByFilter?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
-                                      {data?.created_by?.email}
+                                  {createdByOfVehiclesGroupsList?.map((data) => (
+                                    <option value={data?.id}>
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>

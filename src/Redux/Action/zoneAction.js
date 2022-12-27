@@ -15,6 +15,12 @@ import {
   SUCCESS_DELETE_SINGLE_ZONE_GROUP,
   UPDATE_SINGLE_ZONE_DETAIL_REQUEST,
   UPDATE_SINGLE_ZONE_DETAIL_ERROR,
+  GET_ALL_CREATEDBY_OF_ZONETYPE_SUCCESS,
+  GET_ALL_CREATEDBY_OF_ZONETYPE_ERROR,
+  GET_ALL_CREATEDBY_OF_ZONETYPE_START,
+  GET_ALL_CREATEDBY_OF_ZONEGROUP_START,
+  GET_ALL_CREATEDBY_OF_ZONEGROUP_ERROR,
+  GET_ALL_CREATEDBY_OF_ZONEGROUP_SUCCESS,
 } from "./types.js";
 
 // Get zone types
@@ -174,6 +180,64 @@ export const getDeleteSingleZoneGroupResponse = (updateSingleZone) => {
     type: SUCCESS_DELETE_SINGLE_ZONE_GROUP,
     payload: updateSingleZone,
   };
+};
+
+// GET ALL CREATED BY OF ZONE TYPE
+const getAllCreatedByOfZoneTypeStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_ZONETYPE_START,
+});
+
+const getAllCreatedByOfZoneTypeError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_ZONETYPE_ERROR,
+  allCreatedByOfGroupTypeError: error,
+});
+
+const getAllCreatedByOfZoneTypeSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_ZONETYPE_SUCCESS,
+  createdByOfZoneTypeList: response,
+});
+
+export const getAllCreatedByZoneType = () => (dispatch) => {
+  dispatch(getAllCreatedByOfZoneTypeStart());
+  axios
+    .get(`zone/allUserOfZoneType/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfZoneTypeSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfZoneTypeError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfZoneTypeError(error.response));
+    });
+};
+
+// GET ALL CREATED BY OF ZONE GROUP
+const getAllCreatedByOfZoneGroupStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_ZONEGROUP_START,
+});
+
+const getAllCreatedByOfZoneGroupError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_ZONEGROUP_ERROR,
+  allCreatedByOfZoneGroupError: error,
+});
+
+const getAllCreatedByOfZoneGroupSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_ZONEGROUP_SUCCESS,
+  createdByOfZoneGroupList: response,
+});
+
+export const getAllCreatedByZoneGroup = () => (dispatch) => {
+  dispatch(getAllCreatedByOfZoneGroupStart());
+  axios
+    .get(`zone/allUserOfZoneGroup/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfZoneGroupSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfZoneGroupError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfZoneGroupError(error.response));
+    });
 };
 
 export const setInitialVal = () => (dispatch) => {
