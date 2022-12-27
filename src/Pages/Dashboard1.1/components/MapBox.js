@@ -6,6 +6,7 @@ import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
 import Avatar from '@mui/material/Avatar';
+import ImageIcon from '@mui/icons-material/Image';
 
 import moment from 'moment';
 
@@ -18,6 +19,7 @@ import {
 } from '@react-google-maps/api';
 
 import './custom.css';
+import { useMemo } from 'react';
 
 const containerStyle = {
   width: '100%',
@@ -29,9 +31,26 @@ const center = {
   lng: 34.7622266
 };
 
+const StyledTypo = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 600,
+  fontSize: '12px',
+  lineHeight: '19px'
+}));
+const Content = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontSize: '12px',
+  lineHeight: '19px'
+}));
+
 const CustomMarker = (props) => {
-  const [hoverInfoWindow, setHoverInfoWindow] = React.useState(false);
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
+
+  const { data, lat, lng, id, selectedMarker, setSelectedMarker } = props;
 
   const handleMouseOver = (e) => {
     setShowInfoWindow(true);
@@ -40,61 +59,99 @@ const CustomMarker = (props) => {
     setShowInfoWindow(false);
   };
 
-  const { data, lat, lng } = props;
-
   return (
     <Marker
       position={{ lat, lng }}
       onMouseOver={handleMouseOver}
       onMouseOut={handleMouseExit}
+      onClick={() => {
+        setSelectedMarker(id);
+      }}
     >
-      {showInfoWindow && (
+      {(showInfoWindow || selectedMarker === id) && (
         <InfoWindow
           visible={showInfoWindow}
-          onCloseClick={handleMouseExit}
+          onCloseClick={() => {
+            handleMouseExit();
+            setSelectedMarker(null);
+          }}
           options={{ minWidth: 150, maxWidth: 250 }}
         >
-          <table>
-            <tr>
-              <th>Truck No</th>
-              <td>{data.plate_id}</td>
-            </tr>
-            <tr>
-              <th>Date</th>
-              <td>{moment(data.datetime).format('YYYY-MM-DD')}</td>
-            </tr>
-            <tr>
-              <th>Time</th>
-              <td>{moment(data.datetime).format('hh:mm:ss')}</td>
-            </tr>
-            <tr>
-              <th>Color</th>
-              <td>{data.color}</td>
-            </tr>
-            <tr>
-              <th>Size</th>
-              <td>{data.size}</td>
-            </tr>
-            <tr>
-              <th>Capacity</th>
-              <td>{data.capcity}</td>
-            </tr>
-            <tr>
-              <th>Bin Count</th>
-              <td>{data.binCount}</td>
-            </tr>
-            <tr>
-              <th>Image</th>
-              <td>
-                <Avatar
-                  alt={data.plate_id}
-                  src={data.img_url}
-                  sx={{ width: 78, height: 78 }}
-                  variant="rounded"
-                />
-              </td>
-            </tr>
-          </table>
+          <Box>
+            <Avatar
+              alt={data.plate_id}
+              src={data.img_url}
+              sx={{
+                width: '100%',
+                height: 90,
+                marginTop: '10px',
+                marginBottom: '10px'
+              }}
+              variant="rounded"
+            >
+              <ImageIcon />
+            </Avatar>
+            <table>
+              <tr>
+                <th>
+                  <StyledTypo>Truck No</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.plate_id}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Date</StyledTypo>
+                </th>
+                <td>
+                  <Content>
+                    {moment(data.datetime).format('YYYY-MM-DD')}
+                  </Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Time</StyledTypo>
+                </th>
+                <td>
+                  <Content>{moment(data.datetime).format('hh:mm:ss')}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Color</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.color}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Size</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.size}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Capacity</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.capcity ?? '-'}</Content>
+                </td>
+              </tr>
+              <tr>
+                <th>
+                  <StyledTypo>Bin Count</StyledTypo>
+                </th>
+                <td>
+                  <Content>{data.binCount}</Content>
+                </td>
+              </tr>
+            </table>
+          </Box>
         </InfoWindow>
       )}
     </Marker>
@@ -104,6 +161,7 @@ const CustomMarker = (props) => {
 export default function MapBox() {
   const [expanded, setExpanded] = React.useState(false);
   const [zoom, setZoom] = React.useState(6);
+  const [selectedMarker, setSelectedMarker] = React.useState(null);
 
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
@@ -111,14 +169,21 @@ export default function MapBox() {
   });
   const { stateMarkers, loading } = useSelector((state) => state.filterReducer);
 
-  const markers = stateMarkers
-    .filter((el) => el?.GPSLAT !== 0)
-    .map((el) => {
-      return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
-    });
-  const { selectedCity, selectedZone, selectedVechile } = useSelector(
-    (state) => state.filterReducer
-  );
+  const markers = useMemo(() => {
+    return stateMarkers
+      .filter((el) => el?.GPSLAT !== 0)
+      .map((el) => {
+        return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
+      });
+  }, [stateMarkers]);
+
+  const {
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectedDate,
+    selectedMeasures
+  } = useSelector((state) => state.filterReducer);
   const [map, setMap] = React.useState(null);
 
   const onLoad = React.useCallback(function callback(map) {
@@ -139,7 +204,7 @@ export default function MapBox() {
   }, []);
 
   React.useEffect(() => {
-    if (map) {
+    if (isLoaded) {
       const bounds = new window.google.maps.LatLngBounds();
 
       if (markers.length) {
@@ -147,14 +212,18 @@ export default function MapBox() {
           bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
         });
         map.fitBounds(bounds);
-        setZoom(7);
+        // setZoom(7);
       }
     }
-  }, [map, markers]);
+  }, [isLoaded, markers]);
 
   const onUnmount = React.useCallback(function callback(map) {
     setMap(null);
   }, []);
+
+  function handleZoomChanged() {
+    setZoom(this.getZoom());
+  }
 
   const handleExpandClick = () => {
     setExpanded(!expanded);
@@ -215,6 +284,31 @@ export default function MapBox() {
             Vehicles: {selectedVechile?.join(', ')}
           </Typography>
         </Grid>
+        <Grid item xs={6} md={2}>
+          {selectedDate?.dateFrom && selectedDate?.dateTo && (
+            <Typography variant="body2" color="text.secondary">
+              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
+              {moment(selectedDate?.dateTo).format('D MMM YYYY')}
+            </Typography>
+          )}
+        </Grid>
+        <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            Measure:{' '}
+            {selectedMeasures &&
+              selectedMeasures
+                .map((el) =>
+                  el.includes('Position')
+                    ? 'Position'
+                    : el.includes('Capacity')
+                    ? 'Capacity'
+                    : el.includes('Color')
+                    ? 'Color'
+                    : 'Size'
+                )
+                .join(', ')}
+          </Typography>
+        </Grid>
       </Grid>
       {isLoaded ? (
         <GoogleMap
@@ -223,6 +317,7 @@ export default function MapBox() {
           zoom={zoom}
           onLoad={onLoad}
           onUnmount={onUnmount}
+          onZoomChanged={handleZoomChanged}
         >
           {/* <Polygon
             paths={paths}
@@ -237,6 +332,7 @@ export default function MapBox() {
                   lat={mark?.lat}
                   lng={mark?.lng}
                   onClick={onClickMarker}
+                  id={mark['EVENT_ID']}
                   data={{
                     lat: mark?.lat,
                     lng: mark?.lng,
@@ -272,6 +368,8 @@ export default function MapBox() {
 
                     img_url: mark['PIC_URL']
                   }}
+                  selectedMarker={selectedMarker}
+                  setSelectedMarker={setSelectedMarker}
                 />
               );
             })}

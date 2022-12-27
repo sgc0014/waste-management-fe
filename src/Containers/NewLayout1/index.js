@@ -67,10 +67,12 @@ const LayoutContainer = ({ children }) => {
   };
   const toggleExpand = () => {
     setExpand((prev) => !prev);
+    setActiveTab(null);
+
   };
 
   const handleClickAway = () => {
-    setActiveTab('');
+    setActiveTab(null);
     setTimeout(() => {
       setExpand(false);
     }, 200);

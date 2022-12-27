@@ -10,7 +10,13 @@ const palette = {
   },
   success: {
     main: "#41C76D"
+  },
+  purple: '#7239EA',
+  grey: {
+    main: '#D6D6D6'
   }
+
 };
+
 
 export default palette;

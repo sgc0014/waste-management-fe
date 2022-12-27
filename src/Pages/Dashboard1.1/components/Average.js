@@ -69,20 +69,14 @@ export default function CardOverview({
   data,
   options,
   currentValue,
-  setCurrentValue
+  setCurrentValue,
+  dateFilter = false
 }) {
   const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [averageOption, setAverageOption] = React.useState('Average Bin');
   const [personName, setPersonName] = React.useState([]);
-  const [filterCity, setFilterCity] = React.useState([]);
-  const [filterZone, setFilterZone] = React.useState([]);
-  const [filterVechile, setFilterVechile] = React.useState([]);
-
-  const { zones, destinations, vechiles } = useSelector(
-    (state) => state.filterReducer
-  );
 
   React.useEffect(() => {
     if (currentValue) {
@@ -111,76 +105,12 @@ export default function CardOverview({
   };
 
   const dispatch = useDispatch();
-  const handleCityFilter = (event, name) => {
-    const {
-      target: { value }
-    } = event;
-    if (name === 'destination') {
-      dispatch(
-        setFilter({
-          name: 'selectedCity',
-          value: value
-        })
-      );
-      setFilterCity(
-        // On autofill we get a stringified value.
-        typeof value === 'string' ? value.split(',') : value
-      );
-    }
-    if (name === 'vechile') {
-      dispatch(
-        setFilter({
-          name: 'selectedVechile',
-          value: value
-        })
-      );
-      setFilterVechile(
-        // On autofill we get a stringified value.
-        typeof value === 'string' ? value.split(',') : value
-      );
-    }
-    if (name === 'zone') {
-      dispatch(
-        setFilter({
-          name: 'selectedZone',
-          value: value
-        })
-      );
-      setFilterZone(
-        // On autofill we get a stringified value.
-        typeof value === 'string' ? value.split(',') : value
-      );
-    }
-  };
+
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
 
-  const handleReset = () => {
-    dispatch(
-      setFilter({
-        name: 'selectedCity',
-        value: []
-      })
-    );
-    dispatch(
-      setFilter({
-        name: 'selectedVechile',
-        value: []
-      })
-    );
-    dispatch(
-      setFilter({
-        name: 'selectedZone',
-        value: []
-      })
-    );
-  };
-  const handleApply = () => {
-    handleClose();
-    dispatch(filterStart());
-  };
   return (
-    <Card sx={{ maxWidth: 400, position: 'relative' }}>
+    <Card sx={{ position: 'relative' }}>
       <CardContent>
         <Box sx={{ display: 'flex' }}>
           <div>
@@ -188,7 +118,7 @@ export default function CardOverview({
               {title}
             </Typography>
           </div>
-          <FormControl sx={{ ml: 2, width: 175 }}>
+          <FormControl sx={{ ml: 2, width: 145 }}>
             <Select
               size="small"
               displayEmpty
@@ -258,7 +188,11 @@ export default function CardOverview({
           horizontal: 'right'
         }}
       >
-        <FilterMenu handleClose={handleClose} open={open} />
+        <FilterMenu
+          dateFilter={dateFilter}
+          handleClose={handleClose}
+          open={open}
+        />
       </Popover>
     </Card>
   );

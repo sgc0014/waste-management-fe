@@ -1,11 +1,25 @@
-import * as React from 'react';
-import { useEffect } from 'react';
-import PropTypes from 'prop-types';
-import { useDispatch, useSelector } from 'react-redux';
-import { styled, alpha } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 import { visuallyHidden } from '@mui/utils';
+import PropTypes from 'prop-types';
+import * as React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 // import Container from '@mui/material/Container';
+import ArchiveIcon from '@mui/icons-material/Archive';
+import EditIcon from '@mui/icons-material/Edit';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import FileCopyIcon from '@mui/icons-material/FileCopy';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import ImageIcon from '@mui/icons-material/Image';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Checkbox from '@mui/material/Checkbox';
+import Divider from '@mui/material/Divider';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Paper from '@mui/material/Paper';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -15,85 +29,43 @@ import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
-import Paper from '@mui/material/Paper';
-import Checkbox from '@mui/material/Checkbox';
-import FilterListIcon from '@mui/icons-material/FilterList';
-import Button from '@mui/material/Button';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import Divider from '@mui/material/Divider';
-import EditIcon from '@mui/icons-material/Edit';
-import ArchiveIcon from '@mui/icons-material/Archive';
-import FileCopyIcon from '@mui/icons-material/FileCopy';
-import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import ShareIcon from '@mui/icons-material/Share';
-import Avatar from '@mui/material/Avatar';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
-import axios from '../../axiosConfig1';
+import { FormControlLabel, Popover, Typography } from '@mui/material';
 import LayoutContainer from '../../Containers/NewLayout1';
+import axios from '../../axiosConfig1';
+import Share from './components/Share';
 
-const headCells = [
-  {
-    id: 'EVENT_ID',
-    numeric: false,
-    disablePadding: true,
-    sortable: true,
-    label: 'Event ID'
-  },
-  {
-    id: 'CITY',
-    numeric: false,
-    disablePadding: true,
-    sortable: true,
-    label: 'City'
-  },
-  {
-    id: 'ZONE',
-    numeric: false,
-    disablePadding: true,
-    sortable: true,
-    label: 'Zone'
-  },
-  {
-    id: 'PLATE_ID',
-    numeric: true,
-    disablePadding: false,
-    sortable: true,
-    label: 'License Plate ID'
-  },
-  {
-    id: 'START_TIME',
-    numeric: true,
-    disablePadding: false,
-    sortable: true,
-    label: 'Event Start'
-  },
-  {
-    id: 'END_TIME',
-    numeric: true,
-    disablePadding: false,
-    sortable: true,
-    label: 'Event End'
-  },
-  {
-    id: 'TOTAL_BINS',
-    numeric: true,
-    disablePadding: false,
-    sortable: false,
-    label: 'Total Bins'
-  },
-  {
-    id: 'actions',
-    numeric: true,
-    sortable: false,
-    disablePadding: false,
-    label: 'Actions'
+
+const StyledCheckbox = styled((props) => {
+  const { isActive, ...other } = props;
+  return <Checkbox {...other} />;
+})(({ theme, isActive }) => ({
+  borderRadius: '4px'
+  ,
+  '&>svg': {
+    color: isActive ? theme.palette.purple : theme.palette.grey.main,
   }
-];
+}));
+const Typography5 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '12px',
+  fontWeight: 400,
+  lineHeight: '21.45px',
+  color: '#B5B5C3'
+}));
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme, }) => ({
+  fontWeight: 400,
+  fontSize: '14px',
+  lineHeight: '19px',
+  color: '#7E8299',
+  textTransform: 'uppercase'
+}));
 
 function EnhancedTableHead(props) {
   const {
@@ -102,7 +74,9 @@ function EnhancedTableHead(props) {
     orderBy,
     numSelected,
     rowCount,
-    onRequestSort
+    onRequestSort,
+    headCells,
+    setHeadCells
   } = props;
 
   const createSortHandler = (property) => (event) => {
@@ -123,7 +97,7 @@ function EnhancedTableHead(props) {
             }}
           />
         </TableCell>
-        {headCells.map((headCell) => (
+        {headCells.filter(elem => elem?.visible).map((headCell) => (
           <TableCell
             key={headCell.id}
             align={headCell.numeric ? 'right' : 'left'}
@@ -165,7 +139,10 @@ EnhancedTableHead.propTypes = {
 };
 
 function EnhancedTableToolbar(props) {
-  const { numSelected } = props;
+  const { numSelected,
+    headCells,
+    setHeadCells
+  } = props;
 
   const generateCSV = async () => {
     alert('Generating CSV');
@@ -189,7 +166,37 @@ function EnhancedTableToolbar(props) {
         link.click();
       });
   };
+  const [anchorEl, setAnchorEl] = React.useState(null);
 
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popover' : undefined;
+
+  const hideHeader = (selected) => {
+    setHeadCells(headCells.map(head => {
+      return {
+        ...head,
+        visible: head?.id === selected?.id ? !selected?.visible : head?.visible
+      }
+    }))
+  }
+  const handleSelect = () => {
+    setHeadCells(headCells.map(head => {
+      return {
+        ...head,
+        visible: !isAllSelected ? false : true
+      }
+    }))
+  }
+  const isAllSelected = headCells?.find(el => !el?.visible)
+  console.log('isAllSelected', isAllSelected)
   return (
     <Toolbar
       sx={{
@@ -204,14 +211,65 @@ function EnhancedTableToolbar(props) {
         })
       }}
     >
-      <Button variant="outlined" startIcon={<FilterListIcon />}>
+      <Button variant="outlined" startIcon={<FilterListIcon />}
+        onClick={handleClick}
+      >
         Filter
       </Button>
+      <Popover
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left',
+        }}
+
+        PaperProps={{
+          sx: {
+            boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
+            borderRadius: '6px',
+            marginTop: '6px',
+            padding: '24px 2px 2px 19px',
+            width: '209px'
+
+          }
+        }}
+      >
+        <Box display={'flex'} flexDirection={'column'}>
+          <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
+            <Button onClick={handleSelect} fullWidth >
+              <Typography5>
+
+                {isAllSelected ? 'Select' : 'Deselect'} all
+              </Typography5>
+            </Button>
+
+          </Box>
+          {headCells?.map(head => (
+            <FormControlLabel sx={{
+              flexDirection: 'row-reverse',
+              marginRight: 0,
+              marginLeft: '0',
+              justifyContent: 'space-between'
+
+            }} control={<StyledCheckbox isActive={head?.visible} checked={head?.visible} onClick={() => hideHeader(head)}
+            />}
+              label={<CheckboxLabel>{head?.label}
+              </CheckboxLabel>
+              }
+            />
+
+          ))}
+
+
+
+        </Box>
+      </Popover>
       <div style={{ flexGrow: 1 }} />
 
-      <Button variant="contained" endIcon={<ShareIcon />} sx={{ ml: 2 }}>
-        Share
-      </Button>
+      <Share />
 
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF
@@ -224,7 +282,7 @@ function EnhancedTableToolbar(props) {
       >
         Save as CSV
       </Button>
-    </Toolbar>
+    </Toolbar >
   );
 }
 
@@ -290,7 +348,7 @@ const ExpandMore = styled((props) => {
 }));
 
 function TreeTable(props) {
-  const { row, onClick, isItemSelected, labelId } = props;
+  const { row, onClick, isItemSelected, labelId, headCells } = props;
 
   const [expanded, setExpanded] = React.useState(false);
 
@@ -328,7 +386,77 @@ function TreeTable(props) {
             }}
           />
         </TableCell>
-        <TableCell component="th" id={labelId} scope="row" padding="none">
+        {headCells?.filter(el => el?.visible).map(head => (
+          head?.id === 'EVENT_ID' ?
+            <TableCell component="th" id={labelId} scope="row" padding="none">
+              {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
+                <>
+                  <ExpandMore
+                    expand={expanded}
+                    onClick={handleExpandClick}
+                    endIcon={<ExpandMoreIcon />}
+                    aria-expanded={expanded}
+                    aria-label="show more"
+                    disableRipple
+                  >
+                    {row[head?.id]}
+                  </ExpandMore>
+                </>
+              ) : (
+                row[head?.id]
+              )}
+            </TableCell>
+            :
+            head?.id === 'TOTAL_BINS' ?
+              <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
+              :
+              head?.id === 'actions' ?
+                <TableCell align="right">
+                  <Button
+                    id="demo-customized-button"
+                    aria-controls={open ? 'demo-customized-menu' : undefined}
+                    aria-haspopup="true"
+                    aria-expanded={open ? 'true' : undefined}
+                    variant="contained"
+                    disableElevation
+                    onClick={handleClick}
+                    endIcon={<KeyboardArrowDownIcon />}
+                  >
+                    Options
+                  </Button>
+                  <StyledMenu
+                    id="demo-customized-menu"
+                    MenuListProps={{
+                      'aria-labelledby': 'demo-customized-button'
+                    }}
+                    anchorEl={anchorEl}
+                    open={open}
+                    onClose={handleClose}
+                  >
+                    <MenuItem onClick={handleClose} disableRipple>
+                      <EditIcon />
+                      Edit
+                    </MenuItem>
+                    <MenuItem onClick={handleClose} disableRipple>
+                      <FileCopyIcon />
+                      Duplicate
+                    </MenuItem>
+                    <Divider sx={{ my: 0.5 }} />
+                    <MenuItem onClick={handleClose} disableRipple>
+                      <ArchiveIcon />
+                      Archive
+                    </MenuItem>
+                    <MenuItem onClick={handleClose} disableRipple>
+                      <MoreHorizIcon />
+                      More
+                    </MenuItem>
+                  </StyledMenu>
+                </TableCell>
+                :
+                <TableCell align="right">{row[head?.id]}</TableCell>
+        ))}
+
+        {/* <TableCell component="th" id={labelId} scope="row" padding="none">
           {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
             <>
               <ExpandMore
@@ -392,7 +520,7 @@ function TreeTable(props) {
               More
             </MenuItem>
           </StyledMenu>
-        </TableCell>
+        </TableCell> */}
       </TableRow>
       {expanded ? (
         <TableRow>
@@ -425,10 +553,12 @@ function TreeTable(props) {
                                 src={row2['url']}
                                 sx={{ width: 148, height: 148 }}
                                 variant="rounded"
-                              />
+                              >
+                                <ImageIcon />
+                              </Avatar>
                             </a>
                           </TableCell>
-                          <TableCell>{}</TableCell>
+                          <TableCell>{ }</TableCell>
                         </TableRow>
                       );
                     });
@@ -437,9 +567,9 @@ function TreeTable(props) {
                   return (
                     <TableRow>
                       <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
-                      <TableCell>{}</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
+                      <TableCell>{ }</TableCell>
                     </TableRow>
                   );
                 })}
@@ -459,6 +589,81 @@ export default function EnhancedTable() {
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const [headCells, setHeadCells] = React.useState([
+    {
+      id: 'EVENT_ID',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Lift ID',
+      visible: true
+    },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'City',
+      visible: true
+
+    },
+    {
+      id: 'ZONE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Zone',
+      visible: true
+
+    },
+    {
+      id: 'PLATE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: 'License Plate ID',
+      visible: true
+
+    },
+    {
+      id: 'START_TIME',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: 'Event Start',
+      visible: true
+
+    },
+    {
+      id: 'END_TIME',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: 'Event End',
+      visible: true
+
+    },
+    {
+      id: 'TOTAL_BINS',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: 'Total Bins',
+      visible: true
+
+    },
+    {
+      id: 'actions',
+      numeric: true,
+      sortable: false,
+      disablePadding: false,
+      label: 'Actions',
+      visible: true
+
+    }
+  ]
+  )
+
 
   const {
     zones,
@@ -478,9 +683,7 @@ export default function EnhancedTable() {
   const { AuthData: authData } = useSelector((state) => state.filterReducer);
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    dispatch(filterReport());
-  }, [destinations]);
+
 
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
@@ -490,16 +693,16 @@ export default function EnhancedTable() {
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : destinations.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        );
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      );
 
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        )
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      )
       : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : [];
+        ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+        : [];
 
     const filterQueryParams = {
       bin_type: 'Waste_Bin_Lift',
@@ -587,9 +790,10 @@ export default function EnhancedTable() {
   };
 
   const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
+    const newRowsPerPage = parseInt(event.target.value, 10);
+    setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, rowsPerPage, order, orderBy));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
@@ -605,6 +809,8 @@ export default function EnhancedTable() {
             numSelected={selected.length}
             rows={reportsData.data}
             filterParamsData={filterParamsData}
+            headCells={headCells}
+            setHeadCells={setHeadCells}
           />
           <TableContainer>
             <Table
@@ -619,6 +825,8 @@ export default function EnhancedTable() {
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
                 rowCount={reportsData.data.length}
+                headCells={headCells}
+                setHeadCells={setHeadCells}
               />
               <TableBody>
                 {reportsData.data.map((row, index) => {
@@ -629,6 +837,7 @@ export default function EnhancedTable() {
                       onClick={handleClick}
                       isItemSelected={isSelected(row['EVENT_ID'])}
                       labelId={`enhanced-table-checkbox-${index}`}
+                      headCells={headCells}
                     />
                   );
                 })}

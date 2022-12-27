@@ -14,6 +14,7 @@ const MapboxPolygon = (props) => {
     const [lng, setlng] = useState(150.644);
     const [Layers, setLayers] = useState([]);
     const [mode, setMode] = useState('simple_select');
+    const [selectedFeatureId, setSelectedFeatureId] = useState("");
     const [layerdata, setlayerdata] = useState({
         type: 'FeatureCollection',
         features: [
@@ -82,13 +83,13 @@ const MapboxPolygon = (props) => {
     const onDrawSelectionChange = ({ features }) => {
         if (features.length > 0) {
             const feature = new GeoJsonModel(features[0]);
-            console.log("get id of polygon ==> ", feature.getId());
+            setSelectedFeatureId(feature.getId());
             //   dispatch(selectLayer(feature.getId()));
         } else {
             //   dispatch(selectLayer(null));
         }
     };
-    console.log("get current mode ==> ", mode);
+
     return (
         <div>
             <MapGL
@@ -105,10 +106,12 @@ const MapboxPolygon = (props) => {
                 >
                     <div className="marker temporary-marker"><span></span></div>
                 </Marker>
-                <Draw data={layerdata} mode={mode} onDrawModeChange={({ mode }) => setMode(mode)} onChange={(data) => setlayerdata(data)} onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
+                <Draw data={layerdata}
+                    mode={mode} modeOptions={{ featureId: selectedFeatureId || '' }}
+                    onDrawModeChange={({ mode }) => setMode(mode)}
+                    onChange={(data) => setlayerdata(data)} onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
             </MapGL>
         </div>
-
     );
 }
 

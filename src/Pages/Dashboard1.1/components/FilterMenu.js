@@ -3,6 +3,7 @@ import { Box, useTheme } from '@mui/system';
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
+import moment from 'moment';
 
 
 const ITEM_HEIGHT = 48;
@@ -37,31 +38,33 @@ function getStyles(name, personName, theme) {
         : theme.typography.fontWeightMedium
   };
 }
-function FilterMenu({ open, handleClose }) {
+function FilterMenu({ open, handleClose, dateFilter = false }) {
 
   const theme = useTheme();
 
   const [averageOption, setAverageOption] = React.useState('Average Bin');
   const [personName, setPersonName] = React.useState([]);
   const [filterCity, setFilterCity] = React.useState([]);
+  const [filterDate, setFilterDate] = React.useState('');
   const [filterZone, setFilterZone] = React.useState([]);
   const [filterVechile, setFilterVechile] = React.useState([]);
 
 
 
 
-  const { zones, destinations, vechiles, selectedCity, selectedZone, selectedVechile } = useSelector((state) => state.filterReducer);
+  const { zones, destinations, vechiles, selectedCity, selectedZone, selectedVechile, selectedRange } = useSelector((state) => state.filterReducer);
 
   useEffect(() => {
     setFilterCity(selectedCity)
     setFilterZone(selectedZone)
     setFilterVechile(selectedVechile)
+    setFilterDate(selectedRange?.name)
 
-  }, [selectedCity, selectedVechile, selectedZone])
+  }, [selectedCity, selectedVechile, selectedZone, selectedRange])
 
   const dispatch = useDispatch()
 
-  const handleCityFilter = (value, name) => {
+  const handleCityFilter = (value, name, dateType) => {
 
     if (name === 'destination') {
 
@@ -100,6 +103,26 @@ function FilterMenu({ open, handleClose }) {
         typeof value === 'string' ? value.split(',') : value
       );
     }
+    if (name === 'date') {
+      console.log('value', value)
+      dispatch(setFilter(
+        {
+          name: "selectedDate",
+          value: {
+            name: '2022',
+            dateFrom: value[0].format('YYYY-MM-DD'),
+            dateTo: value[1].format('YYYY-MM-DD')
+          }
+        }))
+      dispatch(setFilter(
+        {
+          name: "selectedRange",
+          value: {
+            name: dateType
+          }
+        }))
+
+    }
 
   };
 
@@ -128,11 +151,65 @@ function FilterMenu({ open, handleClose }) {
     dispatch(filterStart())
   }
 
+  const calendarChip = [
+    {
+      name: 'Last Week',
+      value: [
+        moment().subtract(7, 'days'),
+        moment(),
+
+      ]
+    },
+    {
+      name: 'Last Month',
+      value: [
+        moment().subtract(30, 'days'),
+        moment(),
+
+      ]
+    },
+
+  ]
   return (
     <Box sx={{ p: 1 }}>
       <Typography sx={{ p: 2 }}>Filter Option</Typography>
 
       <Grid container direction="column" spacing={2}>
+        {dateFilter && <Grid item xs={6}>
+          <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+            <FormLabel>Date</FormLabel>
+            <Select
+              size="small"
+              displayEmpty
+              value={filterDate}
+              onChange={(e) => {
+
+                setFilterDate(e.target.value)
+
+                const selectedDate = calendarChip.find(el => el.name === e.target.value)
+                if (selectedDate) {
+                  handleCityFilter(selectedDate?.value, 'date', selectedDate?.name)
+
+                }
+              }}
+              input={<OutlinedInput />}
+
+              MenuProps={MenuProps}
+              inputProps={{ 'aria-label': 'Without label' }}
+            >
+
+              {calendarChip.map((date) => (
+                <MenuItem
+                  key={date?.name}
+                  value={date?.name}
+                >
+                  {date?.name}
+                </MenuItem>
+              ))}
+            </Select>
+
+          </FormControl>
+        </Grid>}
         <Grid item xs={6}>
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>City</FormLabel>
@@ -237,7 +314,7 @@ function FilterMenu({ open, handleClose }) {
           Apply
         </Button>
       </Box>
-    </Box>
+    </Box >
   )
 }
 

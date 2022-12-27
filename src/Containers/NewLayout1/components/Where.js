@@ -119,6 +119,39 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
 
   // ]
 
+  const handleSelectAll = (name, value) => {
+    if (name.toLowerCase().includes('city')) {
+
+      dispatch(
+        setFilter({
+          name: 'selectedCity',
+          value: value?.filter((el) =>
+            el?.toLowerCase().includes(searchCity.toLowerCase())
+          )
+        })
+      );
+    } else if (name.toLowerCase().includes('zone')) {
+      dispatch(
+        setFilter({
+          name: 'selectedZone',
+          value: value?.filter((el) =>
+            el?.toLowerCase().includes(searchZone.toLowerCase())
+          )
+        })
+      );
+    } else {
+      dispatch(
+        setFilter({
+          name: 'selectedVechile',
+          value: value?.filter((el) =>
+            el?.toLowerCase().includes(searchVechile.toLowerCase())
+          )
+        })
+      );
+    }
+
+  }
+
   return (
     <div ref={anchorRef}>
       <Box>
@@ -189,22 +222,25 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                 p={'9px 24px'}
                 sx={{ borderRadius: '30px' }}
                 boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-                width={'1107px'}
+                width={'800px'}
               >
                 <Grid container spacing={1}>
                   <Grid
                     item
-                    xs={4}
+                    xs={6}
                     sx={{
                       borderRight: '1px solid #EBEBEB',
                       paddingRight: '15px'
                     }}
                   >
                     <DestinationHeader
+                      selected={selectedCity}
+                      options={destinations}
                       value={searchCity}
                       setValue={setSearchCity}
                       header={'Select city'}
                       buttonText={'Select All'}
+                      handleSelectAll={handleSelectAll}
                     />
                     <Grid
                       sx={{
@@ -316,7 +352,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                       </Typography5>
                     </Box>
                   </Grid>
-                  <Grid
+                  {/* <Grid
                     item
                     xs={4}
                     sx={{
@@ -330,6 +366,10 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                       flexDirection={'column'}
                       header={'Select Zone'}
                       buttonText={'Select All'}
+                      handleSelectAll={handleSelectAll}
+                      selected={selectedZone}
+                      options={zones}
+
                     />
                     <Box
                       sx={{
@@ -431,14 +471,17 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                         {selectedZone?.join(',')}
                       </Typography5>
                     </Box>
-                  </Grid>
-                  <Grid item xs={4} sx={{ paddingRight: '15px' }}>
+                  </Grid> */}
+                  <Grid item xs={6} sx={{ paddingRight: '15px' }}>
                     <DestinationHeader
                       value={searchVechile}
                       setValue={setSearchVechile}
                       flexDirection={'column'}
                       header={'Select Vechile'}
                       buttonText={'Select All'}
+                      handleSelectAll={handleSelectAll}
+                      selected={selectedVechile}
+                      options={vechiles}
                     />
 
                     <Box
@@ -559,7 +602,10 @@ const DestinationHeader = ({
   header,
   flexDirection,
   value,
-  setValue
+  setValue,
+  handleSelectAll,
+  selected,
+  options
 }) => {
   return (
     <Box
@@ -580,9 +626,10 @@ const DestinationHeader = ({
         <Button
           sx={{ padding: 0, marginTop: flexDirection ? '-10px' : '0' }}
           variant="text"
+          onClick={() => handleSelectAll(header, selected.length === options.length ? [] : options)}
         >
           <Typography5 sx={{ padding: 0 }}>
-            {buttonText ?? 'Select All'}
+            {selected.length === options.length ? 'Deselect All' : 'Select All'}
           </Typography5>
         </Button>
       </Box>
@@ -603,7 +650,7 @@ const DestinationHeader = ({
             height: '33px'
           }
         }}
-        placeholder="Search city"
+        placeholder={header ?? 'Search'}
       />
     </Box>
   );
