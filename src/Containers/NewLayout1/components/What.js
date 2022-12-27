@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import clsx from 'clsx';
@@ -15,12 +15,17 @@ import { Box } from '@mui/system';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 
-import { filterStart, filterReport, setFilter } from '../../../Redux/Action/filterAction';
+import {
+  filterStart,
+  filterReport,
+  setFilter,
+  setFilterControl
+} from '../../../Redux/Action/filterAction';
 import charger from '../../../assets/images/charger.svg';
 import styles from '../layout.module.css';
 import DoneIcon from '@mui/icons-material/Done';
 import ResetButton from './ResetButton';
-
+import { StyledTab, StyledTabs } from '../../../Components/CustomTabs';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -55,17 +60,31 @@ function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
   const location = useLocation();
-  const { measureOptions, selectedMeasures } = useSelector(state => state.filterReducer)
+  const { vechiles } = useSelector(
+    (state) => state.filterReducer
+  );
   const handleFilter = () => {
     if (location.pathname === '/dashboard') {
-      dispatch(filterStart());
+      if (vechiles.length) {
+        dispatch(filterStart());
+      }
     } else if (location.pathname === '/reports') {
-      dispatch(filterReport());
+      if (vechiles.length) {
+        dispatch(filterReport());
+      }
     }
-    toggleExpand();
-  };
-  const checkifAlreadyExists = (value) => selectedMeasures.includes(value)
 
+    toggleExpand();
+    setActiveTab(null);
+
+  };
+
+  const [value, setValue] = useState(0);
+
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
   return (
     <div ref={anchorRef}>
       <Box>
@@ -90,7 +109,7 @@ function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
             >
               <Typography color="black">What</Typography>
               <IconButton
-                onClick={handleFilter}
+                onClick={handleReset}
                 sx={{
                   background:
                     'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
@@ -174,52 +193,284 @@ function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
               component={Paper}
               p={'20px'}
               style={{ borderRadius: '30px' }}
-              width={'392px'}
+              width={'585px'}
               boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
             >
-              <ResetButton handleReset={handleReset} />
+              {console.log('value', value)}
+              <StyledTabs
+                value={value}
+                onChange={handleChange}
+                whatSection={true}
+              >
+                <StyledTab
+                  whatSection={true}
+                  label="Classes"
+                />
+                <StyledTab
+                  whatSection={true}
+                  label="Measures" />
+                <StyledTab
+                  whatSection={true}
+                  label="Power Analytics" />
 
-              <Box display={'flex'} flexDirection={'column'}>
-                {measureOptions.map((option) => (
-                  <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} p={'16px 0'} borderBottom={'1px solid #E2E2E2'}>
-                    <Typography3>
-                      {option?.name}
-                      {checkifAlreadyExists(option?.value) && <DoneIcon fontSize='small' style={{ color: '#41C76D', marginLeft: '9px' }} />}
-                    </Typography3>
-                    <Box display={'flex'} gap={'4px'}>
-                      <IconButton
-                        disabled={checkifAlreadyExists(option?.value)}
-                        onClick={() => {
-                          dispatch(setFilter({
-                            name: 'selectedMeasures',
-                            value: [...selectedMeasures, option?.value]
-                          }))
-                        }}
-                        sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
-                        <AddIcon />
-                      </IconButton>
-                      <IconButton
-                        disabled={!checkifAlreadyExists(option?.value)}
 
-                        onClick={() => {
-                          dispatch(setFilter({
-                            name: 'selectedMeasures',
-                            value: selectedMeasures?.filter(value => value !== option?.value)
-                          }))
-                        }} sx={{ border: '1px solid #5E5E5E', width: '32px', height: '32px' }}>
+              </StyledTabs>
+              {value === 0 ?
+                <ClassesComponent handleReset={handleReset} />
+                :
+                value === 1 ?
+                  <MeasuresComponent handleReset={handleReset} />
+                  :
+                  <PowerComponent handleReset={handleReset} />
 
-                        <RemoveIcon />
-                      </IconButton>
-                    </Box>
-                  </Box>
-                ))}
-              </Box>
+              }
+
             </Box>
           </Grow>
         )}
       </Popper>
     </div>
   );
+}
+
+export const ClassesComponent = ({ handleReset }) => {
+  const { vechiles, measureOptions, selectedMeasures } = useSelector(
+    (state) => state.filterReducer
+  );
+  const dispatch = useDispatch()
+  const checkifAlreadyExists = (value) => selectedMeasures.includes(value);
+
+
+  return (
+    <Box>
+      <ResetButton handleReset={handleReset} />
+
+      <Box display={'flex'} flexDirection={'column'}>
+        {measureOptions.map((option) => (
+          <Box
+            width={'100%'}
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'space-between'}
+            p={'16px 0'}
+            borderBottom={'1px solid #E2E2E2'}
+          >
+            <Typography3>
+              {option?.name}
+              {checkifAlreadyExists(option?.value) && (
+                <DoneIcon
+                  fontSize="small"
+                  style={{ color: '#41C76D', marginLeft: '9px' }}
+                />
+              )}
+            </Typography3>
+            <Box display={'flex'} gap={'4px'}>
+              <IconButton
+                disabled={checkifAlreadyExists(option?.value)}
+                onClick={() => {
+                  dispatch(
+                    setFilter({
+                      name: 'selectedMeasures',
+                      value: [...selectedMeasures, option?.value]
+                    })
+                  );
+                }}
+                sx={{
+                  border: '1px solid #5E5E5E',
+                  width: '32px',
+                  height: '32px'
+                }}
+              >
+                <AddIcon />
+              </IconButton>
+              <IconButton
+                disabled={!checkifAlreadyExists(option?.value)}
+                onClick={() => {
+                  dispatch(
+                    setFilter({
+                      name: 'selectedMeasures',
+                      value: selectedMeasures?.filter(
+                        (value) => value !== option?.value
+                      )
+                    })
+                  );
+                }}
+                sx={{
+                  border: '1px solid #5E5E5E',
+                  width: '32px',
+                  height: '32px'
+                }}
+              >
+                <RemoveIcon />
+              </IconButton>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  )
+}
+
+export const MeasuresComponent = ({ handleReset, value, handleToggle }) => {
+  const {
+    filterControl: {
+      totalLifts,
+      totalBins,
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+
+    } } = useSelector(
+      (state) => state.filterReducer
+    );
+  // setFilterControl
+  const measureOptions = [{
+    name: 'totalLifts',
+    value: totalLifts,
+    label: 'Total Lifts'
+
+  },
+  {
+    name: 'totalBins',
+    value: totalBins,
+    label: 'Total Bins'
+
+  },
+  {
+    name: 'binPosition',
+    value: binPosition,
+    label: 'Bin Position'
+
+  },
+  {
+    name: 'binSize',
+    value: binSize,
+    label: 'Bin Size'
+
+  },
+  {
+    name: 'binColor',
+    value: binColor,
+    label: 'Bin Color'
+
+  },
+  {
+    name: 'binCapacity',
+    value: binCapacity,
+    label: 'Bin Capacity'
+
+  }
+  ]
+  return (
+    <Box>
+      <ResetButton handleReset={handleReset} />
+
+      <Box display={'flex'} flexDirection={'column'}>
+        {measureOptions.map((option) => (
+          <ListItem {...option} />
+
+        ))}
+      </Box>
+    </Box>
+  )
+}
+export const PowerComponent = ({ handleReset, }) => {
+  const { filterControl: {
+
+    average,
+    totalVechile,
+    vechilePerformance
+  } } = useSelector(
+    (state) => state.filterReducer
+  );
+  const measureOptions = [{
+    name: 'average',
+    value: average,
+    label: 'Average'
+
+  },
+  {
+    name: 'totalVechile',
+    value: totalVechile,
+    label: 'Total Vechile'
+  },
+  {
+    name: 'vechilePerformance',
+    value: vechilePerformance,
+    label: 'Vechile Performance'
+  },
+
+  ]
+
+
+  return (
+    <Box>
+      <ResetButton handleReset={handleReset} />
+
+      <Box display={'flex'} flexDirection={'column'}>
+        {measureOptions.map((option) => (
+          <ListItem {...option} />
+        ))}
+      </Box>
+    </Box>
+  )
+}
+
+export const ListItem = ({ name, value, handleToggle, label }) => {
+  const dispatch = useDispatch()
+  return (
+    <Box
+      width={'100%'}
+      display={'flex'}
+      alignItems={'center'}
+      justifyContent={'space-between'}
+      p={'16px 0'}
+      borderBottom={'1px solid #E2E2E2'}
+    >
+      <Typography3>
+        {label}
+        {value && (
+          <DoneIcon
+            fontSize="small"
+            style={{ color: '#41C76D', marginLeft: '9px' }}
+          />
+        )}
+      </Typography3>
+      <Box display={'flex'} gap={'4px'}>
+        <IconButton
+          disabled={value}
+          onClick={() =>
+            dispatch(setFilterControl({
+              [name]: !value
+            }))
+          }
+          sx={{
+            border: '1px solid #5E5E5E',
+            width: '32px',
+            height: '32px'
+          }}
+        >
+          <AddIcon />
+        </IconButton>
+        <IconButton
+          disabled={!value}
+          onClick={() =>
+            dispatch(setFilterControl({
+              [name]: !value
+            }))
+          }
+          sx={{
+            border: '1px solid #5E5E5E',
+            width: '32px',
+            height: '32px'
+          }}
+        >
+          <RemoveIcon />
+        </IconButton>
+      </Box>
+    </Box >
+  )
 }
 
 export default What;
