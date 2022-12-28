@@ -153,7 +153,8 @@ export default function CardOverview({
           chart: {
             ...chartConfig,
             showLabels: '0',
-            showValues: '0'
+            showValues: '0',
+            plotToolText: '$label, $dataValue <br> $percentValue of total'
           },
           data: data
         }}
