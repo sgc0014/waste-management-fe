@@ -652,15 +652,15 @@ export default function EnhancedTable() {
       visible: true
 
     },
-    {
-      id: 'actions',
-      numeric: true,
-      sortable: false,
-      disablePadding: false,
-      label: 'Actions',
-      visible: true
+    // {
+    //   id: 'actions',
+    //   numeric: true,
+    //   sortable: false,
+    //   disablePadding: false,
+    //   label: 'Actions',
+    //   visible: true
 
-    }
+    // }
   ]
   )
 

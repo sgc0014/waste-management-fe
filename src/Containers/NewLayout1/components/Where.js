@@ -222,12 +222,12 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                 p={'9px 24px'}
                 sx={{ borderRadius: '30px' }}
                 boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-                width={'800px'}
+                width={'1107px'}
               >
                 <Grid container spacing={1}>
                   <Grid
                     item
-                    xs={6}
+                    xs={4}
                     sx={{
                       borderRight: '1px solid #EBEBEB',
                       paddingRight: '15px'
@@ -352,7 +352,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                       </Typography5>
                     </Box>
                   </Grid>
-                  {/* <Grid
+                  <Grid
                     item
                     xs={4}
                     sx={{
@@ -471,8 +471,8 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                         {selectedZone?.join(',')}
                       </Typography5>
                     </Box>
-                  </Grid> */}
-                  <Grid item xs={6} sx={{ paddingRight: '15px' }}>
+                  </Grid>
+                  <Grid item xs={4} sx={{ paddingRight: '15px' }}>
                     <DestinationHeader
                       value={searchVechile}
                       setValue={setSearchVechile}
