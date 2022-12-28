@@ -32,7 +32,13 @@ import {
   GET_ALL_CUSTOMER_ADMINS,
   GET_ALL_CUSTOMER_OWNERS,
   GET_ALL_SERVICE_PROVIDER_ADMINS,
-  GET_ALL_SERVICE_PROVIDER_OWNERS
+  GET_ALL_SERVICE_PROVIDER_OWNERS,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_START,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_ERROR,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_SUCCESS,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_START,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_ERROR,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS
 } from "../Action/types.js";
 
 const initialState = {
@@ -310,6 +316,54 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         successForgotPassword: action.payload,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_START:
+      return {
+        ...state,
+        createdByCustomerLoading: true,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_ERROR:
+      return {
+        ...state,
+        createdByCustomerLoading: false,
+        allCreatedByOfCustomerError: action.allCreatedByOfCustomerError,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_SUCCESS:
+      return {
+        ...state,
+        createdByCustomerLoading: false,
+        allCreatedByOfCustomerError: null,
+        createdByCustomerList: action.createdByCustomerList,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_START:
+      return {
+        ...state,
+        createdByCustomerTypeLoading: true,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_ERROR:
+      return {
+        ...state,
+        createdByCustomerTypeLoading: false,
+        allCreatedByOfCustomerTypeError: action.allCreatedByOfCustomerTypeError,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS:
+      return {
+        ...state,
+        createdByCustomerTypeLoading: false,
+        allCreatedByOfCustomerTypeError: null,
+        createdByCustomerTypeList: action.createdByCustomerTypeList,
         currentAction: action.type
       }
 

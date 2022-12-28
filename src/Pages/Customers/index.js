@@ -28,6 +28,7 @@ import {
   AddCustomer,
   getSingleCustomer,
   updateSelectedCustomer,
+  getAllCreatedByCustomer,
 } from "../../Redux/Action/userAction.js";
 import {
   getZoneList,
@@ -59,6 +60,7 @@ function Customers() {
     SingleCustomer,
     successUpdatedCustomer,
     successAddCustomerType,
+    createdByCustomerList
   } = useSelector((state) => state.userReducer);
   const { total = 0, page = 1 } = allCustomer
   const { allCity } = useSelector((state) => state.cityReducer);
@@ -296,6 +298,10 @@ function Customers() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
+  useEffect(() => {
+    dispatch(getAllCreatedByCustomer())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const handleSaveCustomer = (buttonType) => {
     setButtonType(buttonType);
     let requiredCheck = false;
@@ -494,6 +500,13 @@ function Customers() {
     }
   }
 
+  const handleFilterModal = () => {
+    if (!FilterModal) {
+      setFilterModal(true);
+      dispatch(getAllCustomerTypes());
+    } else setFilterModal(false);
+  }
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -547,15 +560,6 @@ function Customers() {
                             disabled={ActionType === "view"}
                           >
                             <option value="">Select type</option>
-                            {/* <option value="Admin">Admin</option>
-                            <option value="Operator">Operator</option>
-                            <option value="Zone Level Admin">
-                              Zone Level Admin
-                            </option>
-                            <option value="Service & Support">
-                              Service & Support
-                            </option>
-                            <option value="Reporter">Reporter</option> */}
                             {allCustomerType?.results?.map((cusData) => {
                               return (
                                 <>
@@ -763,71 +767,11 @@ function Customers() {
                       <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
 
-                    {/* <Button
-                      variant=""
-                      className="btn btn-filter"
-                      onClick={() => setshowFilterModal(true)}
-                    >
-                      <HiFilter /> Filter
-                    </Button>
-                    <Modal
-                      show={showFilterModal}
-                      className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}
-                    >
-                      <Modal.Header closeButton>
-                        <Modal.Title>Filter Options</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>
-                        <Form>
-                          <Row>
-                            <Col lg={12}>
-                              <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  <option value="1">One</option>
-                                  <option value="2">Two</option>
-                                  <option value="3">Three</option>
-                                </Form.Select>
-                              </Form.Group>
-                            </Col>
-
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
-                              <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
-                              </Form.Select>
-                            </Col>
-                          </Row>
-                        </Form>
-                      </Modal.Body>
-                      <Modal.Footer>
-                        <div className="model-footer-right">
-                          <Button
-                            className="btn-null"
-                            variant=""
-                            onClick={handleFilterModalClose}
-                          >
-                            Reset
-                          </Button>
-                          <Button
-                            className="btn-fill"
-                            variant=""
-                            onClick={handleClose}
-                          >
-                            Apply
-                          </Button>
-                        </div>
-                      </Modal.Footer>
-                    </Modal> */}
-
                     <div className="filter-box">
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => { setFilterModal(!FilterModal); dispatch(getAllCustomerTypes()); }}
+                        onClick={handleFilterModal}
                       >
                         <HiFilter /> Filter
                       </Button>
@@ -872,12 +816,12 @@ function Customers() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {CustomerCreatedByFilter?.map((data, key) => (
+                                  {createdByCustomerList?.map((data, key) => (
                                     <option
                                       key={key}
                                       value={data?.id}
                                     >
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>

@@ -141,11 +141,6 @@ function LocationTypes() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locationType, browserLocation]);
 
-  useEffect(() => {
-    dispatch(getAllCreatedByLocationTypes())
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
   // Get All Location Types API
 
   function createLocationTypes(type) {
@@ -454,6 +449,14 @@ function LocationTypes() {
       }
       dispatch(getLocationTypesList(page, PageSize));
     }
+  }
+
+  const handleFilterModal = () => {
+    if (!FilterModal) {
+      setFilterModal(true);
+      dispatch(getAllCustomers());
+      dispatch(getAllCreatedByLocationTypes());
+    } else setFilterModal(false)
   }
 
   return (
@@ -881,7 +884,7 @@ function LocationTypes() {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => { setFilterModal(!FilterModal); dispatch(getAllCustomers()); }}
+                        onClick={handleFilterModal}
                       >
                         <HiFilter /> Filter
                       </Button>

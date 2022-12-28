@@ -21,6 +21,9 @@ import {
   GET_ALL_CREATEDBY_OF_ZONEGROUP_START,
   GET_ALL_CREATEDBY_OF_ZONEGROUP_ERROR,
   GET_ALL_CREATEDBY_OF_ZONEGROUP_SUCCESS,
+  GET_ALL_CREATEDBY_OF_ZONE_START,
+  GET_ALL_CREATEDBY_OF_ZONE_ERROR,
+  GET_ALL_CREATEDBY_OF_ZONE_SUCCESS,
 } from "./types.js";
 
 // Get zone types
@@ -180,6 +183,35 @@ export const getDeleteSingleZoneGroupResponse = (updateSingleZone) => {
     type: SUCCESS_DELETE_SINGLE_ZONE_GROUP,
     payload: updateSingleZone,
   };
+};
+
+// GET ALL CREATED BY OF ZONE
+const getAllCreatedByOfZoneStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_ZONE_START,
+});
+
+const getAllCreatedByOfZoneError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_ZONE_ERROR,
+  allCreatedByOfZoneError: error,
+});
+
+const getAllCreatedByOfZoneSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_ZONE_SUCCESS,
+  createdByOfZoneList: response,
+});
+
+export const getAllCreatedByZone = () => (dispatch) => {
+  dispatch(getAllCreatedByOfZoneStart());
+  axios
+    .get(`zone/allUserOfZone/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfZoneSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfZoneError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfZoneError(error.response));
+    });
 };
 
 // GET ALL CREATED BY OF ZONE TYPE

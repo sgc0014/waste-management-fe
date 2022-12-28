@@ -18,6 +18,7 @@ import {
   deleteCustomerTypes,
   AddCustomer,
   getAllCustomerUsers,
+  getAllCreatedByCustomerType,
 } from "../../Redux/Action/userAction.js";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -55,6 +56,7 @@ function Customertypes() {
     successDeleteCustomerType,
     successUpdatedCustomerType,
     successAddCustomer,
+    createdByCustomerTypeList
   } = useSelector((state) => state.userReducer);
   const { total = 0, page = 1 } = allCustomerType
   const { allCity } = useSelector((state) => state.cityReducer);
@@ -121,6 +123,10 @@ function Customertypes() {
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
+
+  useEffect(() => {
+    dispatch(getAllCreatedByCustomerType())
+  }, [])
 
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
@@ -439,12 +445,12 @@ function Customertypes() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {CustomerCreatedByFilter?.map((data, key) => (
+                                  {createdByCustomerTypeList?.map((data, key) => (
                                     <option
                                       key={key}
                                       value={data?.id}
                                     >
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>

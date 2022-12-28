@@ -217,7 +217,6 @@ function Location() {
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
     getLocation();
-    dispatch(getAllCreatedByLocation())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -672,6 +671,15 @@ function Location() {
       }
       dispatch(getLocationDetail(page, PageSize));
     }
+  }
+
+  const handleFilterModal = () => {
+    if (!FilterModal) {
+      setFilterModal(true)
+      dispatch(getAllCustomers());
+      dispatch(getLocationTypesList());
+      dispatch(getAllCreatedByLocation());
+    } else setFilterModal(false)
   }
 
   return (
@@ -1217,7 +1225,7 @@ function Location() {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setFilterModal(!FilterModal)}
+                        onClick={handleFilterModal}
                       >
                         <HiFilter /> Filter
                       </Button>
