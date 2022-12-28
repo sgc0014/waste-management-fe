@@ -271,11 +271,6 @@ function ZoneGroup() {
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
-    dispatch(getAllCreatedByZoneGroup())
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  useEffect(() => {
     setCurrentPage(page)
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
@@ -400,6 +395,15 @@ function ZoneGroup() {
   const handleSearch = (search) => {
     let value = search.toLowerCase();
     setSearchString(value)
+  }
+
+  const handleFilterModal = () => {
+    if (!FilterModal) {
+      setFilterModal(true)
+      dispatch(getAllCustomers())
+      dispatch(getZoneList())
+      dispatch(getAllCreatedByZoneGroup())
+    } else setFilterModal(false)
   }
 
   const hanldePageChange = (page) => {
@@ -693,7 +697,7 @@ function ZoneGroup() {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setFilterModal(!FilterModal)}
+                        onClick={handleFilterModal}
                       >
                         <HiFilter /> Filter
                       </Button>

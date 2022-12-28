@@ -25,6 +25,7 @@ import {
   deleteZone,
   getSingleZone,
   updateSingleZone,
+  getAllCreatedByZone,
 } from "../../Redux/Action/zoneAction.js";
 import {
   getAllVehicles,
@@ -38,6 +39,7 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { HiFilter } from "react-icons/hi";
 
 const AddZone = () => {
   const browserLocation = useLocation();
@@ -50,6 +52,7 @@ const AddZone = () => {
     // SuccessUpdateZone,
     updateSingleZoneError,
     currentAction,
+    createdByOfZoneList
   } = useSelector((state) => state.zoneReducer);
   const { allVehicle, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
@@ -93,13 +96,15 @@ const AddZone = () => {
   const [EditCustomers, setEditCustomers] = useState([]);
   const [VehicleGroupOptions, setVehicleGroupOptions] = useState([]);
   const [SelectedVehicleGroups, setSelectedVehicleGroups] = useState([]);
-  const [editSelectedVehicleGroups, seteditSelectedVehicleGroups] = useState(
-    []
-  );
+  const [editSelectedVehicleGroups, seteditSelectedVehicleGroups] = useState([]);
   const [paginationMode, setPaginationMode] = useState("")
   const [searchString, setSearchString] = useState("")
-  const [queryString] = useState("")
+  const [queryString, setQueryString] = useState("")
   const [MarkerIcon, setMarkerIcon] = useState("");
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [ZoneFilterModal, setZoneFilterModal] = useState(false);
+  const [CustomersFilter, setCustomersFilter] = useState([]);
+  const [ZoneTypeFilter, setZoneTypeFilter] = useState([]);
   const debouncedSearch = useDebounce(searchString, 600)
 
   const saveModelHandleClose = () => setModalShow(false);
@@ -447,17 +452,37 @@ const AddZone = () => {
     }
   }
 
-  // const onPolygonDrawUpdate = (features) => {
-  //   let polygonArray = { ...PolygonFeature };
-  //   console.log("polygon feature lists ==> ", PolygonFeature);
-  //   PolygonFeature?.features?.length > 0 && PolygonFeature?.features.map((data, index) => {
-  //     if (data.id === features.id) {
-  //       polygonArray[index].geometry = features.geometry;
-  //     }
-  //   });
-  //   console.log("polygon array value ==> ", polygonArray);
-  // }
-  // console.log("below polygon feature lists ==> ", PolygonFeature);
+  const applyFilter = () => {
+    setPaginationMode("filter");
+    let tempCustomers = [];
+    let tempZoneTypes = []
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    ZoneTypeFilter &&
+      ZoneTypeFilter?.map((data) => tempZoneTypes.push(data.id));
+    let queryString = "";
+    if (CreatedByFilter !== "") {
+      queryString += '&created_by=' + CreatedByFilter;
+    }
+    if (tempZoneTypes.length > 0) {
+      queryString += '&zone_type=' + tempZoneTypes.join(",");
+    }
+    if (tempCustomers.length > 0) {
+      queryString += '&customer=' + tempCustomers.join(",");
+    }
+    setQueryString(queryString)
+    dispatch(getZoneList(1, PageSize, queryString));
+    setZoneFilterModal(false);
+  };
+
+  const handleZoneFilterModal = () => {
+    if (!ZoneFilterModal) {
+      setZoneFilterModal(true)
+      dispatch(getAllCustomers());
+      dispatch(getAllCreatedByZone());
+      dispatch(getZoneTypesList());
+    } else setZoneFilterModal(false)
+  }
 
   // ===============================End Zone Add================================
   return (
@@ -476,12 +501,9 @@ const AddZone = () => {
           </Row>
           <Row>
             <Col xl={4} lg={12} md={4}>
-              <div className="zone-list-wrp">
+              <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
-                  <Form.Group className="search-box" controlId="">
-                    <BiSearch />
-                    <Form.Control type="search" placeholder="Search" value={searchString} onChange={(e) => handleSearch(e.target.value)} />
-                  </Form.Group>
+
 
                   {/* <Button className="zone-btn" onClick={handleShow}> + Add Zone</Button> */}
                   {CheckIsItAccessible("add", "zone") && (
@@ -490,6 +512,103 @@ const AddZone = () => {
                       + Add Zone
                     </Button>
                   )}
+
+                  <div className="zone-list-search-filter">
+                    <Form.Group className="search-box" controlId="">
+                      <BiSearch />
+                      <Form.Control type="search" placeholder="Search" value={searchString} onChange={(e) => handleSearch(e.target.value)} />
+                    </Form.Group>
+                    <div className="filter-box">
+                      <Button variant="" className="filter-icon" onClick={handleZoneFilterModal}>
+                        <HiFilter />
+                      </Button>
+
+                      {ZoneFilterModal ? (
+                        <div className="filter-model filter-model-detail">
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <CustomMultiSelect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                              </Col>
+                              <Col lg={12}>
+                                <Form.Label>Zone Type(s)</Form.Label>
+                                <CustomMultiSelect
+                                  options={allZoneType?.results}
+                                  displayValue="name"
+                                  selectedValues={ZoneTypeFilter}
+                                  onSelect={(data) => setZoneTypeFilter(data)}
+                                  onRemove={(data) => setZoneTypeFilter(data)}
+                                />
+                              </Col>
+                              <Col
+                                lg={12}
+                                className=""
+                              >
+                                <Form.Label>
+                                  Created By
+                                </Form.Label>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={
+                                    CreatedByFilter
+                                  }
+                                  onChange={(e) =>
+                                    setCreatedByFilter(
+                                      e.target.value
+                                    )
+                                  }
+                                >
+                                  <option value="">
+                                    Select Created By
+                                  </option>
+                                  {createdByOfZoneList?.map(
+                                    (data) => (
+                                      <option value={data?.id}>
+                                        {data?.username}
+                                      </option>
+                                    )
+                                  )}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() =>
+                                  setZoneFilterModal(false)
+                                }
+                              >
+                                {" "}
+                                Cancel{" "}
+                              </button>
+                              <button
+                                type="button"
+                                class="btn-fill btn"
+                                onClick={applyFilter}
+                              >
+                                Apply
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+
+                    </div>
+                  </div>
 
                   <Modal
                     className="new-wastemgmt-model"

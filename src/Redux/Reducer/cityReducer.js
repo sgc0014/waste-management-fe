@@ -20,6 +20,9 @@ import {
   GET_UPDATED_CITY_DETAILS_REQUEST,
   GET_UPDATED_CITY_DETAILS_ERROR,
   GET_ALL_CITIES_REQUEST,
+  GET_ALL_CREATEDBY_OF_CITY_START,
+  GET_ALL_CREATEDBY_OF_CITY_ERROR,
+  GET_ALL_CREATEDBY_OF_CITY_SUCCESS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -198,6 +201,30 @@ const cityReducer = (state = initialState, action) => {
         updateCityDetailsError: null,
         currentAction: action.type,
       };
+
+    case GET_ALL_CREATEDBY_OF_CITY_START:
+      return {
+        ...state,
+        createdByOfCityLoading: true,
+        currentAction: action.type,
+      }
+
+    case GET_ALL_CREATEDBY_OF_CITY_ERROR:
+      return {
+        ...state,
+        createdByOfCityLoading: false,
+        allCreatedByOfCityError: action.allCreatedByOfCityError,
+        currentAction: action.type,
+      }
+
+    case GET_ALL_CREATEDBY_OF_CITY_SUCCESS:
+      return {
+        ...state,
+        createdByOfCityLoading: false,
+        allCreatedByOfCityError: null,
+        currentAction: action.type,
+        createdByOfCityList: action.createdByOfCityList
+      }
 
     default:
       return state;

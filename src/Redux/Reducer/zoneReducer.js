@@ -20,6 +20,9 @@ import {
   GET_ALL_CREATEDBY_OF_ZONEGROUP_START,
   GET_ALL_CREATEDBY_OF_ZONEGROUP_ERROR,
   GET_ALL_CREATEDBY_OF_ZONEGROUP_SUCCESS,
+  GET_ALL_CREATEDBY_OF_ZONE_START,
+  GET_ALL_CREATEDBY_OF_ZONE_ERROR,
+  GET_ALL_CREATEDBY_OF_ZONE_SUCCESS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -169,10 +172,26 @@ const zoneReducer = (state = initialState, action) => {
         createdByOfZoneTypeList: action.createdByOfZoneTypeList
       }
 
+    case GET_ALL_CREATEDBY_OF_ZONE_START:
+      return {
+        ...state,
+        createdByOfZoneLoading: true,
+      }
 
+    case GET_ALL_CREATEDBY_OF_ZONE_ERROR:
+      return {
+        ...state,
+        createdByOfZoneLoading: true,
+        allCreatedByOfZoneError: action.allCreatedByOfZoneError
+      }
 
-
-
+    case GET_ALL_CREATEDBY_OF_ZONE_SUCCESS:
+      return {
+        ...state,
+        createdByOfZoneLoading: true,
+        allCreatedByOfZoneError: null,
+        createdByOfZoneList: action.createdByOfZoneList
+      }
 
     case GET_ALL_CREATEDBY_OF_ZONEGROUP_START:
       return {

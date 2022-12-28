@@ -21,6 +21,9 @@ import {
   GET_UPDATED_CITY_DETAILS_REQUEST,
   GET_UPDATED_CITY_DETAILS_ERROR,
   GET_ALL_CITIES_REQUEST,
+  GET_ALL_CREATEDBY_OF_CITY_START,
+  GET_ALL_CREATEDBY_OF_CITY_ERROR,
+  GET_ALL_CREATEDBY_OF_CITY_SUCCESS,
 } from "./types.js";
 
 // Get one city details
@@ -228,6 +231,35 @@ export const postAddVehicleToCity = (data) => (dispatch) => {
     })
     .catch((error) => {
       dispatch(addVehicleToCityError(error.response));
+    });
+};
+
+// GET ALL CREATED BY OF CITY
+const getAllCreatedByOfCityStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_CITY_START,
+});
+
+const getAllCreatedByOfCityError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_CITY_ERROR,
+  allCreatedByOfCityError: error,
+});
+
+const getAllCreatedByOfCitySuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_CITY_SUCCESS,
+  createdByOfCityList: response,
+});
+
+export const getAllCreatedByCity = () => (dispatch) => {
+  dispatch(getAllCreatedByOfCityStart());
+  axios
+    .get(`city/allUserOfCity/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfCitySuccess(response?.data));
+      } else dispatch(getAllCreatedByOfCityError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfCityError(error.response));
     });
 };
 

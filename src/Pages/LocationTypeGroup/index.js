@@ -30,6 +30,7 @@ import {
   updateSingleLocationGroup,
   deleteSelectedLocationGroups,
   getAllCreatedByLocationGroup,
+  getAllLocation,
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import { ToastContainer, toast } from "react-toastify";
@@ -361,6 +362,15 @@ function LocationTypeGroup() {
     }
   }
 
+  const handleFilterModal = () => {
+    if (!FilterModal) {
+      setFilterModal(true)
+      dispatch(getLocationDetail())
+      dispatch(getAllCustomers())
+      dispatch(getAllCreatedByLocationGroup())
+    } else setFilterModal(false)
+  }
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -646,7 +656,7 @@ function LocationTypeGroup() {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setFilterModal(!FilterModal)}
+                        onClick={handleFilterModal}
                       >
                         <HiFilter /> Filter
                       </Button>

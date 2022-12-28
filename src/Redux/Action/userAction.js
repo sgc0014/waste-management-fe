@@ -35,7 +35,13 @@ import {
   GET_ALL_SERVICE_PROVIDER_ADMINS,
   GET_ALL_SERVICE_PROVIDER_OWNERS,
   GET_ALL_CUSTOMER_OWNERS,
-  GET_ALL_CUSTOMER_ADMINS
+  GET_ALL_CUSTOMER_ADMINS,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_START,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_ERROR,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_SUCCESS,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_START,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_ERROR,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS
 } from "./types.js";
 
 // Get all customers
@@ -450,6 +456,64 @@ export const UpdateCompanyDetails = (data) => (dispatch) =>
 
 export const UpdateCompanyDetailsResponse = (updatCompanyRes) => {
   return { type: SUCCESS_UPDATE_COMPANY_SETTING, payload: updatCompanyRes };
+};
+
+// GET ALL CREATED BY OF CUSTOMER
+const getAllCreatedByOfCustomerStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_CUSTOMER_START,
+});
+
+const getAllCreatedByOfCustomerError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_CUSTOMER_ERROR,
+  allCreatedByOfCustomerError: error,
+});
+
+const getAllCreatedByOfCustomerSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_CUSTOMER_SUCCESS,
+  createdByCustomerList: response,
+});
+
+export const getAllCreatedByCustomer = () => (dispatch) => {
+  dispatch(getAllCreatedByOfCustomerStart());
+  axios
+    .get(`contract/allUserOfCustomer/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfCustomerSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfCustomerError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfCustomerError(error.response));
+    });
+};
+
+// GET ALL CREATED BY OF CUSTOMER TYPE
+const getAllCreatedByOfCustomerTypeStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_START,
+});
+
+const getAllCreatedByOfCustomerTypeError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_ERROR,
+  allCreatedByOfCustomerTypeError: error,
+});
+
+const getAllCreatedByOfCustomerTypeSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS,
+  createdByCustomerTypeList: response,
+});
+
+export const getAllCreatedByCustomerType = () => (dispatch) => {
+  dispatch(getAllCreatedByOfCustomerTypeStart());
+  axios
+    .get(`contract/allUserOfCustomerType/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfCustomerTypeSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfCustomerTypeError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfCustomerTypeError(error.response));
+    });
 };
 
 export const setInitialVal = () => (dispatch) => {
