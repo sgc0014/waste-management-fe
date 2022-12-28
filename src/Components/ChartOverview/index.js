@@ -129,7 +129,7 @@ export default function CardOverview({
         </Typography>
         <Typography variant="h5">{total}</Typography>
         <Typography variant="body2" color="text.secondary">
-          From {filter}
+          {filter && !!filter.length ? `From ${filter}` : ''}
         </Typography>
 
         <IconButton

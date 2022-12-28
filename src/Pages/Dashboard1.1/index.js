@@ -258,7 +258,9 @@ function Dashboard() {
       })
     );
   };
-
+  console.log('selectedRange?.name', selectedRange?.name)
+  const selectedFilterRange = selectedRange?.name ?
+    selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : ''
   return (
     <div>
       <LayoutContainer>
@@ -287,7 +289,7 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 chartConfig={liftSource.chart}
                 data={liftSource.data}
                 options={liftData?.map((el) => ({
@@ -310,7 +312,7 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 chartConfig={binSource.chart}
                 data={binSource?.data}
                 options={liftData?.map((el) => ({
@@ -326,7 +328,7 @@ function Dashboard() {
             {binPosition && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Position"
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 data={positionSource?.data}
                 chartConfig={positionSource.chart}
                 name={'selectBinPositionOptions'}
@@ -354,7 +356,7 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 data={sizeSource?.data}
                 options={binSizeOptions}
                 chartConfig={sizeSource.chart}
@@ -375,7 +377,7 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 data={colorSource?.data}
                 options={binColorOptions}
                 chartConfig={colorSource.chart}
@@ -389,7 +391,7 @@ function Dashboard() {
             {binCapacity && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Capacity"
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 data={capacitySource?.data}
                 options={capacityOptions}
                 chartConfig={capacitySource?.chart}
