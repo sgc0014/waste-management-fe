@@ -42,6 +42,11 @@ const CustomPickersDay = styled(PickersDay, {
       color: '#fff'
 
     },
+    '&.Mui-selected:focus': {
+      background: '#8260CA',
+      color: '#fff'
+
+    },
     '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight': {
       background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
       color: '#fff',
@@ -51,6 +56,14 @@ const CustomPickersDay = styled(PickersDay, {
       }
     },
     '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover': {
+      background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff',
+
+      }
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus': {
       background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
       color: '#fff',
       '&>div>button': {
@@ -71,6 +84,11 @@ const CustomPickersDay = styled(PickersDay, {
       color: '#fff'
 
     },
+    '.Mui-selected:focus': {
+      background: '#000000',
+      color: '#fff'
+
+    },
     '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight': {
       background: '#F1F1F1',
       color: '#000'
@@ -80,6 +98,10 @@ const CustomPickersDay = styled(PickersDay, {
 
     },
     '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover': {
+      color: '#000'
+
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus': {
       color: '#000'
 
     }
