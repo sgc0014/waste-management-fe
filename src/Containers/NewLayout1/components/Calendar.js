@@ -155,12 +155,22 @@ function Calendar() {
     if (calendarData && calendarData?.value) {
       setSelectedCalendarChip(calendarData)
       setDate(calendarData?.value)
+      dispatch(setFilter(
+        {
+          name: "selectedRange",
+          value: calendarData
+        }))
 
     } else {
       setSelectedCalendarChip({
         name: 'Exact Dates',
       })
       setDate([null, null])
+      dispatch(setFilter(
+        {
+          name: "selectedRange",
+          value: calendarData
+        }))
     }
 
   }
