@@ -66,7 +66,6 @@ function LocationTypes() {
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
   const [showViewModal, setshowViewModal] = useState(false);
-  // const [showFilterModal, setshowFilterModal] = useState(false);
   // const [LocationTy, setLcoationTy] = React.useState(null);
   const [getAccessToken, setAccessToken] = React.useState("");
   const [descriptionLocationType, setdescriptionLoationType] = useState("");
@@ -89,6 +88,8 @@ function LocationTypes() {
   const [CustomerGroupsEdit, setCustomerGroupsEdit] = useState([]);
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [AttributeByFilter, setAttributeByFilter] = useState("");
+
   const [LocationTypeCreatedByFilter, setLocationTypeCreatedByFilter] = useState([]);
   // const [SearchFilter, setSearchFilter] = useState("");
   const [FilteredLocationTypes, setFilteredLocationTypes] = useState([]);
@@ -102,7 +103,7 @@ function LocationTypes() {
 
   const handleAddTypeModalClose = () =>
     showAddTypeModal ? setshowAddTypeModal(false) : setshowAddTypeModal(true);
-  // const handleFilterModalClose = () => setshowFilterModal(false);
+
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
@@ -123,12 +124,6 @@ function LocationTypes() {
   const [createdbyLocationTypeEdit, setcreatedbyLocationTypeEdit] =
     useState("");
   const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
-
-  /* start get list of location type */
-  // const getLocationType = () => {
-  //   dispatch(getLocationTypesList());
-  // };
-  /* end get list of location type */
 
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
@@ -234,6 +229,9 @@ function LocationTypes() {
     let queryString = "";
     if (CreatedByFilter !== "") {
       queryString += '&created_by=' + CreatedByFilter;
+    }
+    if (AttributeByFilter !== "") {
+      queryString += '&attribute=' + AttributeByFilter;
     }
     if (tempCustomers.length > 0) {
       queryString += '&customer=' + tempCustomers.join(",");
@@ -632,7 +630,7 @@ function LocationTypes() {
                               setlocationTypeAttributeEdit(e.target.value)
                             }
                           >
-                            <option>Select Attribute </option>
+                            <option>Select Attribute</option>
 
                             <option value="STARTING POINT">
                               Starting Point
@@ -929,6 +927,21 @@ function LocationTypes() {
                                   ))}
                                 </Form.Select>
                               </Col>
+
+
+
+                              <Col lg={12}>
+                                <Form.Label>Attribute</Form.Label>
+                                <Form.Select
+                                  defaultValue={AttributeByFilter}
+                                  onChange={(e) => setAttributeByFilter(e.target.value)}
+                                >
+                                  <option value="">Select Attribute</option>
+                                  <option value="STARTING POINT">Starting Point</option>
+                                  <option value="ENDING POINT">Ending Point</option>
+                                  <option value="DUMPING STATION">Dumping Station</option>
+                                </Form.Select>
+                              </Col>
                             </Row>
                           </div>
                           <div className="filter-footer modal-footer">
@@ -953,75 +966,6 @@ function LocationTypes() {
                         </div>
                       ) : null}
                     </div>
-
-                    {/* <Button
-                      variant=""
-                      className="btn btn-filter"
-                      onClick={() => setshowFilterModal(true)}
-                    >
-                      <HiFilter /> Filter
-                    </Button>
-                    <Modal
-                      show={showFilterModal}
-                      className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}
-                    >
-                      <Modal.Header closeButton>
-                        <Modal.Title>Filter Options</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>
-                        <Form>
-                          <Row>
-                            <Col lg={12}>
-                              <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  {allLocationType?.results?.map(
-                                    (data, index) => {
-                                      return (
-                                        <>
-                                          <option value={data.id}>
-                                            {data.name}
-                                          </option>
-                                          <br />
-                                        </>
-                                      );
-                                    }
-                                  )}
-                                </Form.Select>
-                              </Form.Group>
-                            </Col>
-
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
-                              <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
-                              </Form.Select>
-                            </Col>
-                          </Row>
-                        </Form>
-                      </Modal.Body>
-                      <Modal.Footer>
-                        <div className="model-footer-right">
-                          <Button
-                            className="btn-null"
-                            variant=""
-                            onClick={handleFilterModalClose}
-                          >
-                            Reset
-                          </Button>
-                          <Button
-                            className="btn-fill"
-                            variant=""
-                            onClick={handleClose}
-                          >
-                            Apply
-                          </Button>
-                        </div>
-                      </Modal.Footer>
-                    </Modal>  */}
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
