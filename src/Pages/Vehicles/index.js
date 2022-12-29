@@ -25,7 +25,6 @@ import {
   getAllVehicleTypes,
   AddVehicle,
   setInitialVal,
-  getSingleVehicle,
   updateVehicle,
   deleteSingleVehicle,
   deleteSelectedVehicles,
@@ -46,7 +45,7 @@ import {
 import {
   handleShowLoader
 } from "../../Redux/Action/contractAction.js";
-import { getAllObjects } from "../../Redux/Action/objectAction.js";
+// import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import "../../Css/Vehicles.css";
 import "../../Css/HomeScreen.css";
 import { Link, useLocation } from "react-router-dom";
@@ -70,13 +69,13 @@ function Vehicles() {
   const { allLocation, allLocationType } = useSelector(
     (state) => state.locationReducer
   );
-  const { allZone, allZoneGroups } = useSelector((state) => state.zoneReducer);
+  const { allZone } = useSelector((state) => state.zoneReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allCity } = useSelector((state) => state.cityReducer);
   const {
     allVehicle,
     allVehicleType,
-    singleVehicle,
+    // singleVehicle,
     deletedSingleVehicle,
     deletedSelectedVehicles,
     addNewVehicleError,
@@ -107,7 +106,7 @@ function Vehicles() {
   // const [VehicleDriver, setVehicleDriver] = useState("");
   const [ButtonType, setButtonType] = useState("");
   const [VehicleType, setVehicleType] = useState("");
-  const [VehicleZoneGroup, setVehicleZoneGroup] = useState([]);
+  // const [VehicleZoneGroup, setVehicleZoneGroup] = useState([]);
   const [CheckedAll, setCheckedAll] = useState(false);
   const [AnySelectedVal, setAnySelectedVal] = useState(false);
   const [ScheduleName, setScheduleName] = useState("");
@@ -127,6 +126,8 @@ function Vehicles() {
   const [queryString, setQueryString] = useState("")
   const [searchString, setSearchString] = useState("")
   const debouncedSearch = useDebounce(searchString, 600)
+
+  const [singleVehicle, setSingleVehicle] = useState({})
 
   const scheValue = {
     Sunday: { split: false, Checked: false, working_hours: [] },
@@ -159,9 +160,7 @@ function Vehicles() {
     setScheduleDataId(id);
   };
 
-  const handleAddVehicle = () => {
-    handleShow();
-    setActionType("add");
+  useEffect(() => {
     dispatch(getAllCities());
     dispatch(getLocationTypesList());
     dispatch(getLocationDetail());
@@ -169,11 +168,18 @@ function Vehicles() {
     dispatch(getAllCustomers());
     dispatch(getZoneList());
     dispatch(getZoneGroupList());
-    dispatch(getAllObjects());
+
+    // dispatch(getAllObjects());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const handleAddVehicle = () => {
+    handleShow();
+    setActionType("add");
     setVehicleType("");
     // setVehicleDriver("");
     setVehicleZone("");
-    setVehicleZoneGroup("");
+    // setVehicleZoneGroup("");
     setVehicleLocation([]);
     setVehicleLocationType([]);
     setVehicleObject("");
@@ -187,12 +193,6 @@ function Vehicles() {
     setVehicleName("");
     setScheduleName("");
   };
-
-  // useEffect(() => {
-  //   dispatch(getAllVehicles());
-  //   dispatch(handleShowLoader(true));
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [browserLocation]);
 
   useEffect(() => {
     var tempCustomers = [];
@@ -221,14 +221,6 @@ function Vehicles() {
       toast.error("Please enter Vehicle Identification Number");
       requiredCheck = true;
     }
-    // if (VehicleLocation === "") {
-    //   toast.error("Please select Vehicle Location");
-    //   requiredCheck = true;
-    // }
-    // if (VehicleLocationType === "") {
-    //   toast.error("Please select Vehicle Location type");
-    //   requiredCheck = true;
-    // }
     if (
       CheckIsItAccessible("assignCustomer", "zone_group") &&
       VehicleCustomer.length === 0
@@ -249,8 +241,8 @@ function Vehicles() {
     VehicleCustomer &&
       VehicleCustomer?.forEach((data) => tempCustomers.push(data.id));
     VehicleZone && VehicleZone?.forEach((data) => tempZones.push(data.id));
-    VehicleZoneGroup &&
-      VehicleZoneGroup?.forEach((data) => tempZoneGroups.push(data.id));
+    // VehicleZoneGroup &&
+    //   VehicleZoneGroup?.forEach((data) => tempZoneGroups.push(data.id));
     VehicleLocation &&
       VehicleLocation?.forEach((data) => tempLinkLocation.push(data.id));
     VehicleLocationType &&
@@ -303,7 +295,7 @@ function Vehicles() {
         setVehicleType("");
         // setVehicleDriver("");
         setVehicleZone("");
-        setVehicleZoneGroup("");
+        // setVehicleZoneGroup("");
         setVehicleLocation([]);
         setVehicleLocationType([]);
         setVehicleObject("");
@@ -404,23 +396,6 @@ function Vehicles() {
   };
   /* end working hours checkbox */
 
-  /* start checkbox functionality */
-  // const handleMultipleZoneGroupDelete = () => {
-  //   const Ids = SelectedVehicle.join(",");
-  //    dispatch(deleteSelectedZoneGroup(Ids));
-  // };
-
-  // useEffect(() => {
-  //   if (SuccessDeleteSelectedZoneGroup === 204) {
-  //     dispatch(getZoneGroupList());
-  //     handleMultipleDeleteModalClose();
-  //     dispatch(setInitialVal());
-  //     clearAllCheckbox();
-  //     toast.success("Zone Group Deleted Successfully");
-  //   }
-  // }, [SuccessDeleteSelectedZoneGroup]);
-  /* end checkbox functionality */
-
   /* start working hours code */
   const handleWorkingService = (day, type) => {
     if (type === "split") {
@@ -466,35 +441,12 @@ function Vehicles() {
   };
   /* end store time state */
 
-  const handleViewEditAction = (type, id) => {
-    dispatch(handleShowLoader(true));
+  const handleViewEditAction = (type, id, vehicle) => {
+    setSingleVehicle(vehicle)
+    setSingleVehicleDetails(vehicle)
+    handleShow();
     setActionId(id);
     setActionType(type);
-    setVehicleType("");
-    // setVehicleDriver("");
-    setVehicleZone("");
-    setVehicleZoneGroup("");
-    setVehicleLocation([]);
-    setVehicleLocationType([]);
-    setVehicleObject("");
-    setVehicleStatus("");
-    setVehicleCustomer([]);
-    addAssignCustomerRef?.current?.resetSelectedValues();
-    setVehicleCity("");
-    setScheduleDataId("");
-    setVehicleIdentiNumber("");
-    setLicensePlate("");
-    setVehicleName("");
-    setScheduleName("");
-    dispatch(getSingleVehicle(id));
-    dispatch(getAllCities());
-    dispatch(getLocationTypesList());
-    dispatch(getLocationDetail());
-    dispatch(getAllVehicleTypes());
-    dispatch(getAllCustomers());
-    dispatch(getZoneList());
-    dispatch(getZoneGroupList());
-    dispatch(getAllObjects());
   };
 
   const handleDeleteVehicle = (id) => {
@@ -502,89 +454,16 @@ function Vehicles() {
     setActionId(id);
   };
 
-  useEffect(() => {
+  const setSingleVehicleDetails = (singleVehicle) => {
     if (singleVehicle) {
       setVehicleType(singleVehicle?.vehicle_type?.id);
-      let tempzone = [];
-      singleVehicle?.link_zone &&
-        singleVehicle?.link_zone.forEach((zonedata) => {
-          allZone?.results?.forEach((data) => {
-            if (data.id === zonedata.id) {
-              tempzone.push({
-                id: data.id,
-                name: data.name,
-              });
-            }
-          });
-        });
-      setVehicleZone(tempzone);
-      let tempzonegroup = [];
-      singleVehicle?.link_zone_group &&
-        singleVehicle?.link_zone_group.forEach((zonedata) => {
-          allZoneGroups?.results?.forEach((data) => {
-            if (data.id === zonedata.id) {
-              tempzonegroup.push({
-                id: data.id,
-                name: data.name,
-              });
-            }
-          });
-        });
-      setVehicleZoneGroup(tempzonegroup);
-      let tempLocations = [];
-      singleVehicle?.link_location &&
-        singleVehicle?.link_location.forEach((locdata) => {
-          allLocation?.results?.forEach((data) => {
-            if (data.id === locdata.id) {
-              tempLocations.push({
-                id: data.id,
-                name: data.name,
-              });
-            }
-          });
-        });
-      setVehicleLocation(tempLocations);
-      let tempLocationTypes = [];
-      singleVehicle?.link_location_type &&
-        singleVehicle?.link_location_type.forEach((loctypedata) => {
-          allLocationType?.results?.forEach((data) => {
-            if (data.id === loctypedata.id) {
-              tempLocationTypes.push({
-                id: data.id,
-                name: data.name,
-              });
-            }
-          });
-        });
-      setVehicleLocationType(tempLocationTypes);
+      setVehicleZone(singleVehicle?.link_zone)
+      setVehicleLocation(singleVehicle?.link_location);
+      setVehicleLocationType(singleVehicle?.link_location_type);
       setVehicleObject(singleVehicle?.link_object?.id);
       setVehicleStatus(singleVehicle.status);
-      let tempcustomer = [];
-      singleVehicle?.customer &&
-        singleVehicle?.customer.forEach((cusdata) => {
-          allCustomer?.results?.forEach((data) => {
-            if (data.id === cusdata.id) {
-              tempcustomer.push({
-                id: data.id,
-                name: data.customer_name,
-              });
-            }
-          });
-        });
-      setVehicleCustomer(tempcustomer);
-      let tempcity = [];
-      singleVehicle?.link_city &&
-        singleVehicle?.link_city.forEach((cusdata) => {
-          allCity?.results?.forEach((data) => {
-            if (data.id === cusdata.id) {
-              tempcity.push({
-                id: data.id,
-                name: data.name,
-              });
-            }
-          });
-        });
-      setVehicleCity(tempcity);
+      setVehicleCustomer(singleVehicle?.customer);
+      setVehicleCity(singleVehicle?.link_city);
       setVehicleIdentiNumber(singleVehicle.vehicle_identification_number);
       setLicensePlate(singleVehicle.licence_plate);
       setVehicleName(singleVehicle.vehicle_name);
@@ -613,12 +492,13 @@ function Vehicles() {
         setAnySelectedVal(false);
       }
       setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
-      if (ActionType === "edit" || ActionType === "view") {
-        handleShow();
-      }
+      // if (ActionType === "edit" || ActionType === "view") {
+      //   handleShow();
+      // }
       dispatch(handleShowLoader(false));
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [singleVehicle]);
+    }
+  }
+
 
   // START DELETE SINGLE VEHICLE
   const deleteVehicle = (VehicleID) => {
@@ -700,8 +580,8 @@ function Vehicles() {
     VehicleCustomer &&
       VehicleCustomer?.map((data) => tempCustomers.push(data.id));
     VehicleZone && VehicleZone?.map((data) => tempZones.push(data.id));
-    VehicleZoneGroup &&
-      VehicleZoneGroup?.map((data) => tempZoneGroups.push(data.id));
+    // VehicleZoneGroup &&
+    //   VehicleZoneGroup?.map((data) => tempZoneGroups.push(data.id));
     VehicleLocation &&
       VehicleLocation?.forEach((data) => tempLinkLocation.push(data.id));
     VehicleLocationType &&
@@ -840,13 +720,10 @@ function Vehicles() {
     setCustomersOptions(temp);
   }, [allCustomer]);
 
-  // useEffect(() => {
-  //   dispatch(getAllVehicles(1, PageSize, "", ""));
-  // }, [browserLocation]);
-
   useEffect(() => {
     SetCurrentPageVehicles(page)
     dispatch(handleShowLoader(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page])
 
   const applyFilter = () => {
@@ -1018,7 +895,6 @@ function Vehicles() {
                               </Form.Label>
                               <CustomMultiSelect
                                 options={CustomerOptions}
-                                ref={addAssignCustomerRef}
                                 displayValue="name"
                                 selectedValues={VehicleCustomer}
                                 onSelect={(data) => setVehicleCustomer(data)}
@@ -1063,7 +939,7 @@ function Vehicles() {
                         <Row>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Link Location Type </Form.Label>
+                              <Form.Label>Link Location Type</Form.Label>
                               <CustomMultiSelect
                                 options={allLocationType?.results}
                                 displayValue="name"
@@ -1741,9 +1617,7 @@ function Vehicles() {
                               <td>{data?.created_by?.email}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updatedAt).format(
-                                    "DD-MM-YYYY hh:mm:ss"
-                                  )}
+                                  {moment(data.created_at).format("DD-MM-YYYY hh:mm:ss")}
                                 </p>
                               </td>
                               <td>
@@ -1760,7 +1634,7 @@ function Vehicles() {
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() =>
-                                          handleViewEditAction("view", data.id)
+                                          handleViewEditAction("view", data.id, data)
                                         }
                                       >
                                         View{" "}
@@ -1770,7 +1644,7 @@ function Vehicles() {
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() =>
-                                          handleViewEditAction("edit", data.id)
+                                          handleViewEditAction("edit", data.id, data)
                                         }
                                       >
                                         Edit
