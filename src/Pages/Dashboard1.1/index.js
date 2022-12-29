@@ -33,6 +33,7 @@ function AverageChart(props) {
       currentValue={currentValue}
       setCurrentValue={setCurrentValue}
       options={['Average Bin', 'Average Lift']}
+      filterByType={true}
     />
   );
 }

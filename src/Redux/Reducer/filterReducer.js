@@ -21,9 +21,15 @@ import {
 const initialState = {
   destinations: [],
 
-  zones: ['unknown', 'Av ZONE'],
+  zones: [],
 
   vechiles: [],
+
+  filterBy: [
+    'City',
+    'Vechile',
+    'Zone'
+  ],
 
   dates: [
     {

@@ -70,7 +70,8 @@ export default function CardOverview({
   options,
   currentValue,
   setCurrentValue,
-  dateFilter = false
+  dateFilter = false,
+  filterByType=false
 }) {
   const theme = useTheme();
 
@@ -192,6 +193,7 @@ export default function CardOverview({
           dateFilter={dateFilter}
           handleClose={handleClose}
           open={open}
+          filterByType={filterByType}
         />
       </Popover>
     </Card>
