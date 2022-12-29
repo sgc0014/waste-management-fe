@@ -3,8 +3,10 @@ import { useTheme } from '@mui/material/styles';
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
+import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import Grid from '@mui/material/Grid';
 import { red } from '@mui/material/colors';
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import Popover from '@mui/material/Popover';
@@ -13,16 +15,18 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
 import Select from '@mui/material/Select';
-import { Button, CardContent } from '@mui/material';
+import CardContent from '@mui/material/CardContent';
 
-import FusionCharts from 'fusioncharts';
-import charts from 'fusioncharts/fusioncharts.charts';
-import ReactFusioncharts from 'react-fusioncharts';
+import FusionCharts from 'fusioncharts/core';
+import Bar2D from 'fusioncharts/viz/bar2d';
+import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
+import { useDispatch, useSelector } from 'react-redux';
+import { filterStart, setFilter } from '../../../../Redux/Action/filterAction';
 import FilterMenu from './FilterMenu';
 
 // Resolves charts dependancy
-charts(FusionCharts);
+ReactFC.fcRoot(FusionCharts, Bar2D, FusionTheme);
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -35,7 +39,18 @@ const MenuProps = {
   }
 };
 
-const names = ['Active', 'Inactive'];
+const names = [
+  'Oliver Hansen',
+  'Van Henry',
+  'April Tucker',
+  'Ralph Hubbard',
+  'Omar Alexander',
+  'Carlos Abbott',
+  'Miriam Wagner',
+  'Bradley Wilkerson',
+  'Virginia Andrews',
+  'Kelly Snyder'
+];
 
 function getStyles(name, personName, theme) {
   return {
@@ -46,20 +61,40 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({ title, chartConfig, data }) {
+export default function CardOverview({
+  title,
+  total,
+  filter,
+  chartConfig,
+  data,
+  options,
+  currentValue,
+  setCurrentValue,
+  dateFilter = false,
+  filterByType=false
+}) {
   const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [averageOption, setAverageOption] = React.useState('Average Bin');
   const [personName, setPersonName] = React.useState([]);
 
-  const handleChange = (event) => {
+  React.useEffect(() => {
+    if (currentValue) {
+      setAverageOption(currentValue);
+    }
+  }, [currentValue]);
+
+  const handleAverageChange = (event) => {
     const {
       target: { value }
     } = event;
-    setPersonName(
-      // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value
-    );
+
+    if (setCurrentValue) {
+      setCurrentValue(value);
+      return;
+    }
+    setAverageOption(value);
   };
 
   const handleClick = (event) => {
@@ -69,6 +104,8 @@ export default function CardOverview({ title, chartConfig, data }) {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  const dispatch = useDispatch();
 
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
@@ -82,19 +119,19 @@ export default function CardOverview({ title, chartConfig, data }) {
               {title}
             </Typography>
           </div>
-          <FormControl sx={{ ml: 2, width: 150 }}>
+          <FormControl sx={{ ml: 2, width: 145 }}>
             <Select
               size="small"
               displayEmpty
-              value={personName}
-              onChange={handleChange}
+              value={averageOption}
+              onChange={handleAverageChange}
               input={<OutlinedInput />}
               renderValue={(selected) => {
                 if (selected.length === 0) {
                   return <em>Placeholder</em>;
                 }
 
-                return selected.join(', ');
+                return selected;
               }}
               MenuProps={MenuProps}
               inputProps={{ 'aria-label': 'Without label' }}
@@ -102,7 +139,7 @@ export default function CardOverview({ title, chartConfig, data }) {
               <MenuItem disabled value="">
                 <em>Placeholder</em>
               </MenuItem>
-              {names.map((name) => (
+              {options.map((name) => (
                 <MenuItem
                   key={name}
                   value={name}
@@ -113,7 +150,6 @@ export default function CardOverview({ title, chartConfig, data }) {
               ))}
             </Select>
           </FormControl>
-          <div sx={{ flexGrow: 1 }} />
         </Box>
 
         <IconButton
@@ -128,7 +164,7 @@ export default function CardOverview({ title, chartConfig, data }) {
         </IconButton>
       </CardContent>
 
-      <ReactFusioncharts
+      <ReactFC
         type="bar2d"
         width="100%"
         height="400"
@@ -153,7 +189,12 @@ export default function CardOverview({ title, chartConfig, data }) {
           horizontal: 'right'
         }}
       >
-        <FilterMenu handleClose={handleClose} open={open} />
+        <FilterMenu
+          dateFilter={dateFilter}
+          handleClose={handleClose}
+          open={open}
+          filterByType={filterByType}
+        />
       </Popover>
     </Card>
   );

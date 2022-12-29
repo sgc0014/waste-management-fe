@@ -1,8 +1,8 @@
-import { Autocomplete, Button, FormControl, FormLabel, Grid, MenuItem, OutlinedInput, Select, TextField, Typography } from '@mui/material';
+import { Autocomplete, Button, Divider, FormControl, FormLabel, Grid, MenuItem, OutlinedInput, Select, TextField, Typography } from '@mui/material';
 import { Box, useTheme } from '@mui/system';
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
+import { filterStart, setFilter } from '../../../../Redux/Action/filterAction';
 import moment from 'moment';
 
 
@@ -38,7 +38,7 @@ function getStyles(name, personName, theme) {
         : theme.typography.fontWeightMedium
   };
 }
-function FilterMenu({ open, handleClose, dateFilter = false }) {
+function FilterMenu({ open, handleClose, dateFilter = false, filterByType }) {
 
   const theme = useTheme();
 
@@ -48,11 +48,15 @@ function FilterMenu({ open, handleClose, dateFilter = false }) {
   const [filterDate, setFilterDate] = React.useState('');
   const [filterZone, setFilterZone] = React.useState([]);
   const [filterVechile, setFilterVechile] = React.useState([]);
+  const [selectedfilterBy, setSelectedfilterBy] = React.useState('');
+  const [selectedSort, setSelectedSort] = React.useState('');
 
 
 
 
-  const { zones, destinations, vechiles, selectedCity, selectedZone, selectedVechile, selectedRange } = useSelector((state) => state.filterReducer);
+
+
+  const { zones, destinations, vechiles, selectedCity, selectedZone, selectedVechile, selectedRange, filterBy } = useSelector((state) => state.filterReducer);
 
   useEffect(() => {
     setFilterCity(selectedCity)
@@ -170,135 +174,85 @@ function FilterMenu({ open, handleClose, dateFilter = false }) {
     },
 
   ]
+
+  const sortOptions = [
+    'Top 6',
+    'Top 5',
+    'Top 4',
+
+  ]
+
   return (
     <Box sx={{ p: 1 }}>
       <Typography sx={{ p: 2 }}>Filter Option</Typography>
-
+      <Divider />
       <Grid container direction="column" spacing={2}>
-        {dateFilter && <Grid item xs={6}>
+
+        <Grid item xs={6}>
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>Date</FormLabel>
-            <Select
-              size="small"
-              displayEmpty
-              value={filterDate}
-              onChange={(e) => {
+            <FormLabel>Sort</FormLabel>
+            <Autocomplete
+              fullWidth
+              id="vechile-select-demo"
+              options={sortOptions}
+              autoHighlight
+              getOptionLabel={(option) => option}
+              value={selectedSort}
+              onChange={(e, value) => {
+                setSelectedSort(value)
 
-                setFilterDate(e.target.value)
-
-                const selectedDate = calendarChip.find(el => el.name === e.target.value)
-                if (selectedDate) {
-                  handleCityFilter(selectedDate?.value, 'date', selectedDate?.name)
-
-                }
               }}
-              input={<OutlinedInput />}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  inputProps={{
+                    ...params.inputProps,
+                    placeholder: "Top 6"
 
-              MenuProps={MenuProps}
-              inputProps={{ 'aria-label': 'Without label' }}
-            >
+                  }}
+                />
+              )}
+            />
 
-              {calendarChip.map((date) => (
-                <MenuItem
-                  key={date?.name}
-                  value={date?.name}
-                >
-                  {date?.name}
-                </MenuItem>
-              ))}
-            </Select>
+          </FormControl>
+        </Grid>
+        {filterByType && <Grid item xs={6}>
+          <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+            <FormLabel>Select</FormLabel>
+            <Autocomplete
+              fullWidth
+              id="vechile-select-demo"
+              options={filterBy}
+              autoHighlight
+              getOptionLabel={(option) => option}
+              value={selectedfilterBy}
+              placeholder="City"
+              onChange={(e, value) => {
+                setSelectedfilterBy(value)
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  inputProps={{
+                    ...params.inputProps,
+                    placeholder: "City"
+
+                  }}
+                />
+              )}
+            />
 
           </FormControl>
         </Grid>}
-        <Grid item xs={6}>
-          <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>City</FormLabel>
-            <Autocomplete
-              multiple
-              fullWidth
-              id="destination-select-demo"
-              options={destinations}
-              autoHighlight
-              getOptionLabel={(option) => option}
-              value={filterCity}
-              onChange={(e, value) => {
-                handleCityFilter(value, 'destination')
-              }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  inputProps={{
-                    ...params.inputProps,
-                  }}
-                />
-              )}
-            />
-
-          </FormControl>
-        </Grid>
-
-        <Grid item xs={6}>
-          <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>Zones</FormLabel>
-            <Autocomplete
-              multiple
-              fullWidth
-              id="zone-select-demo"
-              options={zones}
-              autoHighlight
-              getOptionLabel={(option) => option}
-              value={filterZone}
-              onChange={(e, value) => {
-                handleCityFilter(value, 'zone')
-              }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  inputProps={{
-                    ...params.inputProps,
-                  }}
-                />
-              )}
-            />
-
-          </FormControl>
-        </Grid>
-        <Grid item xs={6}>
-          <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>Vechile</FormLabel>
-            <Autocomplete
-              multiple
-              fullWidth
-              id="vechile-select-demo"
-              options={vechiles}
-              autoHighlight
-              getOptionLabel={(option) => option}
-              value={filterVechile}
-              onChange={(e, value) => {
-                handleCityFilter(value, 'vechile')
-              }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  inputProps={{
-                    ...params.inputProps,
-                  }}
-                />
-              )}
-            />
-
-          </FormControl>
-        </Grid>
       </Grid>
 
-      <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
+      <Box mt={'50px'} sx={{ display: 'flex', alignItems: 'flex-end' }}>
         <Box sx={{ flexGrow: 1 }} />
         <Button
-          variant="text"
+          variant="contained"
           size="sm"
-          color="primary"
+          color="secondary"
           aria-label="Explore Bahamas Islands"
-          sx={{ ml: 'auto' }}
           onClick={handleReset}
         >
           Reset
@@ -308,7 +262,7 @@ function FilterMenu({ open, handleClose, dateFilter = false }) {
           size="sm"
           color="primary"
           aria-label="Explore Bahamas Islands"
-          sx={{ ml: 'auto', fontWeight: 600 }}
+          sx={{ ml: '12px', fontWeight: 600 }}
           onClick={handleApply}
         >
           Apply

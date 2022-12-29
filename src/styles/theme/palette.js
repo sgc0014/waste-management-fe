@@ -1,6 +1,8 @@
+export const buttonPrimary = '#7239EA'
+export const buttonSecondary = '#F5F8FA'
 const palette = {
   primary: {
-    main: '#0086B9'
+    main: buttonPrimary
   },
   secondary: {
     main: '#FFFFFF'
@@ -11,7 +13,7 @@ const palette = {
   success: {
     main: "#41C76D"
   },
-  purple: '#7239EA',
+  purple: buttonPrimary,
   grey: {
     main: '#D6D6D6'
   }
