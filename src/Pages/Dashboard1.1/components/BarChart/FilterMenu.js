@@ -1,4 +1,4 @@
-import { Autocomplete, Button, FormControl, FormLabel, Grid, MenuItem, OutlinedInput, Select, TextField, Typography } from '@mui/material';
+import { Autocomplete, Button, Divider, FormControl, FormLabel, Grid, MenuItem, OutlinedInput, Select, TextField, Typography } from '@mui/material';
 import { Box, useTheme } from '@mui/system';
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
@@ -173,7 +173,7 @@ function FilterMenu({ open, handleClose, dateFilter = false }) {
   return (
     <Box sx={{ p: 1 }}>
       <Typography sx={{ p: 2 }}>Filter Option</Typography>
-
+      <Divider />
       <Grid container direction="column" spacing={2}>
         {dateFilter && <Grid item xs={6}>
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
@@ -294,9 +294,9 @@ function FilterMenu({ open, handleClose, dateFilter = false }) {
       <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
         <Box sx={{ flexGrow: 1 }} />
         <Button
-          variant="text"
+          variant="contained"
           size="sm"
-          color="primary"
+          color="secondary"
           aria-label="Explore Bahamas Islands"
           sx={{ ml: 'auto' }}
           onClick={handleReset}
