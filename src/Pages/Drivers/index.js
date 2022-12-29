@@ -32,6 +32,7 @@ import {
   deleteSingleDriver,
   updateSingleDriver,
   deleteMultipleDriver,
+  getAllCreatedByOfDriver,
 } from "../../Redux/Action/driverAction";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
@@ -55,8 +56,6 @@ function Drivers() {
   const handleFilterModalClose = () => setshowFilterModal(false);
 
   const [showFilterModal1, setShowFilterModal1] = useState(false);
-  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
-  const [LocationTypeAndCreatedByFilter] = useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
 
   const [addDriverShow, addDriverSetShow] = useState(false);
@@ -108,9 +107,10 @@ function Drivers() {
     SuccessDeleteDriver,
     addNewDriverError,
     currentAction,
+    createdByOfDriverList
   } = useSelector((state) => state.driverReducer);
   const { total = 0, page = 1 } = allDrivers
-
+  console.log('createdByOfDriverList', createdByOfDriverList)
   useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
     setPaginationMode("search")
@@ -508,6 +508,7 @@ function Drivers() {
       setShowFilterModal1(true);
       dispatch(getAllCustomers());
       dispatch(getAllVehicles())
+      dispatch(getAllCreatedByOfDriver())
     } else setShowFilterModal1(false);
   }
 
@@ -603,9 +604,9 @@ function Drivers() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {VehicleCreatedByFilter?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
-                                      {data?.created_by?.email}
+                                  {createdByOfDriverList?.map((data) => (
+                                    <option value={data?.id}>
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>
