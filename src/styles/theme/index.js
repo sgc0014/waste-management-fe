@@ -30,5 +30,21 @@ export const appTheme = createTheme({
         }),
       },
     },
+    MuiSelect: {
+      root: ({ ownerState }) => ({
+        background: '#F5F8FA'
+
+      }),
+
+    },
+    MuiAutocomplete: {
+
+      styleOverrides: {
+        root: ({ ownerState }) => ({
+          background: '#F5F8FA'
+
+        }),
+      }
+    }
   },
 });
