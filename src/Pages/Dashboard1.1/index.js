@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import CardOverview from '../../Components/ChartOverview';
 import LayoutContainer from '../../Containers/NewLayout1';
 import { setFilter } from '../../Redux/Action/filterAction';
-import Average from './components/Average';
+import BarChart from './components/BarChart';
 import MapBox from './components/MapBox';
 
 function AverageChart(props) {
@@ -24,7 +24,7 @@ function AverageChart(props) {
   const final =
     currentValue === 'Average Bin' ? averageBin : averageLift;
   return (
-    <Average
+    <BarChart
       title="Avg"
       total="3489"
       filter="Last Week"
@@ -58,7 +58,7 @@ function VechileChart(props) {
   const final =
     currentValue?.includes('Bins') ? vechileBin : currentValue?.includes('Lift') ? vechileLift : currentValue.includes('Hours') ? vechileWorkingHours : vechileWorkingDays
   return (
-    <Average
+    <BarChart
       title="Vechile Performance"
       total="3489"
       filter="Last Week"
@@ -92,7 +92,7 @@ function TotalChart(props) {
     liftData
   console.log(_.chain(final).orderBy('value', 'desc').value(), final)
   return (
-    <Average
+    <BarChart
       title="Total Vechile"
       total="3489"
       filter="Last Week"
