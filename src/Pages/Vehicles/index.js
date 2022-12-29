@@ -844,10 +844,13 @@ function Vehicles() {
   //   dispatch(getAllVehicles(1, PageSize, "", ""));
   // }, [browserLocation]);
 
-  useEffect(() => { SetCurrentPageVehicles(page) }, [page])
+  useEffect(() => {
+    SetCurrentPageVehicles(page)
+    dispatch(handleShowLoader(false));
+  }, [page])
 
-  const applyFilter = (event) => {
-    dispatch(handleShowLoader(true));
+  const applyFilter = () => {
+    // dispatch(handleShowLoader(true));
     setPaginationMode("filter");
     let tempCustomers = [];
     CustomersFilter &&
