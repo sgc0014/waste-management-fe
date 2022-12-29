@@ -9,6 +9,9 @@ import {
   ADD_DRIVER_REQUEST,
   ADD_DRIVER_ERROR,
   ADD_DRIVER_SUCCESS,
+  GET_ALL_CREATEDBY_OF_DRIVER_START,
+  GET_ALL_CREATEDBY_OF_DRIVER_ERROR,
+  GET_ALL_CREATEDBY_OF_DRIVER_SUCCESS,
 } from "../Action/types";
 
 //ADD NEW DRIVER
@@ -87,6 +90,35 @@ export const updateSingleDriver = (id, data) => (dispatch) =>
 
 export const updateSingleDriverData = (updatedDriver) => {
   return { type: UPDATE_DRIVER, payload: updatedDriver };
+};
+
+// GET ALL CREATED BY OF Driver
+const getAllCreatedByOfDriverStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_DRIVER_START,
+});
+
+const getAllCreatedByOfDriverError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_DRIVER_ERROR,
+  allCreatedByOfDriverError: error,
+});
+
+const getAllCreatedByOfDriverSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_DRIVER_SUCCESS,
+  createdByOfDriverList: response,
+});
+
+export const getAllCreatedByOfDriver = () => (dispatch) => {
+  dispatch(getAllCreatedByOfDriverStart());
+  axios
+    .get(`fleet/allUserOfDriver/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfDriverSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfDriverError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfDriverError(error.response));
+    });
 };
 
 //Initial Values
