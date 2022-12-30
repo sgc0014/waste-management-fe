@@ -70,7 +70,7 @@ function Cities() {
     successAddedCities,
     successDeletedCity,
     selectedCityDetails,
-    selectedCityContacts,
+    selectedCityContacts: cityContacts,
     selectedCityVehicles,
     addedContactResponse,
     updatedContactResponse,
@@ -84,6 +84,7 @@ function Cities() {
     addCustomerToCityError,
     createdByOfCityList
   } = useSelector((state) => state.cityReducer);
+
   const { showLoader } = useSelector((state) => state.contractReducer);
   const { total = 0, page = 1 } = allCity;
   const isLoading = showLoader;
@@ -134,7 +135,14 @@ function Cities() {
   const [cityCustomerID, setCityCustomerID] = useState(null);
   const [cityVehicleID, setCityVehicleID] = useState(null);
   const [FilteredCities, setFilteredCities] = useState([]);
+  const [selectedCityContacts, setSelectedCityContacts] = useState({})
+  const [currentContactsPage, setCurrentContactsPage] = useState(1)
   const debouncedSearch = useDebounce(searchString, 600)
+
+  useEffect(() => {
+    setSelectedCityContacts(cityContacts)
+    setCurrentContactsPage(cityContacts?.page)
+  }, [cityContacts])
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
@@ -320,14 +328,6 @@ function Cities() {
     setVehilesCount(vehicles);
   }, [selectedCityVehicles]);
 
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return FilteredCities?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, FilteredCities]);
-
-
-
   const handleCityName = (event) => {
     const cityVal = event.target.value;
     setCityLocation(cityVal);
@@ -356,9 +356,9 @@ function Cities() {
   const handleGetCityChange = (id) => {
     setActionId(id);
     dispatch(getCityDetails(id));
-    // dispatch(getCityContacts(id));
+    dispatch(getCityContacts(id, 1, PageSize));
     // dispatch(getCityCustomers(id))
-    // dispatch(getCityVehicles(id));
+    dispatch(getCityVehicles(id));
   };
 
   const DeleteCity = () => {
@@ -465,23 +465,32 @@ function Cities() {
         setaddCityContactshow(false);
         resetCityContactFields();
         toast.success("New City Contact Added Successfully");
-        selectedCityContacts["results"].push(addedContactResponse.data);
-        selectedCityContacts["count"] = selectedCityContacts?.count
-          ? selectedCityContacts?.count + 1
-          : 1;
+        if (currentContactsPage === 1) {
+          let tempCityContacts = { ...selectedCityContacts }
+          if (tempCityContacts?.results?.length >= 10) {
+            tempCityContacts["results"].pop()
+          }
+          tempCityContacts["results"].unshift(addedContactResponse.data);
+          tempCityContacts["total"] = tempCityContacts?.total
+            ? tempCityContacts?.total + 1
+            : 1;
+          setSelectedCityContacts(tempCityContacts)
+        } else dispatch(getCityContacts(ActionId, 1, PageSize))
       }
     }
     if (currentAction === "PUT_UPDATE_CITY_CONTACT") {
       if (updatedContactResponse.status === 200) {
         seteditCityContactshow(false);
         toast.success("City Contact Updated Successfully");
+        let tempCityContacts = { ...selectedCityContacts }
         let currentContacts = [...selectedCityContacts["results"]];
         let editedIndex = currentContacts.findIndex(
           (x) => x.id === updatedContactResponse.data.id
         );
         if (editedIndex > -1) {
           currentContacts[editedIndex] = updatedContactResponse.data;
-          selectedCityContacts["results"] = currentContacts;
+          tempCityContacts["results"] = currentContacts;
+          setSelectedCityContacts(tempCityContacts)
         }
       }
     }
@@ -492,18 +501,27 @@ function Cities() {
       ) {
         seteditCityContactshow(false);
         setShowConfirmModal(false);
-        let currentContacts = [...selectedCityContacts["results"]];
-        let deletedIndex = currentContacts.findIndex(
-          (x) => x.id === cityContactEditID
-        );
-        if (deletedIndex > -1) {
-          currentContacts.splice(deletedIndex, 1);
-          selectedCityContacts["results"] = currentContacts;
-          selectedCityContacts["count"] = selectedCityContacts?.count
-            ? selectedCityContacts?.count - 1
-            : 0;
-          setCityContactEditID(null);
+        if (selectedCityContacts?.results.length === 1 && currentContactsPage !== 1) {
+          dispatch(getCityContacts(ActionId, currentContactsPage - 1, PageSize))
+          toast.success("City Contact Deleted Successfully");
+          return
         }
+        else if (selectedCityContacts?.results.length < 10) {
+          let tempCityContacts = { ...selectedCityContacts }
+          let currentContacts = [...selectedCityContacts["results"]];
+          let deletedIndex = currentContacts.findIndex(
+            (x) => x.id === cityContactEditID
+          );
+          if (deletedIndex > -1) {
+            currentContacts.splice(deletedIndex, 1);
+            tempCityContacts["results"] = currentContacts;
+            tempCityContacts["total"] = tempCityContacts?.total
+              ? tempCityContacts?.total - 1
+              : 0;
+            setCityContactEditID(null);
+            setSelectedCityContacts(tempCityContacts)
+          }
+        } else dispatch(getCityContacts(ActionId, currentContactsPage, PageSize))
         toast.success("City Contact Deleted Successfully");
       }
       //let currentContacts = [...selectedCityContacts['results']]
@@ -657,6 +675,13 @@ function Cities() {
         return
       }
       dispatch(getAllCities(page, PageSize));
+    }
+  }
+
+  const handleContactsPageChange = page => {
+    if (page !== selectedCityContacts.page) {
+      setCurrentContactsPage(page)
+      dispatch(getCityContacts(ActionId, page, PageSize))
     }
   }
 
@@ -1363,7 +1388,7 @@ function Cities() {
                           </div>
                           <div className="city-data-box">
                             <div className="data-box">
-                              <h5>{selectedCityContacts?.count ?? 0}</h5>
+                              <h5>{selectedCityContacts?.total ?? 0}</h5>
                               <p>Contacts</p>
                             </div>
                             {localStorage.getItem("showCustomer") === 'true' && (
@@ -1398,7 +1423,7 @@ function Cities() {
                                   </Nav.Link>
                                 </Nav.Item>
                                 <Nav.Item>
-                                  <Nav.Link eventKey="contacts" onClick={() => { if (!selectedCityContacts) { dispatch(getCityContacts(ActionId)); } }}>
+                                  <Nav.Link eventKey="contacts">
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
@@ -1410,7 +1435,7 @@ function Cities() {
                                   </Nav.Item>
                                 )}
                                 <Nav.Item>
-                                  <Nav.Link eventKey="vehicles" onClick={() => { if (!selectedCityVehicles) { dispatch(getCityVehicles(ActionId)) } }}>
+                                  <Nav.Link eventKey="vehicles">
                                     Vehicles
                                   </Nav.Link>
                                 </Nav.Item>
@@ -1928,6 +1953,15 @@ function Cities() {
                                           </div>
                                         </Modal.Footer>
                                       </Modal>
+                                      <div className="pagination-right">
+                                        <CustomPagination
+                                          className="pagination-bar"
+                                          currentPage={selectedCityContacts?.page}
+                                          totalCount={selectedCityContacts?.total}
+                                          pageSize={PageSize}
+                                          onPageChange={(page) => handleContactsPageChange(page)}
+                                        />
+                                      </div>
                                     </Row>
                                   </Row>
                                 </Tab.Pane>

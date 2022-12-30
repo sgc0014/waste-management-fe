@@ -41,7 +41,10 @@ import {
   GET_ALL_CREATEDBY_OF_CUSTOMER_SUCCESS,
   GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_START,
   GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_ERROR,
-  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS,
+  GET_ALL_CUSTOMER_NAME_LIST_START,
+  GET_ALL_CUSTOMER_NAME_LIST_ERROR,
+  GET_ALL_CUSTOMER_NAME_LIST_SUCCESS
 } from "./types.js";
 
 // Get all customers
@@ -52,6 +55,35 @@ export const getAllCustomers = (page, page_size, queryString = "", searchString 
 
 export const getAllCustomersResponse = (allCustomers) => {
   return { type: GET_ALL_CUSTOMERS, payload: allCustomers };
+};
+
+// GET ALL CUSTOMER NAMES LIST
+const getAllCustomerNamesStart = () => ({
+  type: GET_ALL_CUSTOMER_NAME_LIST_START,
+});
+
+const getAllCustomerNamesError = (error) => ({
+  type: GET_ALL_CUSTOMER_NAME_LIST_ERROR,
+  allCustomerNamesError: error,
+});
+
+const getAllCustomerNamesSuccess = (response) => ({
+  type: GET_ALL_CUSTOMER_NAME_LIST_SUCCESS,
+  allCustomerNamesList: response,
+});
+
+export const getAllCustomerNamesList = () => (dispatch) => {
+  dispatch(getAllCustomerNamesStart());
+  axios
+    .get(`contract/FilterCustomer/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCustomerNamesSuccess(response?.data));
+      } else dispatch(getAllCustomerNamesError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCustomerNamesError(error.response));
+    });
 };
 
 // Get all customer Users
