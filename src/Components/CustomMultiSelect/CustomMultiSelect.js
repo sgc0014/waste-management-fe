@@ -18,7 +18,7 @@ function useOutsideAlerter(ref, setState) {
     }, [ref]);
 }
 
-const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () => { }, onRemove = () => { }, placeholder, displayValue, label, disabled }) => {
+const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () => { }, onRemove = () => { }, placeholder, displayValue, label, disabled, singleSelect = false }) => {
     const [openSelectMenu, setOpenSelectMenu] = useState(false)
     const [searchString, setSearchString] = useState("")
     const menuRef = useRef(null)
@@ -26,6 +26,10 @@ const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () =>
 
     const hanldeSelect = (option) => {
         let newSelectedValues = [...selectedValues]
+        if (singleSelect) {
+            onSelect([option])
+            return
+        }
         if (!newSelectedValues.includes(option)) {
             newSelectedValues.push(option)
             onSelect(newSelectedValues)

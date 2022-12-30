@@ -653,7 +653,7 @@ function Location() {
       dispatch(getAllCreatedByLocation());
     } else setFilterModal(false)
   }
-  console.log('allCustomerNamesList', allCustomerNamesList)
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -692,6 +692,7 @@ function Location() {
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <CustomMultiSelect
+                            singleSelect
                             options={allCustomerNamesList}
                             displayValue="customer_name"
                             selectedValues={CustomerGroups}
