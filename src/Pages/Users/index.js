@@ -33,11 +33,13 @@ import {
   getAllCustomerOwners,
   getAllServiceProviderOwners,
   getAllServiceProviderAdmins,
-  getAllCustomerAdmins
+  getAllCustomerAdmins,
+  getAllCustomerNamesList
 } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { CheckIsItAccessible } from "../../Helper";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 
 let PageSize = 10;
 
@@ -53,7 +55,9 @@ const Users = () => {
     successUpdateUser,
     successDeleteUser,
     successDeleteSelectedUser,
+    allCustomerNamesList
   } = useSelector((state) => state.userReducer);
+
   // const [InviteUserShow, setShow] = useState(false);
   const [addUserShow, setAddShow] = useState(false);
   // const [userView, userSetShow] = useState(false);
@@ -66,6 +70,7 @@ const Users = () => {
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
+  const [Customer, setCustomer] = useState([])
   const [Email, setEmail] = useState("");
   const [Password, setPassword] = useState("");
   const [Role, setRole] = useState("");
@@ -94,6 +99,7 @@ const Users = () => {
     setActionType(type);
     setAddShow(true);
     dispatch(getAllRoles());
+    dispatch(getAllCustomerNamesList());
   };
 
   useEffect(() => {
@@ -191,6 +197,7 @@ const Users = () => {
       first_name: FirstName,
       last_name: LastName,
       email: Email,
+      customer: Customer.length > 0 ? Customer.at(0).id : null,
       password: Password,
       role: Role,
       change_password: ChangePassword ? true : false,
@@ -279,6 +286,7 @@ const Users = () => {
       first_name: FirstName,
       last_name: LastName,
       email: Email,
+      customer: Customer.length > 0 ? Customer.at(0).id : null,
       // password: Password,
       role: Role,
       change_password: ChangePassword,
@@ -684,6 +692,17 @@ const Users = () => {
                   ) : (
                     ""
                   )}
+                  <Col lg={12} className="my-3">
+                    <Form.Label>Customer</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allCustomerNamesList}
+                      displayValue="customer_name"
+                      selectedValues={Customer}
+                      onSelect={(data) => setCustomer(data)}
+                      onRemove={(data) => setCustomer(data)}
+                    />
+                  </Col>
                   {(CheckIsItAccessible("view", "role")) && (
                     <>
                       <Col lg={12}>
