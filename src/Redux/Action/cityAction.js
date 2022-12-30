@@ -24,6 +24,9 @@ import {
   GET_ALL_CREATEDBY_OF_CITY_START,
   GET_ALL_CREATEDBY_OF_CITY_ERROR,
   GET_ALL_CREATEDBY_OF_CITY_SUCCESS,
+  POST_ADD_CITY_CONTACT_REQUEST,
+  DELETE_CITY_CONTACT_REQUEST,
+  PUT_UPDATE_CITY_CONTACT_REQUEST,
 } from "./types.js";
 
 // Get one city details
@@ -80,9 +83,9 @@ export const getUpdatedCityDetailsResponse = (city) => {
 };
 
 // Get one city contacts
-export const getCityContacts = (id) => (dispatch) =>
+export const getCityContacts = (id, page, page_size) => (dispatch) =>
   axios
-    .get(`city/allContactsByCity/${id}/`)
+    .get(`city/allContacts/${id}/?` + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getCityContactsResponse(response.data)));
 
 export const getCityContactsResponse = (contacts) => {
@@ -147,30 +150,36 @@ export const getDeletedCityResponse = (deletedCities) => {
 };
 
 // Add City Contact
-export const postAddCityContact = (data) => (dispatch) =>
+export const postAddCityContact = (data) => (dispatch) => {
+  dispatch({ type: POST_ADD_CITY_CONTACT_REQUEST })
   axios
     .post("city/addContact/", data)
     .then((response) => dispatch(postAddCityContactResponse(response)));
+}
 
 const postAddCityContactResponse = (addedContactRes) => {
   return { type: POST_ADD_CITY_CONTACT, payload: addedContactRes };
 };
 
 // Update City Contact
-export const putUpdateCityContact = (id, data) => (dispatch) =>
+export const putUpdateCityContact = (id, data) => (dispatch) => {
+  dispatch({ type: PUT_UPDATE_CITY_CONTACT_REQUEST })
   axios
     .put(`/city/accessSingleContact/${id}`, data)
     .then((response) => dispatch(putUpdateCityContactResponse(response)));
+}
 
 const putUpdateCityContactResponse = (updatedContactRes) => {
   return { type: PUT_UPDATE_CITY_CONTACT, payload: updatedContactRes };
 };
 
 // Delete City Contact
-export const deleteCityContact = (id) => (dispatch) =>
+export const deleteCityContact = (id) => (dispatch) => {
+  dispatch({ type: DELETE_CITY_CONTACT_REQUEST })
   axios
     .delete(`/city/accessSingleContact/${id}`)
     .then((response) => dispatch(deleteCityContactResponse(response)));
+}
 
 const deleteCityContactResponse = (deletedContactRes) => {
   return { type: DELETE_CITY_CONTACT, payload: deletedContactRes };

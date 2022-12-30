@@ -38,7 +38,10 @@ import {
   GET_ALL_CREATEDBY_OF_CUSTOMER_SUCCESS,
   GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_START,
   GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_ERROR,
-  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS,
+  GET_ALL_CUSTOMER_NAME_LIST_START,
+  GET_ALL_CUSTOMER_NAME_LIST_ERROR,
+  GET_ALL_CUSTOMER_NAME_LIST_SUCCESS
 } from "../Action/types.js";
 
 const initialState = {
@@ -86,6 +89,33 @@ const userReducer = (state = initialState, action) => {
         allCustomer: action.payload,
         currentAction: action.type
       };
+
+    case GET_ALL_CUSTOMER_NAME_LIST_START: {
+      return {
+        ...state,
+        allCustomerNamesListLoading: true,
+        currentAction: action.type
+      }
+    }
+
+    case GET_ALL_CUSTOMER_NAME_LIST_ERROR: {
+      return {
+        ...state,
+        allCustomerNamesListLoading: false,
+        allCustomerNamesListError: action.allCustomerNamesError,
+        currentAction: action.type
+      }
+    }
+
+    case GET_ALL_CUSTOMER_NAME_LIST_SUCCESS: {
+      return {
+        ...state,
+        allCustomerNamesListLoading: true,
+        allCustomerNamesListError: null,
+        allCustomerNamesList: action.allCustomerNamesList,
+        currentAction: action.type
+      }
+    }
 
     case GET_ALL_CUSTOMER_USERS:
       return {
