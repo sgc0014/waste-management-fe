@@ -176,6 +176,7 @@ function EnhancedTableToolbar(props) {
   };
   const [anchorEl, setAnchorEl] = React.useState(null);
 
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -277,7 +278,7 @@ function EnhancedTableToolbar(props) {
       </Popover>
       <div style={{ flexGrow: 1 }} />
 
-      <Share />
+      <Share filterParamsData={props.filterParamsData} selected={selected} />
 
       <Button variant="outlined" sx={{ ml: 2 }}>
         Save as PDF

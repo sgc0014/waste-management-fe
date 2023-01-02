@@ -14,6 +14,9 @@ import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types';
 import * as React from 'react';
+import axios1 from '../../../axiosConfig2';
+
+
 
 const emails = ['username@gmail.com', 'user02@gmail.com'];
 
@@ -32,27 +35,26 @@ const Typo = styled((props) => {
 }));
 
 function SimpleDialog(props) {
-  const { onClose, selectedValue, open } = props;
+  const { onClose, email, open, setEmail, type, setType, sendData, selected } = props;
 
   const handleClose = () => {
-    onClose(selectedValue);
+    onClose();
   };
 
   const handleListItemClick = (value) => {
     onClose(value);
   };
 
-  const [age, setAge] = React.useState(10);
 
   const handleChange = (event) => {
-    setAge(event.target.value);
+    setType(event.target.value);
   };
 
   return (
     <Dialog onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'34px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>Share (2) Reports</Typography>
+          <Typography>Share {!!selected.length ? `${selected.length}` : ''} Reports</Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>
@@ -68,18 +70,22 @@ function SimpleDialog(props) {
           <Box display={'flex'} gap={'10px'}>
             <StyledTextField
               placeholder="Email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value)
+              }}
               sx={{ flex: '1' }}
             ></StyledTextField>
             <Select
               labelId="demo-simple-select-label"
               id="demo-simple-select"
-              value={age}
+              value={type}
               label="Age"
               onChange={handleChange}
             >
-              <MenuItem value={10}>Share as .Pdf</MenuItem>
-              <MenuItem value={20}>Share as .CSV</MenuItem>
-              <MenuItem value={30}>Share as .XLS</MenuItem>
+              <MenuItem value={'application/pdf'}>Share as .Pdf</MenuItem>
+              <MenuItem value={'text/csv'}>Share as .CSV</MenuItem>
+              <MenuItem value={'application/vnd.ms-excel'}>Share as .XLS</MenuItem>
             </Select>
             <Button
               sx={{
@@ -88,6 +94,7 @@ function SimpleDialog(props) {
                 minWidth: '115px'
               }}
               variant={'contained'}
+              onClick={sendData}
             >
               Share
             </Button>
@@ -107,19 +114,46 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function Share() {
+export default function Share({ filterParamsData, selected }) {
   const [open, setOpen] = React.useState(false);
-  const [selectedValue, setSelectedValue] = React.useState(emails[1]);
+  const [email, setEmail] = React.useState('');
+  const [type, setType] = React.useState('text/csv');
+
 
   const handleClickOpen = () => {
     setOpen(true);
   };
 
-  const handleClose = (value) => {
+  const handleClose = () => {
     setOpen(false);
-    setSelectedValue(value);
   };
+  const sendData = async () => {
+    alert('Generating CSV');
 
+    const filterQueryParams = filterParamsData();
+    const finalEventId = !!selected.length
+      ? selected.reduce(
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      )
+      : undefined;
+    const finalQuery = {
+      ...filterQueryParams,
+      event_ids: finalEventId ? "'" + finalEventId + "'" : undefined,
+      type: 'email',
+      // file_format: type,
+      email
+    }
+
+    axios1
+      .get('api/get_csv', {
+        params: {
+          ...finalQuery
+        },
+      })
+      .then((res) => {
+        handleClose()
+      });
+  };
   return (
     <div>
       <Button
@@ -131,9 +165,15 @@ export default function Share() {
         Share
       </Button>
       <SimpleDialog
-        selectedValue={selectedValue}
+        selectedValue={email}
+        setSelectedValue={setEmail}
         open={open}
-        onClose={handleClose}
+        onClose={handleClose} type={type}
+        setType={setType}
+        sendData={sendData}
+        email={email}
+        setEmail={setEmail}
+        selected={selected}
       />
     </div>
   );
