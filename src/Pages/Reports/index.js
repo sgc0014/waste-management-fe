@@ -141,9 +141,10 @@ EnhancedTableHead.propTypes = {
 function EnhancedTableToolbar(props) {
   const { numSelected,
     headCells,
-    setHeadCells
+    setHeadCells,
+    selected
   } = props;
-
+  console.log("selected", selected)
   const generateCSV = async () => {
     alert('Generating CSV');
 
@@ -152,10 +153,17 @@ function EnhancedTableToolbar(props) {
     const link = document.createElement('a');
     link.target = '_blank';
     link.download = 'report_' + new Date().getTime();
+    const finalEventId = !!selected.length
+      ? selected.reduce(
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      )
+      : undefined;
     axios
       .get('/api/get_csv', {
         params: {
-          ...filterQueryParams
+          ...filterQueryParams,
+          event_ids: finalEventId ? "'" + finalEventId + "'" : undefined,
+
         },
         responseType: 'blob'
       })
@@ -704,6 +712,9 @@ export default function EnhancedTable() {
         ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
         : [];
 
+
+
+
     const filterQueryParams = {
       bin_type: 'Waste_Bin_Lift',
       zone_list: "'" + finalZone + "'",
@@ -779,7 +790,6 @@ export default function EnhancedTable() {
         selected.slice(selectedIndex + 1)
       );
     }
-
     setSelected(newSelected);
   };
 
@@ -800,7 +810,6 @@ export default function EnhancedTable() {
 
   // Avoid a layout jump when reaching the last page with empty rows.
   // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
-
   return (
     <LayoutContainer>
       <Box sx={{ width: '100%' }}>
@@ -811,6 +820,7 @@ export default function EnhancedTable() {
             filterParamsData={filterParamsData}
             headCells={headCells}
             setHeadCells={setHeadCells}
+            selected={selected}
           />
           <TableContainer>
             <Table
