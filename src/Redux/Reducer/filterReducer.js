@@ -26,10 +26,12 @@ const initialState = {
   vechiles: [],
 
   filterBy: [
-    'City',
-    'Vechile',
-    'Zone'
+    { name: 'City', value: 'city' },
+    { name: 'Vehicle', value: 'plate' },
+    { name: 'Zone', value: 'zone' },
   ],
+  group_by: { name: 'Vehicle', value: 'plate' }
+  ,
 
   dates: [
     {
