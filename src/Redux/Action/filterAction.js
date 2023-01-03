@@ -159,7 +159,8 @@ export const filterQueryParams = (authState, filterState,) => {
     selectBinColorOptions,
     selectBinSizeOptions,
     selectedCapacityOptions,
-    selectedMeasures
+    selectedMeasures,
+    group_by
   } = filterState;
   const queryParams = ({
     selectedZone: !!selectedZone.length ? selectedZone.join(',') : undefined,
@@ -246,7 +247,8 @@ export const filterQueryParams = (authState, filterState,) => {
       ? 1
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-    show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined
+    show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined,
+    group_by: group_by ? group_by?.value : undefined
   };
 
   return params;
@@ -303,19 +305,19 @@ export const filterStart = () => async (dispatch, getState) => {
     if (vechilePerformanceResponse?.data) {
       vechilePerformanceResponse?.data?.forEach((data) => {
         vechileBin.push({
-          label: data?.PLATE_ID,
+          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
           value: data?.BINS
         });
         vechileLift.push({
-          label: data?.PLATE_ID,
+          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
           value: data?.LIFTS
         });
         vechileWorkingDays.push({
-          label: data?.PLATE_ID,
+          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
           value: data?.WORKING_DAYS
         });
         vechileWorkingHours.push({
-          label: data?.PLATE_ID,
+          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
           value: data?.WORKING_HOURS
         });
       });
@@ -328,11 +330,11 @@ export const filterStart = () => async (dispatch, getState) => {
     if (averageResponse?.data) {
       averageResponse?.data?.forEach((data) => {
         averageBin.push({
-          label: data?.PLATE_ID,
+          label: data?.LABEL,
           value: data?.AVERAGE_BINS
         });
         averageLift.push({
-          label: data?.PLATE_ID,
+          label: data?.LABEL,
           value: data?.AVERAGE_LIFTS
         });
       });

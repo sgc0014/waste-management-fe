@@ -18,7 +18,6 @@ import axios1 from '../../../axiosConfig2';
 
 
 
-const emails = ['username@gmail.com', 'user02@gmail.com'];
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -54,7 +53,7 @@ function SimpleDialog(props) {
     <Dialog onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'34px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>Share {!!selected.length ? `${selected.length}` : ''} Reports</Typography>
+          <Typography>Share {!!selected.length ? `(${selected.length})` : ''} Reports</Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>
@@ -128,8 +127,6 @@ export default function Share({ filterParamsData, selected }) {
     setOpen(false);
   };
   const sendData = async () => {
-    alert('Generating CSV');
-
     const filterQueryParams = filterParamsData();
     const finalEventId = !!selected.length
       ? selected.reduce(

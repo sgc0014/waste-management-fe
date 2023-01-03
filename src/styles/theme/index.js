@@ -1,5 +1,5 @@
 import { createTheme } from '@mui/material/styles';
-import palette, { buttonPrimary, buttonSecondary } from './palette';
+import palette, { primary, buttonSecondary } from './palette';
 import typography from './typography';
 
 export const appTheme = createTheme({
@@ -11,7 +11,7 @@ export const appTheme = createTheme({
         root: ({ ownerState }) => ({
           ...(ownerState.variant === 'contained' &&
             ownerState.color === 'primary' && {
-              backgroundColor: buttonPrimary,
+              backgroundColor: primary,
               color: '#fff',
               borderRadius: '6.17px',
               boxShadow: 'none'

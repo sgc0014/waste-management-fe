@@ -56,7 +56,7 @@ function FilterMenu({ open, handleClose, dateFilter = false, filterByType }) {
 
 
 
-  const { zones, destinations, vechiles, selectedCity, selectedZone, selectedVechile, selectedRange, filterBy } = useSelector((state) => state.filterReducer);
+  const { zones, destinations, vechiles, selectedCity, selectedZone, selectedVechile, selectedRange, filterBy, group_by } = useSelector((state) => state.filterReducer);
 
   useEffect(() => {
     setFilterCity(selectedCity)
@@ -224,11 +224,17 @@ function FilterMenu({ open, handleClose, dateFilter = false, filterByType }) {
               id="vechile-select-demo"
               options={filterBy}
               autoHighlight
-              getOptionLabel={(option) => option}
-              value={selectedfilterBy}
+              getOptionLabel={(option) => option?.name}
+              value={group_by}
               placeholder="City"
               onChange={(e, value) => {
-                setSelectedfilterBy(value)
+                console.log(value)
+                dispatch(
+                  setFilter({
+                    name: 'group_by',
+                    value: value
+                  })
+                );
               }}
               renderInput={(params) => (
                 <TextField

@@ -34,7 +34,7 @@ import { filterReport } from '../../Redux/Action/filterAction';
 
 import { FormControlLabel, Popover, Typography } from '@mui/material';
 import LayoutContainer from '../../Containers/NewLayout1';
-import axios from '../../axiosConfig1';
+import axios1 from '../../axiosConfig2';
 import Share from './components/Share';
 
 
@@ -146,7 +146,6 @@ function EnhancedTableToolbar(props) {
   } = props;
   console.log("selected", selected)
   const generateCSV = async () => {
-    alert('Generating CSV');
 
     const filterQueryParams = props.filterParamsData();
 
@@ -158,7 +157,7 @@ function EnhancedTableToolbar(props) {
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
       )
       : undefined;
-    axios
+    axios1
       .get('/api/get_csv', {
         params: {
           ...filterQueryParams,
