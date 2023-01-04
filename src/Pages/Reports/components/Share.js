@@ -82,9 +82,9 @@ function SimpleDialog(props) {
               label="Age"
               onChange={handleChange}
             >
-              <MenuItem value={'application/pdf'}>Share as .Pdf</MenuItem>
-              <MenuItem value={'text/csv'}>Share as .CSV</MenuItem>
-              <MenuItem value={'application/vnd.ms-excel'}>Share as .XLS</MenuItem>
+              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
+              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
+              <MenuItem value={'xls'}>Share as .XLS</MenuItem>
             </Select>
             <Button
               sx={{
@@ -116,7 +116,7 @@ SimpleDialog.propTypes = {
 export default function Share({ filterParamsData, selected }) {
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState('');
-  const [type, setType] = React.useState('text/csv');
+  const [type, setType] = React.useState('csv');
 
 
   const handleClickOpen = () => {
@@ -137,12 +137,12 @@ export default function Share({ filterParamsData, selected }) {
       ...filterQueryParams,
       event_ids: finalEventId ? "'" + finalEventId + "'" : undefined,
       type: 'email',
-      // file_format: type,
+      file_format: type,
       email
     }
 
     axios1
-      .get('api/get_csv', {
+      .get('api/get_doc', {
         params: {
           ...finalQuery
         },
