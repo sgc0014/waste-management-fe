@@ -158,7 +158,7 @@ function EnhancedTableToolbar(props) {
       )
       : undefined;
     axios1
-      .get('/api/get_csv', {
+      .get('/api/get_doc', {
         params: {
           ...filterQueryParams,
           event_ids: finalEventId ? "'" + finalEventId + "'" : undefined,

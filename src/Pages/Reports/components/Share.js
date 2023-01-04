@@ -142,7 +142,7 @@ export default function Share({ filterParamsData, selected }) {
     }
 
     axios1
-      .get('api/get_csv', {
+      .get('api/get_doc', {
         params: {
           ...finalQuery
         },
