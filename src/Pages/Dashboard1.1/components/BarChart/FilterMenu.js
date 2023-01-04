@@ -1,9 +1,8 @@
-import { Autocomplete, Button, Divider, FormControl, FormLabel, Grid, MenuItem, OutlinedInput, Select, TextField, Typography } from '@mui/material';
-import { Box, useTheme } from '@mui/system';
-import React, { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux';
+import { Autocomplete, Button, Divider, FormControl, FormLabel, Grid, TextField, Typography } from '@mui/material';
+import { Box, } from '@mui/system';
+import React from 'react';
+import { useDispatch } from 'react-redux';
 import { filterStart, setFilter } from '../../../../Redux/Action/filterAction';
-import moment from 'moment';
 
 
 const ITEM_HEIGHT = 48;
@@ -17,118 +16,13 @@ const MenuProps = {
   }
 };
 
-const names = [
-  'Oliver Hansen',
-  'Van Henry',
-  'April Tucker',
-  'Ralph Hubbard',
-  'Omar Alexander',
-  'Carlos Abbott',
-  'Miriam Wagner',
-  'Bradley Wilkerson',
-  'Virginia Andrews',
-  'Kelly Snyder'
-];
+function FilterMenu({ handleClose, }) {
 
-function getStyles(name, personName, theme) {
-  return {
-    fontWeight:
-      personName.indexOf(name) === -1
-        ? theme.typography.fontWeightRegular
-        : theme.typography.fontWeightMedium
-  };
-}
-function FilterMenu({ open, handleClose, dateFilter = false, filterByType }) {
 
-  const theme = useTheme();
-
-  const [averageOption, setAverageOption] = React.useState('Average Bin');
-  const [personName, setPersonName] = React.useState([]);
-  const [filterCity, setFilterCity] = React.useState([]);
-  const [filterDate, setFilterDate] = React.useState('');
-  const [filterZone, setFilterZone] = React.useState([]);
-  const [filterVechile, setFilterVechile] = React.useState([]);
-  const [selectedfilterBy, setSelectedfilterBy] = React.useState('');
   const [selectedSort, setSelectedSort] = React.useState('');
-
-
-
-
-
-
-  const { zones, destinations, vechiles, selectedCity, selectedZone, selectedVechile, selectedRange, filterBy, group_by } = useSelector((state) => state.filterReducer);
-
-  useEffect(() => {
-    setFilterCity(selectedCity)
-    setFilterZone(selectedZone)
-    setFilterVechile(selectedVechile)
-    setFilterDate(selectedRange?.name)
-
-  }, [selectedCity, selectedVechile, selectedZone, selectedRange])
 
   const dispatch = useDispatch()
 
-  const handleCityFilter = (value, name, dateType) => {
-
-    if (name === 'destination') {
-
-      dispatch(
-        setFilter({
-          name: 'selectedCity',
-          value: value
-        })
-      );
-      setFilterCity(
-        // On autofill we get a stringified value.
-        typeof value === 'string' ? value.split(',') : value
-      );
-    }
-    if (name === 'vechile') {
-      dispatch(
-        setFilter({
-          name: 'selectedVechile',
-          value: value
-        })
-      );
-      setFilterVechile(
-        // On autofill we get a stringified value.
-        typeof value === 'string' ? value.split(',') : value
-      );
-    }
-    if (name === 'zone') {
-      dispatch(
-        setFilter({
-          name: 'selectedZone',
-          value: value
-        })
-      );
-      setFilterZone(
-        // On autofill we get a stringified value.
-        typeof value === 'string' ? value.split(',') : value
-      );
-    }
-    if (name === 'date') {
-      console.log('value', value)
-      dispatch(setFilter(
-        {
-          name: "selectedDate",
-          value: {
-            name: '2022',
-            dateFrom: value[0].format('YYYY-MM-DD'),
-            dateTo: value[1].format('YYYY-MM-DD')
-          }
-        }))
-      dispatch(setFilter(
-        {
-          name: "selectedRange",
-          value: {
-            name: dateType
-          }
-        }))
-
-    }
-
-  };
 
   const handleReset = () => {
     dispatch(
@@ -154,26 +48,6 @@ function FilterMenu({ open, handleClose, dateFilter = false, filterByType }) {
     handleClose()
     dispatch(filterStart())
   }
-
-  const calendarChip = [
-    {
-      name: 'Last Week',
-      value: [
-        moment().subtract(7, 'days'),
-        moment(),
-
-      ]
-    },
-    {
-      name: 'Last Month',
-      value: [
-        moment().subtract(30, 'days'),
-        moment(),
-
-      ]
-    },
-
-  ]
 
   const sortOptions = [
     'Top 6',
@@ -216,40 +90,7 @@ function FilterMenu({ open, handleClose, dateFilter = false, filterByType }) {
 
           </FormControl>
         </Grid>
-        {filterByType && <Grid item xs={6}>
-          <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>Select</FormLabel>
-            <Autocomplete
-              fullWidth
-              id="vechile-select-demo"
-              options={filterBy}
-              autoHighlight
-              getOptionLabel={(option) => option?.name}
-              value={group_by}
-              placeholder="City"
-              onChange={(e, value) => {
-                console.log(value)
-                dispatch(
-                  setFilter({
-                    name: 'group_by',
-                    value: value
-                  })
-                );
-              }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  inputProps={{
-                    ...params.inputProps,
-                    placeholder: "City"
 
-                  }}
-                />
-              )}
-            />
-
-          </FormControl>
-        </Grid>}
       </Grid>
 
       <Box mt={'50px'} sx={{ display: 'flex', alignItems: 'flex-end' }}>
