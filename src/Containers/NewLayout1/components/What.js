@@ -56,14 +56,21 @@ const Typography3 = styled(MuiTypography, {
   lineHeight: '18.72px'
 }));
 
-function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
+function What({ toggleExpand, expand, activeTab, setActiveTab, handleReset,stateSelectedDate, setStateSelectedDate }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
   const location = useLocation();
   const { vechiles } = useSelector(
     (state) => state.filterReducer
   );
+
+
   const handleFilter = () => {
+    dispatch(setFilter(
+      {
+        name: "selectedDate",
+        value: stateSelectedDate
+      }))
     if (location.pathname === '/dashboard') {
       if (vechiles.length) {
         dispatch(filterStart());

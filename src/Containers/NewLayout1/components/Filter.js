@@ -1,6 +1,6 @@
 import { Divider } from '@mui/material'
 import { Box } from '@mui/system'
-import React from 'react'
+import React, { useState } from 'react'
 import What from './What'
 import When from './When'
 import Where from './Where'
@@ -8,6 +8,7 @@ import styles from "../layout.module.css";
 import { useDispatch } from 'react-redux'
 import { resetFilterAndFilter } from '../../../Redux/Action/filterAction'
 import { useLocation } from 'react-router-dom'
+import moment from 'moment'
 
 
 function Filter({ expand, toggleExpand,
@@ -16,6 +17,16 @@ function Filter({ expand, toggleExpand,
 }) {
   const dispatch = useDispatch()
   const router = useLocation()
+
+  const [stateSelectedDate, setStateSelectedDate] = useState(
+    {
+      name: '2022',
+      dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
+    }
+  );
+
+
   const handleReset = () => {
     dispatch(resetFilterAndFilter(router))
     toggleExpand()
@@ -37,12 +48,15 @@ function Filter({ expand, toggleExpand,
       <When expand={expand} toggleExpand={toggleExpand}
         activeTab={activeTab} setActiveTab={setActiveTab}
         handleReset={handleReset}
+        stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
+
       />
       <Divider className={styles.divider} />
 
       <What expand={expand} toggleExpand={toggleExpand}
         activeTab={activeTab} setActiveTab={setActiveTab}
         handleReset={handleReset}
+        stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
       />
       <Divider className={styles.divider} />
 

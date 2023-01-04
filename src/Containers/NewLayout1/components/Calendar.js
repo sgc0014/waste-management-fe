@@ -109,9 +109,13 @@ const CustomPickersDay = styled(PickersDay, {
 
 
 }));
-function Calendar() {
+function Calendar(
+  { stateSelectedDate, setStateSelectedDate, }
+) {
   const [value, setValue] = useState(0);
   const [date, setDate] = useState([null, null]);
+
+  
   const [selectedCalendarChip, setSelectedCalendarChip] = useState({
     name: 'Exact Dates',
   });
@@ -120,19 +124,14 @@ function Calendar() {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-  const { dates, selectedDate } = useSelector((state) => state.filterReducer);
   useEffect(() => {
     if (value === 1 && date.length === 2 && date[0] && date[1]) {
 
-      dispatch(setFilter(
-        {
-          name: "selectedDate",
-          value: {
-            name: '2022',
-            dateFrom: date[0].format('YYYY-MM-DD'),
-            dateTo: date[1].format('YYYY-MM-DD')
-          }
-        }))
+      handleSetSelectedDate({
+        name: '2022',
+        dateFrom: date[0].format('YYYY-MM-DD'),
+        dateTo: date[1].format('YYYY-MM-DD')
+      })
     }
   }, [date])
 
@@ -197,6 +196,11 @@ function Calendar() {
 
   }
 
+  const handleSetSelectedDate = (data) => {
+
+    setStateSelectedDate(data)
+  }
+
   const renderWeekPickerDay = (day, DateRangeDayProps) => {
     return <CustomPickersDay
       isExact={selectedCalendarChip?.name?.includes('Exact')}
@@ -216,7 +220,7 @@ function Calendar() {
       {
         value === 0 ?
           <Box>
-            <FlexibleDate selected={date} />
+            <FlexibleDate selected={date} handleSetSelectedDate={handleSetSelectedDate} stateSelectedDate={stateSelectedDate} />
           </Box>
           :
           <Box>
@@ -291,10 +295,10 @@ const MonthTypo = styled(MuiTypography, {
   paddingTop: '14px'
 
 }));
-const FlexibleDate = () => {
+const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
 
   const dispatch = useDispatch()
-  const { selectedDate, selectedRange, dates, month, week, quater, year } = useSelector((state) => state.filterReducer);
+  const { selectedRange, dates, month, week, quater, year } = useSelector((state) => state.filterReducer);
 
 
   function SampleNextArrow(props) {
@@ -364,11 +368,7 @@ const FlexibleDate = () => {
               sx={{ cursor: 'pointer' }}
               height={'124px'} borderRadius={'12px'} border={'1px solid #EBEBEB'} width={'124px'} display={'flex'} justifyContent={'center'} flexDirection={'column'} alignItems={'center'}
               onClick={() => {
-                dispatch(setFilter(
-                  {
-                    name: "selectedDate",
-                    value: data
-                  }))
+                handleSetSelectedDate(data)
               }}
             >
               <Box
@@ -380,7 +380,7 @@ const FlexibleDate = () => {
                 padding={'1px 6px'}
                 height={'22px'}
               >
-                {selectedDate?.name === data?.name && selectedDate?.year === data?.year &&
+                {stateSelectedDate?.name === data?.name && stateSelectedDate?.year === data?.year &&
 
                   <Fragment>
 

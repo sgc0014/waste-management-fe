@@ -33,13 +33,13 @@ const Typography2 = styled(MuiTypography, {
 }));
 
 function When({ toggleExpand, expand,
-  activeTab, setActiveTab,
-
-  handleReset
+  activeTab,
+  setActiveTab,
+  handleReset,
+  stateSelectedDate, setStateSelectedDate
 }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch()
-
 
   return (
     <div ref={anchorRef}>
@@ -120,7 +120,9 @@ function When({ toggleExpand, expand,
               boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
 
             >
-              <Calendar handleReset={handleReset} />
+              <Calendar handleReset={handleReset}
+                stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
+              />
               <ResetButton buttonProps={{ marginLeft: '24px' }} handleReset={handleReset} />
 
 
