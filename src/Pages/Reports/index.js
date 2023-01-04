@@ -32,12 +32,56 @@ import Toolbar from '@mui/material/Toolbar';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
-import { FormControlLabel, Popover, Typography } from '@mui/material';
+import { FormControlLabel, FormGroup, FormLabel, Popover, Switch, Typography } from '@mui/material';
 import LayoutContainer from '../../Containers/NewLayout1';
 import axios1 from '../../axiosConfig2';
 import Share from './components/Share';
+import _, { uniq } from 'lodash';
+import { Stack } from '@mui/system';
 
 
+
+const AntSwitch = styled(Switch)(({ theme }) => ({
+  width: 28,
+  height: 16,
+  padding: 0,
+  display: 'flex',
+  '&:active': {
+    '& .MuiSwitch-thumb': {
+      width: 15,
+    },
+    '& .MuiSwitch-switchBase.Mui-checked': {
+      transform: 'translateX(9px)',
+    },
+  },
+  '& .MuiSwitch-switchBase': {
+    padding: 2,
+    '&.Mui-checked': {
+      transform: 'translateX(12px)',
+      color: '#fff',
+      '& + .MuiSwitch-track': {
+        opacity: 1,
+        backgroundColor: theme.palette.primary.main,
+      },
+    },
+  },
+  '& .MuiSwitch-thumb': {
+    boxShadow: '0 2px 4px 0 rgb(0 35 11 / 20%)',
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    transition: theme.transitions.create(['width'], {
+      duration: 200,
+    }),
+  },
+  '& .MuiSwitch-track': {
+    borderRadius: 16 / 2,
+    opacity: 1,
+    backgroundColor: theme.palette.primary.main,
+
+    boxSizing: 'border-box',
+  },
+}));
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
   return <Checkbox {...other} />;
@@ -76,7 +120,10 @@ function EnhancedTableHead(props) {
     rowCount,
     onRequestSort,
     headCells,
-    setHeadCells
+    setHeadCells,
+    page,
+    reportsData,
+    selected
   } = props;
 
   const createSortHandler = (property) => (event) => {
@@ -90,7 +137,9 @@ function EnhancedTableHead(props) {
           <Checkbox
             color="primary"
             indeterminate={numSelected > 0 && numSelected < rowCount}
-            checked={rowCount > 0 && numSelected === rowCount}
+            checked={
+              _.difference(reportsData, selected).length === 0
+            }
             onChange={onSelectAllClick}
             inputProps={{
               'aria-label': 'select all desserts'
@@ -144,7 +193,9 @@ function EnhancedTableToolbar(props) {
     setHeadCells,
     selected
   } = props;
-  console.log("selected", selected)
+
+  const [allEvents, setAllEvents] = React.useState(false);
+
   const generateCSV = async () => {
 
     const filterQueryParams = props.filterParamsData();
@@ -161,8 +212,8 @@ function EnhancedTableToolbar(props) {
       .get('/api/get_doc', {
         params: {
           ...filterQueryParams,
-          event_ids: finalEventId ? "'" + finalEventId + "'" : undefined,
-
+          event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
+          offset: allEvents ? 999999999 : 1000
         },
         responseType: 'blob'
       })
@@ -174,6 +225,7 @@ function EnhancedTableToolbar(props) {
       });
   };
   const [anchorEl, setAnchorEl] = React.useState(null);
+
 
 
   const handleClick = (event) => {
@@ -276,7 +328,17 @@ function EnhancedTableToolbar(props) {
         </Box>
       </Popover>
       <div style={{ flexGrow: 1 }} />
+      <FormGroup>
+        <Stack direction="row" spacing={1} alignItems="center">
+          <Typography fontSize={'small'}> Page events</Typography>
 
+          <AntSwitch checked={allEvents} onChange={() => setAllEvents(!allEvents)} inputProps={{ 'aria-label': 'ant design' }} />
+          <Typography fontSize={'small'}> All events</Typography>
+
+
+        </Stack>
+
+      </FormGroup>
       <Share filterParamsData={props.filterParamsData} selected={selected} />
 
       <Button variant="outlined" sx={{ ml: 2 }}>
@@ -769,7 +831,8 @@ export default function EnhancedTable() {
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
       const newSelected = reportsData.data.map((n) => n['EVENT_ID']);
-      setSelected(newSelected);
+
+      setSelected(uniq([...selected, ...newSelected]));
       return;
     }
     setSelected([]);
@@ -790,7 +853,8 @@ export default function EnhancedTable() {
         selected.slice(selectedIndex + 1)
       );
     }
-    setSelected(newSelected);
+
+    setSelected(uniq(newSelected));
   };
 
   const handleChangePage = (event, newPage) => {
@@ -830,6 +894,9 @@ export default function EnhancedTable() {
             >
               <EnhancedTableHead
                 numSelected={selected.length}
+                selected={selected}
+                reportsData={reportsData.data ? reportsData.data?.map(el => el?.EVENT_ID) : []}
+
                 order={order}
                 orderBy={orderBy}
                 onSelectAllClick={handleSelectAllClick}
@@ -837,6 +904,7 @@ export default function EnhancedTable() {
                 rowCount={reportsData.data.length}
                 headCells={headCells}
                 setHeadCells={setHeadCells}
+                page={page}
               />
               <TableBody>
                 {reportsData.data.map((row, index) => {
