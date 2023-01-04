@@ -37,7 +37,7 @@ function Filter({ expand, toggleExpand,
       borderRadius={'40px'}
       bgcolor='#EBEBEB'
       p={'7px'}
-      boxShadow={' 0px 4px 6px rgba(0, 0, 0, 0.04)'}
+      boxShadow={'0 0 0 1px rgb(0 0 0 / 4%), 0 8px 16px rgb(0 0 0 / 15%)'}
       display={'flex'} alignItems={'center'} gridGap={'22px'} mt={'33px'}>
       <Where expand={expand} toggleExpand={toggleExpand}
         activeTab={activeTab} setActiveTab={setActiveTab}

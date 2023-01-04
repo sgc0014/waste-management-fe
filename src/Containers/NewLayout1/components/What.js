@@ -183,7 +183,7 @@ function What({
         transition
         placement='bottom-end'
         disablePortal={false}
-        style={{ zIndex: 99999, paddingTop: '40px' }}
+        style={{ zIndex: 99999, paddingTop: '17px' }}
         modifiers={{
           flip: {
             enabled: true
@@ -209,7 +209,6 @@ function What({
               width={'585px'}
               boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
             >
-              {console.log('value', value)}
               <StyledTabs
                 value={value}
                 onChange={handleChange}

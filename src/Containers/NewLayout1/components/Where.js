@@ -199,7 +199,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
           transition
           placement="bottom-start"
           disablePortal={false}
-          style={{ zIndex: 99999, paddingTop: '40px' }}
+          style={{ zIndex: 99999, paddingTop: '17px' }}
           modifiers={{
             flip: {
               enabled: true
@@ -219,7 +219,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
             >
               <Box
                 component={Paper}
-                p={'9px 24px'}
+                p={'22px 24px'}
                 sx={{ borderRadius: '30px' }}
                 boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
                 width={'1107px'}

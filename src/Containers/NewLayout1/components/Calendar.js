@@ -55,32 +55,32 @@ const CustomPickersDay = styled(PickersDay, {
       color: '#fff'
     },
     '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
-      {
-        background:
-          'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-        color: '#fff',
-        '&>div>button': {
-          color: '#fff'
-        }
-      },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover':
-      {
-        background:
-          'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-        color: '#fff',
-        '&>div>button': {
-          color: '#fff'
-        }
-      },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus':
-      {
-        background:
-          'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-        color: '#fff',
-        '&>div>button': {
-          color: '#fff'
-        }
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
       }
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover':
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus':
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
+    }
   }),
 
   ...(isExact && {
@@ -97,22 +97,22 @@ const CustomPickersDay = styled(PickersDay, {
       color: '#fff'
     },
     '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
-      {
-        background: '#F1F1F1',
-        color: '#000'
-      },
+    {
+      background: '#F1F1F1',
+      color: '#000'
+    },
     '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval':
-      {
-        color: '#000'
-      },
+    {
+      color: '#000'
+    },
     '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover':
-      {
-        color: '#000'
-      },
+    {
+      color: '#000'
+    },
     '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus':
-      {
-        color: '#000'
-      }
+    {
+      color: '#000'
+    }
   })
 }));
 function Calendar({ stateSelectedDate, setStateSelectedDate }) {
@@ -213,8 +213,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate }) {
       ) : (
         <Box>
           <LocalizationProvider dateAdapter={AdapterMoment}>
-            <Box display={'flex'} justifyContent={'center'} pt={'46px'}>
-              {console.log('date', date)}
+            <Box display={'flex'} justifyContent={'center'} pt={'22px'}>
               <StaticDateRangePicker
                 disableFuture
                 displayStaticWrapperAs="desktop"
@@ -243,7 +242,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate }) {
             </Box>
           </LocalizationProvider>
           <Box
-            p={'20px 0'}
+            p={'16px 0'}
             display={'flex'}
             gap={'27px'}
             justifyContent={'center'}
@@ -324,14 +323,14 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
     nextArrow: <SampleNextArrow />,
     prevArrow: <SamplePrevArrow />
   };
-  
+
   const selectedType = selectedRange?.name?.includes('Week')
     ? week
     : selectedRange?.name?.includes('Month')
-    ? month
-    : selectedRange?.name?.includes('Quater')
-    ? quater
-    : year;
+      ? month
+      : selectedRange?.name?.includes('Quater')
+        ? quater
+        : year;
 
   return (
     <Box
