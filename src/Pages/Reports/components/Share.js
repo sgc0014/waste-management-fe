@@ -15,6 +15,7 @@ import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types';
 import * as React from 'react';
 import axios1 from '../../../axiosConfig2';
+import { ToastContainer, toast } from 'react-toastify';
 
 
 
@@ -60,7 +61,7 @@ function SimpleDialog(props) {
         </Box>
         <Divider sx={{ background: '#EFF2F5' }} />
         <Box
-          p={'34px 29px'}
+          p={'0 34px 29px'}
           display={'flex'}
           flexDirection={'column'}
           gap={'10px'}
@@ -124,6 +125,7 @@ export default function Share({ filterParamsData, selected }) {
   };
 
   const handleClose = () => {
+    setEmail('')
     setOpen(false);
   };
   const sendData = async () => {
@@ -148,6 +150,8 @@ export default function Share({ filterParamsData, selected }) {
         },
       })
       .then((res) => {
+        toast.success('Email sent successfully');
+
         handleClose()
       });
   };
@@ -161,6 +165,7 @@ export default function Share({ filterParamsData, selected }) {
       >
         Share
       </Button>
+      <ToastContainer />
       <SimpleDialog
         selectedValue={email}
         setSelectedValue={setEmail}

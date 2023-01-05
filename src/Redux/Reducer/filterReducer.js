@@ -381,6 +381,11 @@ const initialState = {
       name: '2022',
       dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
       dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
+    },
+    {
+      name: '2023',
+      dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
     }
   ],
 
@@ -450,9 +455,9 @@ const initialState = {
     name: 'Last Year'
   },
   selectedDate: {
-    name: '2022',
-    dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
-    dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
+    name: '2023',
+    dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
+    dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
   },
   selectedCapacityOptions: [],
   selectBinPositionOptions: [],
@@ -599,9 +604,9 @@ const filterReducer = (state = initialState, action) => {
           name: 'Last Year'
         },
         selectedDate: {
-          name: '2022',
-          dateFrom: moment('2022-01-01').startOf('year').format('YYYY-MM-DD'),
-          dateTo: moment('2022-01-01').endOf('year').format('YYYY-MM-DD')
+          name: '2023',
+          dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
+          dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
         },
         selectedCapacityOptions: initialState.selectedCapacityOptions,
         selectBinPositionOptions: initialState.selectBinPositionOptions,
