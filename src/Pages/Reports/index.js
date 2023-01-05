@@ -442,7 +442,7 @@ function EnhancedTableToolbar(props) {
 
   const [allEvents, setAllEvents] = React.useState(false);
 
-  const generateCSV = async () => {
+  const generateDoc = async (type) => {
 
     const filterQueryParams = props.filterParamsData();
 
@@ -454,12 +454,15 @@ function EnhancedTableToolbar(props) {
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
       )
       : undefined;
+    console.log('type', type)
     axios1
       .get('/api/get_doc', {
         params: {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 999999999 : 1000
+          offset: allEvents ? 999999999 : 1000,
+          file_format: type
+
         },
         responseType: 'blob'
       })
@@ -587,14 +590,16 @@ function EnhancedTableToolbar(props) {
       </FormGroup>
       <Share filterParamsData={props.filterParamsData} selected={selected} />
 
-      <Button variant="outlined" sx={{ ml: 2 }}>
+      <Button variant="outlined" sx={{ ml: 2 }}
+        onClick={() => generateDoc('pdf')}
+      >
         Save as PDF
       </Button>
 
       <Button
         variant="outlined"
         sx={{ ml: 2, textDecoration: 'none' }}
-        onClick={generateCSV}
+        onClick={() => generateDoc()}
       >
         Save as CSV
       </Button>
