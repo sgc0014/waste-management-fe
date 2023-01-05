@@ -376,7 +376,7 @@ export const filterStart = () => async (dispatch, getState) => {
 };
 
 export const filterReport =
-  (page = 1, offset = 10, order = undefined, sort = undefined) =>
+  (page = 1, offset = 10, order = 'desc', sort = 'START_TIME') =>
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
