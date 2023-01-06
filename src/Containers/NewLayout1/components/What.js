@@ -63,7 +63,8 @@ function What({
   activeTab,
   setActiveTab,
   handleReset,
-  stateSelectedDate
+  stateSelectedDate,
+  stateSelectedRange
 }) {
   const anchorRef = React.useRef(null)
   const dispatch = useDispatch()
@@ -76,10 +77,17 @@ function What({
   const handleFilter = () => {
     dispatch(
       setFilter({
+        name: 'selectedRange',
+        value: stateSelectedRange
+      })
+    )
+    dispatch(
+      setFilter({
         name: 'selectedDate',
         value: stateSelectedDate
       })
     )
+
     if (location.pathname === '/dashboard') {
       if (vechiles.length) {
         dispatch(filterStart())

@@ -340,10 +340,10 @@ export const filterStart = () => async (dispatch, getState) => {
       });
     }
 
-    let positionData = filterResponse?.data?.position ?? [];
-    let colorData = filterResponse?.data?.color ?? [];
-    let capacityData = filterResponse?.data?.capacity ?? [];
-    let sizeData = filterResponse?.data?.size ?? [];
+    let positionData = filterResponse?.data?.Position ?? [];
+    let colorData = filterResponse?.data?.Color ?? [];
+    let capacityData = filterResponse?.data?.Capacity ?? [];
+    let sizeData = filterResponse?.data?.Size ?? [];
 
     dispatch(fetchMarker(mapResponse?.data));
 
