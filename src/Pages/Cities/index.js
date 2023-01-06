@@ -209,35 +209,37 @@ function Cities() {
     setCustomersOptions(temp)
   }, [allCustomer])
 
-  const handleSaveCity = () => {
-    let requiredCheck = false;
-    let tempCustomers = [];
-    CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
+  const validateCityDetails = (cityProps) => {
+    const { CityName, PolygonCoordinates, tempCustomers } =
+      cityProps;
     if (CityName === "") {
       toast.error("Please enter city name");
-      requiredCheck = true;
+      return false;
     }
     if (PolygonCoordinates.length === 0) {
       toast.error("Please enter valid city name");
-      requiredCheck = true;
+      return false;
     }
     if (
       CheckIsItAccessible("assignCustomer", "zone_group") &&
       tempCustomers.length === 0
     ) {
       toast.error("Please select customer");
-      requiredCheck = true;
-    }
-
-    if (requiredCheck) {
       return false;
     }
+    return true;
+  };
+
+  const handleSaveCity = () => {
+    let tempCustomers = [];
+    CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
+    const validateStatus=validateCityDetails({ CityName, PolygonCoordinates, tempCustomers });
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
       customer: tempCustomers,
     };
-    dispatch(addCity(cityData));
+    validateStatus && dispatch(addCity(cityData));
   };
 
   useEffect(() => {
@@ -252,30 +254,15 @@ function Cities() {
   }, [successAddedCities]);
 
   const handleUpdateCity = () => {
-    let requiredCheck = false;
     let tempCustomers = [];
     CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
-    if (CityName === "") {
-      toast.error("Please enter city name");
-      requiredCheck = true;
-    }
-    if (
-      CheckIsItAccessible("assignCustomer", "zone_group") &&
-      tempCustomers.length === 0
-    ) {
-      toast.error("Please select customer");
-      requiredCheck = true;
-    }
-
-    if (requiredCheck) {
-      return false;
-    }
+    const validateStatus=validateCityDetails({ CityName, PolygonCoordinates, tempCustomers });
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
       customer: tempCustomers,
     };
-    dispatch(updateCityDetails(ActionId, cityData));
+    validateStatus && dispatch(updateCityDetails(ActionId, cityData));
   };
 
   useEffect(() => {
