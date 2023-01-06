@@ -66,8 +66,6 @@ function Location() {
     successAddLocation,
     createdByLocationList,
   } = useSelector((state) => state.locationReducer);
-
-
   const { total = 0, page = 1 } = allLocation
   const { allCustomer, allCustomerNamesList } = useSelector((state) => state.userReducer);
   const handleEditModalClose = () => setshowEditModal(false);
@@ -101,17 +99,17 @@ function Location() {
   const [geofenceRadiusEdit, setgeofenceRadiusEdit] = useState(500);
   const [descriptionEdit, setDescriptionEdit] = useState("");
   const [createdbyEdit, setCreatedbyEdit] = useState("");
-  const [customerEdit, setCustomersEdit] = useState("");
+  const [CustomersEdit, setCustomersEdit] = useState("");
   const [deleteIdByModel, setDeleteIdByModel] = useState("");
   const [editId, setEditId] = useState("");
-  const [locationGroup, setLocationGroup] = useState("");
+  const [LocationGroup, setLocationGroup] = useState("");
   const [currentFormType, setcurrentFormType] = useState("");
   const [CheckboxList, setCheckboxList] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocation, setSelectedLocation] = useState([]);
-  const [customerGroups, setCustomerGroups] = useState([]);
+  const [CustomerGroups, setCustomerGroups] = useState([]);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
   const [EditCustomerGroups, setEditCustomerGroups] = useState([]);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("");
@@ -125,27 +123,21 @@ function Location() {
   const [paginationMode, setPaginationMode] = useState("")
   const debouncedSearch = useDebounce(searchString, 600)
 
-  const generateQueryString = (queryObject = {}) => {
-    let queryString = '';
-
-    for (const key in queryObject) {
-      const value = queryObject[key];
-      queryString += `&${key} = ${value}`;
-    }
-    return queryString;
-  }
-
   const applyFilter = () => {
     setPaginationMode("filter")
-    const customerIds = CustomersFilter.map((data) => data.id);
-
-    const queryObject = {
-      location_type: LocationTypeFilter,
-      created_by: CreatedByFilter,
-      customer: customerIds.join(",")
-    };
-    let queryString = generateQueryString(queryObject);
-
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let queryString = "";
+    if (LocationTypeFilter !== "") {
+      queryString += '&location_type=' + LocationTypeFilter;
+    }
+    if (CreatedByFilter !== "") {
+      queryString += '&created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += '&customer=' + tempCustomers.join(",");
+    }
     setQueryString(queryString)
     dispatch(getLocationDetail(1, PageSize, queryString));
     setFilterModal(false);
@@ -164,17 +156,14 @@ function Location() {
 
   useEffect(() => {
     setCurrentPage(page)
-
     if (
-      LocationTypeAndCreatedByFilter.length === 0
-      && Object.keys(allLocation).length !== 0
+      LocationTypeAndCreatedByFilter.length === 0 &&
+      Object.keys(allLocation).length !== 0
     ) {
       setLocationTypeAndCreatedByFilter(allLocation);
     }
-
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-
     allLocation?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
@@ -184,7 +173,6 @@ function Location() {
         });
       }
     });
-
     if (LocationCreatedByFilter.length === 0) {
       setLocationCreatedByFilter(tempCreatedBy);
     }
@@ -208,8 +196,8 @@ function Location() {
   };
 
   const handleSaveLocationGroup = () => {
-    if (locationGroup !== "") {
-      const requestData = { locationId: editId, groupId: locationGroup };
+    if (LocationGroup !== "") {
+      const requestData = { locationId: editId, groupId: LocationGroup };
       dispatch(saveLocationToGroup(requestData));
     } else {
       toast.error("Please select location group");
@@ -422,7 +410,7 @@ function Location() {
     setAddLocationBtnType(buttontype);
     const isValidLocationDetails = validateLocationDetails({ locationName, address, locationType });
     if (isValidLocationDetails) {
-      let customerIds = customerGroups.map((data) => data.id);
+      let customerIds = CustomerGroups.map((data) => data.id);
       const locationDetailsJson = generateLocationDetailsJson({ locationName, description, address, coords, geofenceRadius, locationType, customerIds });
       dispatch(saveLocation(locationDetailsJson))
     }
@@ -616,56 +604,42 @@ function Location() {
     }));
   }
 
-  const handleAssignCustomer = (selectedCustomerList = [], mode = 'ADD') => {
-    switch (mode) {
-      case 'ADD':
-        setCustomerGroups(selectedCustomerList);
-        break;
-      case 'EDIT':
-        setEditCustomerGroups(selectedCustomerList);
-        break;
-    }
-
-    const customerIds = selectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
-    if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
-      dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
+  const handleAssignCustomer = (data) => {
+    setCustomerGroups(data);
+    let selectedCustomers = "";
+    let tempCustomers = [];
+    data &&
+      data?.map((singleData) => tempCustomers.push(singleData.id));
+    if (tempCustomers.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+      selectedCustomers = tempCustomers.join(",");
+      dispatch(getLocationTypesListByCustomer(selectedCustomers));
     }
   }
 
-  // const handleAssignCustomer = (selectedCustomerList = []) => {
-  //   setCustomerGroups(selectedCustomerList);
+  const handleEditAssignCustomer = (data) => {
+    setEditCustomerGroups(data);
+    let selectedCustomers = "";
+    let tempCustomers = [];
+    data &&
+      data?.map((singleData) => tempCustomers.push(singleData.id));
+    if (tempCustomers.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+      selectedCustomers = tempCustomers.join(",");
+      dispatch(getLocationTypesListByCustomer(selectedCustomers));
+    }
+  }
 
-  //   const customerIds = selectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
-
-  //   if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
-  //     dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
-  //   }
-  // }
-
-  // const handleEditAssignCustomer = (newSelectedCustomerList = []) => {
-  //   setEditCustomerGroups(newSelectedCustomerList);
-
-  //   const customerIds = newSelectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
-
-  //   if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
-  //     dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
-  //   }
-  // }
-
-  const handlePageChange = (page) => {
+  const hanldePageChange = (page) => {
     if (page !== currentPage) {
-      setCurrentPage(page);
-      switch (paginationMode) {
-        case 'search':
-          dispatch(getLocationDetail(page, PageSize, "", searchString));
-          break;
-        case 'filter':
-          dispatch(getLocationDetail(page, PageSize, queryString, ""));
-          break;
-        default:
-          dispatch(getLocationDetail(page, PageSize));
-          break;
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getLocationDetail(page, PageSize, "", searchString));
+        return
       }
+      if (paginationMode === "filter") {
+        dispatch(getLocationDetail(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getLocationDetail(page, PageSize));
     }
   }
 
@@ -720,7 +694,7 @@ function Location() {
                             singleSelect
                             options={allCustomerNamesList}
                             displayValue="customer_name"
-                            selectedValues={customerGroups}
+                            selectedValues={CustomerGroups}
                             onSelect={(data) => handleAssignCustomer(data)}
                             onRemove={(data) => handleAssignCustomer(data)}
                           />
@@ -961,8 +935,8 @@ function Location() {
                             {viewAction ? (
                               <div className="model-customer-box">
                                 <ul>
-                                  {customerEdit.length > 0 &&
-                                    customerEdit?.map((row, key) => (
+                                  {CustomersEdit.length > 0 &&
+                                    CustomersEdit?.map((row, key) => (
                                       <li key={key}>
                                         <span class="customer-list mb-1">
                                           {row.name}
@@ -976,8 +950,8 @@ function Location() {
                                 options={allCustomerNamesList}
                                 displayValue="customer_name"
                                 selectedValues={EditCustomerGroups}
-                                onSelect={(data) => handleAssignCustomer(data, 'EDIT')}
-                                onRemove={(data) => handleAssignCustomer(data, 'EDIT')}
+                                onSelect={(data) => handleEditAssignCustomer(data)}
+                                onRemove={(data) => handleEditAssignCustomer(data)}
                               />
                             )}
                           </Form.Group>
@@ -1534,7 +1508,7 @@ function Location() {
                         currentPage={currentPage}
                         totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) => handlePageChange(page)}
+                        onPageChange={(page) => hanldePageChange(page)}
                       />
                     </Col>
                   </Row>
