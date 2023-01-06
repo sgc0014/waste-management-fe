@@ -269,24 +269,30 @@ function VehicleGroups() {
     setSelectedVehicle([]);
   };
 
-  const handleSaveVehicleGroup = (buttonType) => {
-    setButtonType(buttonType);
-    let requiredCheck = false;
+  const validateVehicleGroupDetails = (vehicleGroupProps) => {
+    const { VehicleGroupName, SelectedVehicle, VehicleCustomer } =
+      vehicleGroupProps;
     if (VehicleGroupName === "") {
       toast.error("Please enter vehicle group name");
-      requiredCheck = true;
+      return false;
     }
     if (SelectedVehicle.length === 0) {
       toast.error("Please select vehicles");
-      requiredCheck = true;
+      return false;
     }
     if (VehicleCustomer === "") {
       toast.error("Please select customer");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
       return false;
     }
+    return true;
+  };
+  const handleSaveVehicleGroup = (buttonType) => {
+    setButtonType(buttonType);
+  const validateStatus=validateVehicleGroupDetails({
+      VehicleGroupName,
+      SelectedVehicle,
+      VehicleCustomer,
+    });
     // let tempCities = [];
     let tempCustomers = [];
     let tempZones = [];
@@ -331,7 +337,7 @@ function VehicleGroups() {
       link_location: tempLocation,
       link_object: tempObject,
     };
-    dispatch(AddVehicleGroup(vehicleData));
+    validateStatus && dispatch(AddVehicleGroup(vehicleData));
   };
 
   useEffect(() => {
@@ -366,22 +372,11 @@ function VehicleGroups() {
   }, [successAddedVehicleGroup]);
 
   const handleUpdateVehicleGroup = () => {
-    let requiredCheck = false;
-    if (VehicleGroupName === "") {
-      toast.error("Please enter vehicle group name");
-      requiredCheck = true;
-    }
-    if (SelectedVehicle.length === 0) {
-      toast.error("Please select vehicles");
-      requiredCheck = true;
-    }
-    if (VehicleCustomer === "") {
-      toast.error("Please select customer");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
+    const validateStatus=validateVehicleGroupDetails({
+      VehicleGroupName,
+      SelectedVehicle,
+      VehicleCustomer,
+    });
     // let tempCities = [];
     let tempCustomers = [];
     let tempZones = [];
@@ -428,7 +423,7 @@ function VehicleGroups() {
       link_location: tempLocation,
       link_object: tempObject,
     };
-    dispatch(updateSingleVehicleGroup(vehicleData, ActionId));
+    validateStatus && dispatch(updateSingleVehicleGroup(vehicleData, ActionId));
   };
 
   useEffect(() => {

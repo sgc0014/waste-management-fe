@@ -302,32 +302,41 @@ function Customers() {
     dispatch(getAllCreatedByCustomer())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  const handleSaveCustomer = (buttonType) => {
-    setButtonType(buttonType);
-    let requiredCheck = false;
+
+  const validateCustomerDetails = (customerProps) => {
+    const { CustName, CustType, CustUserName, CustMobile, CustEmail } =
+      customerProps;
     if (CustName === "") {
       toast.error("Please enter customer name");
-      requiredCheck = true;
+      return false;
     }
     if (CustType === "") {
       toast.error("Please select customer type");
-      requiredCheck = true;
+      return false;
     }
     if (CustUserName === "") {
       toast.error("Please enter username");
-      requiredCheck = true;
+      return false;
     }
     if (CustMobile === "") {
       toast.error("Please enter customer mobile");
-      requiredCheck = true;
+      return false;
     }
     if (CustEmail === "") {
       toast.error("Please enter customer email");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
       return false;
     }
+    return true;
+  };
+  const handleSaveCustomer = (buttonType) => {
+    setButtonType(buttonType);
+    const validateStatus=validateCustomerDetails({
+      CustName,
+      CustType,
+      CustUserName,
+      CustMobile,
+      CustEmail,
+    });
     let tempCities = [];
     let tempZones = [];
     let tempZoneGroups = [];
@@ -345,7 +354,7 @@ function Customers() {
       zones: tempZones,
       zone_group: tempZoneGroups,
     };
-    dispatch(AddCustomer(customerData));
+    validateStatus && dispatch(AddCustomer(customerData));
   };
 
   useEffect(() => {
@@ -377,30 +386,13 @@ function Customers() {
   }, [successAddCustomer]);
 
   const handleUpdateCustomer = () => {
-    let requiredCheck = false;
-    if (CustName === "") {
-      toast.error("Please enter customer name");
-      requiredCheck = true;
-    }
-    if (CustType === "") {
-      toast.error("Please select customer type");
-      requiredCheck = true;
-    }
-    if (CustUserName === "") {
-      toast.error("Please enter name");
-      requiredCheck = true;
-    }
-    if (CustMobile === "") {
-      toast.error("Please enter customer mobile");
-      requiredCheck = true;
-    }
-    if (CustEmail === "") {
-      toast.error("Please enter customer email");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
+    const validateStatus=validateCustomerDetails({
+      CustName,
+      CustType,
+      CustUserName,
+      CustMobile,
+      CustEmail,
+    });
     let tempCities = [];
     let tempZones = [];
     let tempZoneGroups = [];
@@ -418,7 +410,7 @@ function Customers() {
       zones: tempZones,
       zone_group: tempZoneGroups,
     };
-    dispatch(updateSelectedCustomer(EditId, customerData));
+    validateStatus && dispatch(updateSelectedCustomer(EditId, customerData));
   };
 
   useEffect(() => {
@@ -883,7 +875,7 @@ function Customers() {
                             <img src={addIconColor} alt="" /> Add Customer Type
                           </Button>
                         )}
-                        {CheckIsItAccessible("add", "customer") && (
+                        {/* {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
                             className="btn btn-fill"
@@ -894,7 +886,7 @@ function Customers() {
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>
-                        )}
+                        )} */}
                       </>
                     )}
                   </div>
