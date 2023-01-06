@@ -138,33 +138,32 @@ function LocationTypes() {
 
   // Get All Location Types API
 
-  function validateLocationTypeDetailsForCreate() {
+  function createLocationTypes(type) {
+    setbuttonType(type);
+    let requiredCheck = false;
     if (nameLocationType === "") {
       toast.error("Please Enter Name.");
-      return false;
+      requiredCheck = true;
     }
     if (locationTypeAttribute === "") {
       toast.error("Please Enter Attribute.");
+      requiredCheck = true;
     }
-    return true;
-  }
-
-  function createLocationTypes(type) {
-    setbuttonType(type);
-
-    const isValidLocationTypeDetails = validateLocationTypeDetailsForCreate();
-    if (isValidLocationTypeDetails) {
-      const customerIds = CustomerGroups.map((data) => data.id);
-
-      const locationTypesDetailsJson = {
-        name: nameLocationType,
-        attribute: locationTypeAttribute,
-        description: descriptionLocationType,
-        customers: customerIds,
-      };
-
-      dispatch(saveLocationType(locationTypesDetailsJson));
+    if (requiredCheck) {
+      return false;
     }
+
+    let tempCustomers = [];
+    CustomerGroups &&
+      CustomerGroups?.map((data) => tempCustomers.push(data.id));
+
+    const locationtypeData = {
+      name: nameLocationType,
+      attribute: locationTypeAttribute,
+      description: descriptionLocationType,
+      customers: tempCustomers,
+    };
+    dispatch(saveLocationType(locationtypeData));
   }
 
   useEffect(() => {
@@ -298,51 +297,51 @@ function LocationTypes() {
   }
   //End Location Type Delete
 
-  function validateLocationTypeDetailsForEdit() {
+  // Start Edit Location function
+  function editLocationType() {
+    let requiredCheck = false;
     if (nameLocationTypeEdit === "") {
       toast.error("Please Enter Name.");
-      return false;
+      requiredCheck = true;
     }
     if (locationTypeAttributeEdit === "") {
       toast.error("Please Enter Attribute.");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
       return false;
     }
-    return true;
-  }
 
-  // Start Edit Location function
-  function editLocationType() {
-    const isValidLocationTypeDetails = validateLocationTypeDetailsForEdit();
+    let tempCustomers = [];
+    CustomerGroupsEdit &&
+      CustomerGroupsEdit?.map((data) => tempCustomers.push(data.id));
 
-    if (isValidLocationTypeDetails) {
-      const headers = {
-        Accept: "application/json",
-        Authorization: `Bearer ${getAccessToken}`,
-      }
-      const customerIds = CustomerGroupsEdit.map((data) => data.id);
-      const locationTypeDetails = {
-        name: nameLocationTypeEdit,
-        description: descriptionLocationTypeEdit,
-        attribute: locationTypeAttributeEdit,
-        customers: customerIds,
-      };
-      axios
-        .put(
-          process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocationType/${locationTypeEditId}/`,
-          locationTypeDetails,
-          { headers }
-        )
-        .then((response) => {
-          setLocationType(response);
-          toast.success("Location Type Updated Succesfully.");
-          handleEditModalClose();
-          dispatch(getLocationTypesList(1, PageSize));
-        })
-        .catch((error) => {
-          toast.error("Please Enter Correct Value.");
-        });
-    }
+    axios
+      .put(
+        process.env.REACT_APP_BASE_API_URL +
+        `location/accessSingleLocationType/${locationTypeEditId}/`,
+        {
+          name: nameLocationTypeEdit,
+          description: descriptionLocationTypeEdit,
+          attribute: locationTypeAttributeEdit,
+          customers: tempCustomers,
+        },
+        {
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${getAccessToken}`,
+          },
+        }
+      )
+      .then((response) => {
+        setLocationType(response);
+        toast.success("Location Type Updated Succesfully.");
+        handleEditModalClose();
+        dispatch(getLocationTypesList(1, PageSize));
+      })
+      .catch((error) => {
+        toast.error("Please Enter Correct Value.");
+      });
   }
 
   /* start checkbox */

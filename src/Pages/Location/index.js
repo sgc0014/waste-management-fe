@@ -82,11 +82,11 @@ function Location() {
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
-  const [address, setAddress] = useState("");
-  const [locationName, setLocationName] = useState("");
+  const [Address, setAddress] = useState("");
+  const [Name, setName] = useState("");
   const [locationType, setlocationType] = useState("");
   const [geofenceRadius, setgeofenceRadius] = useState(500);
-  const [description, setDescription] = useState("");
+  const [Description, setDescription] = useState("");
   const [coords, setcoords] = useState({ lat: "", lng: "" });
   const [getAccessToken, setAccessToken] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -253,7 +253,7 @@ function Location() {
   //End  Delete Function Location
 
   function handleAddLocation() {
-    setLocationName("");
+    setName("");
     setAddress("");
     setlocationType("");
     setDescription("");
@@ -268,45 +268,46 @@ function Location() {
     handleShow();
   }
 
-  const validateLocationDetails = (locationDetailsProps = {}) => {
-    const { locationName, address, locationType } = locationDetailsProps;
-
-    if (locationName === "") {
+  function createLocation(buttontype) {
+    let requiredCheck = false;
+    if (Name === "") {
       toast.error("Please enter name");
-      return false;
+      requiredCheck = true;
     }
     if (locationType === "") {
       toast.error("Please select location type");
-      return false;
+      requiredCheck = true;
     }
-    if (address === "") {
+    if (Address === "") {
       toast.error("Please enter address");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
       return false;
     }
-    return true;
+    setAddLocationBtnType(buttontype);
+    let tempCustomers = [];
+    CustomerGroups &&
+      CustomerGroups?.map((data) => tempCustomers.push(data.id));
+    dispatch(
+      saveLocation({
+        name: Name,
+        description: Description,
+        address: Address,
+        latitude: coords.lat,
+        longitude: coords.lng,
+        geofence_radius: geofenceRadius,
+        type: locationType,
+        customers: tempCustomers,
+      })
+    );
   }
-
-  const generateLocationDetailsJson = (locationDetailsProps = {}) => {
-    const { locationName, description, address, coords = {}, geofenceRadius, locationType, customerIds } = locationDetailsProps;
-    const { lat, lng } = coords;
-
-    return {
-      name: locationName,
-      description,
-      address,
-      latitude: lat,
-      longitude: lng,
-      geofence_radius: geofenceRadius,
-      type: locationType,
-      customers: customerIds,
-    }
-  };
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
       toast.success("Location Added Sucessfully.");
       if (AddLocationBtnType === "save&add") {
-        setLocationName("");
+        setName("");
         setAddress("");
         setlocationType("");
         setDescription("");
@@ -406,56 +407,56 @@ function Location() {
   }
   // End delete location button in model
 
-  function createLocation(buttontype) {
-    setAddLocationBtnType(buttontype);
-    const isValidLocationDetails = validateLocationDetails({ locationName, address, locationType });
-    if (isValidLocationDetails) {
-      let customerIds = CustomerGroups.map((data) => data.id);
-      const locationDetailsJson = generateLocationDetailsJson({ locationName, description, address, coords, geofenceRadius, locationType, customerIds });
-      dispatch(saveLocation(locationDetailsJson))
-    }
-  }
-
   // Start Edit Location function
+
   function editLocation() {
-    const isValidLocationDetails = validateLocationDetails({
-      locationName: nameEdit,
-      address: addressEdit,
-      locationType: locationTypeEdit
-    });
-    if (isValidLocationDetails) {
-      let customerIds = EditCustomerGroups.map((data) => data.id);
-      const locationDetailsJson = generateLocationDetailsJson(
+    let requiredCheck = false;
+    if (nameEdit === "") {
+      toast.error("Please enter name");
+      requiredCheck = true;
+    }
+    if (locationTypeEdit === "") {
+      toast.error("Please select location type");
+      requiredCheck = true;
+    }
+    if (Address === "") {
+      toast.error("Please enter address");
+      requiredCheck = true;
+    }
+    if (requiredCheck) {
+      return false;
+    }
+    let tempCustomers = [];
+    EditCustomerGroups &&
+      EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
+    axios
+      .put(
+        process.env.REACT_APP_BASE_API_URL +
+        `location/accessSingleLocation/${editId}/`,
         {
-          locationName: nameEdit,
+          name: nameEdit,
           description: descriptionEdit,
           address: addressEdit,
-          coords,
-          geofenceRadius: geofenceRadiusEdit,
-          locationType: locationTypeEdit,
-          customerIds
+          latitude: coords.lat,
+          longitude: coords.lng,
+          geofence_radius: geofenceRadiusEdit,
+          type: locationTypeEdit,
+          customers: tempCustomers,
+        },
+        {
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${getAccessToken}`,
+          },
         }
-      );
-      axios
-        .put(
-          process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${editId}/`,
-          locationDetailsJson,
-          {
-            headers: {
-              Accept: "application/json",
-              Authorization: `Bearer ${getAccessToken}`,
-            },
-          }
-        )
-        .then((response) => {
-          // setPost(response.data);
-          // setLocationName();
-          toast.success("Location Updated Sucessfully.");
-          dispatch(getLocationDetail(1, PageSize, "", ""));
-          handleEditModalClose();
-        });
-    }
+      )
+      .then((response) => {
+        // setPost(response.data);
+        // setName();
+        toast.success("Location Updated Sucessfully.");
+        dispatch(getLocationDetail(1, PageSize, "", ""));
+        handleEditModalClose();
+      });
   }
   // End Edit Location function
 
@@ -681,8 +682,8 @@ function Location() {
                           <Form.Control
                             type="name"
                             placeholder="Name Here"
-                            value={locationName}
-                            onChange={(e) => setLocationName(e.target.value)}
+                            value={Name}
+                            onChange={(e) => setName(e.target.value)}
                           />
                         </Form.Group>
                       </Col>
@@ -744,7 +745,7 @@ function Location() {
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "150px" }}
                               // defaultValue={Description}
-                              value={description}
+                              value={Description}
                               onChange={(e) => setDescription(e.target.value)}
                             />
                           </FloatingLabel>
@@ -755,7 +756,7 @@ function Location() {
                           <Form.Label>
                             Address <span className="require-star">*</span>
                           </Form.Label>
-                          <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={address} setAddress={setAddress} />
+                          <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
                           <Button
                             text="Allow access"
                             tone=""
@@ -799,7 +800,7 @@ function Location() {
                             <GoogleCustomMap
                               type="location"
                               coords={coords}
-                              address={address}
+                              address={Address}
                               geofenceRadius={geofenceRadius}
                             />
                           </div>
