@@ -41,7 +41,8 @@ function When({
   setActiveTab,
   handleReset,
   stateSelectedDate,
-  setStateSelectedDate
+  setStateSelectedDate,
+  stateSelectedRange, setStateSelectedRange
 }) {
   const anchorRef = React.useRef(null);
 
@@ -120,6 +121,8 @@ function When({
                 handleReset={handleReset}
                 stateSelectedDate={stateSelectedDate}
                 setStateSelectedDate={setStateSelectedDate}
+                stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+
               />
 
             </Box>

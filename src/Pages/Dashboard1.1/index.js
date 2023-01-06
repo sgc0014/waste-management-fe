@@ -344,6 +344,7 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Position'}
                 currentFilterStateData={selectBinPositionOptions}
+                type={'multilevel'}
               />
             </Grid>}
             {/* Bin Size */}
@@ -365,6 +366,8 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Size'}
                 currentFilterStateData={selectBinSizeOptions}
+                type={'multilevel'}
+
               />
             </Grid>}
             {/* Bin Color */}
@@ -386,6 +389,8 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Color'}
                 currentFilterStateData={selectBinColorOptions}
+                type={'multilevel'}
+
               />
             </Grid>}
             {/* Bin Capacity */}
@@ -407,6 +412,8 @@ function Dashboard() {
                 }
                 filterTitle={'Select Capacity'}
                 currentFilterStateData={selectedCapacityOptions}
+                type={'multilevel'}
+
               />
             </Grid>}
           </Grid>

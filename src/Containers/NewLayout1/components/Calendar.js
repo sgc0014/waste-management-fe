@@ -115,7 +115,7 @@ const CustomPickersDay = styled(PickersDay, {
     }
   })
 }));
-function Calendar({ stateSelectedDate, setStateSelectedDate }) {
+function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange, setStateSelectedRange }) {
   const dispatch = useDispatch();
 
   const [value, setValue] = useState(0);
@@ -187,6 +187,9 @@ function Calendar({ stateSelectedDate, setStateSelectedDate }) {
   const handleSetSelectedDate = (data) => {
     setStateSelectedDate(data);
   };
+  const handleSetSelectedRange = (data) => {
+    setStateSelectedRange(data);
+  };
 
   const renderWeekPickerDay = (day, DateRangeDayProps) => {
     return (
@@ -208,6 +211,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate }) {
             selected={date}
             handleSetSelectedDate={handleSetSelectedDate}
             stateSelectedDate={stateSelectedDate}
+            stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
+
           />
         </Box>
       ) : (
@@ -287,11 +292,117 @@ const MonthTypo = styled(MuiTypography, {
   color: 'text.primary',
   paddingTop: '14px'
 }));
-const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
-  const dispatch = useDispatch();
-  const { selectedRange, dates, month, week, quater, year } = useSelector(
-    (state) => state.filterReducer
-  );
+const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange }) => {
+  console.log('stateSelectedRange', stateSelectedRange)
+  const dates = [
+    {
+      name: 'Last Week'
+    },
+    {
+      name: 'Last Month'
+    },
+    {
+      name: 'Last Quarter'
+    },
+    {
+      name: 'Last Year'
+    }
+  ]
+
+  const checkIfFuture = (dateToCheck) => {
+    return moment().isAfter(moment(dateToCheck))
+  }
+
+  const newYear = [moment().year(), moment().subtract('1', 'year').year()]
+
+  const month = () => {
+
+    let allMonths = []
+    newYear.forEach(year => {
+      moment.months().forEach((newMonth, index) => {
+        const data = {
+          name: newMonth,
+          year: year,
+          dateFrom: moment(`${year}-${index + 1}-01`).startOf('month').format('YYYY-MM-DD'),
+          dateTo: moment(`${year}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD')
+        }
+        if (checkIfFuture(data?.dateFrom)) {
+
+          allMonths.push(data)
+        }
+        return data
+      })
+      return year
+    })
+    return allMonths
+  }
+  const weeks = () => {
+
+
+    let allWeeks = []
+    newYear.forEach(year => {
+      Array.apply(null, Array(moment().isoWeeksInYear())).forEach((el, index) => {
+        const data = {
+          name: `Week ${index + 1}`,
+          year: year,
+          dateFrom: moment().year(year).week(index + 1).startOf('isoWeek').format('YYYY-MM-DD'),
+          dateTo: moment().year(year).week(index + 1).endOf('isoWeek').format('YYYY-MM-DD'),
+        }
+        if (checkIfFuture(data?.dateFrom)) {
+          allWeeks.push(data)
+
+        }
+        return data
+      })
+
+      return year
+    })
+    return allWeeks
+  }
+  const Quarters = () => {
+    const newYear = ['2023', '2022', '2021'];
+
+    let allQuarters = []
+    newYear.forEach(year => {
+      Array.apply(null, Array(4)).forEach((el, index) => {
+        const data = {
+          name: `Quarter ${index + 1}`,
+          year: year,
+          dateFrom: moment().year(year).quarters(index + 1).startOf('quarters').format('YYYY-MM-DD'),
+          dateTo: moment().year(year).quarters(index + 1).endOf('quarters').format('YYYY-MM-DD'),
+        }
+        if (checkIfFuture(data?.dateFrom)) {
+
+          allQuarters.push(data)
+        }
+        return data
+      })
+
+      return year
+    })
+    return allQuarters
+  }
+
+  const Years = () => {
+    const newYear = ['2017', '2018', '2019', '2020', '2021', '2022', '2023'];
+    let allYears = []
+    newYear.forEach(year => {
+      const data = {
+        name: year,
+        dateFrom: moment(`${year}-01-01`).startOf('year').format('YYYY-MM-DD'),
+        dateTo: moment(`${year}-01-01`).endOf('year').format('YYYY-MM-DD')
+      }
+      allYears.push(data)
+
+      return year
+    })
+    return allYears
+  }
+
+
+
+
+
 
   function SampleNextArrow(props) {
     const { className, style, onClick } = props;
@@ -324,13 +435,13 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
     prevArrow: <SamplePrevArrow />
   };
 
-  const selectedType = selectedRange?.name?.includes('Week')
-    ? week
-    : selectedRange?.name?.includes('Month')
-      ? month
-      : selectedRange?.name?.includes('Quater')
-        ? quater
-        : year;
+  const selectedType = stateSelectedRange?.name?.includes('Week')
+    ? weeks()
+    : stateSelectedRange?.name?.includes('Month')
+      ? month()
+      : stateSelectedRange?.name?.includes('Quarter')
+        ? Quarters()
+        : Years();
 
   return (
     <Box
@@ -346,15 +457,12 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
         {dates.map((date) => (
           <Chip
             onClick={() => {
-              dispatch(
-                setFilter({
-                  name: 'selectedRange',
-                  value: date
-                })
-              );
+
+              handleSetSelectedRange(date)
+
             }}
             sx={{
-              opacity: date?.name === selectedRange?.name ? '1' : '0.2',
+              opacity: date?.name === stateSelectedRange?.name ? '1' : '0.2',
               border: '1px solid #181C32'
             }}
             variant="outlined"
@@ -364,7 +472,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
       </Box>
       <Box width={'100%'} p={'55px 42px 10px'}>
         <Slider {...settings}>
-          {selectedType?.map((data) => (
+          {selectedType && selectedType?.map((data) => (
             <div>
               <Box
                 sx={{ cursor: 'pointer' }}
