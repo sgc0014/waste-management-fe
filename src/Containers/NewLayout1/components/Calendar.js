@@ -115,7 +115,7 @@ const CustomPickersDay = styled(PickersDay, {
     }
   })
 }));
-function Calendar({ stateSelectedDate, setStateSelectedDate }) {
+function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange, setStateSelectedRange }) {
   const dispatch = useDispatch();
 
   const [value, setValue] = useState(0);
@@ -187,6 +187,9 @@ function Calendar({ stateSelectedDate, setStateSelectedDate }) {
   const handleSetSelectedDate = (data) => {
     setStateSelectedDate(data);
   };
+  const handleSetSelectedRange = (data) => {
+    setStateSelectedRange(data);
+  };
 
   const renderWeekPickerDay = (day, DateRangeDayProps) => {
     return (
@@ -208,6 +211,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate }) {
             selected={date}
             handleSetSelectedDate={handleSetSelectedDate}
             stateSelectedDate={stateSelectedDate}
+            stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
+
           />
         </Box>
       ) : (
@@ -287,12 +292,8 @@ const MonthTypo = styled(MuiTypography, {
   color: 'text.primary',
   paddingTop: '14px'
 }));
-const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
-  const dispatch = useDispatch();
-  const { selectedRange, } = useSelector(
-    (state) => state.filterReducer
-  );
-
+const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange }) => {
+  console.log('stateSelectedRange', stateSelectedRange)
   const dates = [
     {
       name: 'Last Week'
@@ -301,7 +302,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
       name: 'Last Month'
     },
     {
-      name: 'Last Quater'
+      name: 'Last Quarter'
     },
     {
       name: 'Last Year'
@@ -434,11 +435,11 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
     prevArrow: <SamplePrevArrow />
   };
 
-  const selectedType = selectedRange?.name?.includes('Week')
+  const selectedType = stateSelectedRange?.name?.includes('Week')
     ? weeks()
-    : selectedRange?.name?.includes('Month')
+    : stateSelectedRange?.name?.includes('Month')
       ? month()
-      : selectedRange?.name?.includes('Quater')
+      : stateSelectedRange?.name?.includes('Quarter')
         ? Quarters()
         : Years();
 
@@ -456,15 +457,12 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate }) => {
         {dates.map((date) => (
           <Chip
             onClick={() => {
-              dispatch(
-                setFilter({
-                  name: 'selectedRange',
-                  value: date
-                })
-              );
+
+              handleSetSelectedRange(date)
+
             }}
             sx={{
-              opacity: date?.name === selectedRange?.name ? '1' : '0.2',
+              opacity: date?.name === stateSelectedRange?.name ? '1' : '0.2',
               border: '1px solid #181C32'
             }}
             variant="outlined"

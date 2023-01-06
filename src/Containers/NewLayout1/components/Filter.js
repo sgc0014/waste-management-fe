@@ -25,6 +25,12 @@ function Filter({ expand, toggleExpand,
       dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
     }
   );
+  const [stateSelectedRange, setStateSelectedRange] = useState(
+    {
+      name: 'Last Year'
+    }
+  );
+
 
 
   const handleReset = () => {
@@ -49,6 +55,8 @@ function Filter({ expand, toggleExpand,
         activeTab={activeTab} setActiveTab={setActiveTab}
         handleReset={handleReset}
         stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
+        stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+
 
       />
       <Divider className={styles.divider} />
@@ -57,6 +65,8 @@ function Filter({ expand, toggleExpand,
         activeTab={activeTab} setActiveTab={setActiveTab}
         handleReset={handleReset}
         stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
+        stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+
       />
       <Divider className={styles.divider} />
 
