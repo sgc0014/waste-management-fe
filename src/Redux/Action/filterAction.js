@@ -159,7 +159,8 @@ export const filterQueryParams = (authState, filterState,) => {
     selectBinColorOptions,
     selectBinSizeOptions,
     selectedCapacityOptions,
-    selectedMeasures
+    selectedMeasures,
+    group_by
   } = filterState;
   const queryParams = ({
     selectedZone: !!selectedZone.length ? selectedZone.join(',') : undefined,
@@ -246,7 +247,8 @@ export const filterQueryParams = (authState, filterState,) => {
       ? 1
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-    show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined
+    show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined,
+    group_by: group_by ? group_by?.value : undefined
   };
 
   return params;
@@ -303,19 +305,19 @@ export const filterStart = () => async (dispatch, getState) => {
     if (vechilePerformanceResponse?.data) {
       vechilePerformanceResponse?.data?.forEach((data) => {
         vechileBin.push({
-          label: data?.PLATE_ID,
+          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
           value: data?.BINS
         });
         vechileLift.push({
-          label: data?.PLATE_ID,
+          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
           value: data?.LIFTS
         });
         vechileWorkingDays.push({
-          label: data?.PLATE_ID,
+          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
           value: data?.WORKING_DAYS
         });
         vechileWorkingHours.push({
-          label: data?.PLATE_ID,
+          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
           value: data?.WORKING_HOURS
         });
       });
@@ -328,20 +330,20 @@ export const filterStart = () => async (dispatch, getState) => {
     if (averageResponse?.data) {
       averageResponse?.data?.forEach((data) => {
         averageBin.push({
-          label: data?.PLATE_ID,
+          label: data?.LABEL,
           value: data?.AVERAGE_BINS
         });
         averageLift.push({
-          label: data?.PLATE_ID,
+          label: data?.LABEL,
           value: data?.AVERAGE_LIFTS
         });
       });
     }
 
-    let positionData = filterResponse?.data?.position ?? [];
-    let colorData = filterResponse?.data?.color ?? [];
-    let capacityData = filterResponse?.data?.capacity ?? [];
-    let sizeData = filterResponse?.data?.size ?? [];
+    let positionData = filterResponse?.data?.Position ?? [];
+    let colorData = filterResponse?.data?.Color ?? [];
+    let capacityData = filterResponse?.data?.Capacity ?? [];
+    let sizeData = filterResponse?.data?.Size ?? [];
 
     dispatch(fetchMarker(mapResponse?.data));
 
@@ -374,7 +376,7 @@ export const filterStart = () => async (dispatch, getState) => {
 };
 
 export const filterReport =
-  (page = 1, offset = 10, order = undefined, sort = undefined) =>
+  (page = 1, offset = 10, order = 'desc', sort = 'START_TIME') =>
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;

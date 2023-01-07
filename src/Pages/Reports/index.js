@@ -32,10 +32,15 @@ import Toolbar from '@mui/material/Toolbar';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
-import { FormControlLabel, Popover, Typography } from '@mui/material';
+import { FormControlLabel, FormGroup, Popover, Typography } from '@mui/material';
+import { Stack } from '@mui/system';
+import _, { uniq } from 'lodash';
 import LayoutContainer from '../../Containers/NewLayout1';
-import axios from '../../axiosConfig1';
+import axios1 from '../../axiosConfig2';
+import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
+
+
 
 
 const StyledCheckbox = styled((props) => {
@@ -67,6 +72,291 @@ const CheckboxLabel = styled((props) => {
   textTransform: 'uppercase'
 }));
 
+export default function EnhancedTable() {
+  const [order, setOrder] = React.useState(null);
+  const [orderBy, setOrderBy] = React.useState(null);
+  const [selected, setSelected] = React.useState([]);
+  const [page, setPage] = React.useState(1);
+  const [totalPage, setTotalPage] = React.useState(1);
+  const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const [headCells, setHeadCells] = React.useState([
+    {
+      id: 'EVENT_ID',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Lift ID',
+      visible: true
+    },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'City',
+      visible: true
+
+    },
+    {
+      id: 'ZONE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Zone',
+      visible: true
+
+    },
+    {
+      id: 'PLATE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: 'License Plate ID',
+      visible: true
+
+    },
+    {
+      id: 'START_TIME',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: 'Event Start',
+      visible: true
+
+    },
+    {
+      id: 'END_TIME',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: 'Event End',
+      visible: true
+
+    },
+    {
+      id: 'TOTAL_BINS',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: 'Total Bins',
+      visible: true
+
+    },
+    // {
+    //   id: 'actions',
+    //   numeric: true,
+    //   sortable: false,
+    //   disablePadding: false,
+    //   label: 'Actions',
+    //   visible: true
+
+    // }
+  ]
+  )
+
+
+  const {
+    zones,
+    destinations,
+    vechiles,
+    selectedDate,
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectBinPosition,
+    selectBinColorOptions,
+    selectBinSizeOptions,
+    selectedCapacityOptions,
+    reportsData
+  } = useSelector((state) => state.filterReducer);
+
+  const dispatch = useDispatch();
+
+
+
+  const filterParamsData = () => {
+    const finalZone = !!selectedZone.length
+      ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+
+    const finalCity = !!selectedCity.length
+      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      : destinations.reduce(
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      );
+
+    const finalVechile = !!selectedVechile.length
+      ? selectedVechile.reduce(
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      )
+      : !!vechiles.length
+        ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+        : [];
+
+
+
+
+    const filterQueryParams = {
+      bin_type: 'Waste_Bin_Lift',
+      zone_list: "'" + finalZone + "'",
+      city_list: "'" + finalCity + "'",
+      plate_id_list: "'" + finalVechile + "'",
+      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+      green_count: selectBinColorOptions?.includes('green_count')
+        ? 1
+        : undefined,
+      orange_count: selectBinColorOptions?.includes('orange_count')
+        ? 1
+        : undefined,
+      unknown_count: selectBinColorOptions?.includes('unknown_count')
+        ? 1
+        : undefined,
+      position_open: selectBinPosition?.includes('position_open')
+        ? 1
+        : undefined,
+      position_close: selectBinPosition?.includes('position_close')
+        ? 1
+        : undefined,
+      size_240_360: selectBinSizeOptions?.includes('size_240_360')
+        ? 1
+        : undefined,
+      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
+        ? 1
+        : undefined,
+      capacity_0: selectedCapacityOptions?.includes('capacity_0')
+        ? 1
+        : undefined,
+      capacity_50: selectedCapacityOptions?.includes('capacity_50')
+        ? 1
+        : undefined,
+      capacity_100: selectedCapacityOptions?.includes('capacity_100')
+        ? 1
+        : undefined
+    };
+
+    return filterQueryParams;
+  };
+
+  const handleRequestSort = async (event, property) => {
+    const isAsc = orderBy === property && order === 'asc';
+    setOrder(isAsc ? 'desc' : 'asc');
+    setOrderBy(property);
+    setPage(1);
+
+    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property));
+  };
+
+  const handleSelectAllClick = (event) => {
+    if (event.target.checked) {
+      const newSelected = reportsData.data.map((n) => n['EVENT_ID']);
+
+      setSelected(uniq([...selected, ...newSelected]));
+      return;
+    }
+    setSelected([]);
+  };
+
+  const handleClick = (event, EVENT_ID) => {
+    const selectedIndex = selected.indexOf(EVENT_ID);
+    let newSelected = [];
+    if (selectedIndex === -1) {
+      newSelected = newSelected.concat(selected, EVENT_ID);
+    } else if (selectedIndex === 0) {
+      newSelected = newSelected.concat(selected.slice(1));
+    } else if (selectedIndex === selected.length - 1) {
+      newSelected = newSelected.concat(selected.slice(0, -1));
+    } else if (selectedIndex > 0) {
+      newSelected = newSelected.concat(
+        selected.slice(0, selectedIndex),
+        selected.slice(selectedIndex + 1)
+      );
+    }
+
+    setSelected(uniq(newSelected));
+  };
+
+  const handleChangePage = (event, newPage) => {
+    newPage = newPage + 1;
+    setPage(newPage);
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy));
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    const newRowsPerPage = parseInt(event.target.value, 10);
+    setRowsPerPage(newRowsPerPage);
+    setPage(1);
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy));
+  };
+
+  const isSelected = (name) => selected.indexOf(name) !== -1;
+
+  // Avoid a layout jump when reaching the last page with empty rows.
+  // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+  return (
+    <LayoutContainer>
+      <Box sx={{ width: '100%' }}>
+        <Paper sx={{ width: '100%', mb: 2 }}>
+          <EnhancedTableToolbar
+            numSelected={selected.length}
+            rows={reportsData.data}
+            filterParamsData={filterParamsData}
+            headCells={headCells}
+            setHeadCells={setHeadCells}
+            selected={selected}
+          />
+          <TableContainer>
+            <Table
+              sx={{ minWidth: 500 }}
+              aria-labelledby="tableTitle"
+              size={'medium'}
+            >
+              <EnhancedTableHead
+                numSelected={selected.length}
+                selected={selected}
+                reportsData={reportsData.data ? reportsData.data?.map(el => el?.EVENT_ID) : []}
+
+                order={order}
+                orderBy={orderBy}
+                onSelectAllClick={handleSelectAllClick}
+                onRequestSort={handleRequestSort}
+                rowCount={reportsData.data.length}
+                headCells={headCells}
+                setHeadCells={setHeadCells}
+                page={page}
+              />
+              <TableBody>
+                {reportsData.data.map((row, index) => {
+                  return (
+                    <TreeTable
+                      key={row['EVENT_ID']}
+                      row={row}
+                      onClick={handleClick}
+                      isItemSelected={isSelected(row['EVENT_ID'])}
+                      labelId={`enhanced-table-checkbox-${index}`}
+                      headCells={headCells}
+                    />
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <TablePagination
+            rowsPerPageOptions={[10, 25, 50]}
+            component="div"
+            count={reportsData.count}
+            rowsPerPage={rowsPerPage}
+            page={page - 1}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+          />
+        </Paper>
+      </Box>
+    </LayoutContainer>
+  );
+}
+
+
 function EnhancedTableHead(props) {
   const {
     onSelectAllClick,
@@ -76,7 +366,10 @@ function EnhancedTableHead(props) {
     rowCount,
     onRequestSort,
     headCells,
-    setHeadCells
+    setHeadCells,
+    page,
+    reportsData,
+    selected
   } = props;
 
   const createSortHandler = (property) => (event) => {
@@ -90,7 +383,9 @@ function EnhancedTableHead(props) {
           <Checkbox
             color="primary"
             indeterminate={numSelected > 0 && numSelected < rowCount}
-            checked={rowCount > 0 && numSelected === rowCount}
+            checked={
+              _.difference(reportsData, selected).length === 0
+            }
             onChange={onSelectAllClick}
             inputProps={{
               'aria-label': 'select all desserts'
@@ -141,21 +436,33 @@ EnhancedTableHead.propTypes = {
 function EnhancedTableToolbar(props) {
   const { numSelected,
     headCells,
-    setHeadCells
+    setHeadCells,
+    selected
   } = props;
 
-  const generateCSV = async () => {
-    alert('Generating CSV');
+  const [allEvents, setAllEvents] = React.useState(false);
+
+  const generateDoc = async (type) => {
 
     const filterQueryParams = props.filterParamsData();
 
     const link = document.createElement('a');
     link.target = '_blank';
     link.download = 'report_' + new Date().getTime();
-    axios
-      .get('/api/get_csv', {
+    const finalEventId = !!selected.length
+      ? selected.reduce(
+        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      )
+      : undefined;
+    console.log('type', type)
+    axios1
+      .get('/api/get_doc', {
         params: {
-          ...filterQueryParams
+          ...filterQueryParams,
+          event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
+          offset: allEvents ? 999999999 : 1000,
+          file_format: type
+
         },
         responseType: 'blob'
       })
@@ -167,6 +474,8 @@ function EnhancedTableToolbar(props) {
       });
   };
   const [anchorEl, setAnchorEl] = React.useState(null);
+
+
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -268,17 +577,29 @@ function EnhancedTableToolbar(props) {
         </Box>
       </Popover>
       <div style={{ flexGrow: 1 }} />
+      <FormGroup>
+        <Stack direction="row" spacing={1} alignItems="center">
+          <Typography fontSize={'small'}> Page events</Typography>
 
-      <Share />
+          <CustomSwitch checked={allEvents} onChange={() => setAllEvents(!allEvents)} inputProps={{ 'aria-label': 'ant design' }} />
+          <Typography fontSize={'small'}> All events</Typography>
 
-      <Button variant="outlined" sx={{ ml: 2 }}>
+
+        </Stack>
+
+      </FormGroup>
+      <Share filterParamsData={props.filterParamsData} selected={selected} />
+
+      <Button variant="outlined" sx={{ ml: 2 }}
+        onClick={() => generateDoc('pdf')}
+      >
         Save as PDF
       </Button>
 
       <Button
         variant="outlined"
         sx={{ ml: 2, textDecoration: 'none' }}
-        onClick={generateCSV}
+        onClick={() => generateDoc()}
       >
         Save as CSV
       </Button>
@@ -582,279 +903,3 @@ function TreeTable(props) {
   );
 }
 
-export default function EnhancedTable() {
-  const [order, setOrder] = React.useState(null);
-  const [orderBy, setOrderBy] = React.useState(null);
-  const [selected, setSelected] = React.useState([]);
-  const [page, setPage] = React.useState(1);
-  const [totalPage, setTotalPage] = React.useState(1);
-  const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: 'EVENT_ID',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'Lift ID',
-      visible: true
-    },
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'City',
-      visible: true
-
-    },
-    {
-      id: 'ZONE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'Zone',
-      visible: true
-
-    },
-    {
-      id: 'PLATE_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: 'License Plate ID',
-      visible: true
-
-    },
-    {
-      id: 'START_TIME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: 'Event Start',
-      visible: true
-
-    },
-    {
-      id: 'END_TIME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: 'Event End',
-      visible: true
-
-    },
-    {
-      id: 'TOTAL_BINS',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: 'Total Bins',
-      visible: true
-
-    },
-    // {
-    //   id: 'actions',
-    //   numeric: true,
-    //   sortable: false,
-    //   disablePadding: false,
-    //   label: 'Actions',
-    //   visible: true
-
-    // }
-  ]
-  )
-
-
-  const {
-    zones,
-    destinations,
-    vechiles,
-    selectedDate,
-    selectedCity,
-    selectedZone,
-    selectedVechile,
-    selectBinPosition,
-    selectBinColorOptions,
-    selectBinSizeOptions,
-    selectedCapacityOptions,
-    reportsData
-  } = useSelector((state) => state.filterReducer);
-
-  const { AuthData: authData } = useSelector((state) => state.filterReducer);
-  const dispatch = useDispatch();
-
-
-
-  const filterParamsData = () => {
-    const finalZone = !!selectedZone.length
-      ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
-
-    const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : destinations.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
-
-    const finalVechile = !!selectedVechile.length
-      ? selectedVechile.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      )
-      : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-        : [];
-
-    const filterQueryParams = {
-      bin_type: 'Waste_Bin_Lift',
-      zone_list: "'" + finalZone + "'",
-      city_list: "'" + finalCity + "'",
-      plate_id_list: "'" + finalVechile + "'",
-      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
-      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      green_count: selectBinColorOptions?.includes('green_count')
-        ? 1
-        : undefined,
-      orange_count: selectBinColorOptions?.includes('orange_count')
-        ? 1
-        : undefined,
-      unknown_count: selectBinColorOptions?.includes('unknown_count')
-        ? 1
-        : undefined,
-      position_open: selectBinPosition?.includes('position_open')
-        ? 1
-        : undefined,
-      position_close: selectBinPosition?.includes('position_close')
-        ? 1
-        : undefined,
-      size_240_360: selectBinSizeOptions?.includes('size_240_360')
-        ? 1
-        : undefined,
-      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
-        ? 1
-        : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0')
-        ? 1
-        : undefined,
-      capacity_50: selectedCapacityOptions?.includes('capacity_50')
-        ? 1
-        : undefined,
-      capacity_100: selectedCapacityOptions?.includes('capacity_100')
-        ? 1
-        : undefined
-    };
-
-    return filterQueryParams;
-  };
-
-  const handleRequestSort = async (event, property) => {
-    const isAsc = orderBy === property && order === 'asc';
-    setOrder(isAsc ? 'desc' : 'asc');
-    setOrderBy(property);
-    setPage(1);
-
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property));
-  };
-
-  const handleSelectAllClick = (event) => {
-    if (event.target.checked) {
-      const newSelected = reportsData.data.map((n) => n['EVENT_ID']);
-      setSelected(newSelected);
-      return;
-    }
-    setSelected([]);
-  };
-
-  const handleClick = (event, EVENT_ID) => {
-    const selectedIndex = selected.indexOf(EVENT_ID);
-    let newSelected = [];
-    if (selectedIndex === -1) {
-      newSelected = newSelected.concat(selected, EVENT_ID);
-    } else if (selectedIndex === 0) {
-      newSelected = newSelected.concat(selected.slice(1));
-    } else if (selectedIndex === selected.length - 1) {
-      newSelected = newSelected.concat(selected.slice(0, -1));
-    } else if (selectedIndex > 0) {
-      newSelected = newSelected.concat(
-        selected.slice(0, selectedIndex),
-        selected.slice(selectedIndex + 1)
-      );
-    }
-
-    setSelected(newSelected);
-  };
-
-  const handleChangePage = (event, newPage) => {
-    newPage = newPage + 1;
-    setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy));
-  };
-
-  const handleChangeRowsPerPage = (event) => {
-    const newRowsPerPage = parseInt(event.target.value, 10);
-    setRowsPerPage(newRowsPerPage);
-    setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy));
-  };
-
-  const isSelected = (name) => selected.indexOf(name) !== -1;
-
-  // Avoid a layout jump when reaching the last page with empty rows.
-  // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
-
-  return (
-    <LayoutContainer>
-      <Box sx={{ width: '100%' }}>
-        <Paper sx={{ width: '100%', mb: 2 }}>
-          <EnhancedTableToolbar
-            numSelected={selected.length}
-            rows={reportsData.data}
-            filterParamsData={filterParamsData}
-            headCells={headCells}
-            setHeadCells={setHeadCells}
-          />
-          <TableContainer>
-            <Table
-              sx={{ minWidth: 500 }}
-              aria-labelledby="tableTitle"
-              size={'medium'}
-            >
-              <EnhancedTableHead
-                numSelected={selected.length}
-                order={order}
-                orderBy={orderBy}
-                onSelectAllClick={handleSelectAllClick}
-                onRequestSort={handleRequestSort}
-                rowCount={reportsData.data.length}
-                headCells={headCells}
-                setHeadCells={setHeadCells}
-              />
-              <TableBody>
-                {reportsData.data.map((row, index) => {
-                  return (
-                    <TreeTable
-                      key={row['EVENT_ID']}
-                      row={row}
-                      onClick={handleClick}
-                      isItemSelected={isSelected(row['EVENT_ID'])}
-                      labelId={`enhanced-table-checkbox-${index}`}
-                      headCells={headCells}
-                    />
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-          <TablePagination
-            rowsPerPageOptions={[10, 25, 50]}
-            component="div"
-            count={reportsData.count}
-            rowsPerPage={rowsPerPage}
-            page={page - 1}
-            onPageChange={handleChangePage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
-        </Paper>
-      </Box>
-    </LayoutContainer>
-  );
-}

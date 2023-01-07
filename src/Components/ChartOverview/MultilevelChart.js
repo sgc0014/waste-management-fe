@@ -1,0 +1,239 @@
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import FormLabel from '@mui/material/FormLabel';
+import IconButton from '@mui/material/IconButton';
+import Popover from '@mui/material/Popover';
+import Typography from '@mui/material/Typography';
+import * as React from 'react';
+
+import FormControl from '@mui/material/FormControl';
+import MenuItem from '@mui/material/MenuItem';
+import OutlinedInput from '@mui/material/OutlinedInput';
+import Select from '@mui/material/Select';
+import { useTheme } from '@mui/material/styles';
+
+import FusionCharts from 'fusioncharts/core';
+import Multilevelpie from 'fusioncharts/viz/multilevelpie';
+
+import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
+import ReactFC from 'react-fusioncharts';
+import { useDispatch, useSelector } from 'react-redux';
+import { filterStart, onClickChart } from '../../Redux/Action/filterAction';
+
+// Resolves charts dependancy
+ReactFC.fcRoot(FusionCharts, Multilevelpie, FusionTheme);
+
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250
+    }
+  }
+};
+
+
+
+function getStyles(name, personName, theme) {
+  return {
+    fontWeight:
+      personName.indexOf(name) === -1
+        ? theme.typography.fontWeightRegular
+        : theme.typography.fontWeightMedium
+  };
+}
+
+export default function MultilevelPieChart({
+  title,
+  total,
+  filter,
+  data,
+  options,
+  handleReset,
+  handleFilter,
+  chartConfig,
+  name,
+  filterTitle,
+  currentFilterStateData
+}) {
+  const theme = useTheme();
+  const dispatch = useDispatch();
+  const { group_by } = useSelector((state) => state.filterReducer);
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [personName, setPersonName] = React.useState([]);
+
+  const handleChange = (event) => {
+    const {
+      target: { value }
+    } = event;
+    handleFilter(value, name);
+    setPersonName(
+      // On autofill we get a stringified value.
+      typeof value === 'string' ? value.split(',') : value
+    );
+  };
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popover' : undefined;
+
+  const handleResetFilter = () => {
+    setPersonName([]);
+    handleFilter([], name);
+
+    if (handleReset) {
+      handleReset();
+    }
+  };
+  const handleSave = () => {
+    handleClose();
+    dispatch(filterStart());
+  };
+  const chartClickEvent = (eventObj, dataObj, groupBy) => {
+
+    const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
+    //prevent other chart click
+    if (label && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('capacity'))) {
+      dispatch(onClickChart(label, name));
+
+    }
+
+
+  };
+  const colors = ['#657798', '#6395F9', '#62DAAB', '#7239EA']
+  return (
+    <Card sx={{ maxWidth: 345, position: 'relative' }}>
+      <CardContent>
+        <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+          {title}
+        </Typography>
+        <Typography variant="h5">{total}</Typography>
+        <Typography variant="body2" color="text.secondary">
+          {filter && !!filter.length ? `From ${filter}` : ''}
+        </Typography>
+
+        <IconButton
+          aria-label="bookmark"
+          variant="plain"
+          color="neutral"
+          size="sm"
+          sx={{ position: 'absolute', top: '5px', right: '5px' }}
+          onClick={handleClick}
+        >
+          <FilterAltIcon />
+        </IconButton>
+      </CardContent>
+
+      <ReactFC
+        type="multilevelpie"
+        width="100%"
+        height="300"
+        dataFormat="JSON"
+        dataSource={{
+          chart: {
+            ...chartConfig,
+            showLabels: '0',
+            showValues: '0',
+            plotToolText: '$label, $dataValue <br> $percentValue of total'
+
+
+          },
+          "category":
+            data.map((elem, index) => { return { ...elem, color: colors[index] ?? '#DDDDDD' } })
+
+        }}
+        fcEvent-dataplotClick={(el, d) => chartClickEvent(el, d, group_by)}
+      />
+
+      <Popover
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right'
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right'
+        }}
+      >
+        <Box sx={{ p: 1 }}>
+          <Typography sx={{ p: 2 }}>Filter Option</Typography>
+
+          <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+            <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>
+            <Select
+              multiple
+              displayEmpty
+              value={personName}
+              onChange={handleChange}
+              input={<OutlinedInput />}
+              renderValue={(selected) => {
+                if (selected.length === 0) {
+                  return <em>Placeholder</em>;
+                }
+
+                return selected.join(', ');
+              }}
+              MenuProps={MenuProps}
+              inputProps={{ 'aria-label': 'Without label' }}
+            >
+              <MenuItem disabled value="">
+                <em>Placeholder</em>
+              </MenuItem>
+              {options &&
+                options.map((item) => (
+                  <MenuItem
+                    key={item?.name}
+                    value={item?.name}
+                    style={getStyles(item?.name, personName, theme)}
+                  >
+                    {item?.name}
+                  </MenuItem>
+                ))}
+            </Select>
+          </FormControl>
+
+          <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
+            <Box sx={{ flexGrow: 1 }} />
+            <Button
+              variant="text"
+              size="sm"
+              color="primary"
+              aria-label="Explore Bahamas Islands"
+              sx={{ ml: 'auto' }}
+              onClick={handleResetFilter}
+            >
+              Reset
+            </Button>
+            <Button
+              variant="contained"
+              size="sm"
+              color="primary"
+              aria-label="Explore Bahamas Islands"
+              sx={{ ml: 'auto', fontWeight: 600 }}
+              onClick={handleSave}
+            >
+              Apply
+            </Button>
+          </Box>
+        </Box>
+      </Popover>
+    </Card>
+  );
+}

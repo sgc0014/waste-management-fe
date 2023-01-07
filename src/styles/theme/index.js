@@ -1,10 +1,59 @@
-
-import { createTheme } from "@mui/material/styles";
-import palette from "./palette";
-import typography from "./typography";
+import { createTheme } from '@mui/material/styles';
+import palette, { primary, buttonSecondary } from './palette';
+import typography from './typography';
 
 export const appTheme = createTheme({
   palette: palette,
   typography: typography,
-
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: ({ ownerState }) => ({
+          ...(ownerState.variant === 'contained' &&
+            ownerState.color === 'primary' && {
+              backgroundColor: primary,
+              color: '#fff',
+              borderRadius: '6.17px',
+              boxShadow: 'none'
+            }),
+          ...(ownerState.variant === 'contained' &&
+            ownerState.color === 'secondary' && {
+              backgroundColor: buttonSecondary,
+              color: '#7E8299',
+              borderRadius: '6.17px',
+              fontFamily: 'Poppins',
+              boxShadow: 'none'
+            })
+        })
+      }
+    },
+    MuiSelect: {
+      root: ({ ownerState }) => ({
+        background: '#F5F8FA'
+      })
+    },
+    MuiAutocomplete: {
+      styleOverrides: {
+        root: ({ ownerState }) => ({
+          background: '#F5F8FA'
+        })
+      }
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: ({ ownerState }) => ({
+          boxShadow: '0px 0px 40px rgba(82, 63, 105, 0.15)',
+          borderRadius: '6.17px'
+        })
+      }
+    },
+    MuiDivider: {
+      styleOverrides: {
+        root: ({ ownerState }) => ({
+          borderColor: '#EFF2F5',
+          borderRadius: '6.17px'
+        })
+      }
+    }
+  }
 });

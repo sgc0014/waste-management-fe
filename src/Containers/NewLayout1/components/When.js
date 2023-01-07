@@ -1,49 +1,53 @@
-import { Grow, Paper, Popper, styled, Typography as MuiTypography, Button, IconButton } from '@mui/material';
+import {
+  Grow,
+  Typography as MuiTypography,
+  Paper,
+  Popper,
+  styled
+} from '@mui/material';
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
-import { useDispatch } from 'react-redux';
-import styles from "../layout.module.css";
+import styles from '../layout.module.css';
 import Calendar from './Calendar';
 import ResetButton from './ResetButton';
 
 const Typography = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'open',
+  shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
   fontSize: '15px',
   fontWeight: 400,
   lineHeight: '22.5px'
-
 }));
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active',
+  shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
   fontSize: '14px',
   fontWeight: 500,
   lineHeight: '18px'
-
 }));
 const Typography2 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active',
+  shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
   fontSize: '12px',
   fontWeight: 500,
   lineHeight: '18px'
-
 }));
 
-function When({ toggleExpand, expand,
-  activeTab, setActiveTab,
-
-  handleReset
+function When({
+  toggleExpand,
+  expand,
+  activeTab,
+  setActiveTab,
+  handleReset,
+  stateSelectedDate,
+  setStateSelectedDate,
+  stateSelectedRange, setStateSelectedRange
 }) {
   const anchorRef = React.useRef(null);
-  const dispatch = useDispatch()
-
 
   return (
     <div ref={anchorRef}>
-
       <Box>
         {!expand ? (
           <Box
@@ -57,7 +61,6 @@ function When({ toggleExpand, expand,
             position={'relative'}
             sx={{}}
             className={styles.box}
-
           >
             <Typography color="black">When</Typography>
           </Box>
@@ -70,18 +73,14 @@ function When({ toggleExpand, expand,
             className={clsx(styles.normalBox1, {
               [styles.active]: activeTab === 'when'
             })}
-
           >
             <Typography1 color="black">Compare</Typography1>
 
-            {activeTab === 'when' ?
-              <Typography1 color="black">
-                Week, Month
-
-              </Typography1>
-              :
+            {activeTab === 'when' ? (
+              <Typography1 color="black">Week, Month</Typography1>
+            ) : (
               <Typography2 color="black">Week, Month</Typography2>
-            }
+            )}
           </Box>
         )}
       </Box>
@@ -92,7 +91,7 @@ function When({ toggleExpand, expand,
         transition
         placement="bottom"
         disablePortal={false}
-        style={{ zIndex: 99999, paddingTop: '40px' }}
+        style={{ zIndex: 99999, paddingTop: '17px' }}
         modifiers={{
           flip: {
             enabled: true
@@ -102,7 +101,6 @@ function When({ toggleExpand, expand,
             boundariesElement: 'scrollParent'
           }
         }}
-
       >
         {({ TransitionProps, placement }) => (
           <Grow
@@ -116,13 +114,16 @@ function When({ toggleExpand, expand,
               component={Paper}
               p={'20px'}
               sx={{ borderRadius: '30px' }}
-              width={"860px"}
+              width={'860px'}
               boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
-
             >
-              <Calendar handleReset={handleReset} />
-              <ResetButton buttonProps={{ marginLeft: '24px' }} handleReset={handleReset} />
+              <Calendar
+                handleReset={handleReset}
+                stateSelectedDate={stateSelectedDate}
+                setStateSelectedDate={setStateSelectedDate}
+                stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
 
+              />
 
             </Box>
           </Grow>

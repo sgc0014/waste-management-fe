@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import CardOverview from '../../Components/ChartOverview';
 import LayoutContainer from '../../Containers/NewLayout1';
 import { setFilter } from '../../Redux/Action/filterAction';
-import Average from './components/Average';
+import BarChart from './components/BarChart';
 import MapBox from './components/MapBox';
 
 function AverageChart(props) {
@@ -24,7 +24,7 @@ function AverageChart(props) {
   const final =
     currentValue === 'Average Bin' ? averageBin : averageLift;
   return (
-    <Average
+    <BarChart
       title="Avg"
       total="3489"
       filter="Last Week"
@@ -33,6 +33,7 @@ function AverageChart(props) {
       currentValue={currentValue}
       setCurrentValue={setCurrentValue}
       options={['Average Bin', 'Average Lift']}
+      filterByType={true}
     />
   );
 }
@@ -58,7 +59,7 @@ function VechileChart(props) {
   const final =
     currentValue?.includes('Bins') ? vechileBin : currentValue?.includes('Lift') ? vechileLift : currentValue.includes('Hours') ? vechileWorkingHours : vechileWorkingDays
   return (
-    <Average
+    <BarChart
       title="Vechile Performance"
       total="3489"
       filter="Last Week"
@@ -92,7 +93,7 @@ function TotalChart(props) {
     liftData
   console.log(_.chain(final).orderBy('value', 'desc').value(), final)
   return (
-    <Average
+    <BarChart
       title="Total Vechile"
       total="3489"
       filter="Last Week"
@@ -258,7 +259,9 @@ function Dashboard() {
       })
     );
   };
-
+  console.log('selectedRange?.name', selectedRange?.name)
+  const selectedFilterRange = selectedRange?.name ?
+    selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : ''
   return (
     <div>
       <LayoutContainer>
@@ -287,7 +290,7 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 chartConfig={liftSource.chart}
                 data={liftSource.data}
                 options={liftData?.map((el) => ({
@@ -310,7 +313,7 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 chartConfig={binSource.chart}
                 data={binSource?.data}
                 options={liftData?.map((el) => ({
@@ -326,7 +329,7 @@ function Dashboard() {
             {binPosition && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Position"
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 data={positionSource?.data}
                 chartConfig={positionSource.chart}
                 name={'selectBinPositionOptions'}
@@ -341,6 +344,7 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Position'}
                 currentFilterStateData={selectBinPositionOptions}
+                type={'multilevel'}
               />
             </Grid>}
             {/* Bin Size */}
@@ -354,7 +358,7 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 data={sizeSource?.data}
                 options={binSizeOptions}
                 chartConfig={sizeSource.chart}
@@ -362,6 +366,8 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Size'}
                 currentFilterStateData={selectBinSizeOptions}
+                type={'multilevel'}
+
               />
             </Grid>}
             {/* Bin Color */}
@@ -375,7 +381,7 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 data={colorSource?.data}
                 options={binColorOptions}
                 chartConfig={colorSource.chart}
@@ -383,13 +389,15 @@ function Dashboard() {
                 handleFilter={handleFilter}
                 filterTitle={'Select Color'}
                 currentFilterStateData={selectBinColorOptions}
+                type={'multilevel'}
+
               />
             </Grid>}
             {/* Bin Capacity */}
             {binCapacity && <Grid item xs={6} md={2}>
               <CardOverview
                 title="Bin Capacity"
-                filter={selectedRange?.name}
+                filter={selectedFilterRange}
                 data={capacitySource?.data}
                 options={capacityOptions}
                 chartConfig={capacitySource?.chart}
@@ -404,6 +412,8 @@ function Dashboard() {
                 }
                 filterTitle={'Select Capacity'}
                 currentFilterStateData={selectedCapacityOptions}
+                type={'multilevel'}
+
               />
             </Grid>}
           </Grid>
