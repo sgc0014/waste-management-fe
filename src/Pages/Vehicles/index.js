@@ -202,35 +202,48 @@ function Vehicles() {
     setCustomerOptions(tempCustomers);
   }, [allCustomer]);
 
+    const validateVehicleDetails = (vehicleProps) => {
+      const {
+        VehicleName,
+        VehicleType,
+        LicensePlate,
+        VehicleIdentiNumber,
+        VehicleCustomer,
+      } = vehicleProps;
+      if (VehicleName === "") {
+        toast.error("Please enter vehicle name");
+        return false;
+      }
+      if (VehicleType === "") {
+        toast.error("Please select vehicle type");
+        return false;
+      }
+      if (LicensePlate === "") {
+        toast.error("Please enter license plate");
+        return false;
+      }
+      if (VehicleIdentiNumber === "") {
+        toast.error("Please enter Vehicle Identification Number");
+        return false;
+      }
+      if (
+        CheckIsItAccessible("assignCustomer", "zone_group") &&
+        VehicleCustomer === ""
+      ) {
+        toast.error("Please select customer");
+        return false;
+      }
+      return true;
+    };
   const handleSaveVehicle = (buttonType) => {
     setButtonType(buttonType);
-    let requiredCheck = false;
-    if (VehicleName === "") {
-      toast.error("Please enter vehicle name");
-      requiredCheck = true;
-    }
-    if (VehicleType === "") {
-      toast.error("Please select vehicle type");
-      requiredCheck = true;
-    }
-    if (LicensePlate === "") {
-      toast.error("Please enter license plate");
-      requiredCheck = true;
-    }
-    if (VehicleIdentiNumber === "") {
-      toast.error("Please enter Vehicle Identification Number");
-      requiredCheck = true;
-    }
-    if (
-      CheckIsItAccessible("assignCustomer", "zone_group") &&
-      VehicleCustomer.length === 0
-    ) {
-      toast.error("Please select customer");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
+    const validateStatus=validateVehicleDetails({
+      VehicleName,
+      VehicleType,
+      LicensePlate,
+      VehicleIdentiNumber,
+      VehicleCustomer,
+    });
     let tempCities = [],
       tempCustomers = [],
       tempZones = [],
@@ -280,7 +293,7 @@ function Vehicles() {
       link_location: tempLinkLocation,
       link_object: tempObject,
     };
-    dispatch(AddVehicle(vehicleData));
+    validateStatus && dispatch(AddVehicle(vehicleData));
   };
 
   useEffect(() => {
@@ -542,33 +555,13 @@ function Vehicles() {
   //END DELETE SELECTED  VEHICLE
   /* update vehicle */
   const handleUpdateVehicle = () => {
-    let requiredCheck = false;
-    if (VehicleName === "") {
-      toast.error("Please enter vehicle name");
-      requiredCheck = true;
-    }
-    if (VehicleType === "") {
-      toast.error("Please select vehicle type");
-      requiredCheck = true;
-    }
-    if (LicensePlate === "") {
-      toast.error("Please enter license plate");
-      requiredCheck = true;
-    }
-    if (VehicleIdentiNumber === "") {
-      toast.error("Please enter Vehicle Identification Number");
-      requiredCheck = true;
-    }
-    if (
-      CheckIsItAccessible("assignCustomer", "zone_group") &&
-      VehicleCustomer === ""
-    ) {
-      toast.error("Please select customer");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
+    const validateStatus=validateVehicleDetails({
+      VehicleName,
+      VehicleType,
+      LicensePlate,
+      VehicleIdentiNumber,
+      VehicleCustomer,
+    });
     let tempCities = [];
     let tempCustomers = [];
     let tempZones = [];
@@ -619,7 +612,7 @@ function Vehicles() {
       link_location: tempLinkLocation,
       link_object: tempObject,
     };
-    dispatch(updateVehicle(vehicleData, ActionId));
+    validateStatus && dispatch(updateVehicle(vehicleData, ActionId));
   };
 
   useEffect(() => {

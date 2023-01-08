@@ -494,7 +494,7 @@ function Customertypes() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "customer") && (
+                        {/* {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
                             className="btn btn-opacity"
@@ -502,7 +502,7 @@ function Customertypes() {
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>
-                        )}
+                        )} */}
                         {CheckIsItAccessible("add", "customer_type") && (
                           <Button
                             variant=""

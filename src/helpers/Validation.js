@@ -1,0 +1,103 @@
+import { toast } from "react-toastify";
+export const accountInfoValidation = (accountInfoProps) => {
+  const {
+    ContractName,
+    ContractType,
+    ContractStartDate,
+    ContractEndDate,
+    NumberOfCities,
+    NumberOfZones,
+    NumberOfVehicles,
+    Services,
+  } = accountInfoProps;
+
+  if (ContractName === "") {
+    toast.error("Please enter contract name");
+    return false;
+  }
+  if (ContractType === "") {
+    toast.error("Please select contract type");
+    return false;
+  }
+  if (ContractStartDate === "") {
+    toast.error("Please enter contract start date");
+    return false;
+  }
+  if (ContractEndDate === "") {
+    toast.error("Please enter contract end date");
+    return false;
+  }
+  if (NumberOfCities === "") {
+    toast.error("Please enter number of cities");
+    return false;
+  }
+  if (NumberOfZones === "") {
+    toast.error("Please enter number of zones");
+    return false;
+  }
+  if (NumberOfVehicles === "") {
+    toast.error("Please enter number of vehicles");
+    return false;
+  }
+  if (Services.length === 0) {
+    toast.error("Please select any services");
+    return false;
+  }
+  return true;
+};
+
+export const contactMemberValidation = (contactMemberProps) => {
+  const { ContractCustomerInvitation, contractActionType } = contactMemberProps;
+  if (!ContractCustomerInvitation?.email && contractActionType === "add") {
+    toast.error("Please invite contract owner");
+    return false;
+  }
+  return true;
+};
+
+export const generalSettingValidation = (generalSettingProps) => {
+  const { Currency, Volume, Weight, Distance, HourFormat, TimeZone } =
+    generalSettingProps;
+  if (Currency === "") {
+    toast.error("Please select currency");
+    return false;
+  }
+  if (Volume === "") {
+    toast.error("Please select volume");
+    return false;
+  }
+  if (Weight === "") {
+    toast.error("Please select weight");
+    return false;
+  }
+  if (Distance === "") {
+    toast.error("Please select distance");
+    return false;
+  }
+  if (HourFormat === "") {
+    toast.error("Please select hour format");
+    return false;
+  }
+  if (TimeZone === "") {
+    toast.error("Please select time zone");
+    return false;
+  }
+  return true;
+};
+
+export const contractMapCoverageValidation = (contractMapCoverageProps) => {
+  const { Address, CityRegion, geofenceRadius } = contractMapCoverageProps;
+  if (Address === "") {
+    toast.error("Please enter address");
+    return false;
+  }
+  if (CityRegion === "") {
+    toast.error("Please enter cities and zone coverage");
+    return false;
+  }
+  if (geofenceRadius === "") {
+    toast.error("Please select radius");
+    return false;
+  }
+  return true;
+};
