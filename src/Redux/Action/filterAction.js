@@ -4,10 +4,12 @@ import {
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
+  FETCH_CITY_POLYGON,
   FETCH_DEFAULT_DATA_FAIL,
   FETCH_DEFAULT_DATA_START,
   FETCH_DEFAULT_DATA_SUCCESS,
   FETCH_MARKER,
+  FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
@@ -65,6 +67,13 @@ export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
 
 export const fetchMarker = (data) => ({
   type: FETCH_MARKER,
+  payload: data
+});
+export const fetchZone = (data) => ({
+  type: FETCH_ZONE_POLYGON,
+  payload: data
+}); export const fetchCity = (data) => ({
+  type: FETCH_CITY_POLYGON,
   payload: data
 });
 
@@ -270,7 +279,10 @@ export const filterStart = () => async (dispatch, getState) => {
       mapResponse,
       filterResponse,
       averageResponse,
-      vechilePerformanceResponse
+      vechilePerformanceResponse,
+      cityResponse,
+      zoneResponse
+
     ] = await Promise.all([
       axios.get(`api/lift_count`, {
         params: queryParams
@@ -292,6 +304,12 @@ export const filterStart = () => async (dispatch, getState) => {
         params: queryParams
       }),
       axios.get(`api/vehicle_performance`, {
+        params: queryParams
+      }),
+      axios.get(`api/city_polygon_list`, {
+        params: queryParams
+      }),
+      axios.get(`api/zone_polygon_list`, {
         params: queryParams
       }),
     ]);
@@ -346,6 +364,9 @@ export const filterStart = () => async (dispatch, getState) => {
     let sizeData = filterResponse?.data?.Size ?? [];
 
     dispatch(fetchMarker(mapResponse?.data));
+    dispatch(fetchCity(cityResponse?.data));
+    dispatch(fetchZone(zoneResponse?.data));
+
 
     dispatch(
       fetchBinDataCountSuccess({
