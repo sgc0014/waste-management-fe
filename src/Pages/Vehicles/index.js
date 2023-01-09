@@ -228,7 +228,7 @@ function Vehicles() {
       }
       if (
         CheckIsItAccessible("assignCustomer", "zone_group") &&
-        VehicleCustomer === ""
+        VehicleCustomer.length === 0
       ) {
         toast.error("Please select customer");
         return false;
