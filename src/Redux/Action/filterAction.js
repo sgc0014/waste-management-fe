@@ -91,7 +91,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   };
 
   try {
-    console.log('authState', authState)
+    console.log()
     if (
       !authState?.AuthData?.is_admin ||
       !authState?.AuthData?.is_customer_admin
@@ -117,12 +117,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           }
         }),
         axios.get(`api/zone_list`, {
-
           params: {
             ...filterParams,
             plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
             cid: authState?.AuthData?.user_id ?? undefined
-          }
+          },
+
 
         }),
 
@@ -203,12 +203,13 @@ export const filterQueryParams = (authState, filterState,) => {
     `?${queryString}`;
   //update query
   window.history.pushState({ path: currentURL }, '', currentURL);
+
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-    : !!zones.length ? zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`) : undefined;
+    : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-    : !!destinations.length ? destinations.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`) : undefined;
+    : destinations.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce(
@@ -231,8 +232,8 @@ export const filterQueryParams = (authState, filterState,) => {
     : undefined;
   const params = {
     bin_type: 'Waste_Bin_Lift',
-    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    zone_list: "'" + finalZone + "'",
+    city_list: "'" + finalCity + "'",
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
@@ -273,7 +274,7 @@ export const filterQueryParams = (authState, filterState,) => {
 export const filterStart = () => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   const authState = getState().authReducer;
-  console.log("authState", authState, authState?.AuthData, authState?.AuthData?.user_id)
+
   dispatch(filterBegin());
 
 
@@ -301,8 +302,7 @@ export const filterStart = () => async (dispatch, getState) => {
         params: {
           ...queryParams,
           page: 1,
-          offset: 100,
-
+          offset: 100
         }
       }),
       axios.get(`api/filter`, {
@@ -315,17 +315,13 @@ export const filterStart = () => async (dispatch, getState) => {
         params: queryParams
       }),
       axios.get(`api/city_polygon_list`, {
-        params: {
-          ...queryParams,
-          cid: authState?.AuthData?.user_id ?? undefined,
-        },
+        params: queryParams,
+        cid: authState?.AuthData?.user_id ?? undefined
 
       }),
       axios.get(`api/zone_polygon_list`, {
-        params: {
-          ...queryParams,
-          cid: authState?.AuthData?.user_id ?? undefined,
-        },
+        params: queryParams,
+        cid: authState?.AuthData?.user_id ?? undefined
 
       }),
     ]);
