@@ -454,21 +454,20 @@ function EnhancedTableToolbar(props) {
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
       )
       : undefined;
-    console.log('type', type)
     axios1
-      .get('/api/get_doc', {
-        params: {
+      .post('/api/get_doc',
+        {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
           offset: allEvents ? 999999999 : 1000,
           file_format: type
 
         },
-        responseType: 'blob'
-      })
+        { responseType: 'blob' }
+      )
       .then((res) => {
         link.href = URL.createObjectURL(
-          new Blob([res.data], { type: 'text/csv' })
+          new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
         );
         link.click();
       });
