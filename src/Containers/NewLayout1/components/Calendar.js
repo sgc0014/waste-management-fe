@@ -443,6 +443,12 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
         ? Quarters()
         : Years();
 
+  const orderedType = selectedType && selectedType.sort(function compare(a, b) {
+    var dateA = new Date(a.dateFrom);
+    var dateB = new Date(b.dateFrom);
+    return dateB - dateA;
+  })
+
   return (
     <Box
       display={'flex'}
@@ -472,7 +478,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
       </Box>
       <Box width={'100%'} p={'55px 42px 10px'}>
         <Slider {...settings}>
-          {selectedType && selectedType?.map((data) => (
+          {orderedType && orderedType.map((data) => (
             <div>
               <Box
                 sx={{ cursor: 'pointer' }}
