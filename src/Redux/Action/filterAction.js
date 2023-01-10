@@ -113,14 +113,14 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           params: {
             ...filterParams,
             plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
-            cid: authState?.AuthData?.user_id ?? undefined
+            cid: 1 ?? undefined
           }
         }),
         axios.get(`api/zone_list`, {
           params: {
             ...filterParams,
             plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
-            cid: authState?.AuthData?.user_id ?? undefined
+            cid: 1 ?? undefined
           },
 
 
@@ -207,6 +207,7 @@ export const filterQueryParams = (authState, filterState,) => {
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
     : !!zones.length ? zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`) : undefined;
+
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
     : !!destinations.length ? destinations.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`) : undefined;
@@ -293,35 +294,44 @@ export const filterStart = () => async (dispatch, getState) => {
 
     ] = await Promise.all([
       axios.get(`api/lift_count`, {
-        params: queryParams
+        params: { ...queryParams, cid: 1 ?? undefined },
+
       }),
       axios.get(`api/bin_count`, {
-        params: queryParams
+        params: {
+          ...queryParams,
+          cid: 1 ?? undefined
+        },
+
       }),
       axios.get(`api/waste_bin_lists`, {
         params: {
           ...queryParams,
           page: 1,
-          offset: 100
+          offset: 100,
+          cid: 1 ?? undefined
         }
       }),
       axios.get(`api/filter`, {
-        params: queryParams
+        params: { ...queryParams, cid: 1 ?? undefined },
+
       }),
       axios.get(`api/avg_bin_lift`, {
-        params: queryParams
+        params: { ...queryParams, cid: 1 ?? undefined },
+
       }),
       axios.get(`api/vehicle_performance`, {
-        params: queryParams
+        params: { ...queryParams, cid: 1 ?? undefined },
+
       }),
       axios.get(`api/city_polygon_list`, {
-        params: queryParams,
-        cid: authState?.AuthData?.user_id ?? undefined
+        params: { ...queryParams, cid: 1 ?? undefined },
+
 
       }),
       axios.get(`api/zone_polygon_list`, {
-        params: queryParams,
-        cid: authState?.AuthData?.user_id ?? undefined
+        params: { ...queryParams, cid: 1 ?? undefined },
+
 
       }),
     ]);
