@@ -168,7 +168,10 @@ export default function MapBox() {
     id: 'google-map-script',
     googleMapsApiKey: 'AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU'
   });
-  const { stateMarkers, loading } = useSelector((state) => state.filterReducer);
+  const { stateMarkers, loading,
+    cityPolygon,
+    zonePolygon,
+  } = useSelector((state) => state.filterReducer);
 
   const markers = useMemo(() => {
     return stateMarkers
@@ -253,6 +256,22 @@ export default function MapBox() {
   //   geodesic: false,
   //   zIndex: 1
   // }
+  const polygons = cityPolygon?.map(el => {
+    let coordinates = el?.CITY_POLYGON?.geojson?.coordinates[0] ?? [];
+    let coordArr = []
+    if (el?.CITY_POLYGON?.geojson) {
+
+      if (!!coordinates.length) {
+        coordinates.map(coordinate => coordArr.push({ lat: coordinate[1], lng: coordinate[0] }))
+
+      }
+    }
+    else {
+      coordArr = el?.CITY_POLYGON
+    }
+    return coordArr
+  })
+  console.log('polygons', polygons)
   return (
     <Card>
       <Grid
@@ -302,10 +321,10 @@ export default function MapBox() {
                   el.includes('Position')
                     ? 'Position'
                     : el.includes('Capacity')
-                    ? 'Capacity'
-                    : el.includes('Color')
-                    ? 'Color'
-                    : 'Size'
+                      ? 'Capacity'
+                      : el.includes('Color')
+                        ? 'Color'
+                        : 'Size'
                 )
                 .join(', ')}
           </Typography>
@@ -320,10 +339,8 @@ export default function MapBox() {
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
         >
-          {/* <Polygon
-            paths={paths}
-            options={options}
-          /> */}
+
+
           {/* Child components, such as markers, info windows, etc. */}
           {markers &&
             markers?.map((mark) => {
@@ -342,29 +359,29 @@ export default function MapBox() {
                     position: mark['POSITION_OPEN']
                       ? 'Open'
                       : mark['POSITION_CLOSE']
-                      ? 'Close'
-                      : '',
+                        ? 'Close'
+                        : '',
                     size: mark['SIZE_240_360']
                       ? '240/360'
                       : mark['SIZE_770_1100']
-                      ? '770/1100'
-                      : '',
+                        ? '770/1100'
+                        : '',
                     color: mark['COLOR_BLUE']
                       ? 'BLUE'
                       : mark['COLOR_GREEN']
-                      ? 'GREEN'
-                      : mark['COLOR_ORANGE']
-                      ? 'ORANGE'
-                      : mark['COLOR_UNKNOWN']
-                      ? 'UNKNOWN'
-                      : '',
+                        ? 'GREEN'
+                        : mark['COLOR_ORANGE']
+                          ? 'ORANGE'
+                          : mark['COLOR_UNKNOWN']
+                            ? 'UNKNOWN'
+                            : '',
                     capacity: mark['CAPACITY_0']
                       ? '0%'
                       : mark['CAPACITY_50']
-                      ? '50%'
-                      : mark['CAPACITY_100']
-                      ? '100%'
-                      : '',
+                        ? '50%'
+                        : mark['CAPACITY_100']
+                          ? '100%'
+                          : '',
                     binCount: mark['BIN_UNIQUE'],
 
                     img_url: mark['PIC_URL']
@@ -374,6 +391,19 @@ export default function MapBox() {
                 />
               );
             })}
+
+          {polygons?.map(path => (
+            <Polygon
+              paths={
+                path}
+              options={{
+                fillColor: '#004953',
+                strokeColor: '#228B22',
+                strokeWeight: 1
+              }}
+            />
+          ))}
+
         </GoogleMap>
       ) : (
         <Box sx={{ height: 400 }}></Box>
