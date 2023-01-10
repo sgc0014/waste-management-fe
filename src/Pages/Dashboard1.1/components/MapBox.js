@@ -256,7 +256,22 @@ export default function MapBox() {
   //   geodesic: false,
   //   zIndex: 1
   // }
-  const polygons = cityPolygon?.map(el => el?.CITY_POLYGON ?? [])
+  const polygons = cityPolygon?.map(el => {
+    let coordinates = el?.CITY_POLYGON?.geojson?.coordinates[0] ?? [];
+    let coordArr = []
+    if (el?.CITY_POLYGON?.geojson) {
+
+      if (!!coordinates.length) {
+        coordinates.map(coordinate => coordArr.push({ lat: coordinate[1], lng: coordinate[0] }))
+
+      }
+    }
+    else {
+      coordArr = el?.CITY_POLYGON
+    }
+    return coordArr
+  })
+  console.log('polygons', polygons)
   return (
     <Card>
       <Grid
@@ -376,10 +391,14 @@ export default function MapBox() {
                 />
               );
             })}
-          <Polygon
-            paths={
-              polygons}
-          />
+
+          {polygons?.map(path => (
+            <Polygon
+              paths={
+                path}
+            />
+          ))}
+
         </GoogleMap>
       ) : (
         <Box sx={{ height: 400 }}></Box>

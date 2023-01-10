@@ -89,7 +89,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     occurence_from: selectedDate?.dateFrom ?? '1000-01-01',
     occurence_to: selectedDate?.dateTo ?? '3000-01-01'
   };
-
   try {
     console.log()
     if (
@@ -205,19 +204,18 @@ export const filterQueryParams = (authState, filterState,) => {
   window.history.pushState({ path: currentURL }, '', currentURL);
 
   const finalZone = !!selectedZone.length
-    ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-    : !!zones.length ? zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`) : undefined;
-
+    ? selectedZone.reduce((f, s) => `${f}','${s}`)
+    : !!zones.length ? zones.reduce((f, s) => `${f}','${s}`) : undefined;
   const finalCity = !!selectedCity.length
-    ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-    : !!destinations.length ? destinations.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`) : undefined;
+    ? selectedCity.reduce((f, s) => `${f}','${s}`)
+    : !!destinations.length ? destinations.reduce((f, s) => `${f}','${s}`) : undefined;
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce(
-      (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+      (f, s) => `${f}','${s}`
     )
     : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      ? vechiles.reduce((f, s) => `${f}','${s}`)
       : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
@@ -233,7 +231,7 @@ export const filterQueryParams = (authState, filterState,) => {
     : undefined;
   const params = {
     bin_type: 'Waste_Bin_Lift',
-    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    // zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
@@ -325,13 +323,18 @@ export const filterStart = () => async (dispatch, getState) => {
 
       }),
       axios.get(`api/city_polygon_list`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
+        params: {
+          ...queryParams,
+          cid: 1 ?? undefined
+        },
 
 
       }),
       axios.get(`api/zone_polygon_list`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
-
+        params: {
+          ...queryParams,
+          cid: 1 ?? undefined
+        },
 
       }),
     ]);
