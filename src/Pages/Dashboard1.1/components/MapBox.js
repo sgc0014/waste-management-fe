@@ -396,6 +396,11 @@ export default function MapBox() {
             <Polygon
               paths={
                 path}
+              options={{
+                fillColor: '#004953',
+                strokeColor: '#228B22',
+                strokeWeight: 1
+              }}
             />
           ))}
 
