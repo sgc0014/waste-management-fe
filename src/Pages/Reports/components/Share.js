@@ -144,11 +144,11 @@ export default function Share({ filterParamsData, selected }) {
     }
 
     axios1
-      .get('api/get_doc', {
-        params: {
+      .post('api/get_doc',
+        {
           ...finalQuery
-        },
-      })
+        }
+      )
       .then((res) => {
         toast.success('Email sent successfully');
 
