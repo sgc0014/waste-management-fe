@@ -104,8 +104,8 @@ const SideBar = () => {
   var profileImage = userProfile?.profile_image
     ? process.env.REACT_APP_FILE_URL + userProfile?.profile_image
     : profile_image
-      ? process.env.REACT_APP_FILE_URL + profile_image
-      : avatar;
+    ? process.env.REACT_APP_FILE_URL + profile_image
+    : avatar;
 
   useOutsideAlerter(myPorfileRef, setshowUserDetail);
 
@@ -175,7 +175,7 @@ const SideBar = () => {
       return data.contract_name.toLowerCase().indexOf(value) !== -1;
     });
     setFilteredContracts(result);
-  }
+  };
 
   const getDefaultActiveKey = (key) => {
     if (key === "MANAGEMENT") {
@@ -191,20 +191,34 @@ const SideBar = () => {
   };
   const DashboardTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props}>
-      Configuration
+      Setting & Configuration
     </Tooltip>
   );
   const ContractTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props}>
-      My Contract
+      My Contracts
     </Tooltip>
   );
   const RoleTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}></Tooltip>
+    <Tooltip id="button-tooltip" {...props}>
+      Analytics
+    </Tooltip>
   );
   const UserTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props}>
-      Users & Roles
+      User & Roles
+    </Tooltip>
+  );
+
+  const BrandTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Dashboard
+    </Tooltip>
+  );
+
+  const AccountTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Account Setting
     </Tooltip>
   );
   return (
@@ -217,7 +231,15 @@ const SideBar = () => {
         message={confrimModalMsg}
         okButtonTitle="Delete"
       />
-      <Container className={showSidebar ? "sidebar_root" : "sidebar_root_mini"} style={{ zIndex: (path.includes("dashboard") || path.includes("reports")) ? "1111" : "" }}>
+      <Container
+        className={showSidebar ? "sidebar_root" : "sidebar_root_mini"}
+        style={{
+          zIndex:
+            path.includes("dashboard") || path.includes("reports")
+              ? "1111"
+              : "",
+        }}
+      >
         <div className="dashboard">
           <div className={"dashboard-data"}>
             <div>
@@ -246,7 +268,20 @@ const SideBar = () => {
                           className="logoImage"
                           onClick={() => navigate("/dashboard")}
                         >
-                          <img src={window.location.hostname.indexOf("genio") !== -1 ? SidebarlogoImage : ProjaxLogo} alt="" />
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={BrandTooltip}
+                          >
+                            <img
+                              src={
+                                window.location.hostname.indexOf("genio") !== -1
+                                  ? SidebarlogoImage
+                                  : ProjaxLogo
+                              }
+                              alt=""
+                            />
+                          </OverlayTrigger>
                         </Navbar.Brand>
                         <Nav className="">
                           <OverlayTrigger
@@ -276,52 +311,56 @@ const SideBar = () => {
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
                             localStorage.getItem("role") === "admin") && (
-                              // {CheckIsItAccessible("menu", "contract") ? (
-                              <OverlayTrigger
-                                placement="right"
-                                delay={{ show: 250, hide: 400 }}
-                                overlay={ContractTooltip}
+                            // {CheckIsItAccessible("menu", "contract") ? (
+                            <OverlayTrigger
+                              placement="right"
+                              delay={{ show: 250, hide: 400 }}
+                              overlay={ContractTooltip}
+                            >
+                              <Nav.Link
+                                onClick={() => navigate("/contracts")}
+                                className={
+                                  location.pathname.includes("contracts")
+                                    ? "active"
+                                    : ""
+                                }
                               >
-                                <Nav.Link
-                                  onClick={() => navigate("/contracts")}
-                                  className={
+                                <img
+                                  src={
                                     location.pathname.includes("contracts")
-                                      ? "active"
-                                      : ""
+                                      ? listicon1
+                                      : listicon1_inactive
                                   }
-                                >
-                                  <img
-                                    src={
-                                      location.pathname.includes("contracts")
-                                        ? listicon1
-                                        : listicon1_inactive
-                                    }
-                                    alt=""
-                                  />
-                                  {/* <MdDashboard />{" "} */}
-                                </Nav.Link>
-                              </OverlayTrigger>
-                            )}
-                          {/* <OverlayTrigger
+                                  alt=""
+                                />
+                                {/* <MdDashboard />{" "} */}
+                              </Nav.Link>
+                            </OverlayTrigger>
+                          )}
+                          <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={RoleTooltip}
-                          > */}
-                          <Nav.Link
-                            onClick={() => navigate("/reports")}
-                            className={location.pathname.includes("reports") ? "active" : ""}
                           >
-                            <img
-                              src={
+                            <Nav.Link
+                              onClick={() => navigate("/reports")}
+                              className={
                                 location.pathname.includes("reports")
-                                  ? listicon3
-                                  : listicon3_inactive
+                                  ? "active"
+                                  : ""
                               }
-                              alt=""
-                            />
-                            {/* <RiBarChartLine />{" "} */}
-                          </Nav.Link>
-                          {/* </OverlayTrigger> */}
+                            >
+                              <img
+                                src={
+                                  location.pathname.includes("reports")
+                                    ? listicon3
+                                    : listicon3_inactive
+                                }
+                                alt=""
+                              />
+                              {/* <RiBarChartLine />{" "} */}
+                            </Nav.Link>
+                          </OverlayTrigger>
                           {CheckIsItAccessible("menu", "user") ? (
                             <OverlayTrigger
                               placement="right"
@@ -332,7 +371,7 @@ const SideBar = () => {
                                 onClick={() => navigate("/users")}
                                 className={
                                   location.pathname.includes("users") ||
-                                    location.pathname.includes("roles")
+                                  location.pathname.includes("roles")
                                     ? "active"
                                     : ""
                                 }
@@ -404,7 +443,13 @@ const SideBar = () => {
                                         placeholder="Search"
                                         onKeyUp={(e) => e.target.value}
                                       /> */}
-                                      <Form.Control type="search" placeholder="Search" onChange={(e) => searchContracts(e.target.value)} />
+                                      <Form.Control
+                                        type="search"
+                                        placeholder="Search"
+                                        onChange={(e) =>
+                                          searchContracts(e.target.value)
+                                        }
+                                      />
                                     </Form.Group>
                                     <Button
                                       variant=""
@@ -420,12 +465,13 @@ const SideBar = () => {
                                     return (
                                       <div
                                         key={index}
-                                        className={`${showAddNewContract &&
+                                        className={`${
+                                          showAddNewContract &&
                                           currentlySelectedContract?.id ===
-                                          data?.id
-                                          ? "active"
-                                          : ""
-                                          } contract-main d-flex align-items-center`}
+                                            data?.id
+                                            ? "active"
+                                            : ""
+                                        } contract-main d-flex align-items-center`}
                                       >
                                         <div
                                           className="d-flex"
@@ -451,9 +497,9 @@ const SideBar = () => {
                                         <div
                                           className={
                                             showAddNewContract &&
-                                              currentlySelectedContract?.id ===
+                                            currentlySelectedContract?.id ===
                                               data?.id &&
-                                              contractActionType === "edit"
+                                            contractActionType === "edit"
                                               ? "contract-detail-mouse-icon active"
                                               : "contract-detail-mouse-icon"
                                           }
@@ -501,9 +547,15 @@ const SideBar = () => {
                       <div ref={myPorfileRef}>
                         <div className="account-box">
                           <div className="user-image">
-                            <div onClick={() => handleShowPopup()}>
-                              <img src={profileImage} alt="profile_image" />
-                            </div>
+                            <OverlayTrigger
+                              placement="right"
+                              delay={{ show: 250, hide: 400 }}
+                              overlay={AccountTooltip}
+                            >
+                              <div onClick={() => handleShowPopup()}>
+                                <img src={profileImage} alt="profile_image" />
+                              </div>
+                            </OverlayTrigger>
                           </div>
                           {localStorage.getItem("role") === "admin" ? (
                             <div className="user-account">
@@ -530,7 +582,6 @@ const SideBar = () => {
                         </div>
 
                         {showUserDetail && (
-
                           <div className="user-detail">
                             <div className="user-detail-box-top">
                               <div className="user-image-detail">
@@ -547,17 +598,17 @@ const SideBar = () => {
                                     <p>{localStorage.getItem("userrole")}</p>
                                   </div>
                                 </h5>
-
                               </div>
-
                             </div>
                             <div className="user-menu-top">
                               <ul>
                                 <li>
                                   <div
-                                    className={location.pathname.includes("/myprofile")
-                                      ? "active"
-                                      : ""}
+                                    className={
+                                      location.pathname.includes("/myprofile")
+                                        ? "active"
+                                        : ""
+                                    }
                                     onClick={() => navigate("/myprofile")}
                                     style={{ cursor: "pointer" }}
                                   >
@@ -566,9 +617,13 @@ const SideBar = () => {
                                 </li>
                                 <li>
                                   <div
-                                    className={location.pathname.includes("/generalSettings")
-                                      ? "active"
-                                      : ""}
+                                    className={
+                                      location.pathname.includes(
+                                        "/generalSettings"
+                                      )
+                                        ? "active"
+                                        : ""
+                                    }
                                     onClick={() => navigate("/generalSettings")}
                                     style={{ cursor: "pointer" }}
                                   >
@@ -582,9 +637,13 @@ const SideBar = () => {
                                 {localStorage.getItem("role") === "admin" && (
                                   <li>
                                     <div
-                                      className={location.pathname.includes("/admin/setup")
-                                        ? "active"
-                                        : ""}
+                                      className={
+                                        location.pathname.includes(
+                                          "/admin/setup"
+                                        )
+                                          ? "active"
+                                          : ""
+                                      }
                                       onClick={() => navigate("/admin/setup")}
                                       style={{ cursor: "pointer" }}
                                     >
@@ -603,21 +662,20 @@ const SideBar = () => {
                               </ul>
                             </div>
                           </div>
-
                         )}
                       </div>
                     ) : (
                       ""
                     )}
                     {path !== "/" &&
-                      path !== "/register" &&
-                      path !== "/users" &&
-                      path !== "/roles" &&
-                      path !== "/myprofile" &&
-                      path !== "/generalSettings" &&
-                      path !== "/admin/setup" &&
-                      path !== "/admin/general" &&
-                      path.indexOf("userdetail") === -1 ? (
+                    path !== "/register" &&
+                    path !== "/users" &&
+                    path !== "/roles" &&
+                    path !== "/myprofile" &&
+                    path !== "/generalSettings" &&
+                    path !== "/admin/setup" &&
+                    path !== "/admin/general" &&
+                    path.indexOf("userdetail") === -1 ? (
                       <div>
                         {path !== "/contracts" && (
                           <>
@@ -641,7 +699,7 @@ const SideBar = () => {
                                         <Nav.Link
                                           className={
                                             path === "/location" ||
-                                              path === "/zones"
+                                            path === "/zones"
                                               ? "active"
                                               : ""
                                           }
@@ -775,82 +833,82 @@ const SideBar = () => {
                                       //   "serviceProvider" || localStorage.getItem("role") ===
                                       //   "serviceProviderAdmin") &&
                                       //   (
-                                      (CheckIsItAccessible("menu", "customer") ||
-                                        CheckIsItAccessible(
-                                          "menu",
-                                          "customer_type"
-                                        ))
-                                        // )
-                                        ? (
-                                          <Accordion.Item eventKey="1">
-                                            <Accordion.Header>
-                                              {/* <TiGroup /> */}
-                                              <img src={listicon6} alt="" />
-                                              <Nav.Link
-                                                // onClick={() => navigate("/customers")}
-                                                className={
-                                                  path === "/customers"
-                                                    ? "active"
-                                                    : ""
-                                                }
-                                              >
-                                                Customers
-                                              </Nav.Link>
-                                            </Accordion.Header>
-                                            <Accordion.Body>
-                                              {CheckIsItAccessible(
-                                                "menu",
-                                                "customer"
-                                              ) ? (
-                                                <Nav className="">
-                                                  <Nav.Link
-                                                    onClick={() =>
-                                                      navigate("/customers")
-                                                    }
-                                                    className={
-                                                      path === "/customers"
-                                                        ? "active"
-                                                        : ""
-                                                    }
-                                                  >
-                                                    Customers
-                                                  </Nav.Link>
-                                                </Nav>
-                                              ) : (
-                                                ""
-                                              )}
-                                              {CheckIsItAccessible(
-                                                "menu",
-                                                "customer_type"
-                                              ) ? (
-                                                <Nav className="">
-                                                  <Nav.Link
-                                                    onClick={() =>
-                                                      navigate("/customertypes")
-                                                    }
-                                                    className={
-                                                      path === "/customertypes"
-                                                        ? "active"
-                                                        : ""
-                                                    }
-                                                  >
-                                                    Customers Type
-                                                  </Nav.Link>
-                                                </Nav>
-                                              ) : (
-                                                ""
-                                              )}
-                                            </Accordion.Body>
-                                          </Accordion.Item>
-                                        ) : (
-                                          ""
-                                        )}
-                                    {CheckIsItAccessible("menu", "vehicle") ||
+                                      CheckIsItAccessible("menu", "customer") ||
                                       CheckIsItAccessible(
                                         "menu",
-                                        "vehicle_group"
-                                      ) ||
-                                      CheckIsItAccessible("menu", "driver") ? (
+                                        "customer_type"
+                                      ) ? (
+                                        // )
+                                        <Accordion.Item eventKey="1">
+                                          <Accordion.Header>
+                                            {/* <TiGroup /> */}
+                                            <img src={listicon6} alt="" />
+                                            <Nav.Link
+                                              // onClick={() => navigate("/customers")}
+                                              className={
+                                                path === "/customers"
+                                                  ? "active"
+                                                  : ""
+                                              }
+                                            >
+                                              Customers
+                                            </Nav.Link>
+                                          </Accordion.Header>
+                                          <Accordion.Body>
+                                            {CheckIsItAccessible(
+                                              "menu",
+                                              "customer"
+                                            ) ? (
+                                              <Nav className="">
+                                                <Nav.Link
+                                                  onClick={() =>
+                                                    navigate("/customers")
+                                                  }
+                                                  className={
+                                                    path === "/customers"
+                                                      ? "active"
+                                                      : ""
+                                                  }
+                                                >
+                                                  Customers
+                                                </Nav.Link>
+                                              </Nav>
+                                            ) : (
+                                              ""
+                                            )}
+                                            {CheckIsItAccessible(
+                                              "menu",
+                                              "customer_type"
+                                            ) ? (
+                                              <Nav className="">
+                                                <Nav.Link
+                                                  onClick={() =>
+                                                    navigate("/customertypes")
+                                                  }
+                                                  className={
+                                                    path === "/customertypes"
+                                                      ? "active"
+                                                      : ""
+                                                  }
+                                                >
+                                                  Customers Type
+                                                </Nav.Link>
+                                              </Nav>
+                                            ) : (
+                                              ""
+                                            )}
+                                          </Accordion.Body>
+                                        </Accordion.Item>
+                                      ) : (
+                                        ""
+                                      )
+                                    }
+                                    {CheckIsItAccessible("menu", "vehicle") ||
+                                    CheckIsItAccessible(
+                                      "menu",
+                                      "vehicle_group"
+                                    ) ||
+                                    CheckIsItAccessible("menu", "driver") ? (
                                       <Accordion.Item eventKey="2">
                                         <Accordion.Header>
                                           <img src={listicon7} alt="" />
@@ -925,7 +983,7 @@ const SideBar = () => {
                                 </div>
                                 {(CheckIsItAccessible("menu", "object") ||
                                   CheckIsItAccessible("menu", "city")) &&
-                                  localStorage.getItem("role") === "admin" ? (
+                                localStorage.getItem("role") === "admin" ? (
                                   <p>Objects & Fields Properties</p>
                                 ) : (
                                   ""

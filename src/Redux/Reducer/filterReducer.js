@@ -15,7 +15,9 @@ import {
   FETCH_DEFAULT_DATA_SUCCESS,
   RESET_FILTER,
   SET_ALL_FILTER,
-  SET_FILTER_CONTROL
+  SET_FILTER_CONTROL,
+  FETCH_ZONE_POLYGON,
+  FETCH_CITY_POLYGON
 } from '../Action/types.js';
 
 const initialState = {
@@ -193,7 +195,9 @@ const initialState = {
     average: true,
     totalVechile: true,
     vechilePerformance: true
-  }
+  },
+  cityPolygon: null,
+  zonePolygon: null
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -282,6 +286,19 @@ const filterReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false
+      };
+
+    case FETCH_ZONE_POLYGON:
+      return {
+        ...state,
+        loading: false,
+        zonePolygon: action.payload
+      };
+    case FETCH_CITY_POLYGON:
+      return {
+        ...state,
+        loading: false,
+        cityPolygon: action.payload
       };
 
     default:
