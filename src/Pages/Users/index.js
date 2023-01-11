@@ -34,12 +34,13 @@ import {
   getAllServiceProviderOwners,
   getAllServiceProviderAdmins,
   getAllCustomerAdmins,
-  getAllCustomerNamesList
+  getAllCustomerNamesList,
 } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { handleShowLoader } from "../../Redux/Action/contractAction.js";
 
 let PageSize = 10;
 
@@ -55,7 +56,8 @@ const Users = () => {
     successUpdateUser,
     successDeleteUser,
     successDeleteSelectedUser,
-    allCustomerNamesList
+    allCustomerNamesList,
+    total,
   } = useSelector((state) => state.userReducer);
 
   // const [InviteUserShow, setShow] = useState(false);
@@ -70,7 +72,7 @@ const Users = () => {
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
-  const [Customer, setCustomer] = useState([])
+  const [Customer, setCustomer] = useState([]);
   const [Email, setEmail] = useState("");
   const [Password, setPassword] = useState("");
   const [Role, setRole] = useState("");
@@ -101,9 +103,9 @@ const Users = () => {
     dispatch(getAllRoles());
     dispatch(getAllCustomerNamesList());
   };
-
+  
   useEffect(() => {
-    dispatch(getAllCustomerUsers());
+    dispatch(getAllCustomerUsers(currentPage, PageSize));
     dispatch(getAllCustomerAdmins());
     dispatch(getAllServiceProviderAdmins());
     dispatch(getAllServiceProviderOwners());
@@ -112,6 +114,14 @@ const Users = () => {
     setRoleVal(roleVal);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
+
+  const handlePageChange = (page) => {
+    dispatch(handleShowLoader(true));
+    if (page !== currentPage) {
+      setcurrentPage(page);
+      dispatch(getAllCustomerUsers(page, PageSize));
+    }
+  };
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -213,7 +223,7 @@ const Users = () => {
 
   useEffect(() => {
     if (successAddCustomerUser?.status === 201) {
-      dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("User Created Successfully.");
@@ -221,16 +231,20 @@ const Users = () => {
       if (successAddCustomerUser?.data?.detail) {
         toast.error(successAddCustomerUser?.data?.detail);
       }
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerUser]);
 
   useEffect(() => {
     if (successInviteCustomerUser?.status === 201) {
-      dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("An invitation was successfully sent to this user.");
-    } else if (successInviteCustomerUser?.status === 400 || successInviteCustomerUser?.status === 409 || successInviteCustomerUser?.status === 403) {
+    } else if (
+      successInviteCustomerUser?.status === 400 ||
+      successInviteCustomerUser?.status === 409 ||
+      successInviteCustomerUser?.status === 403
+    ) {
       // if (successInviteCustomerUser?.data?.detail != "") {
       toast.error(successInviteCustomerUser?.data?.detail);
       dispatch(setInitialVal());
@@ -254,7 +268,7 @@ const Users = () => {
       setRole(singleUser?.role?.id);
       setPasswordComplexity(singleUser.password_complexity);
       setChangePassword(singleUser.change_password);
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleUser]);
 
   const handleUpdateUser = () => {
@@ -297,7 +311,7 @@ const Users = () => {
 
   useEffect(() => {
     if (successUpdateUser === 200) {
-      dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
@@ -310,12 +324,12 @@ const Users = () => {
 
   useEffect(() => {
     if (successDeleteUser === 204) {
-      dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomerUsers(currentPage, PageSize));
       deleteModalHandleClose();
       dispatch(setInitialVal());
-      clearAllCheckbox()
+      clearAllCheckbox();
       toast.success("User deleted successfully.");
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteUser]);
 
   const handleDeleteUserModal = (id) => {
@@ -332,11 +346,11 @@ const Users = () => {
   useEffect(() => {
     if (successDeleteSelectedUser === 204) {
       toast.success("Selected users Deleted Successfully!");
-      dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomerUsers(currentPage, PageSize));
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedUser]);
 
   //END DELETE SELECTED  VEHICLE
@@ -434,7 +448,8 @@ const Users = () => {
                             onClick={() => setShowMultipleDeleteModal(true)}
                           >
                             Delete Selected
-                          </Button>)}
+                          </Button>
+                        )}
                       </div>
                     ) : (
                       <Button
@@ -446,7 +461,7 @@ const Users = () => {
                       </Button>
                     )}
 
-                    {(!buttonVisible && CheckIsItAccessible("add", "user")) ? (
+                    {!buttonVisible && CheckIsItAccessible("add", "user") ? (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -482,7 +497,7 @@ const Users = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.map((data) => (
+                      {allCustomerUsers?.results?.map((data) => (
                         <tr>
                           <td>
                             <Form.Check
@@ -520,24 +535,29 @@ const Users = () => {
                                 {CheckIsItAccessible("view", "user") && (
                                   <Dropdown.Item
                                     href={"/userdetails/" + data.id}
-                                  // onClick={userViewHandleShow}
+                                    // onClick={userViewHandleShow}
                                   >
                                     View
-                                  </Dropdown.Item>)}
+                                  </Dropdown.Item>
+                                )}
                                 {CheckIsItAccessible("edit", "user") && (
                                   <Dropdown.Item
                                     href=""
                                     onClick={() => handleUserUpdate(data.id)}
                                   >
                                     Edit
-                                  </Dropdown.Item>)}
+                                  </Dropdown.Item>
+                                )}
                                 {CheckIsItAccessible("delete", "user") && (
                                   <Dropdown.Item
                                     href=""
-                                    onClick={() => handleDeleteUserModal(data.id)}
+                                    onClick={() =>
+                                      handleDeleteUserModal(data.id)
+                                    }
                                   >
                                     Delete
-                                  </Dropdown.Item>)}
+                                  </Dropdown.Item>
+                                )}
                               </Dropdown.Menu>
                             </Dropdown>
                           </td>
@@ -550,9 +570,9 @@ const Users = () => {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={allCustomerUsers?.results?.length}
+                        totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) => setcurrentPage(page)}
+                        onPageChange={(page) => handlePageChange(page)}
                       />
                     </Col>
                   </Row>
@@ -625,8 +645,8 @@ const Users = () => {
                 {ActionType === "invite"
                   ? "Invite New User"
                   : ActionType === "edit"
-                    ? "Edit User"
-                    : "Add New User"}
+                  ? "Edit User"
+                  : "Add New User"}
               </Modal.Title>
             </Modal.Header>
             <Modal.Body>
@@ -674,7 +694,7 @@ const Users = () => {
                       />
                     </Form.Group>
                   </Col>
-                  {(ActionType !== "invite" && ActionType !== "edit") ? (
+                  {ActionType !== "invite" && ActionType !== "edit" ? (
                     <Col lg={6}>
                       <Form.Group className="mb-3" controlId="">
                         <Form.Label>
@@ -703,7 +723,7 @@ const Users = () => {
                       onRemove={(data) => setCustomer(data)}
                     />
                   </Col>
-                  {(CheckIsItAccessible("view", "role")) && (
+                  {CheckIsItAccessible("view", "role") && (
                     <>
                       <Col lg={12}>
                         <Form.Group className="" controlId="">
@@ -812,8 +832,8 @@ const Users = () => {
                   {ActionType === "invite"
                     ? "Invite"
                     : ActionType === "edit"
-                      ? "Update"
-                      : "Create"}
+                    ? "Update"
+                    : "Create"}
                 </button>
               </div>
             </Modal.Footer>
