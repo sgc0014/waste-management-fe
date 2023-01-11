@@ -156,6 +156,7 @@ export default function MultilevelPieChart({
           "category": [{
             label: title,
             color: '#fff',
+            value: total,
             category: data.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
           }
           ]
