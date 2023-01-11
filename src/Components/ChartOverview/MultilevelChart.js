@@ -113,7 +113,6 @@ export default function MultilevelPieChart({
 
 
   };
-  const colors = ['#657798', '#6395F9', '#62DAAB', '#7239EA']
   return (
     <Card sx={{ maxWidth: 345, position: 'relative' }}>
       <CardContent>
@@ -145,15 +144,22 @@ export default function MultilevelPieChart({
         dataSource={{
           chart: {
             ...chartConfig,
-            showLabels: '0',
             showValues: '0',
-            plotToolText: '$label, $dataValue <br> $percentValue of total'
-
-
+            plotToolText: '$label, $dataValue <br> $percentValue of total',
+            "showPlotBorder": "1",
+            "piefillalpha": "60",
+            "pieborderthickness": "2",
+            "hoverfillcolor": "#CCCCCC",
+            "piebordercolor": "#FFFFFF",
+            "labelPosition": "inside",
+            "baseFontSize": "11",
           },
-          "category":
-            data.map((elem, index) => { return { ...elem, color: colors[index] ?? '#DDDDDD' } })
-
+          "category": [{
+            label: title,
+            color: '#fff',
+            category: data.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+          }
+          ]
         }}
         fcEvent-dataplotClick={(el, d) => chartClickEvent(el, d, group_by)}
       />
