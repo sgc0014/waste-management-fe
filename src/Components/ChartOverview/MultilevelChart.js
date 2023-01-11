@@ -107,7 +107,7 @@ export default function MultilevelPieChart({
     const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
     //prevent other chart click
     if (label && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('capacity'))) {
-      dispatch(onClickChart(label, name));
+      // dispatch(onClickChart(label, name));
 
     }
 
@@ -152,7 +152,7 @@ export default function MultilevelPieChart({
             "hoverfillcolor": "#CCCCCC",
             "piebordercolor": "#FFFFFF",
             "labelPosition": "inside",
-            "baseFontSize": "11",
+            "baseFontSize": "12",
           },
           "category": [{
             label: title,

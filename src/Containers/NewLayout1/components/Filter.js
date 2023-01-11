@@ -38,6 +38,10 @@ function Filter({ expand, toggleExpand,
 
 
   const handleReset = () => {
+    setSelectedCity([])
+    setSelectedZone([])
+    setSelectedVechile([])
+
     dispatch(resetFilterAndFilter(router))
     toggleExpand()
   }
