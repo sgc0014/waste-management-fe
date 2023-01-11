@@ -717,7 +717,6 @@ function Location() {
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <CustomMultiSelect
-                            singleSelect
                             options={allCustomerNamesList}
                             displayValue="customer_name"
                             selectedValues={customerGroups}

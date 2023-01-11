@@ -186,27 +186,36 @@ const AddZone = () => {
     setEditPolygonFeature(val);
   };
 
-  const createZoneTypes = () => {
-    let requiredCheck = false;
-    if (Address === "") {
-      toast.error("Please enter address");
-      requiredCheck = true;
-    }
+  const validateZoneDetails = (zoneProps) => {
+    const { Address, zoneTypesName, zoneType, PolygonFeature } =
+      zoneProps;
     if (zoneTypesName === "") {
       toast.error("Please enter zone name");
-      requiredCheck = true;
+      return false;
     }
     if (zoneType === "") {
       toast.error("Please select zone type");
-      requiredCheck = true;
+      return false;
+    }
+    if (Address === "") {
+      toast.error("Please enter address");
+      return false;
     }
     if (PolygonFeature <= 0) {
       toast.error("Please add polygon on map");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
       return false;
     }
+    return true;
+  };
+
+  const createZoneTypes = () => {
+    let validateStatus=validateZoneDetails({
+      Address,
+      zoneTypesName,
+      zoneType,
+      PolygonFeature
+    });
+
     let cordinates_data = {
       polygon_latlng: PolygonFeature,
       marker_latlng: feature,
@@ -228,7 +237,7 @@ const AddZone = () => {
       customer: tempCustomers,
       vehiclesGroups: tempVehicleGroups,
     };
-    dispatch(saveZone(usersData));
+    validateStatus && dispatch(saveZone(usersData));
   };
 
   useEffect(() => {
