@@ -256,7 +256,7 @@ export default function MapBox() {
   //   geodesic: false,
   //   zIndex: 1
   // }
-  const polygons = cityPolygon?.map(el => {
+  const polygons = !!selectedCity.length ? cityPolygon?.map(el => {
     let coordinates = el?.CITY_POLYGON?.geojson?.coordinates[0] ?? [];
     let coordArr = []
     if (el?.CITY_POLYGON?.geojson) {
@@ -270,7 +270,7 @@ export default function MapBox() {
       coordArr = el?.CITY_POLYGON
     }
     return coordArr
-  })
+  }) : []
   console.log('polygons', polygons)
   return (
     <Card>

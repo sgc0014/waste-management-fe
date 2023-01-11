@@ -78,7 +78,14 @@ const Typography4 = styled(MuiTypography, {
   fontWeight: 400,
   lineHeight: '18.75px'
 }));
-function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
+function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
+  selectedCity,
+  selectedZone,
+  selectedVechile,
+  setSelectedCity,
+  setSelectedZone,
+  setSelectedVechile
+}) {
   const anchorRef = React.useRef(null);
 
   const [searchCity, setSearchCity] = useState('');
@@ -87,9 +94,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
 
   const dispatch = useDispatch();
   const {
-    selectedCity,
-    selectedZone,
-    selectedVechile,
+    // selectedCity,
+    // selectedZone,
+    // selectedVechile,
     destinations,
     zones,
     vechiles
@@ -97,9 +104,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
 
   const { AuthData: authData } = useSelector((state) => state.authReducer);
 
-  // const [selectedCity, setSelectedCity] = useState(['Tel aviv1'])
-  // const [selectedZone, setSelectedZone] = useState(['Ha Nam, Viet Nam1'])
-  // const [selectedVechile, setSelectedVechile] = useState(['Vechile1'])
+
 
   // const destinations = ['Tel aviv1',
   //   'Tel aviv2',
@@ -122,32 +127,49 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
   const handleSelectAll = (name, value) => {
     if (name.toLowerCase().includes('city')) {
 
-      dispatch(
-        setFilter({
-          name: 'selectedCity',
-          value: value?.filter((el) =>
-            el?.toLowerCase().includes(searchCity.toLowerCase())
-          )
-        })
-      );
+      // dispatch(
+      //   setFilter({
+      //     name: 'selectedCity',
+      //     value: value?.filter((el) =>
+      //       el?.toLowerCase().includes(searchCity.toLowerCase())
+      //     )
+      //   })
+      // );
+
+      setSelectedCity(value?.filter((el) =>
+        el?.toLowerCase().includes(searchCity.toLowerCase())
+      ))
     } else if (name.toLowerCase().includes('zone')) {
-      dispatch(
-        setFilter({
-          name: 'selectedZone',
-          value: value?.filter((el) =>
-            el?.toLowerCase().includes(searchZone.toLowerCase())
-          )
-        })
-      );
+      // dispatch(
+      //   setFilter({
+      //     name: 'selectedZone',
+      //     value: value?.filter((el) =>
+      //       el?.toLowerCase().includes(searchZone.toLowerCase())
+      //     )
+      //   })
+      // );
+
+      setSelectedZone(
+        value?.filter((el) =>
+          el?.toLowerCase().includes(searchZone.toLowerCase())
+        )
+      )
     } else {
-      dispatch(
-        setFilter({
-          name: 'selectedVechile',
-          value: value?.filter((el) =>
-            el?.toLowerCase().includes(searchVechile.toLowerCase())
-          )
-        })
-      );
+      // dispatch(
+      //   setFilter({
+      //     name: 'selectedVechile',
+      //     value: value?.filter((el) =>
+      //       el?.toLowerCase().includes(searchVechile.toLowerCase())
+      //     )
+      //   })
+      // );
+
+      setSelectedVechile(
+        value?.filter((el) =>
+          el?.toLowerCase().includes(searchVechile.toLowerCase())
+
+        )
+      )
     }
 
   }
@@ -276,21 +298,26 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                               }}
                               onClick={() => {
                                 if (selectedCity.includes(item)) {
-                                  dispatch(
-                                    setFilter({
-                                      name: 'selectedCity',
-                                      value: selectedCity.filter(
-                                        (name) => name !== item
-                                      )
-                                    })
-                                  );
+                                  // dispatch(
+                                  //   setFilter({
+                                  //     name: 'selectedCity',
+                                  //     value: selectedCity.filter(
+                                  //       (name) => name !== item
+                                  //     )
+                                  //   })
+                                  // );
+
+                                  setSelectedCity(selectedCity.filter(
+                                    (name) => name !== item
+                                  ))
                                 } else {
-                                  dispatch(
-                                    setFilter({
-                                      name: 'selectedCity',
-                                      value: [...selectedCity, item]
-                                    })
-                                  );
+                                  // dispatch(
+                                  //   setFilter({
+                                  //     name: 'selectedCity',
+                                  //     value: [...selectedCity, item]
+                                  //   })
+                                  // );
+                                  setSelectedCity([...selectedCity, item])
                                 }
                               }}
                             >
@@ -390,21 +417,27 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                             sx={{ cursor: 'pointer' }}
                             onClick={() => {
                               if (selectedZone.includes(item)) {
-                                dispatch(
-                                  setFilter({
-                                    name: 'selectedZone',
-                                    value: selectedZone.filter(
-                                      (name) => name !== item
-                                    )
-                                  })
-                                );
+                                // dispatch(
+                                //   setFilter({
+                                //     name: 'selectedZone',
+                                //     value: selectedZone.filter(
+                                //       (name) => name !== item
+                                //     )
+                                //   })
+                                // );
+
+                                setSelectedZone(selectedZone.filter(
+                                  (name) => name !== item
+                                ))
+
                               } else {
-                                dispatch(
-                                  setFilter({
-                                    name: 'selectedZone',
-                                    value: [...selectedZone, item]
-                                  })
-                                );
+                                // dispatch(
+                                //   setFilter({
+                                //     name: 'selectedZone',
+                                //     value: [...selectedZone, item]
+                                //   })
+                                // );
+                                setSelectedZone([...selectedZone, item])
                               }
                             }}
                           >
@@ -505,21 +538,27 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                             sx={{ cursor: 'pointer' }}
                             onClick={() => {
                               if (selectedVechile.includes(item)) {
-                                dispatch(
-                                  setFilter({
-                                    name: 'selectedVechile',
-                                    value: selectedVechile.filter(
-                                      (name) => name !== item
-                                    )
-                                  })
-                                );
+                                // dispatch(
+                                //   setFilter({
+                                //     name: 'selectedVechile',
+                                //     value: selectedVechile.filter(
+                                //       (name) => name !== item
+                                //     )
+                                //   })
+                                // );
+                                setSelectedVechile(selectedVechile.filter(
+                                  (name) => name !== item
+                                ))
+
                               } else {
-                                dispatch(
-                                  setFilter({
-                                    name: 'selectedVechile',
-                                    value: [...selectedVechile, item]
-                                  })
-                                );
+                                // dispatch(
+                                //   setFilter({
+                                //     name: 'selectedVechile',
+                                //     value: [...selectedVechile, item]
+                                //   })
+                                // );
+                                setSelectedVechile([...selectedVechile, item])
+
                               }
                             }}
                           >
