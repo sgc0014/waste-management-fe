@@ -170,7 +170,11 @@ export default function MapBox() {
   });
   const { stateMarkers, loading,
     cityPolygon,
-    zonePolygon,
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectedDate,
+    selectedMeasures,
   } = useSelector((state) => state.filterReducer);
 
   const markers = useMemo(() => {
@@ -181,13 +185,7 @@ export default function MapBox() {
       });
   }, [stateMarkers]);
 
-  const {
-    selectedCity,
-    selectedZone,
-    selectedVechile,
-    selectedDate,
-    selectedMeasures
-  } = useSelector((state) => state.filterReducer);
+
   const [map, setMap] = React.useState(null);
 
   const onLoad = (map) => {
@@ -256,7 +254,7 @@ export default function MapBox() {
   //   geodesic: false,
   //   zIndex: 1
   // }
-  const polygons = !!selectedCity.length ? cityPolygon?.map(el => {
+  const polygons = !loading && !!selectedCity.length ? cityPolygon?.map(el => {
     let coordinates = el?.CITY_POLYGON?.geojson?.coordinates[0] ?? [];
     let coordArr = []
     if (el?.CITY_POLYGON?.geojson) {
