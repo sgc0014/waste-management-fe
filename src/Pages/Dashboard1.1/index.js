@@ -216,39 +216,7 @@ function Dashboard() {
     },
     data: capacityData
   };
-  const dataSource = {
-    chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
-    },
-    data: [
-      {
-        label: 'Ice Cream Sandwich',
-        value: '1000'
-      },
-      {
-        label: 'Jelly Bean',
-        value: '5300'
-      },
-      {
-        label: 'Kitkat',
-        value: '10500'
-      },
-      {
-        label: 'Lollipop',
-        value: '18900'
-      },
-      {
-        label: 'Marshmallow',
-        value: '17904'
-      }
-    ]
-  };
+  
 
 
   const handleFilter = (value, name) => {
