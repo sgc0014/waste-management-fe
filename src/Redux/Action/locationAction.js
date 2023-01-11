@@ -15,11 +15,20 @@ import {
   DELETE_SELECTED_LOCATION_TYPE,
   DELETE_SELECTED_LOCATION_GROUP,
   SUCCESS_ADD_LOCATION_DETAIL,
+  GET_ALL_CREATEDBY_OF_LOCATION_START,
+  GET_ALL_CREATEDBY_OF_LOCATION_ERROR,
+  GET_ALL_CREATEDBY_OF_LOCATION_SUCCESS,
+  GET_ALL_CREATEDBY_OF_LOCATION_TYPE_START,
+  GET_ALL_CREATEDBY_OF_LOCATION_TYPE_ERROR,
+  GET_ALL_CREATEDBY_OF_LOCATION_TYPE_SUCCESS,
+  GET_ALL_CREATEDBY_OF_LOCATION_GROUP_SUCCESS,
+  GET_ALL_CREATEDBY_OF_LOCATION_GROUP_ERROR,
+  GET_ALL_CREATEDBY_OF_LOCATION_GROUP_START,
 } from "./types.js";
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
-export const getLocationDetail = (queryString = "") => (dispatch) => {
-  var baseurl = "/location/allLocations/" + queryString;
+export const getLocationDetail = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+  var baseurl = `/location/allLocations/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
   axios
     .get(baseurl)
     .then((response) => dispatch(getAllLocation(response.data)));
@@ -30,9 +39,9 @@ export const getAllLocation = (allLocation) => {
 };
 
 // Get location group lists
-export const getLocationGroupsList = (queryString = "") => (dispatch) =>
+export const getLocationGroupsList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/location/allLocationGroups/" + queryString)
+    .get(`/location/allLocationGroups/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllLocationGroups(response.data)));
 
 export const getAllLocationGroups = (allLocationGroups) => {
@@ -40,12 +49,22 @@ export const getAllLocationGroups = (allLocationGroups) => {
 };
 
 // Get location types
-export const getLocationTypesList = (queryString = "") => (dispatch) =>
+export const getLocationTypesList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
   axios
-    .get("/location/allLocationTypes/" + queryString)
+    .get("/location/allLocationTypes/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
     .then((response) => dispatch(getAllLocationTypes(response.data)));
 
 export const getAllLocationTypes = (allLocationTypes) => {
+  return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
+};
+
+// Get location types customers wise
+export const getLocationTypesListByCustomer = (ids) => (dispatch) =>
+  axios
+    .get("/location/allLocationTypesByCustomer/" + ids)
+    .then((response) => dispatch(getAllcustomersLocationTypes(response.data)));
+
+export const getAllcustomersLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
 };
 
@@ -196,6 +215,93 @@ export const getSelectedDeletedLocationGroupResponse = (
     type: DELETE_SELECTED_LOCATION_GROUP,
     payload: deleteSelectedLocationGroup,
   };
+};
+
+// GET ALL CREATED BY OF LOCATION
+const getAllCreatedByOfLocationStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_START,
+});
+
+const getAllCreatedByOfLocationError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_ERROR,
+  allCreatedByOfLocationError: error,
+});
+
+const getAllCreatedByOfLocationSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_SUCCESS,
+  createdByLocationList: response,
+});
+
+export const getAllCreatedByLocation = () => (dispatch) => {
+  dispatch(getAllCreatedByOfLocationStart());
+  axios
+    .get(`location/allUserOfLocation/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfLocationSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfLocationError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfLocationError(error.response));
+    });
+};
+
+// GET ALL CREATED BY OF LOCATION TYPE
+const getAllCreatedByOfLocationTypeStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_TYPE_START,
+});
+
+const getAllCreatedByOfLocationTypeError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_TYPE_ERROR,
+  allCreatedByOfLocationTypeError: error,
+});
+
+const getAllCreatedByOfLocationTypeSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_TYPE_SUCCESS,
+  createdByLocationTypeList: response,
+});
+
+export const getAllCreatedByLocationTypes = () => (dispatch) => {
+  dispatch(getAllCreatedByOfLocationTypeStart());
+  axios
+    .get(`location/allUserOfLocationType/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfLocationTypeSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfLocationTypeError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfLocationTypeError(error.response));
+    });
+};
+
+// GET ALL CREATED BY OF LOCATION GROUP
+const getAllCreatedByOfLocationGroupStart = () => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_GROUP_START,
+});
+
+const getAllCreatedByOfLocationGroupError = (error) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_GROUP_ERROR,
+  allCreatedByOfLocationGroupError: error,
+});
+
+const getAllCreatedByOfLocationGroupSuccess = (response) => ({
+  type: GET_ALL_CREATEDBY_OF_LOCATION_GROUP_SUCCESS,
+  createdByLocationGroupList: response,
+});
+
+export const getAllCreatedByLocationGroup = () => (dispatch) => {
+  dispatch(getAllCreatedByOfLocationGroupStart());
+  axios
+    .get(`location/allUserOfLocationGroup/`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getAllCreatedByOfLocationGroupSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfLocationGroupError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCreatedByOfLocationGroupError(error.response));
+    });
 };
 
 export const setInitialVal = () => (dispatch) => {

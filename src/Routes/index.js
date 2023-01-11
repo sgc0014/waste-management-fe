@@ -94,7 +94,7 @@ export default function RoutesWrapper() {
   useEffect(() => {
     if (isLoggedIn) {
       dispatch(fetchDefaultData());
-    }
+    }   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoggedIn]);
 
   return (

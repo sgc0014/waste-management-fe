@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Col,
   Row,
@@ -27,13 +27,12 @@ import autoLocation from "../../assets/images/autoLocation.svg";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import locationicon from "../../assets/images/locationicon.svg";
-import addLocation from "../../assets/images/add_location.svg";
 import "../../Css/LocationTable.css";
 import CustomPagination from "../../CustomPagination";
-import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getLocationTypesList,
+  getLocationTypesListByCustomer,
   getLocationDetail,
   getLocationGroupsList,
   saveLocationToGroup,
@@ -41,30 +40,22 @@ import {
   deleteLocationByModelId,
   deleteSelectedLocations,
   saveLocation,
+  getAllCreatedByLocation,
 } from "../../Redux/Action/locationAction.js";
-import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
-
-// const baseURL = "http://127.0.0.1:8000/api/location";
-// const locationUrl =
-//   process.env.REACT_APP_BASE_API_URL + `location/addLocation/`;
-// let id = 10;
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 let PageSize = 10;
-// const data = [
-//   { Country: "India", id: 1 },
-//   { Country: "America", id: 2 },
-//   { Country: "France", id: 3 },
-// ];
 
 function Location() {
-  const addAssignCustomerRef = React.createRef(null);
-  const editAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
-  const [show, setShow] = useState(false);
 
+  const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+
   const {
     allLocation,
     allLocationGroup,
@@ -73,9 +64,12 @@ function Location() {
     deleteLocationById,
     successSelectedDeleteLocation,
     successAddLocation,
+    createdByLocationList,
   } = useSelector((state) => state.locationReducer);
-  const { allCustomer } = useSelector((state) => state.userReducer);
-  // const handleFilterModalClose = () => setshowFilterModal(false);
+
+
+  const { total = 0, page = 1 } = allLocation
+  const { allCustomer, allCustomerNamesList } = useSelector((state) => state.userReducer);
   const handleEditModalClose = () => setshowEditModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
   const handleLocationGroupModalCloseLG = () =>
@@ -85,27 +79,19 @@ function Location() {
     setShowMultipleDeleteModal(false);
   const [showGroupModal, setshowGroupModal] = useState(false);
   const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
-  // const [cancelValue, setCancelValue] = useState("");
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
-    useState(false);
-
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
   const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
-  // const [showFilterModal, setshowFilterModal] = useState(false);
-  const [AutocompleteList, setAutocompleteList] = useState([]);
-  const [Address, setAddress] = useState("");
-  const [Name, setName] = useState("");
+  const [address, setAddress] = useState("");
+  const [locationName, setLocationName] = useState("");
   const [locationType, setlocationType] = useState("");
   const [geofenceRadius, setgeofenceRadius] = useState(500);
-  const [Description, setDescription] = useState("");
+  const [description, setDescription] = useState("");
   const [coords, setcoords] = useState({ lat: "", lng: "" });
-  // const [LocationData, setLocationData] = useState([]);
   const [getAccessToken, setAccessToken] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  // const [post, setPost] = React.useState(null);
-  // const [location, setLocation] = useState(null);
   const [viewAction, setviewAction] = useState(false);
   const [editAction, seteditAction] = useState(false);
   const [addressEdit, setAddressEdit] = useState("");
@@ -115,26 +101,17 @@ function Location() {
   const [geofenceRadiusEdit, setgeofenceRadiusEdit] = useState(500);
   const [descriptionEdit, setDescriptionEdit] = useState("");
   const [createdbyEdit, setCreatedbyEdit] = useState("");
-  const [CustomersEdit, setCustomersEdit] = useState("");
-  // const [coordsEdit, setCoordsEdit] = useState({ lat: "", lng: "" });
-  // const [locationDataEdit, setLocationDataEdit] = useState([]);
-  const [AutocompleteListEdit, setAutocompleteListEdit] = useState([]);
-  // const [latitudeEdit, setlatitudeEdit] = useState("");
-  // const [longtitudeEdit, setlongtitudeEdit] = useState("");
+  const [customerEdit, setCustomersEdit] = useState("");
   const [deleteIdByModel, setDeleteIdByModel] = useState("");
   const [editId, setEditId] = useState("");
-  // const [descriptionLocationType, setdescriptionLoationType] = useState("");
-  // const [nameLocationType, setnameLocationType] = useState("");
-  // const [locationTypeAttribute, setlocationTypeAttribute] = useState("");
-  const [LocationGroup, setLocationGroup] = useState("");
+  const [locationGroup, setLocationGroup] = useState("");
   const [currentFormType, setcurrentFormType] = useState("");
   const [CheckboxList, setCheckboxList] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocation, setSelectedLocation] = useState([]);
-  const [CustomerGroups, setCustomerGroups] = useState([]);
-  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [customerGroups, setCustomerGroups] = useState([]);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
   const [EditCustomerGroups, setEditCustomerGroups] = useState([]);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("");
@@ -143,52 +120,62 @@ function Location() {
   const [FilterModal, setFilterModal] = useState(false);
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
   const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
-  const [SearchFilter, setSearchFilter] = useState("");
-  // const [showFilterModal1, setShowFilterModal1] = useState(false);
-  // let customerIDs = [];
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
 
-  const applyFilter = (event) => {
-    let tempCustomers = [];
-    CustomersFilter &&
-      CustomersFilter?.map((data) => tempCustomers.push(data.id));
-    let queryString = "";
-    if (LocationTypeFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'location_type=' + LocationTypeFilter;
+  const generateQueryString = (queryObject = {}) => {
+    let queryString = '';
+
+    for (const key in queryObject) {
+      const value = queryObject[key];
+      queryString += `&${key} = ${value}`;
     }
-    if (CreatedByFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
-    }
-    if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
-    }
-    // setFilterModal(true);
-    dispatch(getLocationDetail(queryString));
+    return queryString;
+  }
+
+  const applyFilter = () => {
+    setPaginationMode("filter")
+    const customerIds = CustomersFilter.map((data) => data.id);
+
+    const queryObject = {
+      location_type: LocationTypeFilter,
+      created_by: CreatedByFilter,
+      customer: customerIds.join(",")
+    };
+    let queryString = generateQueryString(queryObject);
+
+    setQueryString(queryString)
+    dispatch(getLocationDetail(1, PageSize, queryString));
     setFilterModal(false);
   };
 
-  useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getLocationDetail(queryString));
-    }
-    else {
-      dispatch(getLocationDetail());
-    }
-    // dispatch(getLocationDetail({}, SearchFilter));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SearchFilter]);
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    setSearchString(value)
+  }
 
   useEffect(() => {
+    dispatch(getLocationDetail(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search")
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch])
+
+  useEffect(() => {
+    setCurrentPage(page)
+
     if (
-      LocationTypeAndCreatedByFilter.length === 0 &&
-      Object.keys(allLocation).length !== 0
+      LocationTypeAndCreatedByFilter.length === 0
+      && Object.keys(allLocation).length !== 0
     ) {
       setLocationTypeAndCreatedByFilter(allLocation);
     }
+
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allLocation?.results?.map((data) => {
+
+    allLocation?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -197,6 +184,7 @@ function Location() {
         });
       }
     });
+
     if (LocationCreatedByFilter.length === 0) {
       setLocationCreatedByFilter(tempCreatedBy);
     }
@@ -207,7 +195,7 @@ function Location() {
     setCreatedByFilter("");
     setLocationTypeFilter("");
     setFilterModal(false);
-    dispatch(getLocationDetail());
+    dispatch(getLocationDetail(1, PageSize, "", ""));
   };
 
   const handleDeleteModalCloseLT = () => {
@@ -220,8 +208,8 @@ function Location() {
   };
 
   const handleSaveLocationGroup = () => {
-    if (LocationGroup !== "") {
-      const requestData = { locationId: editId, groupId: LocationGroup };
+    if (locationGroup !== "") {
+      const requestData = { locationId: editId, groupId: locationGroup };
       dispatch(saveLocationToGroup(requestData));
     } else {
       toast.error("Please select location group");
@@ -237,38 +225,8 @@ function Location() {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocationToGroup]);
 
-  // var Token = "";
-  const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-  // const baseURL = process.env.REACT_APP_BASE_API_URL + `user/login/`;
-
-  // let config = {
-  //   headers: {
-  //     Accept: "application/json",
-  //     Authorization: `Bearer ${getAccessToken}`,
-  //   },
-  // };
-
-  // ======================Start Add Location Type Handle==================================
-  // const baseLocationTypeurl =
-  //   process.env.REACT_APP_BASE_API_URL + `location/addLocationType/`;
-
-  // const locationtypeData = {
-  //   name: nameLocationType,
-  //   attribute: locationTypeAttribute,
-  //   description: descriptionLocationType,
-  // };
-
-  // ======================End Add Location Type Handle====================================
-
-  // ===========================Start Location Type Group====================================
-  // let tempLocation = [];
-  // const locationTypeGroupUrl =
-  //   process.env.REACT_APP_BASE_API_URL + `location/addLocationGroup/`;
-
-  // ===========================End Location Type Group====================================
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
-    // dispatch(getLocationDetail());
     getLocation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -295,20 +253,10 @@ function Location() {
     }
   }, [CheckboxList]);
 
-  // getallLocations();
-  // currentTableData
-  // allLocation
-
   // <!---- start add group in view location --->
   const handleAddToGroup = () => {
     setshowGroupModal(true);
   };
-
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return allLocation?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, allLocation?.results]);
 
   //Start Delete Function Location
   function deleteLocation() {
@@ -316,83 +264,76 @@ function Location() {
   }
   //End  Delete Function Location
 
-  // Start Add Location function
-  // function clearValue() {
-  //   setName("");
-  //   setAddress("");
-  //   setlocationType("");
-  //   setDescription("");
-  //   setgeofenceRadius(500);
-  //   dispatch(getLocationTypesList());
-  // }
-
   function handleAddLocation() {
-    setName("");
+    setLocationName("");
     setAddress("");
     setlocationType("");
     setDescription("");
     setgeofenceRadius(500);
     setCustomerGroups([]);
-    addAssignCustomerRef?.current?.resetSelectedValues();
-    dispatch(getLocationTypesList());
-    dispatch(getAllCustomers());
+    if (!CheckIsItAccessible("assignCustomer", "location")) {
+      dispatch(getLocationTypesList());
+    }
+    dispatch(getLocationGroupsList());
+    dispatch(getAllCustomerNamesList());
     seteditAction(false);
     handleShow();
   }
 
-  function createLocation(buttontype) {
-    let requiredCheck = false;
-    if (Name === "") {
+  const validateLocationDetails = (locationDetailsProps = {}) => {
+    const { locationName, address, locationType } = locationDetailsProps;
+
+    if (locationName === "") {
       toast.error("Please enter name");
-      requiredCheck = true;
+      return false;
     }
     if (locationType === "") {
       toast.error("Please select location type");
-      requiredCheck = true;
-    }
-    if (Address === "") {
-      toast.error("Please enter address");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
       return false;
     }
-    setAddLocationBtnType(buttontype);
-    let tempCustomers = [];
-    CustomerGroups &&
-      CustomerGroups?.map((data) => tempCustomers.push(data.id));
-    dispatch(
-      saveLocation({
-        name: Name,
-        description: Description,
-        address: Address,
-        latitude: coords.lat,
-        longitude: coords.lng,
-        geofence_radius: geofenceRadius,
-        type: locationType,
-        customers: tempCustomers,
-      })
-    );
+    if (address === "") {
+      toast.error("Please enter address");
+      return false;
+    }
+    return true;
   }
+
+  const generateLocationDetailsJson = (locationDetailsProps = {}) => {
+    const { locationName, description, address, coords = {}, geofenceRadius, locationType, customerIds } = locationDetailsProps;
+    const { lat, lng } = coords;
+
+    return {
+      name: locationName,
+      description,
+      address,
+      latitude: lat,
+      longitude: lng,
+      geofence_radius: geofenceRadius,
+      type: locationType,
+      customers: customerIds,
+    }
+  };
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
       toast.success("Location Added Sucessfully.");
       if (AddLocationBtnType === "save&add") {
-        setName("");
+        setLocationName("");
         setAddress("");
         setlocationType("");
         setDescription("");
         setgeofenceRadius(500);
         setCustomerGroups([]);
-        addAssignCustomerRef?.current?.resetSelectedValues();
       } else {
         handleClose();
       }
       dispatch(setInitialVal());
-      dispatch(getLocationTypesList());
-      dispatch(getAllCustomers());
-      dispatch(getLocationDetail());
+      if (!CheckIsItAccessible("assignCustomer", "location")) {
+        dispatch(getLocationTypesList());
+      }
+      dispatch(getAllCustomerNamesList());
+      dispatch(getLocationDetail(1, PageSize, "", ""));
+
     } else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
       toast.error(successAddLocation.data.detail);
       dispatch(setInitialVal());
@@ -412,7 +353,7 @@ function Location() {
       setviewAction(true);
       seteditAction(false);
     }
-    dispatch(getLocationTypesList());
+    // dispatch(getLocationTypesList());
     setEditId(id);
     setshowEditModal(true);
     axios
@@ -427,22 +368,21 @@ function Location() {
         }
       )
       .then((response) => {
-        // setPost(response.data);
-        dispatch(getAllCustomers());
+        dispatch(getAllCustomerNamesList());
         setNameEdit(response.data.name);
-        setCreatedbyEdit(response.data.created_by.username);
+        setCreatedbyEdit(response?.data?.created_by?.username + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
         setLocationTypeEdit(response.data.type.id);
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
         setgeofenceRadiusEdit(response.data.geofence_radius);
-        // setlatitudeEdit(response.data.latitude);
-        // setlongtitudeEdit(response.data.longitude);
         setCustomersEdit(response.data.customers);
         let temp = [];
+        let tempCustomers = [];
         response.data.customers &&
           response.data.customers.forEach((custdata) => {
             allCustomer?.results?.forEach((data) => {
               if (data.id === custdata.id) {
+                tempCustomers.push(custdata.id)
                 temp.push({
                   id: data.id,
                   name: data.customer_name,
@@ -451,6 +391,11 @@ function Location() {
             });
           });
         setEditCustomerGroups(temp);
+        let selectedCustomers = "";
+        if (tempCustomers.length > 0) {
+          selectedCustomers = tempCustomers.join(",");
+          dispatch(getLocationTypesListByCustomer(selectedCustomers));
+        }
         allLocationType?.results?.forEach((locationtypedata) => {
           if (response.data.type.id === locationtypedata.id) {
             setlocationTypeEditName(locationtypedata.name);
@@ -473,56 +418,56 @@ function Location() {
   }
   // End delete location button in model
 
-  // Start Edit Location function
+  function createLocation(buttontype) {
+    setAddLocationBtnType(buttontype);
+    const isValidLocationDetails = validateLocationDetails({ locationName, address, locationType });
+    if (isValidLocationDetails) {
+      let customerIds = customerGroups.map((data) => data.id);
+      const locationDetailsJson = generateLocationDetailsJson({ locationName, description, address, coords, geofenceRadius, locationType, customerIds });
+      dispatch(saveLocation(locationDetailsJson))
+    }
+  }
 
+  // Start Edit Location function
   function editLocation() {
-    let requiredCheck = false;
-    if (nameEdit === "") {
-      toast.error("Please enter name");
-      requiredCheck = true;
-    }
-    if (locationTypeEdit === "") {
-      toast.error("Please select location type");
-      requiredCheck = true;
-    }
-    if (Address === "") {
-      toast.error("Please enter address");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
-    let tempCustomers = [];
-    EditCustomerGroups &&
-      EditCustomerGroups?.map((data) => tempCustomers.push(data.id));
-    axios
-      .put(
-        process.env.REACT_APP_BASE_API_URL +
-        `location/accessSingleLocation/${editId}/`,
+    const isValidLocationDetails = validateLocationDetails({
+      locationName: nameEdit,
+      address: addressEdit,
+      locationType: locationTypeEdit
+    });
+    if (isValidLocationDetails) {
+      let customerIds = EditCustomerGroups.map((data) => data.id);
+      const locationDetailsJson = generateLocationDetailsJson(
         {
-          name: nameEdit,
+          locationName: nameEdit,
           description: descriptionEdit,
           address: addressEdit,
-          latitude: coords.lat,
-          longitude: coords.lng,
-          geofence_radius: geofenceRadiusEdit,
-          type: locationTypeEdit,
-          customers: tempCustomers,
-        },
-        {
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${getAccessToken}`,
-          },
+          coords,
+          geofenceRadius: geofenceRadiusEdit,
+          locationType: locationTypeEdit,
+          customerIds
         }
-      )
-      .then((response) => {
-        // setPost(response.data);
-        // setName();
-        toast.success("Location Updated Sucessfully.");
-        dispatch(getLocationDetail());
-        handleEditModalClose();
-      });
+      );
+      axios
+        .put(
+          process.env.REACT_APP_BASE_API_URL +
+          `location/accessSingleLocation/${editId}/`,
+          locationDetailsJson,
+          {
+            headers: {
+              Accept: "application/json",
+              Authorization: `Bearer ${getAccessToken}`,
+            },
+          }
+        )
+        .then((response) => {
+          // setPost(response.data);
+          // setLocationName();
+          toast.success("Location Updated Sucessfully.");
+          dispatch(getLocationDetail(1, PageSize, "", ""));
+          handleEditModalClose();
+        });
+    }
   }
   // End Edit Location function
 
@@ -531,50 +476,12 @@ function Location() {
     setshowPopup(val);
   };
 
-  const autosuggest = (e) => {
-    let searchString = e.target.value;
-    if (editAction) {
-      setAddressEdit(searchString);
-    } else {
-      setAddress(searchString);
-    }
-    if (searchString !== "") {
-      fetch(
-        `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
-      )
-        .then((res) => res.json())
-        .then((json) => {
-          var innerHTML = [];
-          var innerHTMLEdit = [];
-          if (json.length !== 0) {
-            json.items.forEach((item) => {
-              if ((item.position !== undefined) & (item.position !== ""))
-                innerHTML.push({
-                  lat: item.position.lat,
-                  lng: item.position.lng,
-                  title: item.title,
-                });
-              innerHTMLEdit.push({
-                lat: item.position.lat,
-                lng: item.position.lng,
-                title: item.title,
-              });
-            });
-          }
-          setAutocompleteList([...innerHTML]);
-          setAutocompleteListEdit([...innerHTMLEdit]);
-        });
-    }
-  };
-
   const addMarkerToMap = (lat, lng, title) => {
     if (editAction) {
       setAddressEdit(title);
     } else {
       setAddress(title);
     }
-    setAutocompleteList([]);
-    setAutocompleteListEdit([]);
 
     let updatedValue = {};
     updatedValue = { lat: lat, lng: lng };
@@ -621,16 +528,8 @@ function Location() {
   };
 
   useEffect(() => {
-    getLocation();
-    dispatch(getLocationGroupsList());
-    dispatch(getLocationTypesList());
-    dispatch(getAllCustomers());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
     if (deleteLocationById === 204) {
-      dispatch(getLocationDetail());
+      dispatch(getLocationDetail(1, PageSize, "", ""));
       handleDeleteModalClose();
       handleEditModalClose();
       dispatch(setInitialVal());
@@ -648,7 +547,7 @@ function Location() {
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    currentTableData?.forEach((data) => {
+    allLocation?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -696,34 +595,12 @@ function Location() {
   useEffect(() => {
     if (successSelectedDeleteLocation === 204) {
       toast.success("Location deleted successfully");
-      dispatch(getLocationDetail());
+      dispatch(getLocationDetail(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successSelectedDeleteLocation]);
-
-  useEffect(() => {
-    let temp = [];
-    // let tempCreatedBy = [];
-    // let repeatedTempCreatedBy = [];
-    allCustomer?.results?.forEach((data) => {
-      temp.push({
-        id: data.id,
-        label: data.customer_name,
-        name: data.customer_name,
-      });
-      // if (repeatedTempCreatedBy.indexOf(data?.created_by?.email) === -1) {
-      //   repeatedTempCreatedBy.push(data?.created_by?.email);
-      //   tempCreatedBy.push({
-      //     id: data?.created_by?.id,
-      //     name: data?.created_by?.email,
-      //   });
-      // }
-    });
-    setCustomersOptions(temp);
-    // setLocationCreatedByFilter(tempCreatedBy);
-  }, [allCustomer]);
 
   const handleAddressCoords = (data) => {
     if (editAction) {
@@ -737,6 +614,69 @@ function Location() {
       ...coords,
       ...updatedValue,
     }));
+  }
+
+  const handleAssignCustomer = (selectedCustomerList = [], mode = 'ADD') => {
+    switch (mode) {
+      case 'ADD':
+        setCustomerGroups(selectedCustomerList);
+        break;
+      case 'EDIT':
+        setEditCustomerGroups(selectedCustomerList);
+        break;
+    }
+
+    const customerIds = selectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
+    if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+      dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
+    }
+  }
+
+  // const handleAssignCustomer = (selectedCustomerList = []) => {
+  //   setCustomerGroups(selectedCustomerList);
+
+  //   const customerIds = selectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
+
+  //   if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+  //     dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
+  //   }
+  // }
+
+  // const handleEditAssignCustomer = (newSelectedCustomerList = []) => {
+  //   setEditCustomerGroups(newSelectedCustomerList);
+
+  //   const customerIds = newSelectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
+
+  //   if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+  //     dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
+  //   }
+  // }
+
+  const handlePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page);
+      switch (paginationMode) {
+        case 'search':
+          dispatch(getLocationDetail(page, PageSize, "", searchString));
+          break;
+        case 'filter':
+          dispatch(getLocationDetail(page, PageSize, queryString, ""));
+          break;
+        default:
+          dispatch(getLocationDetail(page, PageSize));
+          break;
+      }
+    }
+  }
+
+  const handleFilterModal = () => {
+    if (!FilterModal) {
+      setFilterModal(true)
+      // dispatch(getAllCustomerNamesList());
+      dispatch(getAllCustomerNamesList());
+      dispatch(getLocationTypesList());
+      dispatch(getAllCreatedByLocation());
+    } else setFilterModal(false)
   }
 
   return (
@@ -759,7 +699,7 @@ function Location() {
                 <Modal.Body>
                   <Form>
                     <Row>
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3">
                           <Form.Label>
                             Name <span className="require-star">*</span>
@@ -767,12 +707,26 @@ function Location() {
                           <Form.Control
                             type="name"
                             placeholder="Name Here"
-                            value={Name}
-                            onChange={(e) => setName(e.target.value)}
+                            value={locationName}
+                            onChange={(e) => setLocationName(e.target.value)}
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+
+                      {CheckIsItAccessible("assignCustomer", "location") && (
+                        <Col lg={12} className="my-3">
+                          <Form.Label>Assign Customer(s)</Form.Label>
+                          <CustomMultiSelect
+                            options={allCustomerNamesList}
+                            displayValue="customer_name"
+                            selectedValues={customerGroups}
+                            onSelect={(data) => handleAssignCustomer(data)}
+                            onRemove={(data) => handleAssignCustomer(data)}
+                          />
+                        </Col>
+                      )}
+
+                      <Col lg={12}>
                         <Form.Group className=" ">
                           <Form.Label>
                             {" "}
@@ -815,7 +769,7 @@ function Location() {
                               placeholder="Short Description Here (50 words)"
                               style={{ height: "150px" }}
                               // defaultValue={Description}
-                              value={Description}
+                              value={description}
                               onChange={(e) => setDescription(e.target.value)}
                             />
                           </FloatingLabel>
@@ -826,13 +780,7 @@ function Location() {
                           <Form.Label>
                             Address <span className="require-star">*</span>
                           </Form.Label>
-                          {/* <Form.Control
-                            type="name"
-                            placeholder=""
-                            value={Address}
-                            onChange={(e) => autosuggest(e)}
-                          /> */}
-                          <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
+                          <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={address} setAddress={setAddress} />
                           <Button
                             text="Allow access"
                             tone=""
@@ -869,39 +817,19 @@ function Location() {
                         </p>
                       </Col>
 
-                      <Col lg={12}>
+                      <Col lg={12} className="mb-3">
                         {/* Here  Map Component */}
                         <div className="map-view">
                           <div className="map-control">
                             <GoogleCustomMap
                               type="location"
                               coords={coords}
-                              address={Address}
+                              address={address}
                               geofenceRadius={geofenceRadius}
                             />
                           </div>
                         </div>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "location") && (
-                        <Col lg={12} className="my-3">
-                          <Form.Label>Assign Customer(s)</Form.Label>
-                          <Multiselect
-                            options={CustomersOptions}
-                            displayValue="name"
-                            ref={addAssignCustomerRef}
-                            selectedValues={CustomerGroups}
-                            onSelect={(data) => setCustomerGroups(data)}
-                            onRemove={(data) => setCustomerGroups(data)}
-                          />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addLocation} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
-                        </Col>
-                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -1008,7 +936,7 @@ function Location() {
                       ) : (
                         ""
                       )}
-                      <Col lg={6}>
+                      <Col lg={12}>
                         <Form.Group className="mb-3">
                           <Form.Label>
                             {" "}
@@ -1024,7 +952,38 @@ function Location() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+
+                      {CheckIsItAccessible("assignCustomer", "location") && (
+                        <Col lg={12}>
+                          <Form.Group className="mb-3">
+                            <Form.Label>Assign Customer(s)</Form.Label>
+                            {viewAction ? (
+                              <div className="model-customer-box">
+                                <ul>
+                                  {customerEdit.length > 0 &&
+                                    customerEdit?.map((row, key) => (
+                                      <li key={key}>
+                                        <span class="customer-list mb-1">
+                                          {row.name}
+                                        </span>
+                                      </li>
+                                    ))}
+                                </ul>
+                              </div>
+                            ) : (
+                              <CustomMultiSelect
+                                options={allCustomerNamesList}
+                                displayValue="customer_name"
+                                selectedValues={EditCustomerGroups}
+                                onSelect={(data) => handleAssignCustomer(data, 'EDIT')}
+                                onRemove={(data) => handleAssignCustomer(data, 'EDIT')}
+                              />
+                            )}
+                          </Form.Group>
+                        </Col>
+                      )}
+
+                      <Col lg={12}>
                         <Form.Group className=" ">
                           <Form.Label>
                             Location Type{" "}
@@ -1159,7 +1118,7 @@ function Location() {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Created by</Form.Label>
+                          <Form.Label>Created by asd</Form.Label>
                           <Form.Control
                             type="text"
                             placeholder=""
@@ -1168,41 +1127,7 @@ function Location() {
                           />
                         </Form.Group>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "location") && (
-                        <Col lg={12}>
-                          <Form.Group className="mb-3">
-                            <Form.Label>Assign Customer(s)</Form.Label>
-                            {viewAction ? (
-                              <div className="model-customer-box">
-                                <ul>
-                                  {CustomersEdit.length > 0 &&
-                                    CustomersEdit?.map((row, key) => (
-                                      <li key={key}>
-                                        <span class="customer-list mb-1">
-                                          {row.name}
-                                        </span>
-                                      </li>
-                                    ))}
-                                </ul>
-                              </div>
-                            ) : (
-                              <Multiselect
-                                options={CustomersOptions}
-                                displayValue="name"
-                                ref={editAssignCustomerRef}
-                                selectedValues={EditCustomerGroups}
-                                onSelect={(data) => setEditCustomerGroups(data)}
-                                onRemove={(data) => setEditCustomerGroups(data)}
-                              />
-                            )}
-                            <div className="position-relative">
-                              <button className="add-location-icon">
-                                <img src={addLocation} className alt="" />
-                              </button>
-                            </div>
-                          </Form.Group>
-                        </Col>
-                      )}
+
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -1279,7 +1204,9 @@ function Location() {
                       <Form.Control
                         type="search"
                         placeholder="Search"
-                        onKeyUp={(e) => setSearchFilter(e.target.value)}
+                        value={searchString}
+                        onChange={(e) => handleSearch(e.target.value)}
+                      // onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
                     </Form.Group>
                     {/* <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(true)}>
@@ -1289,7 +1216,7 @@ function Location() {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setFilterModal(!FilterModal)}
+                        onClick={handleFilterModal}
                       >
                         <HiFilter /> Filter
                       </Button>
@@ -1302,24 +1229,13 @@ function Location() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
-                                  options={CustomersOptions}
-                                  displayValue="name"
+                                <CustomMultiSelect
+                                  options={allCustomerNamesList}
+                                  displayValue="customer_name"
                                   selectedValues={CustomersFilter}
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addLocation}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
                               <Col lg={12}>
                                 <Form.Label>Location Type</Form.Label>
@@ -1350,12 +1266,12 @@ function Location() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {LocationCreatedByFilter?.map((data, key) => (
+                                  {createdByLocationList?.map((data, key) => (
                                     <option
                                       key={key}
                                       value={data?.id}
                                     >
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -1483,8 +1399,8 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.length > 0 ?
-                        currentTableData?.map((data, index) => {
+                      {allLocation?.results?.length > 0 ?
+                        allLocation?.results?.map((data, index) => {
                           return (
                             <tr key={index}>
                               <td>
@@ -1539,7 +1455,7 @@ function Location() {
                                   {data.description}
                                 </p>
                               </td>
-                              <td>{data.created_by.username}</td>
+                              <td>{data?.created_by?.username}</td>
                               <td>
                                 <p className="date-data">
                                   {moment(data.updatedAt).format(
@@ -1572,9 +1488,8 @@ function Location() {
                                         href="#"
                                         onClick={() => {
                                           handleLocationEdit(data.id, "Edit");
-                                          setEditCustomerGroups([]);
-                                          editAssignCustomerRef?.current?.resetSelectedValues();
-                                          setCustomersOptions([]);
+                                          // setEditCustomerGroups([]);
+                                          // setCustomersOptions([]);
                                         }}
                                       >
                                         Edit{" "}
@@ -1616,9 +1531,9 @@ function Location() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={allLocation?.results?.length}
+                        totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) => setCurrentPage(page)}
+                        onPageChange={(page) => handlePageChange(page)}
                       />
                     </Col>
                   </Row>

@@ -3,7 +3,6 @@ import { Col, Row, Form, Button, Modal } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
-import { Multiselect } from "multiselect-react-dropdown";
 import addLocation from "../../assets/images/add_location.svg";
 import {
   getLocationDetail,
@@ -14,6 +13,7 @@ import {
 
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import CustomMultiSelect from "../CustomMultiSelect/CustomMultiSelect";
 
 const AddGroup = (props) => {
   const { show, handleClose } = props;
@@ -164,37 +164,25 @@ const AddGroup = (props) => {
                     Add Location(s)
                     <span className="require-star">*</span>{" "}
                   </Form.Label>
-                  <Multiselect
+                  <CustomMultiSelect
                     options={location}
                     displayValue="name"
                     selectedValues={locationTypeGroupLocation}
                     onSelect={(data) => setLocationTypeGroupLocation(data)}
                     onRemove={(data) => setLocationTypeGroupLocation(data)}
                   />
-                  <div className="position-relative">
-                    {" "}
-                    <button className="add-location-icon">
-                      {" "}
-                      <img src={addLocation} className alt="" />{" "}
-                    </button>{" "}
-                  </div>
                 </Form.Group>
               </Col>
               {CheckIsItAccessible("assignCustomer", "location_group") && (
                 <Col lg={12} className="my-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
-                  <Multiselect
+                  <CustomMultiSelect
                     options={CustomersOptions}
                     displayValue="name"
                     selectedValues={Customers}
                     onSelect={(data) => setCustomers(data)}
                     onRemove={(data) => setCustomers(data)}
                   />
-                  <div className="position-relative">
-                    <button className="add-location-icon">
-                      <img src={addLocation} className alt="" />
-                    </button>
-                  </div>
                 </Col>
               )}
             </Row>

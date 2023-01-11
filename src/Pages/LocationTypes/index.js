@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Col,
   Row,
@@ -28,16 +28,17 @@ import {
   setInitialVal,
   deleteSelectedLocationTypes,
   saveLocationType,
-  getLocationDetail
+  getAllCreatedByLocationTypes,
 } from "../../Redux/Action/locationAction.js";
 import addLocation from "../../assets/images/add_location.svg";
-import { Multiselect } from "multiselect-react-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
 import { getAllCustomers } from "../../Redux/Action/userAction";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 let PageSize = 10;
 function LocationTypes() {
@@ -48,13 +49,13 @@ function LocationTypes() {
     allLocationType,
     successSelectedDeleteLocationType,
     successAddLocationType,
-    allLocation
+    createdByLocationTypeList
   } = useSelector((state) => state.locationReducer);
+  const { total = 0, page = 1 } = allLocationType
   const dispatch = useDispatch();
 
   const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
     useState(false);
-  const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
 
   const [show, setShow] = useState(false);
 
@@ -65,7 +66,6 @@ function LocationTypes() {
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
   const [showViewModal, setshowViewModal] = useState(false);
-  // const [showFilterModal, setshowFilterModal] = useState(false);
   // const [LocationTy, setLcoationTy] = React.useState(null);
   const [getAccessToken, setAccessToken] = React.useState("");
   const [descriptionLocationType, setdescriptionLoationType] = useState("");
@@ -88,19 +88,22 @@ function LocationTypes() {
   const [CustomerGroupsEdit, setCustomerGroupsEdit] = useState([]);
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
-  const [LocationTypeCreatedByFilter, setLocationTypeCreatedByFilter] = useState([]);
-  const [SearchFilter, setSearchFilter] = useState("");
+  const [AttributeByFilter, setAttributeByFilter] = useState("");
 
+  const [LocationTypeCreatedByFilter, setLocationTypeCreatedByFilter] = useState([]);
+  // const [SearchFilter, setSearchFilter] = useState("");
+  const [FilteredLocationTypes, setFilteredLocationTypes] = useState([]);
   const { allCustomer } = useSelector((state) => state.userReducer);
-  // const [showFilterModal1, setShowFilterModal1] = useState(false);
-  // const [LocationTypeFilter, setLocationTypeFilter] = useState("");
-  // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
-  //   useState([]);
-  // const [CreatedByFilter, setCreatedByFilter] = useState("");
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
 
   const handleAddTypeModalClose = () =>
     showAddTypeModal ? setshowAddTypeModal(false) : setshowAddTypeModal(true);
-  // const handleFilterModalClose = () => setshowFilterModal(false);
+
   const handleEditModalClose = () => setshowEditModal(false);
   const handleViewModalClose = () => setshowViewModal(false);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
@@ -122,52 +125,46 @@ function LocationTypes() {
     useState("");
   const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
 
-  /* start get list of location type */
-  const getLocationType = () => {
-    dispatch(getLocationTypesList());
-  };
-  /* end get list of location type */
-
   function openLocationGroupModal() {
     setshowLocationGroupModalLG(true);
   }
 
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
-    getLocationType();
-    dispatch(getAllCustomers());
-    dispatch(getLocationDetail());
+    // getLocationType();
+    // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locationType, browserLocation]);
 
   // Get All Location Types API
 
-  function createLocationTypes(type) {
-    setbuttonType(type);
-    let requiredCheck = false;
+  function validateLocationTypeDetailsForCreate() {
     if (nameLocationType === "") {
       toast.error("Please Enter Name.");
-      requiredCheck = true;
+      return false;
     }
     if (locationTypeAttribute === "") {
       toast.error("Please Enter Attribute.");
-      requiredCheck = true;
     }
-    if (requiredCheck) {
-      return false;
+    return true;
+  }
+
+  function createLocationTypes(type) {
+    setbuttonType(type);
+
+    const isValidLocationTypeDetails = validateLocationTypeDetailsForCreate();
+    if (isValidLocationTypeDetails) {
+      const customerIds = CustomerGroups.map((data) => data.id);
+
+      const locationTypesDetailsJson = {
+        name: nameLocationType,
+        attribute: locationTypeAttribute,
+        description: descriptionLocationType,
+        customers: customerIds,
+      };
+
+      dispatch(saveLocationType(locationTypesDetailsJson));
     }
-
-    let tempCustomers = [];
-    CustomerGroups &&
-      CustomerGroups?.map((data) => tempCustomers.push(data.id));
-
-    const locationtypeData = {
-      name: nameLocationType,
-      attribute: locationTypeAttribute,
-      description: descriptionLocationType,
-      customers: tempCustomers,
-    };
-    dispatch(saveLocationType(locationtypeData));
   }
 
   useEffect(() => {
@@ -179,7 +176,7 @@ function LocationTypes() {
         setdescriptionLoationType("");
       } else {
         handleClose();
-        dispatch(getLocationTypesList());
+        dispatch(getLocationTypesList(1, PageSize));
       }
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -196,27 +193,22 @@ function LocationTypes() {
     setCustomersOptions(temp);
   }, [allCustomer]);
 
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return allLocationType?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageLocationTypes, allLocationType?.results]);
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    setSearchString(value)
+  }
 
   useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getLocationTypesList(queryString));
-    }
-    else {
-      dispatch(getLocationTypesList());
-    }
-  }, [SearchFilter]);
+    dispatch(getLocationTypesList(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search")
+  }, [debouncedSearch, browserLocation])
 
   useEffect(() => {
+    setCurrentPage(page)
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allLocationType?.results?.map((data) => {
+    setFilteredLocationTypes(allLocationType?.results);
+    allLocationType?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -228,21 +220,26 @@ function LocationTypes() {
     if (CreatedByFilter.length === 0) {
       setLocationTypeCreatedByFilter(tempCreatedBy);
     }
-  }, [allLocationType]);
+  }, [allLocationType, CreatedByFilter]);
 
-  const applyFilter = (event) => {
+  const applyFilter = () => {
+    setPaginationMode("filter")
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
     let queryString = "";
     if (CreatedByFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + CreatedByFilter;
+    }
+    if (AttributeByFilter !== "") {
+      queryString += '&attribute=' + AttributeByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      queryString += '&customer=' + tempCustomers.join(",");
     }
     // setFilterModal(true);
-    dispatch(getLocationTypesList(queryString));
+    setQueryString(queryString)
+    dispatch(getLocationTypesList(1, PageSize, queryString));
     setFilterModal(false);
   };
 
@@ -272,7 +269,7 @@ function LocationTypes() {
         }
       )
       .then((response) => {
-        setcreatedbyLocationTypeEdit(response.data.created_by.username);
+        setcreatedbyLocationTypeEdit(response?.data?.created_by?.username + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
         setlocationTypeAttributeEdit(response.data.attribute);
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);
@@ -301,57 +298,57 @@ function LocationTypes() {
   }
   //End Location Type Delete
 
-  // Start Edit Location function
-  function editLocationType() {
-    let requiredCheck = false;
+  function validateLocationTypeDetailsForEdit() {
     if (nameLocationTypeEdit === "") {
       toast.error("Please Enter Name.");
-      requiredCheck = true;
+      return false;
     }
     if (locationTypeAttributeEdit === "") {
       toast.error("Please Enter Attribute.");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
       return false;
     }
+    return true;
+  }
 
-    let tempCustomers = [];
-    CustomerGroupsEdit &&
-      CustomerGroupsEdit?.map((data) => tempCustomers.push(data.id));
+  // Start Edit Location function
+  function editLocationType() {
+    const isValidLocationTypeDetails = validateLocationTypeDetailsForEdit();
 
-    axios
-      .put(
-        process.env.REACT_APP_BASE_API_URL +
-        `location/accessSingleLocationType/${locationTypeEditId}/`,
-        {
-          name: nameLocationTypeEdit,
-          description: descriptionLocationTypeEdit,
-          attribute: locationTypeAttributeEdit,
-          customers: tempCustomers,
-        },
-        {
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${getAccessToken}`,
-          },
-        }
-      )
-      .then((response) => {
-        setLocationType(response);
-        toast.success("Location Type Updated Succesfully.");
-        handleEditModalClose();
-        dispatch(getLocationTypesList());
-      })
-      .catch((error) => {
-        toast.error("Please Enter Correct Value.");
-      });
+    if (isValidLocationTypeDetails) {
+      const headers = {
+        Accept: "application/json",
+        Authorization: `Bearer ${getAccessToken}`,
+      }
+      const customerIds = CustomerGroupsEdit.map((data) => data.id);
+      const locationTypeDetails = {
+        name: nameLocationTypeEdit,
+        description: descriptionLocationTypeEdit,
+        attribute: locationTypeAttributeEdit,
+        customers: customerIds,
+      };
+      axios
+        .put(
+          process.env.REACT_APP_BASE_API_URL +
+          `location/accessSingleLocationType/${locationTypeEditId}/`,
+          locationTypeDetails,
+          { headers }
+        )
+        .then((response) => {
+          setLocationType(response);
+          toast.success("Location Type Updated Succesfully.");
+          handleEditModalClose();
+          dispatch(getLocationTypesList(1, PageSize));
+        })
+        .catch((error) => {
+          toast.error("Please Enter Correct Value.");
+        });
+    }
   }
 
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    currentTableData?.forEach((data) => {
+    allLocationType?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -380,7 +377,7 @@ function LocationTypes() {
 
   useEffect(() => {
     if (suceessDeleteLocationType === 204) {
-      dispatch(getLocationTypesList());
+      dispatch(getLocationTypesList(1, PageSize));
       handleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -398,7 +395,7 @@ function LocationTypes() {
 
   useEffect(() => {
     if (successSelectedDeleteLocationType === 204) {
-      dispatch(getLocationTypesList());
+      dispatch(getLocationTypesList(1, PageSize));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -437,6 +434,29 @@ function LocationTypes() {
     setlocationTypeAttribute("");
     setnameLocationType("");
   };
+
+  const hanldePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getLocationTypesList(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getLocationTypesList(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getLocationTypesList(page, PageSize));
+    }
+  }
+
+  const handleFilterModal = () => {
+    if (!FilterModal) {
+      setFilterModal(true);
+      dispatch(getAllCustomers());
+      dispatch(getAllCreatedByLocationTypes());
+    } else setFilterModal(false)
+  }
 
   return (
     <LayoutContainer>
@@ -523,20 +543,13 @@ function LocationTypes() {
                       ) && (
                           <Col lg={12} className="my-3">
                             <Form.Label>Assign Customer(s)</Form.Label>
-                            <Multiselect
+                            <CustomMultiSelect
                               options={CustomersOptions}
                               displayValue="name"
                               selectedValues={CustomerGroups}
                               onSelect={(data) => setCustomerGroups(data)}
                               onRemove={(data) => setCustomerGroups(data)}
                             />
-                            <div className="position-relative">
-                              {" "}
-                              <button className="add-location-icon">
-                                {" "}
-                                <img src={addLocation} className alt="" />{" "}
-                              </button>{" "}
-                            </div>
                           </Col>
                         )}
                     </Row>
@@ -618,7 +631,7 @@ function LocationTypes() {
                               setlocationTypeAttributeEdit(e.target.value)
                             }
                           >
-                            <option>Select Attribute </option>
+                            <option>Select Attribute</option>
 
                             <option value="STARTING POINT">
                               Starting Point
@@ -652,20 +665,13 @@ function LocationTypes() {
                         ) && (
                             <Col lg={12} className="my-3">
                               <Form.Label>Assign Customer(s)</Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomersOptions}
                                 displayValue="name"
                                 selectedValues={CustomerGroupsEdit}
                                 onSelect={(data) => setCustomerGroupsEdit(data)}
                                 onRemove={(data) => setCustomerGroupsEdit(data)}
                               />
-                              <div className="position-relative">
-                                {" "}
-                                <button className="add-location-icon">
-                                  {" "}
-                                  <img src={addLocation} className alt="" />{" "}
-                                </button>{" "}
-                              </div>
                             </Col>
                           )}
                       </Col>
@@ -798,7 +804,7 @@ function LocationTypes() {
                       ) && (
                           <Col lg={12} className="my-3">
                             <Form.Label>Assign Customer(s)</Form.Label>
-                            <Multiselect
+                            <CustomMultiSelect
                               options={CustomersOptions}
                               displayValue="name"
                               selectedValues={CustomerGroupsEdit}
@@ -806,13 +812,6 @@ function LocationTypes() {
                               onRemove={(data) => setCustomerGroupsEdit(data)}
                               disable
                             />
-                            <div className="position-relative">
-                              {" "}
-                              <button className="add-location-icon">
-                                {" "}
-                                <img src={addLocation} className alt="" />{" "}
-                              </button>{" "}
-                            </div>
                           </Col>
                         )}
                       <Col lg={6}>
@@ -876,13 +875,15 @@ function LocationTypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)}
+                      // onKeyUp={(e) => setSearchFilter(e.target.value)} 
+                      />
                     </Form.Group>
                     <div className="filter-box">
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setFilterModal(!FilterModal)}
+                        onClick={handleFilterModal}
                       >
                         <HiFilter /> Filter
                       </Button>
@@ -898,24 +899,13 @@ function LocationTypes() {
                             <Row>
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
-                                <Multiselect
+                                <CustomMultiSelect
                                   options={CustomersOptions}
                                   displayValue="name"
                                   selectedValues={CustomersFilter}
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addLocation}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
 
                               <Col lg={12}>
@@ -928,14 +918,29 @@ function LocationTypes() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {LocationTypeCreatedByFilter?.map((data, key) => (
+                                  {createdByLocationTypeList?.map((data, key) => (
                                     <option
                                       key={key}
                                       value={data?.id}
                                     >
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
+                                </Form.Select>
+                              </Col>
+
+
+
+                              <Col lg={12}>
+                                <Form.Label>Attribute</Form.Label>
+                                <Form.Select
+                                  defaultValue={AttributeByFilter}
+                                  onChange={(e) => setAttributeByFilter(e.target.value)}
+                                >
+                                  <option value="">Select Attribute</option>
+                                  <option value="STARTING POINT">Starting Point</option>
+                                  <option value="ENDING POINT">Ending Point</option>
+                                  <option value="DUMPING STATION">Dumping Station</option>
                                 </Form.Select>
                               </Col>
                             </Row>
@@ -962,75 +967,6 @@ function LocationTypes() {
                         </div>
                       ) : null}
                     </div>
-
-                    {/* <Button
-                      variant=""
-                      className="btn btn-filter"
-                      onClick={() => setshowFilterModal(true)}
-                    >
-                      <HiFilter /> Filter
-                    </Button>
-                    <Modal
-                      show={showFilterModal}
-                      className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}
-                    >
-                      <Modal.Header closeButton>
-                        <Modal.Title>Filter Options</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>
-                        <Form>
-                          <Row>
-                            <Col lg={12}>
-                              <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  {allLocationType?.results?.map(
-                                    (data, index) => {
-                                      return (
-                                        <>
-                                          <option value={data.id}>
-                                            {data.name}
-                                          </option>
-                                          <br />
-                                        </>
-                                      );
-                                    }
-                                  )}
-                                </Form.Select>
-                              </Form.Group>
-                            </Col>
-
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
-                              <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
-                              </Form.Select>
-                            </Col>
-                          </Row>
-                        </Form>
-                      </Modal.Body>
-                      <Modal.Footer>
-                        <div className="model-footer-right">
-                          <Button
-                            className="btn-null"
-                            variant=""
-                            onClick={handleFilterModalClose}
-                          >
-                            Reset
-                          </Button>
-                          <Button
-                            className="btn-fill"
-                            variant=""
-                            onClick={handleClose}
-                          >
-                            Apply
-                          </Button>
-                        </div>
-                      </Modal.Footer>
-                    </Modal>  */}
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -1106,8 +1042,8 @@ function LocationTypes() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.length > 0
-                        ? currentTableData?.map((data, index) => {
+                      {allLocationType?.results?.length > 0
+                        ? allLocationType?.results?.map((data, index) => {
                           return (
                             <>
                               <tr>
@@ -1211,11 +1147,11 @@ function LocationTypes() {
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
-                        currentPage={CurrentPageLocationTypes}
-                        totalCount={allLocationType?.results?.length}
+                        currentPage={currentPage}
+                        totalCount={total}
                         pageSize={PageSize}
                         onPageChange={(page) =>
-                          setCurrentPageLocationTypes(page)
+                          hanldePageChange(page)
                         }
                       />
                     </Col>

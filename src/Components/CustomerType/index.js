@@ -76,7 +76,7 @@ const CustomerType = (props) => {
           ? SingleCustomerType.description
           : ""
       );
-      setTypeCreatedBy(SingleCustomerType.created_by.username + ' ' + moment(SingleCustomerType.createdAt).format(
+      setTypeCreatedBy(SingleCustomerType?.created_by?.username + ' ' + moment(SingleCustomerType.createdAt).format(
         "DD-MM-YYYY"
       ));
     }

@@ -52,7 +52,7 @@ function CustomPagination(props) {
       })}
       <Pagination.Item
         onClick={onNext}
-        disabled={currentPage === paginationRange?.length}
+        disabled={currentPage === paginationRange?.at(-1)}
       >
         Next
       </Pagination.Item>
