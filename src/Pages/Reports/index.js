@@ -169,6 +169,7 @@ export default function EnhancedTable() {
     selectedCapacityOptions,
     reportsData
   } = useSelector((state) => state.filterReducer);
+  const authState = useSelector((state) => state.authReducer);
 
   const dispatch = useDispatch();
 
@@ -232,7 +233,9 @@ export default function EnhancedTable() {
         : undefined,
       capacity_100: selectedCapacityOptions?.includes('capacity_100')
         ? 1
-        : undefined
+        : undefined,
+      cid: authState?.AuthData?.user_id ?? undefined
+
     };
 
     return filterQueryParams;
