@@ -113,7 +113,6 @@ export default function MultilevelPieChart({
 
 
   };
-  const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   return (
     <Card sx={{ maxWidth: 345, position: 'relative' }}>
       <CardContent>
@@ -158,7 +157,7 @@ export default function MultilevelPieChart({
           "category": [{
             label: title,
             color: '#fff',
-            category: data.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
+            category: data.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
           }
           ]
         }}
