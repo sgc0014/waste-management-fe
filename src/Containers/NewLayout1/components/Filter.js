@@ -31,6 +31,10 @@ function Filter({ expand, toggleExpand,
     }
   );
 
+  const [selectedCity, setSelectedCity] = useState([])
+  const [selectedZone, setSelectedZone] = useState([])
+  const [selectedVechile, setSelectedVechile] = useState([])
+
 
 
   const handleReset = () => {
@@ -48,6 +52,10 @@ function Filter({ expand, toggleExpand,
       <Where expand={expand} toggleExpand={toggleExpand}
         activeTab={activeTab} setActiveTab={setActiveTab}
         handleReset={handleReset}
+        selectedCity={selectedCity} setSelectedCity={setSelectedCity}
+        selectedZone={selectedZone} setSelectedZone={setSelectedZone}
+        selectedVechile={selectedVechile} setSelectedVechile={setSelectedVechile}
+
       />
       <Divider className={styles.divider} />
 
@@ -66,6 +74,10 @@ function Filter({ expand, toggleExpand,
         handleReset={handleReset}
         stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
         stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+        selectedCity={selectedCity}
+        selectedZone={selectedZone}
+        selectedVechile={selectedVechile}
+
 
       />
       <Divider className={styles.divider} />
