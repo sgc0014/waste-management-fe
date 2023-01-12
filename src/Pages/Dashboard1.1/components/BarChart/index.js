@@ -22,7 +22,7 @@ import Bar2D from 'fusioncharts/viz/bar2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setFilter } from '../../../../Redux/Action/filterAction';
+import { filterStart, onClickChart, setFilter } from '../../../../Redux/Action/filterAction';
 import FilterMenu from './FilterMenu';
 
 // Resolves charts dependancy
@@ -39,18 +39,7 @@ const MenuProps = {
   }
 };
 
-const names = [
-  'Oliver Hansen',
-  'Van Henry',
-  'April Tucker',
-  'Ralph Hubbard',
-  'Omar Alexander',
-  'Carlos Abbott',
-  'Miriam Wagner',
-  'Bradley Wilkerson',
-  'Virginia Andrews',
-  'Kelly Snyder'
-];
+
 
 function getStyles(name, personName, theme) {
   return {
@@ -71,7 +60,8 @@ export default function CardOverview({
   currentValue,
   setCurrentValue,
   dateFilter = false,
-  filterByType=false
+  filterByType = false,
+  name
 }) {
   const theme = useTheme();
 
@@ -110,8 +100,14 @@ export default function CardOverview({
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
 
+  const chartClickEvent = (eventObj, dataObj, filterName) => {
+    console.log('eventObj', eventObj)
+    let label = dataObj?.categoryLabel;
+    dispatch(onClickChart(label, filterName));
+  };
+
   return (
-    <Card sx={{ position: 'relative' }}>
+    <Card sx={{ position: 'relative' }} key={data && data[0] && `${data[0].value} ${name}`}>
       <CardContent>
         <Box sx={{ display: 'flex' }}>
           <div>
@@ -139,13 +135,13 @@ export default function CardOverview({
               <MenuItem disabled value="">
                 <em>Placeholder</em>
               </MenuItem>
-              {options.map((name) => (
+              {options.map((optionName) => (
                 <MenuItem
-                  key={name}
-                  value={name}
-                  style={getStyles(name, personName, theme)}
+                  key={optionName}
+                  value={optionName}
+                  style={getStyles(optionName, personName, theme)}
                 >
-                  {name}
+                  {optionName}
                 </MenuItem>
               ))}
             </Select>
@@ -173,6 +169,8 @@ export default function CardOverview({
           chart: chartConfig,
           data
         }}
+        fcEvent-dataplotClick={(e, d) => chartClickEvent(e, d, name)}
+
       />
 
       <Popover
