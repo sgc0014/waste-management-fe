@@ -23,6 +23,9 @@ import {
   GET_ALL_CREATEDBY_OF_LOCATION_GROUP_SUCCESS,
   GET_ALL_CREATEDBY_OF_LOCATION_GROUP_ERROR,
   GET_ALL_CREATEDBY_OF_LOCATION_GROUP_START,
+  EDIT_LOCATION_REQUEST,
+  EDIT_LOCATION_SUCCESS,
+  EDIT_LOCATION_FAILED,
 } from "../Action/types.js";
 
 const initialState = {
@@ -41,6 +44,7 @@ const initialState = {
   successSelectedDeleteLocationType: {},
   successSelectedDeleteLocationGroup: {},
   successAddLocation: {},
+  successUpdateLocation: false,
 };
 
 const locationReducer = (state = initialState, action) => {
@@ -197,7 +201,21 @@ const locationReducer = (state = initialState, action) => {
         allCreatedByOfLocationGroupError: null,
         createdByLocationGroupList: action.createdByLocationGroupList
       };
-
+    case EDIT_LOCATION_REQUEST:
+      return {
+        ...state,
+        successUpdateLocation: false
+      };
+    case EDIT_LOCATION_SUCCESS:
+      return {
+        ...state,
+        successUpdateLocation: true
+      };
+    case EDIT_LOCATION_FAILED:
+      return {
+        ...state,
+        successUpdateLocation: false
+      }
     default:
       return state;
   }

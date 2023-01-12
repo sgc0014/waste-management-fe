@@ -24,6 +24,9 @@ import {
   GET_ALL_CREATEDBY_OF_LOCATION_GROUP_SUCCESS,
   GET_ALL_CREATEDBY_OF_LOCATION_GROUP_ERROR,
   GET_ALL_CREATEDBY_OF_LOCATION_GROUP_START,
+  EDIT_LOCATION_REQUEST,
+  EDIT_LOCATION_SUCCESS,
+  EDIT_LOCATION_FAILED
 } from "./types.js";
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
@@ -37,6 +40,17 @@ export const getLocationDetail = (page, page_size, queryString = "", searchStrin
 export const getAllLocation = (allLocation) => {
   return { type: GET_ALL_LOCATION_DETAIL, payload: allLocation };
 };
+
+export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
+  axios
+    .put(
+      `location/accessSingleLocation/${id}/`,
+      locationDetailsJson
+    )
+    .then((response) => {
+      return dispatch({ type: EDIT_LOCATION_SUCCESS, payload: response });
+    });
+}
 
 // Get location group lists
 export const getLocationGroupsList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
@@ -317,5 +331,8 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: DELETE_SELECTED_LOCATION_TYPE, payload: {} }),
     dispatch({ type: DELETE_SELECTED_LOCATION_GROUP, payload: {} }),
     dispatch({ type: SUCCESS_ADD_LOCATION_DETAIL, payload: {} }),
+    dispatch({ type: EDIT_LOCATION_REQUEST, payload: {} }),
+    dispatch({ type: EDIT_LOCATION_SUCCESS, payload: {} }),
+    dispatch({ type: EDIT_LOCATION_FAILED, payload: {} }),
   ]);
 };
