@@ -12,7 +12,7 @@ import MapBox from './components/MapBox';
 function AverageChart(props) {
   const [currentValue, setCurrentValue] = useState('Average Bin');
 
-  const { averageBin, averageLift } = props;
+  const { averageBin, averageLift, name } = props;
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -35,6 +35,8 @@ function AverageChart(props) {
       setCurrentValue={setCurrentValue}
       options={['Average Bin', 'Average Lift']}
       filterByType={true}
+      name={name}
+
     />
   );
 }
@@ -45,7 +47,7 @@ function VechileChart(props) {
     vechileBin,
     vechileLift,
     vechileWorkingDays,
-    vechileWorkingHours, } = props;
+    vechileWorkingHours, name } = props;
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -70,6 +72,8 @@ function VechileChart(props) {
       setCurrentValue={setCurrentValue}
       options={['Bins Collected', 'Lift Completed', 'Working Days', 'Working Hours']}
       dateFilter
+      name={name}
+
     />
   );
 }
@@ -77,7 +81,7 @@ function TotalChart(props) {
   const [currentValue, setCurrentValue] = useState('Active');
 
   const {
-    liftData,
+    liftData, name
   } = props;
   const chartSource = {
     chart: {
@@ -103,6 +107,8 @@ function TotalChart(props) {
       currentValue={currentValue}
       setCurrentValue={setCurrentValue}
       options={['Active', 'InActive']}
+      name={name}
+
     />
   );
 }
@@ -127,6 +133,7 @@ function Dashboard() {
     selectBinColorOptions,
     selectBinSizeOptions,
     selectedVechile,
+    group_by,
     vechilePerformance: { vechileBin,
       vechileLift,
       vechileWorkingDays,
@@ -275,6 +282,8 @@ function Dashboard() {
   console.log('selectedRange?.name', selectedRange?.name)
   const selectedFilterRange = selectedRange?.name ?
     selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : ''
+
+  const name = group_by?.name.toLowerCase().includes('vehicle') ? 'selectedVechile' : group_by?.name.toLowerCase().includes('city') ? 'selectedCity' : 'selectedZone'
   return (
     <div>
       <LayoutContainer>
@@ -309,7 +318,7 @@ function Dashboard() {
                 options={liftData?.map((el) => ({
                   name: el['LABEL']
                 }))}
-                name={'selectedVechile'}
+                name={name}
                 handleFilter={handleFilter}
                 filterTitle={'Select Vechile'}
                 currentFilterStateData={selectedVechile}
@@ -332,7 +341,7 @@ function Dashboard() {
                 options={liftData?.map((el) => ({
                   name: el['LABEL']
                 }))}
-                name={'selectedVechile'}
+                name={name}
                 handleFilter={handleFilter}
                 filterTitle={'Select Vechile'}
                 currentFilterStateData={selectedVechile}
@@ -444,12 +453,16 @@ function Dashboard() {
               <AverageChart
                 averageBin={averageBin}
                 averageLift={averageLift}
+                name={name}
+
               />
             </Grid>}
             {/* Total Vehicle */}
             {totalVechile && <Grid item xs={6} md={4}>
               <TotalChart
                 liftData={liftData}
+                name={name}
+
               />
             </Grid>}
             {/* Vehicle Performance */}
@@ -459,6 +472,8 @@ function Dashboard() {
                 vechileLift={vechileLift}
                 vechileWorkingDays={vechileWorkingDays}
                 vechileWorkingHours={vechileWorkingHours}
+                name={name}
+
               />
             </Grid>}
           </Grid>
