@@ -179,7 +179,18 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: positionData
+
+    data: [{
+      label: 'Bin Position',
+      value:
+        _.chain(positionData)
+          .filter((item) => !_.isNil(item['value']))
+          .map((item) => item['value'])
+          .sum()
+          .value() ?? 0
+      ,
+      category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+    }]
   };
   const colorSource = {
     chart: {
@@ -191,7 +202,18 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: colorData
+    data: [{
+      label: 'Bin Color',
+      value:
+        _.chain(colorData)
+          .filter((item) => !_.isNil(item['value']))
+          .map((item) => item['value'])
+          .sum()
+          .value() ?? 0
+      ,
+
+      category: colorData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+    }]
   };
   const sizeSource = {
     chart: {
@@ -203,7 +225,18 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: sizeData
+    data: [{
+      label: 'Bin Size',
+      value:
+        _.chain(sizeData)
+          .filter((item) => !_.isNil(item['value']))
+          .map((item) => item['value'])
+          .sum()
+          .value() ?? 0
+      ,
+
+      category: sizeData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+    }]
   };
   const capacitySource = {
     chart: {
@@ -215,7 +248,18 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: capacityData
+    data: [{
+      label: 'Bin Capacity',
+      value:
+        _.chain(capacityData)
+          .filter((item) => !_.isNil(item['value']))
+          .map((item) => item['value'])
+          .sum()
+          .value() ?? 0
+      ,
+
+      category: capacityData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+    }]
   };
 
 
@@ -385,6 +429,8 @@ function Dashboard() {
 
               />
             </Grid>}
+            {console.log('positionData', positionData)}
+
           </Grid>
           <Grid
             container

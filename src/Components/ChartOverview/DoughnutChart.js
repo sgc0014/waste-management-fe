@@ -22,7 +22,7 @@ import Doughnut2D from 'fusioncharts/viz/doughnut2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart, onClickChart1 } from '../../Redux/Action/filterAction';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -109,7 +109,7 @@ export default function CardOverview({
   };
 
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={total}>
       <CardContent>
         <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
