@@ -26,14 +26,22 @@ import axios from '../../axiosConfig1';
 
 export const onClickChart = (label, name) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
-  //if filterState[name] === 1 it means solo vechile is selected so reset it
-  if (filterState[name].includes(label) && filterState[name].length > 1) {
-    dispatch(setFilter({ name: name, value: [label] }));
+  if (filterState[name].includes(label)) {
+
+    //if filterState[name] === 1 it means solo vechile is selected so reset it
+    if (filterState[name].length > 1) {
+      dispatch(setFilter({ name: name, value: [label] }));
+
+    } else {
+      dispatch(setFilter({ name: name, value: [] }));
+
+    }
   } else {
-    dispatch(setFilter({ name: name, value: [] }));
+    dispatch(setFilter({ name: name, value: [label] }));
   }
   dispatch(filterStart());
 };
+
 export const setFilter = (data) => ({
   type: SET_FILTER,
   payload: data

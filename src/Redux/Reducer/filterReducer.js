@@ -63,32 +63,10 @@ const initialState = {
   ],
 
   positionData: [
-    {
-      label: 'position_open_sum',
-      value: 0
-    },
-    {
-      label: 'position_close_sum',
-      value: 0
-    }
+
   ],
   colorData: [
-    {
-      label: 'color_green',
-      value: 0
-    },
-    {
-      label: 'color_blue',
-      value: 0
-    },
-    {
-      label: 'color_orange',
-      value: 0
-    },
-    {
-      label: 'color_unknown',
-      value: 0
-    }
+
   ],
   capacityData: [],
   sizeData: [],
