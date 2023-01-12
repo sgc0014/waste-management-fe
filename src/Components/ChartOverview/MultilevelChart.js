@@ -63,7 +63,7 @@ export default function MultilevelPieChart({
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { group_by,selectedVechile } = useSelector((state) => state.filterReducer);
+  const { group_by, selectedVechile } = useSelector((state) => state.filterReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -149,6 +149,8 @@ export default function MultilevelPieChart({
             "piebordercolor": "#FFFFFF",
             "labelPosition": "inside",
             "baseFontSize": "12",
+            "piefillalpha": "100",
+
           },
           "category": [{
             label: title,
