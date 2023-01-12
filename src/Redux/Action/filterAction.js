@@ -26,15 +26,11 @@ import axios from '../../axiosConfig1';
 
 export const onClickChart = (label, name) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
-  if (filterState[name].includes(label)) {
-    dispatch(
-      setFilter({
-        name: name,
-        value: filterState[name].filter((el) => el !== String(label))
-      })
-    );
-  } else {
+  //if filterState[name] === 1 it means solo vechile is selected so reset it
+  if (filterState[name].includes(label) && filterState[name].length > 1) {
     dispatch(setFilter({ name: name, value: [label] }));
+  } else {
+    dispatch(setFilter({ name: name, value: [] }));
   }
   dispatch(filterStart());
 };
@@ -112,14 +108,14 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           params: {
             ...filterParams,
             plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
-            cid: 1 ?? undefined
+            cid: authState?.AuthData?.user_id ?? undefined
           }
         }),
         axios.get(`api/zone_list`, {
           params: {
             ...filterParams,
             plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
-            cid: 1 ?? undefined
+            cid: authState?.AuthData?.user_id ?? undefined
           },
 
 
@@ -292,13 +288,13 @@ export const filterStart = () => async (dispatch, getState) => {
 
     ] = await Promise.all([
       axios.get(`api/lift_count`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
+        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
 
       }),
       axios.get(`api/bin_count`, {
         params: {
           ...queryParams,
-          cid: 1 ?? undefined
+          cid: authState?.AuthData?.user_id ?? undefined
         },
 
       }),
@@ -307,25 +303,25 @@ export const filterStart = () => async (dispatch, getState) => {
           ...queryParams,
           page: 1,
           offset: 100,
-          cid: 1 ?? undefined
+          cid: authState?.AuthData?.user_id ?? undefined
         }
       }),
       axios.get(`api/filter`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
+        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
 
       }),
       axios.get(`api/avg_bin_lift`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
+        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
 
       }),
       axios.get(`api/vehicle_performance`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
+        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
 
       }),
       axios.get(`api/city_polygon_list`, {
         params: {
           ...queryParams,
-          cid: 1 ?? undefined
+          cid: authState?.AuthData?.user_id ?? undefined
         },
 
 
@@ -333,7 +329,7 @@ export const filterStart = () => async (dispatch, getState) => {
       axios.get(`api/zone_polygon_list`, {
         params: {
           ...queryParams,
-          cid: 1 ?? undefined
+          cid: authState?.AuthData?.user_id ?? undefined
         },
 
       }),
@@ -440,7 +436,9 @@ export const filterReport =
             page: page ?? reportsData.page,
             offset: offset ?? reportsData.limit,
             order,
-            sort
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+
           }
         });
 
@@ -451,7 +449,9 @@ export const filterReport =
             page: page ?? reportsData.page,
             limit: offset ?? reportsData.limit,
             order,
-            sort
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+
           })
         );
       } catch (error) {

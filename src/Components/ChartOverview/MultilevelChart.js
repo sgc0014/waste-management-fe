@@ -63,7 +63,7 @@ export default function MultilevelPieChart({
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { group_by } = useSelector((state) => state.filterReducer);
+  const { group_by,selectedVechile } = useSelector((state) => state.filterReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -108,10 +108,7 @@ export default function MultilevelPieChart({
     //prevent other chart click
     if (label && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('capacity'))) {
       // dispatch(onClickChart(label, name));
-
     }
-
-
   };
   return (
     <Card sx={{ maxWidth: 345, position: 'relative' }}>
@@ -157,6 +154,7 @@ export default function MultilevelPieChart({
           "category": [{
             label: title,
             color: '#fff',
+            value: total,
             category: data.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
           }
           ]
