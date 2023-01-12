@@ -307,7 +307,7 @@ function Cities() {
   }, [currentAction]);
 
   useEffect(() => {
-    if (allCustomerNamesList.length > 0) {
+    if (allCustomerNamesList?.length > 0) {
       setCustomerOptions(allCustomerNamesList);
     }
   }, [allCustomerNamesList]);
