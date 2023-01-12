@@ -36,7 +36,7 @@ import { FormControlLabel, FormGroup, Popover, Typography } from '@mui/material'
 import { Stack } from '@mui/system';
 import _, { uniq } from 'lodash';
 import LayoutContainer from '../../Containers/NewLayout1';
-import axios1 from '../../axiosConfig2';
+import axios1 from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
 
