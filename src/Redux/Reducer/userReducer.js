@@ -121,7 +121,8 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         allCustomerUsers: action.payload,
-        currentAction: action.type
+        currentAction: action.type,
+        total: action.payload.total,
       };
 
     case GET_ALL_SERVICE_PROVIDER_ADMINS:

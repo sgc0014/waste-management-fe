@@ -287,6 +287,7 @@ function Location() {
       toast.error("Please enter name");
       return false;
     }
+    console.log("Location type---->",locationType);
     if (locationType === "") {
       toast.error("Please select location type");
       return false;
@@ -738,7 +739,7 @@ function Location() {
                             value={locationType}
                             onChange={(e) => setlocationType(e.target.value)}
                           >
-                            <option>Select Type</option>
+                            <option value="">Select Type</option>
                             {allLocationType?.results?.map((data, index) => {
                               return (
                                 <option key={index} value={data.id}>
