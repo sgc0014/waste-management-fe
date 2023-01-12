@@ -106,7 +106,7 @@ export default function MultilevelPieChart({
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
 
     const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
-    console.log('eventObj', eventObj, groupBy, label)
+    console.log('eventObj', eventObj, groupBy, label, name)
 
     //prevent click on chart center from activating action
     if (
@@ -115,7 +115,7 @@ export default function MultilevelPieChart({
       //check if category is clicked or outer layer is clicked(vechile,zone,city)
     ) {
       if (label
-        && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('capacity'))) {
+        && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('color') || label.toLowerCase().includes('capacity'))) {
 
         dispatch(onClickChart(label, name));
       } else {
