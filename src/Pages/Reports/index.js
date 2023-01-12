@@ -178,13 +178,13 @@ export default function EnhancedTable() {
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+      : !!zones.length ? zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`) : undefined;
 
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : destinations.reduce(
+      : !!destinations.length ? destinations.reduce(
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
+      ) : undefined;
 
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce(
@@ -192,16 +192,16 @@ export default function EnhancedTable() {
       )
       : !!vechiles.length
         ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-        : [];
+        : undefined;
 
 
 
 
     const filterQueryParams = {
       bin_type: 'Waste_Bin_Lift',
-      zone_list: "'" + finalZone + "'",
-      city_list: "'" + finalCity + "'",
-      plate_id_list: "'" + finalVechile + "'",
+      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+      city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
       green_count: selectBinColorOptions?.includes('green_count')

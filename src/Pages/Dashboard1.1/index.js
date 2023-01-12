@@ -17,7 +17,8 @@ function AverageChart(props) {
     chart: {
       showLabels: '0',
       alignCaptionWithCanvas: '0',
-      theme: 'fusion'
+      theme: 'fusion',
+      color: 'red'
     },
   };
 
@@ -216,7 +217,7 @@ function Dashboard() {
     },
     data: capacityData
   };
-  
+
 
 
   const handleFilter = (value, name) => {
