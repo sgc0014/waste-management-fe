@@ -42,6 +42,10 @@ function EditLocationModel(props) {
     }, []);
 
     useEffect(() => {
+        setCustomerIds(customerGroups.map((data) => data.id));
+    }, [customerGroups]);
+
+    useEffect(() => {
         setLocationName(locationDetails?.name);
         setLocationType(locationDetails?.locationType || "");
         setDescription(locationDetails?.description)
@@ -272,21 +276,23 @@ function EditLocationModel(props) {
                     <Button
                         className="btn-fill"
                         variant=""
-                        onClick={() => props.onSave({
-                            locationName,
-                            description,
-                            address,
-                            coords,
-                            geofenceRadius,
-                            locationType,
-                            customerIds,
-                        })}
+                        onClick={() => {
+                            props.onSave({
+                                locationName,
+                                description,
+                                address,
+                                coords,
+                                geofenceRadius,
+                                locationType,
+                                customerIds,
+                            })
+                        }}
                     >
                         Save
                     </Button>
                 </div>
             </Modal.Footer>
-        </Modal>
+        </Modal >
     );
 }
 
