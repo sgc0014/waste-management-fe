@@ -21,7 +21,7 @@ import locationicon from "../../assets/images/locationicon.svg";
 import "../../Css/LocationTable.css";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
-import { toast } from 'react-toastify';
+import { validateLocationDetails } from "../../helpers/Validation.js";
 
 
 function AddLocationModel(props) {
@@ -89,24 +89,6 @@ function AddLocationModel(props) {
             customers: customerIds,
         }
     };
-
-    const validateLocationDetails = (locationDetailsProps = {}) => {
-        const { locationName, address, locationType } = locationDetailsProps;
-
-        if (locationName === "") {
-            toast.error("Please enter name");
-            return false;
-        }
-        if (locationType === "") {
-            toast.error("Please select location type");
-            return false;
-        }
-        if (address === "") {
-            toast.error("Please enter address");
-            return false;
-        }
-        return true;
-    }
 
     function createLocation() {
         const isValidLocationDetails = validateLocationDetails({ locationName, address, locationType });
@@ -197,7 +179,6 @@ function AddLocationModel(props) {
                                         as="textarea"
                                         placeholder="Short Description Here (50 words)"
                                         style={{ height: "150px" }}
-                                        // defaultValue={Description}
                                         value={description}
                                         onChange={(e) => setDescription(e.target.value)}
                                     />
@@ -278,6 +259,7 @@ function AddLocationModel(props) {
                         variant=""
                         onClick={() => {
                             createLocation();
+                            props?.setAddLocationBtnType("save&add");
                             resetForm();
                         }}
                     >
@@ -288,6 +270,7 @@ function AddLocationModel(props) {
                         variant=""
                         onClick={() => {
                             createLocation();
+                            props?.setAddLocationBtnType("add");
                             resetForm();
                         }}
                     >

@@ -26,47 +26,68 @@ import {
   GET_ALL_CREATEDBY_OF_LOCATION_GROUP_START,
   EDIT_LOCATION_REQUEST,
   EDIT_LOCATION_SUCCESS,
-  EDIT_LOCATION_FAILED
+  EDIT_LOCATION_FAILED,
 } from "./types.js";
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
-export const getLocationDetail = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  var baseurl = `/location/allLocations/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
-  axios
-    .get(baseurl)
-    .then((response) => dispatch(getAllLocation(response.data)));
-}
+export const getLocationDetail =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    var baseurl =
+      `/location/allLocations/?` +
+      queryString +
+      (searchString ? `&q=${searchString}` : ``) +
+      (page && page_size ? `&page=${page}&page_size=${page_size}` : ``);
+    axios
+      .get(baseurl)
+      .then((response) => dispatch(getAllLocation(response.data)));
+  };
 
 export const getAllLocation = (allLocation) => {
   return { type: GET_ALL_LOCATION_DETAIL, payload: allLocation };
 };
 
 export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
-  axios
-    .put(
-      `location/accessSingleLocation/${id}/`,
-      locationDetailsJson
-    )
-    .then((response) => {
-      return dispatch({ type: EDIT_LOCATION_SUCCESS, payload: response });
-    });
-}
+  try {
+    axios
+      .put(`location/accessSingleLocation/${id}/`, locationDetailsJson)
+      .then((response) => {
+        return dispatch({ type: EDIT_LOCATION_SUCCESS, payload: response });
+      });
+  } catch (err) {
+    return dispatch({ type: EDIT_LOCATION_FAILED, payload: err });
+  }
+};
 
 // Get location group lists
-export const getLocationGroupsList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
-  axios
-    .get(`/location/allLocationGroups/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllLocationGroups(response.data)));
+export const getLocationGroupsList =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) =>
+    axios
+      .get(
+        `/location/allLocationGroups/?` +
+          queryString +
+          (searchString ? `&q=${searchString}` : ``) +
+          (page && page_size ? `&page=${page}&page_size=${page_size}` : ``)
+      )
+      .then((response) => dispatch(getAllLocationGroups(response.data)));
 
 export const getAllLocationGroups = (allLocationGroups) => {
   return { type: GET_ALL_LOCATION_GROUP_DETAIL, payload: allLocationGroups };
 };
 
 // Get location types
-export const getLocationTypesList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
-  axios
-    .get("/location/allLocationTypes/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllLocationTypes(response.data)));
+export const getLocationTypesList =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) =>
+    axios
+      .get(
+        "/location/allLocationTypes/?" +
+          queryString +
+          (searchString ? `&q=${searchString}` : ``) +
+          (page && page_size ? `&page=${page}&page_size=${page_size}` : ``)
+      )
+      .then((response) => dispatch(getAllLocationTypes(response.data)));
 
 export const getAllLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
@@ -124,10 +145,10 @@ export const saveLocationToGroup = (data) => (dispatch) =>
   axios
     .post(
       "/location/addLocationToGroup/" +
-      data.locationId +
-      "/" +
-      data.groupId +
-      "/"
+        data.locationId +
+        "/" +
+        data.groupId +
+        "/"
     )
     .then((response) => dispatch(getSavedLocationToGroup(response.data)));
 

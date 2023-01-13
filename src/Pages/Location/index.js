@@ -6,7 +6,6 @@ import {
   Container,
   Button,
   Nav,
-  Modal,
   Table,
   Dropdown,
 } from "react-bootstrap";
@@ -26,34 +25,30 @@ import CustomPagination from "../../CustomPagination";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getLocationTypesList,
-  getLocationTypesListByCustomer,
   getLocationDetail,
   getLocationGroupsList,
   saveLocationToGroup,
   setInitialVal,
   deleteLocationByModelId,
   deleteSelectedLocations,
-  saveLocation,
   getAllCreatedByLocation,
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import AddLocationModel from './AddLocationModel';
-import EditLocationModel from './EditLocationModel';
-import { updateLocationDetail } from './../../Redux/Action/locationAction';
+import AddLocationModel from "./AddLocationModel";
+import EditLocationModel from "./EditLocationModel";
+import { updateLocationDetail } from "./../../Redux/Action/locationAction";
 import ViewLocationModel from "./ViewLocationModel.js";
 import DeleteLocationModel from "./DeleteLocationModel.js";
+import { FilterLocationModel } from "./FilterLocationModel.js";
+import { validateLocationDetails } from "../../helpers/Validation.js";
+import { DeleteAllLocationModel } from "./DeleteAllLocationModel.js";
 
 let PageSize = 10;
 
 function Location() {
   const dispatch = useDispatch();
-
-  const [show, setShow] = useState(false);
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
 
   const {
     allLocation,
@@ -63,126 +58,119 @@ function Location() {
     successSelectedDeleteLocation,
     successAddLocation,
     createdByLocationList,
+    allLocationGroup,
   } = useSelector((state) => state.locationReducer);
 
+  const [typeModalStatus, setTypeModalStatus] = useState(false);
+  const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
+    useState(false);
 
-
-  const [visibilityAddLocationModel, setVisibilityAddLocationModel] = useState(false);
-
-  const [visibilityEditLocationModel, setVisibilityEditLocationModel] = useState(false);
+  const [visibilityEditLocationModel, setVisibilityEditLocationModel] =
+    useState(false);
   const [locationDetailsForEdit, setLocationDetailsForEdit] = useState({});
 
-
-  const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState(false);
-  const [visibilityViewLocationModel, setVisibilityViewLocationModel] = useState(false);
+  const [addLocationTypeModelBase, setAddLocationTypeModelBase] =
+    useState(false);
+  const [visibilityViewLocationModel, setVisibilityViewLocationModel] =
+    useState(false);
   const [locationDetailsForView, setLocationDetailsForView] = useState({});
 
-  const [visibilityDeleteLocationModel, setVisibilityDeleteLocationModel] = useState(false);
+  const [visibilityDeleteLocationModel, setVisibilityDeleteLocationModel] =
+    useState(false);
   const [locationDetailsForDelete, setLocationDetailsForDelete] = useState({});
 
-  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] = useState(false);
+  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
+    useState(false);
 
-  const { total = 0, page = 1 } = allLocation
-  const { allCustomer, allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { successUpdateLocation } = useSelector((state) => state.locationReducer);
-  const handleEditModalClose = () => setshowEditModal(false);
-  const handleDeleteModalClose = () => setshowDeleteModal(false);
+  const { total = 0, page = 1 } = allLocation;
+  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const { successUpdateLocation } = useSelector(
+    (state) => state.locationReducer
+  );
   const handleLocationGroupModalCloseLG = () =>
     setshowLocationGroupModalLG(false);
   const handleGroupModalClose = () => setshowGroupModal(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
   const [showGroupModal, setshowGroupModal] = useState(false);
-  const [showDeleteModalLT, setshowDeleteModalLT] = useState(false);
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
+    useState(false);
   const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [showPopup, setshowPopup] = useState(false);
-  const [showDeleteModal, setshowDeleteModal] = useState(false);
-  const [showEditModal, setshowEditModal] = useState(false);
-  const [address, setAddress] = useState("");
-  const [locationName, setLocationName] = useState("");
-  const [locationType, setlocationType] = useState("");
-  const [geofenceRadius, setgeofenceRadius] = useState(500);
-  const [description, setDescription] = useState("");
   const [coords, setcoords] = useState({ lat: "", lng: "" });
-  const [getAccessToken, setAccessToken] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const [viewAction, setviewAction] = useState(false);
-  const [editAction, seteditAction] = useState(false);
-  const [addressEdit, setAddressEdit] = useState("");
-  const [nameEdit, setNameEdit] = useState("");
-  const [locationTypeEdit, setLocationTypeEdit] = useState("");
-  const [locationTypeEditName, setlocationTypeEditName] = useState("");
-  const [geofenceRadiusEdit, setgeofenceRadiusEdit] = useState(500);
-  const [descriptionEdit, setDescriptionEdit] = useState("");
-  const [createdbyEdit, setCreatedbyEdit] = useState("");
-  const [customerEdit, setCustomersEdit] = useState("");
-  const [deleteIdByModel, setDeleteIdByModel] = useState("");
   const [editId, setEditId] = useState("");
   const [locationGroup, setLocationGroup] = useState("");
-  const [currentFormType, setcurrentFormType] = useState("");
   const [CheckboxList, setCheckboxList] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocation, setSelectedLocation] = useState([]);
-  const [customerGroups, setCustomerGroups] = useState([]);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
-  const [EditCustomerGroups, setEditCustomerGroups] = useState([]);
   const [LocationTypeFilter, setLocationTypeFilter] = useState("");
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
-  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
+    useState([]);
   const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
   const debouncedSearch = useDebounce(searchString, 600);
 
+  const handleSaveLocationGroup = () => {
+    if (locationGroup !== "") {
+      const requestData = { locationId: editId, groupId: locationGroup };
+      dispatch(saveLocationToGroup(requestData));
+    } else {
+      toast.error("Please select location group");
+    }
+  };
+
   const generateQueryString = (queryObject = {}) => {
-    let queryString = '';
+    let queryString = "";
 
     for (const key in queryObject) {
       const value = queryObject[key];
       queryString += `&${key} = ${value}`;
     }
     return queryString;
-  }
+  };
 
   const applyFilter = () => {
-    setPaginationMode("filter")
+    setPaginationMode("filter");
     const customerIds = CustomersFilter.map((data) => data.id);
 
     const queryObject = {
       location_type: LocationTypeFilter,
       created_by: CreatedByFilter,
-      customer: customerIds.join(",")
+      customer: customerIds.join(","),
     };
     let queryString = generateQueryString(queryObject);
 
-    setQueryString(queryString)
+    setQueryString(queryString);
     dispatch(getLocationDetail(1, PageSize, queryString));
     setFilterModal(false);
   };
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    setSearchString(value)
-  }
+    setSearchString(value);
+  };
 
   useEffect(() => {
     dispatch(getLocationDetail(1, PageSize, "", debouncedSearch));
-    setPaginationMode("search")
+    setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch])
+  }, [debouncedSearch]);
 
   useEffect(() => {
-    setCurrentPage(page)
+    setCurrentPage(page);
 
     if (
-      LocationTypeAndCreatedByFilter.length === 0
-      && Object.keys(allLocation).length !== 0
+      LocationTypeAndCreatedByFilter.length === 0 &&
+      Object.keys(allLocation).length !== 0
     ) {
       setLocationTypeAndCreatedByFilter(allLocation);
     }
@@ -216,10 +204,10 @@ function Location() {
   const handleAddLocationTypeHide = (type) => {
     setVisibilityAddLocationTypeModel(false);
     if (type === "EDIT") {
-      setVisibilityEditLocationModel(true)
+      setVisibilityEditLocationModel(true);
     }
     if (type === "ADD") {
-      setVisibilityAddLocationModel(true)
+      setVisibilityAddLocationModel(true);
     }
   };
 
@@ -266,32 +254,16 @@ function Location() {
     }
   }, [CheckboxList]);
 
-  // <!---- start add group in view location --->
-  const handleAddToGroup = () => {
-    setshowGroupModal(true);
-  };
-
-
-  const validateLocationDetails = (locationDetailsProps = {}) => {
-    const { locationName, address, locationType } = locationDetailsProps;
-
-    if (locationName === "") {
-      toast.error("Please enter name");
-      return false;
-    }
-    if (locationType === "") {
-      toast.error("Please select location type");
-      return false;
-    }
-    if (address === "") {
-      toast.error("Please enter address");
-      return false;
-    }
-    return true;
-  }
-
   const generateLocationDetailsJson = (locationDetailsProps = {}) => {
-    const { locationName, description, address, coords = {}, geofenceRadius, locationType, customerIds } = locationDetailsProps;
+    const {
+      locationName,
+      description,
+      address,
+      coords = {},
+      geofenceRadius,
+      locationType,
+      customerIds,
+    } = locationDetailsProps;
     const { lat, lng } = coords;
 
     return {
@@ -303,20 +275,13 @@ function Location() {
       geofence_radius: geofenceRadius,
       type: locationType,
       customers: customerIds,
-    }
+    };
   };
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
       toast.success("Location Added Sucessfully.");
-      if (AddLocationBtnType === "save&add") {
-        setLocationName("");
-        setAddress("");
-        setlocationType("");
-        setDescription("");
-        setgeofenceRadius(500);
-        setCustomerGroups([]);
-      } else {
+      if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
       }
       dispatch(setInitialVal());
@@ -325,8 +290,12 @@ function Location() {
       }
       dispatch(getAllCustomerNamesList());
       dispatch(getLocationDetail(1, PageSize, "", ""));
-
-    } else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
+    } else if (
+      successAddLocation.status === 409 ||
+      successAddLocation.status === 404 ||
+      successAddLocation.status === 400 ||
+      successAddLocation.status === 500
+    ) {
       toast.error(successAddLocation.data.detail);
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -335,12 +304,12 @@ function Location() {
 
   // Start Handle Location Edit
   function handleLocationEdit(locationDetails) {
-    setLocationDetailsForEdit(locationDetails)
+    setLocationDetailsForEdit(locationDetails);
   }
   // End Handle Location Edit
 
   function handleLocationView(locationDetails) {
-    setLocationDetailsForView(locationDetails)
+    setLocationDetailsForView(locationDetails);
   }
 
   // Start Edit Location function
@@ -348,13 +317,14 @@ function Location() {
     const isValidLocationDetails = validateLocationDetails(locationDetails);
     if (isValidLocationDetails) {
       const locationDetailsJson = generateLocationDetailsJson(locationDetails);
-      dispatch(updateLocationDetail(locationDetailsForEdit?.id, locationDetailsJson));
+      dispatch(
+        updateLocationDetail(locationDetailsForEdit?.id, locationDetailsJson)
+      );
       if (successUpdateLocation) {
         toast.success("Location Updated Sucessfully.");
         dispatch(getLocationDetail(1, PageSize, "", ""));
         setVisibilityEditLocationModel(false);
       }
-
     }
   }
   // End Edit Location function
@@ -364,18 +334,12 @@ function Location() {
     setshowPopup(val);
   };
 
-  function handleNewLocationType() {
-    // handleShow();
-    handleClose();
-    setshowDeleteModalLT(true);
-  }
   // End Edit Data Model Location
 
   const getLocation = () => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(showPosition);
     } else {
-      // x.innerHTML = "Geolocation is not supported by this browser.";
       alert("Geolocation is not supported by this browser.");
     }
   };
@@ -394,14 +358,11 @@ function Location() {
   useEffect(() => {
     if (deleteLocationById === 204) {
       dispatch(getLocationDetail(1, PageSize, "", ""));
-      handleDeleteModalClose();
-      handleEditModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Location Successfully Deleted");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deleteLocationById]);
-
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -428,16 +389,10 @@ function Location() {
   };
   /* end checkbox */
 
-  function cancelButtonLT(value, type = "") {
-    setcurrentFormType(type);
-    if (type === "edit") {
-      setVisibilityEditLocationModel(false);
+  function cancelButtonLT(type = "") {
+    if (type === "addtype") {
+      setVisibilityAddLocationTypeModel(true);
     }
-    if (type === "add") {
-      setVisibilityAddLocationModel(false);
-    }
-    // setCancelValue(value);
-    handleNewLocationType();
     if (selectAllLocation) {
       setSelectAllLocation(false);
     } else {
@@ -446,7 +401,7 @@ function Location() {
   }
 
   function handleCreateNewLocationTypeShow(type) {
-    setAddLocationTypeModelBase(type)
+    setAddLocationTypeModelBase(type);
     if (type === "EDIT") {
       setVisibilityEditLocationModel(false);
     }
@@ -479,10 +434,10 @@ function Location() {
     if (page !== currentPage) {
       setCurrentPage(page);
       switch (paginationMode) {
-        case 'search':
+        case "search":
           dispatch(getLocationDetail(page, PageSize, "", searchString));
           break;
-        case 'filter':
+        case "filter":
           dispatch(getLocationDetail(page, PageSize, queryString, ""));
           break;
         default:
@@ -490,16 +445,16 @@ function Location() {
           break;
       }
     }
-  }
+  };
 
   const handleFilterModal = () => {
     if (!FilterModal) {
-      setFilterModal(true)
+      setFilterModal(true);
       dispatch(getAllCustomerNamesList());
       dispatch(getLocationTypesList());
       dispatch(getAllCreatedByLocation());
-    } else setFilterModal(false)
-  }
+    } else setFilterModal(false);
+  };
 
   return (
     <LayoutContainer>
@@ -513,8 +468,9 @@ function Location() {
               <AddLocationModel
                 visibility={visibilityAddLocationModel}
                 onHide={() => setVisibilityAddLocationModel(false)}
-                createNewType={() => handleCreateNewLocationTypeShow('ADD')}
+                createNewType={() => handleCreateNewLocationTypeShow("ADD")}
                 onCancel={() => setVisibilityAddLocationModel(false)}
+                setAddLocationBtnType={setAddLocationBtnType}
               />
               <EditLocationModel
                 visibility={visibilityEditLocationModel}
@@ -531,11 +487,17 @@ function Location() {
                 onCancel={() => setVisibilityViewLocationModel(false)}
                 onEdit={() => {
                   setVisibilityViewLocationModel(false);
-                  handleLocationEdit(locationDetailsForView)
+                  handleLocationEdit(locationDetailsForView);
                   setVisibilityEditLocationModel(true);
                   setLocationDetailsForView({});
                 }}
+                showGroupModal={showGroupModal}
+                setshowGroupModal={setshowGroupModal}
                 locationDetails={locationDetailsForView}
+                setLocationGroup={setLocationGroup}
+                allLocationGroup={allLocationGroup}
+                handleGroupModalClose={handleGroupModalClose}
+                handleSaveLocationGroup={handleSaveLocationGroup}
               />
             </Col>
           </Row>
@@ -543,7 +505,6 @@ function Location() {
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
-                {/* <div className="loader"></div> */}
                 <div className="table-top">
                   <div className="table-top-left" id>
                     <Form.Group className="search-box">
@@ -553,12 +514,8 @@ function Location() {
                         placeholder="Search"
                         value={searchString}
                         onChange={(e) => handleSearch(e.target.value)}
-                      // onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
                     </Form.Group>
-                    {/* <Button variant="" className="btn btn-filter" onClick={() => setFilterModal(true)}>
-                      <HiFilter /> Filter
-                    </Button> */}
                     <div className="filter-box">
                       <Button
                         variant=""
@@ -567,85 +524,21 @@ function Location() {
                       >
                         <HiFilter /> Filter
                       </Button>
-                      {FilterModal ? (
-                        <div className="filter-model filter-model-detail">
-                          <div className="filter-header">
-                            <h3>Filter Options</h3>
-                          </div>
-                          <div className="filter-body">
-                            <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <CustomMultiSelect
-                                  options={allCustomerNamesList}
-                                  displayValue="customer_name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                              </Col>
-                              <Col lg={12}>
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={LocationTypeFilter}
-                                  onChange={(e) =>
-                                    setLocationTypeFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Type</option>
-                                  {allLocationType?.results?.map((data, index) => {
-                                    return (
-                                      <option key={index} value={data.id}>
-                                        {data.name}
-                                      </option>
-                                    );
-                                  })}
-                                </Form.Select>
-                              </Col>
-                              <Col lg={12}>
-                                <Form.Label>Created By</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={CreatedByFilter}
-                                  onChange={(e) =>
-                                    setCreatedByFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Created By</option>
-                                  {createdByLocationList?.map((data, key) => (
-                                    <option
-                                      key={key}
-                                      value={data?.id}
-                                    >
-                                      {data?.username}
-                                    </option>
-                                  ))}
-                                </Form.Select>
-                              </Col>
-                            </Row>
-                          </div>
-                          <div className="filter-footer modal-footer">
-                            <div className="model-footer-left"></div>
-                            <div className="model-footer-right">
-                              <button
-                                type="button"
-                                class="btn-null btn"
-                                onClick={() => resetFilter()}
-                              >
-                                Cancel
-                              </button>
-                              <button
-                                type="button"
-                                class="btn-fill btn"
-                                onClick={() => applyFilter()}
-                              >
-                                Apply
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      ) : null}
+                      {FilterModal && (
+                        <FilterLocationModel
+                          allCustomerNamesList={allCustomerNamesList}
+                          CustomersFilter={CustomersFilter}
+                          setCustomersFilter={setCustomersFilter}
+                          LocationTypeFilter={LocationTypeFilter}
+                          setLocationTypeFilter={setLocationTypeFilter}
+                          allLocationType={allLocationType}
+                          CreatedByFilter={CreatedByFilter}
+                          setCreatedByFilter={setCreatedByFilter}
+                          createdByLocationList={createdByLocationList}
+                          resetFilter={resetFilter}
+                          applyFilter={applyFilter}
+                        />
+                      )}
                     </div>
                   </div>
                   <div className="table-top-right">
@@ -654,7 +547,7 @@ function Location() {
                         <div>
                           <span>{CheckboxListCount}</span> Selected
                         </div>
-                        {CheckIsItAccessible("delete", "location") ? (
+                        {CheckIsItAccessible("delete", "location") && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -662,13 +555,11 @@ function Location() {
                           >
                             Delete Selected
                           </Button>
-                        ) : (
-                          ""
                         )}
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "location_group") ? (
+                        {CheckIsItAccessible("add", "location_group") && (
                           <CustomizedButton
                             onClick={() => {
                               openLocationGroupModal();
@@ -677,42 +568,43 @@ function Location() {
                             icon={addIconColor}
                             name="Add Group"
                           />
-                        ) : (
-                          ""
                         )}
-                        {CheckIsItAccessible("add", "location_type") ? (
+                        {CheckIsItAccessible("add", "location_type") && (
                           <CustomizedButton
                             variant=""
                             className="btn btn-opacity"
                             onClick={() => {
                               cancelButtonLT("addtype");
+                              setTypeModalStatus(true);
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                          // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                           />
-                        ) : (
-                          ""
                         )}
-                        {CheckIsItAccessible("add", "location") ? (
+                        {CheckIsItAccessible("add", "location") && (
                           <CustomizedButton
                             variant=""
                             className="btn btn-fill"
                             onClick={() => {
                               setVisibilityAddLocationModel(true);
-                              if (!CheckIsItAccessible("assignCustomer", "location")) {
+                              if (
+                                !CheckIsItAccessible(
+                                  "assignCustomer",
+                                  "location"
+                                )
+                              ) {
                                 dispatch(getLocationTypesList());
                               }
                               dispatch(getLocationGroupsList());
                               dispatch(getAllCustomerNamesList());
                               setFilterModal(false);
+                              setTypeModalStatus(false);
                             }}
                             icon={addIconColor}
                             name="Add Location"
                           />
-                        ) : (
-                          ""
                         )}
                       </>
                     )}
@@ -732,7 +624,9 @@ function Location() {
                         <th>location Name</th>
                         <th>TYPE</th>
                         <th>ADDRESS</th>
-                        {CheckIsItAccessible("menu", "customer") && <th>customer(s)</th>}
+                        {CheckIsItAccessible("menu", "customer") && (
+                          <th>customer(s)</th>
+                        )}
                         <th>DESCRIPTION (OPTIONAL)</th>
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -740,7 +634,7 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
-                      {allLocation?.results?.length > 0 ?
+                      {allLocation?.results?.length > 0 ? (
                         allLocation?.results?.map((data, index) => {
                           return (
                             <tr key={index}>
@@ -759,38 +653,45 @@ function Location() {
                               <td>
                                 <p className="address-data">{data.address}</p>
                               </td>
-                              {CheckIsItAccessible("menu", "customer") && <td>
-                                <div className="customer-box">
-                                  <span
-                                    className="customer-list mb-1"
-                                    onClick={() => visiblePopup(index)}
-                                  >
-                                    {data.customers.map((cust, index) => {
-                                      if (index < 4) {
-                                        return <><span key={index}>{cust.name}</span><br /></>;
-                                      } else return null;
-                                    })}
-                                  </span>
-                                  {showPopup === index &&
-                                    data.customers.length > 4 ? (
-                                    <div>
-                                      <ul className="customer-list-box">
-                                        {data.customers.map((cust, key) => {
+                              {CheckIsItAccessible("menu", "customer") && (
+                                <td>
+                                  <div className="customer-box">
+                                    <span
+                                      className="customer-list mb-1"
+                                      onClick={() => visiblePopup(index)}
+                                    >
+                                      {data.customers.map((cust, index) => {
+                                        if (index < 4) {
                                           return (
-                                            <li key={key}>
-                                              <span className="customer-list mb-1">
+                                            <>
+                                              <span key={index}>
                                                 {cust.name}
                                               </span>
-                                            </li>
+                                              <br />
+                                            </>
                                           );
-                                        })}
-                                      </ul>
-                                    </div>
-                                  ) : (
-                                    ""
-                                  )}
-                                </div>
-                              </td>}
+                                        } else return null;
+                                      })}
+                                    </span>
+                                    {showPopup === index &&
+                                    data.customers.length > 4 && (
+                                      <div>
+                                        <ul className="customer-list-box">
+                                          {data.customers.map((cust, key) => {
+                                            return (
+                                              <li key={key}>
+                                                <span className="customer-list mb-1">
+                                                  {cust.name}
+                                                </span>
+                                              </li>
+                                            );
+                                          })}
+                                        </ul>
+                                      </div>
+                                    )}
+                                  </div>
+                                </td>
+                              )}
                               <td>
                                 <p className="description-data">
                                   {data.description}
@@ -806,7 +707,10 @@ function Location() {
                               </td>
                               <td>
                                 <Dropdown className="action-dropdown">
-                                  <Dropdown.Toggle variant="" id="dropdown-basic">
+                                  <Dropdown.Toggle
+                                    variant=""
+                                    id="dropdown-basic"
+                                  >
                                     {" "}
                                     Action{" "}
                                   </Dropdown.Toggle>
@@ -816,7 +720,9 @@ function Location() {
                                         href="#"
                                         onClick={() => {
                                           handleLocationView(data);
+                                          setEditId(data?.id);
                                           setVisibilityViewLocationModel(true);
+                                          setshowGroupModal(false);
                                         }}
                                       >
                                         View
@@ -830,6 +736,7 @@ function Location() {
                                         onClick={() => {
                                           setVisibilityEditLocationModel(true);
                                           handleLocationEdit(data);
+                                          setTypeModalStatus(false);
                                         }}
                                       >
                                         Edit{" "}
@@ -837,12 +744,17 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible("delete", "location") ? (
+                                    {CheckIsItAccessible(
+                                      "delete",
+                                      "location"
+                                    ) ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
-                                          setLocationDetailsForDelete(data)
-                                          setVisibilityDeleteLocationModel(true)
+                                          setLocationDetailsForDelete(data);
+                                          setVisibilityDeleteLocationModel(
+                                            true
+                                          );
                                         }}
                                       >
                                         {" "}
@@ -856,14 +768,16 @@ function Location() {
                               </td>
                             </tr>
                           );
-                        }) :
+                        })
+                      ) : (
                         <tr>
                           <td colSpan="9">
                             <div className="no-record-found">
                               <p>no record found</p>
                             </div>
                           </td>
-                        </tr>}
+                        </tr>
+                      )}
                     </tbody>
                   </Table>
                   <Row>
@@ -902,19 +816,19 @@ function Location() {
           <AddType
             show={visibilityAddLocationTypeModel}
             handleClose={() => {
-              handleAddLocationTypeHide(addLocationTypeModelBase);
+              !typeModalStatus
+                ? handleAddLocationTypeHide(addLocationTypeModelBase)
+                : setVisibilityAddLocationTypeModel(false);
             }}
             handleAddLocation={() => setVisibilityAddLocationTypeModel(false)}
           />
         </Col>
         <Col lg={12}>
-          {showLocationGroupModalLG ? (
+          {showLocationGroupModalLG && (
             <AddGroup
               show={showLocationGroupModalLG}
               handleClose={handleLocationGroupModalCloseLG}
             />
-          ) : (
-            ""
           )}
         </Col>
       </div>
@@ -929,40 +843,11 @@ function Location() {
           setVisibilityDeleteLocationModel(false);
         }}
       />
-      {/* END DELETE MODAL */}
-      {/* START EDIT MODAL */}
-      <Modal
-        className="delete-location"
-        show={ShowMultipleDeleteModal}
-        onHide={handleMultipleDeleteModalClose}
-      >
-        <Modal.Header closeButton>
-          {" "}
-          <Modal.Title>Delete Location</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {" "}
-          Are you sure you want to delete all selected Location?
-        </Modal.Body>
-        <Modal.Footer>
-          <Button
-            variant=""
-            className="btn-null"
-            onClick={handleMultipleDeleteModalClose}
-          >
-            {" "}
-            Cancel
-          </Button>
-          <Button
-            variant=""
-            className="delete"
-            onClick={handleMultipleLocationDelete}
-          >
-            Delete
-          </Button>
-        </Modal.Footer>
-      </Modal>
-      {/* END EDIT MODAL */}
+      <DeleteAllLocationModel
+        ShowMultipleDeleteModal={ShowMultipleDeleteModal}
+        handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
+        handleMultipleLocationDelete={handleMultipleLocationDelete}
+      />
       <ToastContainer />
     </LayoutContainer>
   );
