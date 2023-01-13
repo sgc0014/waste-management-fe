@@ -88,13 +88,18 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
 
   const { selectedDate } = filterState;
+  let cid;
+  if (authState?.AuthData && !authState?.AuthData?.is_admin) {
+    cid = authState?.AuthData?.user_id ?? undefined
+  }
+
 
   const filterParams = {
     occurence_from: selectedDate?.dateFrom ?? '1000-01-01',
-    occurence_to: selectedDate?.dateTo ?? '3000-01-01'
+    occurence_to: selectedDate?.dateTo ?? '3000-01-01',
+    cid: cid
   };
   try {
-    console.log()
     if (
       !authState?.AuthData?.is_admin ||
       !authState?.AuthData?.is_customer_admin
@@ -116,7 +121,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           params: {
             ...filterParams,
             plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
-            cid: authState?.AuthData?.user_id ?? undefined
+            cid
           }
         }),
         axios.get(`api/zone_list`, {
@@ -268,7 +273,7 @@ export const filterQueryParams = (authState, filterState,) => {
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
     show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined,
-    group_by: group_by ? group_by?.value : undefined
+    group_by: group_by ? group_by?.value : undefined,
   };
 
   return params;
@@ -329,7 +334,7 @@ export const filterStart = () => async (dispatch, getState) => {
       axios.get(`api/city_polygon_list`, {
         params: {
           ...queryParams,
-          cid: authState?.AuthData?.user_id ?? undefined
+          cid: authState?.AuthData && !authState?.AuthData?.is_admin ? authState?.AuthData?.user_id : undefined ?? undefined
         },
 
 
