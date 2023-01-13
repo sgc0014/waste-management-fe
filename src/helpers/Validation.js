@@ -101,3 +101,21 @@ export const contractMapCoverageValidation = (contractMapCoverageProps) => {
   }
   return true;
 };
+
+export const validateLocationDetails = (locationDetailsProps = {}) => {
+  const { locationName, address, locationType } = locationDetailsProps;
+
+  if (locationName === "") {
+    toast.error("Please enter name");
+    return false;
+  }
+  if (locationType === "") {
+    toast.error("Please select location type");
+    return false;
+  }
+  if (address === "") {
+    toast.error("Please enter address");
+    return false;
+  }
+  return true;
+};
