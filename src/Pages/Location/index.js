@@ -32,18 +32,18 @@ import {
   deleteLocationByModelId,
   deleteSelectedLocations,
   getAllCreatedByLocation,
-} from "../../Redux/Action/locationAction.js";
-import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
+} from "../../Redux/Action/locationAction";
+import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import AddLocationModel from "./AddLocationModel";
-import EditLocationModel from "./EditLocationModel";
+import useDebounce from "../../Components/useDebounce/useDebounce";
 import { updateLocationDetail } from "./../../Redux/Action/locationAction";
-import ViewLocationModel from "./ViewLocationModel.js";
-import DeleteLocationModel from "./DeleteLocationModel.js";
-import { FilterLocationModel } from "./FilterLocationModel.js";
-import { validateLocationDetails } from "../../helpers/Validation.js";
-import { DeleteAllLocationModel } from "./DeleteAllLocationModel.js";
+import { validateLocationDetails } from "../../helpers/Validation";
+import AddLocationModal from "./AddLocationModal";
+import DeleteAllLocationModal from "./DeleteAllLocationModal";
+import DeleteLocationModal from "./DeleteLocationModal";
+import EditLocationModal from "./EditLocationModal";
+import FilterLocationModal from "./FilterLocationModal";
+import ViewLocationModal from "./ViewLocationModal";
 
 let PageSize = 10;
 
@@ -62,20 +62,27 @@ function Location() {
   } = useSelector((state) => state.locationReducer);
 
   const [typeModalStatus, setTypeModalStatus] = useState(false);
-  const [visibilityAddLocationModel, setVisibilityAddLocationModel] = useState(false);
+  const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
+    useState(false);
 
-  const [visibilityEditLocationModel, setVisibilityEditLocationModel] = useState(false);
+  const [visibilityEditLocationModel, setVisibilityEditLocationModel] =
+    useState(false);
   const [locationDetailsForEdit, setLocationDetailsForEdit] = useState({});
 
-  const [visibilityViewLocationModel, setVisibilityViewLocationModel] = useState(false);
+  const [visibilityViewLocationModel, setVisibilityViewLocationModel] =
+    useState(false);
   const [locationDetailsForView, setLocationDetailsForView] = useState({});
 
-  const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] = useState(false);
-  const [visibilityDeleteLocationModel, setVisibilityDeleteLocationModel] = useState(false);
+  const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] =
+    useState(false);
+  const [visibilityDeleteLocationModel, setVisibilityDeleteLocationModel] =
+    useState(false);
   const [locationDetailsForDelete, setLocationDetailsForDelete] = useState({});
 
-  const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState(false);
-  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] = useState(false);
+  const [addLocationTypeModelBase, setAddLocationTypeModelBase] =
+    useState(false);
+  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
+    useState(false);
 
   const { total = 0, page = 1 } = allLocation;
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
@@ -106,7 +113,8 @@ function Location() {
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
-  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
+    useState([]);
   const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
@@ -120,6 +128,29 @@ function Location() {
     } else {
       toast.error("Please select location group");
     }
+  };
+
+  const onDeleteLocationModalHide = () => {
+    setVisibilityDeleteLocationModel(false);
+    if (deleteLocationTypeModelBase === "EDIT") {
+      setVisibilityEditLocationModel(true);
+    } else if (deleteLocationTypeModelBase === "VIEW") {
+      setVisibilityViewLocationModel(true);
+    }
+  };
+
+  const onDeleteLocationModalCancel = () => {
+    setVisibilityDeleteLocationModel(false);
+    if (deleteLocationTypeModelBase === "EDIT") {
+      setVisibilityEditLocationModel(true);
+    } else if (deleteLocationTypeModelBase === "VIEW") {
+      setVisibilityViewLocationModel(true);
+    }
+  };
+
+  const onDeleteLocationModalDelete = () => {
+    dispatch(deleteLocationByModelId(locationDetailsForDelete?.id));
+    setVisibilityDeleteLocationModel(false);
   };
 
   const generateQueryString = (queryObject = {}) => {
@@ -459,14 +490,14 @@ function Location() {
               <Header />
             </Col>
             <Col lg={12}>
-              <AddLocationModel
+              <AddLocationModal
                 visibility={visibilityAddLocationModel}
                 onHide={() => setVisibilityAddLocationModel(false)}
                 createNewType={() => handleCreateNewLocationTypeShow("ADD")}
                 onCancel={() => setVisibilityAddLocationModel(false)}
                 setAddLocationBtnType={setAddLocationBtnType}
               />
-              <EditLocationModel
+              <EditLocationModal
                 visibility={visibilityEditLocationModel}
                 onSave={(locationDetails) => editLocation(locationDetails)}
                 onHide={() => setVisibilityEditLocationModel(false)}
@@ -476,11 +507,11 @@ function Location() {
                   setLocationDetailsForDelete(data);
                   setVisibilityDeleteLocationModel(true);
                   setVisibilityEditLocationModel(false);
-                  setDeleteLocationTypeModelBase('EDIT');
+                  setDeleteLocationTypeModelBase("EDIT");
                 }}
                 locationDetails={locationDetailsForEdit}
               />
-              <ViewLocationModel
+              <ViewLocationModal
                 visibility={visibilityViewLocationModel}
                 onHide={() => setVisibilityViewLocationModel(false)}
                 onCancel={() => setVisibilityViewLocationModel(false)}
@@ -494,7 +525,7 @@ function Location() {
                   setLocationDetailsForDelete(data);
                   setVisibilityDeleteLocationModel(true);
                   setVisibilityViewLocationModel(false);
-                  setDeleteLocationTypeModelBase('VIEW');
+                  setDeleteLocationTypeModelBase("VIEW");
                 }}
                 showGroupModal={showGroupModal}
                 setshowGroupModal={setshowGroupModal}
@@ -530,7 +561,7 @@ function Location() {
                         <HiFilter /> Filter
                       </Button>
                       {FilterModal && (
-                        <FilterLocationModel
+                        <FilterLocationModal
                           allCustomerNamesList={allCustomerNamesList}
                           CustomersFilter={CustomersFilter}
                           setCustomersFilter={setCustomersFilter}
@@ -585,7 +616,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                          // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
@@ -839,30 +870,13 @@ function Location() {
       </div>
 
       {/* START DELETE MODAL */}
-      <DeleteLocationModel
+      <DeleteLocationModal
         visibility={visibilityDeleteLocationModel}
-        onHide={() => {
-          setVisibilityDeleteLocationModel(false);
-          if (deleteLocationTypeModelBase === 'EDIT') {
-            setVisibilityEditLocationModel(true);
-          } else if (deleteLocationTypeModelBase === 'VIEW') {
-            setVisibilityViewLocationModel(true);
-          }
-        }}
-        onCancel={() => {
-          setVisibilityDeleteLocationModel(false)
-          if (deleteLocationTypeModelBase === 'EDIT') {
-            setVisibilityEditLocationModel(true);
-          } else if (deleteLocationTypeModelBase === 'VIEW') {
-            setVisibilityViewLocationModel(true);
-          }
-        }}
-        onDelete={() => {
-          dispatch(deleteLocationByModelId(locationDetailsForDelete?.id));
-          setVisibilityDeleteLocationModel(false);
-        }}
+        onHide={onDeleteLocationModalHide}
+        onCancel={onDeleteLocationModalCancel}
+        onDelete={onDeleteLocationModalDelete}
       />
-      <DeleteAllLocationModel
+      <DeleteAllLocationModal
         ShowMultipleDeleteModal={ShowMultipleDeleteModal}
         handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
         handleMultipleLocationDelete={handleMultipleLocationDelete}

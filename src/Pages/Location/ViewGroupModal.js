@@ -1,6 +1,6 @@
 import { Button, Form } from "react-bootstrap";
 
-export const ViewGroupModel=(props)=>{
+export default function ViewGroupModal(props){
     return (
       <div className="location-add-group-model">
         <div className="modal-header-add-group">

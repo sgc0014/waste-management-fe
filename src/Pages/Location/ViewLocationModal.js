@@ -13,7 +13,7 @@ import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import { CheckIsItAccessible } from "../../Helper";
-import { ViewGroupModel } from "./ViewGroupModel";
+import ViewGroupModal from "./ViewGroupModal";
 
 function ViewLocationModel(props) {
   const { locationDetails } = props;
@@ -87,7 +87,7 @@ function ViewLocationModel(props) {
         <Form>
           <Row>
             {props?.showGroupModal && (
-              <ViewGroupModel
+              <ViewGroupModal
                 setLocationGroup={props?.setLocationGroup}
                 allLocationGroup={props?.allLocationGroup}
                 handleGroupModalClose={props?.handleGroupModalClose}
