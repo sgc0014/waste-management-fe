@@ -701,7 +701,7 @@ function Location() {
                                           return (
                                             <>
                                               <span key={index}>
-                                                {cust.name}
+                                                {cust?.customer_name}
                                               </span>
                                               <br />
                                             </>

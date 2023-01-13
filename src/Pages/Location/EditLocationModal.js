@@ -23,7 +23,6 @@ function EditLocationModel(props) {
     const { locationDetails } = props;
 
     const dispatch = useDispatch();
-
     const { allLocationType } = useSelector((state) => state.locationReducer);
     const { allCustomerNamesList } = useSelector((state) => state.userReducer);
 
@@ -36,26 +35,29 @@ function EditLocationModel(props) {
     const [coords, setCoords] = useState({});
     const [customerIds, setCustomerIds] = useState([]);
     const [customerGroups, setCustomerGroups] = useState([]);
+    useEffect(() => {
+        dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
+    },[customerIds])
 
     useEffect(() => {
         dispatch(getAllCustomerNamesList());
-    }, []);
-
+    }, []);    
     useEffect(() => {
+        const customer_ids = locationDetails?.customers?.map((data) => data.id)
+        setCustomerIds(customer_ids)
         setLocationName(locationDetails?.name);
-        setLocationType(locationDetails?.locationType || "");
+        setLocationType(locationDetails?.type || "");
         setDescription(locationDetails?.description)
         setAddress(locationDetails?.address)
         setCreatedBy(locationDetails?.created_by?.username + " " + moment(locationDetails?.createdAt).format("DD-MM-YYYY"))
         setGeofenceRadius(500)
         setCoords({ lat: locationDetails?.latitude, lng: locationDetails?.longitude })
-        setCustomerIds(locationDetails?.customers)
         setCustomerGroups(
-            (customerIds?.map((customerId) => {
-                let result = allCustomerNamesList.results.find((data) => data.id === customerId)
+            (customer_ids?.map((customerId) => {
+                let result = allCustomerNamesList?.find((data) => data.id === customerId)
                 return {
-                    id: result.id,
-                    name: result.customer_name,
+                    id: result?.id,
+                    customer_name: result?.customer_name,
                 }
             }))
         )
@@ -63,7 +65,6 @@ function EditLocationModel(props) {
 
     const handleAssignCustomer = (selectedCustomerList = []) => {
         setCustomerGroups(selectedCustomerList);
-
         const customerIds = selectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
         if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
             dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
@@ -139,8 +140,8 @@ function EditLocationModel(props) {
                                 </Form.Label>
                                 <Form.Select
                                     aria-label="Default select example"
-                                    defaultValue={locationType}
-                                    value={locationType}
+                                    defaultValue={locationType?.id}
+                                    value={locationType?.id}
                                     onChange={(e) => setLocationType(e.target.value)}
                                 >
                                     <option>Select Type</option>
@@ -151,7 +152,7 @@ function EditLocationModel(props) {
                                                     key={index}
                                                     value={locationTypeDetails.id}
                                                     selected={
-                                                        locationType === locationTypeDetails.id
+                                                        locationType?.id === locationTypeDetails.id
                                                     }
                                                 >
                                                     {locationTypeDetails.name}{" "}
@@ -272,21 +273,23 @@ function EditLocationModel(props) {
                     <Button
                         className="btn-fill"
                         variant=""
-                        onClick={() => props.onSave({
-                            locationName,
-                            description,
-                            address,
-                            coords,
-                            geofenceRadius,
-                            locationType,
-                            customerIds,
-                        })}
+                        onClick={() => {
+                            props.onSave({
+                                locationName,
+                                description,
+                                address,
+                                coords,
+                                geofenceRadius,
+                                locationType,
+                                customerIds,
+                            })
+                        }}
                     >
                         Save
                     </Button>
                 </div>
             </Modal.Footer>
-        </Modal>
+        </Modal >
     );
 }
 
