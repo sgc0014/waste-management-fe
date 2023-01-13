@@ -264,7 +264,7 @@ function EditLocationModel(props) {
                         <Button
                             className="btn-outline"
                             variant=""
-                            onClick={props.onDelete}
+                            onClick={() => props.onDelete(locationDetails)}
                         >
                             Delete
                         </Button>

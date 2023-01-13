@@ -62,25 +62,20 @@ function Location() {
   } = useSelector((state) => state.locationReducer);
 
   const [typeModalStatus, setTypeModalStatus] = useState(false);
-  const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
-    useState(false);
+  const [visibilityAddLocationModel, setVisibilityAddLocationModel] = useState(false);
 
-  const [visibilityEditLocationModel, setVisibilityEditLocationModel] =
-    useState(false);
+  const [visibilityEditLocationModel, setVisibilityEditLocationModel] = useState(false);
   const [locationDetailsForEdit, setLocationDetailsForEdit] = useState({});
 
-  const [addLocationTypeModelBase, setAddLocationTypeModelBase] =
-    useState(false);
-  const [visibilityViewLocationModel, setVisibilityViewLocationModel] =
-    useState(false);
+  const [visibilityViewLocationModel, setVisibilityViewLocationModel] = useState(false);
   const [locationDetailsForView, setLocationDetailsForView] = useState({});
 
-  const [visibilityDeleteLocationModel, setVisibilityDeleteLocationModel] =
-    useState(false);
+  const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] = useState(false);
+  const [visibilityDeleteLocationModel, setVisibilityDeleteLocationModel] = useState(false);
   const [locationDetailsForDelete, setLocationDetailsForDelete] = useState({});
 
-  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
-    useState(false);
+  const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState(false);
+  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] = useState(false);
 
   const { total = 0, page = 1 } = allLocation;
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
@@ -111,8 +106,7 @@ function Location() {
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
-  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
-    useState([]);
+  const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] = useState([]);
   const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
@@ -478,7 +472,12 @@ function Location() {
                 onHide={() => setVisibilityEditLocationModel(false)}
                 createNewType={() => handleCreateNewLocationTypeShow("EDIT")}
                 onCancel={() => setVisibilityEditLocationModel(false)}
-                onDelete={() => setVisibilityEditLocationModel(false)}
+                onDelete={(data) => {
+                  setLocationDetailsForDelete(data);
+                  setVisibilityDeleteLocationModel(true);
+                  setVisibilityEditLocationModel(false);
+                  setDeleteLocationTypeModelBase('EDIT');
+                }}
                 locationDetails={locationDetailsForEdit}
               />
               <ViewLocationModel
@@ -490,6 +489,12 @@ function Location() {
                   handleLocationEdit(locationDetailsForView);
                   setVisibilityEditLocationModel(true);
                   setLocationDetailsForView({});
+                }}
+                onDelete={(data) => {
+                  setLocationDetailsForDelete(data);
+                  setVisibilityDeleteLocationModel(true);
+                  setVisibilityViewLocationModel(false);
+                  setDeleteLocationTypeModelBase('VIEW');
                 }}
                 showGroupModal={showGroupModal}
                 setshowGroupModal={setshowGroupModal}
@@ -580,7 +585,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
@@ -674,21 +679,21 @@ function Location() {
                                       })}
                                     </span>
                                     {showPopup === index &&
-                                    data.customers.length > 4 && (
-                                      <div>
-                                        <ul className="customer-list-box">
-                                          {data.customers.map((cust, key) => {
-                                            return (
-                                              <li key={key}>
-                                                <span className="customer-list mb-1">
-                                                  {cust.name}
-                                                </span>
-                                              </li>
-                                            );
-                                          })}
-                                        </ul>
-                                      </div>
-                                    )}
+                                      data.customers.length > 4 && (
+                                        <div>
+                                          <ul className="customer-list-box">
+                                            {data.customers.map((cust, key) => {
+                                              return (
+                                                <li key={key}>
+                                                  <span className="customer-list mb-1">
+                                                    {cust.name}
+                                                  </span>
+                                                </li>
+                                              );
+                                            })}
+                                          </ul>
+                                        </div>
+                                      )}
                                   </div>
                                 </td>
                               )}
@@ -836,8 +841,22 @@ function Location() {
       {/* START DELETE MODAL */}
       <DeleteLocationModel
         visibility={visibilityDeleteLocationModel}
-        onHide={() => setVisibilityDeleteLocationModel(false)}
-        onCancel={() => setVisibilityDeleteLocationModel(false)}
+        onHide={() => {
+          setVisibilityDeleteLocationModel(false);
+          if (deleteLocationTypeModelBase === 'EDIT') {
+            setVisibilityEditLocationModel(true);
+          } else if (deleteLocationTypeModelBase === 'VIEW') {
+            setVisibilityViewLocationModel(true);
+          }
+        }}
+        onCancel={() => {
+          setVisibilityDeleteLocationModel(false)
+          if (deleteLocationTypeModelBase === 'EDIT') {
+            setVisibilityEditLocationModel(true);
+          } else if (deleteLocationTypeModelBase === 'VIEW') {
+            setVisibilityViewLocationModel(true);
+          }
+        }}
         onDelete={() => {
           dispatch(deleteLocationByModelId(locationDetailsForDelete?.id));
           setVisibilityDeleteLocationModel(false);

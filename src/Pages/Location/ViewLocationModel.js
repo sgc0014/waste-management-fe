@@ -43,8 +43,8 @@ function ViewLocationModel(props) {
     setAddress(locationDetails?.address);
     setCreatedBy(
       locationDetails?.created_by?.username +
-        " " +
-        moment(locationDetails?.createdAt).format("DD-MM-YYYY")
+      " " +
+      moment(locationDetails?.createdAt).format("DD-MM-YYYY")
     );
     setGeofenceRadius(500);
     setCoords({
@@ -224,7 +224,7 @@ function ViewLocationModel(props) {
         </div>
         <div className="model-footer-right">
           {CheckIsItAccessible("delete", "location") && (
-            <Button className="btn-outline" variant="" onClick={props.onDelete}>
+            <Button className="btn-outline" variant="" onClick={() => { props.onDelete(locationDetails) }}>
               Delete
             </Button>
           )}
