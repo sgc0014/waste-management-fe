@@ -1,3 +1,4 @@
+import { Favorite, FavoriteBorder } from '@mui/icons-material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CloseIcon from '@mui/icons-material/Close';
 import DirectionsCarFilledIcon from '@mui/icons-material/DirectionsCarFilled';
@@ -6,16 +7,38 @@ import FmdGoodIcon from '@mui/icons-material/FmdGood';
 import SearchIcon from '@mui/icons-material/Search';
 import {
   Button,
+  Checkbox,
+  FormControl,
   Grid,
   IconButton,
   InputAdornment,
+  InputLabel,
+  ListItemText,
+  MenuItem,
   Typography as MuiTypography,
+  OutlinedInput,
+  Select,
   TextField,
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
 import React, { Fragment, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import darkCharger from '../../../../../assets/images/darkCharger.svg'
+import successCharger from '../../../../../assets/images/successCharger.svg'
+import darkBar from '../../../../../assets/images/darkBar.svg'
+import sucessBar from '../../../../../assets/images/sucessBar.svg'
+
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250,
+    },
+  },
+};
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -38,7 +61,7 @@ const Typography5 = styled(MuiTypography, {
   fontSize: '11px',
   fontWeight: 400,
   lineHeight: '21.45px',
-  color: '#B5B5C3'
+  color: active ? theme.palette.success.main : '#B5B5C3'
 }));
 
 const Typography4 = styled(MuiTypography, {
@@ -90,6 +113,33 @@ function DestinationFilter({
     <Grid container spacing={1}>
       <Grid
         item
+        xs={6}
+        sx={{
+          borderRight: '1px solid #EBEBEB',
+          paddingRight: '15px'
+        }}
+      >
+        <FavoriteSection />
+      </Grid>
+      <Grid
+        item
+        xs={6}
+        sx={{
+          borderRight: '1px solid #EBEBEB',
+          paddingRight: '15px'
+        }}
+      >
+        <CitySection
+          selectedCity={selectedCity}
+          destinations={destinations}
+          searchCity={searchCity}
+          setSearchCity={setSearchCity}
+          handleSelectAll={handleSelectAll}
+          setSelectedCity={setSelectedCity}
+        />
+      </Grid>
+      {/* <Grid
+        item
         xs={4}
         sx={{
           borderRight: '1px solid #EBEBEB',
@@ -131,11 +181,235 @@ function DestinationFilter({
           handleSelectAll={handleSelectAll}
           setSearchVechile={setSearchVechile}
         />
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 }
+const FavoriteSection = () => {
+  const [personName, setPersonName] = React.useState([]);
 
+  const handleChange = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setPersonName(
+      // On autofill we get a stringified value.
+      typeof value === 'string' ? value.split(',') : value,
+    );
+  };
+
+  const names = [
+    'Oliver Hansen',
+    'Van Henry',
+    'April Tucker',
+    'Ralph Hubbard',
+    'Omar Alexander',
+    'Carlos Abbott',
+    'Miriam Wagner',
+    'Bradley Wilkerson',
+    'Virginia Andrews',
+    'Kelly Snyder',
+  ];
+
+
+
+  return (
+    <Fragment>
+      <FavoriteHeader />
+      <Box
+        display="flex"
+        flexDirection={'column'}
+        gap={'24px'}
+        sx={{
+          height: '348px',
+          overflow: 'auto'
+        }}
+      >
+        <Box display="flex" alignItems={'center'} justifyContent={'space-between'}>
+
+          <Box display="flex" alignItems={'center'} gap={'12px'}>
+            <Box
+              display="flex"
+              justifyContent={'center'}
+              alignItems="center"
+              width="48px"
+              borderRadius={'12px'}
+              height="48px"
+              bgcolor="#F8F8F8"
+              sx={{
+                border: '1px solid',
+                borderColor: 'success.main'
+              }}
+            >
+              <img src={successCharger}
+                sx={{
+                  color: 'success.main',
+                  width: '90px',
+                  height: '40px'
+                }}
+              />
+            </Box>
+            <Box display={'flex'} flexDirection={'column'}   >
+              <Typography4 color={'success.main'}>123 </Typography4>
+              <Typography4 sx={{ fontSize: '12px', fontWeight: '500' }} color={'grey1.main'}>123 (1) city (1) vehicle</Typography4>
+
+            </Box>
+
+          </Box>
+          <FormControl sx={{ m: 1, width: 300 }}>
+            <Select
+              labelId="demo-multiple-checkbox-label"
+              id="demo-multiple-checkbox"
+              multiple
+              value={personName}
+              onChange={handleChange}
+              input={<OutlinedInput label="Tag" />}
+              renderValue={(selected) => selected.join(', ')}
+              MenuProps={MenuProps}
+            >
+              {names.map((name) => (
+                <MenuItem key={name} value={name}>
+                  <Checkbox checked={personName.indexOf(name) > -1} />
+                  <ListItemText primary={name} />
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Box>
+
+        <Box display="flex" alignItems={'center'} gap={'12px'}>
+          <Box
+            display="flex"
+            justifyContent={'center'}
+            alignItems="center"
+            width="48px"
+            borderRadius={'12px'}
+            height="48px"
+            bgcolor="#F8F8F8"
+            sx={{
+              border: '1px solid',
+              borderColor: 'grey.main'
+            }}
+          >
+            <img src={darkCharger}
+              sx={{
+                color: 'black',
+                width: '90px',
+                height: '40px'
+              }}
+            />
+          </Box>
+          <Box display={'flex'} flexDirection={'column'}   >
+            <Typography4 color={'black'}>123 </Typography4>
+            <Typography4 sx={{ fontSize: '12px', fontWeight: '500' }} color={'grey1.main'}>123 (1) city (1) vehicle</Typography4>
+
+          </Box>
+
+        </Box>
+        <Box display="flex" alignItems={'center'} gap={'12px'}>
+          <Box
+            display="flex"
+            justifyContent={'center'}
+            alignItems="center"
+            width="48px"
+            borderRadius={'12px'}
+            height="48px"
+            bgcolor="#F8F8F8"
+            sx={{
+              border: '1px solid',
+              borderColor: 'grey.main'
+            }}
+          >
+            <img src={darkBar}
+              sx={{
+                color: 'black',
+                width: '90px',
+                height: '40px'
+              }}
+            />
+          </Box>
+          <Box display={'flex'} flexDirection={'column'}   >
+            <Typography4 color={'black'}>123 </Typography4>
+            <Typography4 sx={{ fontSize: '12px', fontWeight: '500' }} color={'grey1.main'}>123 (1) city (1) vehicle</Typography4>
+
+          </Box>
+
+        </Box>
+        <Box display="flex" alignItems={'center'} gap={'12px'}>
+          <Box
+            display="flex"
+            justifyContent={'center'}
+            alignItems="center"
+            width="48px"
+            borderRadius={'12px'}
+            height="48px"
+            bgcolor="#F8F8F8"
+            sx={{
+              border: '1px solid',
+              borderColor: 'success.main'
+            }}
+          >
+            <img src={sucessBar}
+              sx={{
+                width: '90px',
+                height: '40px'
+              }}
+            />
+          </Box>
+          <Box display={'flex'} flexDirection={'column'}   >
+            <Typography4 color={'success.main'}>123 </Typography4>
+            <Typography4 sx={{ fontSize: '12px', fontWeight: '500' }} color={'grey1.main'}>123 (1) city (1) vehicle</Typography4>
+
+          </Box>
+
+        </Box>
+
+      </Box>
+    </Fragment>
+  );
+};
+
+const FavoriteHeader = () => {
+  return (
+    <Box
+      display={'flex'}
+      alignItems="center"
+      width={'100%'}
+      pb={'20px'}
+      gap={'21px'}
+    >
+      <Typography3>Your Favorites (4)</Typography3>
+      <Box display={'flex'} alignItems="center" s gap={'14px'}>
+        <Button variant="text" onClick={() => { }}>
+          <Typography5>Dashboard</Typography5>
+        </Button>
+        <Box
+          width={'2px'}
+          height={'2px'}
+          sx={{ background: '#717171', borderRadius: '50%' }}
+        />
+        <Button variant="text" onClick={() => { }}>
+          <Typography5>Power Filter</Typography5>
+        </Button>
+        <Box
+          width={'2px'}
+          height={'2px'}
+          sx={{ background: '#717171', borderRadius: '50%' }}
+        />
+
+        <Button variant="text" onClick={() => { }}>
+          <Typography5 active={true}>All</Typography5>
+        </Button>
+      </Box>
+      <Box flex={1} textAlign={'end'}>
+        <IconButton>
+          {/* <FavoriteBorder sx={{ fill: 'black' }} /> */}
+          <Favorite fontSize="small" sx={{ fill: 'black' }} />
+        </IconButton>
+      </Box>
+    </Box>
+  );
+};
 const CitySection = ({
   selectedCity,
   destinations,
@@ -387,24 +661,10 @@ const VehicleSection = ({
               sx={{ cursor: 'pointer' }}
               onClick={() => {
                 if (selectedVechile.includes(item)) {
-                  // dispatch(
-                  //   setFilter({
-                  //     name: 'selectedVechile',
-                  //     value: selectedVechile.filter(
-                  //       (name) => name !== item
-                  //     )
-                  //   })
-                  // );
                   setSelectedVechile(
                     selectedVechile.filter((name) => name !== item)
                   );
                 } else {
-                  // dispatch(
-                  //   setFilter({
-                  //     name: 'selectedVechile',
-                  //     value: [...selectedVechile, item]
-                  //   })
-                  // );
                   setSelectedVechile([...selectedVechile, item]);
                 }
               }}

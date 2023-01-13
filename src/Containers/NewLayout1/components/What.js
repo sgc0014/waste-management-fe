@@ -192,7 +192,7 @@ function What({
         transition
         placement='bottom-end'
         disablePortal={false}
-        style={{ zIndex: 99999, paddingTop: '17px' }}
+        style={{ zIndex: 1200, paddingTop: '17px' }}
         modifiers={{
           flip: {
             enabled: true
