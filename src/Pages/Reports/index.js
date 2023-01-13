@@ -536,6 +536,7 @@ function EnhancedTableToolbar(props) {
           vertical: 'bottom',
           horizontal: 'left',
         }}
+        disableScrollLock={true}
 
         PaperProps={{
           sx: {
