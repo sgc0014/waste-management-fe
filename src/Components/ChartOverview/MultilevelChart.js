@@ -200,6 +200,8 @@ export default function MultilevelPieChart({
           vertical: 'top',
           horizontal: 'right'
         }}
+        disableScrollLock={true}
+
       >
         <Box sx={{ p: 1 }}>
           <Typography sx={{ p: 2 }}>Filter Option</Typography>

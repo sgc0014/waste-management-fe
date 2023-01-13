@@ -51,7 +51,7 @@ function SimpleDialog(props) {
   };
 
   return (
-    <Dialog onClose={handleClose} open={open}>
+    <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'34px 29px'} display={'flex'} justifyContent={'space-between'}>
           <Typography>Share {!!selected.length ? `(${selected.length})` : ''} Reports</Typography>
