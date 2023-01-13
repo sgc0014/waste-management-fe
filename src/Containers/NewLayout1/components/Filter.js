@@ -1,11 +1,11 @@
 import { Divider } from '@mui/material'
 import { Box } from '@mui/system'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import What from './What'
 import When from './When'
 import Where from './Where'
 import styles from "../layout.module.css";
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { resetFilterAndFilter } from '../../../Redux/Action/filterAction'
 import { useLocation } from 'react-router-dom'
 import moment from 'moment'
@@ -16,6 +16,8 @@ function Filter({ expand, toggleExpand,
 
 }) {
   const dispatch = useDispatch()
+  const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate } = useSelector((state) => state.filterReducer);
+
   const router = useLocation()
 
   const [stateSelectedDate, setStateSelectedDate] = useState(
@@ -31,10 +33,37 @@ function Filter({ expand, toggleExpand,
     }
   );
 
-  const [selectedCity, setSelectedCity] = useState([])
-  const [selectedZone, setSelectedZone] = useState([])
-  const [selectedVechile, setSelectedVechile] = useState([])
+  const [stateSelectedCity, setSelectedCity] = useState([])
+  const [stateSelectedZone, setSelectedZone] = useState([])
+  const [stateSelectedVechile, setSelectedVechile] = useState([])
+  const [stateSelectedMeasure, setSelectedMeasure] = useState([])
 
+
+  useEffect(() => {
+    if (selectedCity) {
+      setSelectedCity(selectedCity)
+    }
+  }, [selectedCity])
+  useEffect(() => {
+    if (selectedZone) {
+      setSelectedCity(selectedZone)
+    }
+  }, [selectedZone])
+  useEffect(() => {
+    if (selectedVechile) {
+      setSelectedCity(selectedVechile)
+    }
+  }, [selectedVechile])
+  useEffect(() => {
+    if (selectedRange) {
+      setStateSelectedRange(selectedRange)
+    }
+  }, [selectedRange])
+  useEffect(() => {
+    if (selectedDate) {
+      setStateSelectedDate(selectedDate)
+    }
+  }, [selectedDate])
 
 
   const handleReset = () => {
@@ -56,9 +85,9 @@ function Filter({ expand, toggleExpand,
       <Where expand={expand} toggleExpand={toggleExpand}
         activeTab={activeTab} setActiveTab={setActiveTab}
         handleReset={handleReset}
-        selectedCity={selectedCity} setSelectedCity={setSelectedCity}
-        selectedZone={selectedZone} setSelectedZone={setSelectedZone}
-        selectedVechile={selectedVechile} setSelectedVechile={setSelectedVechile}
+        selectedCity={stateSelectedCity} setSelectedCity={setSelectedCity}
+        selectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
+        selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
 
       />
       <Divider className={styles.divider} />
@@ -81,6 +110,7 @@ function Filter({ expand, toggleExpand,
         selectedCity={selectedCity}
         selectedZone={selectedZone}
         selectedVechile={selectedVechile}
+        stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
 
 
       />

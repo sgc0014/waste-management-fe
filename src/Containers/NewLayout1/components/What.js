@@ -69,6 +69,7 @@ function What({
   selectedCity,
   selectedZone,
   selectedVechile,
+  stateSelectedMeasure, setSelectedMeasure
 }) {
   const anchorRef = React.useRef(null)
   const dispatch = useDispatch()
@@ -85,9 +86,11 @@ function What({
         selectedRange: stateSelectedRange,
         selectedCity: selectedCity,
         selectedZone: selectedZone
-        , selectedVechile: selectedVechile
+        , selectedVechile: selectedVechile,
+        selectedMeasures: stateSelectedMeasure
       })
     )
+
 
     if (location.pathname === '/dashboard') {
       if (vechiles.length) {
@@ -228,7 +231,9 @@ function What({
                 <StyledTab whatSection={true} label='Power Analytics' />
               </StyledTabs>
               {value === 0 ? (
-                <ClassesComponent handleReset={handleReset} />
+                <ClassesComponent handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+                />
               ) : value === 1 ? (
                 <MeasuresComponent handleReset={handleReset} />
               ) : (
@@ -242,12 +247,12 @@ function What({
   )
 }
 
-export const ClassesComponent = ({ handleReset }) => {
-  const { vechiles, measureOptions, selectedMeasures } = useSelector(
+export const ClassesComponent = ({ handleReset, stateSelectedMeasure, setSelectedMeasure }) => {
+  const { vechiles, measureOptions, } = useSelector(
     state => state.filterReducer
   )
   const dispatch = useDispatch()
-  const checkifAlreadyExists = value => selectedMeasures.includes(value)
+  const checkifAlreadyExists = value => stateSelectedMeasure.includes(value)
 
   return (
     <Box>
@@ -276,12 +281,8 @@ export const ClassesComponent = ({ handleReset }) => {
               <IconButton
                 disabled={checkifAlreadyExists(option?.value)}
                 onClick={() => {
-                  dispatch(
-                    setFilter({
-                      name: 'selectedMeasures',
-                      value: [...selectedMeasures, option?.value]
-                    })
-                  )
+
+                  setSelectedMeasure([...stateSelectedMeasure, option?.value])
                 }}
                 sx={{
                   border: '1px solid #5E5E5E',
@@ -294,14 +295,11 @@ export const ClassesComponent = ({ handleReset }) => {
               <IconButton
                 disabled={!checkifAlreadyExists(option?.value)}
                 onClick={() => {
-                  dispatch(
-                    setFilter({
-                      name: 'selectedMeasures',
-                      value: selectedMeasures?.filter(
-                        value => value !== option?.value
-                      )
-                    })
-                  )
+
+                  setSelectedMeasure(stateSelectedMeasure?.filter(
+                    value => value !== option?.value
+                  ))
+
                 }}
                 sx={{
                   border: '1px solid #5E5E5E',
