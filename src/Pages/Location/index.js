@@ -290,7 +290,7 @@ function Location() {
       customerIds,
     } = locationDetailsProps;
     const { lat, lng } = coords;
-
+    
     return {
       name: locationName,
       description,

@@ -77,6 +77,7 @@ function EditLocationModel(props) {
     const customerIds = selectedCustomerList.map(
       (selectedCustomerDetails) => selectedCustomerDetails.id
     );
+    setCustomerIds(customerIds)
     if (
       customerIds.length > 0 &&
       CheckIsItAccessible("assignCustomer", "location")
@@ -104,7 +105,7 @@ function EditLocationModel(props) {
   }
 
   const saveLocation = () => {
-    const locationId = locationType?.id;
+    const locationId = locationType?.id || locationType ;
     props.onSave({
       locationName,
       description,
