@@ -182,9 +182,7 @@ export default function EnhancedTable() {
 
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : !!destinations.length ? destinations.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      ) : undefined;
+      : undefined;
 
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce(
