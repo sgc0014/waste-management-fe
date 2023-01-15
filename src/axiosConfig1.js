@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const API = process.env.NEW_BACKEND_URL;;
+export const API = '"https://bi.projaix.com/"';
 
 const axios1 = axios.create({
   baseURL: API
