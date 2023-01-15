@@ -15,7 +15,9 @@ import {
   FETCH_DEFAULT_DATA_SUCCESS,
   RESET_FILTER,
   SET_ALL_FILTER,
-  SET_FILTER_CONTROL
+  SET_FILTER_CONTROL,
+  FETCH_ZONE_POLYGON,
+  FETCH_CITY_POLYGON
 } from '../Action/types.js';
 
 const initialState = {
@@ -61,32 +63,10 @@ const initialState = {
   ],
 
   positionData: [
-    {
-      label: 'position_open_sum',
-      value: 0
-    },
-    {
-      label: 'position_close_sum',
-      value: 0
-    }
+
   ],
   colorData: [
-    {
-      label: 'color_green',
-      value: 0
-    },
-    {
-      label: 'color_blue',
-      value: 0
-    },
-    {
-      label: 'color_orange',
-      value: 0
-    },
-    {
-      label: 'color_unknown',
-      value: 0
-    }
+
   ],
   capacityData: [],
   sizeData: [],
@@ -193,7 +173,9 @@ const initialState = {
     average: true,
     totalVechile: true,
     vechilePerformance: true
-  }
+  },
+  cityPolygon: null,
+  zonePolygon: null
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -282,6 +264,19 @@ const filterReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false
+      };
+
+    case FETCH_ZONE_POLYGON:
+      return {
+        ...state,
+        loading: false,
+        zonePolygon: action.payload
+      };
+    case FETCH_CITY_POLYGON:
+      return {
+        ...state,
+        loading: false,
+        cityPolygon: action.payload
       };
 
     default:

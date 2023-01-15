@@ -36,7 +36,7 @@ import { FormControlLabel, FormGroup, Popover, Typography } from '@mui/material'
 import { Stack } from '@mui/system';
 import _, { uniq } from 'lodash';
 import LayoutContainer from '../../Containers/NewLayout1';
-import axios1 from '../../axiosConfig2';
+import axios1 from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
 
@@ -169,6 +169,7 @@ export default function EnhancedTable() {
     selectedCapacityOptions,
     reportsData
   } = useSelector((state) => state.filterReducer);
+  const authState = useSelector((state) => state.authReducer);
 
   const dispatch = useDispatch();
 
@@ -177,13 +178,13 @@ export default function EnhancedTable() {
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`);
+      : !!zones.length ? zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`) : undefined;
 
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : destinations.reduce(
+      : !!destinations.length ? destinations.reduce(
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      );
+      ) : undefined;
 
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce(
@@ -191,16 +192,16 @@ export default function EnhancedTable() {
       )
       : !!vechiles.length
         ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-        : [];
+        : undefined;
 
 
 
 
     const filterQueryParams = {
       bin_type: 'Waste_Bin_Lift',
-      zone_list: "'" + finalZone + "'",
-      city_list: "'" + finalCity + "'",
-      plate_id_list: "'" + finalVechile + "'",
+      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+      city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
       green_count: selectBinColorOptions?.includes('green_count')
@@ -232,7 +233,9 @@ export default function EnhancedTable() {
         : undefined,
       capacity_100: selectedCapacityOptions?.includes('capacity_100')
         ? 1
-        : undefined
+        : undefined,
+      cid: authState?.AuthData?.user_id ?? undefined
+
     };
 
     return filterQueryParams;
@@ -454,21 +457,20 @@ function EnhancedTableToolbar(props) {
         (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
       )
       : undefined;
-    console.log('type', type)
     axios1
-      .get('/api/get_doc', {
-        params: {
+      .post('/api/get_doc',
+        {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
           offset: allEvents ? 999999999 : 1000,
           file_format: type
 
         },
-        responseType: 'blob'
-      })
+        { responseType: 'blob' }
+      )
       .then((res) => {
         link.href = URL.createObjectURL(
-          new Blob([res.data], { type: 'text/csv' })
+          new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
         );
         link.click();
       });
@@ -534,6 +536,7 @@ function EnhancedTableToolbar(props) {
           vertical: 'bottom',
           horizontal: 'left',
         }}
+        disableScrollLock={true}
 
         PaperProps={{
           sx: {

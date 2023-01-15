@@ -186,6 +186,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
   const handleSetSelectedDate = (data) => {
     setStateSelectedDate(data);
+    // setStateSelectedRange(data);
+
   };
   const handleSetSelectedRange = (data) => {
     setStateSelectedRange(data);
@@ -296,16 +298,24 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
   console.log('stateSelectedRange', stateSelectedRange)
   const dates = [
     {
-      name: 'Last Week'
+      name: 'Last Week',
+      dateFrom: moment().subtract(1, 'weeks').startOf('isoWeek').format('YYYY-MM-DD'),
+      dateTo: moment().subtract(1, 'weeks').endOf('isoWeek').format('YYYY-MM-DD'),
     },
     {
-      name: 'Last Month'
+      name: 'Last Month',
+      dateFrom: moment().subtract(1, 'month').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment().subtract(1, 'month').endOf('month').format('YYYY-MM-DD'),
     },
     {
-      name: 'Last Quarter'
+      name: 'Last Quarter',
+      dateFrom: moment().subtract(1, 'quarter').startOf('quarter').format('YYYY-MM-DD'),
+      dateTo: moment().subtract(1, 'quarter').endOf('quarter').format('YYYY-MM-DD'),
     },
     {
-      name: 'Last Year'
+      name: 'Last Year',
+      dateFrom: moment().startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment().endOf('year').format('YYYY-MM-DD'),
     }
   ]
 
@@ -326,10 +336,8 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           dateFrom: moment(`${year}-${index + 1}-01`).startOf('month').format('YYYY-MM-DD'),
           dateTo: moment(`${year}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD')
         }
-        if (checkIfFuture(data?.dateFrom)) {
 
-          allMonths.push(data)
-        }
+        allMonths.push(data)
         return data
       })
       return year
@@ -348,10 +356,8 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           dateFrom: moment().year(year).week(index + 1).startOf('isoWeek').format('YYYY-MM-DD'),
           dateTo: moment().year(year).week(index + 1).endOf('isoWeek').format('YYYY-MM-DD'),
         }
-        if (checkIfFuture(data?.dateFrom)) {
-          allWeeks.push(data)
+        allWeeks.push(data)
 
-        }
         return data
       })
 
@@ -371,10 +377,8 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           dateFrom: moment().year(year).quarters(index + 1).startOf('quarters').format('YYYY-MM-DD'),
           dateTo: moment().year(year).quarters(index + 1).endOf('quarters').format('YYYY-MM-DD'),
         }
-        if (checkIfFuture(data?.dateFrom)) {
 
-          allQuarters.push(data)
-        }
+        allQuarters.push(data)
         return data
       })
 
@@ -443,6 +447,8 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
         ? Quarters()
         : Years();
 
+  const orderedType = selectedType && selectedType
+
   return (
     <Box
       display={'flex'}
@@ -459,6 +465,8 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
             onClick={() => {
 
               handleSetSelectedRange(date)
+              handleSetSelectedDate(date);
+
 
             }}
             sx={{
@@ -470,12 +478,12 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           />
         ))}
       </Box>
-      <Box width={'100%'} p={'55px 42px 10px'}>
+      <Box width={'100%'} p={'55px 42px 10px'} key={stateSelectedDate?.name}>
         <Slider {...settings}>
-          {selectedType && selectedType?.map((data) => (
+          {orderedType && orderedType.map((data) => (
             <div>
               <Box
-                sx={{ cursor: 'pointer' }}
+                sx={{ cursor: 'pointer', opacity: checkIfFuture(data?.dateFrom) ? '1' : '0.4' }}
                 height={'124px'}
                 borderRadius={'12px'}
                 border={'1px solid #EBEBEB'}
@@ -484,8 +492,14 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                 justifyContent={'center'}
                 flexDirection={'column'}
                 alignItems={'center'}
+                bgcolor={checkIfFuture(data?.dateFrom) ? 'transparent' : '#f3f3f3'}
+
+
                 onClick={() => {
-                  handleSetSelectedDate(data);
+                  if (checkIfFuture(data?.dateFrom)) {
+                    handleSetSelectedDate(data);
+
+                  }
                 }}
               >
                 <Box
@@ -497,8 +511,9 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                   padding={'1px 6px'}
                   height={'22px'}
                 >
-                  {stateSelectedDate?.name === data?.name &&
-                    stateSelectedDate?.year === data?.year && (
+
+                  {stateSelectedDate?.dateFrom === data?.dateFrom && stateSelectedDate?.dateTo === data?.dateTo &&
+                    (
                       <Fragment>
                         <IconButton
                           sx={{
