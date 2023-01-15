@@ -214,7 +214,7 @@ export const filterQueryParams = (authState, filterState,) => {
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
-    : !!zones.length ? zones.reduce((f, s) => `${f}','${s}`) : undefined;
+    : undefined;
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : !!destinations.length ? destinations.reduce((f, s) => `${f}','${s}`) : undefined;
@@ -240,7 +240,7 @@ export const filterQueryParams = (authState, filterState,) => {
     : undefined;
   const params = {
     bin_type: 'Waste_Bin_Lift',
-    // zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',

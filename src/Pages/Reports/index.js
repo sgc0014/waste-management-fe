@@ -178,7 +178,7 @@ export default function EnhancedTable() {
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
-      : !!zones.length ? zones.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`) : undefined;
+      : undefined;
 
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
