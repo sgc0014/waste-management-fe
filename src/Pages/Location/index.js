@@ -158,7 +158,8 @@ function Location() {
 
     for (const key in queryObject) {
       const value = queryObject[key];
-      queryString += `&${key} = ${value}`;
+      if(value)
+      queryString += `&${key}=${value}`;
     }
     return queryString;
   };
@@ -490,13 +491,15 @@ function Location() {
               <Header />
             </Col>
             <Col lg={12}>
+              {visibilityAddLocationModel&&
               <AddLocationModal
                 visibility={visibilityAddLocationModel}
                 onHide={() => setVisibilityAddLocationModel(false)}
                 createNewType={() => handleCreateNewLocationTypeShow("ADD")}
                 onCancel={() => setVisibilityAddLocationModel(false)}
                 setAddLocationBtnType={setAddLocationBtnType}
-              />
+              />}
+              {visibilityEditLocationModel&&
               <EditLocationModal
                 visibility={visibilityEditLocationModel}
                 onSave={(locationDetails) => editLocation(locationDetails)}
@@ -510,7 +513,8 @@ function Location() {
                   setDeleteLocationTypeModelBase("EDIT");
                 }}
                 locationDetails={locationDetailsForEdit}
-              />
+              />}
+              {visibilityViewLocationModel&&
               <ViewLocationModal
                 visibility={visibilityViewLocationModel}
                 onHide={() => setVisibilityViewLocationModel(false)}
@@ -534,7 +538,7 @@ function Location() {
                 allLocationGroup={allLocationGroup}
                 handleGroupModalClose={handleGroupModalClose}
                 handleSaveLocationGroup={handleSaveLocationGroup}
-              />
+              />}
             </Col>
           </Row>
 
