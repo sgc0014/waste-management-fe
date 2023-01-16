@@ -255,9 +255,9 @@ export default function MapBox() {
   //   zIndex: 1
   // }
   const polygons = !loading && !!selectedCity.length ? cityPolygon?.map(el => {
-    let coordinates = el?.CITY_POLYGON?.geojson?.coordinates[0] ?? [];
+    let coordinates = el?.geojson?.coordinates[0] ?? [];
     let coordArr = []
-    if (el?.CITY_POLYGON?.geojson) {
+    if (el?.geojson) {
 
       if (!!coordinates.length) {
         coordinates.map(coordinate => coordArr.push({ lat: coordinate[1], lng: coordinate[0] }))
@@ -269,7 +269,7 @@ export default function MapBox() {
     }
     return coordArr
   }) : []
-  console.log('polygons', polygons)
+  console.log('polygons', polygons, cityPolygon)
   return (
     <Card>
       <Grid
