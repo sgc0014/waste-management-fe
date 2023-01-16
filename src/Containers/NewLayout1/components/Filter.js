@@ -16,7 +16,7 @@ function Filter({ expand, toggleExpand,
 
 }) {
   const dispatch = useDispatch()
-  const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate } = useSelector((state) => state.filterReducer);
+  const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
 
@@ -40,37 +40,34 @@ function Filter({ expand, toggleExpand,
 
 
   useEffect(() => {
-    if (selectedCity) {
-      setSelectedCity(selectedCity)
-    }
+    setSelectedCity(selectedCity)
   }, [selectedCity])
+
   useEffect(() => {
-    if (selectedZone) {
-      setSelectedCity(selectedZone)
-    }
+    setSelectedCity(selectedZone)
   }, [selectedZone])
+
   useEffect(() => {
-    if (selectedVechile) {
-      setSelectedCity(selectedVechile)
-    }
+    setSelectedCity(selectedVechile)
   }, [selectedVechile])
+
   useEffect(() => {
-    if (selectedRange) {
-      setStateSelectedRange(selectedRange)
-    }
+    setStateSelectedRange(selectedRange)
   }, [selectedRange])
+
   useEffect(() => {
-    if (selectedDate) {
-      setStateSelectedDate(selectedDate)
-    }
+    setStateSelectedDate(selectedDate)
   }, [selectedDate])
+  
+  useEffect(() => {
+    setSelectedMeasure(selectedMeasures)
+  }, [selectedMeasures])
 
 
   const handleReset = () => {
     setSelectedCity([])
     setSelectedZone([])
     setSelectedVechile([])
-
     dispatch(resetFilterAndFilter(router))
     toggleExpand()
   }
@@ -107,9 +104,9 @@ function Filter({ expand, toggleExpand,
         handleReset={handleReset}
         stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
         stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
-        selectedCity={selectedCity}
-        selectedZone={selectedZone}
-        selectedVechile={selectedVechile}
+        selectedCity={stateSelectedCity}
+        selectedZone={stateSelectedZone}
+        selectedVechile={stateSelectedVechile}
         stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
 
 

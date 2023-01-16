@@ -42,19 +42,51 @@ export const onClickChart = (label, name) => async (dispatch, getState) => {
   dispatch(filterStart());
 };
 
-export const setFilter = (data) => ({
-  type: SET_FILTER,
-  payload: data
-});
-export const setAllFilter = (data) => ({
-  type: SET_ALL_FILTER,
-  payload: data
-});
-export const setFilterControl = (data) => ({
-  type: SET_FILTER_CONTROL,
-  payload: data
-});
 
+export const setFilter = (data) => {
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_FILTER,
+      payload: data
+    });
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
+    //add filter data to url
+    filterQueryParams(authState, filterState);
+
+
+  };
+};
+
+export const setAllFilter = (data) => {
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_ALL_FILTER,
+      payload: data
+    });
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
+    //add filter data to url
+    filterQueryParams(authState, filterState);
+
+
+  };
+};
+
+export const setFilterControl = (data) => {
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_FILTER_CONTROL,
+      payload: data
+    });
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
+    //add filter control data to url
+    filterQueryParams(authState, filterState);
+
+
+  };
+};
 export const reset = () => ({
   type: RESET_FILTER,
   payload: {}
@@ -180,17 +212,29 @@ export const filterQueryParams = (authState, filterState,) => {
     selectBinSizeOptions,
     selectedCapacityOptions,
     selectedMeasures,
-    group_by
+    group_by,
+    selectedRange,
+    filterControl
   } = filterState;
   const queryParams = ({
-    selectedZone: !!selectedZone.length ? selectedZone.join(',') : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(',') : undefined,
-    selectedVechile: !!selectedVechile.length ? selectedVechile.join(',') : undefined,
-    selectedMeasures: !!selectedMeasures.length ? selectedMeasures.join(',') : undefined,
-    selectBinPositionOptions: !!selectBinPositionOptions.length ? selectBinPositionOptions.join(',') : undefined,
-    selectBinColorOptions: !!selectBinColorOptions.length ? selectBinColorOptions.join(',') : undefined,
-    selectedCapacityOptions: !!selectedCapacityOptions.length ? selectedCapacityOptions.join(',') : undefined,
+    selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
+    selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
+    selectedVechile: !!selectedVechile.length ? selectedVechile.join(':') : undefined,
+    selectedMeasures: !!selectedMeasures.length ? selectedMeasures.join(':') : undefined,
+    selectBinPositionOptions: !!selectBinPositionOptions.length ? selectBinPositionOptions.join(':') : undefined,
+    selectBinColorOptions: !!selectBinColorOptions.length ? selectBinColorOptions.join(':') : undefined,
+    selectedCapacityOptions: !!selectedCapacityOptions.length ? selectedCapacityOptions.join(':') : undefined,
+    dateFrom: selectedDate?.dateFrom ?? undefined,
+    dateTo: selectedDate?.dateTo ?? undefined,
+    selectedDateName: selectedDate?.name ?? undefined,
+    selectedRangeName: selectedRange?.name ?? undefined,
+    groupByName: group_by?.name ?? undefined,
+    groupByValue: group_by?.value ?? undefined,
   })
+  console.log("queryyy", filterState,queryParams?.group_by)
+  Object.keys(filterControl).map(key => queryParams[key] = filterControl[key] ?? undefined)
+  //set filter control value in query
+  Object.keys(filterControl).map(key => queryParams[key] = filterControl[key] ?? undefined)
 
 
   const queryString = Object.keys(queryParams)

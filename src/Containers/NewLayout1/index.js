@@ -71,7 +71,8 @@ const LayoutContainer = ({ children }) => {
 
   };
 
-  const handleClickAway = () => {
+  const handleClickAway = (event) => {
+
     setActiveTab(null);
     setTimeout(() => {
       setExpand(false);

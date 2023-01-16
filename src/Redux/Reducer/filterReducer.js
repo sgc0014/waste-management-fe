@@ -71,7 +71,12 @@ const initialState = {
   capacityData: [],
   sizeData: [],
 
-  selectedMeasures: [],
+  selectedMeasures: [
+    'Home_Waste_Bin_Position',
+    'Home_Waste_Bin_Capacity',
+    'Home_Waste_Bin_Color',
+    'Home_Waste_Bin_Size'
+  ],
 
   selectedCity: [],
   selectedZone: [],

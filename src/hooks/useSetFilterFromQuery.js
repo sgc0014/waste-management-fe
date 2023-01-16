@@ -1,0 +1,84 @@
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation, useSearchParams } from 'react-router-dom';
+
+
+import { filterReport, filterStart, setAllFilter } from '../Redux/Action/filterAction';
+
+export default function useSetFilterFromQuery() {
+  const dispatch = useDispatch();
+  const router = useLocation()
+  const {
+    vechiles
+  } = useSelector((state) => state.filterReducer);
+
+  let [searchParams, setSearchParams] = useSearchParams();
+
+
+
+  useEffect(() => {
+    if (vechiles.length) {
+      const getDataFromQuery = (name, multiple = true, boolean = false) => {
+        const data = searchParams.get(name)
+        if (data) {
+          if (multiple) {
+            return data.split(':')
+          }
+          if (boolean) {
+            return Boolean(data)
+
+          }
+
+          return data
+        }
+        return null
+      }
+
+      const queryParams = ({
+        selectedZone: getDataFromQuery('selectedZone'),
+        selectedCity: getDataFromQuery('selectedCity'),
+        selectedVechile: getDataFromQuery('selectedVechile'),
+        selectedMeasures: getDataFromQuery('selectedMeasures'),
+        selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
+        selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
+        selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
+        group_by: getDataFromQuery('groupByName', false) && getDataFromQuery('groupByValue', false) ? { name: getDataFromQuery('groupByName', false), value: getDataFromQuery('groupByValue', false) } : null,
+        binPosition: getDataFromQuery('binPosition', false, true),
+        binSize: getDataFromQuery('binSize', false, true),
+        binCapacity: getDataFromQuery('binCapacity', false, true),
+        binColor: getDataFromQuery('binColor', false, true),
+        totalVechile: getDataFromQuery('totalVechile', false, true),
+        vechilePerformance: getDataFromQuery('vechilePerformance', false, true),
+        selectedRange: getDataFromQuery('selectedRangeName', false) ? {
+          name: getDataFromQuery('selectedRangeName', false),
+        } : null,
+        selectedDate: getDataFromQuery('selectedDateName', false) && getDataFromQuery('dateFrom', false) && getDataFromQuery('dateTo', false) ? {
+          name: getDataFromQuery('selectedDateName', false),
+          dateFrom: getDataFromQuery('dateFrom', false),
+          dateTo: getDataFromQuery('dateTo', false),
+        } : null,
+      })
+
+
+      let filteredNullValues = Object.fromEntries(
+        Object.entries(queryParams).filter(([_, v]) => v != null)
+      );
+
+      dispatch(setAllFilter(filteredNullValues))
+      if (router.pathname.includes('dashboard')) {
+        if (vechiles.length) {
+          dispatch(filterStart());
+        }
+      } else if (router.pathname.includes('reports')) {
+        if (vechiles.length) {
+          dispatch(filterReport());
+        }
+      }
+    }
+  }, [vechiles, router.pathname]);
+
+
+
+
+  return null
+}
