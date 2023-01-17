@@ -105,8 +105,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       !authState?.AuthData?.is_customer_admin
     ) {
 
-      const finalVechile = !!authState?.AuthData?.liscense_plate
-        ? authState?.AuthData?.liscense_plate.reduce(
+      const finalVechile = !!authState?.userFilterData?.liscense_plate
+        ? authState?.userFilterData?.liscense_plate.reduce(
           (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
         )
         : undefined;
@@ -129,16 +129,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
       ]);
 
-      const allCity = !!authState?.AuthData?.city_output
-        ? authState?.AuthData?.city_output.map(data => data?.name) : []
-      const cityPolygon = !!authState?.AuthData?.city_output.length ? authState?.AuthData?.city_output.map(data => data?.city_coordinates) : []
+      const allCity = !!authState?.userFilterData.city_output
+        ? authState?.userFilterData.city_output.map(data => data?.name) : []
+      const cityPolygon = !!authState?.userFilterData.city_output.length ? authState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
       console.log("cityPolygon", cityPolygon, allCity)
       dispatch(fetchCity(cityPolygon));
       dispatch(
         fetchDefaultSuccess({
-          destinations: allCity,
+          destinations: _.uniq(allCity),
           zones: zoneResponse?.data,
-          vechiles: _.uniq(authState?.AuthData?.liscense_plate)
+          vechiles: _.uniq(authState?.userFilterData.liscense_plate)
         })
       );
     } else {
@@ -151,9 +151,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           params: filterParams
         })
       ]);
-      const allCity = !!authState?.AuthData?.city_output
-        ? authState?.AuthData?.city_output.map(data => data?.name) : []
-      const cityPolygon = !!authState?.AuthData?.city_output.length ? authState?.AuthData?.city_output.map(data => data?.city_coordinates) : []
+      const allCity = !!authState?.userFilterData.city_output
+        ? authState?.userFilterData.city_output.map(data => data?.name) : []
+      const cityPolygon = !!authState?.userFilterData.city_output.length ? authState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
       dispatch(fetchCity(cityPolygon));
       dispatch(
         fetchDefaultSuccess({
@@ -389,11 +389,9 @@ export const filterStart = () => async (dispatch, getState) => {
 
     dispatch(fetchMarker(mapResponse?.data));
 
-    //filter city polygon based on selected city
-    const allCity = !!authState?.AuthData?.city_output
-      ? authState?.AuthData?.city_output.map(data => data?.name) : []
+  
     // filterState?.destinations
-    const filteredCity = !!filterState?.selectedCity.length && authState?.AuthData?.city_output.length ? _.filter(authState?.AuthData?.city_output, (el) => filterState?.selectedCity.includes(el?.name)) : []
+    const filteredCity = !!filterState?.selectedCity.length && authState?.userFilterData?.city_output.length ? _.filter(authState?.userFilterData?.city_output, (el) => filterState?.selectedCity.includes(el?.name)) : []
     const cityPolygon = !!filteredCity.length ? filteredCity.map(data => data?.city_coordinates) : []
 
     console.log('mew cityPolygon', cityPolygon, filteredCity)
