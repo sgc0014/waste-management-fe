@@ -36,6 +36,7 @@ function EditLocationModel(props) {
   const [customerIds, setCustomerIds] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
   useEffect(() => {
+    if(customerIds.length)
     dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
   }, [customerIds]);
 

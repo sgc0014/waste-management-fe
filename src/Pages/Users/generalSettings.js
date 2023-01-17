@@ -242,7 +242,9 @@ const GeneralSettings = () => {
       }
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
-
+  const setInVal=()=>{
+    dispatch(getCompanyDetail(user_id));    
+  }
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -405,13 +407,13 @@ const GeneralSettings = () => {
                       Save
                     </button>
                     {/* <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
-                    <Button variant="" className="btn-delete-settings">
+                    {/* <Button variant="" className="btn-delete-settings">
                       Delete
-                    </Button>
+                    </Button> */}
                     <Button
                       variant=""
                       className="btn-null"
-                    // onClick={() => setActionType("view")}
+                    onClick={() =>setInVal()}
                     >
                       Cancel
                     </Button>
