@@ -121,6 +121,7 @@ export default function CardOverview({
               displayEmpty
               value={averageOption}
               onChange={handleAverageChange}
+              inputProps={{ MenuProps: { disableScrollLock: true } }}
               input={<OutlinedInput />}
               renderValue={(selected) => {
                 if (selected.length === 0) {
@@ -130,7 +131,6 @@ export default function CardOverview({
                 return selected;
               }}
               MenuProps={MenuProps}
-              inputProps={{ 'aria-label': 'Without label' }}
             >
               <MenuItem disabled value="">
                 <em>Placeholder</em>
@@ -186,6 +186,7 @@ export default function CardOverview({
           vertical: 'top',
           horizontal: 'right'
         }}
+        disableScrollLock={true}
       >
         <FilterMenu
           dateFilter={dateFilter}
