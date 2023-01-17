@@ -584,6 +584,10 @@ a.nav-link.active img {
 }
 
 .modal {
+  z-index: 9998 !important;
+}
+
+.tool-tip-z-index {
   z-index: 9999 !important;
 }
 
