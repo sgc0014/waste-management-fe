@@ -312,7 +312,7 @@ export const filterStart = () => async (dispatch, getState) => {
         params: {
           ...queryParams,
           page: 1,
-          offset: 100,
+          offset: 1000,
           cid: authState?.AuthData?.user_id ?? undefined
         }
       }),

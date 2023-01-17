@@ -53,8 +53,6 @@ export default function RoutesWrapper() {
   let [searchParams, setSearchParams] = useSearchParams();
 
 
-
-
   useEffect(() => {
     if (vechiles.length) {
       const getDataFromQuery = (name) => {
@@ -92,10 +90,10 @@ export default function RoutesWrapper() {
   }, [vechiles, router.pathname]);
 
   useEffect(() => {
-    if (!isEmpty(userFilterData) && !loading) {
+    if (!isEmpty(userFilterData) && isLoggedIn && !loading) {
       dispatch(fetchDefaultData());
     }
-  }, [userFilterData, loading]);
+  }, [userFilterData, isLoggedIn]);
 
   useEffect(() => {
     if (isLoggedIn) {
