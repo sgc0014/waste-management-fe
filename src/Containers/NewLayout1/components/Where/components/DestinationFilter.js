@@ -24,10 +24,11 @@ import {
 import { Box } from '@mui/system';
 import React, { Fragment, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import darkCharger from '../../../../../assets/images/darkCharger.svg'
-import successCharger from '../../../../../assets/images/successCharger.svg'
-import darkBar from '../../../../../assets/images/darkBar.svg'
-import sucessBar from '../../../../../assets/images/sucessBar.svg'
+import darkCharger from '../../../../../assets/images/darkCharger.svg';
+import successCharger from '../../../../../assets/images/successCharger.svg';
+import darkBar from '../../../../../assets/images/darkBar.svg';
+import sucessBar from '../../../../../assets/images/sucessBar.svg';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -35,9 +36,9 @@ const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250,
-    },
-  },
+      width: 250
+    }
+  }
 };
 
 const Typography = styled(MuiTypography, {
@@ -109,79 +110,112 @@ function DestinationFilter({
     }
   };
 
+  const [favoriteMode, setFavoriteMode] = useState(false);
+
   return (
     <Grid container spacing={1}>
-      <Grid
-        item
-        xs={6}
-        sx={{
-          borderRight: '1px solid #EBEBEB',
-          paddingRight: '15px'
-        }}
-      >
-        <FavoriteSection />
-      </Grid>
-      <Grid
-        item
-        xs={6}
-        sx={{
-          borderRight: '1px solid #EBEBEB',
-          paddingRight: '15px'
-        }}
-      >
-        <CitySection
-          selectedCity={selectedCity}
-          destinations={destinations}
-          searchCity={searchCity}
-          setSearchCity={setSearchCity}
-          handleSelectAll={handleSelectAll}
-          setSelectedCity={setSelectedCity}
-        />
-      </Grid>
-      {/* <Grid
-        item
-        xs={4}
-        sx={{
-          borderRight: '1px solid #EBEBEB',
-          paddingRight: '15px'
-        }}
-      >
-        <CitySection
-          selectedCity={selectedCity}
-          destinations={destinations}
-          searchCity={searchCity}
-          setSearchCity={setSearchCity}
-          handleSelectAll={handleSelectAll}
-          setSelectedCity={setSelectedCity}
-        />
-      </Grid>
-      <Grid
-        item
-        xs={4}
-        sx={{
-          borderRight: '1px solid #EBEBEB',
-          paddingRight: '15px'
-        }}
-      >
-        <ZoneSection
-          selectedZone={selectedZone}
-          zones={zones}
-          searchZone={searchZone}
-          setSelectedZone={setSelectedZone}
-          handleSelectAll={handleSelectAll}
-          setSearchZone={setSearchZone}
-        />
-      </Grid>
-      <Grid item xs={4} sx={{ paddingRight: '15px' }}>
-        <VehicleSection
-          selectedVechile={selectedVechile}
-          vechiles={vechiles}
-          searchVechile={searchVechile}
-          setSelectedVechile={setSelectedVechile}
-          handleSelectAll={handleSelectAll}
-          setSearchVechile={setSearchVechile}
-        />
-      </Grid> */}
+      {favoriteMode ? (
+        <Fragment>
+          <Grid
+            item
+            xs={6}
+            sx={{
+              borderRight: '1px solid #EBEBEB',
+              paddingRight: '15px'
+            }}
+          >
+            <FavoriteSection />
+          </Grid>
+          <Grid
+            item
+            xs={6}
+            sx={{
+              borderRight: '1px solid #EBEBEB',
+              paddingRight: '15px'
+            }}
+          >
+            <CitySection
+              selectedCity={selectedCity}
+              destinations={destinations}
+              searchCity={searchCity}
+              setSearchCity={setSearchCity}
+              handleSelectAll={handleSelectAll}
+              setSelectedCity={setSelectedCity}
+            />
+            <Box pt={'26px'} textAlign={'end'}>
+              <Button
+                onClick={() => {
+                  setFavoriteMode(!favoriteMode);
+                }}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
+              >
+                <Typography5 sx={{ color: '#717171' }}>
+                  Select City, Zone, Vehicle
+                </Typography5>
+              </Button>
+            </Box>
+          </Grid>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <Grid
+            item
+            xs={4}
+            sx={{
+              borderRight: '1px solid #EBEBEB',
+              paddingRight: '15px'
+            }}
+          >
+            <CitySection
+              selectedCity={selectedCity}
+              destinations={destinations}
+              searchCity={searchCity}
+              setSearchCity={setSearchCity}
+              handleSelectAll={handleSelectAll}
+              setSelectedCity={setSelectedCity}
+            />
+          </Grid>
+          <Grid
+            item
+            xs={4}
+            sx={{
+              borderRight: '1px solid #EBEBEB',
+              paddingRight: '15px'
+            }}
+          >
+            <ZoneSection
+              selectedZone={selectedZone}
+              zones={zones}
+              searchZone={searchZone}
+              setSelectedZone={setSelectedZone}
+              handleSelectAll={handleSelectAll}
+              setSearchZone={setSearchZone}
+            />
+          </Grid>
+          <Grid item xs={4} sx={{ paddingRight: '15px' }}>
+            <VehicleSection
+              selectedVechile={selectedVechile}
+              vechiles={vechiles}
+              searchVechile={searchVechile}
+              setSelectedVechile={setSelectedVechile}
+              handleSelectAll={handleSelectAll}
+              setSearchVechile={setSearchVechile}
+            />
+            <Box pt={'26px'} textAlign={'end'}>
+              <Button
+                onClick={() => {
+                  setFavoriteMode(!favoriteMode);
+                }}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
+              >
+                <Typography5 sx={{ color: '#717171' }}>
+                  Favorite list
+                </Typography5>
+              </Button>
+            </Box>
+          </Grid>
+        </Fragment>
+      )}
     </Grid>
   );
 }
@@ -190,11 +224,11 @@ const FavoriteSection = () => {
 
   const handleChange = (event) => {
     const {
-      target: { value },
+      target: { value }
     } = event;
     setPersonName(
       // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value,
+      typeof value === 'string' ? value.split(',') : value
     );
   };
 
@@ -208,10 +242,8 @@ const FavoriteSection = () => {
     'Miriam Wagner',
     'Bradley Wilkerson',
     'Virginia Andrews',
-    'Kelly Snyder',
+    'Kelly Snyder'
   ];
-
-
 
   return (
     <Fragment>
@@ -225,8 +257,11 @@ const FavoriteSection = () => {
           overflow: 'auto'
         }}
       >
-        <Box display="flex" alignItems={'center'} justifyContent={'space-between'}>
-
+        <Box
+          display="flex"
+          alignItems={'center'}
+          justifyContent={'space-between'}
+        >
           <Box display="flex" alignItems={'center'} gap={'12px'}>
             <Box
               display="flex"
@@ -241,7 +276,8 @@ const FavoriteSection = () => {
                 borderColor: 'success.main'
               }}
             >
-              <img src={successCharger}
+              <img
+                src={successCharger}
                 sx={{
                   color: 'success.main',
                   width: '90px',
@@ -249,12 +285,15 @@ const FavoriteSection = () => {
                 }}
               />
             </Box>
-            <Box display={'flex'} flexDirection={'column'}   >
+            <Box display={'flex'} flexDirection={'column'}>
               <Typography4 color={'success.main'}>123 </Typography4>
-              <Typography4 sx={{ fontSize: '12px', fontWeight: '500' }} color={'grey1.main'}>123 (1) city (1) vehicle</Typography4>
-
+              <Typography4
+                sx={{ fontSize: '12px', fontWeight: '500' }}
+                color={'grey1.main'}
+              >
+                123 (1) city (1) vehicle
+              </Typography4>
             </Box>
-
           </Box>
           <FormControl sx={{ m: 1, width: 300 }}>
             <Select
@@ -291,7 +330,8 @@ const FavoriteSection = () => {
               borderColor: 'grey.main'
             }}
           >
-            <img src={darkCharger}
+            <img
+              src={darkCharger}
               sx={{
                 color: 'black',
                 width: '90px',
@@ -299,12 +339,15 @@ const FavoriteSection = () => {
               }}
             />
           </Box>
-          <Box display={'flex'} flexDirection={'column'}   >
+          <Box display={'flex'} flexDirection={'column'}>
             <Typography4 color={'black'}>123 </Typography4>
-            <Typography4 sx={{ fontSize: '12px', fontWeight: '500' }} color={'grey1.main'}>123 (1) city (1) vehicle</Typography4>
-
+            <Typography4
+              sx={{ fontSize: '12px', fontWeight: '500' }}
+              color={'grey1.main'}
+            >
+              123 (1) city (1) vehicle
+            </Typography4>
           </Box>
-
         </Box>
         <Box display="flex" alignItems={'center'} gap={'12px'}>
           <Box
@@ -320,7 +363,8 @@ const FavoriteSection = () => {
               borderColor: 'grey.main'
             }}
           >
-            <img src={darkBar}
+            <img
+              src={darkBar}
               sx={{
                 color: 'black',
                 width: '90px',
@@ -328,12 +372,15 @@ const FavoriteSection = () => {
               }}
             />
           </Box>
-          <Box display={'flex'} flexDirection={'column'}   >
+          <Box display={'flex'} flexDirection={'column'}>
             <Typography4 color={'black'}>123 </Typography4>
-            <Typography4 sx={{ fontSize: '12px', fontWeight: '500' }} color={'grey1.main'}>123 (1) city (1) vehicle</Typography4>
-
+            <Typography4
+              sx={{ fontSize: '12px', fontWeight: '500' }}
+              color={'grey1.main'}
+            >
+              123 (1) city (1) vehicle
+            </Typography4>
           </Box>
-
         </Box>
         <Box display="flex" alignItems={'center'} gap={'12px'}>
           <Box
@@ -349,21 +396,24 @@ const FavoriteSection = () => {
               borderColor: 'success.main'
             }}
           >
-            <img src={sucessBar}
+            <img
+              src={sucessBar}
               sx={{
                 width: '90px',
                 height: '40px'
               }}
             />
           </Box>
-          <Box display={'flex'} flexDirection={'column'}   >
+          <Box display={'flex'} flexDirection={'column'}>
             <Typography4 color={'success.main'}>123 </Typography4>
-            <Typography4 sx={{ fontSize: '12px', fontWeight: '500' }} color={'grey1.main'}>123 (1) city (1) vehicle</Typography4>
-
+            <Typography4
+              sx={{ fontSize: '12px', fontWeight: '500' }}
+              color={'grey1.main'}
+            >
+              123 (1) city (1) vehicle
+            </Typography4>
           </Box>
-
         </Box>
-
       </Box>
     </Fragment>
   );
@@ -380,7 +430,7 @@ const FavoriteHeader = () => {
     >
       <Typography3>Your Favorites (4)</Typography3>
       <Box display={'flex'} alignItems="center" s gap={'14px'}>
-        <Button variant="text" onClick={() => { }}>
+        <Button variant="text" onClick={() => {}}>
           <Typography5>Dashboard</Typography5>
         </Button>
         <Box
@@ -388,7 +438,7 @@ const FavoriteHeader = () => {
           height={'2px'}
           sx={{ background: '#717171', borderRadius: '50%' }}
         />
-        <Button variant="text" onClick={() => { }}>
+        <Button variant="text" onClick={() => {}}>
           <Typography5>Power Filter</Typography5>
         </Button>
         <Box
@@ -397,7 +447,7 @@ const FavoriteHeader = () => {
           sx={{ background: '#717171', borderRadius: '50%' }}
         />
 
-        <Button variant="text" onClick={() => { }}>
+        <Button variant="text" onClick={() => {}}>
           <Typography5 active={true}>All</Typography5>
         </Button>
       </Box>

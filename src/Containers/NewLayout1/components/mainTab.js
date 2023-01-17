@@ -1,7 +1,8 @@
-import { Tab, Tabs } from '@mui/material'
+import { Button, Tab, Tabs } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useState } from 'react'
 import Filter from './Filter';
+import { Favorite, FavoriteOutlined } from '@mui/icons-material';
 
 function MainTab({ toggleExpand, expand
   ,
@@ -36,10 +37,20 @@ function MainTab({ toggleExpand, expand
         </Tabs>
       </Box>
       <div role="tabpanel" hidden={navValue !== 0}>
-        <Filter
-          activeTab={activeTab} setActiveTab={setActiveTab}
+        <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
 
-          expand={expand} toggleExpand={toggleExpand} />
+          <Filter
+            activeTab={activeTab} setActiveTab={setActiveTab}
+
+            expand={expand} toggleExpand={toggleExpand} />
+          <Button
+            sx={{ border: '1px solid #EBEBEB', borderRadius: '40px' }}
+            variant={'outlined'} color={'inherit'} startIcon={
+              <FavoriteOutlined fontSize="small" sx={{ fill: 'black' }} />
+            }>
+            Add to Favorites
+          </Button>
+        </Box>
       </div>
       <div role="tabpanel" hidden={navValue !== 1}>
         item 2
