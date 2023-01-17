@@ -7,6 +7,9 @@ import {
   ADD_DRIVER_REQUEST,
   ADD_DRIVER_ERROR,
   ADD_DRIVER_SUCCESS,
+  GET_ALL_CREATEDBY_OF_DRIVER_START,
+  GET_ALL_CREATEDBY_OF_DRIVER_ERROR,
+  GET_ALL_CREATEDBY_OF_DRIVER_SUCCESS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -82,6 +85,26 @@ const driverReducer = (state = initialState, action) => {
         currentAction: action.type,
       };
 
+    case GET_ALL_CREATEDBY_OF_DRIVER_START:
+      return {
+        ...state,
+        createdByDriverLoading: true
+      }
+
+    case GET_ALL_CREATEDBY_OF_DRIVER_ERROR:
+      return {
+        ...state,
+        createdByDriverLoading: false,
+        allCreatedByOfDriverError: action.allCreatedByOfDriverError
+      }
+
+    case GET_ALL_CREATEDBY_OF_DRIVER_SUCCESS:
+      return {
+        ...state,
+        createdByDriverLoading: false,
+        allCreatedByOfDriverError: null,
+        createdByOfDriverList: action.createdByOfDriverList
+      }
     default:
       return state;
   }

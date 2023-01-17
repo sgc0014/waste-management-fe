@@ -20,6 +20,12 @@ import {
   GET_UPDATED_CITY_DETAILS_REQUEST,
   GET_UPDATED_CITY_DETAILS_ERROR,
   GET_ALL_CITIES_REQUEST,
+  GET_ALL_CREATEDBY_OF_CITY_START,
+  GET_ALL_CREATEDBY_OF_CITY_ERROR,
+  GET_ALL_CREATEDBY_OF_CITY_SUCCESS,
+  POST_ADD_CITY_CONTACT_REQUEST,
+  DELETE_CITY_CONTACT_REQUEST,
+  PUT_UPDATE_CITY_CONTACT_REQUEST,
 } from "../Action/types.js";
 
 const initialState = {
@@ -105,23 +111,47 @@ const cityReducer = (state = initialState, action) => {
         currentAction: action.type,
       };
 
+    case POST_ADD_CITY_CONTACT_REQUEST:
+      return {
+        ...state,
+        addCityContactLoading: true,
+        currentAction: action.type,
+      };
+
     case POST_ADD_CITY_CONTACT:
       return {
         ...state,
+        addCityContactLoading: false,
         addedContactResponse: action.payload,
+        currentAction: action.type,
+      };
+
+    case PUT_UPDATE_CITY_CONTACT_REQUEST:
+      return {
+        ...state,
+        updateContactLoading: true,
         currentAction: action.type,
       };
 
     case PUT_UPDATE_CITY_CONTACT:
       return {
         ...state,
+        updateContactLoading: false,
         updatedContactResponse: action.payload,
+        currentAction: action.type,
+      };
+
+    case DELETE_CITY_CONTACT_REQUEST:
+      return {
+        ...state,
+        deletedContactLoading: true,
         currentAction: action.type,
       };
 
     case DELETE_CITY_CONTACT:
       return {
         ...state,
+        deletedContactLoading: false,
         deletedContactResponse: action.payload,
         currentAction: action.type,
       };
@@ -198,6 +228,30 @@ const cityReducer = (state = initialState, action) => {
         updateCityDetailsError: null,
         currentAction: action.type,
       };
+
+    case GET_ALL_CREATEDBY_OF_CITY_START:
+      return {
+        ...state,
+        createdByOfCityLoading: true,
+        currentAction: action.type,
+      }
+
+    case GET_ALL_CREATEDBY_OF_CITY_ERROR:
+      return {
+        ...state,
+        createdByOfCityLoading: false,
+        allCreatedByOfCityError: action.allCreatedByOfCityError,
+        currentAction: action.type,
+      }
+
+    case GET_ALL_CREATEDBY_OF_CITY_SUCCESS:
+      return {
+        ...state,
+        createdByOfCityLoading: false,
+        allCreatedByOfCityError: null,
+        currentAction: action.type,
+        createdByOfCityList: action.createdByOfCityList
+      }
 
     default:
       return state;

@@ -519,25 +519,56 @@ button.delete_profile_button.btn:hover {
     padding: 25px 25px 13px 25px;
 }
 
-.filter-body label.form-label{
+.filter-body label.form-label {
     margin-bottom: 6px;
 }
-.filter-body ._3vt7_Mh4hRCFbp__dFqBCI input{
+
+.filter-body ._3vt7_Mh4hRCFbp__dFqBCI input {
     margin-top: 0;
     padding: 8px;
 }
-.filter-body ._2iA8p44d0WZ-WqRBGcAuEV{
+
+.filter-body ._2iA8p44d0WZ-WqRBGcAuEV {
     padding: 0;
 }
-.filter-body .row > div{
+
+.filter-body .row>div {
     margin-bottom: 10px;
 }
 
-.filter-body select.form-select{
+.filter-body select.form-select {
     margin-bottom: 0;
 }
-.filter-body .add-location-icon{
+
+.filter-body .add-location-icon {
     top: -34px;
+}
+
+.filterScroll {
+    height: 356px;
+    overflow: scroll;
+    overflow-x: hidden;
+}
+
+.filterScroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+/* Track */
+.filterScroll::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+/* Handle */
+.filterScroll::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px
+}
+
+/* Handle on hover */
+.filterScroll::-webkit-scrollbar-thumb:hover {
+    background: rgb(124, 124, 124);
 }
 
 .filter-footer {

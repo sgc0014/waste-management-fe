@@ -16,6 +16,12 @@ import {
   ADD_NEW_VEHICLE_SUCCESS,
   UPDATE_VEHICLE_ERROR,
   UPDATE_VEHICLE_REQUEST,
+  GET_ALL_CREATEDBY_OF_VEHICLE_START,
+  GET_ALL_CREATEDBY_OF_VEHICLE_ERROR,
+  GET_ALL_CREATEDBY_OF_VEHICLE_SUCCESS,
+  GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_START,
+  GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_ERROR,
+  GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_SUCCESS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -111,7 +117,7 @@ const fleetReducer = (state = initialState, action) => {
       return {
         ...state,
         updatingVehicle: false,
-        updateVehicleError:null,
+        updateVehicleError: null,
         successUpdatedVehicle: action.payload,
         currentAction: action.type,
       };
@@ -165,6 +171,47 @@ const fleetReducer = (state = initialState, action) => {
         currentAction: action.type,
       };
 
+    case GET_ALL_CREATEDBY_OF_VEHICLE_START:
+      return {
+        ...state,
+        createdByVehicleLoading: true
+      };
+
+    case GET_ALL_CREATEDBY_OF_VEHICLE_ERROR:
+      return {
+        ...state,
+        createdByVehicleLoading: false,
+        allCreatedByOfVehiclesError: action.allCreatedByOfVehiclesError
+      };
+
+    case GET_ALL_CREATEDBY_OF_VEHICLE_SUCCESS:
+      return {
+        ...state,
+        createdByVehicleLoading: false,
+        allCreatedByOfVehiclesError: null,
+        createdByOfVehiclesList: action.createdByOfVehiclesList
+      };
+
+    case GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_START:
+      return {
+        ...state,
+        createdByVehicleGroupLoading: true
+      };
+
+    case GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_ERROR:
+      return {
+        ...state,
+        createdByVehicleGroupLoading: false,
+        allCreatedByOfVehiclesGroupsError: action.allCreatedByOfVehiclesGroupsError
+      };
+
+    case GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_SUCCESS:
+      return {
+        ...state,
+        createdByVehicleGroupLoading: false,
+        allCreatedByOfVehiclesGroupsError: null,
+        createdByOfVehiclesGroupsList: action.createdByOfVehiclesGroupsList
+      };
     default:
       return state;
   }

@@ -32,7 +32,16 @@ import {
   GET_ALL_CUSTOMER_ADMINS,
   GET_ALL_CUSTOMER_OWNERS,
   GET_ALL_SERVICE_PROVIDER_ADMINS,
-  GET_ALL_SERVICE_PROVIDER_OWNERS
+  GET_ALL_SERVICE_PROVIDER_OWNERS,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_START,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_ERROR,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_SUCCESS,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_START,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_ERROR,
+  GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS,
+  GET_ALL_CUSTOMER_NAME_LIST_START,
+  GET_ALL_CUSTOMER_NAME_LIST_ERROR,
+  GET_ALL_CUSTOMER_NAME_LIST_SUCCESS
 } from "../Action/types.js";
 
 const initialState = {
@@ -81,11 +90,39 @@ const userReducer = (state = initialState, action) => {
         currentAction: action.type
       };
 
+    case GET_ALL_CUSTOMER_NAME_LIST_START: {
+      return {
+        ...state,
+        allCustomerNamesListLoading: true,
+        currentAction: action.type
+      }
+    }
+
+    case GET_ALL_CUSTOMER_NAME_LIST_ERROR: {
+      return {
+        ...state,
+        allCustomerNamesListLoading: false,
+        allCustomerNamesListError: action.allCustomerNamesError,
+        currentAction: action.type
+      }
+    }
+
+    case GET_ALL_CUSTOMER_NAME_LIST_SUCCESS: {
+      return {
+        ...state,
+        allCustomerNamesListLoading: true,
+        allCustomerNamesListError: null,
+        allCustomerNamesList: action.allCustomerNamesList,
+        currentAction: action.type
+      }
+    }
+
     case GET_ALL_CUSTOMER_USERS:
       return {
         ...state,
         allCustomerUsers: action.payload,
-        currentAction: action.type
+        currentAction: action.type,
+        total: action.payload.total,
       };
 
     case GET_ALL_SERVICE_PROVIDER_ADMINS:
@@ -310,6 +347,54 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         successForgotPassword: action.payload,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_START:
+      return {
+        ...state,
+        createdByCustomerLoading: true,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_ERROR:
+      return {
+        ...state,
+        createdByCustomerLoading: false,
+        allCreatedByOfCustomerError: action.allCreatedByOfCustomerError,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_SUCCESS:
+      return {
+        ...state,
+        createdByCustomerLoading: false,
+        allCreatedByOfCustomerError: null,
+        createdByCustomerList: action.createdByCustomerList,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_START:
+      return {
+        ...state,
+        createdByCustomerTypeLoading: true,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_ERROR:
+      return {
+        ...state,
+        createdByCustomerTypeLoading: false,
+        allCreatedByOfCustomerTypeError: action.allCreatedByOfCustomerTypeError,
+        currentAction: action.type
+      }
+
+    case GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS:
+      return {
+        ...state,
+        createdByCustomerTypeLoading: false,
+        allCreatedByOfCustomerTypeError: null,
+        createdByCustomerTypeList: action.createdByCustomerTypeList,
         currentAction: action.type
       }
 

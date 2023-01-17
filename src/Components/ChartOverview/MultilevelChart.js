@@ -172,6 +172,7 @@ export default function MultilevelPieChart({
             showValues: '0',
             plotToolText: '$label, $dataValue <br> $percentValue of total',
             "showPlotBorder": "1",
+            "piefillalpha": "60",
             "pieborderthickness": "2",
             "hoverfillcolor": "#CCCCCC",
             "piebordercolor": "#FFFFFF",

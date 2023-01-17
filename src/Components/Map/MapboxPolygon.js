@@ -1,45 +1,40 @@
 import React, { useEffect, useState, useRef } from "react";
 import ReactDOM from "react-dom";
-import ReactMapboxGl, { Marker, GeoJSONLayer, Feature, Source, Layer } from "react-mapbox-gl";
-import DrawControl from "react-mapbox-gl-draw";
+import MapGL, { Marker } from '@urbica/react-map-gl';
+import Draw from '@urbica/react-map-gl-draw';
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import "../../Css/PolygonGoogleMap.css";
-// import { Source, Layer } from 'react-map-gl';
+import 'mapbox-gl/dist/mapbox-gl.css';
 import GeoJsonModel from "./GeoJsonModel";
 
-const Map = ReactMapboxGl({
-    accessToken:
-        "pk.eyJ1IjoicHJvamFpeCIsImEiOiJjbDhqdG5sY3gwY2Q5M3hrbHZjdGdkamJzIn0.mPhWGNCZrBI_oPHREwVNsw"
-});
-
-const layerStyle = {
-    id: 'point',
-    type: 'circle',
-    paint: {
-        'circle-radius': 10,
-        'circle-color': '#007cbf'
-    }
-};
-
-const geojson = {
-    type: 'FeatureCollection',
-    features: [
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [-122.4, 37.8] } }
-    ]
-};
+let MAPBOX_ACCESS_TOKEN = "pk.eyJ1IjoicHJvamFpeCIsImEiOiJjbDhqdG5sY3gwY2Q5M3hrbHZjdGdkamJzIn0.mPhWGNCZrBI_oPHREwVNsw";
 
 const MapboxPolygon = (props) => {
     const [lat, setlat] = useState(-34.397);
     const [lng, setlng] = useState(150.644);
     const [Layers, setLayers] = useState([]);
-    const [FeaturesList, setFeaturesList] = useState([]);
+    const [mode, setMode] = useState('simple_select');
+    const [selectedFeatureId, setSelectedFeatureId] = useState("");
+    const [layerdata, setlayerdata] = useState({
+        type: 'FeatureCollection',
+        features: [
+            {
+                type: 'Feature',
+                properties: {},
+                geometry: {
+                    coordinates: [-122.41411987304815, 37.792209769935084],
+                    type: 'Polygon'
+                }
+            }
+        ]
+    });
 
     const onDrawCreate = ({ features }) => {
-        setFeaturesList(current => [...current, features[0]]);
+        setLayers(current => [...current, features[0]]);
     };
 
     const onDrawUpdate = ({ features }) => {
-        setFeaturesList(current =>
+        setLayers(current =>
             current.map(obj => {
                 if (obj.id === features[0].id) {
                     return { ...obj, geometry: features[0].geometry };
@@ -50,27 +45,31 @@ const MapboxPolygon = (props) => {
     };
 
     const onDrawDelete = ({ features }) => {
-        setFeaturesList((current) =>
+        setLayers((current) =>
             current.filter((fruit) => fruit.id !== features[0].id)
         );
     };
 
     useEffect(() => {
-        if (FeaturesList.length > 0) {
-            const newfeature = new GeoJsonModel(FeaturesList);
-            props.onChange(FeaturesList);
-        }
-    }, [FeaturesList]);
-
-    useEffect(() => {
         if (props?.coordinates?.polygon_latlng.length > 0) {
             setLayers([]);
             props?.coordinates?.polygon_latlng.map((data) => {
-                setLayers(current => [...current, new GeoJsonModel(data)]);
-                // setLayers(props?.coordinates?.polygon_latlng);
+                if (data?.geometry?.coordinates) {
+                    setLayers(current => [...current, data]);
+                }
             });
         }
-    }, [props.coordinates]);
+    }, [props?.coordinates?.polygon_latlng]);
+
+    useEffect(() => {
+        if (Layers.length > 0) {
+            props.onChange(Layers);
+        }
+        setlayerdata({
+            type: 'FeatureCollection',
+            features: Layers
+        });
+    }, [Layers]);
 
     useEffect(() => {
         if (props?.coords?.lng) {
@@ -79,47 +78,40 @@ const MapboxPolygon = (props) => {
         if (props?.coords?.lat) {
             setlat(props?.coords?.lat);
         }
-        setFeaturesList([]);
     }, [props?.coords]);
+
+    const onDrawSelectionChange = ({ features }) => {
+        if (features.length > 0) {
+            const feature = new GeoJsonModel(features[0]);
+            setSelectedFeatureId(feature.getId());
+            //   dispatch(selectLayer(feature.getId()));
+        } else {
+            //   dispatch(selectLayer(null));
+        }
+    };
 
     return (
         <div>
-            <Map
-                style="mapbox://styles/mapbox/streets-v9" // eslint-disable-line
-                containerStyle={{
-                    height: "400px",
-                    width: "100%"
-                }}
-                center={[lng, lat]}
-                displayControlsDefault={false}
-                controls={{
-                    line_string: true,
-                    polygon: false,
-                    point: true,
-                    trash: true
-                }}
-                zoom={[10]}
+            <MapGL
+                style={{ width: '100%', height: '400px', cursor: (mode === 'draw_polygon' ? 'crosshair' : '') }}
+                mapStyle='mapbox://styles/mapbox/streets-v9'
+                accessToken={MAPBOX_ACCESS_TOKEN}
+                latitude={lat}
+                longitude={lng}
+                zoom={11}
             >
-                <Marker coordinates={[lng, lat]}>
+                <Marker
+                    longitude={lng}
+                    latitude={lat}
+                >
                     <div className="marker temporary-marker"><span></span></div>
                 </Marker>
-                <DrawControl onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} />
-                {console.log("layers list ==> ", Layers)}
-                {Layers.length > 0 && Layers.map((layer, key) => (
-                    // <Source id="my-data" type="geojson" data={layer}>
-                    //     <Layer {...layerStyle} />
-                    // </Source>
-                    <GeoJSONLayer key={key} data={layer} symbolLayout={{
-                        "text-field": "{place}",
-                        "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
-                        "text-offset": [0, 0.6],
-                        "text-anchor": "top"
-                    }} />
-                ))}
-                <Feature coordinates={[-0.13235092163085938, 51.518250335096376]} />
-            </Map>
+                <Draw data={layerdata}
+                    mode={mode} modeOptions={{ featureId: selectedFeatureId || '' }}
+                    onDrawModeChange={({ mode }) => setMode(mode)}
+                    onChange={(data) => setlayerdata(data)} onDrawCreate={onDrawCreate} onDrawUpdate={onDrawUpdate} onDrawDelete={onDrawDelete} onDrawSelectionChange={onDrawSelectionChange} />
+            </MapGL>
         </div>
-
     );
 }
 
