@@ -25,7 +25,8 @@ export default function useSetFilterFromQuery() {
             return data.split(':')
           }
           if (boolean) {
-            return Boolean(data)
+            return data === 'true' ? true : false
+
 
           }
 
@@ -43,12 +44,6 @@ export default function useSetFilterFromQuery() {
         selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
         selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
         group_by: getDataFromQuery('groupByName', false) && getDataFromQuery('groupByValue', false) ? { name: getDataFromQuery('groupByName', false), value: getDataFromQuery('groupByValue', false) } : null,
-        binPosition: getDataFromQuery('binPosition', false, true),
-        binSize: getDataFromQuery('binSize', false, true),
-        binCapacity: getDataFromQuery('binCapacity', false, true),
-        binColor: getDataFromQuery('binColor', false, true),
-        totalVechile: getDataFromQuery('totalVechile', false, true),
-        vechilePerformance: getDataFromQuery('vechilePerformance', false, true),
         selectedRange: getDataFromQuery('selectedRangeName', false) ? {
           name: getDataFromQuery('selectedRangeName', false),
         } : null,
@@ -57,13 +52,20 @@ export default function useSetFilterFromQuery() {
           dateFrom: getDataFromQuery('dateFrom', false),
           dateTo: getDataFromQuery('dateTo', false),
         } : null,
+        filterControl: {
+          binPosition: getDataFromQuery('binPosition', false, true),
+          binSize: getDataFromQuery('binSize', false, true),
+          binCapacity: getDataFromQuery('binCapacity', false, true),
+          binColor: getDataFromQuery('binColor', false, true),
+          totalVechile: getDataFromQuery('totalVechile', false, true),
+          vechilePerformance: getDataFromQuery('vechilePerformance', false, true),
+        }
       })
 
-
-      let filteredNullValues = Object.fromEntries(
-        Object.entries(queryParams).filter(([_, v]) => v != null)
-      );
-
+        let filteredNullValues = Object.fromEntries(
+          Object.entries(queryParams).filter(([_, v]) => v != null)
+        );
+      console.log('filteredNullValues', filteredNullValues)
       dispatch(setAllFilter(filteredNullValues))
       if (router.pathname.includes('dashboard')) {
         if (vechiles.length) {

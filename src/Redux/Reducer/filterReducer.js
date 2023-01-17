@@ -244,6 +244,7 @@ const filterReducer = (state = initialState, action) => {
         selectBinPositionOptions: initialState.selectBinPositionOptions,
         selectBinColorOptions: initialState.selectBinColorOptions,
         selectBinSizeOptions: initialState.selectBinSizeOptions,
+        filterControl: initialState.filterControl
 
       }
     case FETCH_MARKER:
