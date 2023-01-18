@@ -857,20 +857,6 @@ function Vehicles() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Link City</Form.Label>
-                          <CustomMultiSelect
-                            options={allCity?.results}
-                            displayValue="name"
-                            selectedValues={VehicleCity}
-                            onSelect={(data) => setVehicleCity(data)}
-                            onRemove={(data) => setVehicleCity(data)}
-                            // disablePreSelectedValues={ActionType === "view"}
-                            disable={ActionType === "view"}
-                          />
-                        </Form.Group>
-                      </Col>
                       {CheckIsItAccessible("assignCustomer", "zone_group") && (
                         <>
                           <Col lg={6}>
@@ -909,6 +895,48 @@ function Vehicles() {
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
+                          <Form.Label>Link City</Form.Label>
+                          <CustomMultiSelect
+                            options={allCity?.results}
+                            displayValue="name"
+                            selectedValues={VehicleCity}
+                            onSelect={(data) => setVehicleCity(data)}
+                            onRemove={(data) => setVehicleCity(data)}
+                            // disablePreSelectedValues={ActionType === "view"}
+                            disable={ActionType === "view"}
+                          />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>Link Zone</Form.Label>
+                          <CustomMultiSelect
+                            options={allZone?.results}
+                            displayValue="name"
+                            selectedValues={VehicleZone}
+                            onSelect={(data) => setVehicleZone(data)}
+                            onRemove={(data) => setVehicleZone(data)}
+                            // disablePreSelectedValues={ActionType === "view"}
+                            disable={ActionType === "view"}
+                          />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>Link Location </Form.Label>
+                          <CustomMultiSelect
+                            options={allLocation?.results}
+                            displayValue="name"
+                            selectedValues={VehicleLocation}
+                            onSelect={(data) => setVehicleLocation(data)}
+                            onRemove={(data) => setVehicleLocation(data)}
+                            // disablePreSelectedValues={ActionType === "view"}
+                            disable={ActionType === "view"}
+                          />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Object</Form.Label>
                           <CustomMultiSelect
                             options={ObjectOptions}
@@ -921,7 +949,7 @@ function Vehicles() {
                         </Form.Group>
                       </Col>
 
-                      <div className="custom-input-box">
+                      {/* <div className="custom-input-box">
                         <Row>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
@@ -941,36 +969,8 @@ function Vehicles() {
                               />
                             </Form.Group>
                           </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Link Location </Form.Label>
-                              <CustomMultiSelect
-                                options={allLocation?.results}
-                                displayValue="name"
-                                selectedValues={VehicleLocation}
-                                onSelect={(data) => setVehicleLocation(data)}
-                                onRemove={(data) => setVehicleLocation(data)}
-                                // disablePreSelectedValues={ActionType === "view"}
-                                disable={ActionType === "view"}
-                              />
-                            </Form.Group>
-                          </Col>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>Link Zone</Form.Label>
-                              <CustomMultiSelect
-                                options={allZone?.results}
-                                displayValue="name"
-                                selectedValues={VehicleZone}
-                                onSelect={(data) => setVehicleZone(data)}
-                                onRemove={(data) => setVehicleZone(data)}
-                                // disablePreSelectedValues={ActionType === "view"}
-                                disable={ActionType === "view"}
-                              />
-                            </Form.Group>
-                          </Col>
                         </Row>
-                      </div>
+                      </div> */}
                       <Row>
                         <Col lg={6}>
                           <div className="working-schedule-text mt-3">
