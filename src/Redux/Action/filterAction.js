@@ -93,9 +93,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       zone_list = [],
       vechiles = [];
     if (userFilterData?.data?.city_output) {
-      city_list = userFilterData?.data?.city_output;
-      zone_list = userFilterData?.data?.zone_output;
+      city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
+    }
+    if (userFilterData?.data?.zone_output) {
+
+      zone_list = userFilterData?.data?.zone_output.map(elem => elem?.name);
+    }
+    if (userFilterData?.data?.liscense_plate) {
+
       vechiles = userFilterData?.data?.liscense_plate;
+
     }
 
     const cityPolygon = !!city_list.length
@@ -107,7 +114,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       fetchDefaultSuccess({
         destinations: _.uniq(city_list),
         zones: zone_list,
-        vechiles: vechiles
+        vechiles: vechiles,
+        cityData: userFilterData?.data?.city_output
       })
     );
   } catch (error) {
@@ -159,10 +167,10 @@ export const filterQueryParams = (authState, filterState) => {
   let currentURL =
     window &&
     window.location.protocol +
-      '//' +
-      window.location.host +
-      window.location.pathname +
-      `?${queryString}`;
+    '//' +
+    window.location.host +
+    window.location.pathname +
+    `?${queryString}`;
   //update query
   window.history.pushState({ path: currentURL }, '', currentURL);
 
@@ -176,8 +184,8 @@ export const filterQueryParams = (authState, filterState) => {
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
-    ? vechiles.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+      ? vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -349,10 +357,10 @@ export const filterStart = () => async (dispatch, getState) => {
 
     // filterState?.destinations
     const filteredCity =
-      !!filterState?.selectedCity.length && filterState?.destinations.length
-        ? _.filter(filterState?.destinations, (el) =>
-            filterState?.selectedCity.includes(el?.name)
-          )
+      !!filterState?.selectedCity.length && filterState?.cityData.length
+        ? _.filter(filterState?.cityData, (el) =>
+          filterState?.selectedCity.includes(el?.name)
+        )
         : [];
     const cityPolygon = !!filteredCity.length
       ? filteredCity.map((data) => data?.city_coordinates)
@@ -391,44 +399,44 @@ export const filterStart = () => async (dispatch, getState) => {
 
 export const filterReport =
   (page = 1, offset = 10, order = 'desc', sort = 'START_TIME') =>
-  async (dispatch, getState) => {
-    const authState = getState().authReducer;
-    const filterState = getState().filterReducer;
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
 
-    dispatch(filterReportStart());
+      dispatch(filterReportStart());
 
-    const { reportsData } = filterState;
+      const { reportsData } = filterState;
 
-    try {
-      const queryParams = filterQueryParams(authState, filterState);
+      try {
+        const queryParams = filterQueryParams(authState, filterState);
 
-      const response = await axios.get(`api/event_raw_list`, {
-        params: {
-          ...queryParams,
-          page: page ?? reportsData.page,
-          offset: offset ?? reportsData.limit,
-          order,
-          sort,
-          cid: authState?.AuthData?.user_id ?? undefined
-        }
-      });
+        const response = await axios.get(`api/event_raw_list`, {
+          params: {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        });
 
-      dispatch(
-        filterReportSuccess({
-          count: response.data.count,
-          data: response.data.data,
-          page: page ?? reportsData.page,
-          limit: offset ?? reportsData.limit,
-          order,
-          sort,
-          cid: authState?.AuthData?.user_id ?? undefined
-        })
-      );
-    } catch (error) {
-      console.log('error', error);
-      dispatch(filterReportFail());
-    }
-  };
+        dispatch(
+          filterReportSuccess({
+            count: response.data.count,
+            data: response.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+          })
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(filterReportFail());
+      }
+    };
 
 export const fetchBinDataCountSuccess = (updatedDriver) => {
   return { type: FETCH_BIN_DATA_COUNT, payload: updatedDriver };
