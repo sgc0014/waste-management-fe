@@ -190,34 +190,34 @@ const SideBar = () => {
     } else return null;
   };
   const DashboardTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Setting & Configuration
     </Tooltip>
   );
   const ContractTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       My Contracts
     </Tooltip>
   );
   const RoleTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Analytics
     </Tooltip>
   );
   const UserTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       User & Roles
     </Tooltip>
   );
 
   const BrandTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Dashboard
     </Tooltip>
   );
 
   const AccountTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Account Setting
     </Tooltip>
   );
@@ -236,7 +236,7 @@ const SideBar = () => {
         style={{
           zIndex:
             path.includes("dashboard") || path.includes("reports")
-              ? "1111"
+              ? "1100"
               : "",
         }}
       >
@@ -269,6 +269,7 @@ const SideBar = () => {
                           onClick={() => navigate("/dashboard")}
                         >
                           <OverlayTrigger
+                            className="tool-tip-z-index"
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={BrandTooltip}
