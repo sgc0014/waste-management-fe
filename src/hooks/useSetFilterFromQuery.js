@@ -25,8 +25,7 @@ export default function useSetFilterFromQuery() {
             return data.split(':')
           }
           if (boolean) {
-            console.log('boolean', boolean)
-            return data === 'true' ? true : false
+            return data === 'true' || data === null ? true : false
           }
 
           return data
@@ -58,13 +57,16 @@ export default function useSetFilterFromQuery() {
           binColor: getDataFromQuery('binColor', false, true),
           totalVechile: getDataFromQuery('totalVechile', false, true),
           vechilePerformance: getDataFromQuery('vechilePerformance', false, true),
+          totalLifts: getDataFromQuery('totalLifts', false, true),
+          totalBins: getDataFromQuery('totalBins', false, true),
+          average: getDataFromQuery('average', false, true),
+
         }
       })
 
       let filteredNullValues = Object.fromEntries(
         Object.entries(queryParams).filter(([_, v]) => v != null)
       );
-      console.log('filteredNullValues', filteredNullValues)
       dispatch(setAllFilter(filteredNullValues))
       if (router.pathname.includes('dashboard')) {
         if (vechiles.length) {

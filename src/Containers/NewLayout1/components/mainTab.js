@@ -1,9 +1,26 @@
-import { Button, Tab, Tabs } from '@mui/material'
+import { Button, Tab, Tabs, Typography, styled } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useState } from 'react'
 import Filter from './Filter';
 import { Favorite, FavoriteOutlined } from '@mui/icons-material';
 
+
+const Typography1 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'isFavorite'
+})(({ theme, isFavorite }) => ({
+  fontSize: '16px',
+  fontWeight: 400,
+  lineHeight: '24px',
+  textTransform: 'capitalize',
+  color: isFavorite ? 'white' : 'black'
+}));
+const FavoriteButton = styled(Button, {
+  shouldForwardProp: (prop) => prop !== 'isFavorite'
+})(({ theme, isFavorite }) => ({
+  border: '1px solid #EBEBEB', 
+  borderRadius: '40px',
+  background: theme.palette.success.main
+}));
 function MainTab({ toggleExpand, expand
   ,
   activeTab, setActiveTab,
@@ -43,13 +60,16 @@ function MainTab({ toggleExpand, expand
             activeTab={activeTab} setActiveTab={setActiveTab}
 
             expand={expand} toggleExpand={toggleExpand} />
-          <Button
-            sx={{ border: '1px solid #EBEBEB', borderRadius: '40px' }}
+          <FavoriteButton
+            sx={{}}
             variant={'outlined'} color={'inherit'} startIcon={
               <FavoriteOutlined fontSize="small" sx={{ fill: 'black' }} />
             }>
-            Add to Favorites
-          </Button>
+            <Typography1 isFavorite={true}>
+              Add to Favorites
+            </Typography1>
+          </FavoriteButton>
+
         </Box>
       </div>
       <div role="tabpanel" hidden={navValue !== 1}>
