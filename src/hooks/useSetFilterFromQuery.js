@@ -20,14 +20,13 @@ export default function useSetFilterFromQuery() {
     if (vechiles.length) {
       const getDataFromQuery = (name, multiple = true, boolean = false) => {
         const data = searchParams.get(name)
-        if (data) {
+        if (data || boolean) {
           if (multiple) {
             return data.split(':')
           }
           if (boolean) {
+            console.log('boolean', boolean)
             return data === 'true' ? true : false
-
-
           }
 
           return data
@@ -62,9 +61,9 @@ export default function useSetFilterFromQuery() {
         }
       })
 
-        let filteredNullValues = Object.fromEntries(
-          Object.entries(queryParams).filter(([_, v]) => v != null)
-        );
+      let filteredNullValues = Object.fromEntries(
+        Object.entries(queryParams).filter(([_, v]) => v != null)
+      );
       console.log('filteredNullValues', filteredNullValues)
       dispatch(setAllFilter(filteredNullValues))
       if (router.pathname.includes('dashboard')) {

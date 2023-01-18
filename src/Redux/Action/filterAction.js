@@ -164,9 +164,20 @@ export const filterQueryParams = (authState, filterState) => {
     selectedMeasures,
     group_by,
     selectedRange,
-    filterControl
+    filterControl: {
+      totalLifts,
+      totalBins,
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+      average,
+      totalVechile,
+      vechilePerformance
+    }
   } = filterState;
-  const queryParams = ({
+  console.log('filterState', filterState)
+  let queryParams = ({
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
     selectedVechile: !!selectedVechile.length ? selectedVechile.join(':') : undefined,
@@ -180,13 +191,16 @@ export const filterQueryParams = (authState, filterState) => {
     selectedRangeName: selectedRange?.name ?? undefined,
     groupByName: group_by?.name ?? undefined,
     groupByValue: group_by?.value ?? undefined,
+    totalLifts,
+    totalBins,
+    binPosition,
+    binSize,
+    binColor,
+    binCapacity,
+    average,
+    totalVechile,
+    vechilePerformance
   })
-  console.log("queryyy", filterState,queryParams?.group_by)
-  Object.keys(filterControl).map(key => queryParams[key] = filterControl[key] ?? undefined)
-  //set filter control value in query
-  Object.keys(filterControl).map(key => queryParams[key] = filterControl[key] ?? undefined)
-
-
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
     .map((key) => key + '=' + queryParams[key])
@@ -194,10 +208,10 @@ export const filterQueryParams = (authState, filterState) => {
   let currentURL =
     window &&
     window.location.protocol +
-      '//' +
-      window.location.host +
-      window.location.pathname +
-      `?${queryString}`;
+    '//' +
+    window.location.host +
+    window.location.pathname +
+    `?${queryString}`;
   //update query
   window.history.pushState({ path: currentURL }, '', currentURL);
 
@@ -211,8 +225,8 @@ export const filterQueryParams = (authState, filterState) => {
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
-    ? vechiles.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+      ? vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -386,8 +400,8 @@ export const filterStart = () => async (dispatch, getState) => {
     const filteredCity =
       !!filterState?.selectedCity.length && filterState?.destinations.length
         ? _.filter(filterState?.destinations, (el) =>
-            filterState?.selectedCity.includes(el?.name)
-          )
+          filterState?.selectedCity.includes(el?.name)
+        )
         : [];
     const cityPolygon = !!filteredCity.length
       ? filteredCity.map((data) => data?.city_coordinates)
@@ -426,44 +440,44 @@ export const filterStart = () => async (dispatch, getState) => {
 
 export const filterReport =
   (page = 1, offset = 10, order = 'desc', sort = 'START_TIME') =>
-  async (dispatch, getState) => {
-    const authState = getState().authReducer;
-    const filterState = getState().filterReducer;
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
 
-    dispatch(filterReportStart());
+      dispatch(filterReportStart());
 
-    const { reportsData } = filterState;
+      const { reportsData } = filterState;
 
-    try {
-      const queryParams = filterQueryParams(authState, filterState);
+      try {
+        const queryParams = filterQueryParams(authState, filterState);
 
-      const response = await axios.get(`api/event_raw_list`, {
-        params: {
-          ...queryParams,
-          page: page ?? reportsData.page,
-          offset: offset ?? reportsData.limit,
-          order,
-          sort,
-          cid: authState?.AuthData?.user_id ?? undefined
-        }
-      });
+        const response = await axios.get(`api/event_raw_list`, {
+          params: {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        });
 
-      dispatch(
-        filterReportSuccess({
-          count: response.data.count,
-          data: response.data.data,
-          page: page ?? reportsData.page,
-          limit: offset ?? reportsData.limit,
-          order,
-          sort,
-          cid: authState?.AuthData?.user_id ?? undefined
-        })
-      );
-    } catch (error) {
-      console.log('error', error);
-      dispatch(filterReportFail());
-    }
-  };
+        dispatch(
+          filterReportSuccess({
+            count: response.data.count,
+            data: response.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+          })
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(filterReportFail());
+      }
+    };
 
 export const fetchBinDataCountSuccess = (updatedDriver) => {
   return { type: FETCH_BIN_DATA_COUNT, payload: updatedDriver };
