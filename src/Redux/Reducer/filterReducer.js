@@ -179,7 +179,8 @@ const initialState = {
   },
   cityPolygon: null,
   zonePolygon: null,
-  userFilterData: null
+  userFilterData: null,
+  cityData: []
 };
 
 const filterReducer = (state = initialState, action) => {

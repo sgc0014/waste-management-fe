@@ -125,9 +125,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       zone_list = [],
       vechiles = [];
     if (userFilterData?.data?.city_output) {
-      city_list = userFilterData?.data?.city_output;
-      zone_list = userFilterData?.data?.zone_output;
+      city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
+    }
+    if (userFilterData?.data?.zone_output) {
+
+      zone_list = userFilterData?.data?.zone_output.map(elem => elem?.name);
+    }
+    if (userFilterData?.data?.liscense_plate) {
+
       vechiles = userFilterData?.data?.liscense_plate;
+
     }
 
     const cityPolygon = !!city_list.length
@@ -139,7 +146,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       fetchDefaultSuccess({
         destinations: _.uniq(city_list),
         zones: zone_list,
-        vechiles: vechiles
+        vechiles: vechiles,
+        cityData: userFilterData?.data?.city_output
       })
     );
   } catch (error) {
@@ -398,8 +406,8 @@ export const filterStart = () => async (dispatch, getState) => {
 
     // filterState?.destinations
     const filteredCity =
-      !!filterState?.selectedCity.length && filterState?.destinations.length
-        ? _.filter(filterState?.destinations, (el) =>
+      !!filterState?.selectedCity.length && filterState?.cityData.length
+        ? _.filter(filterState?.cityData, (el) =>
           filterState?.selectedCity.includes(el?.name)
         )
         : [];
