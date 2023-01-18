@@ -1,7 +1,9 @@
 import axios1 from "axios";
+import { Buffer } from "buffer";
 import axios from "../../axiosConfig.js";
 import { GET_PROFILE_DETAILS, LOGIN, LOGIN_FAIL, LOGOUT, POST_UPDATE_PROFILE_DETAILS, UPDATE_PROFILE_PICTURE } from "./types";
-import { Buffer } from "buffer";
+
+
 // login action
 export const login = (data) => (dispatch) => {
   axios1

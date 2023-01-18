@@ -1,7 +1,4 @@
 import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Route, Routes } from 'react-router-dom';
-
 import AdminContract from '../Pages/AdminDashboard/contract';
 import CustomFields from '../Pages/AdminDashboard/customfields';
 import General from '../Pages/AdminDashboard/general';
@@ -35,22 +32,71 @@ import Vehicles from '../Pages/Vehicles';
 import ZoneGroups from '../Pages/ZoneGroups';
 import ZoneTypes from '../Pages/ZoneTypes';
 import AddZone from '../Pages/Zones/create';
-
-import { fetchDefaultData } from '../Redux/Action/filterAction';
-import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
+import { isEmpty } from 'lodash';
+import { Routes, Route, useSearchParams, useLocation } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
+import { fetchDefaultData, filterReport, filterStart, setAllFilter } from '../Redux/Action/filterAction';
 
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
   useSetFilterFromQuery()
+  const router = useLocation()
+  const {
+    vechiles,
+    loading,
+    userFilterData,
+    destinations
+  } = useSelector((state) => state.filterReducer);
+
+  let [searchParams, setSearchParams] = useSearchParams();
+
 
   useEffect(() => {
-    if (isLoggedIn) {
+    if (vechiles.length && !loading) {
+      const getDataFromQuery = (name) => {
+        const data = searchParams.get(name)
+        if (data) {
+
+          return data.split(',')
+        }
+        return null
+      }
+      const queryParams = ({
+        selectedZone: getDataFromQuery('selectedZone'),
+        selectedCity: getDataFromQuery('selectedCity'),
+        selectedVechile: getDataFromQuery('selectedVechile'),
+        selectedMeasures: getDataFromQuery('selectedMeasures'),
+        selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
+        selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
+        selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
+      })
+      let filteredNullValues = Object.fromEntries(
+        Object.entries(queryParams).filter(([_, v]) => v != null)
+      );
+
+      dispatch(setAllFilter(filteredNullValues))
+      if (router.pathname.includes('dashboard')) {
+        if (vechiles.length) {
+          dispatch(filterStart());
+        }
+      } else if (router.pathname.includes('reports')) {
+        if (vechiles.length) {
+          dispatch(filterReport());
+        }
+      }
+    }
+  }, [vechiles, router.pathname]);
+
+  useEffect(() => {
+    if (isEmpty(destinations)) {
       dispatch(fetchDefaultData());
     }
-  }, [isLoggedIn]);
+  }, []);
+
 
   return (
     <div className="App">

@@ -26,7 +26,6 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import addLocation from "../../assets/images/add_location.svg";
 import deletec from "../../assets/images/deletec.png";
 import CustomPagination from "../../CustomPagination";
-import { Multiselect } from "multiselect-react-dropdown";
 import {
   getAllCities,
   getCityDetails,
@@ -41,21 +40,27 @@ import {
   postAddCustomerToCity,
   postAddVehicleToCity,
   updateCityDetails,
+  getAllCreatedByCity,
 } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
 import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
-import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import {
+  getAllCustomerNamesList,
+  getAllCustomers,
+} from "../../Redux/Action/userAction.js";
 import "../../Css/Cities.css";
 import { useLocation } from "react-router-dom";
 import ConfrimModal from "../../Components/ConfirmModal/ConfirmModal";
 import { getAllVehicles } from "../../Redux/Action/fleetAction";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { handleShowLoader } from "../../Redux/Action/contractAction.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
+
 let PageSize = 10;
 
 function Cities() {
-  const customerRef = React.useRef(null);
-
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -66,7 +71,7 @@ function Cities() {
     successAddedCities,
     successDeletedCity,
     selectedCityDetails,
-    selectedCityContacts,
+    selectedCityContacts: cityContacts,
     selectedCityVehicles,
     addedContactResponse,
     updatedContactResponse,
@@ -74,12 +79,19 @@ function Cities() {
     addCustomerToCityResponse,
     //addVehicleToCityResponse,
     currentAction,
-    successUpdatedCity,
+    // successUpdatedCity,
     singleCityLoading,
     updateCityDetailsError,
     addCustomerToCityError,
+    createdByOfCityList,
   } = useSelector((state) => state.cityReducer);
-  const { allCustomer } = useSelector((state) => state.userReducer);
+
+  const { showLoader } = useSelector((state) => state.contractReducer);
+  const { total = 0, page = 1 } = allCity;
+  const isLoading = showLoader;
+  const { allCustomer, allCustomerNamesList } = useSelector(
+    (state) => state.userReducer
+  );
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const [addCiteyshow, setaddCiteyshow] = useState(false);
   const [editCityshow, seteditCityshow] = useState(false);
@@ -101,7 +113,11 @@ function Cities() {
   const [LocationTypeFilter, setLocationTypeFilter] = useState("");
   const [LocationTypeAndCreatedByFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
+  const [CityFilterModal, setCityFilterModal] = useState(false);
+
+  const [CustomersOptions, setCustomersOptions] = useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [CustomersFilter, setCustomersFilter] = useState([]);
 
   // New/Edit City Contact States
   const [cityContactName, setCityContactName] = useState("");
@@ -114,13 +130,22 @@ function Cities() {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [confrimModalTitle, setConfirmModalTitle] = useState("");
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
-
-  //
+  const [paginationMode, setPaginationMode] = useState("");
+  const [searchString, setSearchString] = useState("");
+  const [queryString, setQueryString] = useState("");
   const [selectedCustomers, setSelectedCustomers] = useState([]);
   const [selectedVehicles, setSelectedVehicles] = useState([]);
   const [cityCustomerID, setCityCustomerID] = useState(null);
   const [cityVehicleID, setCityVehicleID] = useState(null);
   const [FilteredCities, setFilteredCities] = useState([]);
+  const [selectedCityContacts, setSelectedCityContacts] = useState({});
+  const [currentContactsPage, setCurrentContactsPage] = useState(1);
+  const debouncedSearch = useDebounce(searchString, 600);
+
+  useEffect(() => {
+    setSelectedCityContacts(cityContacts);
+    setCurrentContactsPage(cityContacts?.page);
+  }, [cityContacts]);
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
@@ -130,6 +155,7 @@ function Cities() {
     setAutocompleteList([]);
     setCityCustomer([]);
     setaddCiteyshow(true);
+    dispatch(getAllCustomerNamesList());
   };
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
@@ -175,41 +201,57 @@ function Cities() {
     }
   }, [selectedCityDetails, allCustomer]);
 
-  const handleSaveCity = () => {
-    let requiredCheck = false;
-    let tempCustomers = [];
-    CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
+  useEffect(() => {
+    let temp = [];
+    allCustomer?.results?.forEach((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomersOptions(temp);
+  }, [allCustomer]);
+
+  const validateCityDetails = (cityProps) => {
+    const { CityName, PolygonCoordinates, tempCustomers } = cityProps;
     if (CityName === "") {
       toast.error("Please enter city name");
-      requiredCheck = true;
+      return false;
     }
     if (PolygonCoordinates.length === 0) {
       toast.error("Please enter valid city name");
-      requiredCheck = true;
+      return false;
     }
     if (
       CheckIsItAccessible("assignCustomer", "zone_group") &&
       tempCustomers.length === 0
     ) {
       toast.error("Please select customer");
-      requiredCheck = true;
-    }
-
-    if (requiredCheck) {
       return false;
     }
+    return true;
+  };
+
+  const handleSaveCity = () => {
+    let tempCustomers = [];
+    CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
+    const validateStatus = validateCityDetails({
+      CityName,
+      PolygonCoordinates,
+      tempCustomers,
+    });
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
       customer: tempCustomers,
     };
-    dispatch(addCity(cityData));
+    validateStatus && dispatch(addCity(cityData));
   };
 
   useEffect(() => {
     if (successAddedCities.status === 201) {
       toast.success("City created successfully");
-      dispatch(getAllCities());
+      dispatch(getAllCities(1, PageSize, "", ""));
       dispatch(setInitialVal());
       addCityHandleClose();
     } else if (successAddedCities?.data?.detail) {
@@ -218,36 +260,25 @@ function Cities() {
   }, [successAddedCities]);
 
   const handleUpdateCity = () => {
-    let requiredCheck = false;
     let tempCustomers = [];
     CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
-    if (CityName === "") {
-      toast.error("Please enter city name");
-      requiredCheck = true;
-    }
-    if (
-      CheckIsItAccessible("assignCustomer", "zone_group") &&
-      tempCustomers.length === 0
-    ) {
-      toast.error("Please select customer");
-      requiredCheck = true;
-    }
-
-    if (requiredCheck) {
-      return false;
-    }
+    const validateStatus = validateCityDetails({
+      CityName,
+      PolygonCoordinates,
+      tempCustomers,
+    });
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
       customer: tempCustomers,
     };
-    dispatch(updateCityDetails(ActionId, cityData));
+    validateStatus && dispatch(updateCityDetails(ActionId, cityData));
   };
 
   useEffect(() => {
     if (currentAction === "GET_UPDATED_CITY_DETAILS") {
       toast.success("City updated successfully");
-      dispatch(getAllCities());
+      dispatch(getAllCities(1, PageSize, "", ""));
       dispatch(getCityDetails(ActionId));
       dispatch(setInitialVal());
       editCityHandleClose();
@@ -276,20 +307,10 @@ function Cities() {
   }, [currentAction]);
 
   useEffect(() => {
-    dispatch(setInitialVal());
-    dispatch(getAllCities());
-    dispatch(getAllCustomers());
-    dispatch(getAllVehicles());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
-
-  useEffect(() => {
-    var tempCustomers = [];
-    allCustomer?.results?.forEach((custData) => {
-      tempCustomers.push({ id: custData.id, name: custData.customer_name });
-    });
-    setCustomerOptions([...tempCustomers]);
-  }, [allCustomer]);
+    if (allCustomerNamesList?.length > 0) {
+      setCustomerOptions(allCustomerNamesList);
+    }
+  }, [allCustomerNamesList]);
 
   useEffect(() => {
     let vehicles = 0;
@@ -301,14 +322,6 @@ function Cities() {
 
     setVehilesCount(vehicles);
   }, [selectedCityVehicles]);
-
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return FilteredCities?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, FilteredCities]);
-
-
 
   const handleCityName = (event) => {
     const cityVal = event.target.value;
@@ -338,7 +351,7 @@ function Cities() {
   const handleGetCityChange = (id) => {
     setActionId(id);
     dispatch(getCityDetails(id));
-    dispatch(getCityContacts(id));
+    dispatch(getCityContacts(id, 1, PageSize));
     // dispatch(getCityCustomers(id))
     dispatch(getCityVehicles(id));
   };
@@ -350,7 +363,7 @@ function Cities() {
   useEffect(() => {
     if (successDeletedCity === 204) {
       toast.success("City deleted successfully");
-      dispatch(getAllCities());
+      dispatch(getAllCities(1, PageSize, "", ""));
       deleteModalHandleClose();
       dispatch(setInitialVal());
       // clearAllCheckbox();
@@ -423,7 +436,9 @@ function Cities() {
   };
 
   const handleDeleteCityCustomer = (id) => {
-    if (ActionType === 'view') { return; }
+    if (ActionType === "view") {
+      return;
+    }
     setConfirmModalTitle("Delete City Customer");
     setConfirmModalMsg("Are you sure you want to delete this Customer?");
     setShowConfirmModal(true);
@@ -431,7 +446,9 @@ function Cities() {
   };
 
   const handleDeleteCityVehicle = (id) => {
-    if (ActionType === 'view') { return; }
+    if (ActionType === "view") {
+      return;
+    }
     setConfirmModalTitle("Delete City Vehicle");
     setConfirmModalMsg("Are you sure you want to delete this Vehicle?");
     setShowConfirmModal(true);
@@ -447,23 +464,32 @@ function Cities() {
         setaddCityContactshow(false);
         resetCityContactFields();
         toast.success("New City Contact Added Successfully");
-        selectedCityContacts["results"].push(addedContactResponse.data);
-        selectedCityContacts["count"] = selectedCityContacts?.count
-          ? selectedCityContacts?.count + 1
-          : 1;
+        if (currentContactsPage === 1) {
+          let tempCityContacts = { ...selectedCityContacts };
+          if (tempCityContacts?.results?.length >= 10) {
+            tempCityContacts["results"].pop();
+          }
+          tempCityContacts["results"].unshift(addedContactResponse.data);
+          tempCityContacts["total"] = tempCityContacts?.total
+            ? tempCityContacts?.total + 1
+            : 1;
+          setSelectedCityContacts(tempCityContacts);
+        } else dispatch(getCityContacts(ActionId, 1, PageSize));
       }
     }
     if (currentAction === "PUT_UPDATE_CITY_CONTACT") {
       if (updatedContactResponse.status === 200) {
         seteditCityContactshow(false);
         toast.success("City Contact Updated Successfully");
+        let tempCityContacts = { ...selectedCityContacts };
         let currentContacts = [...selectedCityContacts["results"]];
         let editedIndex = currentContacts.findIndex(
           (x) => x.id === updatedContactResponse.data.id
         );
         if (editedIndex > -1) {
           currentContacts[editedIndex] = updatedContactResponse.data;
-          selectedCityContacts["results"] = currentContacts;
+          tempCityContacts["results"] = currentContacts;
+          setSelectedCityContacts(tempCityContacts);
         }
       }
     }
@@ -474,18 +500,32 @@ function Cities() {
       ) {
         seteditCityContactshow(false);
         setShowConfirmModal(false);
-        let currentContacts = [...selectedCityContacts["results"]];
-        let deletedIndex = currentContacts.findIndex(
-          (x) => x.id === cityContactEditID
-        );
-        if (deletedIndex > -1) {
-          currentContacts.splice(deletedIndex, 1);
-          selectedCityContacts["results"] = currentContacts;
-          selectedCityContacts["count"] = selectedCityContacts?.count
-            ? selectedCityContacts?.count - 1
-            : 0;
-          setCityContactEditID(null);
-        }
+        if (
+          selectedCityContacts?.results.length === 1 &&
+          currentContactsPage !== 1
+        ) {
+          dispatch(
+            getCityContacts(ActionId, currentContactsPage - 1, PageSize)
+          );
+          toast.success("City Contact Deleted Successfully");
+          return;
+        } else if (selectedCityContacts?.results.length < 10) {
+          let tempCityContacts = { ...selectedCityContacts };
+          let currentContacts = [...selectedCityContacts["results"]];
+          let deletedIndex = currentContacts.findIndex(
+            (x) => x.id === cityContactEditID
+          );
+          if (deletedIndex > -1) {
+            currentContacts.splice(deletedIndex, 1);
+            tempCityContacts["results"] = currentContacts;
+            tempCityContacts["total"] = tempCityContacts?.total
+              ? tempCityContacts?.total - 1
+              : 0;
+            setCityContactEditID(null);
+            setSelectedCityContacts(tempCityContacts);
+          }
+        } else
+          dispatch(getCityContacts(ActionId, currentContactsPage, PageSize));
         toast.success("City Contact Deleted Successfully");
       }
       //let currentContacts = [...selectedCityContacts['results']]
@@ -610,21 +650,69 @@ function Cities() {
     dispatch(postAddVehicleToCity(payload));
   };
 
-  const searchContracts = (search) => {
+  const handleSearch = (search) => {
     let value = search.toLowerCase();
-    let result = [];
-    result = allCity?.results?.filter((data) => {
-      return data.name.toLowerCase().indexOf(value) !== -1;
-    });
-    setFilteredCities(result);
-  }
+    setSearchString(value);
+    setPaginationMode("search");
+  };
 
   useEffect(() => {
-    if(allCity?.results?.length > 0)
-    {
-      setFilteredCities(allCity?.results);
+    dispatch(setInitialVal());
+    dispatch(getAllCities(1, PageSize, "", debouncedSearch));
+  }, [browserLocation, debouncedSearch]);
+
+  useEffect(() => {
+    dispatch(handleShowLoader(false));
+    setCurrentPage(page);
+  }, [allCity]);
+
+  const hanldePageChange = (page) => {
+    dispatch(handleShowLoader(true));
+    if (page !== currentPage) {
+      setCurrentPage(page);
+      if (paginationMode === "search") {
+        dispatch(getAllCities(page, PageSize, "", searchString));
+        return;
+      }
+      if (paginationMode === "filter") {
+        dispatch(getAllCities(page, PageSize, queryString, ""));
+        return;
+      }
+      dispatch(getAllCities(page, PageSize));
     }
-  },[allCity]);
+  };
+
+  const handleContactsPageChange = (page) => {
+    if (page !== selectedCityContacts.page) {
+      setCurrentContactsPage(page);
+      dispatch(getCityContacts(ActionId, page, PageSize));
+    }
+  };
+
+  const applyFilter = () => {
+    setPaginationMode("filter");
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let queryString = "";
+    if (CreatedByFilter !== "") {
+      queryString += "&created_by=" + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += "&customer=" + tempCustomers.join(",");
+    }
+    setQueryString(queryString);
+    dispatch(getAllCities(1, PageSize, queryString));
+    setCityFilterModal(false);
+  };
+
+  const handleCityFilterModal = () => {
+    if (!CityFilterModal) {
+      setCityFilterModal(true);
+      dispatch(getAllCustomers());
+      dispatch(getAllCreatedByCity());
+    } else setCityFilterModal(false);
+  };
 
   return (
     <LayoutContainer>
@@ -637,7 +725,7 @@ function Cities() {
         okButtonTitle="Delete"
       />
       <div className="dashboard-view">
-        {singleCityLoading ? (
+        {singleCityLoading || isLoading ? (
           <div className="loader-box">
             <div className="loader"></div>
           </div>
@@ -671,7 +759,7 @@ function Cities() {
                                 value="all"
                                 checked={
                                   allCustomer?.results?.length ===
-                                  selectedCustomers.length &&
+                                    selectedCustomers.length &&
                                   selectedCustomers.length > 0
                                 }
                                 onChange={(e) =>
@@ -781,7 +869,7 @@ function Cities() {
                                 value="all"
                                 checked={
                                   allVehicle?.results?.length ===
-                                  selectedVehicles.length &&
+                                    selectedVehicles.length &&
                                   selectedVehicles.length > 0
                                 }
                                 onChange={(e) =>
@@ -953,21 +1041,13 @@ function Cities() {
                                 Assign to Customer{" "}
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
-                              <Multiselect
+                              <CustomMultiSelect
                                 options={CustomerOptions}
-                                displayValue="name"
-                                ref={customerRef}
+                                displayValue="customer_name"
                                 selectedValues={CityCustomer}
                                 onSelect={(data) => setCityCustomer(data)}
                                 onRemove={(data) => setCityCustomer(data)}
-                              // disablePreSelectedValues={ActionType === "view"}
-                              // disable={ActionType === "view"}
                               />
-                              <div className="position-relative">
-                                <button className="add-location-icon">
-                                  <img src={addLocation} className alt="" />
-                                </button>
-                              </div>
                             </Form.Group>
                           </Col>
                         </>
@@ -1090,32 +1170,24 @@ function Cities() {
                           "assignCustomer",
                           "zone_group"
                         ) && (
-                            <>
-                              <Col lg={12}>
-                                <Form.Group className="mb-3" controlId="">
-                                  <Form.Label>
-                                    Assign to Customer{" "}
-                                    <span className="require-star">*</span>{" "}
-                                  </Form.Label>
-                                  <Multiselect
-                                    options={CustomerOptions}
-                                    displayValue="name"
-                                    ref={customerRef}
-                                    selectedValues={CityCustomer}
-                                    onSelect={(data) => setCityCustomer(data)}
-                                    onRemove={(data) => setCityCustomer(data)}
-                                  // disablePreSelectedValues={ActionType === "view"}
-                                  // disable={ActionType === "view"}
-                                  />
-                                  <div className="position-relative">
-                                    <button className="add-location-icon">
-                                      <img src={addLocation} className alt="" />
-                                    </button>
-                                  </div>
-                                </Form.Group>
-                              </Col>
-                            </>
-                          )}
+                          <>
+                            <Col lg={12}>
+                              <Form.Group className="mb-3" controlId="">
+                                <Form.Label>
+                                  Assign to Customer{" "}
+                                  <span className="require-star">*</span>{" "}
+                                </Form.Label>
+                                <CustomMultiSelect
+                                  options={CustomerOptions}
+                                  displayValue="customer_name"
+                                  selectedValues={CityCustomer}
+                                  onSelect={(data) => setCityCustomer(data)}
+                                  onRemove={(data) => setCityCustomer(data)}
+                                />
+                              </Form.Group>
+                            </Col>
+                          </>
+                        )}
                       </Row>
                     </Modal.Body>
                     <Modal.Footer className="modelfooter">
@@ -1143,11 +1215,80 @@ function Cities() {
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search"  onChange={(e) => searchContracts(e.target.value)} />
+                      <Form.Control
+                        type="search"
+                        placeholder="Search"
+                        value={searchString}
+                        onChange={(e) => handleSearch(e.target.value)}
+                      />
                     </Form.Group>
-                    <Button variant="" className="filter-icon">
-                      <HiFilter />
-                    </Button>
+                    <div className="filter-box">
+                      <Button
+                        variant=""
+                        className="filter-icon"
+                        onClick={handleCityFilterModal}
+                      >
+                        <HiFilter />
+                      </Button>
+                      {CityFilterModal ? (
+                        <div className="filter-model filter-model-detail">
+                          <div className="filter-header">
+                            <h3>Filter Options</h3>
+                          </div>
+                          <div className="filter-body">
+                            <Row>
+                              <Col lg={12}>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <CustomMultiSelect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                              </Col>
+                              <Col lg={12} className="">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={CreatedByFilter}
+                                  onChange={(e) =>
+                                    setCreatedByFilter(e.target.value)
+                                  }
+                                >
+                                  <option value="">Select Created By</option>
+                                  {createdByOfCityList?.map((data) => (
+                                    <option value={data?.id}>
+                                      {data?.username}
+                                    </option>
+                                  ))}
+                                </Form.Select>
+                              </Col>
+                            </Row>
+                          </div>
+                          <div className="filter-footer modal-footer">
+                            <div className="model-footer-left"></div>
+                            <div className="model-footer-right">
+                              <button
+                                type="button"
+                                class="btn-null btn"
+                                onClick={() => setFilterModal(false)}
+                              >
+                                {" "}
+                                Cancel{" "}
+                              </button>
+                              <button
+                                type="button"
+                                class="btn-fill btn"
+                                onClick={applyFilter}
+                              >
+                                Apply
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
                 <div className="zone-list">
@@ -1157,40 +1298,44 @@ function Cities() {
                         <p>CITY Name</p>
                       </div>
                     </li>
-                    {currentTableData?.map((data, index) => {
-                      return (
-                        <>
-                          <li>
-                            <div
-                              role="button"
-                              className="left-items"
-                              onClick={() => { handleGetCityChange(data.id); setActionType('view'); }}
-                            >
-                              <p>{data.name}</p>
-                            </div>
-                            <div className="right-items">
-                              {CheckIsItAccessible("edit", "city") && (
-                                <Nav.Link
-                                  onClick={() => {
-                                    handleGetCityChange(data.id);
-                                    setActionType('edit');
-                                  }}
-                                >
-                                  <AiOutlineSetting />
-                                </Nav.Link>
-                              )}
-                              {CheckIsItAccessible("delete", "city") && (
-                                <Nav.Link
-                                  onClick={() => handleDeleteCity(data.id)}
-                                >
-                                  <RiDeleteBin6Line />
-                                </Nav.Link>
-                              )}
-                            </div>
-                          </li>
-                        </>
-                      );
-                    })}
+                    {allCity?.results?.length > 0 &&
+                      allCity?.results?.map((data, index) => {
+                        return (
+                          <>
+                            <li>
+                              <div
+                                role="button"
+                                className="left-items"
+                                onClick={() => {
+                                  handleGetCityChange(data.id);
+                                  setActionType("view");
+                                }}
+                              >
+                                <p>{data.name}</p>
+                              </div>
+                              <div className="right-items">
+                                {CheckIsItAccessible("edit", "city") && (
+                                  <Nav.Link
+                                    onClick={() => {
+                                      handleGetCityChange(data.id);
+                                      setActionType("edit");
+                                    }}
+                                  >
+                                    <AiOutlineSetting />
+                                  </Nav.Link>
+                                )}
+                                {CheckIsItAccessible("delete", "city") && (
+                                  <Nav.Link
+                                    onClick={() => handleDeleteCity(data.id)}
+                                  >
+                                    <RiDeleteBin6Line />
+                                  </Nav.Link>
+                                )}
+                              </div>
+                            </li>
+                          </>
+                        );
+                      })}
                   </ul>
                 </div>
                 <div className="zone-pagination">
@@ -1201,9 +1346,9 @@ function Cities() {
                     <CustomPagination
                       className="pagination-bar"
                       currentPage={currentPage}
-                      totalCount={FilteredCities?.length}
+                      totalCount={total}
                       pageSize={PageSize}
-                      onPageChange={(page) => setCurrentPage(page)}
+                      onPageChange={(page) => hanldePageChange(page)}
                     />
                   </div>
                 </div>
@@ -1228,15 +1373,22 @@ function Cities() {
                             <div className="city-location-left">
                               <h3>{selectedCityDetails?.name}</h3>
                               <p>
-                                <img src={locationIcon} alt="" /> {selectedCityDetails?.city_coordinates?.display_name}
+                                <img src={locationIcon} alt="" />{" "}
+                                {
+                                  selectedCityDetails?.city_coordinates
+                                    ?.display_name
+                                }
                               </p>
                             </div>
                             <div className="city-location-right mb-2">
                               <Button
                                 className="city-location-btn-delete"
                                 variant=""
-                                onClick={() => seteditCityshow(true)}
-                                disabled={ActionType === 'view'}
+                                onClick={() => {
+                                  seteditCityshow(true);
+                                  dispatch(getAllCustomers());
+                                }}
+                                disabled={ActionType === "view"}
                               >
                                 Edit
                               </Button>
@@ -1244,16 +1396,18 @@ function Cities() {
                           </div>
                           <div className="city-data-box">
                             <div className="data-box">
-                              <h5>{selectedCityContacts?.count ?? 0}</h5>
+                              <h5>{selectedCityContacts?.total ?? 0}</h5>
                               <p>Contacts</p>
                             </div>
-                            {localStorage.getItem("showCustomer") === 'true' && (
+                            {localStorage.getItem("showCustomer") ===
+                              "true" && (
                               <div className="data-box">
                                 <h5>
                                   {selectedCityDetails?.customer?.length ?? 0}
                                 </h5>
                                 <p>Customers</p>
-                              </div>)}
+                              </div>
+                            )}
                             <div className="data-box">
                               <h5>{VehiclesCount ?? 0}</h5>
                               <p>Vehicles</p>
@@ -1283,7 +1437,8 @@ function Cities() {
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
-                                {localStorage.getItem("showCustomer") === 'true' && (
+                                {localStorage.getItem("showCustomer") ===
+                                  "true" && (
                                   <Nav.Item>
                                     <Nav.Link eventKey="customers">
                                       Customers
@@ -1314,14 +1469,14 @@ function Cities() {
                                       <Button
                                         variant="light"
                                         className="city-location-btn-Show btn"
-                                        disabled={ActionType === 'view'}
+                                        disabled={ActionType === "view"}
                                       >
                                         Show
                                       </Button>
                                       <Button
                                         variant="light"
                                         className="city-location-btn-clear btn"
-                                        disabled={ActionType === 'view'}
+                                        disabled={ActionType === "view"}
                                       >
                                         Clear Map
                                       </Button>
@@ -1337,7 +1492,7 @@ function Cities() {
                                             type="switch"
                                             className=""
                                             id="custom-switch"
-                                            disabled={ActionType === 'view'}
+                                            disabled={ActionType === "view"}
                                             checked
                                           />
                                         </li>
@@ -1350,7 +1505,7 @@ function Cities() {
                                             type="switch"
                                             className=""
                                             id="custom-switch"
-                                            disabled={ActionType === 'view'}
+                                            disabled={ActionType === "view"}
                                             checked
                                           />
                                         </li>
@@ -1361,7 +1516,7 @@ function Cities() {
                                             type="switch"
                                             className=""
                                             id="custom-switch"
-                                            disabled={ActionType === 'view'}
+                                            disabled={ActionType === "view"}
                                           />
                                         </li>
                                         <li>
@@ -1373,7 +1528,7 @@ function Cities() {
                                             type="switch"
                                             className=""
                                             id="custom-switch"
-                                            disabled={ActionType === 'view'}
+                                            disabled={ActionType === "view"}
                                           />
                                         </li>
                                       </ul>
@@ -1408,7 +1563,7 @@ function Cities() {
                                           className="btn-add-contact btn"
                                           variant=""
                                           onClick={addCityContactHandleShow}
-                                          disabled={ActionType === 'view'}
+                                          disabled={ActionType === "view"}
                                         >
                                           + Add Contact
                                         </Button>
@@ -1446,7 +1601,9 @@ function Cities() {
                                                           e.target.value
                                                         )
                                                       }
-                                                      disabled={ActionType === 'view'}
+                                                      disabled={
+                                                        ActionType === "view"
+                                                      }
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1472,7 +1629,9 @@ function Cities() {
                                                           e.target.value
                                                         )
                                                       }
-                                                      disabled={ActionType === 'view'}
+                                                      disabled={
+                                                        ActionType === "view"
+                                                      }
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1497,7 +1656,9 @@ function Cities() {
                                                           e.target.value
                                                         )
                                                       }
-                                                      disabled={ActionType === 'view'}
+                                                      disabled={
+                                                        ActionType === "view"
+                                                      }
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1521,7 +1682,9 @@ function Cities() {
                                                           e.target.value
                                                         )
                                                       }
-                                                      disabled={ActionType === 'view'}
+                                                      disabled={
+                                                        ActionType === "view"
+                                                      }
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1545,7 +1708,9 @@ function Cities() {
                                                           e.target.value
                                                         )
                                                       }
-                                                      disabled={ActionType === 'view'}
+                                                      disabled={
+                                                        ActionType === "view"
+                                                      }
                                                     />
                                                   </Form.Group>
                                                 </Col>
@@ -1578,7 +1743,7 @@ function Cities() {
                                                 className="btn-fill"
                                                 variant=""
                                                 onClick={handleSaveCityContact}
-                                                disabled={ActionType === 'view'}
+                                                disabled={ActionType === "view"}
                                               >
                                                 Save
                                               </Button>
@@ -1611,7 +1776,9 @@ function Cities() {
                                                         customer
                                                       );
                                                     }}
-                                                    disabled={ActionType === 'view'}
+                                                    disabled={
+                                                      ActionType === "view"
+                                                    }
                                                   >
                                                     <img
                                                       src={settings_icon}
@@ -1629,7 +1796,9 @@ function Cities() {
                                                         customer.id
                                                       )
                                                     }
-                                                    disabled={ActionType === 'view'}
+                                                    disabled={
+                                                      ActionType === "view"
+                                                    }
                                                   >
                                                     <img
                                                       src={deletec}
@@ -1809,10 +1978,24 @@ function Cities() {
                                           </div>
                                         </Modal.Footer>
                                       </Modal>
+                                      <div className="pagination-right">
+                                        <CustomPagination
+                                          className="pagination-bar"
+                                          currentPage={
+                                            selectedCityContacts?.page
+                                          }
+                                          totalCount={
+                                            selectedCityContacts?.total
+                                          }
+                                          pageSize={PageSize}
+                                          onPageChange={(page) =>
+                                            handleContactsPageChange(page)
+                                          }
+                                        />
+                                      </div>
                                     </Row>
                                   </Row>
                                 </Tab.Pane>
-                                {console.log("check is customer ==> ", localStorage.getItem("showCustomer"))}
                                 {localStorage.getItem("showCustomer") && (
                                   <Tab.Pane eventKey="customers" id="customers">
                                     <Row>
@@ -1847,7 +2030,7 @@ function Cities() {
                                                 variant=""
                                                 className="btn btn-fill"
                                                 onClick={handleShow}
-                                                disabled={ActionType === 'view'}
+                                                disabled={ActionType === "view"}
                                               >
                                                 <img
                                                   src={addIconColor}
@@ -1912,16 +2095,16 @@ function Cities() {
                                                         </td>
                                                         <td>
                                                           <div className="deleteAction">
-                                                            <a onClick={() =>
-                                                              handleDeleteCityCustomer(
-                                                                customer.id
-                                                              )
-                                                            }
+                                                            <a
+                                                              onClick={() =>
+                                                                handleDeleteCityCustomer(
+                                                                  customer.id
+                                                                )
+                                                              }
                                                             >
                                                               <img
                                                                 src={deleteicon}
                                                                 alt="deleteIcon"
-
                                                               />
                                                             </a>
                                                           </div>
@@ -2021,10 +2204,7 @@ function Cities() {
                                                           )}
                                                         </Form.Select>
                                                       </Col>
-                                                      <Col
-                                                        lg={12}
-                                                        className=""
-                                                      >
+                                                      <Col lg={12} className="">
                                                         <Form.Label>
                                                           Created By
                                                         </Form.Label>
@@ -2095,10 +2275,11 @@ function Cities() {
                                             <Button
                                               variant=""
                                               className="btn btn-fill"
-                                              onClick={() =>
-                                                setshowVehicleModal(true)
-                                              }
-                                              disabled={ActionType === 'view'}
+                                              onClick={() => {
+                                                setshowVehicleModal(true);
+                                                dispatch(getAllVehicles());
+                                              }}
+                                              disabled={ActionType === "view"}
                                             >
                                               <img src={addIconColor} alt="" />{" "}
                                               Add Vehicles
@@ -2157,13 +2338,17 @@ function Cities() {
                                                           </td>
                                                           <td>
                                                             <div className="deleteAction">
-                                                              <a onClick={() =>
-                                                                handleDeleteCityVehicle(
-                                                                  vehicle.id
-                                                                )
-                                                              }>
+                                                              <a
+                                                                onClick={() =>
+                                                                  handleDeleteCityVehicle(
+                                                                    vehicle.id
+                                                                  )
+                                                                }
+                                                              >
                                                                 <img
-                                                                  src={deleteicon}
+                                                                  src={
+                                                                    deleteicon
+                                                                  }
                                                                   alt="deleteIcon"
                                                                 />
                                                               </a>
@@ -2216,8 +2401,8 @@ function Cities() {
         </Modal>
 
         <ToastContainer />
-      </div >
-    </LayoutContainer >
+      </div>
+    </LayoutContainer>
   );
 }
 

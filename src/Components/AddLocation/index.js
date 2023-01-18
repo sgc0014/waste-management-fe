@@ -8,7 +8,6 @@ import addLocation from "../../assets/images/add_location.svg";
 import { toast } from "react-toastify";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { useDispatch, useSelector } from "react-redux";
-import { Multiselect } from "multiselect-react-dropdown";
 import {
   getLocationDetail,
   getLocationTypesList,
@@ -16,6 +15,7 @@ import {
   saveLocation,
 } from "../../Redux/Action/locationAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import CustomMultiSelect from "../CustomMultiSelect/CustomMultiSelect";
 
 const AddLocation = (props) => {
   const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
@@ -26,7 +26,6 @@ const AddLocation = (props) => {
   );
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
-  const addAssignCustomerRef = React.createRef(null);
   const [Name, setName] = useState("");
   const [Address, setAddress] = useState("");
   const [Description, setDescription] = useState("");
@@ -211,7 +210,6 @@ const AddLocation = (props) => {
         setDescription("");
         setgeofenceRadius(500);
         setCustomerGroups([]);
-        addAssignCustomerRef?.current?.resetSelectedValues();
       } else {
         handleClose();
       }
@@ -374,34 +372,16 @@ const AddLocation = (props) => {
                   </p>
                 </Col>
 
-                {/* <Col lg={6} className="my-3">
-                  <Form.Label>Add Customer(s)</Form.Label>
-                  <Multiselect
-                    options={CustomersOptions}
-                    displayValue="name"
-                    selectedValues={CustomerGroups}
-                    onSelect={(data) => setCustomerGroups(data)}
-                    onRemove={(data) => setCustomerGroups(data)}
-                  />
-                </Col> */}
                 {CheckIsItAccessible("assignCustomer", "location") && (
                   <Col lg={12} className="my-3">
                     <Form.Label>Assign Customer(s)</Form.Label>
-                    <Multiselect
+                    <CustomMultiSelect
                       options={CustomersOptions}
                       displayValue="name"
-                      ref={addAssignCustomerRef}
                       selectedValues={CustomerGroups}
                       onSelect={(data) => setCustomerGroups(data)}
                       onRemove={(data) => setCustomerGroups(data)}
                     />
-                    <div className="position-relative">
-                      {" "}
-                      <button className="add-location-icon">
-                        {" "}
-                        <img src={addLocation} className alt="" />{" "}
-                      </button>{" "}
-                    </div>
                   </Col>
                 )}
               </Row>

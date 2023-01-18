@@ -14,6 +14,18 @@ import {
   DELETE_SELECTED_LOCATION_TYPE,
   DELETE_SELECTED_LOCATION_GROUP,
   SUCCESS_ADD_LOCATION_DETAIL,
+  GET_ALL_CREATEDBY_OF_LOCATION_START,
+  GET_ALL_CREATEDBY_OF_LOCATION_ERROR,
+  GET_ALL_CREATEDBY_OF_LOCATION_SUCCESS,
+  GET_ALL_CREATEDBY_OF_LOCATION_TYPE_START,
+  GET_ALL_CREATEDBY_OF_LOCATION_TYPE_ERROR,
+  GET_ALL_CREATEDBY_OF_LOCATION_TYPE_SUCCESS,
+  GET_ALL_CREATEDBY_OF_LOCATION_GROUP_SUCCESS,
+  GET_ALL_CREATEDBY_OF_LOCATION_GROUP_ERROR,
+  GET_ALL_CREATEDBY_OF_LOCATION_GROUP_START,
+  EDIT_LOCATION_REQUEST,
+  EDIT_LOCATION_SUCCESS,
+  EDIT_LOCATION_FAILED,
 } from "../Action/types.js";
 
 const initialState = {
@@ -32,6 +44,7 @@ const initialState = {
   successSelectedDeleteLocationType: {},
   successSelectedDeleteLocationGroup: {},
   successAddLocation: {},
+  successUpdateLocation: false,
 };
 
 const locationReducer = (state = initialState, action) => {
@@ -41,91 +54,168 @@ const locationReducer = (state = initialState, action) => {
         ...state,
         allLocation: action.payload,
       };
-      
+
     case GET_ALL_LOCATION_GROUP_DETAIL:
       return {
         ...state,
         allLocationGroup: action.payload,
       };
-      
+
     case GET_ALL_LOCATION_TYPE_DETAIL:
       return {
         ...state,
         allLocationType: action.payload,
       };
-      
+
     case SUCCESS_ADD_LOCATION_GROUP:
       return {
         ...state,
         successAddLocationGroup: action.payload,
       };
-      
+
     case SUCCESS_ADD_LOCATION_TYPE:
       return {
         ...state,
         successAddLocationType: action.payload,
       };
-      
+
     case SUCCESS_ADD_LOCATION_TO_GROUP:
       return {
         ...state,
         successAddLocationToGroup: action.payload,
       };
-      
+
     case DELETE_LOCATION_BY_ID:
       return {
         ...state,
         deleteLocationById: action.payload,
       };
-      
+
     case DELETE_LOCATION_TYPE:
       return {
         ...state,
         suceessDeleteLocationType: action.payload,
       };
-      
+
     case DELETE_LOCATION_GROUP:
       return {
         ...state,
         suceessDeleteLocationGroup: action.payload,
       };
-      
+
     case GET_SINGLE_LOCATION_GROUP_DETAIL:
       return {
         ...state,
         singleLocationGroup: action.payload,
       };
-      
+
     case UPDATE_SINGLE_LOCATION_GROUP:
       return {
         ...state,
         successUpdatedSingleLocationGroup: action.payload,
       };
-      
+
     case DELETE_SELECTED_LOCATION:
       return {
         ...state,
         successSelectedDeleteLocation: action.payload,
       };
-      
+
     case DELETE_SELECTED_LOCATION_TYPE:
       return {
         ...state,
         successSelectedDeleteLocationType: action.payload,
       };
-      
+
     case DELETE_SELECTED_LOCATION_GROUP:
       return {
         ...state,
         successSelectedDeleteLocationGroup: action.payload,
       };
-      
+
     case SUCCESS_ADD_LOCATION_DETAIL:
       return {
         ...state,
         successAddLocation: action.payload,
       };
-      
+
+    case GET_ALL_CREATEDBY_OF_LOCATION_START:
+      return {
+        ...state,
+        createdByLocationLoading: true
+      };
+
+    case GET_ALL_CREATEDBY_OF_LOCATION_ERROR:
+      return {
+        ...state,
+        createdByLocationLoading: false,
+        allCreatedByOfLocationError: action.allCreatedByOfLocationError,
+      };
+
+    case GET_ALL_CREATEDBY_OF_LOCATION_SUCCESS:
+      return {
+        ...state,
+        createdByLocationLoading: false,
+        allCreatedByOfLocationError: null,
+        createdByLocationList: action.createdByLocationList
+      };
+
+    case GET_ALL_CREATEDBY_OF_LOCATION_TYPE_START:
+      return {
+        ...state,
+        createdByLocationTypeLoading: true
+      };
+
+    case GET_ALL_CREATEDBY_OF_LOCATION_TYPE_ERROR:
+      return {
+        ...state,
+        createdByLocationTypeLoading: false,
+        allCreatedByOfLocationTypeError: action.allCreatedByOfLocationTypeError,
+      };
+
+    case GET_ALL_CREATEDBY_OF_LOCATION_TYPE_SUCCESS:
+      return {
+        ...state,
+        createdByLocationTypeLoading: false,
+        allCreatedByOfLocationTypeError: null,
+        createdByLocationTypeList: action.createdByLocationTypeList
+      };
+
+    case GET_ALL_CREATEDBY_OF_LOCATION_GROUP_START:
+      return {
+        ...state,
+        createdByLocationGroupLoading: true
+      };
+
+    case GET_ALL_CREATEDBY_OF_LOCATION_GROUP_ERROR:
+      return {
+        ...state,
+        createdByLocationGroupLoading: false,
+        allCreatedByOfLocationGroupError: action.allCreatedByOfLocationGroupError,
+      };
+
+    case GET_ALL_CREATEDBY_OF_LOCATION_GROUP_SUCCESS:
+      return {
+        ...state,
+        createdByLocationGroupLoading: false,
+        allCreatedByOfLocationGroupError: null,
+        createdByLocationGroupList: action.createdByLocationGroupList
+      };
+    case EDIT_LOCATION_REQUEST:
+      return {
+        ...state,
+        successUpdateLocation: false
+      };
+    case EDIT_LOCATION_SUCCESS:
+      return {
+        ...state,
+        successUpdateLocation: true
+      };
+    case EDIT_LOCATION_FAILED:
+      return {
+        ...state,
+        successUpdateLocation: false
+      }
     default:
       return state;
   }

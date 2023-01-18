@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Multiselect } from "multiselect-react-dropdown";
 import {
   Col,
   Row,
@@ -11,7 +10,6 @@ import {
 } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { useDispatch, useSelector } from "react-redux";
-import addLocation from "../../assets/images/add_location.svg";
 import {
   getAllRoles,
   getAllCustomers,
@@ -25,6 +23,7 @@ import "../../Css/Roles.css";
 import { ToastContainer, toast } from "react-toastify";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -95,17 +94,12 @@ const Roles = () => {
   };
 
   const handleSelectAll = (checkedVal) => {
-    // Object.entries(RolePermissions).map(([key, val]) => {
-    //   if(!RolePermissions?.[key])
-    //   {
-    //     RolePermissions[key] = {};
-    //   }
-    //   RolePermissions[key].add = checkedVal;
-    //   RolePermissions[key].view = checkedVal;
-    //   RolePermissions[key].edit = checkedVal;
-    //   RolePermissions[key].delete = checkedVal;
-    // });
-    // setRolePermissions({...RolePermissions});
+    Object.entries(AllRolesData).map(([key, val]) => {
+      handleRolePermissionUpdate(key, "view", checkedVal);
+      handleRolePermissionUpdate(key, "edit", checkedVal);
+      handleRolePermissionUpdate(key, "add", checkedVal);
+      handleRolePermissionUpdate(key, "delete", checkedVal);
+    });
   };
 
   useEffect(() => {
@@ -221,7 +215,7 @@ const Roles = () => {
                           <p>Total users with this role: {roleCount}</p>
                           <ul>
                             {isEmpty(data?.role_permissions?.location) &&
-                            data?.role_permissions?.location ? (
+                              data?.role_permissions?.location ? (
                               <li>
                                 {data?.role_permissions?.location?.add
                                   ? "Add"
@@ -241,7 +235,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.location_type) &&
-                            data?.role_permissions?.location_type ? (
+                              data?.role_permissions?.location_type ? (
                               <li>
                                 {data?.role_permissions?.location_type?.add
                                   ? "Add"
@@ -261,7 +255,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.location_group) &&
-                            data?.role_permissions?.location_group ? (
+                              data?.role_permissions?.location_group ? (
                               <li>
                                 {data?.role_permissions?.location_group?.add
                                   ? "Add"
@@ -281,7 +275,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.zone) &&
-                            data?.role_permissions?.zone ? (
+                              data?.role_permissions?.zone ? (
                               <li>
                                 {data?.role_permissions?.zone?.add ? "Add" : ""}{" "}
                                 {data?.role_permissions?.zone?.edit
@@ -299,7 +293,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.zone_type) &&
-                            data?.role_permissions?.zone_type ? (
+                              data?.role_permissions?.zone_type ? (
                               <li>
                                 {data?.role_permissions?.zone_type?.add
                                   ? "Add"
@@ -319,7 +313,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.zone_group) &&
-                            data?.role_permissions?.zone_group ? (
+                              data?.role_permissions?.zone_group ? (
                               <li>
                                 {data?.role_permissions?.zone_group?.add
                                   ? "Add"
@@ -339,7 +333,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.vehicle) &&
-                            data?.role_permissions?.vehicle ? (
+                              data?.role_permissions?.vehicle ? (
                               <li>
                                 {data?.role_permissions?.vehicle?.add
                                   ? "Add"
@@ -359,7 +353,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.vehicle_type) &&
-                            data?.role_permissions?.vehicle_type ? (
+                              data?.role_permissions?.vehicle_type ? (
                               <li>
                                 {data?.role_permissions?.vehicle_type?.add
                                   ? "Add"
@@ -379,7 +373,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.vehicle_group) &&
-                            data?.role_permissions?.vehicle_group ? (
+                              data?.role_permissions?.vehicle_group ? (
                               <li>
                                 {data?.role_permissions?.vehicle_group?.add
                                   ? "Add"
@@ -399,7 +393,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.driver) &&
-                            data?.role_permissions?.driver ? (
+                              data?.role_permissions?.driver ? (
                               <li>
                                 {data?.role_permissions?.driver?.add
                                   ? "Add"
@@ -419,7 +413,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.city) &&
-                            data?.role_permissions?.city ? (
+                              data?.role_permissions?.city ? (
                               <li>
                                 {data?.role_permissions?.city?.add ? "Add" : ""}{" "}
                                 {data?.role_permissions?.city?.edit
@@ -475,7 +469,9 @@ const Roles = () => {
                           <Form.Check
                             type="checkbox"
                             label="Select All"
-                            onChange={(e) => handleSelectAll(e.target.checked)}
+                            onChange={(e) => {
+                              handleSelectAll(e.target.checked)
+                            }}
                           />
                         </td>
                         <td></td>
@@ -550,33 +546,23 @@ const Roles = () => {
               </div>
               <Form.Group className="mb-3" controlId="formBasicEmail">
                 <Form.Label>Assign to Customer</Form.Label>
-                <Multiselect
+                <CustomMultiSelect
                   options={CustomerOptions}
                   displayValue="name"
                   selectedValues={AssignCustomer}
                   onSelect={(data) => setAssignCustomer(data)}
                   onRemove={(data) => setAssignCustomer(data)}
                 />
-                <div className="position-relative">
-                  <button className="add-location-icon">
-                    <img src={addLocation} className alt="" />
-                  </button>
-                </div>
               </Form.Group>
               <Form.Group className="mb-3" controlId="formBasicEmail">
                 <Form.Label>Assign to Contract</Form.Label>
-                <Multiselect
+                <CustomMultiSelect
                   options={ContractOptions}
                   displayValue="name"
                   selectedValues={Contract}
                   onSelect={(data) => setContract(data)}
                   onRemove={(data) => setContract(data)}
                 />
-                <div className="position-relative">
-                  <button href="#" className="add-location-icon">
-                    <img src={addLocation} className alt="" />
-                  </button>
-                </div>
               </Form.Group>
             </Form>
           </Modal.Body>

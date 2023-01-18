@@ -10,8 +10,8 @@ import {
 } from '../../Redux/Action/locationAction.js';
 import { CheckIsItAccessible } from "../../Helper.js";
 import addLocation from "../../assets/images/add_location.svg";
-import { Multiselect } from "multiselect-react-dropdown";
 import { getAllCustomers } from "../../Redux/Action/userAction";
+import CustomMultiSelect from '../CustomMultiSelect/CustomMultiSelect.js';
 
 const AddType = (props) => {
   const { show, handleClose, handleAddLocation } = props;
@@ -156,14 +156,13 @@ const AddType = (props) => {
                 {CheckIsItAccessible("assignCustomer", "location_type") && (
                   <Col lg={12} className="my-3">
                     <Form.Label>Assign Customer(s)</Form.Label>
-                    <Multiselect
+                    <CustomMultiSelect
                       options={CustomersOptions}
                       displayValue="name"
                       selectedValues={CustomerGroups}
                       onSelect={(data) => setCustomerGroups(data)}
                       onRemove={(data) => setCustomerGroups(data)}
                     />
-                    <div className="position-relative"> <a href="#" className="add-location-icon"> <img src={addLocation} className alt="" /> </a> </div>
                   </Col>
                 )}
               </Row>
