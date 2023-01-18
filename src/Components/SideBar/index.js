@@ -361,7 +361,7 @@ const SideBar = () => {
                               {/* <RiBarChartLine />{" "} */}
                             </Nav.Link>
                           </OverlayTrigger>
-                          {CheckIsItAccessible("menu", "user") ? (
+                          {CheckIsItAccessible("menu", "contractuser") ? (
                             <OverlayTrigger
                               placement="right"
                               delay={{ show: 250, hide: 400 }}
