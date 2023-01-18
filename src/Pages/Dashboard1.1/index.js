@@ -151,7 +151,7 @@ function Dashboard() {
       binCapacity,
     }
   } = useSelector((state) => state.filterReducer);
-
+  const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   const liftSource = {
     chart: {
       showLabels: '0',
@@ -196,7 +196,7 @@ function Dashboard() {
           .sum()
           .value() ?? 0
       ,
-      category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+      category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }]
   };
   const colorSource = {
@@ -219,7 +219,7 @@ function Dashboard() {
           .value() ?? 0
       ,
 
-      category: colorData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+      category: colorData.map((elem, index) => { return { ...elem, color: colors[index] ?? '#DDDDDD', showLabel: '1', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }]
   };
   const sizeSource = {
@@ -242,7 +242,7 @@ function Dashboard() {
           .value() ?? 0
       ,
 
-      category: sizeData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+      category: sizeData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }]
   };
   const capacitySource = {
@@ -264,8 +264,7 @@ function Dashboard() {
           .sum()
           .value() ?? 0
       ,
-
-      category: capacityData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+      category: capacityData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }]
   };
 
