@@ -48,7 +48,8 @@ export default function RoutesWrapper() {
   const {
     vechiles,
     loading,
-    userFilterData
+    userFilterData,
+    destinations
   } = useSelector((state) => state.filterReducer);
 
   let [searchParams, setSearchParams] = useSearchParams();
@@ -91,16 +92,11 @@ export default function RoutesWrapper() {
   }, [vechiles, router.pathname]);
 
   useEffect(() => {
-    if (!isEmpty(userFilterData) && isLoggedIn && !loading) {
+    if (isEmpty(destinations) ) {
       dispatch(fetchDefaultData());
     }
-  }, [userFilterData, isLoggedIn]);
+  }, []);
 
-  useEffect(() => {
-    if (isLoggedIn) {
-      dispatch(fetchUserSession())
-    }
-  }, [router.pathname]);
 
   return (
     <div className="App">

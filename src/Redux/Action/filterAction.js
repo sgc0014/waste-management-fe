@@ -15,10 +15,6 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
-  GET_USER_SESSION_DETAIL_FAILURE,
-  GET_USER_SESSION_DETAIL_START,
-  GET_USER_SESSION_DETAIL_SUCCESS,
-  RESET_AND_FETCH,
   RESET_FILTER,
   SET_ALL_FILTER,
   SET_FILTER,
@@ -27,38 +23,16 @@ import {
 
 import axios from '../../axiosConfig1';
 
-export const fetchUserSession = () => (dispatch) => {
-  dispatch(fetchUserSessionStart())
-  axios
-    .get(process.env.REACT_APP_BASE_API_URL + `user/user_live_data/`)
-    .then((response) => {
-      dispatch(fetchUserSessionSuccess(response.data))
 
-    })
-    .catch((e) => dispatch(fetchUserSessionFail(e.response)));
-
-};
-export const fetchUserSessionStart = () => {
-  return { type: GET_USER_SESSION_DETAIL_START };
-};
-export const fetchUserSessionSuccess = (data) => {
-  return { type: GET_USER_SESSION_DETAIL_SUCCESS, payload: data };
-};
-export const fetchUserSessionFail = (data) => {
-  return { type: GET_USER_SESSION_DETAIL_FAILURE, payload: data };
-};
 
 export const onClickChart = (label, name) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   if (filterState[name].includes(label)) {
-
     //if filterState[name] === 1 it means solo vechile is selected so reset it
     if (filterState[name].length > 1) {
       dispatch(setFilter({ name: name, value: [label] }));
-
     } else {
       dispatch(setFilter({ name: name, value: [] }));
-
     }
   } else {
     dispatch(setFilter({ name: name, value: [label] }));
@@ -100,100 +74,49 @@ export const fetchMarker = (data) => ({
 export const fetchZone = (data) => ({
   type: FETCH_ZONE_POLYGON,
   payload: data
-}); export const fetchCity = (data) => ({
+});
+export const fetchCity = (data) => ({
   type: FETCH_CITY_POLYGON,
   payload: data
 });
 
 export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
-  const filterState = getState().filterReducer;
 
   dispatch(fetchDefaultStart());
 
-  const { selectedDate } = filterState;
-  let cid;
-  if (authState?.AuthData && !authState?.AuthData?.is_admin) {
-    cid = authState?.AuthData?.user_id ?? undefined
-  }
-
-
-  const filterParams = {
-    occurence_from: selectedDate?.dateFrom ?? '1000-01-01',
-    occurence_to: selectedDate?.dateTo ?? '3000-01-01',
-    cid: cid
-  };
   try {
-    if (
-      !authState?.AuthData?.is_admin ||
-      !authState?.AuthData?.is_customer_admin
-    ) {
-
-      const finalVechile = !!filterState?.userFilterData?.liscense_plate
-        ? filterState?.userFilterData?.liscense_plate.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        )
-        : undefined;
-
-      if (!finalVechile) {
-        dispatch(fetchDefaultFail());
-        return;
-      }
-
-      const [zoneResponse] = await Promise.all([
-        axios.get(`api/zone_list`, {
-          params: {
-            ...filterParams,
-            plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
-            cid: authState?.AuthData?.user_id ?? undefined
-          },
-
-
-        }),
-
-      ]);
-
-      const allCity = !!filterState?.userFilterData.city_output
-        ? filterState?.userFilterData.city_output.map(data => data?.name) : []
-      const cityPolygon = !!filterState?.userFilterData.city_output.length ? filterState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
-      console.log("cityPolygon", cityPolygon, allCity)
-      dispatch(fetchCity(cityPolygon));
-      dispatch(
-        fetchDefaultSuccess({
-          destinations: _.uniq(allCity),
-          zones: zoneResponse?.data,
-          vechiles: _.uniq(filterState?.userFilterData.liscense_plate)
-        })
-      );
-    } else {
-      const [zoneResponse, vechileResponse] = await Promise.all([
-
-        axios.get(`api/zone_list`, {
-          params: filterParams
-        }),
-        axios.get(`api/plate_id_list`, {
-          params: filterParams
-        })
-      ]);
-      const allCity = !!filterState?.userFilterData.city_output
-        ? filterState?.userFilterData.city_output.map(data => data?.name) : []
-      const cityPolygon = !!filterState?.userFilterData.city_output.length ? filterState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
-      dispatch(fetchCity(cityPolygon));
-      dispatch(
-        fetchDefaultSuccess({
-          destinations: allCity,
-          zones: zoneResponse?.data,
-          vechiles: vechileResponse?.data
-        })
-      );
+    const userFilterData = await axios.get(
+      process.env.REACT_APP_BASE_API_URL + `user/user_live_data/`
+    );
+    let city_list = [],
+      zone_list = [],
+      vechiles = [];
+    if (userFilterData?.data?.city_output) {
+      city_list = userFilterData?.data?.city_output;
+      zone_list = userFilterData?.data?.zone_output;
+      vechiles = userFilterData?.data?.liscense_plate;
     }
+
+    const cityPolygon = !!city_list.length
+      ? city_list.map((data) => data?.city_coordinates)
+      : [];
+
+    dispatch(fetchCity(cityPolygon));
+    dispatch(
+      fetchDefaultSuccess({
+        destinations: _.uniq(city_list),
+        zones: zone_list,
+        vechiles: vechiles
+      })
+    );
   } catch (error) {
     console.log('error', error);
     dispatch(fetchDefaultFail());
   }
 };
 
-export const filterQueryParams = (authState, filterState,) => {
+export const filterQueryParams = (authState, filterState) => {
   const {
     zones,
     destinations,
@@ -209,16 +132,25 @@ export const filterQueryParams = (authState, filterState,) => {
     selectedMeasures,
     group_by
   } = filterState;
-  const queryParams = ({
+  const queryParams = {
     selectedZone: !!selectedZone.length ? selectedZone.join(',') : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(',') : undefined,
-    selectedVechile: !!selectedVechile.length ? selectedVechile.join(',') : undefined,
-    selectedMeasures: !!selectedMeasures.length ? selectedMeasures.join(',') : undefined,
-    selectBinPositionOptions: !!selectBinPositionOptions.length ? selectBinPositionOptions.join(',') : undefined,
-    selectBinColorOptions: !!selectBinColorOptions.length ? selectBinColorOptions.join(',') : undefined,
-    selectedCapacityOptions: !!selectedCapacityOptions.length ? selectedCapacityOptions.join(',') : undefined,
-  })
-
+    selectedVechile: !!selectedVechile.length
+      ? selectedVechile.join(',')
+      : undefined,
+    selectedMeasures: !!selectedMeasures.length
+      ? selectedMeasures.join(',')
+      : undefined,
+    selectBinPositionOptions: !!selectBinPositionOptions.length
+      ? selectBinPositionOptions.join(',')
+      : undefined,
+    selectBinColorOptions: !!selectBinColorOptions.length
+      ? selectBinColorOptions.join(',')
+      : undefined,
+    selectedCapacityOptions: !!selectedCapacityOptions.length
+      ? selectedCapacityOptions.join(',')
+      : undefined
+  };
 
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -227,10 +159,10 @@ export const filterQueryParams = (authState, filterState,) => {
   let currentURL =
     window &&
     window.location.protocol +
-    '//' +
-    window.location.host +
-    window.location.pathname +
-    `?${queryString}`;
+      '//' +
+      window.location.host +
+      window.location.pathname +
+      `?${queryString}`;
   //update query
   window.history.pushState({ path: currentURL }, '', currentURL);
 
@@ -242,12 +174,10 @@ export const filterQueryParams = (authState, filterState,) => {
     : undefined;
 
   const finalVechile = !!selectedVechile.length
-    ? selectedVechile.reduce(
-      (f, s) => `${f}','${s}`
-    )
+    ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    ? vechiles.reduce((f, s) => `${f}','${s}`)
+    : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -295,7 +225,7 @@ export const filterQueryParams = (authState, filterState,) => {
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
     show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined,
-    group_by: group_by ? group_by?.value : undefined,
+    group_by: group_by ? group_by?.value : undefined
   };
 
   return params;
@@ -307,9 +237,8 @@ export const filterStart = () => async (dispatch, getState) => {
 
   dispatch(filterBegin());
 
-
   try {
-    const queryParams = filterQueryParams(authState, filterState,);
+    const queryParams = filterQueryParams(authState, filterState);
 
     const [
       liftResponse,
@@ -319,18 +248,18 @@ export const filterStart = () => async (dispatch, getState) => {
       averageResponse,
       vechilePerformanceResponse,
       zoneResponse
-
     ] = await Promise.all([
       axios.get(`api/lift_count`, {
-        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
-
+        params: {
+          ...queryParams,
+          cid: authState?.AuthData?.user_id ?? undefined
+        }
       }),
       axios.get(`api/bin_count`, {
         params: {
           ...queryParams,
           cid: authState?.AuthData?.user_id ?? undefined
-        },
-
+        }
       }),
       axios.get(`api/waste_bin_lists`, {
         params: {
@@ -341,25 +270,30 @@ export const filterStart = () => async (dispatch, getState) => {
         }
       }),
       axios.get(`api/filter`, {
-        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
-
+        params: {
+          ...queryParams,
+          cid: authState?.AuthData?.user_id ?? undefined
+        }
       }),
       axios.get(`api/avg_bin_lift`, {
-        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
-
+        params: {
+          ...queryParams,
+          cid: authState?.AuthData?.user_id ?? undefined
+        }
       }),
       axios.get(`api/vehicle_performance`, {
-        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
-
+        params: {
+          ...queryParams,
+          cid: authState?.AuthData?.user_id ?? undefined
+        }
       }),
 
       axios.get(`api/zone_polygon_list`, {
         params: {
           ...queryParams,
           cid: authState?.AuthData?.user_id ?? undefined
-        },
-
-      }),
+        }
+      })
     ]);
 
     //vechile performance data sanitize
@@ -413,15 +347,20 @@ export const filterStart = () => async (dispatch, getState) => {
 
     dispatch(fetchMarker(mapResponse?.data));
 
-
     // filterState?.destinations
-    const filteredCity = !!filterState?.selectedCity.length && filterState?.userFilterData?.city_output.length ? _.filter(filterState?.userFilterData?.city_output, (el) => filterState?.selectedCity.includes(el?.name)) : []
-    const cityPolygon = !!filteredCity.length ? filteredCity.map(data => data?.city_coordinates) : []
+    const filteredCity =
+      !!filterState?.selectedCity.length && filterState?.destinations.length
+        ? _.filter(filterState?.destinations, (el) =>
+            filterState?.selectedCity.includes(el?.name)
+          )
+        : [];
+    const cityPolygon = !!filteredCity.length
+      ? filteredCity.map((data) => data?.city_coordinates)
+      : [];
 
-    console.log('mew cityPolygon', cityPolygon, filteredCity)
+    console.log('mew cityPolygon', cityPolygon, filteredCity);
     dispatch(fetchCity(cityPolygon));
     dispatch(fetchZone(zoneResponse?.data));
-
 
     dispatch(
       fetchBinDataCountSuccess({
@@ -440,8 +379,7 @@ export const filterStart = () => async (dispatch, getState) => {
           vechileBin,
           vechileLift,
           vechileWorkingDays,
-          vechileWorkingHours,
-
+          vechileWorkingHours
         }
       })
     );
@@ -453,46 +391,44 @@ export const filterStart = () => async (dispatch, getState) => {
 
 export const filterReport =
   (page = 1, offset = 10, order = 'desc', sort = 'START_TIME') =>
-    async (dispatch, getState) => {
-      const authState = getState().authReducer;
-      const filterState = getState().filterReducer;
+  async (dispatch, getState) => {
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
 
-      dispatch(filterReportStart());
+    dispatch(filterReportStart());
 
-      const { reportsData } = filterState;
+    const { reportsData } = filterState;
 
-      try {
-        const queryParams = filterQueryParams(authState, filterState);
+    try {
+      const queryParams = filterQueryParams(authState, filterState);
 
-        const response = await axios.get(`api/event_raw_list`, {
-          params: {
-            ...queryParams,
-            page: page ?? reportsData.page,
-            offset: offset ?? reportsData.limit,
-            order,
-            sort,
-            cid: authState?.AuthData?.user_id ?? undefined
+      const response = await axios.get(`api/event_raw_list`, {
+        params: {
+          ...queryParams,
+          page: page ?? reportsData.page,
+          offset: offset ?? reportsData.limit,
+          order,
+          sort,
+          cid: authState?.AuthData?.user_id ?? undefined
+        }
+      });
 
-          }
-        });
-
-        dispatch(
-          filterReportSuccess({
-            count: response.data.count,
-            data: response.data.data,
-            page: page ?? reportsData.page,
-            limit: offset ?? reportsData.limit,
-            order,
-            sort,
-            cid: authState?.AuthData?.user_id ?? undefined
-
-          })
-        );
-      } catch (error) {
-        console.log('error', error);
-        dispatch(filterReportFail());
-      }
-    };
+      dispatch(
+        filterReportSuccess({
+          count: response.data.count,
+          data: response.data.data,
+          page: page ?? reportsData.page,
+          limit: offset ?? reportsData.limit,
+          order,
+          sort,
+          cid: authState?.AuthData?.user_id ?? undefined
+        })
+      );
+    } catch (error) {
+      console.log('error', error);
+      dispatch(filterReportFail());
+    }
+  };
 
 export const fetchBinDataCountSuccess = (updatedDriver) => {
   return { type: FETCH_BIN_DATA_COUNT, payload: updatedDriver };
