@@ -463,7 +463,7 @@ function LocationTypeGroup() {
 
                       {CheckIsItAccessible(
                         "assignCustomer",
-                        "location_group"
+                        "customer"
                       ) && (
                         <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
@@ -505,7 +505,7 @@ function LocationTypeGroup() {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    {CheckIsItAccessible("delete", "location_group") && (
+                    {CheckIsItAccessible("delete", "locationgroup") && (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -626,7 +626,7 @@ function LocationTypeGroup() {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    {CheckIsItAccessible("delete", "location_group") && (
+                    {CheckIsItAccessible("delete", "locationgroup") && (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -766,7 +766,7 @@ function LocationTypeGroup() {
                         <button>
                           <span>{CheckboxListCount}</span> Selected
                         </button>
-                        {CheckIsItAccessible("delete", "location_group") && (
+                        {CheckIsItAccessible("delete", "locationgroup") && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -778,7 +778,7 @@ function LocationTypeGroup() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "location_type") && (
+                        {CheckIsItAccessible("add", "locationtype") && (
                           <CustomizedButton
                             variant=""
                             onClick={() => {
@@ -800,7 +800,7 @@ function LocationTypeGroup() {
                             name="Add Location"
                           />
                         )}
-                        {CheckIsItAccessible("add", "location_group") && (
+                        {CheckIsItAccessible("add", "locationgroup") && (
                           <CustomizedButton
                             variant=""
                             className="btn btn-fill"
@@ -917,7 +917,7 @@ function LocationTypeGroup() {
                                     <Dropdown.Menu>
                                       {CheckIsItAccessible(
                                         "view",
-                                        "location_group"
+                                        "locationgroup"
                                       ) && (
                                         <Dropdown.Item
                                           href="#"
@@ -934,7 +934,7 @@ function LocationTypeGroup() {
                                       )}
                                       {CheckIsItAccessible(
                                         "edit",
-                                        "location_group"
+                                        "locationgroup"
                                       ) && (
                                         <Dropdown.Item
                                           href="#"
@@ -954,7 +954,7 @@ function LocationTypeGroup() {
                                       )}
                                       {CheckIsItAccessible(
                                         "delete",
-                                        "location_group"
+                                        "locationgroup"
                                       ) && (
                                         <Dropdown.Item
                                           href="#"

@@ -539,7 +539,7 @@ function LocationTypes() {
                       </Col>
                       {CheckIsItAccessible(
                         "assignCustomer",
-                        "location_type"
+                        "customer"
                       ) && (
                           <Col lg={12} className="my-3">
                             <Form.Label>Assign Customer(s)</Form.Label>
@@ -661,7 +661,7 @@ function LocationTypes() {
                         </Form.Group>
                         {CheckIsItAccessible(
                           "assignCustomer",
-                          "location_type"
+                          "customer"
                         ) && (
                             <Col lg={12} className="my-3">
                               <Form.Label>Assign Customer(s)</Form.Label>
@@ -800,7 +800,7 @@ function LocationTypes() {
                       </Col>
                       {CheckIsItAccessible(
                         "assignCustomer",
-                        "location_type"
+                        "customer"
                       ) && (
                           <Col lg={12} className="my-3">
                             <Form.Label>Assign Customer(s)</Form.Label>
@@ -839,7 +839,7 @@ function LocationTypes() {
                     </Button>
                   </div>
                   <div className="model-footer-right">
-                    {CheckIsItAccessible("delete", "location_type") && (
+                    {CheckIsItAccessible("delete", "locationtype") && (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -984,7 +984,7 @@ function LocationTypes() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "location_group") ? (
+                        {CheckIsItAccessible("add", "locationgroup") ? (
                           <CustomizedButton
                             onClick={() => {
                               setFilterModal(false);
@@ -1008,7 +1008,7 @@ function LocationTypes() {
                         ) : (
                           ""
                         )}
-                        {CheckIsItAccessible("add", "location_type") ? (
+                        {CheckIsItAccessible("add", "locationtype") ? (
                           <CustomizedButton
                             onClick={() => handleAddLocationType()}
                             icon={addIconColor}
@@ -1083,7 +1083,7 @@ function LocationTypes() {
                                     <Dropdown.Menu>
                                       {CheckIsItAccessible(
                                         "view",
-                                        "location_type"
+                                        "locationtype"
                                       ) && (
                                           <Dropdown.Item
                                             href="#"
@@ -1099,7 +1099,7 @@ function LocationTypes() {
                                         )}
                                       {CheckIsItAccessible(
                                         "edit",
-                                        "location_type"
+                                        "locationtype"
                                       ) && (
                                           <Dropdown.Item
                                             href="#"
@@ -1116,7 +1116,7 @@ function LocationTypes() {
                                         )}
                                       {CheckIsItAccessible(
                                         "delete",
-                                        "location_type"
+                                        "locationtype"
                                       ) && (
                                           <Dropdown.Item
                                             href="#"

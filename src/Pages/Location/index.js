@@ -328,7 +328,7 @@ function Location() {
         handleClose();
       }
       dispatch(setInitialVal());
-      if (!CheckIsItAccessible("assignCustomer", "location")) {
+      if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
       dispatch(getAllCustomerNamesList());
@@ -627,7 +627,7 @@ function Location() {
     }
 
     const customerIds = selectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
-    if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+    if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "customer")) {
       dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
     }
   }
@@ -713,7 +713,7 @@ function Location() {
                         </Form.Group>
                       </Col>
 
-                      {CheckIsItAccessible("assignCustomer", "location") && (
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <CustomMultiSelect
@@ -748,7 +748,7 @@ function Location() {
                             })}
                           </Form.Select>
                         </Form.Group>
-                        {CheckIsItAccessible("add", "location_type") && (
+                        {CheckIsItAccessible("add", "locationtype") && (
                           <Form.Text className="text-muted my-2 d-block">
                             <Nav.Link
                               onClick={() => {
@@ -953,7 +953,7 @@ function Location() {
                         </Form.Group>
                       </Col>
 
-                      {CheckIsItAccessible("assignCustomer", "location") && (
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
                         <Col lg={12}>
                           <Form.Group className="mb-3">
                             <Form.Label>Assign Customer(s)</Form.Label>
@@ -1321,7 +1321,7 @@ function Location() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "location_group") ? (
+                        {CheckIsItAccessible("add", "locationgroup") ? (
                           <CustomizedButton
                             onClick={() => {
                               openLocationGroupModal();
@@ -1333,7 +1333,7 @@ function Location() {
                         ) : (
                           ""
                         )}
-                        {CheckIsItAccessible("add", "location_type") ? (
+                        {CheckIsItAccessible("add", "locationtype") ? (
                           <CustomizedButton
                             variant=""
                             className="btn btn-opacity"
