@@ -38,23 +38,24 @@ import Users from '../Pages/Users';
 
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
-import { fetchDefaultData, filterReport, filterStart, setAllFilter } from '../Redux/Action/filterAction';
-import { fetchUserSession } from '../Redux/Action/authAction';
+import { fetchDefaultData, fetchUserSession, filterReport, filterStart, setAllFilter } from '../Redux/Action/filterAction';
 import { isEmpty } from 'lodash';
 
 export default function RoutesWrapper() {
-  const { isLoggedIn, userFilterData, loading } = useSelector((state) => state.authReducer);
+  const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
   const router = useLocation()
   const {
-    vechiles
+    vechiles,
+    loading,
+    userFilterData
   } = useSelector((state) => state.filterReducer);
 
   let [searchParams, setSearchParams] = useSearchParams();
 
 
   useEffect(() => {
-    if (vechiles.length) {
+    if (vechiles.length && !loading) {
       const getDataFromQuery = (name) => {
         const data = searchParams.get(name)
         if (data) {
@@ -99,7 +100,7 @@ export default function RoutesWrapper() {
     if (isLoggedIn) {
       dispatch(fetchUserSession())
     }
-  }, [isLoggedIn]);
+  }, [router.pathname]);
 
   return (
     <div className="App">

@@ -1,44 +1,19 @@
 import {
-  LOGIN,
-  LOGOUT,
-  LOGIN_FAIL,
-  POST_UPDATE_PROFILE_DETAILS,
   GET_PROFILE_DETAILS,
-  UPDATE_PROFILE_PICTURE,
-  GET_USER_SESSION_DETAIL_SUCCESS,
-  GET_USER_SESSION_DETAIL_FAILURE,
-  GET_USER_SESSION_DETAIL_START,
+  LOGIN,
+  LOGIN_FAIL,
+  LOGOUT,
+  POST_UPDATE_PROFILE_DETAILS,
+  UPDATE_PROFILE_PICTURE
 } from "../Action/types.js";
 
 const initialState = {
   isLoggedIn: false,
-  loading: true,
-  userFilterData: null
 };
 
 const authReducer = (state = initialState, action) => {
   switch (action.type) {
-    case GET_USER_SESSION_DETAIL_START:
-      return {
-        ...state,
-        loading: true
-      }
-    case GET_USER_SESSION_DETAIL_SUCCESS:
-      return {
-        ...state,
-        userFilterData: action.payload,
-        currentAction: action.type,
-        loading: false
-      };
-
-    case GET_USER_SESSION_DETAIL_FAILURE:
-      return {
-        ...state,
-        userFilterData: null,
-        currentAction: action.type,
-        loading: false
-
-      };
+   
     case LOGIN:
       return {
         ...state,

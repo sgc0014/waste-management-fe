@@ -15,6 +15,9 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  GET_USER_SESSION_DETAIL_FAILURE,
+  GET_USER_SESSION_DETAIL_START,
+  GET_USER_SESSION_DETAIL_SUCCESS,
   RESET_AND_FETCH,
   RESET_FILTER,
   SET_ALL_FILTER,
@@ -23,6 +26,27 @@ import {
 } from './types';
 
 import axios from '../../axiosConfig1';
+
+export const fetchUserSession = () => (dispatch) => {
+  dispatch(fetchUserSessionStart())
+  axios
+    .get(process.env.REACT_APP_BASE_API_URL + `user/user_live_data/`)
+    .then((response) => {
+      dispatch(fetchUserSessionSuccess(response.data))
+
+    })
+    .catch((e) => dispatch(fetchUserSessionFail(e.response)));
+
+};
+export const fetchUserSessionStart = () => {
+  return { type: GET_USER_SESSION_DETAIL_START };
+};
+export const fetchUserSessionSuccess = (data) => {
+  return { type: GET_USER_SESSION_DETAIL_SUCCESS, payload: data };
+};
+export const fetchUserSessionFail = (data) => {
+  return { type: GET_USER_SESSION_DETAIL_FAILURE, payload: data };
+};
 
 export const onClickChart = (label, name) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
@@ -105,8 +129,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       !authState?.AuthData?.is_customer_admin
     ) {
 
-      const finalVechile = !!authState?.userFilterData?.liscense_plate
-        ? authState?.userFilterData?.liscense_plate.reduce(
+      const finalVechile = !!filterState?.userFilterData?.liscense_plate
+        ? filterState?.userFilterData?.liscense_plate.reduce(
           (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
         )
         : undefined;
@@ -129,16 +153,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
       ]);
 
-      const allCity = !!authState?.userFilterData.city_output
-        ? authState?.userFilterData.city_output.map(data => data?.name) : []
-      const cityPolygon = !!authState?.userFilterData.city_output.length ? authState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
+      const allCity = !!filterState?.userFilterData.city_output
+        ? filterState?.userFilterData.city_output.map(data => data?.name) : []
+      const cityPolygon = !!filterState?.userFilterData.city_output.length ? filterState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
       console.log("cityPolygon", cityPolygon, allCity)
       dispatch(fetchCity(cityPolygon));
       dispatch(
         fetchDefaultSuccess({
           destinations: _.uniq(allCity),
           zones: zoneResponse?.data,
-          vechiles: _.uniq(authState?.userFilterData.liscense_plate)
+          vechiles: _.uniq(filterState?.userFilterData.liscense_plate)
         })
       );
     } else {
@@ -151,9 +175,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           params: filterParams
         })
       ]);
-      const allCity = !!authState?.userFilterData.city_output
-        ? authState?.userFilterData.city_output.map(data => data?.name) : []
-      const cityPolygon = !!authState?.userFilterData.city_output.length ? authState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
+      const allCity = !!filterState?.userFilterData.city_output
+        ? filterState?.userFilterData.city_output.map(data => data?.name) : []
+      const cityPolygon = !!filterState?.userFilterData.city_output.length ? filterState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
       dispatch(fetchCity(cityPolygon));
       dispatch(
         fetchDefaultSuccess({
@@ -389,9 +413,9 @@ export const filterStart = () => async (dispatch, getState) => {
 
     dispatch(fetchMarker(mapResponse?.data));
 
-  
+
     // filterState?.destinations
-    const filteredCity = !!filterState?.selectedCity.length && authState?.userFilterData?.city_output.length ? _.filter(authState?.userFilterData?.city_output, (el) => filterState?.selectedCity.includes(el?.name)) : []
+    const filteredCity = !!filterState?.selectedCity.length && filterState?.userFilterData?.city_output.length ? _.filter(filterState?.userFilterData?.city_output, (el) => filterState?.selectedCity.includes(el?.name)) : []
     const cityPolygon = !!filteredCity.length ? filteredCity.map(data => data?.city_coordinates) : []
 
     console.log('mew cityPolygon', cityPolygon, filteredCity)

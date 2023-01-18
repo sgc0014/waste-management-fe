@@ -17,7 +17,10 @@ import {
   SET_ALL_FILTER,
   SET_FILTER_CONTROL,
   FETCH_ZONE_POLYGON,
-  FETCH_CITY_POLYGON
+  FETCH_CITY_POLYGON,
+  GET_USER_SESSION_DETAIL_START,
+  GET_USER_SESSION_DETAIL_SUCCESS,
+  GET_USER_SESSION_DETAIL_FAILURE
 } from '../Action/types.js';
 
 const initialState = {
@@ -175,11 +178,33 @@ const initialState = {
     vechilePerformance: true
   },
   cityPolygon: null,
-  zonePolygon: null
+  zonePolygon: null,
+  userFilterData: null
 };
 
 const filterReducer = (state = initialState, action) => {
   switch (action.type) {
+    case GET_USER_SESSION_DETAIL_START:
+      return {
+        ...state,
+        loading: true
+      }
+    case GET_USER_SESSION_DETAIL_SUCCESS:
+      return {
+        ...state,
+        userFilterData: action.payload,
+        currentAction: action.type,
+        loading: false
+      };
+
+    case GET_USER_SESSION_DETAIL_FAILURE:
+      return {
+        ...state,
+        userFilterData: null,
+        currentAction: action.type,
+        loading: false
+
+      };
     case SET_FILTER_CONTROL:
       return {
         ...state,
