@@ -30,7 +30,6 @@ import {
   saveLocationType,
   getAllCreatedByLocationTypes,
 } from "../../Redux/Action/locationAction.js";
-import addLocation from "../../assets/images/add_location.svg";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
@@ -39,6 +38,12 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import AddLocationTypeModal from './AddLocationTypeModal';
+import EditLocationTypeModal from './EditLocationTypeModal';
+import ViewLocationTypeModel from './ViewLocationTypeModel';
+import DeleteAllLocationTypeModel from "./DeleteAllLocationModel";
+import DeleteLocationTypeModel from './DeleteLocationModel';
+import FilterLocationTypeModel from "./FilterLocationTypeModel";
 
 let PageSize = 10;
 function LocationTypes() {
@@ -52,17 +57,48 @@ function LocationTypes() {
     createdByLocationTypeList
   } = useSelector((state) => state.locationReducer);
   const { total = 0, page = 1 } = allLocationType
+
   const dispatch = useDispatch();
 
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] =
-    useState(false);
+  const [selectAllLocationType, setSelectAllLocationType] = useState(false);
+  const [selectedLocationTypeList, setSelectedLocationTypeList] = useState({});
+
+  const [visibilityFilterModel, setVisibilityFilterModel] = useState(false);
+
+  const [visibilityAddLocationTypeModal, setVisibilityAddLocationTypeModal] = useState(false);
+
+  const [visibilityEditLocationTypeModal, setVisibilityEditLocationTypeModal] = useState(false);
+  const [locationTypeDetailsForEdit, setLocationTypeDetailsForEdit] = useState({});
+  const [editLocationTypeModelBase, setEditLocationTypeModelBase] = useState("");
+
+  const [visibilityViewLocationTypeModal, setVisibilityViewLocationTypeModal] = useState(false);
+  const [locationTypeDetailsForView, setLocationTypeDetailsForView] = useState({});
+
+  const [visibilityDeleteLocationTypeModal, setVisibilityDeleteLocationTypeModal] = useState(false);
+  const [locationTypeDetailsForDelete, setLocationTypeDetailsForDelete] = useState({});
+  const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] = useState("");
+
+  const [visibilityDeleteAllLocationTypeModal, setVisibilityDeleteAllLocationTypeModal] = useState(false);
+  const [locationTypeDetailsForDeleteAll, setLocationTypeDetailsForDeleteAll] = useState({});
+
+  const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
+
+
+  useEffect(() => {
+    const selectedItem = {};
+    allLocationType?.results?.map((locationTypeDetails) => {
+      selectedItem[locationTypeDetails.id] = selectAllLocationType
+    });
+    setSelectedLocationTypeList(selectedItem);
+  }, [selectAllLocationType]);
+
+  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
 
   const [show, setShow] = useState(false);
 
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
 
-  // const [showPopup, setshowPopup] = useState(false);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showEditModal, setshowEditModal] = useState(false);
   const [showViewModal, setshowViewModal] = useState(false);
@@ -115,14 +151,6 @@ function LocationTypes() {
     showLocationModal
       ? setshowLocationModal(false)
       : setshowLocationModal(true);
-
-  const [descriptionLocationTypeEdit, setdescriptionLoationTypeEdit] =
-    useState("");
-  const [nameLocationTypeEdit, setnameLocationTypeEdit] = useState("");
-  const [locationTypeAttributeEdit, setlocationTypeAttributeEdit] =
-    useState("");
-  const [createdbyLocationTypeEdit, setcreatedbyLocationTypeEdit] =
-    useState("");
   const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
 
   function openLocationGroupModal() {
@@ -131,41 +159,20 @@ function LocationTypes() {
 
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
-    // getLocationType();
-    // dispatch(getAllCustomers());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locationType, browserLocation]);
 
-  // Get All Location Types API
-
-  function validateLocationTypeDetailsForCreate() {
-    if (nameLocationType === "") {
-      toast.error("Please Enter Name.");
-      return false;
+  useEffect(() => {
+    let isExist = false;
+    for (const key in selectedLocationTypeList) {
+      if (selectedLocationTypeList[key]) {
+        isExist = true;
+        break;
+      }
     }
-    if (locationTypeAttribute === "") {
-      toast.error("Please Enter Attribute.");
-    }
-    return true;
-  }
+    setVisibilityDeleteButton(isExist);
+    console.log(selectedLocationTypeList)
+  }, [selectedLocationTypeList]);
 
-  function createLocationTypes(type) {
-    setbuttonType(type);
-
-    const isValidLocationTypeDetails = validateLocationTypeDetailsForCreate();
-    if (isValidLocationTypeDetails) {
-      const customerIds = CustomerGroups.map((data) => data.id);
-
-      const locationTypesDetailsJson = {
-        name: nameLocationType,
-        attribute: locationTypeAttribute,
-        description: descriptionLocationType,
-        customers: customerIds,
-      };
-
-      dispatch(saveLocationType(locationTypesDetailsJson));
-    }
-  }
 
   useEffect(() => {
     if (successAddLocationType?.id) {
@@ -222,186 +229,89 @@ function LocationTypes() {
     }
   }, [allLocationType, CreatedByFilter]);
 
-  const applyFilter = () => {
-    setPaginationMode("filter")
-    let tempCustomers = [];
-    CustomersFilter &&
-      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+  const applyFilter = (selectedCustomers, selectedCreatedBy, selectedAttributes) => {
+    const selectedCustomersIds = selectedCustomers && selectedCustomers?.map(data => data.id);
+
     let queryString = "";
     if (CreatedByFilter !== "") {
-      queryString += '&created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + selectedCreatedBy;
     }
     if (AttributeByFilter !== "") {
-      queryString += '&attribute=' + AttributeByFilter;
+      queryString += '&attribute=' + selectedAttributes;
     }
-    if (tempCustomers.length > 0) {
-      queryString += '&customer=' + tempCustomers.join(",");
+    if (selectedCustomersIds.length > 0) {
+      queryString += '&customer=' + selectedCustomersIds.join(",");
     }
-    // setFilterModal(true);
+
     setQueryString(queryString)
     dispatch(getLocationTypesList(1, PageSize, queryString));
-    setFilterModal(false);
+    setVisibilityFilterModel(false)
   };
-
-  // Start Lcoation Type Edit
-  function handleLocationTypeEdit(type, editId) {
-    if (type === "edit") {
-      setshowEditModal(true);
-      setshowViewModal(false);
-    }
-    if (type === "view") {
-      setshowViewModal(true);
-      setshowEditModal(false);
-    }
-    // setEditId(id);
-
-    // setshowEditModal(true);
-    setLocationTypeEditId(editId);
-    axios
-      .get(
-        process.env.REACT_APP_BASE_API_URL +
-        `location/accessSingleLocationType/${editId}/`,
-        {
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${getAccessToken}`,
-          },
-        }
-      )
-      .then((response) => {
-        setcreatedbyLocationTypeEdit(response?.data?.created_by?.username + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
-        setlocationTypeAttributeEdit(response.data.attribute);
-        setnameLocationTypeEdit(response.data.name);
-        setdescriptionLoationTypeEdit(response.data.description);
-        let temp = [];
-        response.data?.customers &&
-          response.data?.customers.forEach((custdata) => {
-            allCustomer?.results?.forEach((data) => {
-              if (data.id === custdata.id) {
-                temp.push({
-                  id: data.id,
-                  name: data.customer_name,
-                });
-              }
-            });
-          });
-        setCustomerGroupsEdit(temp);
-      });
-  }
-  //End Lcoation Type Edit
 
   // Start Lcoation Type Delete
-  function handleLocationTypeDelete(deleteId) {
-    setshowDeleteModal(true);
-    setLocationTypeDeleteId(deleteId);
-    // showDeleteModal();
-  }
-  //End Location Type Delete
-
-  function validateLocationTypeDetailsForEdit() {
-    if (nameLocationTypeEdit === "") {
-      toast.error("Please Enter Name.");
-      return false;
-    }
-    if (locationTypeAttributeEdit === "") {
-      toast.error("Please Enter Attribute.");
-      return false;
-    }
-    return true;
-  }
-
-  // Start Edit Location function
-  function editLocationType() {
-    const isValidLocationTypeDetails = validateLocationTypeDetailsForEdit();
-
-    if (isValidLocationTypeDetails) {
-      const headers = {
-        Accept: "application/json",
-        Authorization: `Bearer ${getAccessToken}`,
-      }
-      const customerIds = CustomerGroupsEdit.map((data) => data.id);
-      const locationTypeDetails = {
-        name: nameLocationTypeEdit,
-        description: descriptionLocationTypeEdit,
-        attribute: locationTypeAttributeEdit,
-        customers: customerIds,
-      };
-      axios
-        .put(
-          process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocationType/${locationTypeEditId}/`,
-          locationTypeDetails,
-          { headers }
-        )
-        .then((response) => {
-          setLocationType(response);
-          toast.success("Location Type Updated Succesfully.");
-          handleEditModalClose();
-          dispatch(getLocationTypesList(1, PageSize));
-        })
-        .catch((error) => {
-          toast.error("Please Enter Correct Value.");
-        });
-    }
-  }
+  // function handleLocationTypeDelete(deleteId) {
+  //   setshowDeleteModal(true);
+  //   setLocationTypeDeleteId(deleteId);
+  //   // showDeleteModal();
+  // }
 
   /* start checkbox */
-  const handleAllChange = (e) => {
-    let newDatas = [];
-    allLocationType?.results?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
-      }
-    });
-    setCheckboxList(newDatas);
-  };
+  // const handleAllChange = (e) => {
+  //   let newDatas = [];
+  //   allLocationType?.results?.forEach((data) => {
+  //     if (CheckboxList.length > 0) {
+  //       newDatas = CheckboxList?.forEach((Checkbox) => {
+  //         return { ...Checkbox, [data.id]: e.target.checked };
+  //       });
+  //     } else {
+  //       newDatas = { ...newDatas, [data.id]: e.target.checked };
+  //     }
+  //   });
+  //   setCheckboxList(newDatas);
+  // };
 
-  const handleSingleChecked = (e, id) => {
-    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
-  };
+  // const handleSingleChecked = (e, id) => {
+  //   setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  // };
 
-  const clearAllCheckbox = () => {
-    setCheckboxList([]);
-    setbuttonVisible(false);
-  };
+  // const clearAllCheckbox = () => {
+  //   setCheckboxList([]);
+  //   setbuttonVisible(false);
+  // };
   /* end checkbox */
 
   /* start Delete location type */
-  const handledeleteLocationType = () => {
-    dispatch(deleteLocationType(locationTypedeleteId));
-  };
+  // const handledeleteLocationType = () => {
+  //   dispatch(deleteLocationType(locationTypedeleteId));
+  // };
 
-  useEffect(() => {
-    if (suceessDeleteLocationType === 204) {
-      dispatch(getLocationTypesList(1, PageSize));
-      handleDeleteModalClose();
-      dispatch(setInitialVal());
-      clearAllCheckbox();
-      handleEditModalClose();
-      handleViewModalClose();
-      toast.success("Location Type Deleted Successfully.");
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [suceessDeleteLocationType]);
-  /* end Delete location type */
+  // useEffect(() => {
+  //   if (suceessDeleteLocationType === 204) {
+  //     dispatch(getLocationTypesList(1, PageSize));
+  //     handleDeleteModalClose();
+  //     dispatch(setInitialVal());
+  //     clearAllCheckbox();
+  //     handleEditModalClose();
+  //     handleViewModalClose();
+  //     toast.success("Location Type Deleted Successfully.");
+  //   } // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [suceessDeleteLocationType]);
+  // /* end Delete location type */
 
-  const handleMultipleLocationDelete = () => {
-    const Ids = SelectedLocationType.join(",");
-    dispatch(deleteSelectedLocationTypes(Ids));
-  };
+  // const handleMultipleLocationDelete = () => {
+  //   const Ids = SelectedLocationType.join(",");
+  //   dispatch(deleteSelectedLocationTypes(Ids));
+  // };
 
-  useEffect(() => {
-    if (successSelectedDeleteLocationType === 204) {
-      dispatch(getLocationTypesList(1, PageSize));
-      handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
-      clearAllCheckbox();
-      toast.success("Location Types Deleted Successfully");
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successSelectedDeleteLocationType]);
+  // useEffect(() => {
+  //   if (successSelectedDeleteLocationType === 204) {
+  //     dispatch(getLocationTypesList(1, PageSize));
+  //     handleMultipleDeleteModalClose();
+  //     dispatch(setInitialVal());
+  //     clearAllCheckbox();
+  //     toast.success("Location Types Deleted Successfully");
+  //   } // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [successSelectedDeleteLocationType]);
 
   useEffect(() => {
     if (CheckboxList) {
@@ -424,16 +334,6 @@ function LocationTypes() {
       setbuttonVisible(false);
     }
   }, [CheckboxList]);
-
-  const handleAddLocationType = () => {
-    setFilterModal(false);
-    handleShow();
-    dispatch(getAllCustomers());
-    setCustomerGroups([]);
-    setdescriptionLoationType("");
-    setlocationTypeAttribute("");
-    setnameLocationType("");
-  };
 
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
@@ -467,401 +367,78 @@ function LocationTypes() {
               <Header />
             </Col>
             <Col lg={12}>
-              <Modal
-                className="new-wastemgmt-model"
-                show={show}
-                onHide={handleClose}
-              >
-                <Modal.Header closeButton>
-                  <Modal.Title>Add New Location Type</Modal.Title>
-                </Modal.Header>
-                <Modal.Body>
-                  <Form>
-                    <Row>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Location Type Name{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="text"
-                            name="nameLocationType"
-                            placeholder="Name Here"
-                            onChange={(e) =>
-                              setnameLocationType(e.target.value)
-                            }
-                            value={nameLocationType}
-                          />
-                          {/* <Form.Control.Feedback type="invalid">
-                            {errors.nameLocationType}
-                          </Form.Control.Feedback> */}
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className=" " controlId="">
-                          <Form.Label>
-                            Location Type Attribute{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Select
-                            aria-label="Default select example"
-                            onChange={(e) =>
-                              setlocationTypeAttribute(e.target.value)
-                            }
-                            value={locationTypeAttribute}
-                          >
-                            <option>select attribute </option>
-                            <option value="STARTING POINT">
-                              Starting Point
-                            </option>
-                            <option value="ENDING POINT">Ending Point</option>
-                            <option value="DUMPING STATION">
-                              Dumping Station
-                            </option>
-                          </Form.Select>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Description </Form.Label>
-                          <FloatingLabel controlId="floatingTextarea2">
-                            <Form.Control
-                              as="textarea"
-                              placeholder="Short Description Here (50 words)"
-                              style={{ height: "150px" }}
-                              onChange={(e) =>
-                                setdescriptionLoationType(e.target.value)
-                              }
-                            />
-                          </FloatingLabel>
-                        </Form.Group>
-                      </Col>
-                      {CheckIsItAccessible(
-                        "assignCustomer",
-                        "location_type"
-                      ) && (
-                          <Col lg={12} className="my-3">
-                            <Form.Label>Assign Customer(s)</Form.Label>
-                            <CustomMultiSelect
-                              options={CustomersOptions}
-                              displayValue="name"
-                              selectedValues={CustomerGroups}
-                              onSelect={(data) => setCustomerGroups(data)}
-                              onRemove={(data) => setCustomerGroups(data)}
-                            />
-                          </Col>
-                        )}
-                    </Row>
-                  </Form>
-                </Modal.Body>
-                <Modal.Footer>
-                  <div className="model-footer-left">
-                    <Button
-                      className="btn-null"
-                      variant=""
-                      onClick={handleClose}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                  <div className="model-footer-right">
-                    <Button
-                      className="btn-outline"
-                      variant=""
-                      onClick={() => createLocationTypes("save&add")}
-                    >
-                      Save & Add Another
-                    </Button>
-                    <Button
-                      className="btn-fill"
-                      variant=""
-                      onClick={() => createLocationTypes("save")}
-                    >
-                      {/* Same as */}
-                      Save
-                    </Button>
-                  </div>
-                </Modal.Footer>
-              </Modal>
-
-              <Modal
-                show={showEditModal}
-                className="new-wastemgmt-model"
-                onHide={handleEditModalClose}
-              >
-                <Modal.Header closeButton>
-                  <Modal.Title>Edit Location Type </Modal.Title>
-                </Modal.Header>
-                <Modal.Body>
-                  <Form>
-                    <Row>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Location Type Name{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="text"
-                            name="nameLocationType"
-                            placeholder="Name Here"
-                            defaultValue={nameLocationTypeEdit}
-                            value={nameLocationTypeEdit}
-                            onChange={(e) =>
-                              setnameLocationTypeEdit(e.target.value)
-                            }
-                          />
-                          {/* <Form.Control.Feedback type="invalid">
-                            {errors.nameLocationType}
-                          </Form.Control.Feedback> */}
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className=" " controlId="">
-                          <Form.Label>
-                            Location Type Attribute{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Select
-                            aria-label="Default select example"
-                            defaultValue={locationTypeAttributeEdit}
-                            value={locationTypeAttributeEdit}
-                            onChange={(e) =>
-                              setlocationTypeAttributeEdit(e.target.value)
-                            }
-                          >
-                            <option>Select Attribute</option>
-
-                            <option value="STARTING POINT">
-                              Starting Point
-                            </option>
-                            <option value="ENDING POINT">Ending Point</option>
-                            <option value="DUMPING STATION">
-                              Dumping Station
-                            </option>
-                          </Form.Select>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Description </Form.Label>
-                          <FloatingLabel controlId="floatingTextarea2">
-                            <Form.Control
-                              as="textarea"
-                              placeholder="Short Description Here (50 words)"
-                              style={{ height: "150px" }}
-                              defaultValue={descriptionLocationTypeEdit}
-                              value={descriptionLocationTypeEdit}
-                              onChange={(e) =>
-                                setdescriptionLoationTypeEdit(e.target.value)
-                              }
-                            />
-                          </FloatingLabel>
-                        </Form.Group>
-                        {CheckIsItAccessible(
-                          "assignCustomer",
-                          "location_type"
-                        ) && (
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Assign Customer(s)</Form.Label>
-                              <CustomMultiSelect
-                                options={CustomersOptions}
-                                displayValue="name"
-                                selectedValues={CustomerGroupsEdit}
-                                onSelect={(data) => setCustomerGroupsEdit(data)}
-                                onRemove={(data) => setCustomerGroupsEdit(data)}
-                              />
-                            </Col>
-                          )}
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Created by</Form.Label>
-                          <Form.Control
-                            type="text"
-                            placeholder=""
-                            value={createdbyLocationTypeEdit}
-                            disabled
-                          />
-                        </Form.Group>
-                      </Col>
-                    </Row>
-                  </Form>
-                </Modal.Body>
-                <Modal.Footer>
-                  <div className="model-footer-left">
-                    <Button
-                      className="btn-null"
-                      variant=""
-                      onClick={handleEditModalClose}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                  <div className="model-footer-right">
-                    <Button
-                      className="btn-outline"
-                      variant=""
-                      onClick={() =>
-                        handleLocationTypeDelete(locationTypeEditId)
-                      }
-                    >
-                      Delete
-                    </Button>
-                    <Button
-                      className="btn-fill"
-                      variant=""
-                      onClick={editLocationType}
-                    >
-                      Save
-                    </Button>
-                  </div>
-                </Modal.Footer>
-              </Modal>
-
-              <Modal
-                show={showViewModal}
-                className="new-wastemgmt-model"
-                onHide={handleViewModalClose}
-              >
-                <Modal.Header closeButton>
-                  <Modal.Title>View Location Type </Modal.Title>
-                </Modal.Header>
-                <Modal.Body>
-                  <Form>
-                    <Row>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Location Type Name{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="text"
-                            name="nameLocationType"
-                            placeholder="Name Here"
-                            defaultValue={nameLocationTypeEdit}
-                            value={nameLocationTypeEdit}
-                            onChange={(e) =>
-                              setnameLocationTypeEdit(e.target.value)
-                            }
-                            readOnly
-                          />
-                          {/* <Form.Control.Feedback type="invalid">
-                            {errors.nameLocationType}
-                          </Form.Control.Feedback> */}
-                        </Form.Group>
-                      </Col>
-                      <Col lg={6}>
-                        <Form.Group className=" " controlId="">
-                          <Form.Label>
-                            Location Type Attribute{" "}
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Select
-                            aria-label="Default select example"
-                            defaultValue={locationTypeAttributeEdit}
-                            value={locationTypeAttributeEdit}
-                            onChange={(e) =>
-                              setlocationTypeAttributeEdit(e.target.value)
-                            }
-                            disabled
-                          >
-                            <option>Select Attribute </option>
-
-                            <option value="STARTING POINT">
-                              Starting Point
-                            </option>
-                            <option value="ENDING POINT">Ending Point</option>
-                            <option value="DUMPING STATION">
-                              Dumping Station
-                            </option>
-                          </Form.Select>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Description </Form.Label>
-                          <FloatingLabel controlId="floatingTextarea2">
-                            <Form.Control
-                              as="textarea"
-                              placeholder="Short Description Here (50 words)"
-                              style={{ height: "150px" }}
-                              defaultValue={descriptionLocationTypeEdit}
-                              value={descriptionLocationTypeEdit}
-                              onChange={(e) =>
-                                setdescriptionLoationTypeEdit(e.target.value)
-                              }
-                              readOnly
-                            />
-                          </FloatingLabel>
-                        </Form.Group>
-                      </Col>
-                      {CheckIsItAccessible(
-                        "assignCustomer",
-                        "location_type"
-                      ) && (
-                          <Col lg={12} className="my-3">
-                            <Form.Label>Assign Customer(s)</Form.Label>
-                            <CustomMultiSelect
-                              options={CustomersOptions}
-                              displayValue="name"
-                              selectedValues={CustomerGroupsEdit}
-                              onSelect={(data) => setCustomerGroupsEdit(data)}
-                              onRemove={(data) => setCustomerGroupsEdit(data)}
-                              disable
-                            />
-                          </Col>
-                        )}
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Created by</Form.Label>
-                          <Form.Control
-                            type="text"
-                            placeholder=""
-                            value={createdbyLocationTypeEdit}
-                            disabled
-                          />
-                        </Form.Group>
-                      </Col>
-                    </Row>
-                  </Form>
-                </Modal.Body>
-                <Modal.Footer>
-                  <div className="model-footer-left">
-                    <Button
-                      className="btn-null"
-                      variant=""
-                      onClick={handleViewModalClose}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                  <div className="model-footer-right">
-                    {CheckIsItAccessible("delete", "location_type") && (
-                      <Button
-                        className="btn-outline"
-                        variant=""
-                        onClick={() =>
-                          handleLocationTypeDelete(locationTypeEditId)
-                        }
-                      >
-                        Delete
-                      </Button>
-                    )}
-                    <Button
-                      className="btn-fill"
-                      variant=""
-                      onClick={() => {
-                        handleLocationTypeEdit("edit", locationTypeEditId);
-                      }}
-                    >
-                      Edit
-                    </Button>
-                  </div>
-                </Modal.Footer>
-              </Modal>
+              {
+                visibilityAddLocationTypeModal &&
+                <AddLocationTypeModal
+                  visibility={visibilityAddLocationTypeModal}
+                  onHide={() => setVisibilityAddLocationTypeModal(false)}
+                  onCancel={() => setVisibilityAddLocationTypeModal(false)}
+                  onSave={() => setVisibilityAddLocationTypeModal(false)}
+                />
+              }
+              {
+                visibilityEditLocationTypeModal &&
+                <EditLocationTypeModal
+                  visibility={visibilityEditLocationTypeModal}
+                  onHide={() => {
+                    if (editLocationTypeModelBase === 'VIEW') {
+                      setLocationTypeDetailsForView(locationTypeDetailsForEdit);
+                      setVisibilityViewLocationTypeModal(true);
+                    }
+                    setVisibilityEditLocationTypeModal(false)
+                    setLocationTypeDetailsForEdit({});
+                  }}
+                  onCancel={() => {
+                    if (editLocationTypeModelBase === 'VIEW') {
+                      setLocationTypeDetailsForView(locationTypeDetailsForEdit);
+                      setVisibilityViewLocationTypeModal(true);
+                    }
+                    setVisibilityEditLocationTypeModal(false)
+                    setLocationTypeDetailsForEdit({});
+                  }}
+                  onSave={() => {
+                    dispatch(getLocationTypesList(1, PageSize));
+                    setVisibilityEditLocationTypeModal(false)
+                  }}
+                  onDelete={() => {
+                    setLocationTypeDetailsForDelete(locationTypeDetailsForEdit);
+                    setLocationTypeDetailsForEdit({});
+                    setDeleteLocationTypeModelBase('EDIT');
+                    setVisibilityEditLocationTypeModal(false);
+                    setVisibilityDeleteLocationTypeModal(true);
+                  }}
+                  locationTypeDetails={locationTypeDetailsForEdit}
+                />
+              }
+              {
+                visibilityViewLocationTypeModal &&
+                <ViewLocationTypeModel
+                  visibility={visibilityViewLocationTypeModal}
+                  onHide={() => {
+                    setVisibilityViewLocationTypeModal(false);
+                    setLocationTypeDetailsForView({});
+                  }}
+                  onCancel={() => {
+                    setVisibilityViewLocationTypeModal(false);
+                    setLocationTypeDetailsForView({});
+                  }}
+                  onEdit={() => {
+                    setEditLocationTypeModelBase('VIEW');
+                    setLocationTypeDetailsForEdit(locationTypeDetailsForView);
+                    setVisibilityEditLocationTypeModal(true);
+                    setLocationTypeDetailsForView({});
+                    setVisibilityViewLocationTypeModal(false);
+                  }}
+                  onDelete={() => {
+                    setDeleteLocationTypeModelBase('VIEW');
+                    setLocationTypeDetailsForDelete(locationTypeDetailsForView);
+                    setVisibilityDeleteLocationTypeModal(true);
+                    setLocationTypeDetailsForView({});
+                    setVisibilityViewLocationTypeModal(false);
+                  }}
+                  locationTypeDetails={locationTypeDetailsForView}
+                />
+              }
             </Col>
           </Row>
 
@@ -875,101 +452,28 @@ function LocationTypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)}
-                      // onKeyUp={(e) => setSearchFilter(e.target.value)} 
-                      />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
                     <div className="filter-box">
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={handleFilterModal}
+                        onClick={() => setVisibilityFilterModel(!visibilityFilterModel)}
                       >
                         <HiFilter /> Filter
                       </Button>
-                      {FilterModal ? (
-                        <div
-                          className="filter-model filter-model-detail"
-                          show={FilterModal}
-                        >
-                          <div className="filter-header">
-                            <h3>Filter Options</h3>
-                          </div>
-                          <div className="filter-body">
-                            <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <CustomMultiSelect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                              </Col>
-
-                              <Col lg={12}>
-                                <Form.Label>Created By</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={CreatedByFilter}
-                                  onChange={(e) =>
-                                    setCreatedByFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Created By</option>
-                                  {createdByLocationTypeList?.map((data, key) => (
-                                    <option
-                                      key={key}
-                                      value={data?.id}
-                                    >
-                                      {data?.username}
-                                    </option>
-                                  ))}
-                                </Form.Select>
-                              </Col>
-
-
-
-                              <Col lg={12}>
-                                <Form.Label>Attribute</Form.Label>
-                                <Form.Select
-                                  defaultValue={AttributeByFilter}
-                                  onChange={(e) => setAttributeByFilter(e.target.value)}
-                                >
-                                  <option value="">Select Attribute</option>
-                                  <option value="STARTING POINT">Starting Point</option>
-                                  <option value="ENDING POINT">Ending Point</option>
-                                  <option value="DUMPING STATION">Dumping Station</option>
-                                </Form.Select>
-                              </Col>
-                            </Row>
-                          </div>
-                          <div className="filter-footer modal-footer">
-                            <div className="model-footer-left"></div>
-                            <div className="model-footer-right">
-                              <button
-                                type="button"
-                                class="btn-null btn"
-                                onClick={() => setFilterModal(false)}
-                              >
-                                Cancel
-                              </button>
-                              <button
-                                type="button"
-                                class="btn-fill btn"
-                                onClick={() => applyFilter()}
-                              >
-                                Apply
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      ) : null}
+                      {
+                        visibilityFilterModel &&
+                        <FilterLocationTypeModel
+                          visibility={visibilityFilterModel}
+                          onCancel={() => { setVisibilityFilterModel(false) }}
+                          onApply={applyFilter}
+                        />
+                      }
                     </div>
                   </div>
                   <div className="table-top-right">
-                    {buttonVisible ? (
+                    {visibilityDeleteButton ? (
                       <div className="delete-items">
                         <div>
                           <span>{CheckboxListCount}</span> Selected
@@ -977,7 +481,10 @@ function LocationTypes() {
                         <Button
                           className="btn-delete"
                           variant=""
-                          onClick={() => setShowMultipleDeleteModal(true)}
+                          onClick={() => {
+                            setVisibilityDeleteAllLocationTypeModal(true);
+                            setLocationTypeDetailsForDeleteAll(selectedLocationTypeList)
+                          }}
                         >
                           Delete Selected
                         </Button>
@@ -1010,7 +517,7 @@ function LocationTypes() {
                         )}
                         {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
-                            onClick={() => handleAddLocationType()}
+                            onClick={() => setVisibilityAddLocationTypeModal(true)}
                             icon={addIconColor}
                             name="Add Location Type"
                             className="btn btn-fill"
@@ -1030,7 +537,7 @@ function LocationTypes() {
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
-                            onChange={(e) => handleAllChange(e)}
+                            onChange={(e) => setSelectAllLocationType(e.target.checked)}
                           />
                         </th>
                         <th>Location Type Name</th>
@@ -1046,15 +553,15 @@ function LocationTypes() {
                         ? allLocationType?.results?.map((data, index) => {
                           return (
                             <>
-                              <tr>
+                              <tr key={data.id}>
                                 <td>
                                   <Form.Check
                                     className="table-check-box"
                                     aria-label="option 1"
-                                    onChange={(e) =>
-                                      handleSingleChecked(e, data.id)
-                                    }
-                                    checked={CheckboxList[data.id]}
+                                    onChange={(e) => {
+                                      setSelectedLocationTypeList({ ...selectedLocationTypeList, [data.id]: e.target.checked })
+                                    }}
+                                    checked={selectedLocationTypeList[data.id]}
                                   />
                                 </td>
                                 <td>{data.name}</td>
@@ -1087,12 +594,7 @@ function LocationTypes() {
                                       ) && (
                                           <Dropdown.Item
                                             href="#"
-                                            onClick={() => {
-                                              handleLocationTypeEdit(
-                                                "view",
-                                                data.id
-                                              );
-                                            }}
+                                            onClick={() => { setVisibilityViewLocationTypeModal(true); setLocationTypeDetailsForView(data) }}
                                           >
                                             View
                                           </Dropdown.Item>
@@ -1103,12 +605,9 @@ function LocationTypes() {
                                       ) && (
                                           <Dropdown.Item
                                             href="#"
-                                            // onClick={() => setshowEditModal(true)}
                                             onClick={() => {
-                                              handleLocationTypeEdit(
-                                                "edit",
-                                                data.id
-                                              );
+                                              setLocationTypeDetailsForEdit(data);
+                                              setVisibilityEditLocationTypeModal(true);
                                             }}
                                           >
                                             Edit
@@ -1121,7 +620,8 @@ function LocationTypes() {
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {
-                                              handleLocationTypeDelete(data.id);
+                                              setVisibilityDeleteLocationTypeModal(true);
+                                              setLocationTypeDetailsForDelete(data);
                                             }}
                                           >
                                             Delete
@@ -1135,7 +635,7 @@ function LocationTypes() {
                           );
                         })
                         : <tr>
-                          <td colspan="7">
+                          <td colSpan="7">
                             <div className="no-record-found">
                               <p>no record found</p>
                             </div>
@@ -1210,64 +710,60 @@ function LocationTypes() {
         </Container>
       </div>
       <div className="table-models">
-        <Modal
-          className="delete-location"
-          show={showDeleteModal}
-          onHide={handleDeleteModalClose}
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>Delete Location Type</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            Are you sure you want to delete this location type?
-          </Modal.Body>
-          <Modal.Footer>
-            <Button
-              variant=""
-              className="btn-null"
-              onClick={handleDeleteModalClose}
-            >
-              Cancel
-            </Button>
+        {
+          visibilityDeleteLocationTypeModal &&
+          <DeleteLocationTypeModel
+            visibility={visibilityDeleteLocationTypeModal}
+            onHide={() => {
+              if (deleteLocationTypeModelBase === 'EDIT') {
+                setLocationTypeDetailsForEdit(locationTypeDetailsForDelete);
+                setVisibilityEditLocationTypeModal(true);
+              } else if (deleteLocationTypeModelBase === 'VIEW') {
+                setLocationTypeDetailsForView(locationTypeDetailsForDelete);
+                setVisibilityViewLocationTypeModal(true);
+              }
+              setDeleteLocationTypeModelBase('');
+              setLocationTypeDetailsForDelete({});
+              setVisibilityDeleteLocationTypeModal(false);
+            }}
+            onCancel={() => {
+              if (deleteLocationTypeModelBase === 'EDIT') {
+                setLocationTypeDetailsForEdit(locationTypeDetailsForDelete);
+                setVisibilityEditLocationTypeModal(true);
+              } else if (deleteLocationTypeModelBase === 'VIEW') {
+                setLocationTypeDetailsForView(locationTypeDetailsForDelete);
+                setVisibilityViewLocationTypeModal(true);
+              }
+              setDeleteLocationTypeModelBase('');
+              setLocationTypeDetailsForDelete({});
+              setVisibilityDeleteLocationTypeModal(false)
+            }}
+            onDelete={() => {
+              setVisibilityDeleteLocationTypeModal(false);
+              dispatch(getLocationTypesList(1, PageSize));
+              dispatch(setInitialVal());
+              setSelectAllLocationType(false);
+            }}
+            locationTypeDetails={locationTypeDetailsForDelete}
+          />
+        }
 
-            <Button
-              variant=""
-              className="delete"
-              onClick={handledeleteLocationType}
-            >
-              Delete
-            </Button>
-          </Modal.Footer>
-        </Modal>
-        <Modal
-          className="delete-location"
-          show={ShowMultipleDeleteModal}
-          onHide={handleMultipleDeleteModalClose}
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>Delete Location</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            Are you sure you want to delete all selected Location types?
-          </Modal.Body>
-          <Modal.Footer>
-            <Button
-              variant=""
-              className="btn-null"
-              onClick={handleMultipleDeleteModalClose}
-            >
-              Cancel
-            </Button>
-
-            <Button
-              variant=""
-              className="delete"
-              onClick={handleMultipleLocationDelete}
-            >
-              Delete
-            </Button>
-          </Modal.Footer>
-        </Modal>
+        {
+          visibilityDeleteAllLocationTypeModal &&
+          <DeleteAllLocationTypeModel
+            visibility={visibilityDeleteAllLocationTypeModal}
+            onHide={() => setVisibilityDeleteAllLocationTypeModal(false)}
+            onCancel={() => setVisibilityDeleteAllLocationTypeModal(false)}
+            onDelete={() => {
+              setVisibilityDeleteAllLocationTypeModal(false);
+              dispatch(getLocationTypesList(1, PageSize));
+              dispatch(setInitialVal());
+              setSelectAllLocationType(false);
+              setVisibilityDeleteButton(false);
+            }}
+            selectLocationTypes={selectedLocationTypeList}
+          />
+        }
       </div>
     </LayoutContainer>
   );

@@ -27,21 +27,24 @@ import {
   EDIT_LOCATION_REQUEST,
   EDIT_LOCATION_SUCCESS,
   EDIT_LOCATION_FAILED,
+  EDIT_LOCATION_TYPE_REQUEST,
+  EDIT_LOCATION_TYPE_SUCCESS,
+  EDIT_LOCATION_TYPE_FAILED,
 } from "./types.js";
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
 export const getLocationDetail =
   (page, page_size, queryString = "", searchString = "") =>
-  (dispatch) => {
-    var baseurl =
-      `/location/allLocations/?` +
-      queryString +
-      (searchString ? `&q=${searchString}` : ``) +
-      (page && page_size ? `&page=${page}&page_size=${page_size}` : ``);
-    axios
-      .get(baseurl)
-      .then((response) => dispatch(getAllLocation(response.data)));
-  };
+    (dispatch) => {
+      var baseurl =
+        `/location/allLocations/?` +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (page && page_size ? `&page=${page}&page_size=${page_size}` : ``);
+      axios
+        .get(baseurl)
+        .then((response) => dispatch(getAllLocation(response.data)));
+    };
 
 export const getAllLocation = (allLocation) => {
   return { type: GET_ALL_LOCATION_DETAIL, payload: allLocation };
@@ -62,15 +65,15 @@ export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
 // Get location group lists
 export const getLocationGroupsList =
   (page, page_size, queryString = "", searchString = "") =>
-  (dispatch) =>
-    axios
-      .get(
-        `/location/allLocationGroups/?` +
+    (dispatch) =>
+      axios
+        .get(
+          `/location/allLocationGroups/?` +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
           (page && page_size ? `&page=${page}&page_size=${page_size}` : ``)
-      )
-      .then((response) => dispatch(getAllLocationGroups(response.data)));
+        )
+        .then((response) => dispatch(getAllLocationGroups(response.data)));
 
 export const getAllLocationGroups = (allLocationGroups) => {
   return { type: GET_ALL_LOCATION_GROUP_DETAIL, payload: allLocationGroups };
@@ -79,15 +82,15 @@ export const getAllLocationGroups = (allLocationGroups) => {
 // Get location types
 export const getLocationTypesList =
   (page, page_size, queryString = "", searchString = "") =>
-  (dispatch) =>
-    axios
-      .get(
-        "/location/allLocationTypes/?" +
+    (dispatch) =>
+      axios
+        .get(
+          "/location/allLocationTypes/?" +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
           (page && page_size ? `&page=${page}&page_size=${page_size}` : ``)
-      )
-      .then((response) => dispatch(getAllLocationTypes(response.data)));
+        )
+        .then((response) => dispatch(getAllLocationTypes(response.data)));
 
 export const getAllLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
@@ -145,10 +148,10 @@ export const saveLocationToGroup = (data) => (dispatch) =>
   axios
     .post(
       "/location/addLocationToGroup/" +
-        data.locationId +
-        "/" +
-        data.groupId +
-        "/"
+      data.locationId +
+      "/" +
+      data.groupId +
+      "/"
     )
     .then((response) => dispatch(getSavedLocationToGroup(response.data)));
 
@@ -339,6 +342,16 @@ export const getAllCreatedByLocationGroup = () => (dispatch) => {
     });
 };
 
+// update single location group
+export const updateSingleLocationTypeDetails = (id, data) => (dispatch) => {
+  axios
+    .put(`location/accessSingleLocationType/${id}/`, data)
+    .then((response) => dispatch({
+      type: EDIT_LOCATION_TYPE_SUCCESS,
+      payload: response
+    }));
+};
+
 export const setInitialVal = () => (dispatch) => {
   return Promise.all([
     dispatch({ type: SUCCESS_ADD_LOCATION_TYPE, payload: {} }),
@@ -355,5 +368,8 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: EDIT_LOCATION_REQUEST, payload: {} }),
     dispatch({ type: EDIT_LOCATION_SUCCESS, payload: {} }),
     dispatch({ type: EDIT_LOCATION_FAILED, payload: {} }),
+    dispatch({ type: EDIT_LOCATION_TYPE_REQUEST, payload: {} }),
+    dispatch({ type: EDIT_LOCATION_TYPE_SUCCESS, payload: {} }),
+    dispatch({ type: EDIT_LOCATION_TYPE_FAILED, payload: {} }),
   ]);
 };
