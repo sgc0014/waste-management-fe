@@ -933,7 +933,7 @@ function LocationTypeGroup() {
                                         </Dropdown.Item>
                                       )}
                                       {CheckIsItAccessible(
-                                        "edit",
+                                        "change",
                                         "locationgroup"
                                       ) && (
                                         <Dropdown.Item
