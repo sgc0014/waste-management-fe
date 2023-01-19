@@ -1,3 +1,4 @@
+import { Favorite, FavoriteBorder } from '@mui/icons-material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CloseIcon from '@mui/icons-material/Close';
 import DirectionsCarFilledIcon from '@mui/icons-material/DirectionsCarFilled';
@@ -6,16 +7,43 @@ import FmdGoodIcon from '@mui/icons-material/FmdGood';
 import SearchIcon from '@mui/icons-material/Search';
 import {
   Button,
+  Checkbox,
+  FormControl,
   Grid,
   IconButton,
   InputAdornment,
+  InputLabel,
+  ListItemText,
+  MenuItem,
   Typography as MuiTypography,
+  OutlinedInput,
+  Select,
   TextField,
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
 import React, { Fragment, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import darkCharger from '../../../../../assets/images/darkCharger.svg';
+import successCharger from '../../../../../assets/images/successCharger.svg';
+import darkBar from '../../../../../assets/images/darkBar.svg';
+import sucessBar from '../../../../../assets/images/sucessBar.svg';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import moment from 'moment';
+import Close from '@mui/icons-material/Close';
+import { favoriteDashboardDelete, onSelectFavorite } from '../../../../../Redux/Action/filterAction';
+
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250
+    }
+  }
+};
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -38,7 +66,7 @@ const Typography5 = styled(MuiTypography, {
   fontSize: '11px',
   fontWeight: 400,
   lineHeight: '21.45px',
-  color: '#B5B5C3'
+  color: active ? theme.palette.success.main : '#B5B5C3'
 }));
 
 const Typography4 = styled(MuiTypography, {
@@ -86,56 +114,307 @@ function DestinationFilter({
     }
   };
 
+  const [favoriteMode, setFavoriteMode] = useState(false);
+
   return (
     <Grid container spacing={1}>
-      <Grid
-        item
-        xs={4}
-        sx={{
-          borderRight: '1px solid #EBEBEB',
-          paddingRight: '15px'
-        }}
-      >
-        <CitySection
-          selectedCity={selectedCity}
-          destinations={destinations}
-          searchCity={searchCity}
-          setSearchCity={setSearchCity}
-          handleSelectAll={handleSelectAll}
-          setSelectedCity={setSelectedCity}
-        />
-      </Grid>
-      <Grid
-        item
-        xs={4}
-        sx={{
-          borderRight: '1px solid #EBEBEB',
-          paddingRight: '15px'
-        }}
-      >
-        <ZoneSection
-          selectedZone={selectedZone}
-          zones={zones}
-          searchZone={searchZone}
-          setSelectedZone={setSelectedZone}
-          handleSelectAll={handleSelectAll}
-          setSearchZone={setSearchZone}
-        />
-      </Grid>
-      <Grid item xs={4} sx={{ paddingRight: '15px' }}>
-        <VehicleSection
-          selectedVechile={selectedVechile}
-          vechiles={vechiles}
-          searchVechile={searchVechile}
-          setSelectedVechile={setSelectedVechile}
-          handleSelectAll={handleSelectAll}
-          setSearchVechile={setSearchVechile}
-        />
-      </Grid>
+      {favoriteMode ? (
+        <Fragment>
+          <Grid
+            item
+            xs={6}
+            sx={{
+              borderRight: '1px solid #EBEBEB',
+              paddingRight: '15px'
+            }}
+          >
+            <FavoriteSection />
+          </Grid>
+          <Grid
+            item
+            xs={6}
+            sx={{
+              borderRight: '1px solid #EBEBEB',
+              paddingRight: '15px'
+            }}
+          >
+            <CitySection
+              selectedCity={selectedCity}
+              destinations={destinations}
+              searchCity={searchCity}
+              setSearchCity={setSearchCity}
+              handleSelectAll={handleSelectAll}
+              setSelectedCity={setSelectedCity}
+            />
+            <Box pt={'26px'} textAlign={'end'}>
+              <Button
+                onClick={() => {
+                  setFavoriteMode(!favoriteMode);
+                }}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
+              >
+                <Typography5 sx={{ color: '#717171' }}>
+                  Select City, Zone, Vehicle
+                </Typography5>
+              </Button>
+            </Box>
+          </Grid>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <Grid
+            item
+            xs={4}
+            sx={{
+              borderRight: '1px solid #EBEBEB',
+              paddingRight: '15px'
+            }}
+          >
+            <CitySection
+              selectedCity={selectedCity}
+              destinations={destinations}
+              searchCity={searchCity}
+              setSearchCity={setSearchCity}
+              handleSelectAll={handleSelectAll}
+              setSelectedCity={setSelectedCity}
+            />
+          </Grid>
+          <Grid
+            item
+            xs={4}
+            sx={{
+              borderRight: '1px solid #EBEBEB',
+              paddingRight: '15px'
+            }}
+          >
+            <ZoneSection
+              selectedZone={selectedZone}
+              zones={zones}
+              searchZone={searchZone}
+              setSelectedZone={setSelectedZone}
+              handleSelectAll={handleSelectAll}
+              setSearchZone={setSearchZone}
+            />
+          </Grid>
+          <Grid item xs={4} sx={{ paddingRight: '15px' }}>
+            <VehicleSection
+              selectedVechile={selectedVechile}
+              vechiles={vechiles}
+              searchVechile={searchVechile}
+              setSelectedVechile={setSelectedVechile}
+              handleSelectAll={handleSelectAll}
+              setSearchVechile={setSearchVechile}
+            />
+            <Box pt={'26px'} textAlign={'end'}>
+              <Button
+                onClick={() => {
+                  setFavoriteMode(!favoriteMode);
+                }}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
+              >
+                <Typography5 sx={{ color: '#717171' }}>
+                  Favorite list
+                </Typography5>
+              </Button>
+            </Box>
+          </Grid>
+        </Fragment>
+      )}
     </Grid>
   );
 }
+const FavoriteSection = () => {
+  let [searchParams, setSearchParams] = useSearchParams();
+  const dispatch = useDispatch()
+  const router = useLocation()
+  const [personName, setPersonName] = React.useState([]);
+  const [favoriteType, setFavoriteType] = React.useState('All');
+  const { favoriteList, favorite: selectedFavorite } = useSelector((state) => state.filterReducer)
 
+  const handleChange = (event) => {
+    const {
+      target: { value }
+    } = event;
+    setPersonName(
+      // On autofill we get a stringified value.
+      typeof value === 'string' ? value.split(',') : value
+    );
+  };
+
+  const names = [
+    'Oliver Hansen',
+    'Van Henry',
+    'April Tucker',
+    'Ralph Hubbard',
+    'Omar Alexander',
+    'Carlos Abbott',
+    'Miriam Wagner',
+    'Bradley Wilkerson',
+    'Virginia Andrews',
+    'Kelly Snyder'
+  ];
+  const filteredFavoriteList = favoriteList.filter(elem => favoriteType === 'All' || favoriteType === elem?.type)
+
+  const getValueFromQueryString = (query, value) => {
+    const urlParams = new URLSearchParams(query);
+    const myParam = urlParams.get(value);
+
+    return myParam ?? ''
+  }
+  const formatMomentDate = (query, searchValue, format) => {
+    const urlParams = new URLSearchParams(query);
+    const myParam = urlParams.get(searchValue);
+    const date = getValueFromQueryString(query, searchValue)
+    return date ? moment(date).format(format ?? 'YYYY MM DD') : ''
+  }
+  const handleDelete = (favorite) => {
+    dispatch(favoriteDashboardDelete(favorite?._id))
+  }
+  const selectFavorite = (favorite) => {
+    dispatch(onSelectFavorite(favorite?._id, router))
+  }
+  const checkIfSelected = (favorite) => {
+    return favorite?._id === selectedFavorite?._id
+  }
+  const returnLength = (favorite, fieldName, name) => {
+    return favorite?.type === "filter" && getValueFromQueryString(favorite.value, name) && (`(${getValueFromQueryString(favorite.value, name).split(':').length}) ${name}`)
+
+  }
+  return (
+    <Fragment>
+      <FavoriteHeader favoriteList={filteredFavoriteList} favoriteType={favoriteType} setFavoriteType={setFavoriteType} />
+      <Box
+        display="flex"
+        flexDirection={'column'}
+        gap={'24px'}
+        sx={{
+          height: '348px',
+          overflow: 'auto'
+        }}
+      >
+        {filteredFavoriteList && filteredFavoriteList.map(favorite => (
+          <Box
+            display="flex"
+            alignItems={'center'}
+            justifyContent={'space-between'}
+            key={favorite?.id}
+          >
+            <Box display="flex" alignItems={'center'} gap={'12px'}>
+              <Box
+                display="flex"
+                justifyContent={'center'}
+                alignItems="center"
+                width="48px"
+                borderRadius={'12px'}
+                height="48px"
+                bgcolor="#F8F8F8"
+                sx={{
+                  border: '1px solid',
+                  borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main'
+                }}
+                onClick={() => selectFavorite(favorite)}
+              >
+                <img
+                  src={checkIfSelected(favorite) ? (favorite?.type === 'dashboard' ? sucessBar : successCharger) : (favorite?.type === 'dashboard' ? darkBar : darkCharger)}
+                  sx={{
+                    color: checkIfSelected(favorite) ? 'success.main' : 'black',
+                    width: '90px',
+                    height: '40px'
+                  }}
+                  alt="favImg"
+                />
+              </Box>
+              <Box display={'flex'} flexDirection={'column'}>
+                <Box display={'flex'} alignItems={'center'} gap='4px'>
+                  <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
+                  <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(favorite)}>
+                    <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
+                  </IconButton>
+                </Box>
+                <Typography4
+                  sx={{ fontSize: '12px', fontWeight: '500' }}
+                  color={'grey1.main'}
+                >
+                  {favorite?.type === "filter" && (`${formatMomentDate(favorite.value, 'dateFrom', 'D')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
+                  {favorite?.type === "filter" && getValueFromQueryString(favorite.value, 'selectedCity') && (`(${getValueFromQueryString(favorite.value, 'selectedCity').split(':').length}) city`)}
+                  {returnLength(favorite, 'selectedCity', 'city')}
+                  {returnLength(favorite, 'selectedVechile', 'vehicle')}
+                  {favorite?.type === "dashboard" && favorite?.name}
+                </Typography4>
+              </Box>
+            </Box>
+            {/* <FormControl sx={{ m: 1, width: 300 }}>
+                  <Select
+                    labelId="demo-multiple-checkbox-label"
+                    id="demo-multiple-checkbox"
+                    multiple
+                    value={personName}
+                    onChange={handleChange}
+                    input={<OutlinedInput label="Tag" />}
+                    renderValue={(selected) => selected.join(', ')}
+                    MenuProps={MenuProps}
+                  >
+                    {names.map((name) => (
+                      <MenuItem key={name} value={name}>
+                        <Checkbox checked={personName.indexOf(name) > -1} />
+                        <ListItemText primary={name} />
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl> */}
+          </Box>
+        ))}
+
+      </Box>
+    </Fragment >
+  );
+};
+
+const FavoriteHeader = ({ setFavoriteType, favoriteType, favoriteList }) => {
+
+  const handleFavoriteType = (value) => {
+    setFavoriteType(value)
+  }
+  return (
+    <Box
+      display={'flex'}
+      alignItems="center"
+      width={'100%'}
+      pb={'20px'}
+      gap={'21px'}
+    >
+      <Typography3>Your Favorites {!!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
+      <Box display={'flex'} alignItems="center" s gap={'14px'}>
+        <Button variant="text" onClick={() => { handleFavoriteType('dashboard') }}>
+          <Typography5 active={favoriteType === 'dashboard'}>Dashboard</Typography5>
+        </Button>
+        <Box
+          width={'2px'}
+          height={'2px'}
+          sx={{ background: '#717171', borderRadius: '50%' }}
+        />
+        <Button variant="text" onClick={() => { handleFavoriteType('filter') }}>
+          <Typography5 active={favoriteType === 'filter'}>Power Filter</Typography5>
+        </Button>
+        <Box
+          width={'2px'}
+          height={'2px'}
+          sx={{ background: '#717171', borderRadius: '50%' }}
+        />
+
+        <Button variant="text" onClick={() => { handleFavoriteType('All') }}>
+          <Typography5 active={favoriteType === 'All'}>All</Typography5>
+        </Button>
+      </Box>
+      <Box flex={1} textAlign={'end'}>
+        <IconButton>
+          {/* <FavoriteBorder sx={{ fill: 'black' }} /> */}
+          <Favorite fontSize="small" sx={{ fill: 'black' }} />
+        </IconButton>
+      </Box>
+    </Box>
+  );
+};
 const CitySection = ({
   selectedCity,
   destinations,
@@ -167,7 +446,7 @@ const CitySection = ({
         {destinations
           ?.filter((el) => el?.toLowerCase().includes(searchCity.toLowerCase()))
           .map((item) => (
-            <Grid item xs={4} sx={{ cursor: 'pointer' }}>
+            <Grid key={item} item xs={4} sx={{ cursor: 'pointer' }}>
               <Box
                 display="flex"
                 justifyContent={'center'}
@@ -238,7 +517,7 @@ const CitySection = ({
             </Grid>
           ))}
       </Grid>
-      <Box pt={'26px'}>
+      <Box pt={'26px'}>{console.log("selectedCity", selectedCity)}
         <Typography5 sx={{ color: '#717171' }}>
           {selectedCity.length} City selected : {selectedCity?.join(',')}
         </Typography5>
@@ -387,24 +666,10 @@ const VehicleSection = ({
               sx={{ cursor: 'pointer' }}
               onClick={() => {
                 if (selectedVechile.includes(item)) {
-                  // dispatch(
-                  //   setFilter({
-                  //     name: 'selectedVechile',
-                  //     value: selectedVechile.filter(
-                  //       (name) => name !== item
-                  //     )
-                  //   })
-                  // );
                   setSelectedVechile(
                     selectedVechile.filter((name) => name !== item)
                   );
                 } else {
-                  // dispatch(
-                  //   setFilter({
-                  //     name: 'selectedVechile',
-                  //     value: [...selectedVechile, item]
-                  //   })
-                  // );
                   setSelectedVechile([...selectedVechile, item]);
                 }
               }}

@@ -1,5 +1,11 @@
 import moment from 'moment';
 import {
+  FAVORITE_DASHBOARD_DELETE_FAIL,
+  FAVORITE_DASHBOARD_DELETE_START,
+  FAVORITE_DASHBOARD_DELETE_SUCCESS,
+  FAVORITE_DASHBOARD_FAIL,
+  FAVORITE_DASHBOARD_START,
+  FAVORITE_DASHBOARD_SUCCESS,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -7,6 +13,9 @@ import {
   FETCH_DEFAULT_DATA_FAIL,
   FETCH_DEFAULT_DATA_START,
   FETCH_DEFAULT_DATA_SUCCESS,
+  FETCH_FAVORITE_DASHBOARD_FAIL,
+  FETCH_FAVORITE_DASHBOARD_START,
+  FETCH_FAVORITE_DASHBOARD_SUCCESS,
   FETCH_MARKER,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
@@ -15,6 +24,7 @@ import {
   FILTER_REPORT_SUCCESS,
   FILTER_START,
   RESET_FILTER,
+  SELECT_FAVORITE,
   SET_ALL_FILTER,
   SET_FILTER,
   SET_FILTER_CONTROL
@@ -69,7 +79,12 @@ const initialState = {
   capacityData: [],
   sizeData: [],
 
-  selectedMeasures: [],
+  selectedMeasures: [
+    'Home_Waste_Bin_Position',
+    'Home_Waste_Bin_Capacity',
+    'Home_Waste_Bin_Color',
+    'Home_Waste_Bin_Size'
+  ],
 
   selectedCity: [],
   selectedZone: [],
@@ -175,7 +190,8 @@ const initialState = {
   cityPolygon: null,
   zonePolygon: null,
   userFilterData: null,
-  cityData: []
+  cityData: [],
+  favorite: null
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -184,20 +200,26 @@ const filterReducer = (state = initialState, action) => {
     case SET_FILTER_CONTROL:
       return {
         ...state,
-        filterControl: { ...state.filterControl, ...action.payload }
+        filterControl: { ...state.filterControl, ...action.payload },
+        favorite: null
+
       };
     case SET_FILTER:
       console.log('action', action);
       return {
         ...state,
         [action?.payload?.name]: action?.payload?.value,
-        loading: false
+        loading: false,
+        favorite: null
+
       };
     case SET_ALL_FILTER:
       return {
         ...state,
-        ...action.payload
+        ...action.payload,
+        favorite: null
       }
+
 
     case FETCH_BIN_DATA_COUNT:
       return {
@@ -240,6 +262,8 @@ const filterReducer = (state = initialState, action) => {
         selectBinPositionOptions: initialState.selectBinPositionOptions,
         selectBinColorOptions: initialState.selectBinColorOptions,
         selectBinSizeOptions: initialState.selectBinSizeOptions,
+        filterControl: initialState.filterControl,
+        favorite: null
 
       }
     case FETCH_MARKER:
@@ -279,6 +303,51 @@ const filterReducer = (state = initialState, action) => {
         loading: false,
         cityPolygon: action.payload
       };
+    case FAVORITE_DASHBOARD_DELETE_START:
+    case FETCH_FAVORITE_DASHBOARD_START:
+    case FAVORITE_DASHBOARD_START:
+      return {
+        ...state,
+        loading: true,
+      };
+    case FAVORITE_DASHBOARD_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        favoriteList: [...state.favoriteList, ...action.payload],
+        favorite: action.payload?.find(el => el?.type === 'filter')
+
+      };
+    case FAVORITE_DASHBOARD_DELETE_FAIL:
+    case FETCH_FAVORITE_DASHBOARD_FAIL:
+    case FAVORITE_DASHBOARD_FAIL:
+      return {
+        ...state,
+        loading: false,
+        error: action.payload
+      };
+
+    case FETCH_FAVORITE_DASHBOARD_SUCCESS:
+      return {
+        ...state,
+        favoriteList: action.payload
+      };
+
+
+
+    case FAVORITE_DASHBOARD_DELETE_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        favoriteList: state.favoriteList.filter((elem) => elem?._id !== action.payload),
+        favorite: action.payload === state.favorite?._id ? null : state?.favorite
+      };
+
+    case SELECT_FAVORITE:
+      return {
+        ...state,
+        favorite: state.favoriteList.find((elem) => elem?._id === action.payload)
+      }
 
     default:
       return state;

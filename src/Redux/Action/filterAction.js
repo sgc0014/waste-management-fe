@@ -1,6 +1,12 @@
 import _ from 'lodash';
 
 import {
+  FAVORITE_DASHBOARD_DELETE_FAIL,
+  FAVORITE_DASHBOARD_DELETE_START,
+  FAVORITE_DASHBOARD_DELETE_SUCCESS,
+  FAVORITE_DASHBOARD_FAIL,
+  FAVORITE_DASHBOARD_START,
+  FAVORITE_DASHBOARD_SUCCESS,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -8,6 +14,9 @@ import {
   FETCH_DEFAULT_DATA_FAIL,
   FETCH_DEFAULT_DATA_START,
   FETCH_DEFAULT_DATA_SUCCESS,
+  FETCH_FAVORITE_DASHBOARD_FAIL,
+  FETCH_FAVORITE_DASHBOARD_START,
+  FETCH_FAVORITE_DASHBOARD_SUCCESS,
   FETCH_MARKER,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
@@ -16,6 +25,7 @@ import {
   FILTER_REPORT_SUCCESS,
   FILTER_START,
   RESET_FILTER,
+  SELECT_FAVORITE,
   SET_ALL_FILTER,
   SET_FILTER,
   SET_FILTER_CONTROL
@@ -40,19 +50,51 @@ export const onClickChart = (label, name) => async (dispatch, getState) => {
   dispatch(filterStart());
 };
 
-export const setFilter = (data) => ({
-  type: SET_FILTER,
-  payload: data
-});
-export const setAllFilter = (data) => ({
-  type: SET_ALL_FILTER,
-  payload: data
-});
-export const setFilterControl = (data) => ({
-  type: SET_FILTER_CONTROL,
-  payload: data
-});
 
+export const setFilter = (data) => {
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_FILTER,
+      payload: data
+    });
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
+    //add filter data to url
+    filterQueryParams(authState, filterState);
+
+
+  };
+};
+
+export const setAllFilter = (data) => {
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_ALL_FILTER,
+      payload: data
+    });
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
+    //add filter data to url
+    filterQueryParams(authState, filterState);
+
+
+  };
+};
+
+export const setFilterControl = (data) => {
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_FILTER_CONTROL,
+      payload: data
+    });
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
+    //add filter control data to url
+    filterQueryParams(authState, filterState);
+
+
+  };
+};
 export const reset = () => ({
   type: RESET_FILTER,
   payload: {}
@@ -138,28 +180,49 @@ export const filterQueryParams = (authState, filterState) => {
     selectBinSizeOptions,
     selectedCapacityOptions,
     selectedMeasures,
-    group_by
-  } = filterState;
-  const queryParams = {
-    selectedZone: !!selectedZone.length ? selectedZone.join(',') : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(',') : undefined,
-    selectedVechile: !!selectedVechile.length
-      ? selectedVechile.join(',')
-      : undefined,
-    selectedMeasures: !!selectedMeasures.length
-      ? selectedMeasures.join(',')
-      : undefined,
-    selectBinPositionOptions: !!selectBinPositionOptions.length
-      ? selectBinPositionOptions.join(',')
-      : undefined,
-    selectBinColorOptions: !!selectBinColorOptions.length
-      ? selectBinColorOptions.join(',')
-      : undefined,
-    selectedCapacityOptions: !!selectedCapacityOptions.length
-      ? selectedCapacityOptions.join(',')
-      : undefined
-  };
+    group_by,
+    selectedRange,
+    filterControl: {
+      totalLifts,
+      totalBins,
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+      average,
+      totalVechile,
+      vechilePerformance,
+    },
+    favorite
 
+  } = filterState;
+  let queryParams = ({
+    id: favorite ? favorite?._id : undefined,
+    selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
+    selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
+    selectedVechile: !!selectedVechile.length ? selectedVechile.join(':') : undefined,
+    selectBinPositionOptions: !!selectBinPositionOptions.length ? selectBinPositionOptions.join(':') : undefined,
+    selectBinColorOptions: !!selectBinColorOptions.length ? selectBinColorOptions.join(':') : undefined,
+    selectedCapacityOptions: !!selectedCapacityOptions.length ? selectedCapacityOptions.join(':') : undefined,
+    dateFrom: selectedDate?.dateFrom ?? undefined,
+    dateTo: selectedDate?.dateTo ?? undefined,
+    selectedDateName: selectedDate?.name ?? undefined,
+    selectedRangeName: selectedRange?.name ?? undefined,
+    filterDashboardSeparator: true, //property below are dashboard query and above are filter query
+    groupByName: group_by?.name ?? undefined,
+    groupByValue: group_by?.value ?? undefined,
+    selectedMeasures: !!selectedMeasures.length ? selectedMeasures.join(':') : undefined,
+    totalLifts,
+    totalBins,
+    binPosition,
+    binSize,
+    binColor,
+    binCapacity,
+    average,
+    totalVechile,
+    vechilePerformance,
+
+  })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
     .map((key) => key + '=' + queryParams[key])
@@ -171,6 +234,7 @@ export const filterQueryParams = (authState, filterState) => {
     window.location.host +
     window.location.pathname +
     `?${queryString}`;
+  console.log('filterState query', queryString)
   //update query
   window.history.pushState({ path: currentURL }, '', currentURL);
 
@@ -499,3 +563,222 @@ export const fetchDefaultFail = () => {
     payload: {}
   };
 };
+
+export const favoriteDashboard =
+  (cb) =>
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
+
+      dispatch(favoriteDashboardStart());
+
+      const { favoriteList } = filterState;
+
+      try {
+        const searchQuery = window.location.search.split('filterDashboardSeparator=true');
+        const power_filter_value = searchQuery[0].slice(1) //remove ? at begining
+        const dashboard_value = searchQuery[1].slice(1) //remove & at beginging
+
+        const { data } = await axios.post(`api/favourite_dashboard_filter/create`,
+          {
+            user_id: `${authState?.AuthData?.user_id}` ?? undefined
+            ,
+            "dashboard_name": "Favorite Dashboard " + !!favoriteList.length ? favoriteList?.filter(el => el.type === 'dashboard').length : 1,
+            "dashboard_value": dashboard_value,
+            "power_filter_name": "Favorite Power Filter " + !!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length : 1,
+            "power_filter_value": power_filter_value
+          }
+        );
+        console.log('power_filter_value', data)
+
+        dispatch(
+          favoriteDashboardSuccess(data)
+        );
+        if (cb) {
+          cb()
+        }
+      } catch (error) {
+        console.log('error', error);
+        dispatch(favoriteDashboardFail());
+      }
+    };
+
+export const favoriteDashboardStart = () => {
+  return {
+    type: FAVORITE_DASHBOARD_START,
+    payload: {}
+  };
+};
+
+export const favoriteDashboardSuccess = (updatedDriver) => {
+  return { type: FAVORITE_DASHBOARD_SUCCESS, payload: updatedDriver };
+};
+
+export const favoriteDashboardFail = () => {
+  return {
+    type: FAVORITE_DASHBOARD_FAIL,
+    payload: {}
+  };
+};
+
+export const fetchFavoriteDashboard =
+  () =>
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
+
+      dispatch(fetchFavoriteDashboardStart());
+
+
+      try {
+
+        const { data } = await axios.get(`api/favourite_dashboard_filter/list_by_user/${authState?.AuthData?.user_id}`);
+
+        dispatch(
+          fetchFavoriteDashboardSuccess(data)
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(fetchFavoriteDashboardFail(error));
+      }
+    };
+
+export const fetchFavoriteDashboardStart = () => {
+  return {
+    type: FETCH_FAVORITE_DASHBOARD_START,
+    payload: {}
+  };
+};
+
+export const fetchFavoriteDashboardSuccess = (updatedDriver) => {
+  return { type: FETCH_FAVORITE_DASHBOARD_SUCCESS, payload: updatedDriver };
+};
+
+export const fetchFavoriteDashboardFail = () => {
+  return {
+    type: FETCH_FAVORITE_DASHBOARD_FAIL,
+    payload: {}
+  };
+};
+
+
+export const favoriteDashboardDelete =
+  (id) =>
+    async (dispatch, getState) => {
+
+
+      dispatch(favoriteDashboardDeleteStart());
+
+
+      try {
+
+        const { data } = await axios.delete(`api/favourite_dashboard_filter/${id}`);
+
+        dispatch(
+          favoriteDashboardDeleteSuccess(id)
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(favoriteDashboardDeleteFail(error));
+      }
+    };
+
+export const favoriteDashboardDeleteStart = () => {
+  return {
+    type: FAVORITE_DASHBOARD_DELETE_START,
+    payload: {}
+  };
+};
+
+export const favoriteDashboardDeleteSuccess = (updatedDriver) => {
+  return { type: FAVORITE_DASHBOARD_DELETE_SUCCESS, payload: updatedDriver };
+};
+
+export const favoriteDashboardDeleteFail = () => {
+  return {
+    type: FAVORITE_DASHBOARD_DELETE_FAIL,
+    payload: {}
+  };
+};
+export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
+  const { favoriteList } = getState().filterReducer;
+  console.log('favoriteList', favoriteList)
+  const favorite = favoriteList.find(el => el?._id === id)
+
+  const getDataFromQuery = (name, multiple = true, boolean = false) => {
+    const getValueFromQueryString = (value) => {
+      const urlParams = new URLSearchParams(favorite?.value);
+      const myParam = urlParams.get(value);
+
+      return myParam ?? ''
+    }
+    const data = getValueFromQueryString(name)
+    if (data || boolean) {
+      if (multiple) {
+        return data.split(':')
+      }
+      if (boolean) {
+        console.log('boolean', data)
+        return data === 'false' ? false : true
+      }
+
+      return data
+    }
+    return null
+  }
+
+  const queryParams = ({
+    id: favorite?._id,
+    selectedZone: getDataFromQuery('selectedZone'),
+    selectedCity: getDataFromQuery('selectedCity'),
+    selectedVechile: getDataFromQuery('selectedVechile'),
+    selectedMeasures: getDataFromQuery('selectedMeasures'),
+    selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
+    selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
+    selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
+    group_by: getDataFromQuery('groupByName', false) && getDataFromQuery('groupByValue', false) ? { name: getDataFromQuery('groupByName', false), value: getDataFromQuery('groupByValue', false) } : null,
+    selectedRange: getDataFromQuery('selectedRangeName', false) ? {
+      name: getDataFromQuery('selectedRangeName', false),
+    } : null,
+    selectedDate: getDataFromQuery('selectedDateName', false) && getDataFromQuery('dateFrom', false) && getDataFromQuery('dateTo', false) ? {
+      name: getDataFromQuery('selectedDateName', false),
+      dateFrom: getDataFromQuery('dateFrom', false),
+      dateTo: getDataFromQuery('dateTo', false),
+    } : null,
+    filterControl: {
+      binPosition: getDataFromQuery('binPosition', false, true),
+      binSize: getDataFromQuery('binSize', false, true),
+      binCapacity: getDataFromQuery('binCapacity', false, true),
+      binColor: getDataFromQuery('binColor', false, true),
+      totalVechile: getDataFromQuery('totalVechile', false, true),
+      vechilePerformance: getDataFromQuery('vechilePerformance', false, true),
+      totalLifts: getDataFromQuery('totalLifts', false, true),
+      totalBins: getDataFromQuery('totalBins', false, true),
+      average: getDataFromQuery('average', false, true),
+
+    }
+  })
+
+  let filteredNullValues = Object.fromEntries(
+    Object.entries(queryParams).filter(([_, v]) => v != null)
+  );
+  console.log('queryParams', queryParams, filteredNullValues)
+
+  dispatch(setAllFilter(filteredNullValues))
+
+  dispatch(setFavorite(favorite?._id));
+  if (router.pathname.includes('dashboard')) {
+    dispatch(filterStart());
+  } else if (router.pathname.includes('reports')) {
+    dispatch(filterReport());
+  }
+
+};
+
+export const setFavorite = (id) => {
+  return {
+    type: SELECT_FAVORITE,
+    payload: id
+  };
+};
+

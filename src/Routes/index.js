@@ -1,99 +1,62 @@
+import { isEmpty } from 'lodash';
 import React, { useEffect } from 'react';
-import { Routes, Route, useSearchParams, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-
-import Location from '../Pages/Location';
-import Drivers from '../Pages/Drivers';
-import Places from '../Pages/Places';
-import Customers from '../Pages/Customers';
-import Customertypes from '../Pages/Customertypes';
-import Vehicles from '../Pages/Vehicles';
-import VehicleGroups from '../Pages/VehicleGroups';
-import Contracts from '../Pages/Contracts';
+import { Route, Routes, } from 'react-router-dom';
+import AdminContract from '../Pages/AdminDashboard/contract';
+import CustomFields from '../Pages/AdminDashboard/customfields';
+import General from '../Pages/AdminDashboard/general';
+import Setup from '../Pages/AdminDashboard/setup';
+import SLA from '../Pages/AdminDashboard/sla';
 import Bins from '../Pages/Bins';
 import Cities from '../Pages/Cities';
-import AddZone from '../Pages/Zones/create';
-import Login from '../Pages/Login';
-import Register from '../Pages/Register';
-import UserVerify from '../Pages/UserVerify';
-import LocationTypes from '../Pages/LocationTypes';
+import Contracts from '../Pages/Contracts';
+import Customers from '../Pages/Customers';
+import Customertypes from '../Pages/Customertypes';
+import Dashboard from '../Pages/Dashboard1.1';
+import Drivers from '../Pages/Drivers';
+import Location from '../Pages/Location';
 import LocationTypeGroup from '../Pages/LocationTypeGroup';
-import ZoneTypes from '../Pages/ZoneTypes';
-import ZoneGroups from '../Pages/ZoneGroups';
+import LocationTypes from '../Pages/LocationTypes';
+import Login from '../Pages/Login';
 import Objects from '../Pages/Objects';
 import ObjectsProperties from '../Pages/Objects/ObjectsProperties';
 import ObjectsTypes from '../Pages/Objects/ObjectsTypes';
+import Places from '../Pages/Places';
+import Register from '../Pages/Register';
+import Reports from '../Pages/Reports';
 import Roles from '../Pages/Roles';
-import UserDetails from '../Pages/Users/userdetails';
+import UserVerify from '../Pages/UserVerify';
+import Users from '../Pages/Users';
 import GeneralSettings from '../Pages/Users/generalSettings';
 import Profile from '../Pages/Users/profile';
-import Setup from '../Pages/AdminDashboard/setup';
-import General from '../Pages/AdminDashboard/general';
-import SLA from '../Pages/AdminDashboard/sla';
-import AdminContract from '../Pages/AdminDashboard/contract';
-import CustomFields from '../Pages/AdminDashboard/customfields';
-import Dashboard from '../Pages/Dashboard1.1';
-import Reports from '../Pages/Reports';
-import Users from '../Pages/Users';
-
+import UserDetails from '../Pages/Users/userdetails';
+import VehicleGroups from '../Pages/VehicleGroups';
+import Vehicles from '../Pages/Vehicles';
+import ZoneGroups from '../Pages/ZoneGroups';
+import ZoneTypes from '../Pages/ZoneTypes';
+import AddZone from '../Pages/Zones/create';
+import { fetchDefaultData, fetchFavoriteDashboard } from '../Redux/Action/filterAction';
+import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
-import { fetchDefaultData, fetchUserSession, filterReport, filterStart, setAllFilter } from '../Redux/Action/filterAction';
-import { isEmpty } from 'lodash';
 
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
-  const router = useLocation()
+  useSetFilterFromQuery()
   const {
-    vechiles,
-    loading,
-    userFilterData,
+
     destinations
   } = useSelector((state) => state.filterReducer);
 
-  let [searchParams, setSearchParams] = useSearchParams();
 
 
-  useEffect(() => {
-    if (vechiles.length && !loading) {
-      const getDataFromQuery = (name) => {
-        const data = searchParams.get(name)
-        if (data) {
-
-          return data.split(',')
-        }
-        return null
-      }
-      const queryParams = ({
-        selectedZone: getDataFromQuery('selectedZone'),
-        selectedCity: getDataFromQuery('selectedCity'),
-        selectedVechile: getDataFromQuery('selectedVechile'),
-        selectedMeasures: getDataFromQuery('selectedMeasures'),
-        selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
-        selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
-        selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
-      })
-      let filteredNullValues = Object.fromEntries(
-        Object.entries(queryParams).filter(([_, v]) => v != null)
-      );
-
-      dispatch(setAllFilter(filteredNullValues))
-      if (router.pathname.includes('dashboard')) {
-        if (vechiles.length) {
-          dispatch(filterStart());
-        }
-      } else if (router.pathname.includes('reports')) {
-        if (vechiles.length) {
-          dispatch(filterReport());
-        }
-      }
-    }
-  }, [vechiles, router.pathname]);
 
   useEffect(() => {
-    if (isEmpty(destinations) ) {
+    if (isEmpty(destinations)) {
+      dispatch(fetchFavoriteDashboard())
       dispatch(fetchDefaultData());
+
     }
   }, []);
 
