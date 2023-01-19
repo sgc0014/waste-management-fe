@@ -29,6 +29,7 @@ import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
@@ -870,14 +871,14 @@ function TreeTable(props) {
                               target="_blank"
                               rel="noreferrer"
                             >
-                              <Avatar
+                              <LazyLoadImage
                                 alt={row2['value']}
                                 src={row2['url']}
-                                sx={{ width: 148, height: 148 }}
-                                variant="rounded"
-                              >
-                                <ImageIcon />
-                              </Avatar>
+                                width={'148px'}
+                                height={'148px'}
+                                effect="blur"
+                              />
+
                             </a>
                           </TableCell>
                           <TableCell>{ }</TableCell>
