@@ -451,7 +451,7 @@ function Location() {
       axios
         .put(
           process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocation/${editId}/`,
+          `location/updateSingleLocation/${editId}/`,
           locationDetailsJson,
           {
             headers: {
@@ -1483,7 +1483,7 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible("edit", "location") ? (
+                                    {CheckIsItAccessible("change", "location") ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {

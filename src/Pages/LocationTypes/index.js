@@ -329,7 +329,7 @@ function LocationTypes() {
       axios
         .put(
           process.env.REACT_APP_BASE_API_URL +
-          `location/accessSingleLocationType/${locationTypeEditId}/`,
+          `location/updateSingleLocationType/${locationTypeEditId}/`,
           locationTypeDetails,
           { headers }
         )
@@ -1098,7 +1098,7 @@ function LocationTypes() {
                                           </Dropdown.Item>
                                         )}
                                       {CheckIsItAccessible(
-                                        "edit",
+                                        "change",
                                         "locationtype"
                                       ) && (
                                           <Dropdown.Item

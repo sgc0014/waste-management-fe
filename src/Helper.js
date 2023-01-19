@@ -18,7 +18,7 @@ export function CheckIsItAccessible(type, module) {
       res = true;
     } else if (type === "add" && permissions?.[module]?.add) {
       res = true;
-    } else if (type === "edit" && permissions?.[module]?.edit) {
+    } else if (type === "change" && permissions?.[module]?.change) {
       res = true;
     } else if (type === "delete" && permissions?.[module]?.delete) {
       res = true;
