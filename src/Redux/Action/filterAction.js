@@ -24,6 +24,7 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
   SET_ALL_FILTER,
@@ -99,6 +100,10 @@ export const reset = () => ({
   type: RESET_FILTER,
   payload: {}
 });
+export const removeFilterData = () => ({
+  type: REMOVE_FILTER_DATA,
+  payload: {}
+})
 export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   dispatch(reset());
   console.log(router);

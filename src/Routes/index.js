@@ -1,7 +1,7 @@
 import { isEmpty } from 'lodash';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Route, Routes, } from 'react-router-dom';
+import { Route, Routes, useLocation, } from 'react-router-dom';
 import AdminContract from '../Pages/AdminDashboard/contract';
 import CustomFields from '../Pages/AdminDashboard/customfields';
 import General from '../Pages/AdminDashboard/general';
@@ -43,6 +43,7 @@ import { PublicRoute } from './PublicRoutes';
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
+  const router = useLocation()
   useSetFilterFromQuery()
   const {
 
@@ -56,9 +57,8 @@ export default function RoutesWrapper() {
     if (isEmpty(destinations)) {
       dispatch(fetchFavoriteDashboard())
       dispatch(fetchDefaultData());
-
     }
-  }, []);
+  }, [router.pathname]);
 
 
   return (

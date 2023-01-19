@@ -23,6 +23,7 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
   SET_ALL_FILTER,
@@ -264,6 +265,11 @@ const filterReducer = (state = initialState, action) => {
         selectBinSizeOptions: initialState.selectBinSizeOptions,
         filterControl: initialState.filterControl,
         favorite: null
+
+      }
+    case REMOVE_FILTER_DATA:
+      return {
+        ...initialState
 
       }
     case FETCH_MARKER:
