@@ -29,6 +29,10 @@ import successCharger from '../../../../../assets/images/successCharger.svg';
 import darkBar from '../../../../../assets/images/darkBar.svg';
 import sucessBar from '../../../../../assets/images/sucessBar.svg';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import moment from 'moment';
+import Close from '@mui/icons-material/Close';
+import { favoriteDashboardDelete, onSelectFavorite } from '../../../../../Redux/Action/filterAction';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -220,7 +224,12 @@ function DestinationFilter({
   );
 }
 const FavoriteSection = () => {
+  let [searchParams, setSearchParams] = useSearchParams();
+  const dispatch = useDispatch()
+  const router = useLocation()
   const [personName, setPersonName] = React.useState([]);
+  const [favoriteType, setFavoriteType] = React.useState('All');
+  const { favoriteList, favorite: selectedFavorite } = useSelector((state) => state.filterReducer)
 
   const handleChange = (event) => {
     const {
@@ -244,10 +253,36 @@ const FavoriteSection = () => {
     'Virginia Andrews',
     'Kelly Snyder'
   ];
+  const filteredFavoriteList = favoriteList.filter(elem => favoriteType === 'All' || favoriteType === elem?.type)
 
+  const getValueFromQueryString = (query, value) => {
+    const urlParams = new URLSearchParams(query);
+    const myParam = urlParams.get(value);
+
+    return myParam ?? ''
+  }
+  const formatMomentDate = (query, searchValue, format) => {
+    const urlParams = new URLSearchParams(query);
+    const myParam = urlParams.get(searchValue);
+    const date = getValueFromQueryString(query, searchValue)
+    return date ? moment(date).format(format ?? 'YYYY MM DD') : ''
+  }
+  const handleDelete = (favorite) => {
+    dispatch(favoriteDashboardDelete(favorite?._id))
+  }
+  const selectFavorite = (favorite) => {
+    dispatch(onSelectFavorite(favorite?._id, router))
+  }
+  const checkIfSelected = (favorite) => {
+    return favorite?._id === selectedFavorite?._id
+  }
+  const returnLength = (favorite, fieldName, name) => {
+    return favorite?.type === "filter" && getValueFromQueryString(favorite.value, name) && (`(${getValueFromQueryString(favorite.value, name).split(':').length}) ${name}`)
+
+  }
   return (
     <Fragment>
-      <FavoriteHeader />
+      <FavoriteHeader favoriteList={filteredFavoriteList} favoriteType={favoriteType} setFavoriteType={setFavoriteType} />
       <Box
         display="flex"
         flexDirection={'column'}
@@ -257,169 +292,89 @@ const FavoriteSection = () => {
           overflow: 'auto'
         }}
       >
-        <Box
-          display="flex"
-          alignItems={'center'}
-          justifyContent={'space-between'}
-        >
-          <Box display="flex" alignItems={'center'} gap={'12px'}>
-            <Box
-              display="flex"
-              justifyContent={'center'}
-              alignItems="center"
-              width="48px"
-              borderRadius={'12px'}
-              height="48px"
-              bgcolor="#F8F8F8"
-              sx={{
-                border: '1px solid',
-                borderColor: 'success.main'
-              }}
-            >
-              <img
-                src={successCharger}
+        {filteredFavoriteList && filteredFavoriteList.map(favorite => (
+          <Box
+            display="flex"
+            alignItems={'center'}
+            justifyContent={'space-between'}
+            key={favorite?.id}
+          >
+            <Box display="flex" alignItems={'center'} gap={'12px'}>
+              <Box
+                display="flex"
+                justifyContent={'center'}
+                alignItems="center"
+                width="48px"
+                borderRadius={'12px'}
+                height="48px"
+                bgcolor="#F8F8F8"
                 sx={{
-                  color: 'success.main',
-                  width: '90px',
-                  height: '40px'
+                  border: '1px solid',
+                  borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main'
                 }}
-              />
-            </Box>
-            <Box display={'flex'} flexDirection={'column'}>
-              <Typography4 color={'success.main'}>123 </Typography4>
-              <Typography4
-                sx={{ fontSize: '12px', fontWeight: '500' }}
-                color={'grey1.main'}
+                onClick={() => selectFavorite(favorite)}
               >
-                123 (1) city (1) vehicle
-              </Typography4>
+                <img
+                  src={checkIfSelected(favorite) ? (favorite?.type === 'dashboard' ? sucessBar : successCharger) : (favorite?.type === 'dashboard' ? darkBar : darkCharger)}
+                  sx={{
+                    color: checkIfSelected(favorite) ? 'success.main' : 'black',
+                    width: '90px',
+                    height: '40px'
+                  }}
+                  alt="favImg"
+                />
+              </Box>
+              <Box display={'flex'} flexDirection={'column'}>
+                <Box display={'flex'} alignItems={'center'} gap='4px'>
+                  <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
+                  <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(favorite)}>
+                    <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
+                  </IconButton>
+                </Box>
+                <Typography4
+                  sx={{ fontSize: '12px', fontWeight: '500' }}
+                  color={'grey1.main'}
+                >
+                  {favorite?.type === "filter" && (`${formatMomentDate(favorite.value, 'dateFrom', 'D')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
+                  {favorite?.type === "filter" && getValueFromQueryString(favorite.value, 'selectedCity') && (`(${getValueFromQueryString(favorite.value, 'selectedCity').split(':').length}) city`)}
+                  {returnLength(favorite, 'selectedCity', 'city')}
+                  {returnLength(favorite, 'selectedVechile', 'vehicle')}
+                  {favorite?.type === "dashboard" && favorite?.name}
+                </Typography4>
+              </Box>
             </Box>
+            {/* <FormControl sx={{ m: 1, width: 300 }}>
+                  <Select
+                    labelId="demo-multiple-checkbox-label"
+                    id="demo-multiple-checkbox"
+                    multiple
+                    value={personName}
+                    onChange={handleChange}
+                    input={<OutlinedInput label="Tag" />}
+                    renderValue={(selected) => selected.join(', ')}
+                    MenuProps={MenuProps}
+                  >
+                    {names.map((name) => (
+                      <MenuItem key={name} value={name}>
+                        <Checkbox checked={personName.indexOf(name) > -1} />
+                        <ListItemText primary={name} />
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl> */}
           </Box>
-          <FormControl sx={{ m: 1, width: 300 }}>
-            <Select
-              labelId="demo-multiple-checkbox-label"
-              id="demo-multiple-checkbox"
-              multiple
-              value={personName}
-              onChange={handleChange}
-              input={<OutlinedInput label="Tag" />}
-              renderValue={(selected) => selected.join(', ')}
-              MenuProps={MenuProps}
-            >
-              {names.map((name) => (
-                <MenuItem key={name} value={name}>
-                  <Checkbox checked={personName.indexOf(name) > -1} />
-                  <ListItemText primary={name} />
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Box>
+        ))}
 
-        <Box display="flex" alignItems={'center'} gap={'12px'}>
-          <Box
-            display="flex"
-            justifyContent={'center'}
-            alignItems="center"
-            width="48px"
-            borderRadius={'12px'}
-            height="48px"
-            bgcolor="#F8F8F8"
-            sx={{
-              border: '1px solid',
-              borderColor: 'grey.main'
-            }}
-          >
-            <img
-              src={darkCharger}
-              sx={{
-                color: 'black',
-                width: '90px',
-                height: '40px'
-              }}
-            />
-          </Box>
-          <Box display={'flex'} flexDirection={'column'}>
-            <Typography4 color={'black'}>123 </Typography4>
-            <Typography4
-              sx={{ fontSize: '12px', fontWeight: '500' }}
-              color={'grey1.main'}
-            >
-              123 (1) city (1) vehicle
-            </Typography4>
-          </Box>
-        </Box>
-        <Box display="flex" alignItems={'center'} gap={'12px'}>
-          <Box
-            display="flex"
-            justifyContent={'center'}
-            alignItems="center"
-            width="48px"
-            borderRadius={'12px'}
-            height="48px"
-            bgcolor="#F8F8F8"
-            sx={{
-              border: '1px solid',
-              borderColor: 'grey.main'
-            }}
-          >
-            <img
-              src={darkBar}
-              sx={{
-                color: 'black',
-                width: '90px',
-                height: '40px'
-              }}
-            />
-          </Box>
-          <Box display={'flex'} flexDirection={'column'}>
-            <Typography4 color={'black'}>123 </Typography4>
-            <Typography4
-              sx={{ fontSize: '12px', fontWeight: '500' }}
-              color={'grey1.main'}
-            >
-              123 (1) city (1) vehicle
-            </Typography4>
-          </Box>
-        </Box>
-        <Box display="flex" alignItems={'center'} gap={'12px'}>
-          <Box
-            display="flex"
-            justifyContent={'center'}
-            alignItems="center"
-            width="48px"
-            borderRadius={'12px'}
-            height="48px"
-            bgcolor="#F8F8F8"
-            sx={{
-              border: '1px solid',
-              borderColor: 'success.main'
-            }}
-          >
-            <img
-              src={sucessBar}
-              sx={{
-                width: '90px',
-                height: '40px'
-              }}
-            />
-          </Box>
-          <Box display={'flex'} flexDirection={'column'}>
-            <Typography4 color={'success.main'}>123 </Typography4>
-            <Typography4
-              sx={{ fontSize: '12px', fontWeight: '500' }}
-              color={'grey1.main'}
-            >
-              123 (1) city (1) vehicle
-            </Typography4>
-          </Box>
-        </Box>
       </Box>
-    </Fragment>
+    </Fragment >
   );
 };
 
-const FavoriteHeader = () => {
+const FavoriteHeader = ({ setFavoriteType, favoriteType, favoriteList }) => {
+
+  const handleFavoriteType = (value) => {
+    setFavoriteType(value)
+  }
   return (
     <Box
       display={'flex'}
@@ -428,18 +383,18 @@ const FavoriteHeader = () => {
       pb={'20px'}
       gap={'21px'}
     >
-      <Typography3>Your Favorites (4)</Typography3>
+      <Typography3>Your Favorites {!!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
       <Box display={'flex'} alignItems="center" s gap={'14px'}>
-        <Button variant="text" onClick={() => {}}>
-          <Typography5>Dashboard</Typography5>
+        <Button variant="text" onClick={() => { handleFavoriteType('dashboard') }}>
+          <Typography5 active={favoriteType === 'dashboard'}>Dashboard</Typography5>
         </Button>
         <Box
           width={'2px'}
           height={'2px'}
           sx={{ background: '#717171', borderRadius: '50%' }}
         />
-        <Button variant="text" onClick={() => {}}>
-          <Typography5>Power Filter</Typography5>
+        <Button variant="text" onClick={() => { handleFavoriteType('filter') }}>
+          <Typography5 active={favoriteType === 'filter'}>Power Filter</Typography5>
         </Button>
         <Box
           width={'2px'}
@@ -447,8 +402,8 @@ const FavoriteHeader = () => {
           sx={{ background: '#717171', borderRadius: '50%' }}
         />
 
-        <Button variant="text" onClick={() => {}}>
-          <Typography5 active={true}>All</Typography5>
+        <Button variant="text" onClick={() => { handleFavoriteType('All') }}>
+          <Typography5 active={favoriteType === 'All'}>All</Typography5>
         </Button>
       </Box>
       <Box flex={1} textAlign={'end'}>
@@ -491,7 +446,7 @@ const CitySection = ({
         {destinations
           ?.filter((el) => el?.toLowerCase().includes(searchCity.toLowerCase()))
           .map((item) => (
-            <Grid item xs={4} sx={{ cursor: 'pointer' }}>
+            <Grid key={item} item xs={4} sx={{ cursor: 'pointer' }}>
               <Box
                 display="flex"
                 justifyContent={'center'}
@@ -562,7 +517,7 @@ const CitySection = ({
             </Grid>
           ))}
       </Grid>
-      <Box pt={'26px'}>
+      <Box pt={'26px'}>{console.log("selectedCity", selectedCity)}
         <Typography5 sx={{ color: '#717171' }}>
           {selectedCity.length} City selected : {selectedCity?.join(',')}
         </Typography5>

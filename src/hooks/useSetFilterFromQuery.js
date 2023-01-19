@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useSearchParams } from 'react-router-dom';
 
 
-import { filterReport, filterStart, setAllFilter } from '../Redux/Action/filterAction';
+import { fetchFavoriteDashboard, filterReport, filterStart, onSelectFavorite, setAllFilter } from '../Redux/Action/filterAction';
 
 export default function useSetFilterFromQuery() {
   const dispatch = useDispatch();
@@ -13,8 +13,6 @@ export default function useSetFilterFromQuery() {
   } = useSelector((state) => state.filterReducer);
 
   let [searchParams, setSearchParams] = useSearchParams();
-
-
 
   useEffect(() => {
     if (vechiles.length) {
@@ -68,6 +66,9 @@ export default function useSetFilterFromQuery() {
         Object.entries(queryParams).filter(([_, v]) => v != null)
       );
       dispatch(setAllFilter(filteredNullValues))
+      console.log("getDataFromQuery('id')", getDataFromQuery('id',false))
+      dispatch(onSelectFavorite(getDataFromQuery('id', false)))
+
       if (router.pathname.includes('dashboard')) {
         if (vechiles.length) {
           dispatch(filterStart());

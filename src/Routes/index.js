@@ -35,7 +35,7 @@ import Vehicles from '../Pages/Vehicles';
 import ZoneGroups from '../Pages/ZoneGroups';
 import ZoneTypes from '../Pages/ZoneTypes';
 import AddZone from '../Pages/Zones/create';
-import { fetchDefaultData } from '../Redux/Action/filterAction';
+import { fetchDefaultData, fetchFavoriteDashboard } from '../Redux/Action/filterAction';
 import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
@@ -45,16 +45,18 @@ export default function RoutesWrapper() {
   const dispatch = useDispatch();
   useSetFilterFromQuery()
   const {
-   
+
     destinations
   } = useSelector((state) => state.filterReducer);
 
 
 
- 
+
   useEffect(() => {
     if (isEmpty(destinations)) {
+      dispatch(fetchFavoriteDashboard())
       dispatch(fetchDefaultData());
+
     }
   }, []);
 

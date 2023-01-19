@@ -38,17 +38,16 @@ function Filter({ expand, toggleExpand,
   const [stateSelectedVechile, setSelectedVechile] = useState([])
   const [stateSelectedMeasure, setSelectedMeasure] = useState([])
 
-
   useEffect(() => {
     setSelectedCity(selectedCity)
   }, [selectedCity])
 
   useEffect(() => {
-    setSelectedCity(selectedZone)
+    setSelectedZone(selectedZone)
   }, [selectedZone])
 
   useEffect(() => {
-    setSelectedCity(selectedVechile)
+    setSelectedVechile(selectedVechile)
   }, [selectedVechile])
 
   useEffect(() => {
@@ -58,7 +57,7 @@ function Filter({ expand, toggleExpand,
   useEffect(() => {
     setStateSelectedDate(selectedDate)
   }, [selectedDate])
-  
+
   useEffect(() => {
     setSelectedMeasure(selectedMeasures)
   }, [selectedMeasures])
