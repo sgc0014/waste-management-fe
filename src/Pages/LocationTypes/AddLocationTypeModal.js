@@ -4,14 +4,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Modal, Form, Row, Col, Button } from 'react-bootstrap';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
 
-import { toast } from 'react-toastify';
-
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 
 import { CheckIsItAccessible } from '../../Helper';
 
 import { saveLocationType } from "../../Redux/Action/locationAction";
 import { getAllCustomers } from "../../Redux/Action/userAction";
+import { validateLocationTypeDetails } from '../../helpers/Validation';
 
 function AddLocationTypeModal(props) {
     const dispatch = useDispatch();
@@ -40,18 +39,6 @@ function AddLocationTypeModal(props) {
         setLocationDescription("");
         setLocationTypeAttribute([]);
         setCustomerGroups([]);
-    }
-
-    function validateLocationTypeDetails() {
-        if (locationTypeName === "") {
-            toast.error("Please Enter Name.");
-            return false;
-        }
-        if (!locationTypeAttribute.length) {
-            toast.error("Please Enter Attribute.");
-            return false;
-        }
-        return true;
     }
 
     function createLocationTypes() {
