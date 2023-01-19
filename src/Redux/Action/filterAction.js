@@ -583,9 +583,9 @@ export const favoriteDashboard =
           {
             user_id: `${authState?.AuthData?.user_id}` ?? undefined
             ,
-            "dashboard_name": "Favorite Dashboard " + !!favoriteList.length ? favoriteList?.filter(el => el.type === 'dashboard').length : 1,
+            "dashboard_name": `Favorite Dashboard ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'dashboard').length + 1 : 1}`,
             "dashboard_value": dashboard_value,
-            "power_filter_name": "Favorite Power Filter " + !!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length : 1,
+            "power_filter_name": `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`,
             "power_filter_value": power_filter_value
           }
         );
