@@ -72,7 +72,7 @@ const AddLocation = (props) => {
   useEffect(() => {
     dispatch(getLocationTypesList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props]);
+  }, []);
 
   const handleAddNewType = () => {
     handleAddType();
