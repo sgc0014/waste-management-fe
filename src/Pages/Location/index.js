@@ -310,7 +310,7 @@ function Location() {
       longitude: lng,
       geofence_radius: geofenceRadius,
       type: locationType,
-      customers: customerIds,
+      customer: customerIds,
     }
   };
 
@@ -375,11 +375,11 @@ function Location() {
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
         setgeofenceRadiusEdit(response.data.geofence_radius);
-        setCustomersEdit(response.data.customers);
+        setCustomersEdit(response.data.customer);
         let temp = [];
         let tempCustomers = [];
-        response.data.customers &&
-          response.data.customers.forEach((custdata) => {
+        response.data.customer &&
+          response.data.customer.forEach((custdata) => {
             allCustomer?.results?.forEach((data) => {
               if (data.id === custdata.id) {
                 tempCustomers.push(custdata.id)
@@ -1424,17 +1424,17 @@ function Location() {
                                     className="customer-list mb-1"
                                     onClick={() => visiblePopup(index)}
                                   >
-                                    {data.customers.map((cust, index) => {
+                                    {data.customer.map((cust, index) => {
                                       if (index < 4) {
                                         return <><span key={index}>{cust.name}</span><br /></>;
                                       } else return null;
                                     })}
                                   </span>
                                   {showPopup === index &&
-                                    data.customers.length > 4 ? (
+                                    data.customer.length > 4 ? (
                                     <div>
                                       <ul className="customer-list-box">
-                                        {data.customers.map((cust, key) => {
+                                        {data.customer.map((cust, key) => {
                                           return (
                                             <li key={key}>
                                               <span className="customer-list mb-1">

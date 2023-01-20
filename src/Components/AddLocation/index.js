@@ -195,7 +195,7 @@ const AddLocation = (props) => {
         longitude: coords.lng,
         geofence_radius: geofenceRadius,
         type: locationType,
-        customers: tempCustomers,
+        customer: tempCustomers,
       })
     );
   };
