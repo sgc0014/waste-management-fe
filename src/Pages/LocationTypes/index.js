@@ -93,7 +93,7 @@ function LocationTypes() {
   const [LocationTypeCreatedByFilter, setLocationTypeCreatedByFilter] = useState([]);
   // const [SearchFilter, setSearchFilter] = useState("");
   const [FilteredLocationTypes, setFilteredLocationTypes] = useState([]);
-  const { allCustomer } = useSelector((state) => state.userReducer);
+  const { allCustomer, allCustomerNamesList } = useSelector((state) => state.userReducer);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [queryString, setQueryString] = useState("")
@@ -184,14 +184,14 @@ function LocationTypes() {
 
   useEffect(() => {
     let temp = [];
-    allCustomer?.results?.forEach((data) => {
+    allCustomerNamesList?.forEach((data) => {
       temp.push({
         id: data.id,
-        name: data.customer_name,
+        customer_name: data.customer_name,
       });
     });
     setCustomersOptions(temp);
-  }, [allCustomer]);
+  }, [allCustomerNamesList]);
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
@@ -275,12 +275,12 @@ function LocationTypes() {
         setdescriptionLoationTypeEdit(response.data.description);
         let temp = [];
         response.data?.customer &&
-          response.data?.customer.forEach((custdata) => {
-            allCustomer?.results?.forEach((data) => {
-              if (data.id === custdata.id) {
+          response.data?.customer.forEach((custId) => {
+            allCustomerNamesList?.forEach((data) => {
+              if (data.id === custId) {
                 temp.push({
                   id: data.id,
-                  name: data.customer_name,
+                  customer_name: data.customer_name,
                 });
               }
             });
@@ -544,8 +544,8 @@ function LocationTypes() {
                           <Col lg={12} className="my-3">
                             <Form.Label>Assign Customer(s)</Form.Label>
                             <CustomMultiSelect
-                              options={CustomersOptions}
-                              displayValue="name"
+                              options={allCustomerNamesList}
+                              displayValue="customer_name"
                               selectedValues={CustomerGroups}
                               onSelect={(data) => setCustomerGroups(data)}
                               onRemove={(data) => setCustomerGroups(data)}
@@ -666,8 +666,8 @@ function LocationTypes() {
                             <Col lg={12} className="my-3">
                               <Form.Label>Assign Customer(s)</Form.Label>
                               <CustomMultiSelect
-                                options={CustomersOptions}
-                                displayValue="name"
+                                options={allCustomerNamesList}
+                                displayValue="customer_name"
                                 selectedValues={CustomerGroupsEdit}
                                 onSelect={(data) => setCustomerGroupsEdit(data)}
                                 onRemove={(data) => setCustomerGroupsEdit(data)}
@@ -804,14 +804,18 @@ function LocationTypes() {
                       ) && (
                           <Col lg={12} className="my-3">
                             <Form.Label>Assign Customer(s)</Form.Label>
-                            <CustomMultiSelect
-                              options={CustomersOptions}
-                              displayValue="name"
-                              selectedValues={CustomerGroupsEdit}
-                              onSelect={(data) => setCustomerGroupsEdit(data)}
-                              onRemove={(data) => setCustomerGroupsEdit(data)}
-                              disable
-                            />
+                            <div className="model-customer-box">
+                              <ul>
+                                {CustomerGroupsEdit.length > 0 &&
+                                  CustomerGroupsEdit?.map((row, key) => (
+                                    <li key={key}>
+                                      <span class="customer-list mb-1">
+                                        {row.customer_name}
+                                      </span>
+                                    </li>
+                                  ))}
+                              </ul>
+                            </div>
                           </Col>
                         )}
                       <Col lg={6}>
