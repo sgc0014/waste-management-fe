@@ -34,7 +34,7 @@ import addLocation from "../../assets/images/add_location.svg";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
-import { getAllCustomers } from "../../Redux/Action/userAction";
+import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
@@ -428,7 +428,7 @@ function LocationTypes() {
   const handleAddLocationType = () => {
     setFilterModal(false);
     handleShow();
-    dispatch(getAllCustomers());
+    dispatch(getAllCustomerNamesList());
     setCustomerGroups([]);
     setdescriptionLoationType("");
     setlocationTypeAttribute("");
@@ -453,7 +453,7 @@ function LocationTypes() {
   const handleFilterModal = () => {
     if (!FilterModal) {
       setFilterModal(true);
-      dispatch(getAllCustomers());
+      dispatch(getAllCustomerNamesList());
       dispatch(getAllCreatedByLocationTypes());
     } else setFilterModal(false)
   }
