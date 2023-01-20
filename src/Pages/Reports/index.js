@@ -33,13 +33,15 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
-import { FormControlLabel, FormGroup, Popover, Typography } from '@mui/material';
+import { FormControlLabel, FormGroup, IconButton, Popover, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
 import _, { uniq } from 'lodash';
 import LayoutContainer from '../../Containers/NewLayout1';
 import axios1 from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
+import { ContentCopy } from '@mui/icons-material';
+import { ToastContainer, toast } from 'react-toastify';
 
 
 
@@ -688,7 +690,11 @@ function TreeTable(props) {
   const handleExpandClick = () => {
     setExpanded(!expanded);
   };
-
+  const handleCopy = (id) => {
+    console.log(id, 'id')
+    navigator.clipboard.writeText(id)
+    toast.success('Event Id copied.')
+  }
   return (
     <>
       <TableRow
@@ -699,6 +705,7 @@ function TreeTable(props) {
         key={row.name}
         selected={isItemSelected}
       >
+        <ToastContainer />
         <TableCell padding="checkbox">
           <Checkbox
             onClick={(event) => onClick(event, row.EVENT_ID)}
@@ -728,6 +735,7 @@ function TreeTable(props) {
               ) : (
                 row[head?.id]
               )}
+
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
