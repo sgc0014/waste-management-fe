@@ -77,7 +77,6 @@ function SimpleDialog(props) {
               color="success"
               variant={'contained'}
               onClick={() => {
-                console.log('hello')
                 sendData()
               }}
               disabled={loading}
