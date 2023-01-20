@@ -83,12 +83,6 @@ const GeneralSettings = () => {
   }, [countryData]);
 
   useEffect(() => {
-    if (userProfile) {
-      setCompanyName(userProfile.first_name + " " + userProfile.last_name);
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userProfile]);
-
-  useEffect(() => {
     let selectedCity = countryData?.find((x) => x.name === CompanyCountry);
     if (selectedCity) {
       setTimezoneOptions(selectedCity?.timezones);
