@@ -124,7 +124,7 @@ const LayoutContainer = ({ children }) => {
 
   }
 
-  const favoriteSelected = favorite && favorite.type === 'dashboard'
+  const favoriteSelected = favorite && favorite.type === 'dashboard' ? favorite : false
 
 
   return (
