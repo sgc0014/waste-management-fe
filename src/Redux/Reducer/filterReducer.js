@@ -317,11 +317,22 @@ const filterReducer = (state = initialState, action) => {
         loading: true,
       };
     case FAVORITE_DASHBOARD_SUCCESS:
+      let finalFavoriteList = state.favoriteList
+      if (action.payload?.edit) {
+        finalFavoriteList = finalFavoriteList.map(elem => {
+          if (elem?._id === action?.payload?.data?._id) {
+            return action?.payload?.data
+          }
+          return elem
+        })
+      } else {
+        finalFavoriteList = [...state.favoriteList, ...action.payload];
+      }
       return {
         ...state,
         loading: false,
-        favoriteList: [...state.favoriteList, ...action.payload],
-        favorite: action.payload?.find(el => el?.type === 'filter')
+        favoriteList: finalFavoriteList,
+        favorite: !action.payload?.edit ? action.payload[0] : action.payload.data
 
       };
     case FAVORITE_DASHBOARD_DELETE_FAIL:

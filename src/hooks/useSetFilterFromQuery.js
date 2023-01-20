@@ -66,8 +66,7 @@ export default function useSetFilterFromQuery() {
         Object.entries(queryParams).filter(([_, v]) => v != null)
       );
       dispatch(setAllFilter(filteredNullValues))
-      console.log("getDataFromQuery('id')", getDataFromQuery('id',false))
-      dispatch(onSelectFavorite(getDataFromQuery('id', false)))
+      dispatch(onSelectFavorite(getDataFromQuery('id', false),))
 
       if (router.pathname.includes('dashboard')) {
         if (vechiles.length) {
