@@ -456,6 +456,7 @@ const CitySection = ({
                 height="97px"
                 bgcolor="#F8F8F8"
                 position="relative"
+                margin={'0 auto'}
                 sx={{
                   border: selectedCity.includes(item) ? '1px solid ' : 'none',
                   borderColor: selectedCity.includes(item)
@@ -510,14 +511,14 @@ const CitySection = ({
               </Box>
               <Typography
                 color={selectedCity?.includes(item) ? 'success.main' : 'black'}
-                sx={{ fontSize: '12px' }}
+                sx={{ fontSize: '12px', maxWidth: '97px', margin: '0 auto' }}
               >
                 {item}
               </Typography>
             </Grid>
           ))}
       </Grid>
-      <Box pt={'26px'}>{console.log("selectedCity", selectedCity)}
+      <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
           {selectedCity.length} City selected : {selectedCity?.join(',')}
         </Typography5>

@@ -227,11 +227,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 value={date}
                 renderDay={renderWeekPickerDay}
                 onChange={(newValue) => {
-                  console.log(
-                    'newValue',
-                    newValue,
-                    newValue[0] && !newValue[1]
-                  );
+
                   if (newValue[0] && !newValue[1]) {
                     setDate([newValue[0], newValue[0]]);
                   } else {
@@ -295,7 +291,6 @@ const MonthTypo = styled(MuiTypography, {
   paddingTop: '14px'
 }));
 const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange }) => {
-  console.log('stateSelectedRange', stateSelectedRange)
   const dates = [
     {
       name: 'Last Week',

@@ -63,7 +63,6 @@ function MainTab({ toggleExpand, expand,
 
 
   const favoriteSelected = favorite && favorite.type === 'filter'
-  console.log("favoriteSelected", favoriteSelected)
   return (
     <Box
       display={'flex'}
