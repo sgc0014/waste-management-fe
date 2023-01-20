@@ -375,17 +375,17 @@ function Location() {
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
         setgeofenceRadiusEdit(response.data.geofence_radius);
-        setCustomersEdit(response.data.customer);
+        setCustomersEdit(response.data.customers);
         let temp = [];
         let tempCustomers = [];
         response.data.customer &&
-          response.data.customer.forEach((custdata) => {
-            allCustomer?.results?.forEach((data) => {
-              if (data.id === custdata.id) {
-                tempCustomers.push(custdata.id)
+          response.data.customer.forEach((custId) => {
+            allCustomerNamesList.forEach((data) => {
+              if (data.id === custId) {
+                tempCustomers.push(custId)
                 temp.push({
                   id: data.id,
-                  name: data.customer_name,
+                  customer_name: data.customer_name,
                 });
               }
             });
@@ -964,14 +964,14 @@ function Location() {
                                     customerEdit?.map((row, key) => (
                                       <li key={key}>
                                         <span class="customer-list mb-1">
-                                          {row.name}
+                                          {row.customer_name}
                                         </span>
                                       </li>
                                     ))}
                                 </ul>
                               </div>
                             ) : (
-                              <CustomMultiSelect
+                              < CustomMultiSelect
                                 options={allCustomerNamesList}
                                 displayValue="customer_name"
                                 selectedValues={EditCustomerGroups}
@@ -1424,9 +1424,9 @@ function Location() {
                                     className="customer-list mb-1"
                                     onClick={() => visiblePopup(index)}
                                   >
-                                    {data.customer.map((cust, index) => {
+                                    {data.customers.map((cust, index) => {
                                       if (index < 4) {
-                                        return <><span key={index}>{cust.name}</span><br /></>;
+                                        return <><span key={index}>{cust.customer_name}</span><br /></>;
                                       } else return null;
                                     })}
                                   </span>
