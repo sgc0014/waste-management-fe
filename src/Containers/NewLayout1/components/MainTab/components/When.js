@@ -8,7 +8,7 @@ import {
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
-import styles from '../layout.module.css';
+import styles from '../../../layout.module.css';
 import Calendar from './Calendar';
 import ResetButton from './ResetButton';
 

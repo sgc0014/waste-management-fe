@@ -4,9 +4,9 @@ import React, { useEffect, useState } from 'react'
 import What from './What'
 import When from './When'
 import Where from './Where'
-import styles from "../layout.module.css";
+import styles from '../../../layout.module.css';
 import { useDispatch, useSelector } from 'react-redux'
-import { resetFilterAndFilter } from '../../../Redux/Action/filterAction'
+import { resetFilterAndFilter } from '../../../../../Redux/Action/filterAction'
 import { useLocation } from 'react-router-dom'
 import moment from 'moment'
 

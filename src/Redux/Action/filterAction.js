@@ -570,38 +570,64 @@ export const fetchDefaultFail = () => {
 };
 
 export const favoriteDashboard =
-  (cb) =>
+  (favData, cb) =>
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
 
       dispatch(favoriteDashboardStart());
 
-      const { favoriteList } = filterState;
+      const { favoriteList, favorite } = filterState;
 
       try {
         const searchQuery = window.location.search.split('filterDashboardSeparator=true');
         const power_filter_value = searchQuery[0].slice(1) //remove ? at begining
         const dashboard_value = searchQuery[1].slice(1) //remove & at beginging
+        let body = {};
+        let edit = false;
+        body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
+        console.log('favData', favData)
+        if (favData?.type === 'filter') {
+          body['power_filter_name'] = favData?.name ?? `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`;
+          body['power_filter_value'] = power_filter_value
 
-        const { data } = await axios.post(`api/favourite_dashboard_filter/create`,
-          {
-            user_id: `${authState?.AuthData?.user_id}` ?? undefined
-            ,
-            "dashboard_name": `Favorite Dashboard ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'dashboard').length + 1 : 1}`,
-            "dashboard_value": dashboard_value,
-            "power_filter_name": `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`,
-            "power_filter_value": power_filter_value
-          }
-        );
-        console.log('power_filter_value', data)
-
-        dispatch(
-          favoriteDashboardSuccess(data)
-        );
-        if (cb) {
-          cb()
+        } else {
+          body['dashboard_name'] = favData?.name ?? `Favorite Dashboard ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'dashboard').length + 1 : 1}`;
+          body['dashboard_value'] = dashboard_value
         }
+        console.log('favData', body, favorite)
+
+        //if favorite is selected and type is same update it or else create
+        if (!favorite || favorite?.type !== favData?.type) {
+          const { data } = await axios.post(`api/favourite_dashboard_filter/create`,
+            {
+              ...body
+            }
+          );
+
+          dispatch(
+            favoriteDashboardSuccess(data)
+          );
+          if (cb) {
+            cb()
+          }
+        } else {
+          edit = true
+          const { data } = await axios.put(`api/favourite_dashboard_filter/${favorite?._id}`,
+            {
+              name: body?.dashboard_name ?? body?.power_filter_name,
+              value: body?.dashboard_value ?? body?.power_filter_value
+            }
+          );
+
+          dispatch(
+            favoriteDashboardSuccess({ data, edit })
+          );
+          if (cb) {
+            cb()
+          }
+        }
+
       } catch (error) {
         console.log('error', error);
         dispatch(favoriteDashboardFail());

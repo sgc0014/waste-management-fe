@@ -4,30 +4,62 @@ import {
   ClickAwayListener,
   IconButton,
   Toolbar,
-  Typography as MuiTypography
+  Typography as MuiTypography,
+  Button,
+  Collapse,
+  Grow
 } from '@mui/material';
 import React from 'react';
 import MenuIcon from '@mui/icons-material/Menu';
 import { styled } from '@mui/system';
-import MainTab from './components/mainTab';
+import MainTab from './components/MainTab';
 import { SideBar } from "../../Components";
 
 
 import styles from './layout.module.css';
 import Loader from '../LayoutContainer/loader';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
+import { favoriteDashboard } from '../../Redux/Action/filterAction';
+import { ToastContainer, toast } from 'react-toastify';
+import FavoriteModal from './components/FavoriteModal';
 
 const drawerWidth = 100;
 
+
+const Typography1 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'isFavorite'
+})(({ theme, isFavorite }) => ({
+  fontSize: '16px',
+  fontWeight: 400,
+  lineHeight: '24px',
+  textTransform: 'capitalize',
+  color: isFavorite ? 'white' : 'black',
+  '&:hover': {
+    color: isFavorite ? 'white' : 'black',
+
+  }
+}));
+const FavoriteButton = styled(Button, {
+  shouldForwardProp: (prop) => prop !== 'favoriteSelected'
+})(({ theme, favoriteSelected }) => ({
+  border: '1px solid #EBEBEB',
+  borderRadius: '40px',
+  background: favoriteSelected ? theme.palette.success.main : '#FBFAFA',
+  '&:hover': {
+    borderRadius: '40px',
+
+    background: favoriteSelected ? theme.palette.success.main : '#FBFAFA',
+
+  }
+}));
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
   fontSize: '24px',
   fontWeight: 400,
   lineHeight: '23px',
-  position: 'absolute',
-  bottom: '23px',
-  left: 0
+
 }));
 const AppBar = styled(MuiAppBar, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -58,7 +90,13 @@ const AppBar = styled(MuiAppBar, {
 }));
 
 const LayoutContainer = ({ children }) => {
+  const dispatch = useDispatch()
+  const { favorite } = useSelector(state => state.filterReducer)
+
+
   const [open, setOpen] = React.useState(false);
+  const [openFavModal, setOpenFavModal] = React.useState(false);
+
   const [expand, setExpand] = React.useState(false);
   const [activeTab, setActiveTab] = React.useState(null);
 
@@ -80,13 +118,24 @@ const LayoutContainer = ({ children }) => {
   };
   const { loading } = useSelector((state) => state.filterReducer);
 
+  const handleFavorite = () => {
+    setOpenFavModal(true)
+    toggleExpand()
+
+  }
+
+  const favoriteSelected = favorite && favorite.type === 'dashboard'
+
 
   return (
     <Box>
       {(loading) && <Loader />
       }
-      <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
 
+      <ToastContainer />
+      <FavoriteModal type={'dashboard'} open={openFavModal} setOpen={setOpenFavModal} />
+
+      <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
         <ClickAwayListener onClickAway={handleClickAway}>
 
           <AppBar
@@ -107,10 +156,56 @@ const LayoutContainer = ({ children }) => {
                 justifyContent={'center'}
                 alignItems={'center'}
               >
-                {!expand && (
-                  <Typography color={'text.primary'}>
-                    Dashboard Analytics
-                  </Typography>
+                {(
+                  <Box display={'flex'} flexDirection={!expand ? 'row' : 'column'}
+                    position={'absolute'}
+                    bottom={'23px'}
+                    left={0}
+                    gap={'11px'}
+                    alignItems={expand ? 'initial' : 'center'}
+                  >
+                    <Typography color={'text.primary'}>
+                      {favoriteSelected?.name ?? 'Dashboard Analytics'}
+                    </Typography>
+                    {expand ?
+                      <Grow in={true}>
+                        <FavoriteButton
+                          sx={{ maxWidth: '209px' }}
+                          favoriteSelected={favoriteSelected}
+                          onClick={() => {
+                            handleFavorite()
+                          }}
+                          variant={'outlined'} color={'inherit'} startIcon={
+                            favoriteSelected
+                              ?
+                              <FavoriteOutlined fontSize="small" />
+                              :
+                              <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />
+
+
+                          }>
+                          <Typography1 isFavorite={favoriteSelected}>
+                            {favoriteSelected ? 'Edit Favorites' : 'Add to Favorites'}
+                          </Typography1>
+                        </FavoriteButton>
+                      </Grow> :
+                      <IconButton
+                        sx={{ maxWidth: '190px' }}
+                        favoriteSelected={favoriteSelected}
+                        onClick={() => {
+                          handleFavorite()
+
+                        }}
+                        variant={'outlined'} color={'inherit'} >
+                        {favoriteSelected
+                          ?
+                          <FavoriteOutlined fontSize="small" sx={{ fill: '#000' }} />
+                          :
+                          <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />}
+                      </IconButton>
+
+                    }
+                  </Box>
                 )}
                 <MainTab
                   expand={expand}
@@ -128,7 +223,7 @@ const LayoutContainer = ({ children }) => {
           {children}
         </Box>
       </Box>
-    </Box>
+    </Box >
 
   );
 };

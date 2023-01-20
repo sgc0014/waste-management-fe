@@ -1,12 +1,13 @@
 import { Button, Tab, Tabs, Typography, styled } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useState } from 'react'
-import Filter from './Filter';
+import Filter from './components/Filter';
 import { Favorite, FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { favoriteDashboard } from '../../../Redux/Action/filterAction';
+import { favoriteDashboard } from '../../../../Redux/Action/filterAction';
 import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
+import FavoriteModal from '../FavoriteModal';
 
 
 const Typography1 = styled(Typography, {
@@ -38,8 +39,7 @@ const FavoriteButton = styled(Button, {
 function MainTab({ toggleExpand, expand,
   activeTab, setActiveTab,
 }) {
-  const router = useLocation()
-  let [searchParams, setSearchParams] = useSearchParams();
+  const [openFavModal, setOpenFavModal] = React.useState(false);
 
   const dispatch = useDispatch()
   const { favorite } = useSelector(state => state.filterReducer)
@@ -57,17 +57,12 @@ function MainTab({ toggleExpand, expand,
 
   };
   const handleFavorite = () => {
-    if (!favoriteSelected) {
-
-      dispatch(favoriteDashboard(successMessage))
-    }
-  }
-  const successMessage = () => {
-    toast.success('Filter added to favorite list.');
-
+    setOpenFavModal(true)
+    toggleExpand()
   }
 
-  const favoriteSelected = favorite
+
+  const favoriteSelected = favorite && favorite.type === 'filter'
   console.log("favoriteSelected", favoriteSelected)
   return (
     <Box
@@ -85,6 +80,7 @@ function MainTab({ toggleExpand, expand,
         </Tabs>
       </Box>
       <ToastContainer />
+      <FavoriteModal open={openFavModal} setOpen={setOpenFavModal} />
 
       <div role="tabpanel" hidden={navValue !== 0}>
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
@@ -106,7 +102,7 @@ function MainTab({ toggleExpand, expand,
 
             }>
             <Typography1 isFavorite={favoriteSelected}>
-              {favoriteSelected ? 'Added to Favorites' : 'Add to Favorites'}
+              {favoriteSelected ? 'Edit Favorite' : 'Add to Favorites'}
             </Typography1>
           </FavoriteButton>
 
