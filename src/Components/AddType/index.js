@@ -52,7 +52,7 @@ const AddType = (props) => {
       name: nameLocationType,
       attribute: locationTypeAttribute,
       description: descriptionLocationType,
-      customers: tempCustomers
+      customer: tempCustomers
     };
     dispatch(saveLocationType(locationtypeData));
   };

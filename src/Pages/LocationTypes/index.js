@@ -160,7 +160,7 @@ function LocationTypes() {
         name: nameLocationType,
         attribute: locationTypeAttribute,
         description: descriptionLocationType,
-        customers: customerIds,
+        customer: customerIds,
       };
 
       dispatch(saveLocationType(locationTypesDetailsJson));
@@ -274,8 +274,8 @@ function LocationTypes() {
         setnameLocationTypeEdit(response.data.name);
         setdescriptionLoationTypeEdit(response.data.description);
         let temp = [];
-        response.data?.customers &&
-          response.data?.customers.forEach((custdata) => {
+        response.data?.customer &&
+          response.data?.customer.forEach((custdata) => {
             allCustomer?.results?.forEach((data) => {
               if (data.id === custdata.id) {
                 temp.push({
@@ -324,7 +324,7 @@ function LocationTypes() {
         name: nameLocationTypeEdit,
         description: descriptionLocationTypeEdit,
         attribute: locationTypeAttributeEdit,
-        customers: customerIds,
+        customer: customerIds,
       };
       axios
         .put(
