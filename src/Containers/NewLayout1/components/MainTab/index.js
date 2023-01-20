@@ -1,10 +1,10 @@
 import { Button, Tab, Tabs, Typography, styled } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useState } from 'react'
-import Filter from './Filter';
+import Filter from './components/Filter';
 import { Favorite, FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { favoriteDashboard } from '../../../Redux/Action/filterAction';
+import { favoriteDashboard } from '../../../../Redux/Action/filterAction';
 import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 

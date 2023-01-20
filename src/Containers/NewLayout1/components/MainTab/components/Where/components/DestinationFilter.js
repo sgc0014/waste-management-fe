@@ -24,15 +24,15 @@ import {
 import { Box } from '@mui/system';
 import React, { Fragment, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import darkCharger from '../../../../../assets/images/darkCharger.svg';
-import successCharger from '../../../../../assets/images/successCharger.svg';
-import darkBar from '../../../../../assets/images/darkBar.svg';
-import sucessBar from '../../../../../assets/images/sucessBar.svg';
+import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
+import successCharger from '../../../../../../../assets/images/successCharger.svg';
+import darkBar from '../../../../../../../assets/images/darkBar.svg';
+import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import moment from 'moment';
 import Close from '@mui/icons-material/Close';
-import { favoriteDashboardDelete, onSelectFavorite } from '../../../../../Redux/Action/filterAction';
+import { favoriteDashboardDelete, onSelectFavorite } from '../../../../../../../Redux/Action/filterAction';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -451,9 +451,9 @@ const CitySection = ({
                 display="flex"
                 justifyContent={'center'}
                 alignItems="center"
-                width="100%"
+                width="97px"
                 borderRadius={'12px'}
-                height="124px"
+                height="97px"
                 bgcolor="#F8F8F8"
                 position="relative"
                 sx={{

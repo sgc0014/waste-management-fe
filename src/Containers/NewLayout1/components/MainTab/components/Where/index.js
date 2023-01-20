@@ -13,8 +13,8 @@ import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { inWords } from '../../../../Helper';
-import styles from '../../layout.module.css';
+import styles from '../../../../layout.module.css';
+import { inWords } from '../../../../../../Helper';
 import DestinationFilter from './components/DestinationFilter';
 
 const Typography = styled(MuiTypography, {

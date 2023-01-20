@@ -729,11 +729,11 @@ function TreeTable(props) {
                     aria-label="show more"
                     disableRipple
                   >
-                    {row[head?.id]}
+                    {row[head?.id] ?? '-'}
                   </ExpandMore>
                 </>
               ) : (
-                row[head?.id]
+                row[head?.id] ?? '-'
               )}
               <IconButton onClick={() => handleCopy(row)}>
                 <ContentCopy sx={{ width: '14px', height: '14px' }} />
@@ -741,7 +741,7 @@ function TreeTable(props) {
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
-              <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
+              <TableCell align="right">{row['BIN_UNIQUE'] ?? '-'}</TableCell>
               :
               head?.id === 'actions' ?
                 <TableCell align="right">

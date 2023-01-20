@@ -21,12 +21,12 @@ import {
   setFilter,
   setFilterControl,
   setAllFilter
-} from '../../../Redux/Action/filterAction'
-import charger from '../../../assets/images/charger.svg'
-import styles from '../layout.module.css'
+} from '../../../../../Redux/Action/filterAction'
+import charger from '../../../../../assets/images/charger.svg'
+import styles from '../../../layout.module.css';
 import DoneIcon from '@mui/icons-material/Done'
 import ResetButton from './ResetButton'
-import { StyledTab, StyledTabs } from '../../../Components/CustomTabs'
+import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs'
 import { map } from 'lodash'
 
 const Typography = styled(MuiTypography, {
