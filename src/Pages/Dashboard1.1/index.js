@@ -162,7 +162,9 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: liftData
+    data: liftData && liftData.map(el => {
+      return { ...el, color: '#49ccff' }
+    })
   };
   const binSource = {
     chart: {
@@ -172,9 +174,12 @@ function Dashboard() {
       aligncaptionwithcanvas: '0',
       captionpadding: '0',
       decimals: '1',
-      theme: 'fusion'
+      theme: 'fusion',
+      
     },
-    data: binData
+    data: binData && binData.map(el => {
+      return { ...el, color: '#f8bd19' }
+    })
   };
   const positionSource = {
     chart: {
