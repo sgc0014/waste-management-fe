@@ -690,13 +690,14 @@ function TreeTable(props) {
   const handleExpandClick = () => {
     setExpanded(!expanded);
   };
-  const handleCopy = (id) => {
-    console.log(id, 'id')
-    navigator.clipboard.writeText(id)
+  const handleCopy = (row) => {
+    navigator.clipboard.writeText(row['EVENT_ID'])
     toast.success('Event Id copied.')
   }
   return (
     <>
+      <ToastContainer />
+
       <TableRow
         hover
         role="checkbox"
@@ -705,7 +706,6 @@ function TreeTable(props) {
         key={row.name}
         selected={isItemSelected}
       >
-        <ToastContainer />
         <TableCell padding="checkbox">
           <Checkbox
             onClick={(event) => onClick(event, row.EVENT_ID)}
@@ -735,7 +735,9 @@ function TreeTable(props) {
               ) : (
                 row[head?.id]
               )}
-
+              <IconButton onClick={() => handleCopy(row)}>
+                <ContentCopy sx={{ width: '14px', height: '14px' }} />
+              </IconButton>
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
