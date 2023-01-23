@@ -88,7 +88,6 @@ export default function CardOverview({
 
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
-  console.log(personName);
 
   const handleResetFilter = () => {
     setPersonName([]);

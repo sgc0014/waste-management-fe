@@ -107,7 +107,6 @@ export const removeFilterData = () => ({
 })
 export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   dispatch(reset());
-  console.log(router);
   if (router.pathname.includes('reports')) {
     dispatch(filterReport());
   } else {
@@ -240,7 +239,6 @@ export const filterQueryParams = (authState, filterState) => {
     window.location.host +
     window.location.pathname +
     `?${queryString}`;
-  console.log('filterState query', queryString)
   //update query
   window.history.pushState({ path: currentURL }, '', currentURL);
 
@@ -436,7 +434,6 @@ export const filterStart = () => async (dispatch, getState) => {
       ? filteredCity.map((data) => data?.city_coordinates)
       : [];
 
-    console.log('mew cityPolygon', cityPolygon, filteredCity);
     dispatch(fetchCity(cityPolygon));
     dispatch(fetchZone(zoneResponse?.data));
 
@@ -587,7 +584,6 @@ export const favoriteDashboard =
         let body = {};
         let edit = false;
         body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
-        console.log('favData', favData)
         if (favData?.type === 'filter') {
           body['power_filter_name'] = favData?.name ?? `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`;
           body['power_filter_value'] = power_filter_value
@@ -596,7 +592,6 @@ export const favoriteDashboard =
           body['dashboard_name'] = favData?.name ?? `Favorite Dashboard ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'dashboard').length + 1 : 1}`;
           body['dashboard_value'] = dashboard_value
         }
-        console.log('favData', body, favorite)
 
         //if favorite is selected and type is same update it or else create
         if (!favorite || favorite?.type !== favData?.type) {
@@ -734,7 +729,6 @@ export const favoriteDashboardDeleteFail = () => {
 };
 export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   const { favoriteList } = getState().filterReducer;
-  console.log('favoriteList', favoriteList)
   const favorite = favoriteList.find(el => el?._id === id)
 
   const getDataFromQuery = (name, multiple = true, boolean = false) => {
@@ -793,8 +787,6 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   let filteredNullValues = Object.fromEntries(
     Object.entries(queryParams).filter(([_, v]) => v != null)
   );
-  console.log('queryParams', queryParams, filteredNullValues)
-
   dispatch(setAllFilter(filteredNullValues))
 
   dispatch(setFavorite(favorite?._id));
