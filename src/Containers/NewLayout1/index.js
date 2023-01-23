@@ -1,28 +1,25 @@
 import {
-  AppBar as MuiAppBar,
   Box,
-  ClickAwayListener,
-  IconButton,
-  Toolbar,
-  Typography as MuiTypography,
   Button,
-  Collapse,
-  Grow
+  ClickAwayListener,
+  Grow,
+  IconButton,
+  AppBar as MuiAppBar,
+  Typography as MuiTypography,
+  Toolbar
 } from '@mui/material';
-import React from 'react';
-import MenuIcon from '@mui/icons-material/Menu';
 import { styled } from '@mui/system';
-import MainTab from './components/MainTab';
+import React from 'react';
 import { SideBar } from "../../Components";
+import MainTab from './components/MainTab';
 
 
-import styles from './layout.module.css';
-import Loader from '../LayoutContainer/loader';
-import { useDispatch, useSelector } from 'react-redux';
 import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
-import { favoriteDashboard } from '../../Redux/Action/filterAction';
-import { ToastContainer, toast } from 'react-toastify';
+import { useDispatch, useSelector } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
+import Loader from '../LayoutContainer/loader';
 import FavoriteModal from './components/FavoriteModal';
+import styles from './layout.module.css';
 
 const drawerWidth = 100;
 

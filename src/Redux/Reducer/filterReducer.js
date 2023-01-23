@@ -204,23 +204,25 @@ const filterReducer = (state = initialState, action) => {
       return {
         ...state,
         filterControl: { ...state.filterControl, ...action.payload },
-        
+        filterTabValue: 0,
+        favorite: null,
 
       };
     case SET_FILTER:
-      console.log('action', action);
       return {
         ...state,
         [action?.payload?.name]: action?.payload?.value,
         loading: false,
-        
+        filterTabValue: 0,
+        favorite: null,
 
       };
     case SET_ALL_FILTER:
       return {
         ...state,
         ...action.payload,
-        
+        filterTabValue: 0,
+        favorite: null,
       }
 
 
@@ -276,7 +278,6 @@ const filterReducer = (state = initialState, action) => {
 
       }
     case FETCH_MARKER:
-      console.log(action.payload);
       return {
         ...state,
         stateMarkers: [...action.payload],
@@ -331,6 +332,7 @@ const filterReducer = (state = initialState, action) => {
       } else {
         finalFavoriteList = [...state.favoriteList, ...action.payload];
       }
+      console.log('finalFavoriteList')
       return {
         ...state,
         loading: false,

@@ -269,7 +269,6 @@ export default function MapBox() {
     }
     return coordArr
   }) : []
-  console.log('polygons', polygons, cityPolygon)
   return (
     <Card>
       <Grid

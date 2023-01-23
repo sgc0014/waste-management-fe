@@ -96,7 +96,6 @@ function TotalChart(props) {
 
   const final =
     liftData
-  console.log(_.chain(final).orderBy('value', 'desc').value(), final)
   return (
     <BarChart
       title="Total Vechile"
@@ -283,7 +282,6 @@ function Dashboard() {
       })
     );
   };
-  console.log('selectedRange?.name', selectedRange?.name)
   const selectedFilterRange = selectedRange?.name ?
     selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : ''
 
@@ -442,7 +440,6 @@ function Dashboard() {
 
               />
             </Grid>}
-            {console.log('positionData', positionData)}
 
           </Grid>
           <Grid
