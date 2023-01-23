@@ -183,7 +183,7 @@ function LocationTypeGroup() {
       singleLocationGroup?.customer &&
         singleLocationGroup?.customer.forEach((customerdata) => {
           allCustomer?.results?.forEach((data) => {
-            if (data.id === customerdata.id) {
+            if (data?.id === customerdata?.id) {
               tempCustomers.push({
                 id: data.id,
                 name: data.customer_name,

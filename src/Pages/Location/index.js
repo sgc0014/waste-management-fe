@@ -228,6 +228,7 @@ function Location() {
   useEffect(() => {
     setAccessToken(localStorage.getItem("token"));
     getLocation();
+    dispatch(getAllCustomerNamesList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -343,6 +344,7 @@ function Location() {
 
   // Start Handle Location Edit
   function handleLocationEdit(id, name) {
+    dispatch(getAllCustomerNamesList());
     seteditAction(false);
     setviewAction(false);
     setDeleteIdByModel(id);
@@ -368,21 +370,20 @@ function Location() {
         }
       )
       .then((response) => {
-        dispatch(getAllCustomerNamesList());
         setNameEdit(response.data.name);
         setCreatedbyEdit(response?.data?.created_by?.username + " " + moment(response?.data?.createdAt).format("DD-MM-YYYY"));
         setLocationTypeEdit(response.data.type.id);
         setDescriptionEdit(response.data.description);
         setAddressEdit(response.data.address);
         setgeofenceRadiusEdit(response.data.geofence_radius);
-        setCustomersEdit(response.data.customers);
+        setCustomersEdit(response.data.customer);
         let temp = [];
         let tempCustomers = [];
-        response.data.customer &&
-          response.data.customer.forEach((custId) => {
-            allCustomerNamesList.forEach((data) => {
-              if (data.id === custId) {
-                tempCustomers.push(custId)
+        response?.data?.customer &&
+          response?.data?.customer?.forEach((custData) => {
+            allCustomerNamesList?.forEach((data) => {
+              if (data.id === custData?.id) {
+                tempCustomers.push(custData?.id)
                 temp.push({
                   id: data.id,
                   customer_name: data.customer_name,
@@ -960,7 +961,7 @@ function Location() {
                             {viewAction ? (
                               <div className="model-customer-box">
                                 <ul>
-                                  {customerEdit.length > 0 &&
+                                  {customerEdit?.length > 0 &&
                                     customerEdit?.map((row, key) => (
                                       <li key={key}>
                                         <span class="customer-list mb-1">
@@ -1424,7 +1425,7 @@ function Location() {
                                     className="customer-list mb-1"
                                     onClick={() => visiblePopup(index)}
                                   >
-                                    {data.customers.map((cust, index) => {
+                                    {data?.customer?.map((cust, index) => {
                                       if (index < 4) {
                                         return <><span key={index}>{cust.customer_name}</span><br /></>;
                                       } else return null;
