@@ -441,9 +441,9 @@ function EnhancedTableToolbar(props) {
   const { numSelected,
     headCells,
     setHeadCells,
-    selected
+    selected,
+    rows
   } = props;
-
   const [allEvents, setAllEvents] = React.useState(false);
 
   const generateDoc = async (type) => {
@@ -453,17 +453,25 @@ function EnhancedTableToolbar(props) {
     const link = document.createElement('a');
     link.target = '_blank';
     link.download = 'report_' + new Date().getTime();
+    const rowsId = !selected.length && !!rows.length && rows.map(el => el?.EVENT_ID)
+
     const finalEventId = !!selected.length
       ? selected.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
       )
-      : undefined;
+      : rowsId && !!rowsId.length ?
+        rowsId.reduce(
+          (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
+        )
+        :
+        undefined;
+
     axios1
       .post('/api/get_doc',
         {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 999999999 : 1000,
+          offset: allEvents ? 999999999 : rows.length,
           file_format: type
 
         },
