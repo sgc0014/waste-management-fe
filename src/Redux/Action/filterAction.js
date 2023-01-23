@@ -18,6 +18,7 @@ import {
   FETCH_FAVORITE_DASHBOARD_START,
   FETCH_FAVORITE_DASHBOARD_SUCCESS,
   FETCH_MARKER,
+  FETCH_MORE_WASTE_BIN,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -341,7 +342,7 @@ export const filterStart = () => async (dispatch, getState) => {
         params: {
           ...queryParams,
           page: 1,
-          offset: 1000,
+          offset: 700,
           cid: authState?.AuthData?.user_id ?? undefined
         }
       }),
@@ -730,7 +731,11 @@ export const favoriteDashboardDeleteFail = () => {
 export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   const { favoriteList } = getState().filterReducer;
   const favorite = favoriteList.find(el => el?._id === id)
+  const favoriteIndexToSetOnDahboardTab = favoriteList.findIndex(elem => elem?._id === favorite?._id)
+  if (favoriteIndexToSetOnDahboardTab !== -1) {
+    dispatch(setFilterTabValue(favoriteIndexToSetOnDahboardTab + 1))
 
+  }
   const getDataFromQuery = (name, multiple = true, boolean = false) => {
     const getValueFromQueryString = (value) => {
       const urlParams = new URLSearchParams(favorite?.value);
@@ -811,4 +816,40 @@ export const setFilterTabValue = (value) => {
     payload: value
   };
 };
+
+
+export const fetchWasteBinMoreSuccess = (value) => {
+  return {
+    type: FETCH_MORE_WASTE_BIN,
+    payload: value
+
+  }
+}
+
+export const fetchWasteBinMore =
+  () =>
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
+
+      try {
+
+        const queryParams = filterQueryParams(authState, filterState);
+
+        const { data } = await axios.get(`api/waste_bin_lists`, {
+          params: {
+            ...queryParams,
+            page: 1,
+            offset: 10000,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        })
+        dispatch(
+          fetchWasteBinMoreSuccess(data)
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(fetchFavoriteDashboardFail(error));
+      }
+    };
 

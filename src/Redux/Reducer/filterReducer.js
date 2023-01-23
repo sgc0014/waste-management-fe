@@ -17,6 +17,7 @@ import {
   FETCH_FAVORITE_DASHBOARD_START,
   FETCH_FAVORITE_DASHBOARD_SUCCESS,
   FETCH_MARKER,
+  FETCH_MORE_WASTE_BIN,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -278,6 +279,13 @@ const filterReducer = (state = initialState, action) => {
         loading: false
       };
 
+    case FETCH_MORE_WASTE_BIN:
+      return {
+        ...state,
+        stateMarkers: [...state.stateMarkers, ...action.payload],
+        loading: false
+      };
+
     case FETCH_DEFAULT_DATA_START:
     case FETCH_BIN_DATA_COUNT_START:
     case FILTER_START:
@@ -373,6 +381,7 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         filterTabValue: action.payload
       }
+
     default:
       return state;
   }
