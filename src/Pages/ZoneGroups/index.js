@@ -898,7 +898,7 @@ function ZoneGroup() {
                                         </Dropdown.Item>
                                       )}
                                     {CheckIsItAccessible(
-                                      "edit",
+                                      "change",
                                       "zonegroup"
                                     ) && (
                                         <Dropdown.Item
