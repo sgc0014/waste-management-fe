@@ -91,14 +91,14 @@ function MainTab({ toggleExpand, expand,
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
         <Tabs value={filterTabValue} onChange={handleChange}>
           <Tab label={'Dashboard'} color='black' />
-          {/* {favoriteList && favoriteList?.map((favoriteItem) => (
+          {favoriteList && favoriteList?.map((favoriteItem) => (
             <Tab label={favoriteItem?.name ?? 'Dashboard'} color='black' />
 
-          ))} */}
+          ))}
         </Tabs>
       </Box>
       <ToastContainer />
-      {/* <FavoriteModal handleFilter={handleFilter} open={openFavModal} setOpen={setOpenFavModal} /> */}
+      <FavoriteModal handleFilter={handleFilter} open={openFavModal} setOpen={setOpenFavModal} />
 
       <div role="tabpanel" >
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
@@ -114,7 +114,7 @@ function MainTab({ toggleExpand, expand,
             stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
             stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
           />
-          {/* <FavoriteButton
+          <FavoriteButton
             sx={{}}
             favoriteSelected={favoriteSelected}
             onClick={handleFavorite}
@@ -129,7 +129,7 @@ function MainTab({ toggleExpand, expand,
             <Typography1 isFavorite={favoriteSelected}>
               {favoriteSelected ? 'Edit Favorite' : 'Add to Favorites'}
             </Typography1>
-          </FavoriteButton> */}
+          </FavoriteButton>
 
         </Box>
       </div>

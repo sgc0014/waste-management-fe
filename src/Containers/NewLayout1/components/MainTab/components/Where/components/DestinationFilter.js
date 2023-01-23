@@ -117,11 +117,11 @@ function DestinationFilter({
 
   const [favoriteMode, setFavoriteMode] = useState(false);
 
-  // useEffect(() => {
-  //   if (!isEmpty(favoriteList)) {
-  //     setFavoriteMode(true)
-  //   }
-  // }, [favoriteList])
+  useEffect(() => {
+    if (!isEmpty(favoriteList)) {
+      setFavoriteMode(true)
+    }
+  }, [favoriteList])
 
 
   return (
@@ -213,7 +213,7 @@ function DestinationFilter({
               handleSelectAll={handleSelectAll}
               setSearchVechile={setSearchVechile}
             />
-            {/* <Box pt={'26px'} textAlign={'end'}>
+            <Box pt={'26px'} textAlign={'end'}>
               <Button
                 onClick={() => {
                   setFavoriteMode(!favoriteMode);
@@ -224,7 +224,7 @@ function DestinationFilter({
                   Favorite list
                 </Typography5>
               </Button>
-            </Box> */}
+            </Box>
           </Grid>
         </Fragment>
       )}
