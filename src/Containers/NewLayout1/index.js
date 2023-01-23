@@ -212,7 +212,7 @@ const LayoutContainer = ({ children }) => {
                     alignItems={expand ? 'initial' : 'center'}
                   >
                     <Typography color={'text.primary'}>
-                      {favorite?.name ?? 'Dashboard Analytics'}
+                      {favorite?.name ?? 'Dashboard'}
                     </Typography>
                     {expand ?
                       <Grow in={true}>
