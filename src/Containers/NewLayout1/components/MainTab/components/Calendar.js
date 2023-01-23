@@ -20,14 +20,14 @@ import {
   LocalizationProvider,
   StaticDateRangePicker,
   DateRangePickerDay as PickersDay
-} from '../../../Components/DatePickers';
-import { AdapterMoment } from '../../../Components/DatePickers/AdapterMoment';
+} from '../../../../../Components/DatePickers';
+import { AdapterMoment } from '../../../../../Components/DatePickers/AdapterMoment';
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setFilter } from '../../../Redux/Action/filterAction';
+import { filterStart, setFilter } from '../../../../../Redux/Action/filterAction';
 import moment from 'moment';
-import { StyledTab, StyledTabs } from '../../../Components/CustomTabs';
+import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -227,11 +227,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 value={date}
                 renderDay={renderWeekPickerDay}
                 onChange={(newValue) => {
-                  console.log(
-                    'newValue',
-                    newValue,
-                    newValue[0] && !newValue[1]
-                  );
+
                   if (newValue[0] && !newValue[1]) {
                     setDate([newValue[0], newValue[0]]);
                   } else {
@@ -295,7 +291,6 @@ const MonthTypo = styled(MuiTypography, {
   paddingTop: '14px'
 }));
 const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange }) => {
-  console.log('stateSelectedRange', stateSelectedRange)
   const dates = [
     {
       name: 'Last Week',

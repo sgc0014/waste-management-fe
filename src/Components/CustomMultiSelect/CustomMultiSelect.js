@@ -18,7 +18,7 @@ function useOutsideAlerter(ref, setState) {
     }, [ref]);
 }
 
-const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () => { }, onRemove = () => { }, placeholder, displayValue, label, disabled }) => {
+const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () => { }, onRemove = () => { }, placeholder, displayValue, label, disabled, singleSelect = false }) => {
     const [openSelectMenu, setOpenSelectMenu] = useState(false)
     const [searchString, setSearchString] = useState("")
     const menuRef = useRef(null)
@@ -26,6 +26,10 @@ const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () =>
 
     const hanldeSelect = (option) => {
         let newSelectedValues = [...selectedValues]
+        if (singleSelect) {
+            onSelect([option])
+            return
+        }
         if (!newSelectedValues.includes(option)) {
             newSelectedValues.push(option)
             onSelect(newSelectedValues)
@@ -45,7 +49,7 @@ const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () =>
 
     return (
         <div className={styles.custom_select_box}>
-            <Form.Label>{label}</Form.Label>
+            {/* <Form.Label>{label}</Form.Label> */}
             <div className={styles.selected_item_list}>
                 {selectedValues && selectedValues.length > 0 &&
                     selectedValues.map((value, key) => {
@@ -73,7 +77,7 @@ const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () =>
                                 options.map((option, index) => {
                                     if (option.hasOwnProperty(displayValue) &&
                                         option[displayValue].toLowerCase().includes(searchString.toLocaleLowerCase())
-                                        && !selectedValues.some((x) => x.id === option.id)) {
+                                        && Array.isArray(selectedValues) && !selectedValues?.some((x) => x.id === option.id)) {
                                         return (
                                             <span key={index} onClick={() => hanldeSelect(option)}> {option[displayValue]}</span>
                                         )

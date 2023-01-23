@@ -106,7 +106,6 @@ export default function MultilevelPieChart({
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
 
     const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
-    console.log('eventObj', eventObj, groupBy, label, name)
 
     //prevent click on chart center from activating action
     if (
@@ -172,6 +171,7 @@ export default function MultilevelPieChart({
             showValues: '0',
             plotToolText: '$label, $dataValue <br> $percentValue of total',
             "showPlotBorder": "1",
+            "piefillalpha": "60",
             "pieborderthickness": "2",
             "hoverfillcolor": "#CCCCCC",
             "piebordercolor": "#FFFFFF",

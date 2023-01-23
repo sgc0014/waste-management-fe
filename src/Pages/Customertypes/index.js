@@ -18,6 +18,7 @@ import {
   deleteCustomerTypes,
   AddCustomer,
   getAllCustomerUsers,
+  getAllCreatedByCustomerType,
 } from "../../Redux/Action/userAction.js";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -36,10 +37,10 @@ import {
 } from "../../Redux/Action/zoneAction.js";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
-import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 let PageSize = 10;
 function Customertypes() {
@@ -55,10 +56,11 @@ function Customertypes() {
     successDeleteCustomerType,
     successUpdatedCustomerType,
     successAddCustomer,
+    createdByCustomerTypeList
   } = useSelector((state) => state.userReducer);
+  const { total = 0, page = 1 } = allCustomerType
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allZone } = useSelector((state) => state.zoneReducer);
-  const [currentPage, setCurrentPage] = useState(1);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [ActionType, setActionType] = useState("");
   const [ActionId, setActionId] = useState("");
@@ -78,16 +80,16 @@ function Customertypes() {
   const [ButtonType, setButtonType] = useState("");
   const [CustZone, setCustZone] = useState([]);
   const [showAddCustomer, setshowAddCustomer] = useState(false);
-  const [SearchFilter, setSearchFilter] = useState("");
   const [CustomerCreatedByFilter, setCustomerCreatedByFilter] = useState([]);
-  // const [CustZoneGroup, setCustZoneGroup] = useState([]);
-
   const [showFilterModal1, setShowFilterModal1] = useState(false);
-  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
-  // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
-  //   useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [FilteredCustomerTypes, setFilteredCustomerTypes] = useState([]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -117,26 +119,38 @@ function Customertypes() {
   };
 
   useEffect(() => {
-    dispatch(getAllCustomerTypes());
+    dispatch(getAllCustomerTypes(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
+  }, [debouncedSearch, browserLocation]);
 
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return FilteredCustomerTypes?.slice(firstPageIndex, lastPageIndex);
-  }, [currentPage, FilteredCustomerTypes]);
+  useEffect(() => {
+    dispatch(getAllCreatedByCustomerType())
+  }, [])
+
+  const hanldePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getAllCustomerTypes(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getAllCustomerTypes(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getAllCustomerTypes(page, PageSize));
+    }
+  }
 
   /* start checkbox */
   useEffect(() => {
-    if (allCustomerType?.results?.length > 0) {
-      setFilteredCustomerTypes(allCustomerType?.results);
-    }
+    setCurrentPage(page)
   }, [allCustomerType]);
 
   const handleAllChange = (e) => {
     let newDatas = [];
-    currentTableData?.forEach((data) => {
+    allCustomerType?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -334,17 +348,13 @@ function Customertypes() {
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    let result = [];
-    result = allCustomerType?.results?.filter((data) => {
-      return data.name.toLowerCase().indexOf(value) !== -1;
-    });
-    setFilteredCustomerTypes(result);
+    setSearchString(value)
   }
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allCustomerType?.results?.map((data) => {
+    allCustomerType?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -356,14 +366,16 @@ function Customertypes() {
     if (CreatedByFilter.length === 0) {
       setCustomerCreatedByFilter(tempCreatedBy);
     }
-  }, [allCustomerType]);
+  }, [allCustomerType, CreatedByFilter]);
 
-  const applyFilter = (event) => {
+  const applyFilter = () => {
+    setPaginationMode("filter")
     let queryString = "";
     if (CreatedByFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + CreatedByFilter;
     }
-    dispatch(getAllCustomerTypes(queryString));
+    setQueryString(queryString)
+    dispatch(getAllCustomerTypes(1, PageSize, queryString));
     setShowFilterModal1(false);
   };
 
@@ -405,66 +417,6 @@ function Customertypes() {
                       <BiSearch />
                       <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
-                    {/* <Button
-                      variant=""
-                      className="btn btn-filter"
-                      onClick={() => setshowFilterModal(true)}
-                    >
-                      <HiFilter /> Filter
-                    </Button>
-                    <Modal
-                      show={showFilterModal}
-                      className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}
-                    >
-                      <Modal.Header closeButton>
-                        <Modal.Title>Filter Options</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>
-                        <Form>
-                          <Row>
-                            <Col lg={12}>
-                              <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  <option value="1">One</option>
-                                  <option value="2">Two</option>
-                                  <option value="3">Three</option>
-                                </Form.Select>
-                              </Form.Group>
-                            </Col>
-
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
-                              <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
-                              </Form.Select>
-                            </Col>
-                          </Row>
-                        </Form>
-                      </Modal.Body>
-                      <Modal.Footer>
-                        <div className="model-footer-right">
-                          <Button
-                            className="btn-null"
-                            variant=""
-                            onClick={handleFilterModalClose}
-                          >
-                            Reset
-                          </Button>
-                          <Button
-                            className="btn-fill"
-                            variant=""
-                            onClick={handleClose}
-                          >
-                            Apply
-                          </Button>
-                        </div>
-                      </Modal.Footer>
-                    </Modal> */}
-
                     <div className="filter-box">
                       <Button
                         variant=""
@@ -493,12 +445,12 @@ function Customertypes() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {CustomerCreatedByFilter?.map((data, key) => (
+                                  {createdByCustomerTypeList?.map((data, key) => (
                                     <option
                                       key={key}
                                       value={data?.id}
                                     >
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -542,7 +494,7 @@ function Customertypes() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "customer") && (
+                        {/* {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
                             className="btn btn-opacity"
@@ -550,7 +502,7 @@ function Customertypes() {
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>
-                        )}
+                        )} */}
                         {CheckIsItAccessible("add", "customer_type") && (
                           <Button
                             variant=""
@@ -583,7 +535,7 @@ function Customertypes() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.map((data, index) => {
+                      {allCustomerType?.results?.map((data, index) => {
                         return (
                           <tr>
                             <td>
@@ -668,9 +620,9 @@ function Customertypes() {
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={FilteredCustomerTypes?.length}
+                        totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) => setCurrentPage(page)}
+                        onPageChange={(page) => hanldePageChange(page)}
                       />
                     </Col>
                   </Row>
@@ -803,13 +755,6 @@ function Customertypes() {
                     // disablePreSelectedValues={ActionType === "view"}
                     disable={ActionType === "view"}
                   />
-                  <div className="position-relative">
-                    {" "}
-                    <button className="add-location-icon">
-                      {" "}
-                      <img src={addLocation} className alt="" />{" "}
-                    </button>{" "}
-                  </div>
                 </Form.Group>
               </Col>
               <Col lg={12}>
@@ -824,13 +769,6 @@ function Customertypes() {
                     // disablePreSelectedValues={ActionType === "view"}
                     disable={ActionType === "view"}
                   />
-                  <div className="position-relative">
-                    {" "}
-                    <button className="add-location-icon">
-                      {" "}
-                      <img src={addLocation} className alt="" />{" "}
-                    </button>{" "}
-                  </div>
                 </Form.Group>
               </Col>
 

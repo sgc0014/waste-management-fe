@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import {
   Col,
@@ -16,7 +16,6 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import moment from "moment";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import addListIcon from "../../assets/images/add_location.svg";
 import Header from "../../Components/Header";
 import "../../Css/ZoneTypes.css";
 import "react-toastify/dist/ReactToastify.css";
@@ -27,6 +26,7 @@ import {
   getZoneTypesList,
   setInitialVal,
   deleteSelectedZoneType,
+  getAllCreatedByZoneType,
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
 import {
@@ -36,18 +36,21 @@ import {
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import useDebounce from "../../Components/useDebounce/useDebounce";
+
+let PageSize = 10;
 
 function Zones() {
   const browserLocation = useLocation();
   const baseZoneTypesurl =
     process.env.REACT_APP_BASE_API_URL + `zone/addZoneType/`;
   const dispatch = useDispatch();
-  const { allZoneType, SuccessDeleteSelectedZoneType } = useSelector(
+  const { allZoneType, SuccessDeleteSelectedZoneType, createdByOfZoneTypeList } = useSelector(
     (state) => state.zoneReducer
   );
+  const { total = 0, page = 1 } = allZoneType
   const { allCustomer } = useSelector((state) => state.userReducer);
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
-  const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
   const [show, setShow] = useState(false);
 
   const handleClose = () => setShow(false);
@@ -80,11 +83,14 @@ function Zones() {
   const [FilterModal, setFilterModal] = useState(false);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
-  const [SearchFilter, setSearchFilter] = useState("");
   const [ZoneTypeCreatedByFilter, setZoneTypeCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
 
-  let PageSize = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
 
   //Start  Display Data
   useEffect(() => {
@@ -93,6 +99,8 @@ function Zones() {
 
   useEffect(() => {
     dispatch(getAllCustomers());
+    dispatch(getAllCreatedByZoneType())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -101,12 +109,6 @@ function Zones() {
       dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
-
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return allZoneType?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageLocationTypes, allZoneType?.results, PageSize]);
 
   let config = {
     headers: {
@@ -160,7 +162,7 @@ function Zones() {
         }
         setZoneTypes([response.data]);
         // setallZoneTypes(response);
-        dispatch(getZoneTypesList());
+        dispatch(getZoneTypesList(1, PageSize));
       })
       .catch((error) => {
         toast.error(error?.response?.data?.detail);
@@ -200,7 +202,7 @@ function Zones() {
         toast.success("Zone Type Deleted Successfully.");
         handleDeleteModalClose();
         handleEditClose();
-        dispatch(getZoneTypesList());
+        dispatch(getZoneTypesList(1, PageSize));
         clearAllCheckbox();
       });
   }
@@ -261,7 +263,7 @@ function Zones() {
       )
       .then((response) => {
         setZoneTypes([response.data]);
-        dispatch(getZoneTypesList());
+        dispatch(getZoneTypesList(1, PageSize));
         toast.success("Location Updated Sucessfully.");
         handleEditClose();
       });
@@ -270,7 +272,7 @@ function Zones() {
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    currentTableData?.forEach((data) => {
+    allZoneType?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -314,44 +316,57 @@ function Zones() {
   }, [CheckboxList]);
   /* end checkbox */
 
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    setSearchString(value)
+  }
+
   useEffect(() => {
-    let queryString = "";
-    if (SearchFilter !== "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getZoneTypesList(queryString));
+    dispatch(getZoneTypesList(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search")
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch, browserLocation]);
+
+  const hanldePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getZoneTypesList(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getZoneTypesList(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getZoneTypesList(page, PageSize));
     }
-    else {
-      dispatch(getZoneTypesList());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SearchFilter, browserLocation]);
+  }
 
   const handleMultipleZoneTypeDelete = () => {
     const Ids = SelectedZoneType.join(",");
     dispatch(deleteSelectedZoneType(Ids));
   };
 
-  const applyFilter = (event) => {
+  const applyFilter = () => {
+    setPaginationMode("filter")
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
     let queryString = "";
-    // if (LocationTypeFilter !== "") {
-    //   queryString += (queryString === "" ? "?" : "&") + 'location_type=' + LocationTypeFilter;
-    // }
     if (CreatedByFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      queryString += '&customer=' + tempCustomers.join(",");
     }
-    // setFilterModal(true);
-    dispatch(getZoneTypesList(queryString));
+    setQueryString(queryString)
+    dispatch(getZoneTypesList(1, PageSize, queryString));
     setFilterModal(false);
   };
 
   useEffect(() => {
     if (SuccessDeleteSelectedZoneType === 204) {
-      dispatch(getZoneTypesList());
+      dispatch(getZoneTypesList(1, PageSize));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -376,6 +391,8 @@ function Zones() {
     }
   }, [allZoneType, ZoneTypeCreatedByFilter]);
 
+  useEffect(() => { setCurrentPage(page) }, [page])
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -393,7 +410,7 @@ function Zones() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onKeyUp={(e) => setSearchFilter(e.target.value)} />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
 
                     <div className="filter-box">
@@ -423,17 +440,6 @@ function Zones() {
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addListIcon}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
                               <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
@@ -445,9 +451,9 @@ function Zones() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {ZoneTypeCreatedByFilter?.map((data) => (
+                                  {createdByOfZoneTypeList?.map((data) => (
                                     <option value={data?.id}>
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -630,7 +636,7 @@ function Zones() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.length > 0 ? currentTableData?.map((data, index) => {
+                      {allZoneType?.results?.length > 0 ? allZoneType?.results?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -726,11 +732,11 @@ function Zones() {
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
-                        currentPage={CurrentPageLocationTypes}
-                        totalCount={allZoneType?.results?.length}
+                        currentPage={currentPage}
+                        totalCount={total}
                         pageSize={PageSize}
                         onPageChange={(page) =>
-                          setCurrentPageLocationTypes(page)
+                          hanldePageChange(page)
                         }
                       />
                     </Col>
@@ -825,16 +831,20 @@ function Zones() {
                     </FloatingLabel>
                   </Form.Group>
                 </Col>
-                <Col lg={12}>
-                  <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
-                  <CustomMultiSelect
-                    options={CustomersOptions}
-                    displayValue="name"
-                    selectedValues={Customers}
-                    onSelect={(data) => setCustomers(data)}
-                    onRemove={(data) => setCustomers(data)}
-                  />
-                </Col>
+                {CheckIsItAccessible(
+                  "assignCustomer",
+                  "zone_type"
+                ) && (
+                    <Col lg={12}>
+                      <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
+                      <CustomMultiSelect
+                        options={CustomersOptions}
+                        displayValue="name"
+                        selectedValues={Customers}
+                        onSelect={(data) => setCustomers(data)}
+                        onRemove={(data) => setCustomers(data)}
+                      />
+                    </Col>)}
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>Created by</Form.Label>

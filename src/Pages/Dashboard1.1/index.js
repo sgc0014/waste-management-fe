@@ -96,7 +96,6 @@ function TotalChart(props) {
 
   const final =
     liftData
-  console.log(_.chain(final).orderBy('value', 'desc').value(), final)
   return (
     <BarChart
       title="Total Vechile"
@@ -151,7 +150,7 @@ function Dashboard() {
       binCapacity,
     }
   } = useSelector((state) => state.filterReducer);
-
+  const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   const liftSource = {
     chart: {
       showLabels: '0',
@@ -162,7 +161,9 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: liftData
+    data: liftData && liftData.map(el => {
+      return { ...el, }
+    })
   };
   const binSource = {
     chart: {
@@ -172,9 +173,12 @@ function Dashboard() {
       aligncaptionwithcanvas: '0',
       captionpadding: '0',
       decimals: '1',
-      theme: 'fusion'
+      theme: 'fusion',
+
     },
-    data: binData
+    data: binData && binData.map(el => {
+      return { ...el, }
+    })
   };
   const positionSource = {
     chart: {
@@ -196,7 +200,7 @@ function Dashboard() {
           .sum()
           .value() ?? 0
       ,
-      category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+      category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el, } }) } })
     }]
   };
   const colorSource = {
@@ -264,7 +268,6 @@ function Dashboard() {
           .sum()
           .value() ?? 0
       ,
-
       category: capacityData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
     }]
   };
@@ -279,7 +282,6 @@ function Dashboard() {
       })
     );
   };
-  console.log('selectedRange?.name', selectedRange?.name)
   const selectedFilterRange = selectedRange?.name ?
     selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : ''
 
@@ -438,7 +440,6 @@ function Dashboard() {
 
               />
             </Grid>}
-            {console.log('positionData', positionData)}
 
           </Grid>
           <Grid

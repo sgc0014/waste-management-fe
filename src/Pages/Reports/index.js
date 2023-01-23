@@ -29,16 +29,19 @@ import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
-import { FormControlLabel, FormGroup, Popover, Typography } from '@mui/material';
+import { FormControlLabel, FormGroup, IconButton, Popover, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
 import _, { uniq } from 'lodash';
 import LayoutContainer from '../../Containers/NewLayout1';
 import axios1 from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
+import { ContentCopy } from '@mui/icons-material';
+import { ToastContainer, toast } from 'react-toastify';
 
 
 
@@ -181,7 +184,7 @@ export default function EnhancedTable() {
       : undefined;
 
     const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}|${s.toLowerCase()}`)
       : undefined;
 
     const finalVechile = !!selectedVechile.length
@@ -198,7 +201,7 @@ export default function EnhancedTable() {
     const filterQueryParams = {
       bin_type: 'Waste_Bin_Lift',
       zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      city_list: finalCity ? finalCity : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
@@ -687,9 +690,14 @@ function TreeTable(props) {
   const handleExpandClick = () => {
     setExpanded(!expanded);
   };
-
+  const handleCopy = (row) => {
+    navigator.clipboard.writeText(row['EVENT_ID'])
+    toast.success('Event Id copied.')
+  }
   return (
     <>
+      <ToastContainer />
+
       <TableRow
         hover
         role="checkbox"
@@ -721,16 +729,19 @@ function TreeTable(props) {
                     aria-label="show more"
                     disableRipple
                   >
-                    {row[head?.id]}
+                    {row[head?.id] ?? '-'}
                   </ExpandMore>
                 </>
               ) : (
-                row[head?.id]
+                row[head?.id] ?? '-'
               )}
+              {/* <IconButton onClick={() => handleCopy(row)}>
+                <ContentCopy sx={{ width: '14px', height: '14px' }} />
+              </IconButton> */}
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
-              <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
+              <TableCell align="right">{row['BIN_UNIQUE'] ?? '-'}</TableCell>
               :
               head?.id === 'actions' ?
                 <TableCell align="right">
@@ -870,14 +881,14 @@ function TreeTable(props) {
                               target="_blank"
                               rel="noreferrer"
                             >
-                              <Avatar
+                              <LazyLoadImage
                                 alt={row2['value']}
                                 src={row2['url']}
-                                sx={{ width: 148, height: 148 }}
-                                variant="rounded"
-                              >
-                                <ImageIcon />
-                              </Avatar>
+                                width={'148px'}
+                                height={'148px'}
+                                effect="blur"
+                              />
+
                             </a>
                           </TableCell>
                           <TableCell>{ }</TableCell>

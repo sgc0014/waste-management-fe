@@ -8,7 +8,6 @@ import addLocation from "../../assets/images/add_location.svg";
 import { toast } from "react-toastify";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { useDispatch, useSelector } from "react-redux";
-import { Multiselect } from "multiselect-react-dropdown";
 import {
   getLocationDetail,
   getLocationTypesList,
@@ -383,13 +382,6 @@ const AddLocation = (props) => {
                       onSelect={(data) => setCustomerGroups(data)}
                       onRemove={(data) => setCustomerGroups(data)}
                     />
-                    <div className="position-relative">
-                      {" "}
-                      <button className="add-location-icon">
-                        {" "}
-                        <img src={addLocation} className alt="" />{" "}
-                      </button>{" "}
-                    </div>
                   </Col>
                 )}
               </Row>

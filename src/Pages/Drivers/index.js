@@ -14,7 +14,6 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 import Header from "../../Components/Header";
-import { Multiselect } from "multiselect-react-dropdown";
 import addLocation from "../../assets/images/add_location.svg";
 import CustomPagination from "../../CustomPagination";
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -33,11 +32,13 @@ import {
   deleteSingleDriver,
   updateSingleDriver,
   deleteMultipleDriver,
+  getAllCreatedByOfDriver,
 } from "../../Redux/Action/driverAction";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import useDebounce from "../../Components/useDebounce/useDebounce";
 
 let PageSize = 10;
 
@@ -55,8 +56,6 @@ function Drivers() {
   const handleFilterModalClose = () => setshowFilterModal(false);
 
   const [showFilterModal1, setShowFilterModal1] = useState(false);
-  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
-  const [LocationTypeAndCreatedByFilter] = useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
 
   const [addDriverShow, addDriverSetShow] = useState(false);
@@ -86,6 +85,19 @@ function Drivers() {
   const [EditDriverCustomer, setEditDriverCustomer] = useState([]);
   // const [DriverCustomer, setDriverCustomer] = useState([]);
   const [CreatedByVal, setCreatedByVal] = useState("");
+
+  // const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [CustomersFilter, setCustomersFilter] = useState([]);
+  const [FilterVehicles, setFilterVehicles] = useState([]);
+  const [FilterVehicleStatus, setFilterVehicleStatus] = useState("");
+  const [VehicleCreatedByFilter, setVehicleCreatedByFilter] = useState([]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
+
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const {
     allDrivers,
@@ -95,14 +107,33 @@ function Drivers() {
     SuccessDeleteDriver,
     addNewDriverError,
     currentAction,
+    createdByOfDriverList
   } = useSelector((state) => state.driverReducer);
-
+  const { total = 0, page = 1 } = allDrivers
+  console.log('createdByOfDriverList', createdByOfDriverList)
   useEffect(() => {
-    dispatch(getDrivers());
+    dispatch(getDrivers(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search")
     // dispatch(getAllVehicles());
     // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
+  }, [debouncedSearch, browserLocation]);
+
+  const hanldePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getDrivers(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getDrivers(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getDrivers(page, PageSize));
+    }
+  }
+
   // start update driver
   const editDriver = (id, DriverData) => {
     if (DriverData.first_name === "") {
@@ -395,7 +426,7 @@ function Drivers() {
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    DriverGroupTableData?.forEach((data) => {
+    allDrivers?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.forEach((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -418,11 +449,7 @@ function Drivers() {
 
   /* end checkbox */
 
-  const DriverGroupTableData = useMemo(() => {
-    const firstPageIndex = (CurrentPageLocationTypes - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return allDrivers?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageLocationTypes, allDrivers]);
+  useEffect(() => { setCurrentPage(page) }, [allDrivers])
 
   const handleMultipleDriverDelete = () => {
     const Ids = SelectedLocationGroup.join(",");
@@ -450,6 +477,41 @@ function Drivers() {
     setCustomersOptions(temp);
   }, [allCustomer]);
 
+  const applyFilter = () => {
+    setPaginationMode("filter");
+    let tempCustomers = [];
+    CustomersFilter &&
+      CustomersFilter?.map((data) => tempCustomers.push(data.id));
+    let tempCities = [];
+    FilterVehicles &&
+      FilterVehicles?.map((data) => tempCities.push(data.id));
+    let queryString = "";
+    if (FilterVehicleStatus !== "") {
+      queryString += '&work_status=' + FilterVehicleStatus;
+    }
+    if (tempCities.length > 0) {
+      queryString += '&vehicle=' + tempCities.join(",");
+    }
+    if (CreatedByFilter !== "") {
+      queryString += '&created_by=' + CreatedByFilter;
+    }
+    if (tempCustomers.length > 0) {
+      queryString += '&customer=' + tempCustomers.join(",");
+    }
+    setQueryString(queryString)
+    dispatch(getDrivers(1, PageSize, queryString));
+    setShowFilterModal1(false);
+  };
+
+  const handleShowFilter = () => {
+    if (!showFilterModal1) {
+      setShowFilterModal1(true);
+      dispatch(getAllCustomers());
+      dispatch(getAllVehicles())
+      dispatch(getAllCreatedByOfDriver())
+    } else setShowFilterModal1(false);
+  }
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -472,7 +534,9 @@ function Drivers() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search Location Types"
+                        value={searchString}
+                        placeholder="Search Drivers"
+                        onChange={(e) => setSearchString(e.target.value.toLowerCase())}
                       />
                     </Form.Group>
                     {/* <Button
@@ -487,39 +551,47 @@ function Drivers() {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setShowFilterModal1(!false)}
+                        onClick={handleShowFilter}
                       >
                         <HiFilter /> Filter
                       </Button>
                       {showFilterModal1 === true ? (
-                        <div
-                          className="filter-model filter-model-detail"
-                          show={showFilterModal1}
-                        >
+                        <div className="filter-model filter-model-detail">
                           <div className="filter-header">
                             <h3>Filter Options</h3>
                           </div>
-                          <div className="filter-body">
+                          <div className="filter-body filterScroll">
                             <Row>
                               <Col lg={12}>
-                                <Form.Label>Location Type</Form.Label>
+                                <Form.Label>Customer(s)</Form.Label>
+                                <CustomMultiSelect
+                                  options={CustomersOptions}
+                                  displayValue="name"
+                                  selectedValues={CustomersFilter}
+                                  onSelect={(data) => setCustomersFilter(data)}
+                                  onRemove={(data) => setCustomersFilter(data)}
+                                />
+                              </Col>
+                              <Col lg={12}>
+                                <Form.Label>Vehicle</Form.Label>
+                                <CustomMultiSelect
+                                  options={Vehicles}
+                                  displayValue="name"
+                                  selectedValues={FilterVehicles}
+                                  onSelect={(data) => setFilterVehicles(data)}
+                                  onRemove={(data) => setFilterVehicles(data)}
+                                />
+                              </Col>
+                              <Col lg={12}>
+                                <Form.Label>Status</Form.Label>
                                 <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={LocationTypeFilter}
-                                  onChange={(e) =>
-                                    setLocationTypeFilter(e.target.value)
-                                  }
+                                  onChange={(e) => setFilterVehicleStatus(e.target.value)}
+                                  defaultValue={FilterVehicleStatus}
+                                  value={FilterVehicleStatus}
                                 >
-                                  <option value="">Select Type</option>
-                                  <option value="">1</option>
-                                  <option value="">2</option>
-                                  {LocationTypeAndCreatedByFilter?.results?.map(
-                                    (data) => (
-                                      <option value={data?.type?.id}>
-                                        {data?.type?.name}
-                                      </option>
-                                    )
-                                  )}
+                                  <option value="">Select status</option>
+                                  <option value="On Duty">On Duty</option>
+                                  <option value="Off Work">Off Work</option>
                                 </Form.Select>
                               </Col>
                               <Col lg={12}>
@@ -532,9 +604,9 @@ function Drivers() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {getAllCustomerTypes?.results?.map((data) => (
-                                    <option value={data?.created_by?.id}>
-                                      {data?.created_by?.email}
+                                  {createdByOfDriverList?.map((data) => (
+                                    <option value={data?.id}>
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -551,8 +623,8 @@ function Drivers() {
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn">
-                                Save Place
+                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>
+                                Apply
                               </button>
                             </div>
                           </div>
@@ -757,11 +829,6 @@ function Drivers() {
                                     onSelect={(data) => setDriverVehicle(data)}
                                     onRemove={(data) => setDriverVehicle(data)}
                                   />
-                                  <div className="position-relative">
-                                    <button className="add-location-icon">
-                                      <img src={addLocation} className alt="" />
-                                    </button>
-                                  </div>
                                 </div>
                               </Form.Group>
                               {CheckIsItAccessible(
@@ -780,15 +847,6 @@ function Drivers() {
                                         onRemove={(data) => setCustomers(data)}
                                       // disable={ActionType=='view'}
                                       />
-                                      <div className="position-relative">
-                                        <button className="add-location-icon">
-                                          <img
-                                            src={addLocation}
-                                            className
-                                            alt=""
-                                          />
-                                        </button>
-                                      </div>
                                     </Form.Group>
                                   </>
                                 )}
@@ -847,7 +905,7 @@ function Drivers() {
                       </tr>
                     </thead>
                     <tbody>
-                      {DriverGroupTableData?.map((data) => {
+                      {allDrivers?.results?.map((data) => {
                         return (
                           <>
                             <tr>
@@ -942,12 +1000,10 @@ function Drivers() {
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
-                        currentPage={CurrentPageLocationTypes}
-                        totalCount={allDrivers?.results?.length}
+                        currentPage={currentPage}
+                        totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) =>
-                          setCurrentPageLocationTypes(page)
-                        }
+                        onPageChange={(page) => hanldePageChange(page)}
                       />
                     </Col>
                   </Row>
@@ -1067,11 +1123,6 @@ function Drivers() {
                             onSelect={(data) => setDriverVehicle(data)}
                             onRemove={(data) => setDriverVehicle(data)}
                           />
-                          <div className="position-relative">
-                            <button className="add-location-icon">
-                              <img src={addLocation} className alt="" />
-                            </button>
-                          </div>
                         </div>
                       </Form.Group>
                       {CheckIsItAccessible("assignCustomer", "driver") && (
@@ -1087,13 +1138,6 @@ function Drivers() {
                               onRemove={(data) => setEditDriverCustomer(data)}
                               disable={viewAction}
                             />
-                            <div className="position-relative">
-                              {" "}
-                              <button className="add-location-icon">
-                                {" "}
-                                <img src={addLocation} className alt="" />{" "}
-                              </button>{" "}
-                            </div>
                           </Form.Group>
                         </>
                       )}

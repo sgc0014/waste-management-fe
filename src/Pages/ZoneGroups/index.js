@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 // import axios from "axios";
 import {
   Col,
@@ -18,7 +18,6 @@ import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import addListIcon from "../../assets/images/add_location.svg";
 import "../../Css/LocationTypeGroup.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -32,21 +31,18 @@ import {
   updateZoneGroup,
   getSingleZoneGroup,
   deleteSingleZoneGroup,
+  getAllCreatedByZoneGroup,
 } from "../../Redux/Action/zoneAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomPagination from "../../CustomPagination";
-import { Multiselect } from "multiselect-react-dropdown";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 let PageSize = 10;
 
 function ZoneGroup() {
-  // All Urls
   const browserLocation = useLocation();
-  const alllocationTypeGroupUrl =
-    process.env.REACT_APP_BASE_API_URL + `location/allLocationGroups/`;
-
   const dispatch = useDispatch();
   const {
     allZoneGroups,
@@ -56,14 +52,15 @@ function ZoneGroup() {
     SuccessUpdateZoneGroup,
     SingleZoneGroup,
     SuccessDeleteZoneGroup,
+    createdByOfZoneGroupList
   } = useSelector((state) => state.zoneReducer);
+  const { total = 0, page = 1 } = allZoneGroups
   const { allCustomer } = useSelector((state) => state.userReducer);
   const [zoneGroupName, setZoneGroupName] = React.useState("");
   const [zoneGorups, setZoneGroups] = useState([]);
   const [EditZoneGroupName, setEditZoneGroupName] = React.useState("");
   const [EditZoneGroupDesc, setEditZoneGroupDesc] = useState("");
   const [EditZoneGroupedList, setEditZoneGroupedList] = useState([]);
-  const [CurrentPageZoneGroup, SetCurrentPageZoneGroup] = useState(1);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showViewModal, setshowViewModal] = useState(false);
   // const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
@@ -87,12 +84,18 @@ function ZoneGroup() {
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
-  const [SearchFilter, setSearchFilter] = useState("");
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [ZoneGroupCreatedByFilter, setZoneGroupCreatedByFilter] = useState([]);
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [ZonesFilter, setZonesFilter] = useState([]);
   // const { allCustomer } = useSelector((state) => state.userReducer);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
+
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => {
     dispatch(getZoneList());
@@ -123,12 +126,6 @@ function ZoneGroup() {
       dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
-
-  const currentTableData = useMemo(() => {
-    const firstPageIndex = (CurrentPageZoneGroup - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    return allZoneGroups?.results?.slice(firstPageIndex, lastPageIndex);
-  }, [CurrentPageZoneGroup, allZoneGroups?.results]);
 
   // Start zone Group  Edit
   const handleZoneGroupEdit = (type, editId) => {
@@ -190,7 +187,7 @@ function ZoneGroup() {
 
   useEffect(() => {
     if (SuccessUpdateZoneGroup === 200) {
-      dispatch(getZoneGroupList());
+      dispatch(getZoneGroupList(1, PageSize));
       handleViewModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -212,7 +209,7 @@ function ZoneGroup() {
 
   useEffect(() => {
     if (SuccessDeleteZoneGroup === 204) {
-      dispatch(getZoneGroupList());
+      dispatch(getZoneGroupList(1, PageSize));
       handleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -224,7 +221,7 @@ function ZoneGroup() {
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    currentTableData?.forEach((data) => {
+    allZoneGroups?.results?.forEach((data) => {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -268,20 +265,16 @@ function ZoneGroup() {
   }, [CheckboxList]);
 
   useEffect(() => {
-    let queryString = "";
-    if (SearchFilter != "") {
-      queryString = '?q=' + SearchFilter;
-      dispatch(getZoneGroupList(queryString));
-    }
-    else {
-      dispatch(getZoneGroupList());
-    }
-  }, [SearchFilter, browserLocation]);
+    dispatch(getZoneGroupList(1, PageSize, "", debouncedSearch));
+    setPaginationMode("search")
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
+    setCurrentPage(page)
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allZoneGroups?.results?.map((data) => {
+    allZoneGroups?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -293,7 +286,7 @@ function ZoneGroup() {
     if (ZoneGroupCreatedByFilter.length === 0) {
       setZoneGroupCreatedByFilter(tempCreatedBy);
     }
-  }, [allZoneGroups]);
+  }, [allZoneGroups, ZoneGroupCreatedByFilter, page]);
 
 
   /* end checkbox */
@@ -306,7 +299,7 @@ function ZoneGroup() {
 
   useEffect(() => {
     if (SuccessDeleteSelectedZoneGroup === 204) {
-      dispatch(getZoneGroupList());
+      dispatch(getZoneGroupList(1, PageSize));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -314,24 +307,7 @@ function ZoneGroup() {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessDeleteSelectedZoneGroup]);
   /* end checkbox functionality */
-  // ---------------
 
-  // ---------------
-  // const handleRemoveGroupedLocation = (id) => {
-  //   setLocationTypeGroupLocation((locationTypeGroupLocation) =>
-  //     locationTypeGroupLocation.filter((locationGroupLoc) => {
-  //       return locationGroupLoc.id !== id;
-  //     })
-  //   );
-  // };
-
-  // const handleRemoveEditGroupedLocation = (id) => {
-  //   setEditZoneGroupedList((EditZoneGroupedList) =>
-  //     EditZoneGroupedList.filter((locationGroupLoc) => {
-  //       return locationGroupLoc.id !== id;
-  //     })
-  //   );
-  // };
 
   const handleCreateZoneGroup = (buttontype) => {
     setZoneGroupBtnType(buttontype);
@@ -361,7 +337,7 @@ function ZoneGroup() {
     dispatch(saveZoneGroup(insertData));
   };
 
-  const applyFilter = (event) => {
+  const applyFilter = () => {
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
@@ -370,22 +346,22 @@ function ZoneGroup() {
       ZonesFilter?.map((data) => tempZones.push(data.id));
     let queryString = "";
     if (tempZones.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'zone=' + tempZones.join(",");
+      queryString += '&zone=' + tempZones.join(",");
     }
     if (CreatedByFilter !== "") {
-      queryString += (queryString === "" ? "?" : "&") + 'created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += (queryString === "" ? "?" : "&") + 'customer=' + tempCustomers.join(",");
+      queryString += '&customer=' + tempCustomers.join(",");
     }
-    // setFilterModal(true);
-    dispatch(getZoneGroupList(queryString));
+    setQueryString(queryString)
+    dispatch(getZoneGroupList(1, PageSize, queryString, ""));
     setFilterModal(false);
   };
 
   useEffect(() => {
     if (SuccessAddZoneGroup?.status === 201) {
-      dispatch(getZoneGroupList());
+      dispatch(getZoneGroupList(1, PageSize));
       dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone group created successfully");
@@ -415,6 +391,35 @@ function ZoneGroup() {
     setCustomersOptions(temp);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allCustomer]);
+
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    setSearchString(value)
+  }
+
+  const handleFilterModal = () => {
+    if (!FilterModal) {
+      setFilterModal(true)
+      dispatch(getAllCustomers())
+      dispatch(getZoneList())
+      dispatch(getAllCreatedByZoneGroup())
+    } else setFilterModal(false)
+  }
+
+  const hanldePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      if (paginationMode === "search") {
+        dispatch(getZoneGroupList(page, PageSize, "", searchString));
+        return
+      }
+      if (paginationMode === "filter") {
+        dispatch(getZoneGroupList(page, PageSize, queryString, ""));
+        return
+      }
+      dispatch(getZoneGroupList(page, PageSize));
+    }
+  }
 
   return (
     <LayoutContainer>
@@ -486,12 +491,6 @@ function ZoneGroup() {
                           //   setLocationTypeGroupLocation(data)
                           // }
                           />
-
-                          <div className="position-relative">
-                            <button className="add-location-icon">
-                              <img src={addListIcon} className alt="" />
-                            </button>
-                          </div>
                         </Form.Group>
                       </Col>
 
@@ -505,13 +504,6 @@ function ZoneGroup() {
                             onSelect={(data) => setCustomers(data)}
                             onRemove={(data) => setCustomers(data)}
                           />
-                          <div className="position-relative">
-                            {" "}
-                            <button className="add-location-icon">
-                              {" "}
-                              <img src={addListIcon} className alt="" />{" "}
-                            </button>{" "}
-                          </div>
                         </Col>
                       )}
                     </Row>
@@ -611,13 +603,6 @@ function ZoneGroup() {
                               onSelect={(data) => setEditZoneGroupedList(data)}
                               onRemove={(data) => setEditZoneGroupedList(data)}
                             />
-                            <div className="position-relative">
-                              {" "}
-                              <button className="add-location-icon">
-                                {" "}
-                                <img src={addListIcon} className alt="" />{" "}
-                              </button>{" "}
-                            </div>
                           </Form.Group>
                         </Col>
                       ) : (
@@ -635,13 +620,6 @@ function ZoneGroup() {
                             onRemove={(data) => setEditCustomers(data)}
                             disable={ActionType === "view"}
                           />
-                          <div className="position-relative">
-                            {" "}
-                            <div className="add-location-icon">
-                              {" "}
-                              <img src={addListIcon} className alt="" />{" "}
-                            </div>{" "}
-                          </div>
                         </Col>
                       )}
                     </Row>
@@ -705,7 +683,7 @@ function ZoneGroup() {
                       <Form.Control
                         type="search"
                         placeholder="Search"
-                        onKeyUp={(e) => setSearchFilter(e.target.value)}
+                        onChange={(e) => handleSearch(e.target.value)}
                       />
                     </Form.Group>
                     {/* <Button
@@ -719,7 +697,7 @@ function ZoneGroup() {
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() => setFilterModal(!FilterModal)}
+                        onClick={handleFilterModal}
                       >
                         <HiFilter /> Filter
                       </Button>
@@ -742,17 +720,6 @@ function ZoneGroup() {
                                   onSelect={(data) => setCustomersFilter(data)}
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
-                                <div className="position-relative">
-                                  {" "}
-                                  <button className="add-location-icon">
-                                    {" "}
-                                    <img
-                                      src={addListIcon}
-                                      className
-                                      alt=""
-                                    />{" "}
-                                  </button>{" "}
-                                </div>
                               </Col>
                               <Col lg={12}>
                                 <Form.Group className=" " controlId="">
@@ -764,17 +731,6 @@ function ZoneGroup() {
                                     onSelect={(data) => setZonesFilter(data)}
                                     onRemove={(data) => setZonesFilter(data)}
                                   />
-                                  <div className="position-relative">
-                                    {" "}
-                                    <button className="add-location-icon">
-                                      {" "}
-                                      <img
-                                        src={addListIcon}
-                                        className
-                                        alt=""
-                                      />{" "}
-                                    </button>{" "}
-                                  </div>
                                 </Form.Group>
                               </Col>
                               <Col lg={12}>
@@ -787,9 +743,9 @@ function ZoneGroup() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {ZoneGroupCreatedByFilter?.map((data) => (
+                                  {createdByOfZoneGroupList?.map((data) => (
                                     <option value={data?.id}>
-                                      {data?.name}
+                                      {data?.username}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -818,59 +774,6 @@ function ZoneGroup() {
                         </div>
                       ) : null}
                     </div>
-
-                    {/* <Modal
-                      show={showFilterModal}
-                      className="new-wastemgmt-model filter"
-                      onHide={handleFilterModalClose}
-                    >
-                      <Modal.Header closeButton>
-                        <Modal.Title>Filter Options</Modal.Title>
-                      </Modal.Header>
-                      <Modal.Body>
-                        <Form>
-                          <Row>
-                            <Col lg={12}>
-                              <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
-                                <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  <option value="1">One</option>
-                                  <option value="2">Two</option>
-                                  <option value="3">Three</option>
-                                </Form.Select>
-                              </Form.Group>
-                            </Col>
-
-                            <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
-                              <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
-                              </Form.Select>
-                            </Col>
-                          </Row>
-                        </Form>
-                      </Modal.Body>
-                      <Modal.Footer>
-                        <div className="model-footer-right">
-                          <Button
-                            className="btn-null"
-                            variant=""
-                            onClick={handleFilterModalClose}
-                          >
-                            Reset
-                          </Button>
-                          <Button
-                            className="btn-fill"
-                            variant=""
-                            onClick={() => {}}
-                          >
-                            Apply
-                          </Button>
-                        </div>
-                      </Modal.Footer>
-                    </Modal> */}
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -928,7 +831,7 @@ function ZoneGroup() {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentTableData?.map((data, index) => {
+                      {allZoneGroups?.results?.map((data, index) => {
                         return (
                           <>
                             <tr>
@@ -1035,10 +938,10 @@ function ZoneGroup() {
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
-                        currentPage={CurrentPageZoneGroup}
-                        totalCount={allZoneGroups?.results?.length}
+                        currentPage={currentPage}
+                        totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) => SetCurrentPageZoneGroup(page)}
+                        onPageChange={(page) => hanldePageChange(page)}
                       />
                     </Col>
                   </Row>

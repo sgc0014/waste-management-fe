@@ -101,7 +101,6 @@ export default function CardOverview({
   const id = open ? 'simple-popover' : undefined;
 
   const chartClickEvent = (eventObj, dataObj, filterName) => {
-    console.log('eventObj', eventObj)
     let label = dataObj?.categoryLabel;
     dispatch(onClickChart(label, filterName));
   };
@@ -167,7 +166,7 @@ export default function CardOverview({
         dataFormat="JSON"
         dataSource={{
           chart: chartConfig,
-          data
+          data: data.map(el => { return { ...el, } })
         }}
         fcEvent-dataplotClick={(e, d) => chartClickEvent(e, d, name)}
 

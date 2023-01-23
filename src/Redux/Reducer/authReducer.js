@@ -1,10 +1,10 @@
 import {
-  LOGIN,
-  LOGOUT,
-  LOGIN_FAIL,
-  POST_UPDATE_PROFILE_DETAILS,
   GET_PROFILE_DETAILS,
-  UPDATE_PROFILE_PICTURE,
+  LOGIN,
+  LOGIN_FAIL,
+  LOGOUT,
+  POST_UPDATE_PROFILE_DETAILS,
+  UPDATE_PROFILE_PICTURE
 } from "../Action/types.js";
 
 const initialState = {
@@ -13,6 +13,7 @@ const initialState = {
 
 const authReducer = (state = initialState, action) => {
   switch (action.type) {
+   
     case LOGIN:
       return {
         ...state,
@@ -46,7 +47,7 @@ const authReducer = (state = initialState, action) => {
         ...state,
         userProfile: action.payload,
         currentAction: action.type,
-        successUpdateProfile:{},
+        successUpdateProfile: {},
       };
 
     case POST_UPDATE_PROFILE_DETAILS:
