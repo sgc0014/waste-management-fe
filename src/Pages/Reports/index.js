@@ -735,9 +735,9 @@ function TreeTable(props) {
               ) : (
                 row[head?.id] ?? '-'
               )}
-              <IconButton onClick={() => handleCopy(row)}>
+              {/* <IconButton onClick={() => handleCopy(row)}>
                 <ContentCopy sx={{ width: '14px', height: '14px' }} />
-              </IconButton>
+              </IconButton> */}
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?

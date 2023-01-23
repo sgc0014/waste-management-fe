@@ -166,7 +166,7 @@ export default function CardOverview({
         dataFormat="JSON"
         dataSource={{
           chart: chartConfig,
-          data: data.map(el => { return { ...el, color: '#49ccff' } })
+          data: data.map(el => { return { ...el, } })
         }}
         fcEvent-dataplotClick={(e, d) => chartClickEvent(e, d, name)}
 

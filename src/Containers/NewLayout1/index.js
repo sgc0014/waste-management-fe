@@ -214,7 +214,7 @@ const LayoutContainer = ({ children }) => {
                     <Typography color={'text.primary'}>
                       {favorite?.name ?? 'Dashboard Analytics'}
                     </Typography>
-                    {expand ?
+                    {/* {expand ?
                       <Grow in={true}>
                         <FavoriteButton
                           sx={{ maxWidth: '209px' }}
@@ -251,7 +251,7 @@ const LayoutContainer = ({ children }) => {
                           <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />}
                       </IconButton>
 
-                    }
+                    } */}
                   </Box>
                 )}
                 <MainTab
