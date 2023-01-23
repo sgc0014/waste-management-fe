@@ -582,7 +582,7 @@ function Customertypes() {
                                       </Dropdown.Item>
                                     )}
                                   {CheckIsItAccessible(
-                                    "edit",
+                                    "change",
                                     "customer_type"
                                   ) && (
                                       <Dropdown.Item

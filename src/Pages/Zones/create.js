@@ -908,7 +908,7 @@ const AddZone = () => {
                                 <p>{data.no_of_vehicles} Vehicles</p>
                               </div>
                               <div className="right-items">
-                                {CheckIsItAccessible("edit", "zone") && (
+                                {CheckIsItAccessible("change", "zone") && (
                                   <Nav.Link
                                     onClick={() => {
                                       handleEditZone(data.id);
@@ -983,7 +983,7 @@ const AddZone = () => {
                       </Form.Select>
                     </div>
                     <div className="zone-map-right">
-                      {CheckIsItAccessible("edit", "zone") && (
+                      {CheckIsItAccessible("change", "zone") && (
                         <Button
                           variant=""
                           className="btn-null"
@@ -1006,7 +1006,7 @@ const AddZone = () => {
                             >
                               Cancel
                             </Button>
-                            {CheckIsItAccessible("edit", "zone") && (
+                            {CheckIsItAccessible("change", "zone") && (
                               <Button
                                 variant=""
                                 className="zone-btn-save"

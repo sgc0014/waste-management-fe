@@ -687,7 +687,7 @@ function Zones() {
                                         </Dropdown.Item>
                                       )}
                                     {CheckIsItAccessible(
-                                      "edit",
+                                      "change",
                                       "zonetype"
                                     ) && (
                                         <Dropdown.Item
@@ -887,7 +887,7 @@ function Zones() {
                   Save
                 </Button>
               ) : (
-                CheckIsItAccessible("edit", "zonetype") && (
+                CheckIsItAccessible("change", "zonetype") && (
                   <Button
                     className="btn-fill"
                     variant=""
