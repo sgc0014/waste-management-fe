@@ -472,7 +472,8 @@ function EnhancedTableToolbar(props) {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
           offset: allEvents ? 999999999 : rows.length,
-          file_format: type
+          file_format: type,
+          columns_headers: headCells.filter(el => el?.visible).map(elem => elem?.id)
 
         },
         { responseType: 'blob' }
@@ -600,7 +601,7 @@ function EnhancedTableToolbar(props) {
         </Stack>
 
       </FormGroup>
-      <Share filterParamsData={props.filterParamsData} selected={selected} />
+      <Share filterParamsData={props.filterParamsData} selected={selected} headCells={headCells} rows={rows} />
 
       <Button variant="outlined" sx={{ ml: 2 }}
         onClick={() => generateDoc('pdf')}
