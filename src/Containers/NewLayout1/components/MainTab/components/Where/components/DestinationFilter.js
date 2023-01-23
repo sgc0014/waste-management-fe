@@ -22,7 +22,7 @@ import {
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
 import successCharger from '../../../../../../../assets/images/successCharger.svg';
@@ -33,6 +33,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import moment from 'moment';
 import Close from '@mui/icons-material/Close';
 import { favoriteDashboardDelete, onSelectFavorite } from '../../../../../../../Redux/Action/filterAction';
+import { isEmpty } from 'lodash';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -88,7 +89,7 @@ function DestinationFilter({
   const [searchZone, setSearchZone] = useState('');
   const [searchVechile, setSearchVechile] = useState('');
 
-  const { destinations, zones, vechiles } = useSelector(
+  const { destinations, zones, vechiles, favoriteList } = useSelector(
     (state) => state.filterReducer
   );
 
@@ -115,6 +116,13 @@ function DestinationFilter({
   };
 
   const [favoriteMode, setFavoriteMode] = useState(false);
+
+  useEffect(() => {
+    if (!isEmpty(favoriteList)) {
+      setFavoriteMode(true)
+    }
+  }, [favoriteList])
+
 
   return (
     <Grid container spacing={1}>
@@ -241,18 +249,7 @@ const FavoriteSection = () => {
     );
   };
 
-  const names = [
-    'Oliver Hansen',
-    'Van Henry',
-    'April Tucker',
-    'Ralph Hubbard',
-    'Omar Alexander',
-    'Carlos Abbott',
-    'Miriam Wagner',
-    'Bradley Wilkerson',
-    'Virginia Andrews',
-    'Kelly Snyder'
-  ];
+
   const filteredFavoriteList = favoriteList.filter(elem => favoriteType === 'All' || favoriteType === elem?.type)
 
   const getValueFromQueryString = (query, value) => {
@@ -451,9 +448,9 @@ const CitySection = ({
                 display="flex"
                 justifyContent={'center'}
                 alignItems="center"
-                width="97px"
+                width="104px"
                 borderRadius={'12px'}
-                height="97px"
+                height="104px"
                 bgcolor="#F8F8F8"
                 position="relative"
                 margin={'0 auto'}
