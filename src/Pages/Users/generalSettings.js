@@ -83,12 +83,6 @@ const GeneralSettings = () => {
   }, [countryData]);
 
   useEffect(() => {
-    if (userProfile) {
-      setCompanyName(userProfile.first_name + " " + userProfile.last_name);
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userProfile]);
-
-  useEffect(() => {
     let selectedCity = countryData?.find((x) => x.name === CompanyCountry);
     if (selectedCity) {
       setTimezoneOptions(selectedCity?.timezones);
@@ -242,8 +236,8 @@ const GeneralSettings = () => {
       }
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
-  const setInVal=()=>{
-    dispatch(getCompanyDetail(user_id));    
+  const setInVal = () => {
+    dispatch(getCompanyDetail(user_id));
   }
   return (
     <LayoutContainer>
@@ -297,8 +291,10 @@ const GeneralSettings = () => {
                             }
                           >
                             <option value="">Open this select menu</option>
-                            {countryOptions?.map((country) => (
-                              <option value={country?.name}>
+                            {console.log(countryOptions)}
+                            {countryOptions?.map((country, index) => (
+                              < option value={country?.name}
+                                selected={index == CompanyCountry}>
                                 {country?.name} ({country?.alpha2Code})
                               </option>
                             ))}
@@ -413,7 +409,7 @@ const GeneralSettings = () => {
                     <Button
                       variant=""
                       className="btn-null"
-                    onClick={() =>setInVal()}
+                      onClick={() => setInVal()}
                     >
                       Cancel
                     </Button>
@@ -449,7 +445,7 @@ const GeneralSettings = () => {
         </Modal>
         <ToastContainer />
       </div>
-    </LayoutContainer>
+    </LayoutContainer >
   );
 };
 
