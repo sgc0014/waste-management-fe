@@ -720,7 +720,7 @@ function Zones() {
                           </>
                         );
                       }) : <tr>
-                        <td colspan="6">
+                        <td colSpan="6">
                           <div className="no-record-found">
                             <p>no record found</p>
                           </div>

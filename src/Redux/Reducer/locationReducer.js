@@ -26,6 +26,9 @@ import {
   EDIT_LOCATION_REQUEST,
   EDIT_LOCATION_SUCCESS,
   EDIT_LOCATION_FAILED,
+  EDIT_LOCATION_TYPE_REQUEST,
+  EDIT_LOCATION_TYPE_SUCCESS,
+  EDIT_LOCATION_TYPE_FAILED,
 } from "../Action/types.js";
 
 const initialState = {
@@ -45,6 +48,7 @@ const initialState = {
   successSelectedDeleteLocationGroup: {},
   successAddLocation: {},
   successUpdateLocation: false,
+  successUpdateLocationType: false,
 };
 
 const locationReducer = (state = initialState, action) => {
@@ -215,6 +219,21 @@ const locationReducer = (state = initialState, action) => {
       return {
         ...state,
         successUpdateLocation: false
+      }
+    case EDIT_LOCATION_TYPE_REQUEST:
+      return {
+        ...state,
+        successUpdateLocationType: false
+      };
+    case EDIT_LOCATION_TYPE_SUCCESS:
+      return {
+        ...state,
+        successUpdateLocationType: true
+      };
+    case EDIT_LOCATION_TYPE_FAILED:
+      return {
+        ...state,
+        successUpdateLocationType: false
       }
     default:
       return state;
