@@ -750,7 +750,6 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
         return data.split(':')
       }
       if (boolean) {
-        console.log('boolean', data)
         return data === 'false' ? false : true
       }
 
