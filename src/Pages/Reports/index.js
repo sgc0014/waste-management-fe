@@ -473,7 +473,21 @@ function EnhancedTableToolbar(props) {
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
           offset: allEvents ? 999999999 : rows.length,
           file_format: type,
-          columns_headers: headCells.filter(el => el?.visible).map(elem => elem?.id)
+          columns_headers: headCells.map(el => {
+            if (el?.id.includes('START')) {
+              return {
+                ...el,
+                id: 'EVENT_START'
+              }
+            }
+            if (el?.id.includes('END')) {
+              return {
+                ...el,
+                id: 'EVENT_END'
+              }
+            }
+            return el
+          }).filter(el => el?.visible).map(elem => elem?.id)
 
         },
         { responseType: 'blob' }
