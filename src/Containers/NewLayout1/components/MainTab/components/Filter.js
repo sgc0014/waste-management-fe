@@ -13,30 +13,22 @@ import moment from 'moment'
 
 function Filter({ expand, toggleExpand,
   activeTab, setActiveTab,
-
+  stateSelectedCity, setSelectedCity,
+  stateSelectedZone, setSelectedZone,
+  stateSelectedVechile, setSelectedVechile,
+  stateSelectedMeasure, setSelectedMeasure,
+  stateSelectedDate, setStateSelectedDate,
+  stateSelectedRange, setStateSelectedRange,
+  handleFilter
 }) {
   const dispatch = useDispatch()
-  const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures } = useSelector((state) => state.filterReducer);
+  const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
+
+  } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
 
-  const [stateSelectedDate, setStateSelectedDate] = useState(
-    {
-      name: '2023',
-      dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
-      dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
-    }
-  );
-  const [stateSelectedRange, setStateSelectedRange] = useState(
-    {
-      name: 'Last Year'
-    }
-  );
 
-  const [stateSelectedCity, setSelectedCity] = useState([])
-  const [stateSelectedZone, setSelectedZone] = useState([])
-  const [stateSelectedVechile, setSelectedVechile] = useState([])
-  const [stateSelectedMeasure, setSelectedMeasure] = useState([])
 
   useEffect(() => {
     setSelectedCity(selectedCity)
@@ -107,7 +99,7 @@ function Filter({ expand, toggleExpand,
         selectedZone={stateSelectedZone}
         selectedVechile={stateSelectedVechile}
         stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
-
+        handleFilter={handleFilter}
 
       />
       <Divider className={styles.divider} />

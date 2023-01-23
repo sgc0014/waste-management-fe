@@ -17,7 +17,7 @@ import * as React from 'react';
 import axios1 from '../../../axiosConfig1';
 import { ToastContainer, toast } from 'react-toastify';
 import { useDispatch, useSelector } from 'react-redux';
-import { favoriteDashboard } from '../../../Redux/Action/filterAction';
+import { favoriteDashboard, filterStart } from '../../../Redux/Action/filterAction';
 
 
 
@@ -97,7 +97,7 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function FavoriteModal({ type = "filter", open, setOpen }) {
+export default function FavoriteModal({ type = "filter", open, setOpen, handleFilter }) {
   const dispatch = useDispatch()
   const [favoriteName, setFavoriteName] = React.useState('');
   const { favorite, loading } = useSelector(state => state.filterReducer)
@@ -118,6 +118,8 @@ export default function FavoriteModal({ type = "filter", open, setOpen }) {
     setOpen(false);
   };
   const handleFavorite = () => {
+    handleFilter()
+
     dispatch(favoriteDashboard({
       name: favoriteName,
       type: type

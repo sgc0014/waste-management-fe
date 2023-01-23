@@ -64,47 +64,16 @@ function What({
   activeTab,
   setActiveTab,
   handleReset,
-  stateSelectedDate,
-  stateSelectedRange,
-  selectedCity,
-  selectedZone,
-  selectedVechile,
-  stateSelectedMeasure, setSelectedMeasure
+  stateSelectedMeasure, setSelectedMeasure,
+  handleFilter
 }) {
   const anchorRef = React.useRef(null)
-  const dispatch = useDispatch()
-  const location = useLocation()
-  const { vechiles } = useSelector(state => state.filterReducer)
+
 
   const [value, setValue] = useState(0)
 
 
-  const handleFilter = () => {
-    dispatch(
-      setAllFilter({
-        selectedDate: stateSelectedDate,
-        selectedRange: stateSelectedRange,
-        selectedCity: selectedCity,
-        selectedZone: selectedZone
-        , selectedVechile: selectedVechile,
-        selectedMeasures: stateSelectedMeasure
-      })
-    )
 
-
-    if (location.pathname === '/dashboard') {
-      if (vechiles.length) {
-        dispatch(filterStart())
-      }
-    } else if (location.pathname === '/reports') {
-      if (vechiles.length) {
-        dispatch(filterReport())
-      }
-    }
-
-    toggleExpand()
-    setActiveTab(null)
-  }
 
 
   const handleChange = (event, newValue) => {

@@ -9,7 +9,7 @@ import {
   Toolbar
 } from '@mui/material';
 import { styled } from '@mui/system';
-import React from 'react';
+import React, { useState } from 'react';
 import { SideBar } from "../../Components";
 import MainTab from './components/MainTab';
 
@@ -20,6 +20,9 @@ import { ToastContainer } from 'react-toastify';
 import Loader from '../LayoutContainer/loader';
 import FavoriteModal from './components/FavoriteModal';
 import styles from './layout.module.css';
+import moment from 'moment';
+import { filterReport, filterStart, setAllFilter } from '../../Redux/Action/filterAction';
+import { useLocation } from 'react-router-dom';
 
 const drawerWidth = 100;
 
@@ -88,7 +91,8 @@ const AppBar = styled(MuiAppBar, {
 
 const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch()
-  const { favorite, } = useSelector(state => state.filterReducer)
+  const router = useLocation()
+  const { favorite, vechiles } = useSelector(state => state.filterReducer)
 
 
   const [open, setOpen] = React.useState(false);
@@ -96,6 +100,27 @@ const LayoutContainer = ({ children }) => {
 
   const [expand, setExpand] = React.useState(false);
   const [activeTab, setActiveTab] = React.useState(null);
+
+
+  const [stateSelectedCity, setSelectedCity] = useState([])
+  const [stateSelectedZone, setSelectedZone] = useState([])
+  const [stateSelectedVechile, setSelectedVechile] = useState([])
+  const [stateSelectedMeasure, setSelectedMeasure] = useState([])
+
+  const [stateSelectedDate, setStateSelectedDate] = useState(
+    {
+      name: '2023',
+      dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
+    }
+  );
+  const [stateSelectedRange, setStateSelectedRange] = useState(
+    {
+      name: 'Last Year'
+    }
+  );
+
+
 
   const handleDrawerOpen = () => {
     setOpen(true);
@@ -120,7 +145,32 @@ const LayoutContainer = ({ children }) => {
     toggleExpand()
 
   }
+  const handleFilter = () => {
+    dispatch(
+      setAllFilter({
+        selectedDate: stateSelectedDate,
+        selectedRange: stateSelectedRange,
+        selectedCity: stateSelectedCity,
+        selectedZone: stateSelectedZone
+        , selectedVechile: stateSelectedVechile,
+        selectedMeasures: stateSelectedMeasure
+      })
+    )
 
+
+    if (router.pathname === '/dashboard') {
+      if (vechiles.length) {
+        dispatch(filterStart())
+      }
+    } else if (router.pathname === '/reports') {
+      if (vechiles.length) {
+        dispatch(filterReport())
+      }
+    }
+
+    toggleExpand()
+    setActiveTab(null)
+  }
   const favoriteSelected = favorite && favorite.type === 'dashboard' ? favorite : false
 
 
@@ -130,7 +180,7 @@ const LayoutContainer = ({ children }) => {
       }
 
       <ToastContainer />
-      <FavoriteModal type={'dashboard'} open={openFavModal} setOpen={setOpenFavModal} />
+      <FavoriteModal type={'dashboard'} open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} />
 
       <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
         <ClickAwayListener onClickAway={handleClickAway}>
@@ -209,6 +259,13 @@ const LayoutContainer = ({ children }) => {
                   activeTab={activeTab}
                   setActiveTab={setActiveTab}
                   toggleExpand={toggleExpand}
+                  stateSelectedCity={stateSelectedCity} setSelectedCity={setSelectedCity}
+                  stateSelectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
+                  stateSelectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
+                  stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+                  stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
+                  stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+                  handleFilter={handleFilter}
                 />
               </Box>
             </Toolbar>
