@@ -91,7 +91,7 @@ const AppBar = styled(MuiAppBar, {
 
 const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch()
-  const { favorite } = useSelector(state => state.filterReducer)
+  const { favorite, } = useSelector(state => state.filterReducer)
 
 
   const [open, setOpen] = React.useState(false);
@@ -165,7 +165,7 @@ const LayoutContainer = ({ children }) => {
                     alignItems={expand ? 'initial' : 'center'}
                   >
                     <Typography color={'text.primary'}>
-                      {favoriteSelected?.name ?? 'Dashboard Analytics'}
+                      {favorite?.name ?? 'Dashboard Analytics'}
                     </Typography>
                     {expand ?
                       <Grow in={true}>

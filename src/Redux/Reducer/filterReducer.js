@@ -28,7 +28,8 @@ import {
   SELECT_FAVORITE,
   SET_ALL_FILTER,
   SET_FILTER,
-  SET_FILTER_CONTROL
+  SET_FILTER_CONTROL,
+  SET_FILTER_TAB_VALUE
 } from '../Action/types.js';
 
 const initialState = {
@@ -192,7 +193,8 @@ const initialState = {
   zonePolygon: null,
   userFilterData: null,
   cityData: [],
-  favorite: null
+  favorite: null,
+  filterTabValue: 0
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -264,7 +266,8 @@ const filterReducer = (state = initialState, action) => {
         selectBinColorOptions: initialState.selectBinColorOptions,
         selectBinSizeOptions: initialState.selectBinSizeOptions,
         filterControl: initialState.filterControl,
-        favorite: null
+        favorite: null,
+        filterTabValue: 0
 
       }
     case REMOVE_FILTER_DATA:
@@ -332,7 +335,9 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         favoriteList: finalFavoriteList,
-        favorite: !action.payload?.edit ? action.payload[0] : action.payload.data
+        favorite: !action.payload?.edit ? action.payload[0] : action.payload.data,
+        filterTabValue: !action.payload?.edit ? finalFavoriteList.length : state.filterTabValue
+
 
       };
     case FAVORITE_DASHBOARD_DELETE_FAIL:
@@ -357,7 +362,9 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         favoriteList: state.favoriteList.filter((elem) => elem?._id !== action.payload),
-        favorite: action.payload === state.favorite?._id ? null : state?.favorite
+        favorite: action.payload === state.favorite?._id ? null : state?.favorite,
+        filterTabValue: 0
+
       };
 
     case SELECT_FAVORITE:
@@ -365,7 +372,11 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         favorite: state.favoriteList.find((elem) => elem?._id === action.payload)
       }
-
+    case SET_FILTER_TAB_VALUE:
+      return {
+        ...state,
+        filterTabValue: action.payload
+      }
     default:
       return state;
   }

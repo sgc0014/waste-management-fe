@@ -29,7 +29,8 @@ import {
   SELECT_FAVORITE,
   SET_ALL_FILTER,
   SET_FILTER,
-  SET_FILTER_CONTROL
+  SET_FILTER_CONTROL,
+  SET_FILTER_TAB_VALUE
 } from './types';
 
 import axios from '../../axiosConfig1';
@@ -810,6 +811,13 @@ export const setFavorite = (id) => {
   return {
     type: SELECT_FAVORITE,
     payload: id
+  };
+};
+
+export const setFilterTabValue = (value) => {
+  return {
+    type: SET_FILTER_TAB_VALUE,
+    payload: value
   };
 };
 
