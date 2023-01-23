@@ -42,7 +42,7 @@ function AddLocationTypeModal(props) {
     }
 
     function createLocationTypes() {
-        const isValidLocationTypeDetails = validateLocationTypeDetails();
+        const isValidLocationTypeDetails = validateLocationTypeDetails({ locationTypeName, locationTypeAttribute });
         if (isValidLocationTypeDetails) {
             const customerIds = customerGroups.map((data) => data.id);
 

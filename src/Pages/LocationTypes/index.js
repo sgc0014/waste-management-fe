@@ -203,6 +203,7 @@ function LocationTypes() {
                     if (editLocationTypeModelBase === 'VIEW') {
                       setLocationTypeDetailsForView(locationTypeDetailsForEdit);
                       setVisibilityViewLocationTypeModal(true);
+                      setEditLocationTypeModelBase('');
                     }
                     setVisibilityEditLocationTypeModal(false)
                     setLocationTypeDetailsForEdit({});
@@ -211,13 +212,16 @@ function LocationTypes() {
                     if (editLocationTypeModelBase === 'VIEW') {
                       setLocationTypeDetailsForView(locationTypeDetailsForEdit);
                       setVisibilityViewLocationTypeModal(true);
+                      setEditLocationTypeModelBase('');
                     }
                     setVisibilityEditLocationTypeModal(false)
                     setLocationTypeDetailsForEdit({});
                   }}
                   onSave={() => {
                     dispatch(getLocationTypesList(1, PageSize));
-                    setVisibilityEditLocationTypeModal(false)
+                    setVisibilityEditLocationTypeModal(false);
+                    setEditLocationTypeModelBase('');
+                    dispatch(setInitialVal());
                   }}
                   onDelete={() => {
                     setLocationTypeDetailsForDelete(locationTypeDetailsForEdit);
