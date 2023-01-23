@@ -730,7 +730,11 @@ export const favoriteDashboardDeleteFail = () => {
 export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   const { favoriteList } = getState().filterReducer;
   const favorite = favoriteList.find(el => el?._id === id)
+  const favoriteIndexToSetOnDahboardTab = favoriteList.findIndex(elem => elem?._id === favorite?._id)
+  if (favoriteIndexToSetOnDahboardTab !== -1) {
+    dispatch(setFilterTabValue(favoriteIndexToSetOnDahboardTab + 1))
 
+  }
   const getDataFromQuery = (name, multiple = true, boolean = false) => {
     const getValueFromQueryString = (value) => {
       const urlParams = new URLSearchParams(favorite?.value);
