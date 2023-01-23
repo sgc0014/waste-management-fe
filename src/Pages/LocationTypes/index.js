@@ -9,9 +9,7 @@ import {
   Table,
   Dropdown,
 } from "react-bootstrap";
-import axios from "axios";
 import moment from "moment";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { AddLocation, AddGroup, AddType } from "../../Components";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -22,20 +20,14 @@ import CustomPagination from "../../CustomPagination";
 import { CustomizedButton } from "../../Components";
 import { CheckIsItAccessible } from "../../Helper.js";
 import {
-  deleteLocationType,
   getLocationTypesList,
   setInitialVal,
-  deleteSelectedLocationTypes,
-  saveLocationType,
-  getAllCreatedByLocationTypes,
 } from "../../Redux/Action/locationAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
-import { getAllCustomers } from "../../Redux/Action/userAction";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import AddLocationTypeModal from './AddLocationTypeModal';
 import EditLocationTypeModal from './EditLocationTypeModal';
@@ -47,14 +39,10 @@ import FilterLocationTypeModel from "./FilterLocationTypeModel";
 let PageSize = 10;
 function LocationTypes() {
   const dispatch = useDispatch();
-  const browserLocation = useLocation();
 
   const {
-    suceessDeleteLocationType,
     allLocationType,
-    successSelectedDeleteLocationType,
     successAddLocationType,
-    createdByLocationTypeList
   } = useSelector((state) => state.locationReducer);
 
   const { total = 0, page = 1 } = allLocationType;
@@ -64,9 +52,6 @@ function LocationTypes() {
   const [searchString, setSearchString] = useState("")
   const [paginationMode, setPaginationMode] = useState("")
   const debouncedSearch = useDebounce(searchString, 600)
-
-
-  const { allCustomer } = useSelector((state) => state.userReducer);
 
   const [selectAllLocationType, setSelectAllLocationType] = useState(false);
   const [selectedLocationTypeList, setSelectedLocationTypeList] = useState({});
@@ -125,32 +110,18 @@ function LocationTypes() {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocationType]);
 
+  useEffect(() => {
+    dispatch(getLocationTypesList(1, PageSize, "", debouncedSearch));
+  }, [debouncedSearch])
+
   const handleSearch = (search) => {
     let value = search.toLowerCase();
     setSearchString(value)
   }
 
-  useEffect(() => {
-    dispatch(getLocationTypesList(1, PageSize, "", debouncedSearch));
-  }, [debouncedSearch])
-
-  const handlePageChange = (page) => {
-    if (page !== currentPage) {
-      setCurrentPage(page)
-      if (paginationMode === "search") {
-        dispatch(getLocationTypesList(page, PageSize, "", searchString));
-        return
-      }
-      if (paginationMode === "filter") {
-        dispatch(getLocationTypesList(page, PageSize, queryString, ""));
-        return
-      }
-      dispatch(getLocationTypesList(page, PageSize));
-    }
-  }
-
   const applyFilter = () => {
     const selectedCustomersIds = filteredCustomers && filteredCustomers?.map(data => data.id);
+
     let queryString = "";
     if (filteredCreatedBy !== "") {
       queryString += '&created_by=' + filteredCreatedBy;
@@ -164,8 +135,15 @@ function LocationTypes() {
 
     setQueryString(queryString)
     dispatch(getLocationTypesList(1, PageSize, queryString));
-    setVisibilityFilterModel(false)
+    setVisibilityFilterModel(false);
   };
+
+  const handlePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page)
+      dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
+    }
+  }
 
   return (
     <LayoutContainer>
@@ -185,14 +163,19 @@ function LocationTypes() {
                       setVisibilityAddLocationModel(true);
                     }
                     setVisibilityAddLocationTypeModal(false);
+                    setAddLocationTypeModelBase('');
                   }}
                   onCancel={() => {
                     if (addLocationTypeModelBase === 'ADD_LOCATION') {
                       setVisibilityAddLocationModel(true);
                     }
                     setVisibilityAddLocationTypeModal(false)
+                    setAddLocationTypeModelBase('');
                   }}
-                  onSave={() => setVisibilityAddLocationTypeModal(false)}
+                  onSave={() => {
+                    setVisibilityAddLocationTypeModal(false);
+                    setAddLocationTypeModelBase('');
+                  }}
                 />
               }
               {
@@ -203,32 +186,33 @@ function LocationTypes() {
                     if (editLocationTypeModelBase === 'VIEW') {
                       setLocationTypeDetailsForView(locationTypeDetailsForEdit);
                       setVisibilityViewLocationTypeModal(true);
-                      setEditLocationTypeModelBase('');
                     }
                     setVisibilityEditLocationTypeModal(false)
                     setLocationTypeDetailsForEdit({});
+                    setEditLocationTypeModelBase('');
                   }}
                   onCancel={() => {
                     if (editLocationTypeModelBase === 'VIEW') {
                       setLocationTypeDetailsForView(locationTypeDetailsForEdit);
                       setVisibilityViewLocationTypeModal(true);
-                      setEditLocationTypeModelBase('');
                     }
                     setVisibilityEditLocationTypeModal(false)
                     setLocationTypeDetailsForEdit({});
+                    setEditLocationTypeModelBase('');
                   }}
                   onSave={() => {
                     dispatch(getLocationTypesList(1, PageSize));
                     setVisibilityEditLocationTypeModal(false);
-                    setEditLocationTypeModelBase('');
                     dispatch(setInitialVal());
+                    setEditLocationTypeModelBase('');
                   }}
                   onDelete={() => {
                     setLocationTypeDetailsForDelete(locationTypeDetailsForEdit);
-                    setLocationTypeDetailsForEdit({});
                     setDeleteLocationTypeModelBase('EDIT');
                     setVisibilityEditLocationTypeModal(false);
                     setVisibilityDeleteLocationTypeModal(true);
+                    setEditLocationTypeModelBase('');
+                    setLocationTypeDetailsForEdit({});
                   }}
                   locationTypeDetails={locationTypeDetailsForEdit}
                 />
@@ -249,15 +233,15 @@ function LocationTypes() {
                     setEditLocationTypeModelBase('VIEW');
                     setLocationTypeDetailsForEdit(locationTypeDetailsForView);
                     setVisibilityEditLocationTypeModal(true);
-                    setLocationTypeDetailsForView({});
                     setVisibilityViewLocationTypeModal(false);
+                    setLocationTypeDetailsForView({});
                   }}
                   onDelete={() => {
                     setDeleteLocationTypeModelBase('VIEW');
                     setLocationTypeDetailsForDelete(locationTypeDetailsForView);
                     setVisibilityDeleteLocationTypeModal(true);
-                    setLocationTypeDetailsForView({});
                     setVisibilityViewLocationTypeModal(false);
+                    setLocationTypeDetailsForView({});
                   }}
                   locationTypeDetails={locationTypeDetailsForView}
                 />

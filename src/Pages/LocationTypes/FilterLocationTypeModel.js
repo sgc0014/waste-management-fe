@@ -69,11 +69,10 @@ export default function FilterLocationTypeModel(props) {
                     </Col>
 
 
-
                     <Col lg={12}>
                         <Form.Label>Attribute</Form.Label>
                         <Form.Select
-                            value={props.selectedAttributes}
+                            value={props.selectedAttribute}
                             onChange={(e) => props.onAttributeSelect(e.target.value)}
                         >
                             <option value="">Select Attribute</option>
