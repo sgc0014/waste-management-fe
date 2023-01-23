@@ -150,7 +150,23 @@ export default function Share({ filterParamsData, selected, rows, headCells }) {
       type: 'email',
       file_format: type,
       email,
-      columns_headers: headCells.filter(el => el?.visible).map(elem => elem?.id)
+      columns_headers: headCells
+        .map(el => {
+          if (el?.id.includes('START')) {
+            return {
+              ...el,
+              id: 'EVENT_START'
+            }
+          }
+          if (el?.id.includes('END')) {
+            return {
+              ...el,
+              id: 'EVENT_END'
+            }
+          }
+          return el
+        })
+        .filter(el => el?.visible).map(elem => elem?.id)
 
     }
 
