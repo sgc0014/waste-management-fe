@@ -15,10 +15,6 @@ export default function FilterLocationTypeModel(props) {
 
     const [customersOptions, setCustomersOptions] = useState([]);
 
-    const [selectedCustomers, setSelectedCustomers] = useState([]);
-    const [selectedCreatedBy, setSelectedCreatedBy] = useState([]);
-    const [selectedAttributes, setSelectedAttributes] = useState([]);
-
     useEffect(() => {
         dispatch(getAllCustomers());
         dispatch(getAllCreatedByLocationTypes());
@@ -35,11 +31,6 @@ export default function FilterLocationTypeModel(props) {
         setCustomersOptions(temp);
     }, [allCustomer]);
 
-
-    const handleApplyAction = () => {
-        props.onApply(selectedCustomers, selectedCreatedBy, selectedAttributes);
-    }
-
     return (
         <div
             className="filter-model filter-model-detail"
@@ -55,9 +46,9 @@ export default function FilterLocationTypeModel(props) {
                         <CustomMultiSelect
                             options={customersOptions}
                             displayValue="name"
-                            selectedValues={selectedCustomers}
-                            onSelect={(data) => setSelectedCustomers(data)}
-                            onRemove={(data) => setSelectedCustomers(data)}
+                            selectedValues={props.selectedCustomers}
+                            onSelect={(data) => props.onCustomerSelect(data)}
+                            onRemove={(data) => props.onCustomerSelect(data)}
                         />
                     </Col>
 
@@ -65,15 +56,12 @@ export default function FilterLocationTypeModel(props) {
                         <Form.Label>Created By</Form.Label>
                         <Form.Select
                             aria-label="Default select example"
-                            value={selectedCreatedBy}
-                            onChange={(e) => setSelectedCreatedBy(e.target.value)}
+                            value={props.selectedCreatedBy}
+                            onChange={(e) => props.onCreatedBySelect(e.target.value)}
                         >
-                            <option value="">Select Created By</option>
+                            <option value=""> Select Created By </option>
                             {createdByLocationTypeList?.map((data, key) => (
-                                <option
-                                    key={key}
-                                    value={data?.id}
-                                >
+                                <option key={key} value={data?.id}>
                                     {data?.username}
                                 </option>
                             ))}
@@ -81,12 +69,11 @@ export default function FilterLocationTypeModel(props) {
                     </Col>
 
 
-
                     <Col lg={12}>
                         <Form.Label>Attribute</Form.Label>
                         <Form.Select
-                            value={selectedAttributes}
-                            onChange={(e) => setSelectedAttributes(e.target.value)}
+                            value={props.selectedAttribute}
+                            onChange={(e) => props.onAttributeSelect(e.target.value)}
                         >
                             <option value="">Select Attribute</option>
                             <option value="STARTING POINT">Starting Point</option>
@@ -109,12 +96,12 @@ export default function FilterLocationTypeModel(props) {
                     <button
                         type="button"
                         className="btn-fill btn"
-                        onClick={handleApplyAction}
+                        onClick={props.onApply}
                     >
                         Apply
                     </button>
                 </div>
             </div>
-        </div>
+        </div >
     );
 }

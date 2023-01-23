@@ -1021,7 +1021,7 @@ function LocationTypeGroup() {
                         })
                       ) : (
                         <tr>
-                          <td colspan="7">
+                          <td colSpan="7">
                             <div className="no-record-found">
                               <p>no record found</p>
                             </div>

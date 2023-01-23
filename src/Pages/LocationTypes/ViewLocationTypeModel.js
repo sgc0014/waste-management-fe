@@ -97,7 +97,7 @@ function ViewLocationTypeModel(props) {
                                     <CustomMultiSelect
                                         displayValue="name"
                                         selectedValues={customerGroups}
-                                        disable
+                                        disabled
                                     />
                                 </Col>
                             )}

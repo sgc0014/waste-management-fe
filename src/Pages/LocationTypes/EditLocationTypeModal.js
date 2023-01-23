@@ -13,6 +13,7 @@ import { CheckIsItAccessible } from '../../Helper';
 import { validateLocationTypeDetails } from '../../helpers/Validation';
 
 import { updateSingleLocationTypeDetails } from './../../Redux/Action/locationAction';
+import { getAllCustomers } from './../../Redux/Action/userAction';
 
 function EditLocationTypeModal(props) {
     const dispatch = useDispatch();
@@ -29,6 +30,10 @@ function EditLocationTypeModal(props) {
     const [locationTypeAttribute, setLocationTypeAttribute] = useState([]);
     const [customerGroups, setCustomerGroups] = useState([]);
     const [createdBy, setCreatedBy] = useState("");
+
+    useEffect(() => {
+        dispatch(getAllCustomers());
+    }, []);
 
     useEffect(() => {
         setCustomersOptions(allCustomer?.results?.map((data) => ({

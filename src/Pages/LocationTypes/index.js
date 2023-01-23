@@ -6,13 +6,10 @@ import {
   Container,
   Button,
   Nav,
-  Modal,
   Table,
   Dropdown,
 } from "react-bootstrap";
-import axios from "axios";
 import moment from "moment";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { AddLocation, AddGroup, AddType } from "../../Components";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -23,20 +20,14 @@ import CustomPagination from "../../CustomPagination";
 import { CustomizedButton } from "../../Components";
 import { CheckIsItAccessible } from "../../Helper.js";
 import {
-  deleteLocationType,
   getLocationTypesList,
   setInitialVal,
-  deleteSelectedLocationTypes,
-  saveLocationType,
-  getAllCreatedByLocationTypes,
 } from "../../Redux/Action/locationAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/LocationTypes.css";
-import { getAllCustomers } from "../../Redux/Action/userAction";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import AddLocationTypeModal from './AddLocationTypeModal';
 import EditLocationTypeModal from './EditLocationTypeModal';
@@ -47,25 +38,34 @@ import FilterLocationTypeModel from "./FilterLocationTypeModel";
 
 let PageSize = 10;
 function LocationTypes() {
-  // All Urls
-  const browserLocation = useLocation();
-  const {
-    suceessDeleteLocationType,
-    allLocationType,
-    successSelectedDeleteLocationType,
-    successAddLocationType,
-    createdByLocationTypeList
-  } = useSelector((state) => state.locationReducer);
-  const { total = 0, page = 1 } = allLocationType
-
   const dispatch = useDispatch();
+
+  const {
+    allLocationType,
+    successAddLocationType,
+  } = useSelector((state) => state.locationReducer);
+
+  const { total = 0, page = 1 } = allLocationType;
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [queryString, setQueryString] = useState("")
+  const [searchString, setSearchString] = useState("")
+  const debouncedSearch = useDebounce(searchString, 600)
 
   const [selectAllLocationType, setSelectAllLocationType] = useState(false);
   const [selectedLocationTypeList, setSelectedLocationTypeList] = useState({});
+  const [selectedLocationTypeCount, setSelectedLocationTypeCount] = useState(0);
 
   const [visibilityFilterModel, setVisibilityFilterModel] = useState(false);
+  const [filteredCustomers, setFilteredCustomers] = useState([]);
+  const [filteredCreatedBy, setFilteredCreatedBy] = useState("");
+  const [filteredAttribute, setFilteredAttribute] = useState("");
+
+  const [visibilityAddLocationModel, setVisibilityAddLocationModel] = useState(false);
+  const [visibilityLocationGroupModal, setVisibilityLocationGroupModal] = useState(false);
 
   const [visibilityAddLocationTypeModal, setVisibilityAddLocationTypeModal] = useState(false);
+  const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState("");
 
   const [visibilityEditLocationTypeModal, setVisibilityEditLocationTypeModal] = useState(false);
   const [locationTypeDetailsForEdit, setLocationTypeDetailsForEdit] = useState({});
@@ -79,283 +79,68 @@ function LocationTypes() {
   const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] = useState("");
 
   const [visibilityDeleteAllLocationTypeModal, setVisibilityDeleteAllLocationTypeModal] = useState(false);
-  const [locationTypeDetailsForDeleteAll, setLocationTypeDetailsForDeleteAll] = useState({});
 
   const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
 
 
   useEffect(() => {
     const selectedItem = {};
-    allLocationType?.results?.map((locationTypeDetails) => {
+    allLocationType?.results?.forEach((locationTypeDetails) => {
       selectedItem[locationTypeDetails.id] = selectAllLocationType
     });
+    if (selectAllLocationType) {
+      setSelectedLocationTypeCount(PageSize);
+    }
+    setSelectedLocationTypeCount(0);
     setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
 
-  const [showLocationGroupModalLG, setshowLocationGroupModalLG] = useState(false);
-
-  const [show, setShow] = useState(false);
-
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
-
-  const [showDeleteModal, setshowDeleteModal] = useState(false);
-  const [showEditModal, setshowEditModal] = useState(false);
-  const [showViewModal, setshowViewModal] = useState(false);
-  // const [LocationTy, setLcoationTy] = React.useState(null);
-  const [getAccessToken, setAccessToken] = React.useState("");
-  const [descriptionLocationType, setdescriptionLoationType] = useState("");
-  const [nameLocationType, setnameLocationType] = useState("");
-  const [locationTypeAttribute, setlocationTypeAttribute] = useState("");
-  const [locationType, setLocationType] = useState("");
-  const [locationTypeEditId, setLocationTypeEditId] = useState("");
-  // const [errors, setErrors] = useState({});
-  const [showLocationModal, setshowLocationModal] = useState(false);
-  const [showAddTypeModal, setshowAddTypeModal] = useState(false);
-  const [CheckboxList, setCheckboxList] = useState([]);
-  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
-  const [SelectedLocationType, setSelectedLocationType] = useState([]);
-  const [CheckboxListCount, setCheckboxListCount] = useState(0);
-  const [buttonVisible, setbuttonVisible] = useState(false);
-  const [buttonType, setbuttonType] = useState("");
-  const [FilterModal, setFilterModal] = useState(false);
-  const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [CustomerGroups, setCustomerGroups] = useState("");
-  const [CustomerGroupsEdit, setCustomerGroupsEdit] = useState([]);
-  const [CustomersFilter, setCustomersFilter] = useState([]);
-  const [CreatedByFilter, setCreatedByFilter] = useState("");
-  const [AttributeByFilter, setAttributeByFilter] = useState("");
-
-  const [LocationTypeCreatedByFilter, setLocationTypeCreatedByFilter] = useState([]);
-  // const [SearchFilter, setSearchFilter] = useState("");
-  const [FilteredLocationTypes, setFilteredLocationTypes] = useState([]);
-  const { allCustomer } = useSelector((state) => state.userReducer);
-
-  const [currentPage, setCurrentPage] = useState(1);
-  const [queryString, setQueryString] = useState("")
-  const [searchString, setSearchString] = useState("")
-  const [paginationMode, setPaginationMode] = useState("")
-  const debouncedSearch = useDebounce(searchString, 600)
-
-  const handleAddTypeModalClose = () =>
-    showAddTypeModal ? setshowAddTypeModal(false) : setshowAddTypeModal(true);
-
-  const handleEditModalClose = () => setshowEditModal(false);
-  const handleViewModalClose = () => setshowViewModal(false);
-  const handleDeleteModalClose = () => setshowDeleteModal(false);
-  const handleLocationGroupModalCloseLG = () =>
-    setshowLocationGroupModalLG(false);
-  const handleMultipleDeleteModalClose = () =>
-    setShowMultipleDeleteModal(false);
-  const handleLocationModalClose = () =>
-    showLocationModal
-      ? setshowLocationModal(false)
-      : setshowLocationModal(true);
-  const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
-
-  function openLocationGroupModal() {
-    setshowLocationGroupModalLG(true);
-  }
-
   useEffect(() => {
-    setAccessToken(localStorage.getItem("token"));
-  }, [locationType, browserLocation]);
-
-  useEffect(() => {
-    let isExist = false;
-    for (const key in selectedLocationTypeList) {
-      if (selectedLocationTypeList[key]) {
-        isExist = true;
-        break;
-      }
-    }
-    setVisibilityDeleteButton(isExist);
-    console.log(selectedLocationTypeList)
-  }, [selectedLocationTypeList]);
+    setVisibilityDeleteButton(Boolean(selectedLocationTypeCount));
+  }, [selectedLocationTypeCount]);
 
 
   useEffect(() => {
     if (successAddLocationType?.id) {
       toast.success("Location Type Added Successfully.");
-      if (buttonType === "save&add") {
-        setnameLocationType("");
-        setlocationTypeAttribute("");
-        setdescriptionLoationType("");
-      } else {
-        handleClose();
-        dispatch(getLocationTypesList(1, PageSize));
-      }
+      dispatch(getLocationTypesList(1, PageSize));
       dispatch(setInitialVal());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    }
   }, [successAddLocationType]);
 
   useEffect(() => {
-    let temp = [];
-    allCustomer?.results?.forEach((data) => {
-      temp.push({
-        id: data.id,
-        name: data.customer_name,
-      });
-    });
-    setCustomersOptions(temp);
-  }, [allCustomer]);
+    dispatch(getLocationTypesList(1, PageSize, "", debouncedSearch));
+  }, [debouncedSearch])
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
     setSearchString(value)
   }
 
-  useEffect(() => {
-    dispatch(getLocationTypesList(1, PageSize, "", debouncedSearch));
-    setPaginationMode("search")
-  }, [debouncedSearch, browserLocation])
-
-  useEffect(() => {
-    setCurrentPage(page)
-    let repeatedTempCreatedBy = [];
-    let tempCreatedBy = [];
-    setFilteredLocationTypes(allLocationType?.results);
-    allLocationType?.results?.forEach((data) => {
-      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
-        repeatedTempCreatedBy.push(data?.created_by?.username);
-        tempCreatedBy.push({
-          id: data?.created_by?.id,
-          name: data?.created_by?.username,
-        });
-      }
-    });
-    if (CreatedByFilter.length === 0) {
-      setLocationTypeCreatedByFilter(tempCreatedBy);
-    }
-  }, [allLocationType, CreatedByFilter]);
-
-  const applyFilter = (selectedCustomers, selectedCreatedBy, selectedAttributes) => {
-    const selectedCustomersIds = selectedCustomers && selectedCustomers?.map(data => data.id);
+  const applyFilter = () => {
+    const selectedCustomersIds = filteredCustomers && filteredCustomers?.map(data => data.id);
 
     let queryString = "";
-    if (CreatedByFilter !== "") {
-      queryString += '&created_by=' + selectedCreatedBy;
+    if (filteredCreatedBy !== "") {
+      queryString += '&created_by=' + filteredCreatedBy;
     }
-    if (AttributeByFilter !== "") {
-      queryString += '&attribute=' + selectedAttributes;
+    if (filteredAttribute !== "") {
+      queryString += '&attribute=' + filteredAttribute;
     }
-    if (selectedCustomersIds.length > 0) {
+    if (filteredCustomers.length > 0) {
       queryString += '&customer=' + selectedCustomersIds.join(",");
     }
 
     setQueryString(queryString)
     dispatch(getLocationTypesList(1, PageSize, queryString));
-    setVisibilityFilterModel(false)
+    setVisibilityFilterModel(false);
   };
 
-  // Start Lcoation Type Delete
-  // function handleLocationTypeDelete(deleteId) {
-  //   setshowDeleteModal(true);
-  //   setLocationTypeDeleteId(deleteId);
-  //   // showDeleteModal();
-  // }
-
-  /* start checkbox */
-  // const handleAllChange = (e) => {
-  //   let newDatas = [];
-  //   allLocationType?.results?.forEach((data) => {
-  //     if (CheckboxList.length > 0) {
-  //       newDatas = CheckboxList?.forEach((Checkbox) => {
-  //         return { ...Checkbox, [data.id]: e.target.checked };
-  //       });
-  //     } else {
-  //       newDatas = { ...newDatas, [data.id]: e.target.checked };
-  //     }
-  //   });
-  //   setCheckboxList(newDatas);
-  // };
-
-  // const handleSingleChecked = (e, id) => {
-  //   setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
-  // };
-
-  // const clearAllCheckbox = () => {
-  //   setCheckboxList([]);
-  //   setbuttonVisible(false);
-  // };
-  /* end checkbox */
-
-  /* start Delete location type */
-  // const handledeleteLocationType = () => {
-  //   dispatch(deleteLocationType(locationTypedeleteId));
-  // };
-
-  // useEffect(() => {
-  //   if (suceessDeleteLocationType === 204) {
-  //     dispatch(getLocationTypesList(1, PageSize));
-  //     handleDeleteModalClose();
-  //     dispatch(setInitialVal());
-  //     clearAllCheckbox();
-  //     handleEditModalClose();
-  //     handleViewModalClose();
-  //     toast.success("Location Type Deleted Successfully.");
-  //   } // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [suceessDeleteLocationType]);
-  // /* end Delete location type */
-
-  // const handleMultipleLocationDelete = () => {
-  //   const Ids = SelectedLocationType.join(",");
-  //   dispatch(deleteSelectedLocationTypes(Ids));
-  // };
-
-  // useEffect(() => {
-  //   if (successSelectedDeleteLocationType === 204) {
-  //     dispatch(getLocationTypesList(1, PageSize));
-  //     handleMultipleDeleteModalClose();
-  //     dispatch(setInitialVal());
-  //     clearAllCheckbox();
-  //     toast.success("Location Types Deleted Successfully");
-  //   } // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [successSelectedDeleteLocationType]);
-
-  useEffect(() => {
-    if (CheckboxList) {
-      let checkeduserList = 0;
-      let selectedLocation = [];
-      Object.keys(CheckboxList).forEach((key, i) => {
-        if (CheckboxList[key]) {
-          selectedLocation.push(key);
-          checkeduserList++;
-        }
-      });
-      if (checkeduserList > 0) {
-        setCheckboxListCount(checkeduserList);
-        setSelectedLocationType(selectedLocation);
-        setbuttonVisible(true);
-      } else {
-        setbuttonVisible(false);
-      }
-    } else {
-      setbuttonVisible(false);
-    }
-  }, [CheckboxList]);
-
-  const hanldePageChange = (page) => {
+  const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page)
-      if (paginationMode === "search") {
-        dispatch(getLocationTypesList(page, PageSize, "", searchString));
-        return
-      }
-      if (paginationMode === "filter") {
-        dispatch(getLocationTypesList(page, PageSize, queryString, ""));
-        return
-      }
-      dispatch(getLocationTypesList(page, PageSize));
+      dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
     }
-  }
-
-  const handleFilterModal = () => {
-    if (!FilterModal) {
-      setFilterModal(true);
-      dispatch(getAllCustomers());
-      dispatch(getAllCreatedByLocationTypes());
-    } else setFilterModal(false)
   }
 
   return (
@@ -371,9 +156,24 @@ function LocationTypes() {
                 visibilityAddLocationTypeModal &&
                 <AddLocationTypeModal
                   visibility={visibilityAddLocationTypeModal}
-                  onHide={() => setVisibilityAddLocationTypeModal(false)}
-                  onCancel={() => setVisibilityAddLocationTypeModal(false)}
-                  onSave={() => setVisibilityAddLocationTypeModal(false)}
+                  onHide={() => {
+                    if (addLocationTypeModelBase === 'ADD_LOCATION') {
+                      setVisibilityAddLocationModel(true);
+                    }
+                    setVisibilityAddLocationTypeModal(false);
+                    setAddLocationTypeModelBase('');
+                  }}
+                  onCancel={() => {
+                    if (addLocationTypeModelBase === 'ADD_LOCATION') {
+                      setVisibilityAddLocationModel(true);
+                    }
+                    setVisibilityAddLocationTypeModal(false)
+                    setAddLocationTypeModelBase('');
+                  }}
+                  onSave={() => {
+                    setVisibilityAddLocationTypeModal(false);
+                    setAddLocationTypeModelBase('');
+                  }}
                 />
               }
               {
@@ -387,6 +187,7 @@ function LocationTypes() {
                     }
                     setVisibilityEditLocationTypeModal(false)
                     setLocationTypeDetailsForEdit({});
+                    setEditLocationTypeModelBase('');
                   }}
                   onCancel={() => {
                     if (editLocationTypeModelBase === 'VIEW') {
@@ -395,17 +196,21 @@ function LocationTypes() {
                     }
                     setVisibilityEditLocationTypeModal(false)
                     setLocationTypeDetailsForEdit({});
+                    setEditLocationTypeModelBase('');
                   }}
                   onSave={() => {
                     dispatch(getLocationTypesList(1, PageSize));
-                    setVisibilityEditLocationTypeModal(false)
+                    setVisibilityEditLocationTypeModal(false);
+                    dispatch(setInitialVal());
+                    setEditLocationTypeModelBase('');
                   }}
                   onDelete={() => {
                     setLocationTypeDetailsForDelete(locationTypeDetailsForEdit);
-                    setLocationTypeDetailsForEdit({});
                     setDeleteLocationTypeModelBase('EDIT');
                     setVisibilityEditLocationTypeModal(false);
                     setVisibilityDeleteLocationTypeModal(true);
+                    setEditLocationTypeModelBase('');
+                    setLocationTypeDetailsForEdit({});
                   }}
                   locationTypeDetails={locationTypeDetailsForEdit}
                 />
@@ -426,15 +231,15 @@ function LocationTypes() {
                     setEditLocationTypeModelBase('VIEW');
                     setLocationTypeDetailsForEdit(locationTypeDetailsForView);
                     setVisibilityEditLocationTypeModal(true);
-                    setLocationTypeDetailsForView({});
                     setVisibilityViewLocationTypeModal(false);
+                    setLocationTypeDetailsForView({});
                   }}
                   onDelete={() => {
                     setDeleteLocationTypeModelBase('VIEW');
                     setLocationTypeDetailsForDelete(locationTypeDetailsForView);
                     setVisibilityDeleteLocationTypeModal(true);
-                    setLocationTypeDetailsForView({});
                     setVisibilityViewLocationTypeModal(false);
+                    setLocationTypeDetailsForView({});
                   }}
                   locationTypeDetails={locationTypeDetailsForView}
                 />
@@ -468,6 +273,12 @@ function LocationTypes() {
                           visibility={visibilityFilterModel}
                           onCancel={() => { setVisibilityFilterModel(false) }}
                           onApply={applyFilter}
+                          selectedCustomers={filteredCustomers}
+                          selectedCreatedBy={filteredCreatedBy}
+                          selectedAttribute={filteredAttribute}
+                          onCustomerSelect={setFilteredCustomers}
+                          onCreatedBySelect={setFilteredCreatedBy}
+                          onAttributeSelect={setFilteredAttribute}
                         />
                       }
                     </div>
@@ -476,14 +287,13 @@ function LocationTypes() {
                     {visibilityDeleteButton ? (
                       <div className="delete-items">
                         <div>
-                          <span>{CheckboxListCount}</span> Selected
+                          <span>{selectedLocationTypeCount}</span> Selected
                         </div>
                         <Button
                           className="btn-delete"
                           variant=""
                           onClick={() => {
                             setVisibilityDeleteAllLocationTypeModal(true);
-                            setLocationTypeDetailsForDeleteAll(selectedLocationTypeList)
                           }}
                         >
                           Delete Selected
@@ -491,36 +301,35 @@ function LocationTypes() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "location_group") ? (
+                        {
+                          CheckIsItAccessible("add", "location_group") &&
                           <CustomizedButton
                             onClick={() => {
-                              setFilterModal(false);
-                              openLocationGroupModal();
+                              setVisibilityFilterModel(false);
+                              setVisibilityLocationGroupModal(true);
                             }}
                             icon={addIconColor}
                             name="Add Group Type"
                           />
-                        ) : (
-                          ""
-                        )}
-                        {CheckIsItAccessible("add", "location") ? (
+                        }
+
+                        {
+                          CheckIsItAccessible("add", "location") &&
                           <CustomizedButton
-                            onClick={() => {
-                              setFilterModal(false);
-                              setshowLocationModal(true);
-                            }}
                             icon={addIconColor}
                             name="Add Location"
+                            onClick={() => {
+                              setVisibilityFilterModel(false);
+                              setVisibilityAddLocationModel(true);
+                            }}
                           />
-                        ) : (
-                          ""
-                        )}
+                        }
                         {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
-                            onClick={() => setVisibilityAddLocationTypeModal(true)}
                             icon={addIconColor}
                             name="Add Location Type"
                             className="btn btn-fill"
+                            onClick={() => setVisibilityAddLocationTypeModal(true)}
                           />
                         ) : (
                           ""
@@ -559,7 +368,12 @@ function LocationTypes() {
                                     className="table-check-box"
                                     aria-label="option 1"
                                     onChange={(e) => {
-                                      setSelectedLocationTypeList({ ...selectedLocationTypeList, [data.id]: e.target.checked })
+                                      if (e.target.checked) {
+                                        setSelectedLocationTypeCount(selectedLocationTypeCount + 1);
+                                      } else {
+                                        setSelectedLocationTypeCount(selectedLocationTypeCount - 1);
+                                      }
+                                      setSelectedLocationTypeList({ ...selectedLocationTypeList, [data.id]: e.target.checked });
                                     }}
                                     checked={selectedLocationTypeList[data.id]}
                                   />
@@ -651,7 +465,7 @@ function LocationTypes() {
                         totalCount={total}
                         pageSize={PageSize}
                         onPageChange={(page) =>
-                          hanldePageChange(page)
+                          handlePageChange(page)
                         }
                       />
                     </Col>
@@ -678,33 +492,27 @@ function LocationTypes() {
           </Row>
           <ToastContainer />
           <Col lg={12}>
-            {showLocationGroupModalLG ? (
+            {
+              visibilityLocationGroupModal &&
               <AddGroup
-                show={showLocationGroupModalLG}
-                handleClose={handleLocationGroupModalCloseLG}
+                show={visibilityLocationGroupModal}
+                handleClose={setVisibilityLocationGroupModal}
               />
-            ) : (
-              ""
-            )}
+            }
 
-            {showLocationModal ? (
+            {
+              visibilityAddLocationModel &&
               <AddLocation
-                show={showLocationModal}
-                handleClose={handleLocationModalClose}
-                handleAddType={handleAddTypeModalClose}
+                show={visibilityAddLocationModel}
+                handleClose={() => setVisibilityAddLocationModel(false)}
+                handleAddType={() => {
+                  setAddLocationTypeModelBase('ADD_LOCATION');
+                  setVisibilityAddLocationModel(false);
+                  setVisibilityAddLocationTypeModal(true);
+                }}
               />
-            ) : (
-              ""
-            )}
-            {showAddTypeModal ? (
-              <AddType
-                show={showAddTypeModal}
-                handleClose={handleAddTypeModalClose}
-                handleAddLocation={handleLocationModalClose}
-              />
-            ) : (
-              ""
-            )}
+            }
+
           </Col>
           {/* Add Group Model */}
         </Container>
