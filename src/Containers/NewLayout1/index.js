@@ -91,7 +91,7 @@ const AppBar = styled(MuiAppBar, {
 
 const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch()
-  const { favorite } = useSelector(state => state.filterReducer)
+  const { favorite, } = useSelector(state => state.filterReducer)
 
 
   const [open, setOpen] = React.useState(false);

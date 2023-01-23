@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import Filter from './components/Filter';
 import { Favorite, FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { favoriteDashboard } from '../../../../Redux/Action/filterAction';
+import { favoriteDashboard, onSelectFavorite, setFilterTabValue } from '../../../../Redux/Action/filterAction';
 import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import FavoriteModal from '../FavoriteModal';
@@ -42,18 +42,23 @@ function MainTab({ toggleExpand, expand,
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
   const dispatch = useDispatch()
-  const { favorite } = useSelector(state => state.filterReducer)
-  const [navValue, setNavValue] = useState(0);
-  const handleChange = (event, newValue) => {
-    if (newValue === 1) {
-      setActiveTab('')
+  const router = useLocation()
+  const { favorite, favoriteList, filterTabValue } = useSelector(state => state.filterReducer)
 
-    } else {
-      setActiveTab('where')
+
+  const handleChange = (event, newValue) => {
+    setActiveTab('where')
+    dispatch(setFilterTabValue(newValue))
+    if (newValue !== 0) {
+      const selectedFavorite = favoriteList[newValue - 1] ?? null
+      if (selectedFavorite) {
+        if (!favorite || favorite?._id !== selectedFavorite?._id) {
+
+          dispatch(onSelectFavorite(selectedFavorite?._id, router))
+        }
+      }
 
     }
-    setNavValue(newValue);
-
 
   };
   const handleFavorite = () => {
@@ -73,15 +78,18 @@ function MainTab({ toggleExpand, expand,
       <Box
 
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
-        <Tabs value={navValue} onChange={handleChange}>
-          <Tab label={favorite?.name ?? 'Dashboard'} color='black' />
-          {/* <Tab label="Name" /> */}
+        <Tabs value={filterTabValue} onChange={handleChange}>
+          <Tab label={'Dashboard'} color='black' />
+          {favoriteList && favoriteList?.map((favoriteItem) => (
+            <Tab label={favoriteItem?.name ?? 'Dashboard'} color='black' />
+
+          ))}
         </Tabs>
       </Box>
       <ToastContainer />
       <FavoriteModal open={openFavModal} setOpen={setOpenFavModal} />
 
-      <div role="tabpanel" hidden={navValue !== 0}>
+      <div role="tabpanel" >
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
 
           <Filter
@@ -107,9 +115,8 @@ function MainTab({ toggleExpand, expand,
 
         </Box>
       </div>
-      <div role="tabpanel" hidden={navValue !== 1}>
-        item 2
-      </div>
+
+
     </Box>
   )
 }
