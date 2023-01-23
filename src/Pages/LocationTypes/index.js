@@ -50,7 +50,6 @@ function LocationTypes() {
   const [currentPage, setCurrentPage] = useState(1);
   const [queryString, setQueryString] = useState("")
   const [searchString, setSearchString] = useState("")
-  const [paginationMode, setPaginationMode] = useState("")
   const debouncedSearch = useDebounce(searchString, 600)
 
   const [selectAllLocationType, setSelectAllLocationType] = useState(false);
@@ -80,21 +79,20 @@ function LocationTypes() {
   const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] = useState("");
 
   const [visibilityDeleteAllLocationTypeModal, setVisibilityDeleteAllLocationTypeModal] = useState(false);
-  const [locationTypeDetailsForDeleteAll, setLocationTypeDetailsForDeleteAll] = useState({});
 
   const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
 
 
   useEffect(() => {
     const selectedItem = {};
-    allLocationType?.results?.map((locationTypeDetails) => {
+    allLocationType?.results?.forEach((locationTypeDetails) => {
       selectedItem[locationTypeDetails.id] = selectAllLocationType
     });
-    setSelectedLocationTypeCount(0);
-    setSelectedLocationTypeList(selectedItem);
     if (selectAllLocationType) {
       setSelectedLocationTypeCount(PageSize);
     }
+    setSelectedLocationTypeCount(0);
+    setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
 
   useEffect(() => {
@@ -107,7 +105,7 @@ function LocationTypes() {
       toast.success("Location Type Added Successfully.");
       dispatch(getLocationTypesList(1, PageSize));
       dispatch(setInitialVal());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    }
   }, [successAddLocationType]);
 
   useEffect(() => {
@@ -296,7 +294,6 @@ function LocationTypes() {
                           variant=""
                           onClick={() => {
                             setVisibilityDeleteAllLocationTypeModal(true);
-                            setLocationTypeDetailsForDeleteAll(selectedLocationTypeList)
                           }}
                         >
                           Delete Selected
