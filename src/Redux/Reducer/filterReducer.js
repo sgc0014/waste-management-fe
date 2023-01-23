@@ -204,7 +204,7 @@ const filterReducer = (state = initialState, action) => {
       return {
         ...state,
         filterControl: { ...state.filterControl, ...action.payload },
-        favorite: null
+        
 
       };
     case SET_FILTER:
@@ -213,14 +213,14 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         [action?.payload?.name]: action?.payload?.value,
         loading: false,
-        favorite: null
+        
 
       };
     case SET_ALL_FILTER:
       return {
         ...state,
         ...action.payload,
-        favorite: null
+        
       }
 
 
