@@ -275,9 +275,9 @@ function LocationTypes() {
         setdescriptionLoationTypeEdit(response.data.description);
         let temp = [];
         response.data?.customer &&
-          response.data?.customer.forEach((custId) => {
+          response.data?.customer.forEach((custData) => {
             allCustomerNamesList?.forEach((data) => {
-              if (data.id === custId) {
+              if (data.id === custData?.id) {
                 temp.push({
                   id: data.id,
                   customer_name: data.customer_name,
@@ -809,7 +809,7 @@ function LocationTypes() {
                                 {CustomerGroupsEdit.length > 0 &&
                                   CustomerGroupsEdit?.map((row, key) => (
                                     <li key={key}>
-                                      <span class="customer-list mb-1">
+                                      <span className="customer-list mb-1">
                                         {row.customer_name}
                                       </span>
                                     </li>

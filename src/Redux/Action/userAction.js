@@ -74,7 +74,7 @@ const getAllCustomerNamesSuccess = (response) => ({
 
 export const getAllCustomerNamesList = () => (dispatch) => {
   dispatch(getAllCustomerNamesStart());
-  axios
+   axios
     .get(`contract/FilterCustomer/`)
     .then((response) => {
       if (response.status === 200) {
