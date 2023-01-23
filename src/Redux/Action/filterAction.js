@@ -107,7 +107,7 @@ export const removeFilterData = () => ({
 })
 export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   dispatch(reset());
-  if (router.pathname.includes('reports')) {
+  if (router && router.pathname.includes('reports')) {
     dispatch(filterReport());
   } else {
     dispatch(filterStart());

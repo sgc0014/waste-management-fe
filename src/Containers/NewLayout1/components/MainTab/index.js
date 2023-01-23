@@ -4,10 +4,11 @@ import React, { useState } from 'react'
 import Filter from './components/Filter';
 import { Favorite, FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { favoriteDashboard, onSelectFavorite, setFilterTabValue } from '../../../../Redux/Action/filterAction';
+import { favoriteDashboard, filterReport, filterStart, onSelectFavorite, resetFilterAndFilter, setAllFilter, setFilterTabValue } from '../../../../Redux/Action/filterAction';
 import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import FavoriteModal from '../FavoriteModal';
+import moment from 'moment';
 
 
 const Typography1 = styled(Typography, {
@@ -38,13 +39,19 @@ const FavoriteButton = styled(Button, {
 }));
 function MainTab({ toggleExpand, expand,
   activeTab, setActiveTab,
+  stateSelectedCity, setSelectedCity,
+  stateSelectedZone, setSelectedZone,
+  stateSelectedVechile, setSelectedVechile,
+  stateSelectedMeasure, setSelectedMeasure,
+  stateSelectedDate, setStateSelectedDate,
+  stateSelectedRange, setStateSelectedRange,
+  handleFilter
 }) {
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
   const dispatch = useDispatch()
   const router = useLocation()
-  const { favorite, favoriteList, filterTabValue } = useSelector(state => state.filterReducer)
-
+  const { favorite, favoriteList, filterTabValue,vechiles } = useSelector(state => state.filterReducer)
 
   const handleChange = (event, newValue) => {
     setActiveTab('where')
@@ -58,6 +65,9 @@ function MainTab({ toggleExpand, expand,
         }
       }
 
+    } else {
+      dispatch(resetFilterAndFilter())
+
     }
 
   };
@@ -65,6 +75,7 @@ function MainTab({ toggleExpand, expand,
     setOpenFavModal(true)
     toggleExpand()
   }
+
 
 
   const favoriteSelected = favorite && favorite.type === 'filter'
@@ -87,15 +98,22 @@ function MainTab({ toggleExpand, expand,
         </Tabs>
       </Box>
       <ToastContainer />
-      <FavoriteModal open={openFavModal} setOpen={setOpenFavModal} />
+      <FavoriteModal handleFilter={handleFilter} open={openFavModal} setOpen={setOpenFavModal} />
 
       <div role="tabpanel" >
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
 
           <Filter
             activeTab={activeTab} setActiveTab={setActiveTab}
-
-            expand={expand} toggleExpand={toggleExpand} />
+            handleFilter={handleFilter}
+            expand={expand} toggleExpand={toggleExpand}
+            stateSelectedCity={stateSelectedCity} setSelectedCity={setSelectedCity}
+            stateSelectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
+            stateSelectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
+            stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+            stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
+            stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+          />
           <FavoriteButton
             sx={{}}
             favoriteSelected={favoriteSelected}
