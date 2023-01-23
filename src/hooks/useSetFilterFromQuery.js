@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useSearchParams } from 'react-router-dom';
 
 
-import { fetchFavoriteDashboard, filterReport, filterStart, onSelectFavorite, setAllFilter } from '../Redux/Action/filterAction';
+import { fetchFavoriteDashboard, fetchWasteBinMore, filterReport, filterStart, onSelectFavorite, setAllFilter } from '../Redux/Action/filterAction';
 
 export default function useSetFilterFromQuery() {
   const dispatch = useDispatch();
@@ -71,6 +71,7 @@ export default function useSetFilterFromQuery() {
       if (router.pathname.includes('dashboard')) {
         if (vechiles.length) {
           dispatch(filterStart());
+          dispatch(fetchWasteBinMore())
         }
       } else if (router.pathname.includes('reports')) {
         if (vechiles.length) {
