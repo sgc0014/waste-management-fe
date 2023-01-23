@@ -187,7 +187,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-        `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
+        `zone/deleteSingleZoneType/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -228,7 +228,7 @@ function Zones() {
 
     axios
       .get(
-        process.env.REACT_APP_BASE_API_URL + `zone/accessSingleZoneTypes/${id}`,
+        process.env.REACT_APP_BASE_API_URL + `zone/accessSingleZoneType/${id}`,
         config
       )
       .then((response) => {
@@ -253,7 +253,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-        `zone/accessSingleZoneTypes/${editId}/`,
+        `zone/updateSingleZoneType/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
