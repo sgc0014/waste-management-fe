@@ -536,7 +536,9 @@ function Drivers() {
                         type="search"
                         value={searchString}
                         placeholder="Search Drivers"
-                        onChange={(e) => setSearchString(e.target.value.toLowerCase())}
+                        onChange={(e) =>
+                          setSearchString(e.target.value.toLowerCase())
+                        }
                       />
                     </Form.Group>
                     {/* <Button
@@ -585,7 +587,9 @@ function Drivers() {
                               <Col lg={12}>
                                 <Form.Label>Status</Form.Label>
                                 <Form.Select
-                                  onChange={(e) => setFilterVehicleStatus(e.target.value)}
+                                  onChange={(e) =>
+                                    setFilterVehicleStatus(e.target.value)
+                                  }
                                   defaultValue={FilterVehicleStatus}
                                   value={FilterVehicleStatus}
                                 >
@@ -623,7 +627,11 @@ function Drivers() {
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>
+                              <button
+                                type="button"
+                                class="btn-fill btn"
+                                onClick={() => applyFilter()}
+                              >
                                 Apply
                               </button>
                             </div>
@@ -677,7 +685,7 @@ function Drivers() {
                           <Button
                             className="btn-fill"
                             variant=""
-                            onClick={() => { }}
+                            onClick={() => {}}
                           >
                             Apply
                           </Button>
@@ -833,23 +841,23 @@ function Drivers() {
                               </Form.Group>
                               {CheckIsItAccessible(
                                 "assignCustomer",
-                                "zone_group"
+                                "customer"
                               ) && (
-                                  <>
-                                    <br />
-                                    <Form.Group className="" controlId="">
-                                      <Form.Label>Assign Customer(s)</Form.Label>
-                                      <CustomMultiSelect
-                                        options={CustomersOptions}
-                                        displayValue="name"
-                                        selectedValues={Customers}
-                                        onSelect={(data) => setCustomers(data)}
-                                        onRemove={(data) => setCustomers(data)}
+                                <>
+                                  <br />
+                                  <Form.Group className="" controlId="">
+                                    <Form.Label>Assign Customer(s)</Form.Label>
+                                    <CustomMultiSelect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={Customers}
+                                      onSelect={(data) => setCustomers(data)}
+                                      onRemove={(data) => setCustomers(data)}
                                       // disable={ActionType=='view'}
-                                      />
-                                    </Form.Group>
-                                  </>
-                                )}
+                                    />
+                                  </Form.Group>
+                                </>
+                              )}
                             </Col>
                           </Row>
                         </Form>
@@ -963,30 +971,27 @@ function Drivers() {
                                         View
                                       </Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible(
-                                      "edit",
-                                      "driver"
-                                    ) && (
-                                        <Dropdown.Item
-                                          onClick={() => {
-                                            EditViewGroup("edit", data.id);
-                                          }}
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
+                                    {CheckIsItAccessible("edit", "driver") && (
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup("edit", data.id);
+                                        }}
+                                      >
+                                        Edit
+                                      </Dropdown.Item>
+                                    )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "driver"
                                     ) && (
-                                        <Dropdown.Item
-                                          onClick={() => {
-                                            EditViewGroup("delete", data.id);
-                                          }}
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup("delete", data.id);
+                                        }}
+                                      >
+                                        Delete
+                                      </Dropdown.Item>
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1125,7 +1130,7 @@ function Drivers() {
                           />
                         </div>
                       </Form.Group>
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
                         <>
                           <br />
                           <Form.Group className="" controlId="">
@@ -1189,8 +1194,8 @@ function Drivers() {
                 </Button>
               )}
               {viewAction &&
-                !editAction &&
-                CheckIsItAccessible("edit", "driver") ? (
+              !editAction &&
+              CheckIsItAccessible("edit", "driver") ? (
                 <Button
                   className="btn-fill"
                   variant=""
