@@ -13,23 +13,23 @@ export function CheckIsItAccessible(type, module) {
   //   res = true;
   // }
   // else {
-    //   if (type === "menu" && permissions?.[module]) {
-    if (type === "menu" && permissions?.[module]?.view) {
-      res = true;
-    } else if (type === "add" && permissions?.[module]?.add) {
-      res = true;
-    } else if (type === "change" && permissions?.[module]?.change) {
-      res = true;
-    } else if (type === "delete" && permissions?.[module]?.delete) {
-      res = true;
-    } else if (type === "view" && permissions?.[module]?.view) {
-      res = true;
-    } else if (
-      type === "assignCustomer" && permissions?.[module]?.view
-      // (role === "admin" || role === "serviceProvider" || role === "serviceProviderAdmin" || role === "serviceProviderAdminUser")
-    ) {
-      res = true;
-    }
+  //   if (type === "menu" && permissions?.[module]) {
+  if (type === "menu" && permissions?.[module]?.view) {
+    res = true;
+  } else if (type === "add" && permissions?.[module]?.add) {
+    res = true;
+  } else if (type === "change" && permissions?.[module]?.change) {
+    res = true;
+  } else if (type === "delete" && permissions?.[module]?.delete) {
+    res = true;
+  } else if (type === "view" && permissions?.[module]?.view) {
+    res = true;
+  } else if (
+    type === "assignCustomer" && permissions?.[module]?.view
+    // (role === "admin" || role === "serviceProvider" || role === "serviceProviderAdmin" || role === "serviceProviderAdminUser")
+  ) {
+    res = true;
+  }
   // }
   return res;
 }
