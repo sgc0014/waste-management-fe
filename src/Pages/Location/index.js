@@ -12,7 +12,7 @@ import {
 import moment from "moment";
 import { CheckIsItAccessible } from "../../Helper.js";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { CustomizedButton } from "../../Components";
+import { AddLocation, CustomizedButton } from "../../Components";
 import { AddGroup, AddType } from "../../Components";
 import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
@@ -493,54 +493,58 @@ function Location() {
               <Header />
             </Col>
             <Col lg={12}>
-              {visibilityAddLocationModel&&
-              <AddLocationModal
-                visibility={visibilityAddLocationModel}
-                onHide={() => setVisibilityAddLocationModel(false)}
-                createNewType={() => handleCreateNewLocationTypeShow("ADD")}
-                onCancel={() => setVisibilityAddLocationModel(false)}
-                setAddLocationBtnType={setAddLocationBtnType}
-              />}
-              {visibilityEditLocationModel&&
-              <EditLocationModal
-                visibility={visibilityEditLocationModel}
-                onSave={(locationDetails) => editLocation(locationDetails)}
-                onHide={() => setVisibilityEditLocationModel(false)}
-                createNewType={() => handleCreateNewLocationTypeShow("EDIT")}
-                onCancel={() => setVisibilityEditLocationModel(false)}
-                onDelete={(data) => {
-                  setLocationDetailsForDelete(data);
-                  setVisibilityDeleteLocationModel(true);
-                  setVisibilityEditLocationModel(false);
-                  setDeleteLocationTypeModelBase("EDIT");
-                }}
-                locationDetails={locationDetailsForEdit}
-              />}
-              {visibilityViewLocationModel&&
-              <ViewLocationModal
-                visibility={visibilityViewLocationModel}
-                onHide={() => setVisibilityViewLocationModel(false)}
-                onCancel={() => setVisibilityViewLocationModel(false)}
-                onEdit={() => {
-                  setVisibilityViewLocationModel(false);
-                  handleLocationEdit(locationDetailsForView);
-                  setVisibilityEditLocationModel(true);
-                  setLocationDetailsForView({});
-                }}
-                onDelete={(data) => {
-                  setLocationDetailsForDelete(data);
-                  setVisibilityDeleteLocationModel(true);
-                  setVisibilityViewLocationModel(false);
-                  setDeleteLocationTypeModelBase("VIEW");
-                }}
-                showGroupModal={showGroupModal}
-                setshowGroupModal={setshowGroupModal}
-                locationDetails={locationDetailsForView}
-                setLocationGroup={setLocationGroup}
-                allLocationGroup={allLocationGroup}
-                handleGroupModalClose={handleGroupModalClose}
-                handleSaveLocationGroup={handleSaveLocationGroup}
-              />}
+              {
+                visibilityAddLocationModel && 
+                <AddLocation
+                  visibility={visibilityAddLocationModel}
+                  onHide={() => setVisibilityAddLocationModel(false)}
+                  createNewType={() => handleCreateNewLocationTypeShow("ADD")}
+                  onCancel={() => setVisibilityAddLocationModel(false)}
+                  setAddLocationBtnType={setAddLocationBtnType}
+                />
+              }
+              {visibilityEditLocationModel && (
+                <EditLocationModal
+                  visibility={visibilityEditLocationModel}
+                  onSave={(locationDetails) => editLocation(locationDetails)}
+                  onHide={() => setVisibilityEditLocationModel(false)}
+                  createNewType={() => handleCreateNewLocationTypeShow("EDIT")}
+                  onCancel={() => setVisibilityEditLocationModel(false)}
+                  onDelete={(data) => {
+                    setLocationDetailsForDelete(data);
+                    setVisibilityDeleteLocationModel(true);
+                    setVisibilityEditLocationModel(false);
+                    setDeleteLocationTypeModelBase("EDIT");
+                  }}
+                  locationDetails={locationDetailsForEdit}
+                />
+              )}
+              {visibilityViewLocationModel && (
+                <ViewLocationModal
+                  visibility={visibilityViewLocationModel}
+                  onHide={() => setVisibilityViewLocationModel(false)}
+                  onCancel={() => setVisibilityViewLocationModel(false)}
+                  onEdit={() => {
+                    setVisibilityViewLocationModel(false);
+                    handleLocationEdit(locationDetailsForView);
+                    setVisibilityEditLocationModel(true);
+                    setLocationDetailsForView({});
+                  }}
+                  onDelete={(data) => {
+                    setLocationDetailsForDelete(data);
+                    setVisibilityDeleteLocationModel(true);
+                    setVisibilityViewLocationModel(false);
+                    setDeleteLocationTypeModelBase("VIEW");
+                  }}
+                  showGroupModal={showGroupModal}
+                  setshowGroupModal={setshowGroupModal}
+                  locationDetails={locationDetailsForView}
+                  setLocationGroup={setLocationGroup}
+                  allLocationGroup={allLocationGroup}
+                  handleGroupModalClose={handleGroupModalClose}
+                  handleSaveLocationGroup={handleSaveLocationGroup}
+                />
+              )}
             </Col>
           </Row>
 
@@ -772,7 +776,10 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible("change", "location") ? (
+                                    {CheckIsItAccessible(
+                                      "change",
+                                      "location"
+                                    ) ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
