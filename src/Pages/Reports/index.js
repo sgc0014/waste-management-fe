@@ -464,7 +464,7 @@ function EnhancedTableToolbar(props) {
         {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 999999999 : rows.length,
+          offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
           file_format: type,
           columns_headers: headCells.map(el => {
             if (el?.id.includes('TOTAL_BINS')) {
