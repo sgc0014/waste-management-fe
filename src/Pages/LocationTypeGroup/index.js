@@ -101,6 +101,16 @@ function LocationTypeGroup() {
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
+  const [AddLocationBtnType, setAddLocationBtnType] = useState("");
+  const [typeModalStatus, setTypeModalStatus] = useState(false);
+  const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
+    useState(false);
+  const [addLocationTypeModelBase, setAddLocationTypeModelBase] =
+    useState(false);
+  const [visibilityEditLocationModel, setVisibilityEditLocationModel] =
+    useState(false);
+  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
+    useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
 
   const handleEditModalClose = () => setshowEditModal(false);
@@ -137,6 +147,27 @@ function LocationTypeGroup() {
     dispatch(getAllCreatedByLocationGroup());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  function handleCreateNewLocationTypeShow(type) {
+    setAddLocationTypeModelBase(type);
+    if (type === "EDIT") {
+      setVisibilityEditLocationModel(false);
+    }
+    if (type === "ADD") {
+      setVisibilityAddLocationModel(false);
+    }
+    setVisibilityAddLocationTypeModel(true);
+  }
+
+    const handleAddLocationTypeHide = (type) => {
+      setVisibilityAddLocationTypeModel(false);
+      if (type === "EDIT") {
+        setVisibilityEditLocationModel(true);
+      }
+      if (type === "ADD") {
+        setVisibilityAddLocationModel(true);
+      }
+    };
 
   const handleDeleteLocation = (index) => {
     let data = [...locationTypeGroupLocation];
@@ -473,10 +504,7 @@ function LocationTypeGroup() {
                         </Form.Group>
                       </Col>
 
-                      {CheckIsItAccessible(
-                        "assignCustomer",
-                        "customer"
-                      ) && (
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
                         <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <CustomMultiSelect
@@ -619,11 +647,13 @@ function LocationTypeGroup() {
                                     <OverlayTrigger
                                       placement="right"
                                       delay={{ show: 250, hide: 400 }}
-                                      overlay={(e) => renderTooltip(e,locadata.address)}
+                                      overlay={(e) =>
+                                        renderTooltip(e, locadata.address)
+                                      }
                                     >
                                       <div className="grouped-address-cite">
-                                      <span>{locadata.address}</span>
-                                    </div>
+                                        <span>{locadata.address}</span>
+                                      </div>
                                     </OverlayTrigger>
                                     <a
                                       onClick={() =>
@@ -835,7 +865,8 @@ function LocationTypeGroup() {
                             variant=""
                             onClick={() => {
                               setFilterModal(false);
-                              setshowLocationModal(true);
+                              setVisibilityAddLocationModel(true);
+                              setTypeModalStatus(false);
                             }}
                             icon={addIconColor}
                             name="Add Location"
@@ -863,15 +894,15 @@ function LocationTypeGroup() {
                     ) : (
                       ""
                     )}
-                    {showLocationModal ? (
-                      <AddLocation
-                        show={showLocationModal}
-                        handleClose={handleLocationModalClose}
-                        handleAddType={handleAddTypeModalClose}
-                      />
-                    ) : (
-                      ""
-                    )}
+                    <AddLocation
+                      visibility={visibilityAddLocationModel}
+                      onHide={() => setVisibilityAddLocationModel(false)}
+                      createNewType={() =>
+                        handleCreateNewLocationTypeShow("ADD")
+                      }
+                      onCancel={() => setVisibilityAddLocationModel(false)}
+                      setAddLocationBtnType={setAddLocationBtnType}
+                    />
                     {showAddTypeModal ? (
                       <AddType
                         show={showAddTypeModal}
@@ -883,6 +914,19 @@ function LocationTypeGroup() {
                     )}
                   </div>
                 </div>
+                <Col lg={12}>
+                  <AddType
+                    show={visibilityAddLocationTypeModel}
+                    handleClose={() => {
+                      !typeModalStatus
+                        ? handleAddLocationTypeHide(addLocationTypeModelBase)
+                        : setVisibilityAddLocationTypeModel(false);
+                    }}
+                    handleAddLocation={() =>
+                      setVisibilityAddLocationTypeModel(false)
+                    }
+                  />
+                </Col>
                 <div className="dashboard-table location-type">
                   <Table responsive>
                     <thead>
