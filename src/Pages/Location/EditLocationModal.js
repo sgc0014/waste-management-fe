@@ -43,7 +43,7 @@ function EditLocationModel(props) {
     dispatch(getAllCustomerNamesList());
   }, []);
   useEffect(() => {
-    const customer_ids = locationDetails?.customers?.map((data) => data.id);
+    const customer_ids = locationDetails?.customer?.map((data) => data.id);
     setCustomerIds(customer_ids);
     setLocationName(locationDetails?.name);
     setLocationType(locationDetails?.type || "");
