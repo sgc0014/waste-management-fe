@@ -51,7 +51,7 @@ function AddLocationModel(props) {
         setCustomerGroups(selectedCustomerList);
 
         const customerIds = selectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
-        if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
+        if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "customer")) {
             dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
         }
     }
@@ -127,7 +127,7 @@ function AddLocationModel(props) {
                             </Form.Group>
                         </Col>
 
-                        {CheckIsItAccessible("assignCustomer", "location") && (
+                        {CheckIsItAccessible("assignCustomer", "customer") && (
                             <Col lg={12} className="my-3">
                                 <Form.Label>Assign Customer(s)</Form.Label>
                                 <CustomMultiSelect
@@ -162,7 +162,7 @@ function AddLocationModel(props) {
                                     })}
                                 </Form.Select>
                             </Form.Group>
-                            {CheckIsItAccessible("add", "location_type") && (
+                            {CheckIsItAccessible("add", "locationtype") && (
                                 <Form.Text className="text-muted my-2 d-block">
                                     <Nav.Link
                                         onClick={props.createNewType}

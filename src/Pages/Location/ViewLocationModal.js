@@ -110,7 +110,7 @@ function ViewLocationModel(props) {
               </Form.Group>
             </Col>
 
-            {CheckIsItAccessible("assignCustomer", "location") && (
+            {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Group className="mb-3">
                   <Form.Label>Assign Customer(s)</Form.Label>

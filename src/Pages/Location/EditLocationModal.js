@@ -80,7 +80,7 @@ function EditLocationModel(props) {
     setCustomerIds(customerIds)
     if (
       customerIds?.length > 0 &&
-      CheckIsItAccessible("assignCustomer", "location")
+      CheckIsItAccessible("assignCustomer", "customer")
     ) {
       dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
     }
@@ -145,7 +145,7 @@ function EditLocationModel(props) {
               </Form.Group>
             </Col>
 
-            {CheckIsItAccessible("assignCustomer", "location") && (
+            {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Group className="mb-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
@@ -187,7 +187,7 @@ function EditLocationModel(props) {
                   )}
                 </Form.Select>
               </Form.Group>
-              {CheckIsItAccessible("add", "location_type") && (
+              {CheckIsItAccessible("add", "locationtype") && (
                 <Form.Text className="text-muted my-2 d-block">
                   <Nav.Link onClick={props.createNewType}>
                     + Create New Type

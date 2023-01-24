@@ -170,7 +170,7 @@ function EditLocationTypeModal(props) {
                             </Form.Group>
                             {CheckIsItAccessible(
                                 "assignCustomer",
-                                "location_type"
+                                "locationtype"
                             ) && (
                                     <Col lg={12} className="my-3">
                                         <Form.Label>Assign Customer(s)</Form.Label>
