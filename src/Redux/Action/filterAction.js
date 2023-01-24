@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import _, { uniqBy } from 'lodash';
 
 import {
   FAVORITE_DASHBOARD_DELETE_FAIL,
@@ -117,7 +117,7 @@ export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
 
 export const fetchMarker = (data) => ({
   type: FETCH_MARKER,
-  payload: data
+  payload: uniqBy(data, 'EVENT_ID')
 });
 export const fetchZone = (data) => ({
   type: FETCH_ZONE_POLYGON,
