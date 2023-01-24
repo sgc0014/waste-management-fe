@@ -474,16 +474,10 @@ function EnhancedTableToolbar(props) {
           offset: allEvents ? 999999999 : rows.length,
           file_format: type,
           columns_headers: headCells.map(el => {
-            if (el?.id.includes('START')) {
+            if (el?.id.includes('TOTAL_BINS')) {
               return {
                 ...el,
-                id: 'EVENT_START'
-              }
-            }
-            if (el?.id.includes('END')) {
-              return {
-                ...el,
-                id: 'EVENT_END'
+                id: 'BIN_UNIQUE'
               }
             }
             return el
