@@ -50,7 +50,7 @@ function AddLocationTypeModal(props) {
                 name: locationTypeName,
                 attribute: locationTypeAttribute,
                 description: locationDescription,
-                customers: customerIds,
+                customer: customerIds,
             };
 
             dispatch(saveLocationType(locationTypesDetailsJson));

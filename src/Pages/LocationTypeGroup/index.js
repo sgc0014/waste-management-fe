@@ -39,7 +39,7 @@ import {
   getAllCreatedByLocationGroup,
   getAllLocation,
 } from "../../Redux/Action/locationAction.js";
-import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import { getAllCustomerNamesList, getAllCustomers } from "../../Redux/Action/userAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import "react-toastify/dist/ReactToastify.css";
@@ -60,6 +60,7 @@ function LocationTypeGroup() {
     allLocation,
     successUpdatedSingleLocationGroup,
     successSelectedDeleteLocationGroup,
+    successAddLocation,
     createdByLocationGroupList,
   } = useSelector((state) => state.locationReducer);
   const { total = 0, page = 1 } = allLocationGroup;
@@ -382,6 +383,16 @@ function LocationTypeGroup() {
     const Ids = SelectedLocationGroup.join(",");
     dispatch(deleteSelectedLocationGroups(Ids));
   };
+
+      useEffect(() => {
+        if (successAddLocation.status === 201) {
+          toast.success("Location Added Sucessfully.");
+          if (!(AddLocationBtnType === "save&add")) {
+            setVisibilityAddLocationModel(false);
+          }
+          dispatch(setInitialVal());
+        } // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [successAddLocation]);
 
   useEffect(() => {
     if (successSelectedDeleteLocationGroup === 204) {
@@ -867,6 +878,7 @@ function LocationTypeGroup() {
                               setFilterModal(false);
                               setVisibilityAddLocationModel(true);
                               setTypeModalStatus(false);
+                              dispatch(getAllCustomerNamesList());
                             }}
                             icon={addIconColor}
                             name="Add Location"

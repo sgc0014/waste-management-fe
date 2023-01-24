@@ -237,13 +237,13 @@ function Location() {
     }
   };
 
-  // useEffect(() => {
-  //   if (successUpdateLocation) {
-  //     toast.success("Location Updated Sucessfully.");
-  //     dispatch(getLocationDetail(1, PageSize, "", ""));
-  //     setVisibilityEditLocationModel(false);
-  //   }
-  // }, [successUpdateLocation]);
+  useEffect(() => {
+    if (successUpdateLocation) {
+      toast.success("Location Updated Sucessfully.");
+      dispatch(getLocationDetail(1, PageSize, "", ""));
+      setVisibilityEditLocationModel(false);
+    }
+  }, [successUpdateLocation]);
 
   useEffect(() => {
     if (successAddLocationToGroup?.id) {
@@ -348,11 +348,12 @@ function Location() {
       dispatch(
         updateLocationDetail(locationDetailsForEdit?.id, locationDetailsJson)
       );
-      if (successUpdateLocation) {
-        toast.success("Location Updated Sucessfully.");
-        dispatch(getLocationDetail(1, PageSize, "", ""));
-        setVisibilityEditLocationModel(false);
-      }
+      // if (successUpdateLocation) {
+      //   toast.success("Location Updated Sucessfully.");
+      //   setVisibilityEditLocationModel(false);
+      //   dispatch(getLocationDetail(1, PageSize, "", ""));
+        
+      // }
     }
   }
   // End Edit Location function

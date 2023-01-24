@@ -35,15 +35,14 @@ import ViewLocationTypeModel from './ViewLocationTypeModel';
 import DeleteAllLocationTypeModel from "./DeleteAllLocationModel";
 import DeleteLocationTypeModel from './DeleteLocationModel';
 import FilterLocationTypeModel from "./FilterLocationTypeModel";
+import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 
 let PageSize = 10;
 function LocationTypes() {
   const dispatch = useDispatch();
 
-  const {
-    allLocationType,
-    successAddLocationType,
-  } = useSelector((state) => state.locationReducer);
+  const { allLocationType, successAddLocationType, successAddLocation } =
+    useSelector((state) => state.locationReducer);
 
   const { total = 0, page = 1 } = allLocationType;
 
@@ -100,6 +99,16 @@ function LocationTypes() {
     setSelectedLocationTypeCount(0);
     setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
+
+    useEffect(() => {
+      if (successAddLocation.status === 201) {
+        toast.success("Location Added Sucessfully.");
+        if (!(AddLocationBtnType === "save&add")) {
+          setVisibilityAddLocationModel(false);
+        }
+        dispatch(setInitialVal());
+      } // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [successAddLocation]);
 
   useEffect(() => {
     setVisibilityDeleteButton(Boolean(selectedLocationTypeCount));
@@ -351,6 +360,7 @@ function LocationTypes() {
                               setVisibilityFilterModel(false);
                               setVisibilityAddLocationModel(true);
                               setTypeModalStatus(false);
+                              dispatch(getAllCustomerNamesList());
                             }}
                           />
                         )}

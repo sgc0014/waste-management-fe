@@ -91,7 +91,7 @@ function AddLocation(props) {
       longitude: lng,
       geofence_radius: geofenceRadius,
       type: locationType,
-      customers: customerIds,
+      customer: customerIds,
     };
   };
 
