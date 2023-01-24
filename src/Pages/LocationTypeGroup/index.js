@@ -944,8 +944,8 @@ function LocationTypeGroup() {
                                               data.id
                                             );
                                             setCustomers([]);
-                                            dispatch(getAllCustomers());
-                                            dispatch(getLocationDetail());
+                                            // dispatch(getAllCustomers());
+                                            // dispatch(getLocationDetail());
                                             // setCustomersOptions([]);
                                           }}
                                         >

@@ -38,7 +38,7 @@ const AddLocation = (props) => {
   // const [getAccessToken, setAccessToken] = useState("");
   const [post] = React.useState(null);
   const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [CustomerGroups, setCustomerGroups] = useState("");
+  const [CustomerGroups, setCustomerGroups] = useState([]);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
 
   useEffect(() => {
@@ -63,7 +63,7 @@ const AddLocation = (props) => {
       temp.push({
         id: data.id,
         name: data.customer_name,
-        label: data.customer_name,
+        // label: data.customer_name,
       });
     });
     setCustomersOptions(temp);
@@ -280,7 +280,7 @@ const AddLocation = (props) => {
                       })}
                     </Form.Select>
                   </Form.Group>
-                  {CheckIsItAccessible("add", "location_type") && (
+                  {CheckIsItAccessible("add", "locationtype") && (
                     <Form.Text
                       onClick={showEditModal}
                       className="text-muted my-2 d-block"
@@ -372,7 +372,7 @@ const AddLocation = (props) => {
                   </p>
                 </Col>
 
-                {CheckIsItAccessible("assignCustomer", "location") && (
+                {CheckIsItAccessible("assignCustomer", "customer") && (
                   <Col lg={12} className="my-3">
                     <Form.Label>Assign Customer(s)</Form.Label>
                     <CustomMultiSelect
