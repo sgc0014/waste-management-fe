@@ -345,7 +345,7 @@ export const getAllCreatedByLocationGroup = () => (dispatch) => {
 // update single location group
 export const updateSingleLocationTypeDetails = (id, data) => (dispatch) => {
   axios
-    .put(`location/accessSingleLocationType/${id}/`, data)
+    .put(`location/updateSingleLocationType/${id}/`, data)
     .then((response) => dispatch({
       type: EDIT_LOCATION_TYPE_SUCCESS,
       payload: response

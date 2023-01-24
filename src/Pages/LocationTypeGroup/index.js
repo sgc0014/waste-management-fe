@@ -610,10 +610,7 @@ function LocationTypeGroup() {
                               locationTypeGroupLocation.map(
                                 (locadata, index) => (
                                   <div className="grouped-locations-list">
-                                    <h3>{locadata.name}</h3>
-                                    {console.log("lol test 132154", locadata)}
-                                   
-
+                                    <h3>{locadata.name}</h3>                                   
                                     {/* <Tooltip id="tooltip" title={locadata.address}>
                                       <div className="grouped-address-cite">
                                         <span>{locadata.address}</span>
@@ -910,8 +907,7 @@ function LocationTypeGroup() {
                       {allLocationGroup?.results?.length > 0 ? (
                         allLocationGroup?.results?.map((data, index) => {
                           return (
-                            <>
-                              <tr>
+                              <tr key={index}>
                                 <td>
                                   <Form.Check
                                     className="table-check-box"
@@ -945,7 +941,7 @@ function LocationTypeGroup() {
                                 <td>{data?.created_by?.username}</td>
                                 <td>
                                   <p className="date-data">
-                                    {moment(data.updatedAt).format(
+                                    {moment(data.updated_at).format(
                                       "DD-MM-YYYY hh:mm:ss"
                                     )}
                                   </p>
@@ -1016,7 +1012,6 @@ function LocationTypeGroup() {
                                   </Dropdown>
                                 </td>
                               </tr>
-                            </>
                           );
                         })
                       ) : (

@@ -21,8 +21,6 @@ import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
-  console.log("lol test",locationDetails)
-
   const dispatch = useDispatch();
   const { allLocationType } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);

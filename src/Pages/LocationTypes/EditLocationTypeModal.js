@@ -78,7 +78,7 @@ function EditLocationTypeModal(props) {
     function handleSaveLocationTypeDetails() {
         const isValidLocationTypeDetails = validateLocationTypeDetails({ locationTypeName, locationTypeAttribute });
 
-        const customerIds = customerGroups.map((customerGroup) => customerGroup.id);
+        const customerIds = customerGroups?.map((customerGroup) => customerGroup?.id);
         const locationTypeDetailsJson = generateLocationTypeDetailsJson({
             locationTypeName,
             locationTypeAttribute,
@@ -87,13 +87,7 @@ function EditLocationTypeModal(props) {
         });
 
         if (isValidLocationTypeDetails) {
-
             dispatch(updateSingleLocationTypeDetails(locationTypeDetails?.id, locationTypeDetailsJson));
-
-            if (successUpdateLocationType) {
-                toast.success("Location Type Updated Successfully.");
-                props.onSave()
-            }
         }
     }
 
