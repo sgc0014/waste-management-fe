@@ -50,7 +50,7 @@ function AddLocationTypeModal(props) {
                 name: locationTypeName,
                 attribute: locationTypeAttribute,
                 description: locationDescription,
-                customers: customerIds,
+                customer: customerIds,
             };
 
             dispatch(saveLocationType(locationTypesDetailsJson));
@@ -119,7 +119,7 @@ function AddLocationTypeModal(props) {
                                 </FloatingLabel>
                             </Form.Group>
                         </Col>
-                        {CheckIsItAccessible("assignCustomer", "location_type") && (
+                        {CheckIsItAccessible("assignCustomer", "locationtype") && (
                             <Col lg={12} className="my-3">
                                 <Form.Label>Assign Customer(s)</Form.Label>
                                 <CustomMultiSelect

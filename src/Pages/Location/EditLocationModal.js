@@ -21,7 +21,6 @@ import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
-
   const dispatch = useDispatch();
   const { allLocationType } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
@@ -36,7 +35,7 @@ function EditLocationModel(props) {
   const [customerIds, setCustomerIds] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
   useEffect(() => {
-    if(customerIds.length)
+    if(customerIds?.length)
     dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
   }, [customerIds]);
 
@@ -44,7 +43,7 @@ function EditLocationModel(props) {
     dispatch(getAllCustomerNamesList());
   }, []);
   useEffect(() => {
-    const customer_ids = locationDetails?.customers?.map((data) => data.id);
+    const customer_ids = locationDetails?.customer?.map((data) => data.id);
     setCustomerIds(customer_ids);
     setLocationName(locationDetails?.name);
     setLocationType(locationDetails?.type || "");
@@ -80,10 +79,10 @@ function EditLocationModel(props) {
     );
     setCustomerIds(customerIds)
     if (
-      customerIds.length > 0 &&
-      CheckIsItAccessible("assignCustomer", "location")
+      customerIds?.length > 0 &&
+      CheckIsItAccessible("assignCustomer", "customer")
     ) {
-      dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
+      dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
     }
   };
 
@@ -146,7 +145,7 @@ function EditLocationModel(props) {
               </Form.Group>
             </Col>
 
-            {CheckIsItAccessible("assignCustomer", "location") && (
+            {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Group className="mb-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
@@ -188,7 +187,7 @@ function EditLocationModel(props) {
                   )}
                 </Form.Select>
               </Form.Group>
-              {CheckIsItAccessible("add", "location_type") && (
+              {CheckIsItAccessible("add", "locationtype") && (
                 <Form.Text className="text-muted my-2 d-block">
                   <Nav.Link onClick={props.createNewType}>
                     + Create New Type

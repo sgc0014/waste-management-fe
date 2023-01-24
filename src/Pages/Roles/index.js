@@ -177,6 +177,10 @@ const Roles = () => {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateRole]);
 
+  const getObjectEntryArray = (data) => {
+     return data? Object?.entries(data): []
+  }
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -189,7 +193,7 @@ const Roles = () => {
               <Row>
                 {allRoles?.results?.map((data) => {
                   var roleCount = 0;
-                  Object.entries(data?.role_permissions).forEach(([key, val]) => {
+                  getObjectEntryArray(data?.role_permissions).forEach(([key, val]) => {
                     if (
                       isEmpty(data?.role_permissions?.[key]) &&
                       data?.role_permissions?.[key]

@@ -494,7 +494,7 @@ function ZoneGroup() {
                         </Form.Group>
                       </Col>
 
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <CustomMultiSelect
@@ -609,7 +609,7 @@ function ZoneGroup() {
                         ""
                       )}
 
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
                         <Col lg={12} className="my-3">
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <CustomMultiSelect
@@ -781,7 +781,7 @@ function ZoneGroup() {
                         <div>
                           <span>{CheckboxListCount}</span> Selected
                         </div>
-                        {CheckIsItAccessible("delete", "zone_group") && (
+                        {CheckIsItAccessible("delete", "zonegroup") && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -793,7 +793,7 @@ function ZoneGroup() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "zone_group") && (
+                        {CheckIsItAccessible("add", "zonegroup") && (
                           <Button
                             variant=""
                             className="btn btn-fill"
@@ -886,7 +886,7 @@ function ZoneGroup() {
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible(
                                       "view",
-                                      "zone_group"
+                                      "zonegroup"
                                     ) && (
                                         <Dropdown.Item
                                           href="#"
@@ -898,8 +898,8 @@ function ZoneGroup() {
                                         </Dropdown.Item>
                                       )}
                                     {CheckIsItAccessible(
-                                      "edit",
-                                      "zone_group"
+                                      "change",
+                                      "zonegroup"
                                     ) && (
                                         <Dropdown.Item
                                           href="#"
@@ -912,7 +912,7 @@ function ZoneGroup() {
                                       )}
                                     {CheckIsItAccessible(
                                       "delete",
-                                      "zone_group"
+                                      "zonegroup"
                                     ) && (
                                         <Dropdown.Item
                                           href="#"

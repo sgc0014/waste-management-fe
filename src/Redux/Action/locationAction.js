@@ -53,7 +53,7 @@ export const getAllLocation = (allLocation) => {
 export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
   try {
     axios
-      .put(`location/accessSingleLocation/${id}/`, locationDetailsJson)
+      .put(`location/updateSingleLocation/${id}/`, locationDetailsJson)
       .then((response) => {
         return dispatch({ type: EDIT_LOCATION_SUCCESS, payload: response });
       });
@@ -122,7 +122,7 @@ export const getSingleLocationGroupDetail = (SingleLocationGroup) => {
 // update single location group
 export const updateSingleLocationGroup = (id, data) => (dispatch) =>
   axios
-    .put("/location/accessSingleLocationGroup/" + id + "/", data)
+    .put("/location/updateSingleLocationGroup/" + id + "/", data)
     .then((response) => dispatch(successUpdateLocationGroup(response.status)));
 
 export const successUpdateLocationGroup = (updateSingleLocationGroup) => {
@@ -182,7 +182,7 @@ export const getSavedLocationGroup = (AddedLocationGroup) => {
 // Delete location by id
 export const deleteLocationByModelId = (id) => (dispatch) =>
   axios
-    .delete(`location/accessSingleLocation/${id}/`)
+    .delete(`location/deleteSingleLocation/${id}/`)
     .then((response) => dispatch(getdeleteLocationByModelId(response.status)));
 
 export const getdeleteLocationByModelId = (deleteLocationById) => {
@@ -192,7 +192,7 @@ export const getdeleteLocationByModelId = (deleteLocationById) => {
 // Delete location type
 export const deleteLocationType = (id) => (dispatch) =>
   axios
-    .delete(`location/accessSingleLocationType/${id}/`)
+    .delete(`location/deleteSingleLocationType/${id}/`)
     .then((response) => dispatch(getdeleteLocationType(response.status)));
 
 export const getdeleteLocationType = (deleteLocationType) => {
@@ -202,7 +202,7 @@ export const getdeleteLocationType = (deleteLocationType) => {
 // Delete location group
 export const deleteLocationGroup = (id) => (dispatch) =>
   axios
-    .delete(`location/accessSingleLocationGroup/${id}/`)
+    .delete(`location/deleteSingleLocationGroup/${id}/`)
     .then((response) => dispatch(getdeleteLocationGroup(response.status)));
 
 export const getdeleteLocationGroup = (deleteLocationGroup) => {
@@ -345,7 +345,7 @@ export const getAllCreatedByLocationGroup = () => (dispatch) => {
 // update single location group
 export const updateSingleLocationTypeDetails = (id, data) => (dispatch) => {
   axios
-    .put(`location/accessSingleLocationType/${id}/`, data)
+    .put(`location/updateSingleLocationType/${id}/`, data)
     .then((response) => dispatch({
       type: EDIT_LOCATION_TYPE_SUCCESS,
       payload: response
