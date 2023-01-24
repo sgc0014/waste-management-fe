@@ -1,7 +1,28 @@
 import axios1 from "axios";
 import axios from "../../axiosConfig.js";
-import { GET_PROFILE_DETAILS, LOGIN, LOGIN_FAIL, LOGOUT, POST_UPDATE_PROFILE_DETAILS, UPDATE_PROFILE_PICTURE } from "./types";
+import { GET_PROFILE_DETAILS, GET_USER_SESSION_DETAIL_FAILURE, GET_USER_SESSION_DETAIL_START, GET_USER_SESSION_DETAIL_SUCCESS, LOGIN, LOGIN_FAIL, LOGOUT, POST_UPDATE_PROFILE_DETAILS, UPDATE_PROFILE_PICTURE } from "./types";
 import { Buffer } from "buffer";
+
+export const fetchUserSession = () => (dispatch) => {
+  dispatch(fetchUserSessionStart())
+  axios
+    .get(process.env.REACT_APP_BASE_API_URL + `user/user_live_data/`)
+    .then((response) => {
+      dispatch(fetchUserSessionSuccess(response.data))
+
+    })
+    .catch((e) => dispatch(fetchUserSessionFail(e.response)));
+
+};
+export const fetchUserSessionStart = () => {
+  return { type: GET_USER_SESSION_DETAIL_START };
+};
+export const fetchUserSessionSuccess = (data) => {
+  return { type: GET_USER_SESSION_DETAIL_SUCCESS, payload: data };
+};
+export const fetchUserSessionFail = (data) => {
+  return { type: GET_USER_SESSION_DETAIL_FAILURE, payload: data };
+};
 // login action
 export const login = (data) => (dispatch) => {
   axios1
@@ -18,6 +39,9 @@ const getLoginResponse = (res) => {
     localStorage.setItem("token", res.data.token.access);
     localStorage.setItem("profileImage", res.data.profile_image);
     localStorage.setItem("licence_plate", JSON.stringify(res.data.liscense_plate));
+    localStorage.setItem("city_output", JSON.stringify(res.data.city_output));
+    localStorage.setItem("zone_output", JSON.stringify(res.data.zone_output));
+
     let base64Url = res.data.token.access.split(".")[1]; // token you get
     let base64 = base64Url.replace("-", "+").replace("_", "/");
     let decodedData = JSON.parse(

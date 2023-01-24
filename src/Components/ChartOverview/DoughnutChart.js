@@ -22,7 +22,7 @@ import Doughnut2D from 'fusioncharts/viz/doughnut2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart, onClickChart1 } from '../../Redux/Action/filterAction';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -37,19 +37,6 @@ const MenuProps = {
     }
   }
 };
-
-const names = [
-  'Last Week',
-  'Van Henry',
-  'April Tucker',
-  'Ralph Hubbard',
-  'Omar Alexander',
-  'Carlos Abbott',
-  'Miriam Wagner',
-  'Bradley Wilkerson',
-  'Virginia Andrews',
-  'Kelly Snyder'
-];
 
 function getStyles(name, personName, theme) {
   return {
@@ -122,7 +109,7 @@ export default function CardOverview({
   };
 
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={total}>
       <CardContent>
         <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
@@ -152,6 +139,7 @@ export default function CardOverview({
         dataSource={{
           chart: {
             ...chartConfig,
+            "showPlotBorder": "2",
             showLabels: '0',
             showValues: '0',
             plotToolText: '$label, $dataValue <br> $percentValue of total'
@@ -174,6 +162,8 @@ export default function CardOverview({
           vertical: 'top',
           horizontal: 'right'
         }}
+        disableScrollLock={true}
+        
       >
         <Box sx={{ p: 1 }}>
           <Typography sx={{ p: 2 }}>Filter Option</Typography>

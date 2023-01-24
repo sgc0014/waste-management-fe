@@ -9,6 +9,8 @@ import {
   Modal,
   Table,
   Dropdown,
+  OverlayTrigger,
+  Tooltip,
 } from "react-bootstrap";
 import { CustomizedButton } from "../../Components";
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -22,6 +24,10 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import LocationClose from "../../assets/images/close.svg";
 import "../../Css/LocationTypeGroup.css";
 import { AddLocation, AddType, AddGroup } from "../../Components";
+import "bootstrap/dist/css/bootstrap.min.css";
+// import "../../App.css";
+// import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
+
 import {
   deleteLocationGroup,
   getLocationGroupsList,
@@ -39,7 +45,7 @@ import { useDispatch, useSelector } from "react-redux";
 import "react-toastify/dist/ReactToastify.css";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import { Tooltip } from "@mui/material";
+// import { Tooltip } from "@mui/material";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce";
 let PageSize = 10;
@@ -132,14 +138,14 @@ function LocationTypeGroup() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleDeleteLocation=(index)=>{
+  const handleDeleteLocation = (index) => {
     let data = [...locationTypeGroupLocation];
     delete data[index];
     var filtered = data.filter(function (el) {
       return el != null;
     });
     setLocationTypeGroupLocation(filtered);
-  }
+  };
   //End Location Type Group
 
   useEffect(() => {
@@ -385,6 +391,12 @@ function LocationTypeGroup() {
     } else setFilterModal(false);
   };
 
+  const renderTooltip = (props,text) => (
+    <Tooltip id="button-tooltip" className="tool-tip-z-index" {...props}>
+      {text}
+    </Tooltip>
+  );
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -573,6 +585,25 @@ function LocationTypeGroup() {
                           className="mb-3 zone-type-created"
                           controlId=""
                         >
+                          {/* <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={renderTooltip}
+                          >
+                            <span>iasdbcuidcuidbuicb</span>
+                          </OverlayTrigger> */}
+
+                          {/* <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={renderTooltip}
+                          >
+                            <img
+                              src={ProjaxLogo}
+                              alt=""
+                            />
+                          </OverlayTrigger> */}
+
                           <Form.Label>Grouped Locations</Form.Label>
                           <div className="grouped-locations-box">
                             {locationTypeGroupLocation.length > 0 &&
@@ -580,14 +611,27 @@ function LocationTypeGroup() {
                                 (locadata, index) => (
                                   <div className="grouped-locations-list">
                                     <h3>{locadata.name}</h3>
-                                    <Tooltip title={locadata.address}>
+                                    {console.log("lol test 132154", locadata)}
+                                   
+
+                                    {/* <Tooltip id="tooltip" title={locadata.address}>
                                       <div className="grouped-address-cite">
                                         <span>{locadata.address}</span>
                                       </div>
-                                    </Tooltip>
-
+                                    </Tooltip> */}
+                                    <OverlayTrigger
+                                      placement="right"
+                                      delay={{ show: 250, hide: 400 }}
+                                      overlay={(e) => renderTooltip(e,locadata.address)}
+                                    >
+                                      <div className="grouped-address-cite">
+                                      <span>{locadata.address}</span>
+                                    </div>
+                                    </OverlayTrigger>
                                     <a
-                                      onClick={() => handleDeleteLocation(index)}
+                                      onClick={() =>
+                                        handleDeleteLocation(index)
+                                      }
                                       className="location-list-close-icon"
                                     >
                                       <img src={LocationClose} alt="" />
@@ -977,7 +1021,7 @@ function LocationTypeGroup() {
                         })
                       ) : (
                         <tr>
-                          <td colspan="7">
+                          <td colSpan="7">
                             <div className="no-record-found">
                               <p>no record found</p>
                             </div>

@@ -27,17 +27,21 @@ import axios from '../../axiosConfig1';
 export const onClickChart = (label, name) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   if (filterState[name].includes(label)) {
-    dispatch(
-      setFilter({
-        name: name,
-        value: filterState[name].filter((el) => el !== String(label))
-      })
-    );
+
+    //if filterState[name] === 1 it means solo vechile is selected so reset it
+    if (filterState[name].length > 1) {
+      dispatch(setFilter({ name: name, value: [label] }));
+
+    } else {
+      dispatch(setFilter({ name: name, value: [] }));
+
+    }
   } else {
     dispatch(setFilter({ name: name, value: [label] }));
   }
   dispatch(filterStart());
 };
+
 export const setFilter = (data) => ({
   type: SET_FILTER,
   payload: data
@@ -84,20 +88,25 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
 
   const { selectedDate } = filterState;
+  let cid;
+  if (authState?.AuthData && !authState?.AuthData?.is_admin) {
+    cid = authState?.AuthData?.user_id ?? undefined
+  }
+
 
   const filterParams = {
     occurence_from: selectedDate?.dateFrom ?? '1000-01-01',
-    occurence_to: selectedDate?.dateTo ?? '3000-01-01'
+    occurence_to: selectedDate?.dateTo ?? '3000-01-01',
+    cid: cid
   };
   try {
-    console.log()
     if (
       !authState?.AuthData?.is_admin ||
       !authState?.AuthData?.is_customer_admin
     ) {
 
-      const finalVechile = !!authState?.AuthData?.liscense_plate
-        ? authState?.AuthData?.liscense_plate.reduce(
+      const finalVechile = !!authState?.userFilterData?.liscense_plate
+        ? authState?.userFilterData?.liscense_plate.reduce(
           (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
         )
         : undefined;
@@ -107,19 +116,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         return;
       }
 
-      const [cityResponse, zoneResponse] = await Promise.all([
-        axios.get(`api/city_list`, {
-          params: {
-            ...filterParams,
-            plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
-            cid: 1 ?? undefined
-          }
-        }),
+      const [zoneResponse] = await Promise.all([
         axios.get(`api/zone_list`, {
           params: {
             ...filterParams,
             plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
-            cid: 1 ?? undefined
+            cid: authState?.AuthData?.user_id ?? undefined
           },
 
 
@@ -127,19 +129,21 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
       ]);
 
-
+      const allCity = !!authState?.userFilterData.city_output
+        ? authState?.userFilterData.city_output.map(data => data?.name) : []
+      const cityPolygon = !!authState?.userFilterData.city_output.length ? authState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
+      console.log("cityPolygon", cityPolygon, allCity)
+      dispatch(fetchCity(cityPolygon));
       dispatch(
         fetchDefaultSuccess({
-          destinations: cityResponse?.data,
+          destinations: _.uniq(allCity),
           zones: zoneResponse?.data,
-          vechiles: _.uniq(authState?.AuthData?.liscense_plate)
+          vechiles: _.uniq(authState?.userFilterData.liscense_plate)
         })
       );
     } else {
-      const [cityResponse, zoneResponse, vechileResponse] = await Promise.all([
-        axios.get(`api/city_list`, {
-          params: filterParams
-        }),
+      const [zoneResponse, vechileResponse] = await Promise.all([
+
         axios.get(`api/zone_list`, {
           params: filterParams
         }),
@@ -147,10 +151,13 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           params: filterParams
         })
       ]);
-
+      const allCity = !!authState?.userFilterData.city_output
+        ? authState?.userFilterData.city_output.map(data => data?.name) : []
+      const cityPolygon = !!authState?.userFilterData.city_output.length ? authState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
+      dispatch(fetchCity(cityPolygon));
       dispatch(
         fetchDefaultSuccess({
-          destinations: cityResponse?.data,
+          destinations: allCity,
           zones: zoneResponse?.data,
           vechiles: vechileResponse?.data
         })
@@ -205,10 +212,10 @@ export const filterQueryParams = (authState, filterState,) => {
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
-    : !!zones.length ? zones.reduce((f, s) => `${f}','${s}`) : undefined;
+    : undefined;
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : !!destinations.length ? destinations.reduce((f, s) => `${f}','${s}`) : undefined;
+    : undefined;
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce(
@@ -231,7 +238,7 @@ export const filterQueryParams = (authState, filterState,) => {
     : undefined;
   const params = {
     bin_type: 'Waste_Bin_Lift',
-    // zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
@@ -264,7 +271,7 @@ export const filterQueryParams = (authState, filterState,) => {
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
     show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined,
-    group_by: group_by ? group_by?.value : undefined
+    group_by: group_by ? group_by?.value : undefined,
   };
 
   return params;
@@ -287,18 +294,17 @@ export const filterStart = () => async (dispatch, getState) => {
       filterResponse,
       averageResponse,
       vechilePerformanceResponse,
-      cityResponse,
       zoneResponse
 
     ] = await Promise.all([
       axios.get(`api/lift_count`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
+        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
 
       }),
       axios.get(`api/bin_count`, {
         params: {
           ...queryParams,
-          cid: 1 ?? undefined
+          cid: authState?.AuthData?.user_id ?? undefined
         },
 
       }),
@@ -307,33 +313,26 @@ export const filterStart = () => async (dispatch, getState) => {
           ...queryParams,
           page: 1,
           offset: 100,
-          cid: 1 ?? undefined
+          cid: authState?.AuthData?.user_id ?? undefined
         }
       }),
       axios.get(`api/filter`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
+        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
 
       }),
       axios.get(`api/avg_bin_lift`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
+        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
 
       }),
       axios.get(`api/vehicle_performance`, {
-        params: { ...queryParams, cid: 1 ?? undefined },
+        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
 
       }),
-      axios.get(`api/city_polygon_list`, {
-        params: {
-          ...queryParams,
-          cid: 1 ?? undefined
-        },
 
-
-      }),
       axios.get(`api/zone_polygon_list`, {
         params: {
           ...queryParams,
-          cid: 1 ?? undefined
+          cid: authState?.AuthData?.user_id ?? undefined
         },
 
       }),
@@ -389,7 +388,14 @@ export const filterStart = () => async (dispatch, getState) => {
     let sizeData = filterResponse?.data?.Size ?? [];
 
     dispatch(fetchMarker(mapResponse?.data));
-    dispatch(fetchCity(cityResponse?.data));
+
+  
+    // filterState?.destinations
+    const filteredCity = !!filterState?.selectedCity.length && authState?.userFilterData?.city_output.length ? _.filter(authState?.userFilterData?.city_output, (el) => filterState?.selectedCity.includes(el?.name)) : []
+    const cityPolygon = !!filteredCity.length ? filteredCity.map(data => data?.city_coordinates) : []
+
+    console.log('mew cityPolygon', cityPolygon, filteredCity)
+    dispatch(fetchCity(cityPolygon));
     dispatch(fetchZone(zoneResponse?.data));
 
 
@@ -440,7 +446,9 @@ export const filterReport =
             page: page ?? reportsData.page,
             offset: offset ?? reportsData.limit,
             order,
-            sort
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+
           }
         });
 
@@ -451,7 +459,9 @@ export const filterReport =
             page: page ?? reportsData.page,
             limit: offset ?? reportsData.limit,
             order,
-            sort
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+
           })
         );
       } catch (error) {
