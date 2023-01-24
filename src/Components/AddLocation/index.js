@@ -13,8 +13,9 @@ import {
   getLocationTypesList,
   setInitialVal,
   saveLocation,
+  getLocationTypesListByCustomer,
 } from "../../Redux/Action/locationAction.js";
-import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import { getAllCustomerNamesList, getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomMultiSelect from "../CustomMultiSelect/CustomMultiSelect";
 
 const AddLocation = (props) => {
@@ -24,7 +25,9 @@ const AddLocation = (props) => {
   const { allLocationType, successAddLocation } = useSelector(
     (state) => state.locationReducer
   );
-  const { allCustomer } = useSelector((state) => state.userReducer);
+  const { allCustomer, allCustomerNamesList } = useSelector(
+    (state) => state.userReducer
+  );
   const dispatch = useDispatch();
   const [Name, setName] = useState("");
   const [Address, setAddress] = useState("");
@@ -39,6 +42,7 @@ const AddLocation = (props) => {
   const [post] = React.useState(null);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [CustomerGroups, setCustomerGroups] = useState([]);
+  const [EditCustomerGroups, setEditCustomerGroups] = useState([]);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
 
   useEffect(() => {
@@ -71,9 +75,30 @@ const AddLocation = (props) => {
 
   useEffect(() => {
     dispatch(getLocationTypesList());
+    dispatch(getAllCustomerNamesList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const handleAssignCustomer = (selectedCustomerList = [], mode = "ADD") => {
+    switch (mode) {
+      case "ADD":
+        setCustomerGroups(selectedCustomerList);
+        break;
+      case "EDIT":
+        setEditCustomerGroups(selectedCustomerList);
+        break;
+    }
+
+    const customerIds = selectedCustomerList.map(
+      (selectedCustomerDetails) => selectedCustomerDetails.id
+    );
+    if (
+      customerIds.length > 0 &&
+      CheckIsItAccessible("assignCustomer", "customer")
+    ) {
+      dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
+    }
+  };
   const handleAddNewType = () => {
     handleAddType();
     handleClose();
@@ -216,8 +241,12 @@ const AddLocation = (props) => {
       dispatch(getAllCustomers());
       dispatch(getLocationDetail());
       dispatch(setInitialVal());
-    }
-    else if (successAddLocation.status === 409 || successAddLocation.status === 404 || successAddLocation.status === 400 || successAddLocation.status === 500) {
+    } else if (
+      successAddLocation.status === 409 ||
+      successAddLocation.status === 404 ||
+      successAddLocation.status === 400 ||
+      successAddLocation.status === 500
+    ) {
       toast.error(successAddLocation.data.detail);
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -231,7 +260,7 @@ const AddLocation = (props) => {
       ...coords,
       ...updatedValue,
     }));
-  }
+  };
 
   return (
     <>
@@ -243,7 +272,7 @@ const AddLocation = (props) => {
           <Modal.Body>
             <Form>
               <Row>
-                <Col lg={6}>
+                <Col lg={12}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>
                       Name <span className="require-star">*</span>{" "}
@@ -258,7 +287,19 @@ const AddLocation = (props) => {
                     />
                   </Form.Group>
                 </Col>
-                <Col lg={6}>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <Col lg={12} className="my-3">
+                    <Form.Label>Assign Customer(s)</Form.Label>
+                    <CustomMultiSelect
+                      options={allCustomerNamesList}
+                      displayValue="customer_name"
+                      selectedValues={CustomerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
+                    />
+                  </Col>
+                )}
+                <Col lg={12}>
                   <Form.Group className=" " controlId="">
                     <Form.Label>
                       Location Type <span className="require-star">*</span>{" "}
@@ -307,28 +348,25 @@ const AddLocation = (props) => {
                   </Form.Group>
                 </Col>
                 <Col lg={12}>
-                  <Form.Label>
-                    Address <span className="require-star">*</span>{" "}
-                  </Form.Label>
-                  {/* <Form.Control
-                    type="name"
-                    placeholder=""
-                    // defaultValue={Address}
-                    value={Address}
-                    onChange={(e) => autosuggest(e)}
-                  /> */}
-                  <GoogleSearchBox handleAddressCoords={handleAddressCoords} address={Address} setAddress={setAddress} />
-                  {/* <FontAwesomeIcon icon="fad fa-location" /> */}
-
-                  <Button
-                    text="Allow access"
-                    tone=""
-                    onClick={requestLocation}
-                    className="locationicon"
-                  >
-                    <img src={locationicon} alt="" />
-                  </Button>
-
+                  <div className="address-field">
+                    <Form.Label>
+                      Address <span className="require-star">*</span>
+                    </Form.Label>
+                    <GoogleSearchBox
+                      handleAddressCoords={handleAddressCoords}
+                      address={Address}
+                      setAddress={setAddress}
+                    />
+                    <Button
+                      text="Allow access"
+                      tone=""
+                      onClick={requestLocation}
+                      className="locationicon"
+                    >
+                      {" "}
+                      <img src={locationicon} alt="" />
+                    </Button>
+                  </div>
                   <p className="location-sub-text">
                     Drag the map marker to point location. Address field given
                     above can be used to search location.
@@ -338,19 +376,6 @@ const AddLocation = (props) => {
                 {/* <Col lg={12}>
                     <LocationMap />
                 </Col> */}
-
-                <Col lg={12}>
-                  {/* Here  Map Component */}
-                  {/* <div className="map-control"> */}
-                  <GoogleCustomMap
-                    type="location"
-                    coords={coords}
-                    address={Address}
-                    geofenceRadius={geofenceRadius}
-                  />
-                  {/* </div> */}
-                  {/* <DisplayMapFC /> */}
-                </Col>
                 <Col lg={6} className="my-3">
                   <Form.Label>Geofence radius</Form.Label>
                   <Form.Select
@@ -371,19 +396,18 @@ const AddLocation = (props) => {
                     entries that are associated to this place.
                   </p>
                 </Col>
-
-                {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <Col lg={12} className="my-3">
-                    <Form.Label>Assign Customer(s)</Form.Label>
-                    <CustomMultiSelect
-                      options={CustomersOptions}
-                      displayValue="name"
-                      selectedValues={CustomerGroups}
-                      onSelect={(data) => setCustomerGroups(data)}
-                      onRemove={(data) => setCustomerGroups(data)}
-                    />
-                  </Col>
-                )}
+                <Col lg={12}>
+                  {/* Here  Map Component */}
+                  {/* <div className="map-control"> */}
+                  <GoogleCustomMap
+                    type="location"
+                    coords={coords}
+                    address={Address}
+                    geofenceRadius={geofenceRadius}
+                  />
+                  {/* </div> */}
+                  {/* <DisplayMapFC /> */}
+                </Col>
               </Row>
             </Form>
           </Modal.Body>
@@ -413,13 +437,13 @@ const AddLocation = (props) => {
                 className="btn-fill"
                 variant=""
                 onClick={() => createLocation("save")}
-              //   (() => { // {() =>
-              //     clearValue();
-              //   })()(() => {
-              //     createLocation("save");
-              //   })()
-              // }
-              // {() => createLocation("save")}
+                //   (() => { // {() =>
+                //     clearValue();
+                //   })()(() => {
+                //     createLocation("save");
+                //   })()
+                // }
+                // {() => createLocation("save")}
               >
                 Save Place
               </Button>
