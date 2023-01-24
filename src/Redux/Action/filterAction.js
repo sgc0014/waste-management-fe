@@ -738,6 +738,7 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   }
   const getDataFromQuery = (name, multiple = true, boolean = false) => {
     const getValueFromQueryString = (value) => {
+      console.log('favorite?.value', favorite?.value)
       const urlParams = new URLSearchParams(favorite?.value);
       const myParam = urlParams.get(value);
 
@@ -756,13 +757,12 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     }
     return null
   }
-
   const queryParams = ({
     id: favorite?._id,
-    selectedZone: getDataFromQuery('selectedZone'),
-    selectedCity: getDataFromQuery('selectedCity'),
-    selectedVechile: getDataFromQuery('selectedVechile'),
-    selectedMeasures: getDataFromQuery('selectedMeasures'),
+    selectedZone: getDataFromQuery('selectedZone') ? getDataFromQuery('selectedZone') : [],
+    selectedCity: getDataFromQuery('selectedCity') ? getDataFromQuery('selectedCity') : [],
+    selectedVechile: getDataFromQuery('selectedVechile') ? getDataFromQuery('selectedVechile') : [],
+    selectedMeasures: getDataFromQuery('selectedMeasures') ? getDataFromQuery('selectedMeasures') : [],
     selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
     selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
     selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
