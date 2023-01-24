@@ -140,11 +140,7 @@ const LayoutContainer = ({ children }) => {
   };
   const { loading } = useSelector((state) => state.filterReducer);
 
-  const handleFavorite = () => {
-    setOpenFavModal(true)
-    toggleExpand()
-
-  }
+ 
   const handleFilter = () => {
     dispatch(
       setAllFilter({
@@ -169,7 +165,6 @@ const LayoutContainer = ({ children }) => {
     }
     handleClickAway()
   }
-  const favoriteSelected = favorite && favorite.type === 'dashboard' ? favorite : false
 
 
   return (
@@ -178,7 +173,7 @@ const LayoutContainer = ({ children }) => {
       }
 
       <ToastContainer />
-      <FavoriteModal type={'dashboard'} open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} />
+      {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
 
       <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
         <ClickAwayListener onClickAway={handleClickAway}>
@@ -212,44 +207,7 @@ const LayoutContainer = ({ children }) => {
                     <Typography color={'text.primary'}>
                       {favorite?.name ?? 'Dashboard'}
                     </Typography>
-                    {expand ?
-                      <Grow in={true}>
-                        <FavoriteButton
-                          sx={{ maxWidth: '209px' }}
-                          favoriteSelected={favoriteSelected}
-                          onClick={() => {
-                            handleFavorite()
-                          }}
-                          variant={'outlined'} color={'inherit'} startIcon={
-                            favoriteSelected
-                              ?
-                              <FavoriteOutlined fontSize="small" />
-                              :
-                              <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />
 
-
-                          }>
-                          <Typography1 isFavorite={favoriteSelected}>
-                            {favoriteSelected ? 'Edit Favorites' : 'Add to Favorites'}
-                          </Typography1>
-                        </FavoriteButton>
-                      </Grow> :
-                      <IconButton
-                        sx={{ maxWidth: '190px' }}
-                        favoriteSelected={favoriteSelected}
-                        onClick={() => {
-                          handleFavorite()
-
-                        }}
-                        variant={'outlined'} color={'inherit'} >
-                        {favoriteSelected
-                          ?
-                          <FavoriteOutlined fontSize="small" sx={{ fill: '#000' }} />
-                          :
-                          <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />}
-                      </IconButton>
-
-                    }
                   </Box>
                 )}
                 <MainTab

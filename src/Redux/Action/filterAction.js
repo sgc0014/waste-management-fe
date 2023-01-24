@@ -579,9 +579,7 @@ export const favoriteDashboard =
       const { favoriteList, favorite } = filterState;
 
       try {
-        const searchQuery = window.location.search.split('filterDashboardSeparator=true');
-        const power_filter_value = searchQuery[0].slice(1) //remove ? at begining
-        const dashboard_value = searchQuery[1].slice(1) //remove & at beginging
+        const power_filter_value = window.location.search.slice(1) //remove ? at begining
         let body = {};
         let edit = false;
         body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
@@ -589,9 +587,6 @@ export const favoriteDashboard =
           body['power_filter_name'] = favData?.name ?? `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`;
           body['power_filter_value'] = power_filter_value
 
-        } else {
-          body['dashboard_name'] = favData?.name ?? `Favorite Dashboard ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'dashboard').length + 1 : 1}`;
-          body['dashboard_value'] = dashboard_value
         }
 
         //if favorite is selected and type is same update it or else create
