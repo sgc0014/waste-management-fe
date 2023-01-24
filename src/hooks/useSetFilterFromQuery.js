@@ -71,6 +71,7 @@ export default function useSetFilterFromQuery() {
       if (router.pathname.includes('dashboard')) {
         if (vechiles.length) {
           dispatch(filterStart());
+          // dispatch(fetchWasteBinMore())
         }
       } else if (router.pathname.includes('reports')) {
         if (vechiles.length) {

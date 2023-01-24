@@ -31,6 +31,7 @@ import {
   SET_FILTER_CONTROL,
   SET_FILTER_TAB_VALUE
 } from '../Action/types.js';
+import { uniq } from 'lodash';
 
 const initialState = {
   destinations: [],
@@ -274,7 +275,7 @@ const filterReducer = (state = initialState, action) => {
     case FETCH_MARKER:
       return {
         ...state,
-        stateMarkers: [...action.payload],
+        stateMarkers: uniq([...action.payload]),
         loading: false
       };
 
