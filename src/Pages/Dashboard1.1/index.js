@@ -63,7 +63,7 @@ function VechileChart(props) {
     currentValue?.includes('Bins') ? vechileBin : currentValue?.includes('Lift') ? vechileLift : currentValue.includes('Hours') ? vechileWorkingHours : vechileWorkingDays
   return (
     <BarChart
-      title="Vechile Performance"
+      title="Vehicle Performance"
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
@@ -98,7 +98,7 @@ function TotalChart(props) {
     liftData
   return (
     <BarChart
-      title="Total Vechile"
+      title="Total Vehicle"
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
