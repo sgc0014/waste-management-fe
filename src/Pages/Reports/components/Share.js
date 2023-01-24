@@ -152,16 +152,10 @@ export default function Share({ filterParamsData, selected, rows, headCells }) {
       email,
       columns_headers: headCells
         .map(el => {
-          if (el?.id.includes('START')) {
+          if (el?.id.includes('TOTAL_BINS')) {
             return {
               ...el,
-              id: 'EVENT_START'
-            }
-          }
-          if (el?.id.includes('END')) {
-            return {
-              ...el,
-              id: 'EVENT_END'
+              id: 'BIN_UNIQUE'
             }
           }
           return el
