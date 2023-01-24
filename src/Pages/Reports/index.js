@@ -43,6 +43,7 @@ import Share from './components/Share';
 import { ContentCopy } from '@mui/icons-material';
 import { ToastContainer, toast } from 'react-toastify';
 
+import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 
 
@@ -471,7 +472,7 @@ function EnhancedTableToolbar(props) {
         {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 999999999 : rows.length,
+          offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
           file_format: type,
           columns_headers: headCells.map(el => {
             if (el?.id.includes('TOTAL_BINS')) {
@@ -708,7 +709,7 @@ function TreeTable(props) {
     setExpanded(!expanded);
   };
   const handleCopy = (row) => {
-    console.log('row', row)
+    console.log('row', row, row?.EVENT_ID, row['EVENT_ID'])
     navigator.clipboard.writeText(row?.EVENT_ID)
     toast.success('Event Id copied.')
   }
@@ -753,9 +754,16 @@ function TreeTable(props) {
               ) : (
                 row[head?.id] ?? '-'
               )}
-              <IconButton onClick={() => handleCopy(row)}>
-                <ContentCopy sx={{ width: '14px', height: '14px' }} />
-              </IconButton>
+
+              <CopyToClipboard text={row["EVENT_ID"]}
+                onCopy={() => { toast.success('Event Id copied.') }
+                }>
+
+                <IconButton >
+                  <ContentCopy sx={{ width: '14px', height: '14px' }} />
+                </IconButton>
+              </CopyToClipboard>
+
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
@@ -873,62 +881,64 @@ function TreeTable(props) {
           </StyledMenu>
         </TableCell> */}
       </TableRow>
-      {expanded ? (
-        <TableRow>
-          <TableCell colSpan="8">
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell>Category</TableCell>
-                  <TableCell>Value</TableCell>
-                  <TableCell>Category Picture Url</TableCell>
-                  <TableCell>Category Video Url</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {row['PIC_URLS'].map((row1) => {
-                  if (row1['urls'].length > 0) {
-                    return row1['urls'].map((row2) => {
-                      return (
-                        <TableRow>
-                          <TableCell>{row1['class_name']}</TableCell>
-                          <TableCell>{row2['value']}</TableCell>
-                          <TableCell>
-                            <a
-                              href={row2['url']}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              <LazyLoadImage
-                                alt={row2['value']}
-                                src={row2['url']}
-                                width={'148px'}
-                                height={'148px'}
-                                effect="blur"
-                              />
+      {
+        expanded ? (
+          <TableRow>
+            <TableCell colSpan="8">
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Category</TableCell>
+                    <TableCell>Value</TableCell>
+                    <TableCell>Category Picture Url</TableCell>
+                    <TableCell>Category Video Url</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {row['PIC_URLS'].map((row1) => {
+                    if (row1['urls'].length > 0) {
+                      return row1['urls'].map((row2) => {
+                        return (
+                          <TableRow>
+                            <TableCell>{row1['class_name']}</TableCell>
+                            <TableCell>{row2['value']}</TableCell>
+                            <TableCell>
+                              <a
+                                href={row2['url']}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                <LazyLoadImage
+                                  alt={row2['value']}
+                                  src={row2['url']}
+                                  width={'148px'}
+                                  height={'148px'}
+                                  effect="blur"
+                                />
 
-                            </a>
-                          </TableCell>
-                          <TableCell>{ }</TableCell>
-                        </TableRow>
-                      );
-                    });
-                  }
+                              </a>
+                            </TableCell>
+                            <TableCell>{ }</TableCell>
+                          </TableRow>
+                        );
+                      });
+                    }
 
-                  return (
-                    <TableRow>
-                      <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableCell>
-        </TableRow>
-      ) : null}
+                    return (
+                      <TableRow>
+                        <TableCell>{row1['class_name']}</TableCell>
+                        <TableCell>{ }</TableCell>
+                        <TableCell>{ }</TableCell>
+                        <TableCell>{ }</TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </TableCell>
+          </TableRow>
+        ) : null
+      }
     </>
   );
 }
