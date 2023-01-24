@@ -167,9 +167,7 @@ const LayoutContainer = ({ children }) => {
         dispatch(filterReport())
       }
     }
-
-    toggleExpand()
-    setActiveTab(null)
+    handleClickAway()
   }
   const favoriteSelected = favorite && favorite.type === 'dashboard' ? favorite : false
 
@@ -266,6 +264,7 @@ const LayoutContainer = ({ children }) => {
                   stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
                   stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
                   handleFilter={handleFilter}
+                  handleClickAway={handleClickAway}
                 />
               </Box>
             </Toolbar>
