@@ -708,7 +708,8 @@ function TreeTable(props) {
     setExpanded(!expanded);
   };
   const handleCopy = (row) => {
-    navigator.clipboard.writeText(row['EVENT_ID'])
+    console.log('row', row)
+    navigator.clipboard.writeText(row?.EVENT_ID)
     toast.success('Event Id copied.')
   }
   return (
