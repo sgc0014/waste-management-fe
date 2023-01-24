@@ -232,11 +232,9 @@ function DestinationFilter({
   );
 }
 const FavoriteSection = () => {
-  let [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch()
   const router = useLocation()
   const [personName, setPersonName] = React.useState([]);
-  const [favoriteType, setFavoriteType] = React.useState('All');
   const { favoriteList, favorite: selectedFavorite } = useSelector((state) => state.filterReducer)
 
   const handleChange = (event) => {
@@ -250,7 +248,7 @@ const FavoriteSection = () => {
   };
 
 
-  const filteredFavoriteList = favoriteList.filter(elem => favoriteType === 'All' || favoriteType === elem?.type)
+  const filteredFavoriteList = favoriteList
 
   const getValueFromQueryString = (query, value) => {
     const urlParams = new URLSearchParams(query);
@@ -268,7 +266,7 @@ const FavoriteSection = () => {
     dispatch(favoriteDashboardDelete(favorite?._id))
   }
   const selectFavorite = (favorite) => {
-   
+
     dispatch(onSelectFavorite(favorite?._id, router))
   }
   const checkIfSelected = (favorite) => {
@@ -280,7 +278,7 @@ const FavoriteSection = () => {
   }
   return (
     <Fragment>
-      <FavoriteHeader favoriteList={filteredFavoriteList} favoriteType={favoriteType} setFavoriteType={setFavoriteType} />
+      <FavoriteHeader favoriteList={filteredFavoriteList} />
       <Box
         display="flex"
         flexDirection={'column'}
@@ -368,11 +366,9 @@ const FavoriteSection = () => {
   );
 };
 
-const FavoriteHeader = ({ setFavoriteType, favoriteType, favoriteList }) => {
+const FavoriteHeader = ({ favoriteList }) => {
 
-  const handleFavoriteType = (value) => {
-    setFavoriteType(value)
-  }
+
   return (
     <Box
       display={'flex'}
@@ -382,34 +378,7 @@ const FavoriteHeader = ({ setFavoriteType, favoriteType, favoriteList }) => {
       gap={'21px'}
     >
       <Typography3>Your Favorites {!!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
-      <Box display={'flex'} alignItems="center" s gap={'14px'}>
-        <Button variant="text" onClick={() => { handleFavoriteType('dashboard') }}>
-          <Typography5 active={favoriteType === 'dashboard'}>Dashboard</Typography5>
-        </Button>
-        <Box
-          width={'2px'}
-          height={'2px'}
-          sx={{ background: '#717171', borderRadius: '50%' }}
-        />
-        <Button variant="text" onClick={() => { handleFavoriteType('filter') }}>
-          <Typography5 active={favoriteType === 'filter'}>Power Filter</Typography5>
-        </Button>
-        <Box
-          width={'2px'}
-          height={'2px'}
-          sx={{ background: '#717171', borderRadius: '50%' }}
-        />
 
-        <Button variant="text" onClick={() => { handleFavoriteType('All') }}>
-          <Typography5 active={favoriteType === 'All'}>All</Typography5>
-        </Button>
-      </Box>
-      <Box flex={1} textAlign={'end'}>
-        <IconButton>
-          {/* <FavoriteBorder sx={{ fill: 'black' }} /> */}
-          <Favorite fontSize="small" sx={{ fill: 'black' }} />
-        </IconButton>
-      </Box>
     </Box>
   );
 };
