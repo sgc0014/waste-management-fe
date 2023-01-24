@@ -237,13 +237,13 @@ function Location() {
     }
   };
 
-  useEffect(() => {
-    if (successUpdateLocation) {
-      toast.success("Location Updated Sucessfully.");
-      dispatch(getLocationDetail(1, PageSize, "", ""));
-      setVisibilityEditLocationModel(false);
-    }
-  }, [successUpdateLocation]);
+  // useEffect(() => {
+  //   if (successUpdateLocation) {
+  //     toast.success("Location Updated Sucessfully.");
+  //     dispatch(getLocationDetail(1, PageSize, "", ""));
+  //     setVisibilityEditLocationModel(false);
+  //   }
+  // }, [successUpdateLocation]);
 
   useEffect(() => {
     if (successAddLocationToGroup?.id) {
