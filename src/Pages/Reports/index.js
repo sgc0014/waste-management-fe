@@ -37,13 +37,14 @@ import { FormControlLabel, FormGroup, IconButton, Popover, Typography } from '@m
 import { Stack } from '@mui/system';
 import _, { uniq } from 'lodash';
 import LayoutContainer from '../../Containers/NewLayout1';
-import axios1 from '../../axiosConfig1';
+import axios1, { API } from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
 import { ContentCopy } from '@mui/icons-material';
 import { ToastContainer, toast } from 'react-toastify';
 
 import { CopyToClipboard } from 'react-copy-to-clipboard';
+import moment from 'moment';
 
 
 
@@ -77,8 +78,8 @@ const CheckboxLabel = styled((props) => {
 }));
 
 export default function EnhancedTable() {
-  const [order, setOrder] = React.useState(null);
-  const [orderBy, setOrderBy] = React.useState(null);
+  const [order, setOrder] = React.useState('desc');
+  const [orderBy, setOrderBy] = React.useState('START_TIME');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -91,24 +92,6 @@ export default function EnhancedTable() {
       sortable: true,
       label: 'Lift ID',
       visible: true
-    },
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'City',
-      visible: true
-
-    },
-    {
-      id: 'ZONE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'Zone',
-      visible: true
-
     },
     {
       id: 'PLATE_ID',
@@ -137,6 +120,25 @@ export default function EnhancedTable() {
       visible: true
 
     },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'City',
+      visible: true
+
+    },
+    {
+      id: 'ZONE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Zone',
+      visible: true
+
+    },
+
     {
       id: 'TOTAL_BINS',
       numeric: true,
@@ -448,7 +450,7 @@ function EnhancedTableToolbar(props) {
   const [allEvents, setAllEvents] = React.useState(false);
 
   const generateDoc = async (type) => {
-
+    setLoading(true)
     const filterQueryParams = props.filterParamsData();
 
     const link = document.createElement('a');
@@ -473,6 +475,7 @@ function EnhancedTableToolbar(props) {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
           offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
+          export: allEvents ? 'queue' : undefined,
           file_format: type,
           columns_headers: headCells.map(el => {
             if (el?.id.includes('TOTAL_BINS')) {
@@ -485,16 +488,30 @@ function EnhancedTableToolbar(props) {
           }).filter(el => el?.visible).map(elem => elem?.id)
 
         },
-        { responseType: 'blob' }
+        { responseType: allEvents ? 'json' : 'blob' }
       )
       .then((res) => {
-        link.href = URL.createObjectURL(
-          new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
-        );
-        link.click();
-      });
+        if (allEvents) {
+          //remove / from api url and push to it
+          window.open(API.slice(0, -1) + res?.data, '_blank');
+        } else {
+          link.href = URL.createObjectURL(
+            new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
+          );
+          link.click();
+        }
+        setLoading(false)
+
+      }).catch((err) => {
+        console.log(err)
+        setLoading(false)
+
+      })
+      ;
   };
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [loading, setLoading] = React.useState(false);
+
 
 
 
@@ -610,10 +627,11 @@ function EnhancedTableToolbar(props) {
         </Stack>
 
       </FormGroup>
-      <Share filterParamsData={props.filterParamsData} selected={selected} headCells={headCells} rows={rows} />
+      <Share allEvents={allEvents} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells} rows={rows} />
 
       <Button variant="outlined" sx={{ ml: 2 }}
         onClick={() => generateDoc('pdf')}
+        disabled={loading}
       >
         Save as PDF
       </Button>
@@ -622,6 +640,7 @@ function EnhancedTableToolbar(props) {
         variant="outlined"
         sx={{ ml: 2, textDecoration: 'none' }}
         onClick={() => generateDoc()}
+        disabled={loading}
       >
         Save as CSV
       </Button>
@@ -710,8 +729,29 @@ function TreeTable(props) {
   };
   const handleCopy = (row) => {
     console.log('row', row, row?.EVENT_ID, row['EVENT_ID'])
-    navigator.clipboard.writeText(row?.EVENT_ID)
-    toast.success('Event Id copied.')
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(row?.EVENT_ID)
+
+    } else {
+      var textArea = document.createElement("textarea");
+      textArea.value = row['EVENT_ID'];
+      textArea.style.position = "fixed";  //avoid scrolling to bottom
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        var successful = document.execCommand('copy');
+        toast.success('Event Id copied.')
+
+      } catch (err) {
+        console.log(err)
+      }
+
+      document.body.removeChild(textArea)
+      return;
+    }
+
   }
   return (
     <>
@@ -755,14 +795,11 @@ function TreeTable(props) {
                 row[head?.id] ?? '-'
               )}
 
-              <CopyToClipboard text={row["EVENT_ID"]}
-                onCopy={() => { toast.success('Event Id copied.') }
-                }>
 
-                <IconButton >
-                  <ContentCopy sx={{ width: '14px', height: '14px' }} />
-                </IconButton>
-              </CopyToClipboard>
+
+              <IconButton onClick={() => handleCopy(row)} >
+                <ContentCopy sx={{ width: '14px', height: '14px' }} />
+              </IconButton>
 
             </TableCell>
             :
@@ -812,7 +849,11 @@ function TreeTable(props) {
                   </StyledMenu>
                 </TableCell>
                 :
-                <TableCell align="right">{row[head?.id]}</TableCell>
+                head?.id.includes('START') || head?.id.includes('END') ?
+                  <TableCell align="right">{moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}</TableCell>
+
+                  :
+                  <TableCell align="right">{row[head?.id]}</TableCell>
         ))}
 
         {/* <TableCell component="th" id={labelId} scope="row" padding="none">
