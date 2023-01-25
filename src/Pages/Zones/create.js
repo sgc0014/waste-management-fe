@@ -209,7 +209,7 @@ const AddZone = () => {
   };
 
   const createZoneTypes = () => {
-    let validateStatus=validateZoneDetails({
+    let validateStatus = validateZoneDetails({
       Address,
       zoneTypesName,
       zoneType,
@@ -763,24 +763,24 @@ const AddZone = () => {
                             <Col lg={12}>
                               {CheckIsItAccessible(
                                 "assignCustomer",
-                                "zone"
+                                "customer"
                               ) && (
-                                <Form.Group
-                                  className="mb-6 zone-type-created add-location-field"
-                                  controlId=""
-                                >
-                                  <Form.Label>
-                                    Assign Customer(s) to Zone(s)
-                                  </Form.Label>
-                                  <CustomMultiSelect
-                                    options={CustomersOptions}
-                                    displayValue="name"
-                                    selectedValues={Customers}
-                                    onSelect={(data) => setCustomers(data)}
-                                    onRemove={(data) => setCustomers(data)}
-                                  />
-                                </Form.Group>
-                              )}
+                                  <Form.Group
+                                    className="mb-6 zone-type-created add-location-field"
+                                    controlId=""
+                                  >
+                                    <Form.Label>
+                                      Assign Customer(s) to Zone(s)
+                                    </Form.Label>
+                                    <CustomMultiSelect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={Customers}
+                                      onSelect={(data) => setCustomers(data)}
+                                      onRemove={(data) => setCustomers(data)}
+                                    />
+                                  </Form.Group>
+                                )}
                               <Form.Group
                                 className="mb-3 zone-type-created add-location-field"
                                 controlId=""
@@ -889,10 +889,10 @@ const AddZone = () => {
                       </div>
                     </li>
                     {allZone?.results?.length > 0 &&
-                      allZone?.results?.map((data) => {
+                      allZone?.results?.map((data, index) => {
                         return (
                           <>
-                            <li>
+                            <li key={index}>
                               <div
                                 className="left-items"
                                 onClick={() => {
@@ -908,7 +908,7 @@ const AddZone = () => {
                                 <p>{data.no_of_vehicles} Vehicles</p>
                               </div>
                               <div className="right-items">
-                                {CheckIsItAccessible("edit", "zone") && (
+                                {CheckIsItAccessible("change", "zone") && (
                                   <Nav.Link
                                     onClick={() => {
                                       handleEditZone(data.id);
@@ -983,7 +983,7 @@ const AddZone = () => {
                       </Form.Select>
                     </div>
                     <div className="zone-map-right">
-                      {CheckIsItAccessible("edit", "zone") && (
+                      {CheckIsItAccessible("change", "zone") && (
                         <Button
                           variant=""
                           className="btn-null"
@@ -1006,7 +1006,7 @@ const AddZone = () => {
                             >
                               Cancel
                             </Button>
-                            {CheckIsItAccessible("edit", "zone") && (
+                            {CheckIsItAccessible("change", "zone") && (
                               <Button
                                 variant=""
                                 className="zone-btn-save"
@@ -1108,7 +1108,7 @@ const AddZone = () => {
                   </div>
                   <Row>
                     {/* <h6 className="add-vehicles-label">Add Vehicles to Zone</h6> */}
-                    {CheckIsItAccessible("assignCustomer", "zone") && (
+                    {CheckIsItAccessible("assignCustomer", "customer") && (
                       <Form.Group
                         className="mb-6 zone-type-created add-location-field vehicle-label"
                         controlId=""

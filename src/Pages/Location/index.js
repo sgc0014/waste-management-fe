@@ -12,7 +12,7 @@ import {
 import moment from "moment";
 import { CheckIsItAccessible } from "../../Helper.js";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { CustomizedButton } from "../../Components";
+import { AddLocation, CustomizedButton } from "../../Components";
 import { AddGroup, AddType } from "../../Components";
 import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
@@ -256,6 +256,8 @@ function Location() {
 
   useEffect(() => {
     getLocation();
+    dispatch(getAllCustomerNamesList());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -300,8 +302,8 @@ function Location() {
       longitude: lng,
       geofence_radius: geofenceRadius,
       type: locationType,
-      customers: customerIds,
-    };
+      customer: customerIds,
+    }
   };
 
   useEffect(() => {
@@ -311,7 +313,7 @@ function Location() {
         setVisibilityAddLocationModel(false);
       }
       dispatch(setInitialVal());
-      if (!CheckIsItAccessible("assignCustomer", "location")) {
+      if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
       dispatch(getAllCustomerNamesList());
@@ -346,11 +348,12 @@ function Location() {
       dispatch(
         updateLocationDetail(locationDetailsForEdit?.id, locationDetailsJson)
       );
-      if (successUpdateLocation) {
-        toast.success("Location Updated Sucessfully.");
-        dispatch(getLocationDetail(1, PageSize, "", ""));
-        setVisibilityEditLocationModel(false);
-      }
+      // if (successUpdateLocation) {
+      //   toast.success("Location Updated Sucessfully.");
+      //   setVisibilityEditLocationModel(false);
+      //   dispatch(getLocationDetail(1, PageSize, "", ""));
+        
+      // }
     }
   }
   // End Edit Location function
@@ -491,54 +494,58 @@ function Location() {
               <Header />
             </Col>
             <Col lg={12}>
-              {visibilityAddLocationModel&&
-              <AddLocationModal
-                visibility={visibilityAddLocationModel}
-                onHide={() => setVisibilityAddLocationModel(false)}
-                createNewType={() => handleCreateNewLocationTypeShow("ADD")}
-                onCancel={() => setVisibilityAddLocationModel(false)}
-                setAddLocationBtnType={setAddLocationBtnType}
-              />}
-              {visibilityEditLocationModel&&
-              <EditLocationModal
-                visibility={visibilityEditLocationModel}
-                onSave={(locationDetails) => editLocation(locationDetails)}
-                onHide={() => setVisibilityEditLocationModel(false)}
-                createNewType={() => handleCreateNewLocationTypeShow("EDIT")}
-                onCancel={() => setVisibilityEditLocationModel(false)}
-                onDelete={(data) => {
-                  setLocationDetailsForDelete(data);
-                  setVisibilityDeleteLocationModel(true);
-                  setVisibilityEditLocationModel(false);
-                  setDeleteLocationTypeModelBase("EDIT");
-                }}
-                locationDetails={locationDetailsForEdit}
-              />}
-              {visibilityViewLocationModel&&
-              <ViewLocationModal
-                visibility={visibilityViewLocationModel}
-                onHide={() => setVisibilityViewLocationModel(false)}
-                onCancel={() => setVisibilityViewLocationModel(false)}
-                onEdit={() => {
-                  setVisibilityViewLocationModel(false);
-                  handleLocationEdit(locationDetailsForView);
-                  setVisibilityEditLocationModel(true);
-                  setLocationDetailsForView({});
-                }}
-                onDelete={(data) => {
-                  setLocationDetailsForDelete(data);
-                  setVisibilityDeleteLocationModel(true);
-                  setVisibilityViewLocationModel(false);
-                  setDeleteLocationTypeModelBase("VIEW");
-                }}
-                showGroupModal={showGroupModal}
-                setshowGroupModal={setshowGroupModal}
-                locationDetails={locationDetailsForView}
-                setLocationGroup={setLocationGroup}
-                allLocationGroup={allLocationGroup}
-                handleGroupModalClose={handleGroupModalClose}
-                handleSaveLocationGroup={handleSaveLocationGroup}
-              />}
+              {
+                visibilityAddLocationModel && 
+                <AddLocation
+                  visibility={visibilityAddLocationModel}
+                  onHide={() => setVisibilityAddLocationModel(false)}
+                  createNewType={() => handleCreateNewLocationTypeShow("ADD")}
+                  onCancel={() => setVisibilityAddLocationModel(false)}
+                  setAddLocationBtnType={setAddLocationBtnType}
+                />
+              }
+              {visibilityEditLocationModel && (
+                <EditLocationModal
+                  visibility={visibilityEditLocationModel}
+                  onSave={(locationDetails) => editLocation(locationDetails)}
+                  onHide={() => setVisibilityEditLocationModel(false)}
+                  createNewType={() => handleCreateNewLocationTypeShow("EDIT")}
+                  onCancel={() => setVisibilityEditLocationModel(false)}
+                  onDelete={(data) => {
+                    setLocationDetailsForDelete(data);
+                    setVisibilityDeleteLocationModel(true);
+                    setVisibilityEditLocationModel(false);
+                    setDeleteLocationTypeModelBase("EDIT");
+                  }}
+                  locationDetails={locationDetailsForEdit}
+                />
+              )}
+              {visibilityViewLocationModel && (
+                <ViewLocationModal
+                  visibility={visibilityViewLocationModel}
+                  onHide={() => setVisibilityViewLocationModel(false)}
+                  onCancel={() => setVisibilityViewLocationModel(false)}
+                  onEdit={() => {
+                    setVisibilityViewLocationModel(false);
+                    handleLocationEdit(locationDetailsForView);
+                    setVisibilityEditLocationModel(true);
+                    setLocationDetailsForView({});
+                  }}
+                  onDelete={(data) => {
+                    setLocationDetailsForDelete(data);
+                    setVisibilityDeleteLocationModel(true);
+                    setVisibilityViewLocationModel(false);
+                    setDeleteLocationTypeModelBase("VIEW");
+                  }}
+                  showGroupModal={showGroupModal}
+                  setshowGroupModal={setshowGroupModal}
+                  locationDetails={locationDetailsForView}
+                  setLocationGroup={setLocationGroup}
+                  allLocationGroup={allLocationGroup}
+                  handleGroupModalClose={handleGroupModalClose}
+                  handleSaveLocationGroup={handleSaveLocationGroup}
+                />
+              )}
             </Col>
           </Row>
 
@@ -599,7 +606,7 @@ function Location() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "location_group") && (
+                        {CheckIsItAccessible("add", "locationgroup") && (
                           <CustomizedButton
                             onClick={() => {
                               openLocationGroupModal();
@@ -609,7 +616,7 @@ function Location() {
                             name="Add Group"
                           />
                         )}
-                        {CheckIsItAccessible("add", "location_type") && (
+                        {CheckIsItAccessible("add", "locationtype") && (
                           <CustomizedButton
                             variant=""
                             className="btn btn-opacity"
@@ -700,7 +707,7 @@ function Location() {
                                       className="customer-list mb-1"
                                       onClick={() => visiblePopup(index)}
                                     >
-                                      {data.customers.map((cust, index) => {
+                                      {data?.customer.map((cust, index) => {
                                         if (index < 4) {
                                           return (
                                             <>
@@ -740,7 +747,7 @@ function Location() {
                               <td>{data?.created_by?.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updatedAt).format(
+                                  {moment(data.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -770,7 +777,10 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible("edit", "location") ? (
+                                    {CheckIsItAccessible(
+                                      "change",
+                                      "location"
+                                    ) ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {

@@ -62,7 +62,7 @@ export const getZoneCreatedSuccess = (AddedZone) => {
 // delete zone
 export const deleteZone = (id) => (dispatch) =>
   axios
-    .delete("/zone/accessSingleZones/" + id)
+    .delete("/zone/deleteSingleZones/" + id)
     .then((response) => dispatch(getZonedeletedSuccess(response.status)));
 
 export const getZonedeletedSuccess = (AddedZone) => {
@@ -92,7 +92,7 @@ const updateSingleZoneError = (error) => ({
 export const updateSingleZone = (id, data) => (dispatch) => {
   dispatch(updateSingleZoneRequest())
   axios
-    .put(`zone/accessSingleZones/${id}/`, data)
+    .put(`zone/updateSingleZone/${id}/`, data)
     .then((response) => {
       if (response.status === 200) {
         dispatch(getUpdateSingleZoneResponse(response.status))
@@ -155,7 +155,7 @@ export const getZoneGroupCreatedSuccess = (AddedZoneGroup) => {
 // update zone group
 export const updateZoneGroup = (data, id) => (dispatch) =>
   axios
-    .put(`/zone/accessSingleZoneGroups/${id}/`, data)
+    .put(`/zone/updateSingleZoneGroup/${id}/`, data)
     .then((response) => dispatch(getZoneGroupUpdatedSuccess(response.status)));
 
 export const getZoneGroupUpdatedSuccess = (UpdatedZoneGroup) => {
@@ -165,7 +165,7 @@ export const getZoneGroupUpdatedSuccess = (UpdatedZoneGroup) => {
 // get zone gorup list
 export const getSingleZoneGroup = (id) => (dispatch) =>
   axios
-    .get(`/zone/accessSingleZoneGroups/${id}/`)
+    .get(`/zone/accessSingleZoneGroup/${id}/`)
     .then((response) => dispatch(getSingleZoneGroupReponse(response.data)));
 
 export const getSingleZoneGroupReponse = (SingleZoneGroups) => {
@@ -175,7 +175,7 @@ export const getSingleZoneGroupReponse = (SingleZoneGroups) => {
 // delete single zone groups
 export const deleteSingleZoneGroup = (id) => (dispatch) =>
   axios
-    .delete(`zone/accessSingleZoneGroups/${id}/`)
+    .delete(`zone/deleteSingleZoneGroup/${id}/`)
     .then((response) => dispatch(getDeleteSingleZoneGroupResponse(response.status)));
 
 export const getDeleteSingleZoneGroupResponse = (updateSingleZone) => {

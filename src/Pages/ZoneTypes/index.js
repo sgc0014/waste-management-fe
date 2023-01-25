@@ -187,7 +187,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-        `zone/accessSingleZoneTypes/${locationTypedeleteId}`,
+        `zone/deleteSingleZoneType/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -228,7 +228,7 @@ function Zones() {
 
     axios
       .get(
-        process.env.REACT_APP_BASE_API_URL + `zone/accessSingleZoneTypes/${id}`,
+        process.env.REACT_APP_BASE_API_URL + `zone/accessSingleZoneType/${id}`,
         config
       )
       .then((response) => {
@@ -253,7 +253,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-        `zone/accessSingleZoneTypes/${editId}/`,
+        `zone/updateSingleZoneTypes/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
@@ -327,7 +327,7 @@ function Zones() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
-  const hanldePageChange = (page) => {
+  const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page)
       if (paginationMode === "search") {
@@ -389,7 +389,7 @@ function Zones() {
     if (ZoneTypeCreatedByFilter.length === 0) {
       setZoneTypeCreatedByFilter(tempCreatedBy);
     }
-  }, [allZoneType, ZoneTypeCreatedByFilter]);
+  }, [allZoneType]);
 
   useEffect(() => { setCurrentPage(page) }, [page])
 
@@ -489,7 +489,7 @@ function Zones() {
                         <div>
                           <span>{CheckboxListCount}</span> Selected
                         </div>
-                        {CheckIsItAccessible("delete", "zone_type") && (
+                        {CheckIsItAccessible("delete", "zonetype") && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -501,7 +501,7 @@ function Zones() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "zone_type") && (
+                        {CheckIsItAccessible("add", "zonetype") && (
                           <Nav.Link>
                             <Button
                               variant=""
@@ -567,7 +567,7 @@ function Zones() {
                             </Col>
                             {CheckIsItAccessible(
                               "assignCustomer",
-                              "zone_type"
+                              "customer"
                             ) && (
                                 <Col lg={12}>
                                   <Form.Label>
@@ -639,7 +639,7 @@ function Zones() {
                       {allZoneType?.results?.length > 0 ? allZoneType?.results?.map((data, index) => {
                         return (
                           <>
-                            <tr>
+                            <tr key={index}>
                               <td>
                                 <Form.Check
                                   className="table-check-box"
@@ -675,7 +675,7 @@ function Zones() {
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible(
                                       "view",
-                                      "zone_type"
+                                      "zonetype"
                                     ) && (
                                         <Dropdown.Item
                                           href="#"
@@ -687,8 +687,8 @@ function Zones() {
                                         </Dropdown.Item>
                                       )}
                                     {CheckIsItAccessible(
-                                      "edit",
-                                      "zone_type"
+                                      "change",
+                                      "zonetype"
                                     ) && (
                                         <Dropdown.Item
                                           href="#"
@@ -701,7 +701,7 @@ function Zones() {
                                       )}
                                     {CheckIsItAccessible(
                                       "delete",
-                                      "zone_type"
+                                      "zonetype"
                                     ) && (
                                         <Dropdown.Item
                                           href="#"
@@ -736,7 +736,7 @@ function Zones() {
                         totalCount={total}
                         pageSize={PageSize}
                         onPageChange={(page) =>
-                          hanldePageChange(page)
+                          handlePageChange(page)
                         }
                       />
                     </Col>
@@ -833,7 +833,7 @@ function Zones() {
                 </Col>
                 {CheckIsItAccessible(
                   "assignCustomer",
-                  "zone_type"
+                  "customer"
                 ) && (
                     <Col lg={12}>
                       <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
@@ -873,7 +873,7 @@ function Zones() {
               ) : (
                 ""
               )}
-              {CheckIsItAccessible("delete", "zone_type") && (
+              {CheckIsItAccessible("delete", "zonetype") && (
                 <Button
                   className="btn-outline"
                   variant=""
@@ -887,7 +887,7 @@ function Zones() {
                   Save
                 </Button>
               ) : (
-                CheckIsItAccessible("edit", "zone_type") && (
+                CheckIsItAccessible("change", "zonetype") && (
                   <Button
                     className="btn-fill"
                     variant=""
