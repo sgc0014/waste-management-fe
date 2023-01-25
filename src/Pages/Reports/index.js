@@ -77,8 +77,8 @@ const CheckboxLabel = styled((props) => {
 }));
 
 export default function EnhancedTable() {
-  const [order, setOrder] = React.useState(null);
-  const [orderBy, setOrderBy] = React.useState(null);
+  const [order, setOrder] = React.useState(undefined);
+  const [orderBy, setOrderBy] = React.useState(undefined);
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -710,8 +710,29 @@ function TreeTable(props) {
   };
   const handleCopy = (row) => {
     console.log('row', row, row?.EVENT_ID, row['EVENT_ID'])
-    navigator.clipboard.writeText(row?.EVENT_ID)
-    toast.success('Event Id copied.')
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(row?.EVENT_ID)
+
+    } else {
+      var textArea = document.createElement("textarea");
+      textArea.value = row['EVENT_ID'];
+      textArea.style.position = "fixed";  //avoid scrolling to bottom
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        var successful = document.execCommand('copy');
+        toast.success('Event Id copied.')
+
+      } catch (err) {
+        console.log(err)
+      }
+
+      document.body.removeChild(textArea)
+      return;
+    }
+
   }
   return (
     <>
@@ -755,14 +776,11 @@ function TreeTable(props) {
                 row[head?.id] ?? '-'
               )}
 
-              <CopyToClipboard text={row["EVENT_ID"]}
-                onCopy={() => { toast.success('Event Id copied.') }
-                }>
 
-                <IconButton >
-                  <ContentCopy sx={{ width: '14px', height: '14px' }} />
-                </IconButton>
-              </CopyToClipboard>
+
+              <IconButton onClick={() => handleCopy(row)} >
+                <ContentCopy sx={{ width: '14px', height: '14px' }} />
+              </IconButton>
 
             </TableCell>
             :
