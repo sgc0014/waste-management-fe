@@ -190,34 +190,34 @@ const SideBar = () => {
     } else return null;
   };
   const DashboardTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Setting & Configuration
     </Tooltip>
   );
   const ContractTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       My Contracts
     </Tooltip>
   );
   const RoleTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Analytics
     </Tooltip>
   );
   const UserTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       User & Roles
     </Tooltip>
   );
 
   const BrandTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Dashboard
     </Tooltip>
   );
 
   const AccountTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Account Setting
     </Tooltip>
   );
@@ -236,7 +236,7 @@ const SideBar = () => {
         style={{
           zIndex:
             path.includes("dashboard") || path.includes("reports")
-              ? "1111"
+              ? "1100"
               : "",
         }}
       >
@@ -269,6 +269,7 @@ const SideBar = () => {
                           onClick={() => navigate("/dashboard")}
                         >
                           <OverlayTrigger
+                            className="tool-tip-z-index"
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={BrandTooltip}
@@ -361,7 +362,7 @@ const SideBar = () => {
                               {/* <RiBarChartLine />{" "} */}
                             </Nav.Link>
                           </OverlayTrigger>
-                          {CheckIsItAccessible("menu", "contractuser") ? (
+                          {CheckIsItAccessible("view", "contractuser") ? (
                             <OverlayTrigger
                               placement="right"
                               delay={{ show: 250, hide: 400 }}
@@ -710,7 +711,7 @@ const SideBar = () => {
                                       <Accordion.Body>
                                         <Nav className="">
                                           {CheckIsItAccessible(
-                                            "menu",
+                                            "view",
                                             "location"
                                           ) ? (
                                             <Nav.Link
@@ -729,7 +730,7 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "menu",
+                                            "view",
                                             "locationtype"
                                           ) ? (
                                             <Nav.Link
@@ -748,7 +749,7 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "menu",
+                                            "view",
                                             "locationgroup"
                                           ) ? (
                                             <Nav.Link
@@ -767,7 +768,7 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "menu",
+                                            "view",
                                             "zone"
                                           ) ? (
                                             <Nav.Link
@@ -787,7 +788,7 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "menu",
+                                            "view",
                                             "zonetype"
                                           ) ? (
                                             <Nav.Link
@@ -806,7 +807,7 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "menu",
+                                            "view",
                                             "zonegroup"
                                           ) ? (
                                             <Nav.Link
@@ -833,10 +834,10 @@ const SideBar = () => {
                                       //   "serviceProvider" || localStorage.getItem("role") ===
                                       //   "serviceProviderAdmin") &&
                                       //   (
-                                      CheckIsItAccessible("menu", "customer") ||
+                                      CheckIsItAccessible("view", "customer") ||
                                       CheckIsItAccessible(
-                                        "menu",
-                                        "customertype"
+                                        "view",
+                                        "customer_type"
                                       ) ? (
                                         // )
                                         <Accordion.Item eventKey="1">
@@ -856,7 +857,7 @@ const SideBar = () => {
                                           </Accordion.Header>
                                           <Accordion.Body>
                                             {CheckIsItAccessible(
-                                              "menu",
+                                              "view",
                                               "customer"
                                             ) ? (
                                               <Nav className="">
@@ -877,8 +878,8 @@ const SideBar = () => {
                                               ""
                                             )}
                                             {CheckIsItAccessible(
-                                              "menu",
-                                              "customertype"
+                                              "view",
+                                              "customer_type"
                                             ) ? (
                                               <Nav className="">
                                                 <Nav.Link
@@ -903,12 +904,12 @@ const SideBar = () => {
                                         ""
                                       )
                                     }
-                                    {CheckIsItAccessible("menu", "vehicle") ||
+                                    {CheckIsItAccessible("view", "vehicle") ||
                                     CheckIsItAccessible(
-                                      "menu",
+                                      "view",
                                       "vehiclegroup"
                                     ) ||
-                                    CheckIsItAccessible("menu", "driver") ? (
+                                    CheckIsItAccessible("view", "driver") ? (
                                       <Accordion.Item eventKey="2">
                                         <Accordion.Header>
                                           <img src={listicon7} alt="" />
@@ -917,7 +918,7 @@ const SideBar = () => {
                                         <Accordion.Body>
                                           <Nav className="">
                                             {CheckIsItAccessible(
-                                              "menu",
+                                              "view",
                                               "vehicle"
                                             ) ? (
                                               <Nav.Link
@@ -936,7 +937,7 @@ const SideBar = () => {
                                               ""
                                             )}
                                             {CheckIsItAccessible(
-                                              "menu",
+                                              "view",
                                               "vehiclegroup"
                                             ) ? (
                                               <Nav.Link
@@ -955,7 +956,7 @@ const SideBar = () => {
                                               ""
                                             )}
                                             {CheckIsItAccessible(
-                                              "menu",
+                                              "view",
                                               "driver"
                                             ) ? (
                                               <Nav.Link
@@ -981,8 +982,8 @@ const SideBar = () => {
                                     )}
                                   </Accordion>
                                 </div>
-                                {(CheckIsItAccessible("menu", "object") ||
-                                  CheckIsItAccessible("menu", "city")) &&
+                                {(CheckIsItAccessible("view", "object") ||
+                                  CheckIsItAccessible("view", "city")) &&
                                 localStorage.getItem("role") === "admin" ? (
                                   <p>Objects & Fields Properties</p>
                                 ) : (
@@ -1078,7 +1079,7 @@ const SideBar = () => {
                                     ) : (
                                       ""
                                     )} */}
-                                    {CheckIsItAccessible("menu", "city") ? (
+                                    {CheckIsItAccessible("view", "city") ? (
                                       <Accordion.Item
                                         eventKey="4"
                                         className="citiesAccordion"
@@ -1128,7 +1129,7 @@ const SideBar = () => {
                                         User List
                                       </Nav.Link>
                                     </Nav>
-                                    {CheckIsItAccessible("menu", "role") && (
+                                    {CheckIsItAccessible("view", "role") && (
                                       <Nav className="">
                                         <Nav.Link
                                           onClick={() => navigate("/roles")}

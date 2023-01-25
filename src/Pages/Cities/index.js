@@ -45,16 +45,17 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
 import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
-import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import {
+  getAllCustomerNamesList,
+  getAllCustomers,
+} from "../../Redux/Action/userAction.js";
 import "../../Css/Cities.css";
 import { useLocation } from "react-router-dom";
 import ConfrimModal from "../../Components/ConfirmModal/ConfirmModal";
 import { getAllVehicles } from "../../Redux/Action/fleetAction";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import {
-  handleShowLoader
-} from "../../Redux/Action/contractAction.js";
+import { handleShowLoader } from "../../Redux/Action/contractAction.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 let PageSize = 10;
@@ -82,13 +83,15 @@ function Cities() {
     singleCityLoading,
     updateCityDetailsError,
     addCustomerToCityError,
-    createdByOfCityList
+    createdByOfCityList,
   } = useSelector((state) => state.cityReducer);
 
   const { showLoader } = useSelector((state) => state.contractReducer);
   const { total = 0, page = 1 } = allCity;
   const isLoading = showLoader;
-  const { allCustomer } = useSelector((state) => state.userReducer);
+  const { allCustomer, allCustomerNamesList } = useSelector(
+    (state) => state.userReducer
+  );
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const [addCiteyshow, setaddCiteyshow] = useState(false);
   const [editCityshow, seteditCityshow] = useState(false);
@@ -127,22 +130,22 @@ function Cities() {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [confrimModalTitle, setConfirmModalTitle] = useState("");
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
-  const [paginationMode, setPaginationMode] = useState("")
-  const [searchString, setSearchString] = useState("")
-  const [queryString, setQueryString] = useState("")
+  const [paginationMode, setPaginationMode] = useState("");
+  const [searchString, setSearchString] = useState("");
+  const [queryString, setQueryString] = useState("");
   const [selectedCustomers, setSelectedCustomers] = useState([]);
   const [selectedVehicles, setSelectedVehicles] = useState([]);
   const [cityCustomerID, setCityCustomerID] = useState(null);
   const [cityVehicleID, setCityVehicleID] = useState(null);
   const [FilteredCities, setFilteredCities] = useState([]);
-  const [selectedCityContacts, setSelectedCityContacts] = useState({})
-  const [currentContactsPage, setCurrentContactsPage] = useState(1)
-  const debouncedSearch = useDebounce(searchString, 600)
+  const [selectedCityContacts, setSelectedCityContacts] = useState({});
+  const [currentContactsPage, setCurrentContactsPage] = useState(1);
+  const debouncedSearch = useDebounce(searchString, 600);
 
   useEffect(() => {
-    setSelectedCityContacts(cityContacts)
-    setCurrentContactsPage(cityContacts?.page)
-  }, [cityContacts])
+    setSelectedCityContacts(cityContacts);
+    setCurrentContactsPage(cityContacts?.page);
+  }, [cityContacts]);
 
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
@@ -152,7 +155,7 @@ function Cities() {
     setAutocompleteList([]);
     setCityCustomer([]);
     setaddCiteyshow(true);
-    dispatch(getAllCustomers());
+    dispatch(getAllCustomerNamesList());
   };
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
@@ -206,12 +209,11 @@ function Cities() {
         name: data.customer_name,
       });
     });
-    setCustomersOptions(temp)
-  }, [allCustomer])
+    setCustomersOptions(temp);
+  }, [allCustomer]);
 
   const validateCityDetails = (cityProps) => {
-    const { CityName, PolygonCoordinates, tempCustomers } =
-      cityProps;
+    const { CityName, PolygonCoordinates, tempCustomers } = cityProps;
     if (CityName === "") {
       toast.error("Please enter city name");
       return false;
@@ -233,7 +235,11 @@ function Cities() {
   const handleSaveCity = () => {
     let tempCustomers = [];
     CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
-    const validateStatus=validateCityDetails({ CityName, PolygonCoordinates, tempCustomers });
+    const validateStatus = validateCityDetails({
+      CityName,
+      PolygonCoordinates,
+      tempCustomers,
+    });
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
@@ -256,7 +262,11 @@ function Cities() {
   const handleUpdateCity = () => {
     let tempCustomers = [];
     CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
-    const validateStatus=validateCityDetails({ CityName, PolygonCoordinates, tempCustomers });
+    const validateStatus = validateCityDetails({
+      CityName,
+      PolygonCoordinates,
+      tempCustomers,
+    });
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
@@ -297,12 +307,10 @@ function Cities() {
   }, [currentAction]);
 
   useEffect(() => {
-    var tempCustomers = [];
-    allCustomer?.results?.forEach((custData) => {
-      tempCustomers.push({ id: custData.id, name: custData.customer_name });
-    });
-    setCustomerOptions([...tempCustomers]);
-  }, [allCustomer]);
+    if (allCustomerNamesList?.length > 0) {
+      setCustomerOptions(allCustomerNamesList);
+    }
+  }, [allCustomerNamesList]);
 
   useEffect(() => {
     let vehicles = 0;
@@ -428,7 +436,9 @@ function Cities() {
   };
 
   const handleDeleteCityCustomer = (id) => {
-    if (ActionType === 'view') { return; }
+    if (ActionType === "view") {
+      return;
+    }
     setConfirmModalTitle("Delete City Customer");
     setConfirmModalMsg("Are you sure you want to delete this Customer?");
     setShowConfirmModal(true);
@@ -436,7 +446,9 @@ function Cities() {
   };
 
   const handleDeleteCityVehicle = (id) => {
-    if (ActionType === 'view') { return; }
+    if (ActionType === "view") {
+      return;
+    }
     setConfirmModalTitle("Delete City Vehicle");
     setConfirmModalMsg("Are you sure you want to delete this Vehicle?");
     setShowConfirmModal(true);
@@ -453,23 +465,23 @@ function Cities() {
         resetCityContactFields();
         toast.success("New City Contact Added Successfully");
         if (currentContactsPage === 1) {
-          let tempCityContacts = { ...selectedCityContacts }
+          let tempCityContacts = { ...selectedCityContacts };
           if (tempCityContacts?.results?.length >= 10) {
-            tempCityContacts["results"].pop()
+            tempCityContacts["results"].pop();
           }
           tempCityContacts["results"].unshift(addedContactResponse.data);
           tempCityContacts["total"] = tempCityContacts?.total
             ? tempCityContacts?.total + 1
             : 1;
-          setSelectedCityContacts(tempCityContacts)
-        } else dispatch(getCityContacts(ActionId, 1, PageSize))
+          setSelectedCityContacts(tempCityContacts);
+        } else dispatch(getCityContacts(ActionId, 1, PageSize));
       }
     }
     if (currentAction === "PUT_UPDATE_CITY_CONTACT") {
       if (updatedContactResponse.status === 200) {
         seteditCityContactshow(false);
         toast.success("City Contact Updated Successfully");
-        let tempCityContacts = { ...selectedCityContacts }
+        let tempCityContacts = { ...selectedCityContacts };
         let currentContacts = [...selectedCityContacts["results"]];
         let editedIndex = currentContacts.findIndex(
           (x) => x.id === updatedContactResponse.data.id
@@ -477,7 +489,7 @@ function Cities() {
         if (editedIndex > -1) {
           currentContacts[editedIndex] = updatedContactResponse.data;
           tempCityContacts["results"] = currentContacts;
-          setSelectedCityContacts(tempCityContacts)
+          setSelectedCityContacts(tempCityContacts);
         }
       }
     }
@@ -488,13 +500,17 @@ function Cities() {
       ) {
         seteditCityContactshow(false);
         setShowConfirmModal(false);
-        if (selectedCityContacts?.results.length === 1 && currentContactsPage !== 1) {
-          dispatch(getCityContacts(ActionId, currentContactsPage - 1, PageSize))
+        if (
+          selectedCityContacts?.results.length === 1 &&
+          currentContactsPage !== 1
+        ) {
+          dispatch(
+            getCityContacts(ActionId, currentContactsPage - 1, PageSize)
+          );
           toast.success("City Contact Deleted Successfully");
-          return
-        }
-        else if (selectedCityContacts?.results.length < 10) {
-          let tempCityContacts = { ...selectedCityContacts }
+          return;
+        } else if (selectedCityContacts?.results.length < 10) {
+          let tempCityContacts = { ...selectedCityContacts };
           let currentContacts = [...selectedCityContacts["results"]];
           let deletedIndex = currentContacts.findIndex(
             (x) => x.id === cityContactEditID
@@ -506,9 +522,10 @@ function Cities() {
               ? tempCityContacts?.total - 1
               : 0;
             setCityContactEditID(null);
-            setSelectedCityContacts(tempCityContacts)
+            setSelectedCityContacts(tempCityContacts);
           }
-        } else dispatch(getCityContacts(ActionId, currentContactsPage, PageSize))
+        } else
+          dispatch(getCityContacts(ActionId, currentContactsPage, PageSize));
         toast.success("City Contact Deleted Successfully");
       }
       //let currentContacts = [...selectedCityContacts['results']]
@@ -635,42 +652,42 @@ function Cities() {
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    setSearchString(value)
-    setPaginationMode("search")
-  }
+    setSearchString(value);
+    setPaginationMode("search");
+  };
 
   useEffect(() => {
     dispatch(setInitialVal());
     dispatch(getAllCities(1, PageSize, "", debouncedSearch));
-  }, [browserLocation, debouncedSearch])
+  }, [browserLocation, debouncedSearch]);
 
   useEffect(() => {
     dispatch(handleShowLoader(false));
-    setCurrentPage(page)
+    setCurrentPage(page);
   }, [allCity]);
 
   const hanldePageChange = (page) => {
     dispatch(handleShowLoader(true));
     if (page !== currentPage) {
-      setCurrentPage(page)
+      setCurrentPage(page);
       if (paginationMode === "search") {
         dispatch(getAllCities(page, PageSize, "", searchString));
-        return
+        return;
       }
       if (paginationMode === "filter") {
         dispatch(getAllCities(page, PageSize, queryString, ""));
-        return
+        return;
       }
       dispatch(getAllCities(page, PageSize));
     }
-  }
+  };
 
-  const handleContactsPageChange = page => {
+  const handleContactsPageChange = (page) => {
     if (page !== selectedCityContacts.page) {
-      setCurrentContactsPage(page)
-      dispatch(getCityContacts(ActionId, page, PageSize))
+      setCurrentContactsPage(page);
+      dispatch(getCityContacts(ActionId, page, PageSize));
     }
-  }
+  };
 
   const applyFilter = () => {
     setPaginationMode("filter");
@@ -679,23 +696,23 @@ function Cities() {
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
     let queryString = "";
     if (CreatedByFilter !== "") {
-      queryString += '&created_by=' + CreatedByFilter;
+      queryString += "&created_by=" + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += '&customer=' + tempCustomers.join(",");
+      queryString += "&customer=" + tempCustomers.join(",");
     }
-    setQueryString(queryString)
+    setQueryString(queryString);
     dispatch(getAllCities(1, PageSize, queryString));
     setCityFilterModal(false);
   };
 
   const handleCityFilterModal = () => {
     if (!CityFilterModal) {
-      setCityFilterModal(true)
+      setCityFilterModal(true);
       dispatch(getAllCustomers());
-      dispatch(getAllCreatedByCity())
-    } else setCityFilterModal(false)
-  }
+      dispatch(getAllCreatedByCity());
+    } else setCityFilterModal(false);
+  };
 
   return (
     <LayoutContainer>
@@ -1026,7 +1043,7 @@ function Cities() {
                               </Form.Label>
                               <CustomMultiSelect
                                 options={CustomerOptions}
-                                displayValue="name"
+                                displayValue="customer_name"
                                 selectedValues={CityCustomer}
                                 onSelect={(data) => setCityCustomer(data)}
                                 onRemove={(data) => setCityCustomer(data)}

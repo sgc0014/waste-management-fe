@@ -9,6 +9,8 @@ import {
   Modal,
   Table,
   Dropdown,
+  OverlayTrigger,
+  Tooltip,
 } from "react-bootstrap";
 import { CustomizedButton } from "../../Components";
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -22,6 +24,10 @@ import addIconColor from "../../assets/images/add-iconColor.svg";
 import LocationClose from "../../assets/images/close.svg";
 import "../../Css/LocationTypeGroup.css";
 import { AddLocation, AddType, AddGroup } from "../../Components";
+import "bootstrap/dist/css/bootstrap.min.css";
+// import "../../App.css";
+// import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
+
 import {
   deleteLocationGroup,
   getLocationGroupsList,
@@ -33,13 +39,13 @@ import {
   getAllCreatedByLocationGroup,
   getAllLocation,
 } from "../../Redux/Action/locationAction.js";
-import { getAllCustomers } from "../../Redux/Action/userAction.js";
+import { getAllCustomerNamesList, getAllCustomers } from "../../Redux/Action/userAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import "react-toastify/dist/ReactToastify.css";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import { Tooltip } from "@mui/material";
+// import { Tooltip } from "@mui/material";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce";
 let PageSize = 10;
@@ -54,6 +60,7 @@ function LocationTypeGroup() {
     allLocation,
     successUpdatedSingleLocationGroup,
     successSelectedDeleteLocationGroup,
+    successAddLocation,
     createdByLocationGroupList,
   } = useSelector((state) => state.locationReducer);
   const { total = 0, page = 1 } = allLocationGroup;
@@ -95,6 +102,16 @@ function LocationTypeGroup() {
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
+  const [AddLocationBtnType, setAddLocationBtnType] = useState("");
+  const [typeModalStatus, setTypeModalStatus] = useState(false);
+  const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
+    useState(false);
+  const [addLocationTypeModelBase, setAddLocationTypeModelBase] =
+    useState(false);
+  const [visibilityEditLocationModel, setVisibilityEditLocationModel] =
+    useState(false);
+  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
+    useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
 
   const handleEditModalClose = () => setshowEditModal(false);
@@ -132,14 +149,35 @@ function LocationTypeGroup() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleDeleteLocation=(index)=>{
+  function handleCreateNewLocationTypeShow(type) {
+    setAddLocationTypeModelBase(type);
+    if (type === "EDIT") {
+      setVisibilityEditLocationModel(false);
+    }
+    if (type === "ADD") {
+      setVisibilityAddLocationModel(false);
+    }
+    setVisibilityAddLocationTypeModel(true);
+  }
+
+    const handleAddLocationTypeHide = (type) => {
+      setVisibilityAddLocationTypeModel(false);
+      if (type === "EDIT") {
+        setVisibilityEditLocationModel(true);
+      }
+      if (type === "ADD") {
+        setVisibilityAddLocationModel(true);
+      }
+    };
+
+  const handleDeleteLocation = (index) => {
     let data = [...locationTypeGroupLocation];
     delete data[index];
     var filtered = data.filter(function (el) {
       return el != null;
     });
     setLocationTypeGroupLocation(filtered);
-  }
+  };
   //End Location Type Group
 
   useEffect(() => {
@@ -346,6 +384,16 @@ function LocationTypeGroup() {
     dispatch(deleteSelectedLocationGroups(Ids));
   };
 
+      useEffect(() => {
+        if (successAddLocation.status === 201) {
+          toast.success("Location Added Sucessfully.");
+          if (!(AddLocationBtnType === "save&add")) {
+            setVisibilityAddLocationModel(false);
+          }
+          dispatch(setInitialVal());
+        } // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [successAddLocation]);
+
   useEffect(() => {
     if (successSelectedDeleteLocationGroup === 204) {
       dispatch(getLocationGroupsList(1, PageSize));
@@ -384,6 +432,12 @@ function LocationTypeGroup() {
       dispatch(getAllCreatedByLocationGroup());
     } else setFilterModal(false);
   };
+
+  const renderTooltip = (props,text) => (
+    <Tooltip id="button-tooltip" className="tool-tip-z-index" {...props}>
+      {text}
+    </Tooltip>
+  );
 
   return (
     <LayoutContainer>
@@ -461,10 +515,7 @@ function LocationTypeGroup() {
                         </Form.Group>
                       </Col>
 
-                      {CheckIsItAccessible(
-                        "assignCustomer",
-                        "customer"
-                      ) && (
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
                         <Col lg={12}>
                           <Form.Label>Assign Customer(s)</Form.Label>
                           <CustomMultiSelect
@@ -573,21 +624,52 @@ function LocationTypeGroup() {
                           className="mb-3 zone-type-created"
                           controlId=""
                         >
+                          {/* <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={renderTooltip}
+                          >
+                            <span>iasdbcuidcuidbuicb</span>
+                          </OverlayTrigger> */}
+
+                          {/* <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={renderTooltip}
+                          >
+                            <img
+                              src={ProjaxLogo}
+                              alt=""
+                            />
+                          </OverlayTrigger> */}
+
                           <Form.Label>Grouped Locations</Form.Label>
                           <div className="grouped-locations-box">
                             {locationTypeGroupLocation.length > 0 &&
                               locationTypeGroupLocation.map(
                                 (locadata, index) => (
                                   <div className="grouped-locations-list">
-                                    <h3>{locadata.name}</h3>
-                                    <Tooltip title={locadata.address}>
+                                    <h3>{locadata.name}</h3>                                   
+                                    {/* <Tooltip id="tooltip" title={locadata.address}>
                                       <div className="grouped-address-cite">
                                         <span>{locadata.address}</span>
                                       </div>
-                                    </Tooltip>
-
+                                    </Tooltip> */}
+                                    <OverlayTrigger
+                                      placement="right"
+                                      delay={{ show: 250, hide: 400 }}
+                                      overlay={(e) =>
+                                        renderTooltip(e, locadata.address)
+                                      }
+                                    >
+                                      <div className="grouped-address-cite">
+                                        <span>{locadata.address}</span>
+                                      </div>
+                                    </OverlayTrigger>
                                     <a
-                                      onClick={() => handleDeleteLocation(index)}
+                                      onClick={() =>
+                                        handleDeleteLocation(index)
+                                      }
                                       className="location-list-close-icon"
                                     >
                                       <img src={LocationClose} alt="" />
@@ -794,7 +876,9 @@ function LocationTypeGroup() {
                             variant=""
                             onClick={() => {
                               setFilterModal(false);
-                              setshowLocationModal(true);
+                              setVisibilityAddLocationModel(true);
+                              setTypeModalStatus(false);
+                              dispatch(getAllCustomerNamesList());
                             }}
                             icon={addIconColor}
                             name="Add Location"
@@ -822,15 +906,15 @@ function LocationTypeGroup() {
                     ) : (
                       ""
                     )}
-                    {showLocationModal ? (
-                      <AddLocation
-                        show={showLocationModal}
-                        handleClose={handleLocationModalClose}
-                        handleAddType={handleAddTypeModalClose}
-                      />
-                    ) : (
-                      ""
-                    )}
+                    <AddLocation
+                      visibility={visibilityAddLocationModel}
+                      onHide={() => setVisibilityAddLocationModel(false)}
+                      createNewType={() =>
+                        handleCreateNewLocationTypeShow("ADD")
+                      }
+                      onCancel={() => setVisibilityAddLocationModel(false)}
+                      setAddLocationBtnType={setAddLocationBtnType}
+                    />
                     {showAddTypeModal ? (
                       <AddType
                         show={showAddTypeModal}
@@ -842,6 +926,19 @@ function LocationTypeGroup() {
                     )}
                   </div>
                 </div>
+                <Col lg={12}>
+                  <AddType
+                    show={visibilityAddLocationTypeModel}
+                    handleClose={() => {
+                      !typeModalStatus
+                        ? handleAddLocationTypeHide(addLocationTypeModelBase)
+                        : setVisibilityAddLocationTypeModel(false);
+                    }}
+                    handleAddLocation={() =>
+                      setVisibilityAddLocationTypeModel(false)
+                    }
+                  />
+                </Col>
                 <div className="dashboard-table location-type">
                   <Table responsive>
                     <thead>
@@ -866,8 +963,7 @@ function LocationTypeGroup() {
                       {allLocationGroup?.results?.length > 0 ? (
                         allLocationGroup?.results?.map((data, index) => {
                           return (
-                            <>
-                              <tr>
+                              <tr key={index}>
                                 <td>
                                   <Form.Check
                                     className="table-check-box"
@@ -901,7 +997,7 @@ function LocationTypeGroup() {
                                 <td>{data?.created_by?.username}</td>
                                 <td>
                                   <p className="date-data">
-                                    {moment(data.updatedAt).format(
+                                    {moment(data.updated_at).format(
                                       "DD-MM-YYYY hh:mm:ss"
                                     )}
                                   </p>
@@ -972,12 +1068,11 @@ function LocationTypeGroup() {
                                   </Dropdown>
                                 </td>
                               </tr>
-                            </>
                           );
                         })
                       ) : (
                         <tr>
-                          <td colspan="7">
+                          <td colSpan="7">
                             <div className="no-record-found">
                               <p>no record found</p>
                             </div>

@@ -87,10 +87,15 @@ export const getAllCustomerNamesList = () => (dispatch) => {
 };
 
 // Get all customer Users
-export const getAllCustomerUsers = () => (dispatch) =>
+export const getAllCustomerUsers = (page, pageSize) => (dispatch) => {
   axios
-    .get("/contract/listContractUsers/")
+    .get(
+      (page && pageSize)
+        ? `/contract/listCustomerUsers/?page=${page}&page_size=${pageSize}`
+        : `/contract/listCustomerUsers/`
+    )
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
+  }
 
 export const getAllCustomerUsersResponse = (allCustomerUsers) => {
   return { type: GET_ALL_CUSTOMER_USERS, payload: allCustomerUsers };

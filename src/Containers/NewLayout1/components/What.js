@@ -19,7 +19,8 @@ import {
   filterStart,
   filterReport,
   setFilter,
-  setFilterControl
+  setFilterControl,
+  setAllFilter
 } from '../../../Redux/Action/filterAction'
 import charger from '../../../assets/images/charger.svg'
 import styles from '../layout.module.css'
@@ -64,7 +65,10 @@ function What({
   setActiveTab,
   handleReset,
   stateSelectedDate,
-  stateSelectedRange
+  stateSelectedRange,
+  selectedCity,
+  selectedZone,
+  selectedVechile,
 }) {
   const anchorRef = React.useRef(null)
   const dispatch = useDispatch()
@@ -76,15 +80,12 @@ function What({
 
   const handleFilter = () => {
     dispatch(
-      setFilter({
-        name: 'selectedRange',
-        value: stateSelectedRange
-      })
-    )
-    dispatch(
-      setFilter({
-        name: 'selectedDate',
-        value: stateSelectedDate
+      setAllFilter({
+        selectedDate: stateSelectedDate,
+        selectedRange: stateSelectedRange,
+        selectedCity: selectedCity,
+        selectedZone: selectedZone
+        , selectedVechile: selectedVechile
       })
     )
 

@@ -12,12 +12,13 @@ import MapBox from './components/MapBox';
 function AverageChart(props) {
   const [currentValue, setCurrentValue] = useState('Average Bin');
 
-  const { averageBin, averageLift } = props;
+  const { averageBin, averageLift, name } = props;
   const chartSource = {
     chart: {
       showLabels: '0',
       alignCaptionWithCanvas: '0',
-      theme: 'fusion'
+      theme: 'fusion',
+      color: 'red'
     },
   };
 
@@ -34,6 +35,8 @@ function AverageChart(props) {
       setCurrentValue={setCurrentValue}
       options={['Average Bin', 'Average Lift']}
       filterByType={true}
+      name={name}
+
     />
   );
 }
@@ -44,7 +47,7 @@ function VechileChart(props) {
     vechileBin,
     vechileLift,
     vechileWorkingDays,
-    vechileWorkingHours, } = props;
+    vechileWorkingHours, name } = props;
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -69,6 +72,8 @@ function VechileChart(props) {
       setCurrentValue={setCurrentValue}
       options={['Bins Collected', 'Lift Completed', 'Working Days', 'Working Hours']}
       dateFilter
+      name={name}
+
     />
   );
 }
@@ -76,7 +81,7 @@ function TotalChart(props) {
   const [currentValue, setCurrentValue] = useState('Active');
 
   const {
-    liftData,
+    liftData, name
   } = props;
   const chartSource = {
     chart: {
@@ -102,6 +107,8 @@ function TotalChart(props) {
       currentValue={currentValue}
       setCurrentValue={setCurrentValue}
       options={['Active', 'InActive']}
+      name={name}
+
     />
   );
 }
@@ -126,6 +133,7 @@ function Dashboard() {
     selectBinColorOptions,
     selectBinSizeOptions,
     selectedVechile,
+    group_by,
     vechilePerformance: { vechileBin,
       vechileLift,
       vechileWorkingDays,
@@ -178,7 +186,18 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: positionData
+
+    data: [{
+      label: 'Bin Position',
+      value:
+        _.chain(positionData)
+          .filter((item) => !_.isNil(item['value']))
+          .map((item) => item['value'])
+          .sum()
+          .value() ?? 0
+      ,
+      category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+    }]
   };
   const colorSource = {
     chart: {
@@ -190,7 +209,18 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: colorData
+    data: [{
+      label: 'Bin Color',
+      value:
+        _.chain(colorData)
+          .filter((item) => !_.isNil(item['value']))
+          .map((item) => item['value'])
+          .sum()
+          .value() ?? 0
+      ,
+
+      category: colorData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+    }]
   };
   const sizeSource = {
     chart: {
@@ -202,7 +232,18 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: sizeData
+    data: [{
+      label: 'Bin Size',
+      value:
+        _.chain(sizeData)
+          .filter((item) => !_.isNil(item['value']))
+          .map((item) => item['value'])
+          .sum()
+          .value() ?? 0
+      ,
+
+      category: sizeData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+    }]
   };
   const capacitySource = {
     chart: {
@@ -214,41 +255,20 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: capacityData
+    data: [{
+      label: 'Bin Capacity',
+      value:
+        _.chain(capacityData)
+          .filter((item) => !_.isNil(item['value']))
+          .map((item) => item['value'])
+          .sum()
+          .value() ?? 0
+      ,
+
+      category: capacityData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+    }]
   };
-  const dataSource = {
-    chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
-    },
-    data: [
-      {
-        label: 'Ice Cream Sandwich',
-        value: '1000'
-      },
-      {
-        label: 'Jelly Bean',
-        value: '5300'
-      },
-      {
-        label: 'Kitkat',
-        value: '10500'
-      },
-      {
-        label: 'Lollipop',
-        value: '18900'
-      },
-      {
-        label: 'Marshmallow',
-        value: '17904'
-      }
-    ]
-  };
+
 
 
   const handleFilter = (value, name) => {
@@ -262,6 +282,8 @@ function Dashboard() {
   console.log('selectedRange?.name', selectedRange?.name)
   const selectedFilterRange = selectedRange?.name ?
     selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : ''
+
+  const name = group_by?.name.toLowerCase().includes('vehicle') ? 'selectedVechile' : group_by?.name.toLowerCase().includes('city') ? 'selectedCity' : 'selectedZone'
   return (
     <div>
       <LayoutContainer>
@@ -296,7 +318,7 @@ function Dashboard() {
                 options={liftData?.map((el) => ({
                   name: el['LABEL']
                 }))}
-                name={'selectedVechile'}
+                name={name}
                 handleFilter={handleFilter}
                 filterTitle={'Select Vechile'}
                 currentFilterStateData={selectedVechile}
@@ -319,7 +341,7 @@ function Dashboard() {
                 options={liftData?.map((el) => ({
                   name: el['LABEL']
                 }))}
-                name={'selectedVechile'}
+                name={name}
                 handleFilter={handleFilter}
                 filterTitle={'Select Vechile'}
                 currentFilterStateData={selectedVechile}
@@ -416,6 +438,8 @@ function Dashboard() {
 
               />
             </Grid>}
+            {console.log('positionData', positionData)}
+
           </Grid>
           <Grid
             container
@@ -429,12 +453,16 @@ function Dashboard() {
               <AverageChart
                 averageBin={averageBin}
                 averageLift={averageLift}
+                name={name}
+
               />
             </Grid>}
             {/* Total Vehicle */}
             {totalVechile && <Grid item xs={6} md={4}>
               <TotalChart
                 liftData={liftData}
+                name={name}
+
               />
             </Grid>}
             {/* Vehicle Performance */}
@@ -444,6 +472,8 @@ function Dashboard() {
                 vechileLift={vechileLift}
                 vechileWorkingDays={vechileWorkingDays}
                 vechileWorkingHours={vechileWorkingHours}
+                name={name}
+
               />
             </Grid>}
           </Grid>

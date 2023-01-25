@@ -14,7 +14,7 @@ import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types';
 import * as React from 'react';
-import axios1 from '../../../axiosConfig2';
+import axios1 from '../../../axiosConfig1';
 import { ToastContainer, toast } from 'react-toastify';
 
 
@@ -51,7 +51,7 @@ function SimpleDialog(props) {
   };
 
   return (
-    <Dialog onClose={handleClose} open={open}>
+    <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'34px 29px'} display={'flex'} justifyContent={'space-between'}>
           <Typography>Share {!!selected.length ? `(${selected.length})` : ''} Reports</Typography>

@@ -21,7 +21,8 @@ import Multilevelpie from 'fusioncharts/viz/multilevelpie';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import ReactFC from 'react-fusioncharts';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart, onClickChart1 } from '../../Redux/Action/filterAction';
+
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Multilevelpie, FusionTheme);
@@ -63,7 +64,7 @@ export default function MultilevelPieChart({
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { group_by } = useSelector((state) => state.filterReducer);
+  const { group_by, selectedVechile } = useSelector((state) => state.filterReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -105,17 +106,40 @@ export default function MultilevelPieChart({
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
 
     const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
-    //prevent other chart click
-    if (label && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('capacity'))) {
-      dispatch(onClickChart(label, name));
+    console.log('eventObj', eventObj, groupBy, label, name)
 
+    //prevent click on chart center from activating action
+    if (
+      !eventObj?.data?.toolText.toLowerCase().includes('bin')
+
+      //check if category is clicked or outer layer is clicked(vechile,zone,city)
+    ) {
+      if (label
+        && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('color') || label.toLowerCase().includes('capacity'))) {
+
+        dispatch(onClickChart(label, name));
+      } else {
+
+        if (groupBy && (groupBy?.name.toLowerCase().includes('vehicle'))) {
+
+          dispatch(onClickChart(label, 'selectedVechile'));
+        }
+        if (groupBy && (groupBy?.name.toLowerCase().includes('city'))) {
+
+          dispatch(onClickChart(label, 'selectedCity'));
+        }
+
+        if (groupBy && (groupBy?.name.toLowerCase().includes('zone'))) {
+
+          dispatch(onClickChart(label, 'selectedZone'));
+        }
+      }
     }
 
-
   };
-  const colors = ['#657798', '#6395F9', '#62DAAB', '#7239EA']
+
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={data && data[0] && data[0]?.category && `${data[0]?.category[0]?.value}${data[0]?.category[0]?.label}`}>
       <CardContent>
         <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
@@ -145,16 +169,22 @@ export default function MultilevelPieChart({
         dataSource={{
           chart: {
             ...chartConfig,
-            showLabels: '0',
             showValues: '0',
-            plotToolText: '$label, $dataValue <br> $percentValue of total'
-
+            plotToolText: '$label, $dataValue <br> $percentValue of total',
+            "showPlotBorder": "1",
+            "piefillalpha": "60",
+            "pieborderthickness": "2",
+            "hoverfillcolor": "#CCCCCC",
+            "piebordercolor": "#FFFFFF",
+            "labelPosition": "inside",
+            "baseFontSize": "12",
+            "piefillalpha": "100",
 
           },
-          "category":
-            data.map((elem, index) => { return { ...elem, color: colors[index] ?? '#DDDDDD' } })
 
+          "category": data
         }}
+
         fcEvent-dataplotClick={(el, d) => chartClickEvent(el, d, group_by)}
       />
 
@@ -171,6 +201,8 @@ export default function MultilevelPieChart({
           vertical: 'top',
           horizontal: 'right'
         }}
+        disableScrollLock={true}
+
       >
         <Box sx={{ p: 1 }}>
           <Typography sx={{ p: 2 }}>Filter Option</Typography>

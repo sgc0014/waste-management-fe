@@ -62,7 +62,7 @@ export const getZoneCreatedSuccess = (AddedZone) => {
 // delete zone
 export const deleteZone = (id) => (dispatch) =>
   axios
-    .delete("/zone/deleteSingleZone/" + id)
+    .delete("/zone/deleteSingleZones/" + id)
     .then((response) => dispatch(getZonedeletedSuccess(response.status)));
 
 export const getZonedeletedSuccess = (AddedZone) => {
@@ -72,7 +72,7 @@ export const getZonedeletedSuccess = (AddedZone) => {
 // get single zone details
 export const getSingleZone = (id) => (dispatch) =>
   axios
-    .get(`zone/accessSingleZone/${id}/`)
+    .get(`zone/accessSingleZones/${id}/`)
     .then((response) => dispatch(getSingleZoneResponse(response.data)));
 
 export const getSingleZoneResponse = (singleZone) => {

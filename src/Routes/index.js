@@ -39,9 +39,11 @@ import Users from '../Pages/Users';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
 import { fetchDefaultData, filterReport, filterStart, setAllFilter } from '../Redux/Action/filterAction';
+import { fetchUserSession } from '../Redux/Action/authAction';
+import { isEmpty } from 'lodash';
 
 export default function RoutesWrapper() {
-  const { isLoggedIn } = useSelector((state) => state.authReducer);
+  const { isLoggedIn, userFilterData, loading } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
   const router = useLocation()
   const {
@@ -49,7 +51,6 @@ export default function RoutesWrapper() {
   } = useSelector((state) => state.filterReducer);
 
   let [searchParams, setSearchParams] = useSearchParams();
-
 
 
 
@@ -90,11 +91,16 @@ export default function RoutesWrapper() {
     }
   }, [vechiles, router.pathname]);
 
+  useEffect(() => {
+    if (!isEmpty(userFilterData) && !loading) {
+      dispatch(fetchDefaultData());
+    }
+  }, [userFilterData, loading]);
 
   useEffect(() => {
     if (isLoggedIn) {
-      dispatch(fetchDefaultData());
-    }   // eslint-disable-next-line react-hooks/exhaustive-deps
+      dispatch(fetchUserSession())
+    }
   }, [isLoggedIn]);
 
   return (
