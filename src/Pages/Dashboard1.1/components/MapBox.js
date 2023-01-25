@@ -67,6 +67,7 @@ const CustomMarker = (props) => {
   };
   const handleMouseExit = (e) => {
     setLoading(false)
+    setSelectedMarker(null);
 
   };
 
@@ -392,7 +393,7 @@ export default function MapBox() {
           onZoomChanged={handleZoomChanged}
         >
           <MarkerClusterer
-            minimumClusterSize={3}
+            minimumClusterSize={500}
           >
 
             {/* Child components, such as markers, info windows, etc. */}
