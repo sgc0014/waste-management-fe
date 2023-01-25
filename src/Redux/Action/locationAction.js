@@ -163,7 +163,11 @@ export const getSavedLocationToGroup = (AddedGroup) => {
 export const saveLocationType = (data) => (dispatch) =>
   axios
     .post("/location/addLocationType/", data)
-    .then((response) => dispatch(getSavedLocationType(response.data)));
+    .then((response) => {
+      dispatch(getSavedLocationType(response.status));
+    }).catch((error) => {
+      dispatch(getSavedLocationType(error.response.status));
+    });
 
 export const getSavedLocationType = (AddedGroup) => {
   return { type: SUCCESS_ADD_LOCATION_TYPE, payload: AddedGroup };
