@@ -200,39 +200,39 @@ function Vehicles() {
     }
   }, [allCustomerNamesList]);
 
-    const validateVehicleDetails = (vehicleProps) => {
-      const {
-        VehicleName,
-        VehicleType,
-        LicensePlate,
-        VehicleIdentiNumber,
-        VehicleCustomer,
-      } = vehicleProps;
-      if (VehicleName === "") {
-        toast.error("Please enter vehicle name");
-        return false;
-      }
-      if (VehicleType === "") {
-        toast.error("Please select vehicle type");
-        return false;
-      }
-      if (LicensePlate === "") {
-        toast.error("Please enter license plate");
-        return false;
-      }
-      if (VehicleIdentiNumber === "") {
-        toast.error("Please enter Vehicle Identification Number");
-        return false;
-      }
-      if (
-        CheckIsItAccessible("assignCustomer", "customer") &&
-        VehicleCustomer.length === 0
-      ) {
-        toast.error("Please select customer");
-        return false;
-      }
-      return true;
-    };
+  const validateVehicleDetails = (vehicleProps) => {
+    const {
+      VehicleName,
+      VehicleType,
+      LicensePlate,
+      VehicleIdentiNumber,
+      VehicleCustomer,
+    } = vehicleProps;
+    if (VehicleName === "") {
+      toast.error("Please enter vehicle name");
+      return false;
+    }
+    if (VehicleType === "") {
+      toast.error("Please select vehicle type");
+      return false;
+    }
+    if (LicensePlate === "") {
+      toast.error("Please enter license plate");
+      return false;
+    }
+    if (VehicleIdentiNumber === "") {
+      toast.error("Please enter Vehicle Identification Number");
+      return false;
+    }
+    if (
+      CheckIsItAccessible("assignCustomer", "zone_group") &&
+      VehicleCustomer.length === 0
+    ) {
+      toast.error("Please select customer");
+      return false;
+    }
+    return true;
+  };
   const handleSaveVehicle = (buttonType) => {
     setButtonType(buttonType);
     const validateStatus = validateVehicleDetails({
@@ -857,21 +857,7 @@ function Vehicles() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Link City</Form.Label>
-                          <CustomMultiSelect
-                            options={allCity?.results}
-                            displayValue="name"
-                            selectedValues={VehicleCity}
-                            onSelect={(data) => setVehicleCity(data)}
-                            onRemove={(data) => setVehicleCity(data)}
-                            // disablePreSelectedValues={ActionType === "view"}
-                            disable={ActionType === "view"}
-                          />
-                        </Form.Group>
-                      </Col>
-                      {CheckIsItAccessible("assignCustomer", "customer") && (
+                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
                         <>
                           <Col lg={6}>
                             <Form.Group className="mb-3" controlId="">
@@ -1557,7 +1543,7 @@ function Vehicles() {
                         <th>Name</th>
                         <th>Type</th>
                         <th>Working Shift</th>
-                        {CheckIsItAccessible("assignCustomer", "customer") && (
+                        {CheckIsItAccessible("assignCustomer", "vehicle") && (
                           <th>Customer</th>
                         )}
                         {/* <th>Driver</th> */}
@@ -1640,7 +1626,7 @@ function Vehicles() {
                                 </td>
                                 {CheckIsItAccessible(
                                   "assignCustomer",
-                                  "customer"
+                                  "vehicle"
                                 ) && (
                                   <td>
                                     {data.customer.map((custData) => (

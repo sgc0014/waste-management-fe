@@ -220,7 +220,7 @@ export const setContractActionType = (type) => (dispatch) =>
 // Get single contract invite customer user
 export const GetInvitedCustomerUser = (id) => (dispatch) =>
   axios
-    .get(`/contract/getInvitedContractUserByContract/${id}/`)
+    .get(`/contract/getInvitedCustomerUserByContract/${id}/`)
     .then((response) => dispatch(getInvitedCustomerUserResponse(response.data)))
     .catch(() => dispatch(getInvitedCustomerUserResponse([])));
 

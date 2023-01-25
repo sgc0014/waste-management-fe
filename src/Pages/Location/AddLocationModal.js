@@ -51,7 +51,7 @@ function AddLocationModel(props) {
         setCustomerGroups(selectedCustomerList);
 
         const customerIds = selectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
-        if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "customer")) {
+        if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "location")) {
             dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
         }
     }
@@ -96,7 +96,6 @@ function AddLocationModel(props) {
             let customerIds = customerGroups.map((data) => data.id);
             const locationDetailsJson = generateLocationDetailsJson({ locationName, description, address, coords, geofenceRadius, locationType, customerIds });
             dispatch(saveLocation(locationDetailsJson))
-            resetForm()
         }
     }
 
@@ -127,7 +126,7 @@ function AddLocationModel(props) {
                             </Form.Group>
                         </Col>
 
-                        {CheckIsItAccessible("assignCustomer", "customer") && (
+                        {CheckIsItAccessible("assignCustomer", "location") && (
                             <Col lg={12} className="my-3">
                                 <Form.Label>Assign Customer(s)</Form.Label>
                                 <CustomMultiSelect
@@ -162,7 +161,7 @@ function AddLocationModel(props) {
                                     })}
                                 </Form.Select>
                             </Form.Group>
-                            {CheckIsItAccessible("add", "locationtype") && (
+                            {CheckIsItAccessible("add", "location_type") && (
                                 <Form.Text className="text-muted my-2 d-block">
                                     <Nav.Link
                                         onClick={props.createNewType}
@@ -261,6 +260,7 @@ function AddLocationModel(props) {
                         onClick={() => {
                             createLocation();
                             props?.setAddLocationBtnType("save&add");
+                            resetForm();
                         }}
                     >
                         Save & Add Another
@@ -271,6 +271,7 @@ function AddLocationModel(props) {
                         onClick={() => {
                             createLocation();
                             props?.setAddLocationBtnType("add");
+                            resetForm();
                         }}
                     >
                         Save Place

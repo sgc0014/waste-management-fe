@@ -362,7 +362,7 @@ const SideBar = () => {
                               {/* <RiBarChartLine />{" "} */}
                             </Nav.Link>
                           </OverlayTrigger>
-                          {CheckIsItAccessible("view", "contractuser") ? (
+                          {CheckIsItAccessible("menu", "user") ? (
                             <OverlayTrigger
                               placement="right"
                               delay={{ show: 250, hide: 400 }}
@@ -430,7 +430,7 @@ const SideBar = () => {
                             {allContracts?.results?.length > 0 && (
                               <>
                                 <div className="my-contracts-stiky-inner">
-                                  <div className="sidebar-view-page-title pt-4 mt-0 txt-left">
+                                  <div class="sidebar-view-page-title pt-4 mt-0 txt-left">
                                     <h6>My Contracts</h6>
                                   </div>
                                   <div className="table-top-left mt-4 mb-4 justify-content-start">
@@ -711,7 +711,7 @@ const SideBar = () => {
                                       <Accordion.Body>
                                         <Nav className="">
                                           {CheckIsItAccessible(
-                                            "view",
+                                            "menu",
                                             "location"
                                           ) ? (
                                             <Nav.Link
@@ -730,8 +730,8 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "view",
-                                            "locationtype"
+                                            "menu",
+                                            "location_type"
                                           ) ? (
                                             <Nav.Link
                                               onClick={() =>
@@ -749,8 +749,8 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "view",
-                                            "locationgroup"
+                                            "menu",
+                                            "location_group"
                                           ) ? (
                                             <Nav.Link
                                               onClick={() =>
@@ -768,7 +768,7 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "view",
+                                            "menu",
                                             "zone"
                                           ) ? (
                                             <Nav.Link
@@ -788,8 +788,8 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "view",
-                                            "zonetype"
+                                            "menu",
+                                            "zone_type"
                                           ) ? (
                                             <Nav.Link
                                               onClick={() =>
@@ -807,8 +807,8 @@ const SideBar = () => {
                                             ""
                                           )}
                                           {CheckIsItAccessible(
-                                            "view",
-                                            "zonegroup"
+                                            "menu",
+                                            "zone_group"
                                           ) ? (
                                             <Nav.Link
                                               onClick={() =>
@@ -834,9 +834,9 @@ const SideBar = () => {
                                       //   "serviceProvider" || localStorage.getItem("role") ===
                                       //   "serviceProviderAdmin") &&
                                       //   (
-                                      CheckIsItAccessible("view", "customer") ||
+                                      CheckIsItAccessible("menu", "customer") ||
                                       CheckIsItAccessible(
-                                        "view",
+                                        "menu",
                                         "customer_type"
                                       ) ? (
                                         // )
@@ -857,7 +857,7 @@ const SideBar = () => {
                                           </Accordion.Header>
                                           <Accordion.Body>
                                             {CheckIsItAccessible(
-                                              "view",
+                                              "menu",
                                               "customer"
                                             ) ? (
                                               <Nav className="">
@@ -878,7 +878,7 @@ const SideBar = () => {
                                               ""
                                             )}
                                             {CheckIsItAccessible(
-                                              "view",
+                                              "menu",
                                               "customer_type"
                                             ) ? (
                                               <Nav className="">
@@ -904,12 +904,12 @@ const SideBar = () => {
                                         ""
                                       )
                                     }
-                                    {CheckIsItAccessible("view", "vehicle") ||
+                                    {CheckIsItAccessible("menu", "vehicle") ||
                                     CheckIsItAccessible(
-                                      "view",
-                                      "vehiclegroup"
+                                      "menu",
+                                      "vehicle_group"
                                     ) ||
-                                    CheckIsItAccessible("view", "driver") ? (
+                                    CheckIsItAccessible("menu", "driver") ? (
                                       <Accordion.Item eventKey="2">
                                         <Accordion.Header>
                                           <img src={listicon7} alt="" />
@@ -918,7 +918,7 @@ const SideBar = () => {
                                         <Accordion.Body>
                                           <Nav className="">
                                             {CheckIsItAccessible(
-                                              "view",
+                                              "menu",
                                               "vehicle"
                                             ) ? (
                                               <Nav.Link
@@ -937,8 +937,8 @@ const SideBar = () => {
                                               ""
                                             )}
                                             {CheckIsItAccessible(
-                                              "view",
-                                              "vehiclegroup"
+                                              "menu",
+                                              "vehicle_group"
                                             ) ? (
                                               <Nav.Link
                                                 onClick={() =>
@@ -956,7 +956,7 @@ const SideBar = () => {
                                               ""
                                             )}
                                             {CheckIsItAccessible(
-                                              "view",
+                                              "menu",
                                               "driver"
                                             ) ? (
                                               <Nav.Link
@@ -982,8 +982,8 @@ const SideBar = () => {
                                     )}
                                   </Accordion>
                                 </div>
-                                {(CheckIsItAccessible("view", "object") ||
-                                  CheckIsItAccessible("view", "city")) &&
+                                {(CheckIsItAccessible("menu", "object") ||
+                                  CheckIsItAccessible("menu", "city")) &&
                                 localStorage.getItem("role") === "admin" ? (
                                   <p>Objects & Fields Properties</p>
                                 ) : (
@@ -1079,7 +1079,7 @@ const SideBar = () => {
                                     ) : (
                                       ""
                                     )} */}
-                                    {CheckIsItAccessible("view", "city") ? (
+                                    {CheckIsItAccessible("menu", "city") ? (
                                       <Accordion.Item
                                         eventKey="4"
                                         className="citiesAccordion"
@@ -1129,7 +1129,7 @@ const SideBar = () => {
                                         User List
                                       </Nav.Link>
                                     </Nav>
-                                    {CheckIsItAccessible("view", "role") && (
+                                    {CheckIsItAccessible("menu", "role") && (
                                       <Nav className="">
                                         <Nav.Link
                                           onClick={() => navigate("/roles")}

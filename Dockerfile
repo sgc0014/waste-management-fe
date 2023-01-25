@@ -1,5 +1,3 @@
-FROM node:14.18.0
-
 COPY package.json .
 #COPY yarn.lock .
 RUN yarn install
