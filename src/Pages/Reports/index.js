@@ -44,6 +44,7 @@ import { ContentCopy } from '@mui/icons-material';
 import { ToastContainer, toast } from 'react-toastify';
 
 import { CopyToClipboard } from 'react-copy-to-clipboard';
+import moment from 'moment';
 
 
 
@@ -77,8 +78,8 @@ const CheckboxLabel = styled((props) => {
 }));
 
 export default function EnhancedTable() {
-  const [order, setOrder] = React.useState(undefined);
-  const [orderBy, setOrderBy] = React.useState(undefined);
+  const [order, setOrder] = React.useState('desc');
+  const [orderBy, setOrderBy] = React.useState('START_TIME');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -91,24 +92,6 @@ export default function EnhancedTable() {
       sortable: true,
       label: 'Lift ID',
       visible: true
-    },
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'City',
-      visible: true
-
-    },
-    {
-      id: 'ZONE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'Zone',
-      visible: true
-
     },
     {
       id: 'PLATE_ID',
@@ -137,6 +120,25 @@ export default function EnhancedTable() {
       visible: true
 
     },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'City',
+      visible: true
+
+    },
+    {
+      id: 'ZONE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Zone',
+      visible: true
+
+    },
+
     {
       id: 'TOTAL_BINS',
       numeric: true,
@@ -830,7 +832,11 @@ function TreeTable(props) {
                   </StyledMenu>
                 </TableCell>
                 :
-                <TableCell align="right">{row[head?.id]}</TableCell>
+                head?.id.includes('START') || head?.id.includes('END') ?
+                  <TableCell align="right">{moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}</TableCell>
+
+                  :
+                  <TableCell align="right">{row[head?.id]}</TableCell>
         ))}
 
         {/* <TableCell component="th" id={labelId} scope="row" padding="none">
