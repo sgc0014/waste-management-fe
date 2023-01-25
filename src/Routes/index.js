@@ -12,7 +12,7 @@ import VehicleGroups from '../Pages/VehicleGroups';
 import Contracts from '../Pages/Contracts';
 import Bins from '../Pages/Bins';
 import Cities from '../Pages/Cities';
-import AddZone from '../Pages/Zones/create';
+import Zones from '../Pages/Zones';
 import Login from '../Pages/Login';
 import Register from '../Pages/Register';
 import UserVerify from '../Pages/UserVerify';
@@ -113,8 +113,8 @@ export default function RoutesWrapper() {
           <Route path="/locationtypegroup" element={<LocationTypeGroup />} />
           <Route path="/zonetypes" element={<ZoneTypes />} />
           <Route path="/zonegroups" element={<ZoneGroups />} />
-          <Route path="/zones" element={<AddZone />} />
-          <Route path="/zones/add" element={<AddZone />} />
+          <Route path="/zones" element={<Zones />} />
+          <Route path="/zones/add" element={<Zones />} />
           <Route path="/places" element={<Places />} />
           <Route path="/customers" element={<Customers />} />
           <Route path="/customertypes" element={<Customertypes />} />

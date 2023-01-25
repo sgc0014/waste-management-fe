@@ -92,7 +92,7 @@ const updateSingleZoneError = (error) => ({
 export const updateSingleZone = (id, data) => (dispatch) => {
   dispatch(updateSingleZoneRequest())
   axios
-    .put(`zone/updateSingleZone/${id}/`, data)
+    .put(`zone/updateSingleZones/${id}/`, data)
     .then((response) => {
       if (response.status === 200) {
         dispatch(getUpdateSingleZoneResponse(response.status))
