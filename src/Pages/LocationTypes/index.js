@@ -117,12 +117,12 @@ function LocationTypes() {
 
 
   useEffect(() => {
-    if (successAddLocationType === 201) {
+    if (successAddLocationType.status === 201) {
       toast.success("Location Type Added Successfully.");
       dispatch(getLocationTypesList(1, PageSize));
       dispatch(setInitialVal());
-    } else if (successAddLocationType === 400) {
-      toast.success("Location Type Already exist.");
+    } else if (successAddLocationType.status === 400) {
+      toast.error(successAddLocationType?.data?.detail);
     }
   }, [successAddLocationType]);
 

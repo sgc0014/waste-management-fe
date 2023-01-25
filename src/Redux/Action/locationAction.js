@@ -164,9 +164,9 @@ export const saveLocationType = (data) => (dispatch) =>
   axios
     .post("/location/addLocationType/", data)
     .then((response) => {
-      dispatch(getSavedLocationType(response.status));
+      dispatch(getSavedLocationType(response));
     }).catch((error) => {
-      dispatch(getSavedLocationType(error.response.status));
+      dispatch(getSavedLocationType(error.response));
     });
 
 export const getSavedLocationType = (AddedGroup) => {
