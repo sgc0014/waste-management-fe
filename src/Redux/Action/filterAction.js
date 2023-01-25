@@ -338,12 +338,13 @@ export const filterStart = () => async (dispatch, getState) => {
           cid: authState?.AuthData?.user_id ?? undefined
         }
       }),
-      axios.get(`api/waste_bin_lists`, {
+      axios.get(`api/map_list`, {
         params: {
           ...queryParams,
           page: 1,
-          offset: 700,
-          cid: authState?.AuthData?.user_id ?? undefined
+          offset: 10000,
+          cid: authState?.AuthData?.user_id ?? undefined,
+          bin_type: undefined
         }
       }),
       axios.get(`api/filter`, {
@@ -830,7 +831,7 @@ export const fetchWasteBinMore =
 
         const queryParams = filterQueryParams(authState, filterState);
 
-        const { data } = await axios.get(`api/waste_bin_lists`, {
+        const { data } = await axios.get(`api/map_list`, {
           params: {
             ...queryParams,
             page: 1,
