@@ -114,7 +114,7 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function Share({ filterParamsData, selected, rows, headCells }) {
+export default function Share({ filterParamsData, selected, rows, headCells, allEvents }) {
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState('');
   const [type, setType] = React.useState('csv');
@@ -146,7 +146,9 @@ export default function Share({ filterParamsData, selected, rows, headCells }) {
 
     const finalQuery = {
       ...filterQueryParams,
-      event_ids: finalEventId ? "'" + finalEventId + "'" : undefined,
+      event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
+      export: allEvents ? 'queue' : undefined,
+      offset: allEvents ? 999999999 : rows.length,
       type: 'email',
       file_format: type,
       email,
@@ -160,8 +162,7 @@ export default function Share({ filterParamsData, selected, rows, headCells }) {
           }
           return el
         })
-        .filter(el => el?.visible).map(elem => elem?.id)
-
+        .filter(el => el?.visible).map(elem => elem?.id),
     }
 
     axios1

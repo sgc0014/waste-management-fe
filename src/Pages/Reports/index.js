@@ -450,7 +450,7 @@ function EnhancedTableToolbar(props) {
   const [allEvents, setAllEvents] = React.useState(false);
 
   const generateDoc = async (type) => {
-
+    setLoading(true)
     const filterQueryParams = props.filterParamsData();
 
     const link = document.createElement('a');
@@ -474,7 +474,8 @@ function EnhancedTableToolbar(props) {
         {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
+          offset: allEvents ? 999999999 : rows.length,
+          export: allEvents ? 'queue' : undefined,
           file_format: type,
           columns_headers: headCells.map(el => {
             if (el?.id.includes('TOTAL_BINS')) {
@@ -487,16 +488,29 @@ function EnhancedTableToolbar(props) {
           }).filter(el => el?.visible).map(elem => elem?.id)
 
         },
-        { responseType: 'blob' }
+        { responseType: allEvents ? 'json' : 'blob' }
       )
       .then((res) => {
-        link.href = URL.createObjectURL(
-          new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
-        );
-        link.click();
-      });
+        if (allEvents) {
+          window.open(window.location.protocol + "//" + window.location.host + res?.data, '_blank');
+        } else {
+          link.href = URL.createObjectURL(
+            new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
+          );
+          link.click();
+        }
+        setLoading(false)
+
+      }).catch((err) => {
+        console.log(err)
+        setLoading(false)
+
+      })
+      ;
   };
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [loading, setLoading] = React.useState(false);
+
 
 
 
@@ -612,10 +626,11 @@ function EnhancedTableToolbar(props) {
         </Stack>
 
       </FormGroup>
-      <Share filterParamsData={props.filterParamsData} selected={selected} headCells={headCells} rows={rows} />
+      <Share allEvents={allEvents} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells} rows={rows} />
 
       <Button variant="outlined" sx={{ ml: 2 }}
         onClick={() => generateDoc('pdf')}
+        disabled={loading}
       >
         Save as PDF
       </Button>
@@ -624,6 +639,7 @@ function EnhancedTableToolbar(props) {
         variant="outlined"
         sx={{ ml: 2, textDecoration: 'none' }}
         onClick={() => generateDoc()}
+        disabled={loading}
       >
         Save as CSV
       </Button>
