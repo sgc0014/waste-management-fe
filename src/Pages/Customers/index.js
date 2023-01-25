@@ -330,7 +330,7 @@ function Customers() {
   };
   const handleSaveCustomer = (buttonType) => {
     setButtonType(buttonType);
-    const validateStatus = validateCustomerDetails({
+    const validateStatus=validateCustomerDetails({
       CustName,
       CustType,
       CustUserName,
@@ -386,7 +386,7 @@ function Customers() {
   }, [successAddCustomer]);
 
   const handleUpdateCustomer = () => {
-    const validateStatus = validateCustomerDetails({
+    const validateStatus=validateCustomerDetails({
       CustName,
       CustType,
       CustUserName,
@@ -730,7 +730,7 @@ function Customers() {
                         Save
                       </Button>
                     ) : (
-                      CheckIsItAccessible("change", "customer") && (
+                      CheckIsItAccessible("edit", "customer") && (
                         <Button
                           className="btn-fill"
                           variant=""
@@ -979,7 +979,7 @@ function Customers() {
                                         </Dropdown.Item>
                                       )}
                                     {CheckIsItAccessible(
-                                      "change",
+                                      "edit",
                                       "customer"
                                     ) && (
                                         <Dropdown.Item

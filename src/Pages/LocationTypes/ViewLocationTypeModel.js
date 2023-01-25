@@ -90,7 +90,7 @@ function ViewLocationTypeModel(props) {
                         </Col>
                         {CheckIsItAccessible(
                             "assignCustomer",
-                            "locationtype"
+                            "location_type"
                         ) && (
                                 <Col lg={12} className="my-3">
                                     <Form.Label>Assign Customer(s)</Form.Label>
@@ -125,7 +125,7 @@ function ViewLocationTypeModel(props) {
                     </Button>
                 </div>
                 <div className="model-footer-right">
-                    {CheckIsItAccessible("delete", "locationtype") && (
+                    {CheckIsItAccessible("delete", "location_type") && (
                         <Button
                             className="btn-outline"
                             variant=""

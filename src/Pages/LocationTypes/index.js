@@ -35,14 +35,15 @@ import ViewLocationTypeModel from './ViewLocationTypeModel';
 import DeleteAllLocationTypeModel from "./DeleteAllLocationModel";
 import DeleteLocationTypeModel from './DeleteLocationModel';
 import FilterLocationTypeModel from "./FilterLocationTypeModel";
-import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 
 let PageSize = 10;
 function LocationTypes() {
   const dispatch = useDispatch();
 
-  const { allLocationType, successAddLocationType, successAddLocation } =
-    useSelector((state) => state.locationReducer);
+  const {
+    allLocationType,
+    successAddLocationType,
+  } = useSelector((state) => state.locationReducer);
 
   const { total = 0, page = 1 } = allLocationType;
 
@@ -78,14 +79,8 @@ function LocationTypes() {
   const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] = useState("");
 
   const [visibilityDeleteAllLocationTypeModal, setVisibilityDeleteAllLocationTypeModal] = useState(false);
-  const [visibilityEditLocationModel, setVisibilityEditLocationModel] =
-  useState(false);
-  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
-    useState(false);
-  const [AddLocationBtnType, setAddLocationBtnType] = useState("");
-  const [typeModalStatus, setTypeModalStatus] = useState(false);
-  const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
 
+  const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
 
 
   useEffect(() => {
@@ -99,16 +94,6 @@ function LocationTypes() {
     setSelectedLocationTypeCount(0);
     setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
-
-    useEffect(() => {
-      if (successAddLocation.status === 201) {
-        toast.success("Location Added Sucessfully.");
-        if (!(AddLocationBtnType === "save&add")) {
-          setVisibilityAddLocationModel(false);
-        }
-        dispatch(setInitialVal());
-      } // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [successAddLocation]);
 
   useEffect(() => {
     setVisibilityDeleteButton(Boolean(selectedLocationTypeCount));
@@ -151,33 +136,12 @@ function LocationTypes() {
     setVisibilityFilterModel(false);
   };
 
-    function handleCreateNewLocationTypeShow(type) {
-      setAddLocationTypeModelBase(type);
-      if (type === "EDIT") {
-        setVisibilityEditLocationModel(false);
-      }
-      if (type === "ADD") {
-        setVisibilityAddLocationModel(false);
-      }
-      setVisibilityAddLocationTypeModel(true);
-    }
-
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page)
       dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
     }
   }
-
-    const handleAddLocationTypeHide = (type) => {
-      setVisibilityAddLocationTypeModel(false);
-      if (type === "EDIT") {
-        setVisibilityEditLocationModel(true);
-      }
-      if (type === "ADD") {
-        setVisibilityAddLocationModel(true);
-      }
-    };
 
   return (
     <LayoutContainer>
@@ -188,68 +152,71 @@ function LocationTypes() {
               <Header />
             </Col>
             <Col lg={12}>
-              {visibilityAddLocationTypeModal && (
+              {
+                visibilityAddLocationTypeModal &&
                 <AddLocationTypeModal
                   visibility={visibilityAddLocationTypeModal}
                   onHide={() => {
-                    if (addLocationTypeModelBase === "ADD_LOCATION") {
+                    if (addLocationTypeModelBase === 'ADD_LOCATION') {
                       setVisibilityAddLocationModel(true);
                     }
                     setVisibilityAddLocationTypeModal(false);
-                    setAddLocationTypeModelBase("");
+                    setAddLocationTypeModelBase('');
                   }}
                   onCancel={() => {
-                    if (addLocationTypeModelBase === "ADD_LOCATION") {
+                    if (addLocationTypeModelBase === 'ADD_LOCATION') {
                       setVisibilityAddLocationModel(true);
                     }
-                    setVisibilityAddLocationTypeModal(false);
-                    setAddLocationTypeModelBase("");
+                    setVisibilityAddLocationTypeModal(false)
+                    setAddLocationTypeModelBase('');
                   }}
                   onSave={() => {
                     setVisibilityAddLocationTypeModal(false);
-                    setAddLocationTypeModelBase("");
+                    setAddLocationTypeModelBase('');
                   }}
                 />
-              )}
-              {visibilityEditLocationTypeModal && (
+              }
+              {
+                visibilityEditLocationTypeModal &&
                 <EditLocationTypeModal
                   visibility={visibilityEditLocationTypeModal}
                   onHide={() => {
-                    if (editLocationTypeModelBase === "VIEW") {
+                    if (editLocationTypeModelBase === 'VIEW') {
                       setLocationTypeDetailsForView(locationTypeDetailsForEdit);
                       setVisibilityViewLocationTypeModal(true);
                     }
-                    setVisibilityEditLocationTypeModal(false);
+                    setVisibilityEditLocationTypeModal(false)
                     setLocationTypeDetailsForEdit({});
-                    setEditLocationTypeModelBase("");
+                    setEditLocationTypeModelBase('');
                   }}
                   onCancel={() => {
-                    if (editLocationTypeModelBase === "VIEW") {
+                    if (editLocationTypeModelBase === 'VIEW') {
                       setLocationTypeDetailsForView(locationTypeDetailsForEdit);
                       setVisibilityViewLocationTypeModal(true);
                     }
-                    setVisibilityEditLocationTypeModal(false);
+                    setVisibilityEditLocationTypeModal(false)
                     setLocationTypeDetailsForEdit({});
-                    setEditLocationTypeModelBase("");
+                    setEditLocationTypeModelBase('');
                   }}
                   onSave={() => {
                     dispatch(getLocationTypesList(1, PageSize));
                     setVisibilityEditLocationTypeModal(false);
                     dispatch(setInitialVal());
-                    setEditLocationTypeModelBase("");
+                    setEditLocationTypeModelBase('');
                   }}
                   onDelete={() => {
                     setLocationTypeDetailsForDelete(locationTypeDetailsForEdit);
-                    setDeleteLocationTypeModelBase("EDIT");
+                    setDeleteLocationTypeModelBase('EDIT');
                     setVisibilityEditLocationTypeModal(false);
                     setVisibilityDeleteLocationTypeModal(true);
-                    setEditLocationTypeModelBase("");
+                    setEditLocationTypeModelBase('');
                     setLocationTypeDetailsForEdit({});
                   }}
                   locationTypeDetails={locationTypeDetailsForEdit}
                 />
-              )}
-              {visibilityViewLocationTypeModal && (
+              }
+              {
+                visibilityViewLocationTypeModal &&
                 <ViewLocationTypeModel
                   visibility={visibilityViewLocationTypeModal}
                   onHide={() => {
@@ -261,14 +228,14 @@ function LocationTypes() {
                     setLocationTypeDetailsForView({});
                   }}
                   onEdit={() => {
-                    setEditLocationTypeModelBase("VIEW");
+                    setEditLocationTypeModelBase('VIEW');
                     setLocationTypeDetailsForEdit(locationTypeDetailsForView);
                     setVisibilityEditLocationTypeModal(true);
                     setVisibilityViewLocationTypeModal(false);
                     setLocationTypeDetailsForView({});
                   }}
                   onDelete={() => {
-                    setDeleteLocationTypeModelBase("VIEW");
+                    setDeleteLocationTypeModelBase('VIEW');
                     setLocationTypeDetailsForDelete(locationTypeDetailsForView);
                     setVisibilityDeleteLocationTypeModal(true);
                     setVisibilityViewLocationTypeModal(false);
@@ -276,7 +243,7 @@ function LocationTypes() {
                   }}
                   locationTypeDetails={locationTypeDetailsForView}
                 />
-              )}
+              }
             </Col>
           </Row>
 
@@ -290,28 +257,21 @@ function LocationTypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control
-                        type="search"
-                        placeholder="Search"
-                        onChange={(e) => handleSearch(e.target.value)}
-                      />
+                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
                     <div className="filter-box">
                       <Button
                         variant=""
                         className="btn btn-filter"
-                        onClick={() =>
-                          setVisibilityFilterModel(!visibilityFilterModel)
-                        }
+                        onClick={() => setVisibilityFilterModel(!visibilityFilterModel)}
                       >
                         <HiFilter /> Filter
                       </Button>
-                      {visibilityFilterModel && (
+                      {
+                        visibilityFilterModel &&
                         <FilterLocationTypeModel
                           visibility={visibilityFilterModel}
-                          onCancel={() => {
-                            setVisibilityFilterModel(false);
-                          }}
+                          onCancel={() => { setVisibilityFilterModel(false) }}
                           onApply={applyFilter}
                           selectedCustomers={filteredCustomers}
                           selectedCreatedBy={filteredCreatedBy}
@@ -320,7 +280,7 @@ function LocationTypes() {
                           onCreatedBySelect={setFilteredCreatedBy}
                           onAttributeSelect={setFilteredAttribute}
                         />
-                      )}
+                      }
                     </div>
                   </div>
                   <div className="table-top-right">
@@ -341,7 +301,8 @@ function LocationTypes() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "locationgroup") && (
+                        {
+                          CheckIsItAccessible("add", "location_group") &&
                           <CustomizedButton
                             onClick={() => {
                               setVisibilityFilterModel(false);
@@ -350,28 +311,25 @@ function LocationTypes() {
                             icon={addIconColor}
                             name="Add Group Type"
                           />
-                        )}
+                        }
 
-                        {CheckIsItAccessible("add", "location") && (
+                        {
+                          CheckIsItAccessible("add", "location") &&
                           <CustomizedButton
                             icon={addIconColor}
                             name="Add Location"
                             onClick={() => {
                               setVisibilityFilterModel(false);
                               setVisibilityAddLocationModel(true);
-                              setTypeModalStatus(false);
-                              dispatch(getAllCustomerNamesList());
                             }}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "locationtype") ? (
+                        }
+                        {CheckIsItAccessible("add", "location_type") ? (
                           <CustomizedButton
                             icon={addIconColor}
                             name="Add Location Type"
                             className="btn btn-fill"
-                            onClick={() =>
-                              setVisibilityAddLocationTypeModal(true)
-                            }
+                            onClick={() => setVisibilityAddLocationTypeModal(true)}
                           />
                         ) : (
                           ""
@@ -388,9 +346,7 @@ function LocationTypes() {
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
-                            onChange={(e) =>
-                              setSelectAllLocationType(e.target.checked)
-                            }
+                            onChange={(e) => setSelectAllLocationType(e.target.checked)}
                           />
                         </th>
                         <th>Location Type Name</th>
@@ -402,8 +358,8 @@ function LocationTypes() {
                       </tr>
                     </thead>
                     <tbody>
-                      {allLocationType?.results?.length > 0 ? (
-                        allLocationType?.results?.map((data, index) => {
+                      {allLocationType?.results?.length > 0
+                        ? allLocationType?.results?.map((data, index) => {
                           return (
                             <>
                               <tr key={data.id}>
@@ -413,18 +369,11 @@ function LocationTypes() {
                                     aria-label="option 1"
                                     onChange={(e) => {
                                       if (e.target.checked) {
-                                        setSelectedLocationTypeCount(
-                                          selectedLocationTypeCount + 1
-                                        );
+                                        setSelectedLocationTypeCount(selectedLocationTypeCount + 1);
                                       } else {
-                                        setSelectedLocationTypeCount(
-                                          selectedLocationTypeCount - 1
-                                        );
+                                        setSelectedLocationTypeCount(selectedLocationTypeCount - 1);
                                       }
-                                      setSelectedLocationTypeList({
-                                        ...selectedLocationTypeList,
-                                        [data.id]: e.target.checked,
-                                      });
+                                      setSelectedLocationTypeList({ ...selectedLocationTypeList, [data.id]: e.target.checked });
                                     }}
                                     checked={selectedLocationTypeList[data.id]}
                                   />
@@ -439,7 +388,7 @@ function LocationTypes() {
                                 <td>{data?.created_by?.username}</td>
                                 <td>
                                   <p className="date-data">
-                                    {moment(data.updated_at).format(
+                                    {moment(data.updatedAt).format(
                                       "DD-MM-YYYY hh:mm:ss"
                                     )}
                                   </p>
@@ -455,54 +404,43 @@ function LocationTypes() {
                                     <Dropdown.Menu>
                                       {CheckIsItAccessible(
                                         "view",
-                                        "locationtype"
+                                        "location_type"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setVisibilityViewLocationTypeModal(
-                                              true
-                                            );
-                                            setLocationTypeDetailsForView(data);
-                                          }}
-                                        >
-                                          View
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => { setVisibilityViewLocationTypeModal(true); setLocationTypeDetailsForView(data) }}
+                                          >
+                                            View
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
-                                        "change",
-                                        "locationtype"
+                                        "edit",
+                                        "location_type"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setLocationTypeDetailsForEdit(data);
-                                            setVisibilityEditLocationTypeModal(
-                                              true
-                                            );
-                                          }}
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setLocationTypeDetailsForEdit(data);
+                                              setVisibilityEditLocationTypeModal(true);
+                                            }}
+                                          >
+                                            Edit
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "delete",
-                                        "locationtype"
+                                        "location_type"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setVisibilityDeleteLocationTypeModal(
-                                              true
-                                            );
-                                            setLocationTypeDetailsForDelete(
-                                              data
-                                            );
-                                          }}
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setVisibilityDeleteLocationTypeModal(true);
+                                              setLocationTypeDetailsForDelete(data);
+                                            }}
+                                          >
+                                            Delete
+                                          </Dropdown.Item>
+                                        )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>
@@ -510,15 +448,13 @@ function LocationTypes() {
                             </>
                           );
                         })
-                      ) : (
-                        <tr>
+                        : <tr>
                           <td colSpan="7">
                             <div className="no-record-found">
                               <p>no record found</p>
                             </div>
                           </td>
-                        </tr>
-                      )}
+                        </tr>}
                     </tbody>
                   </Table>
                   <Row>
@@ -528,7 +464,9 @@ function LocationTypes() {
                         currentPage={currentPage}
                         totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) => handlePageChange(page)}
+                        onPageChange={(page) =>
+                          handlePageChange(page)
+                        }
                       />
                     </Col>
                   </Row>
@@ -554,64 +492,59 @@ function LocationTypes() {
           </Row>
           <ToastContainer />
           <Col lg={12}>
-            {visibilityLocationGroupModal && (
+            {
+              visibilityLocationGroupModal &&
               <AddGroup
                 show={visibilityLocationGroupModal}
                 handleClose={setVisibilityLocationGroupModal}
               />
-            )}
+            }
 
-            {visibilityAddLocationModel && (
+            {
+              visibilityAddLocationModel &&
               <AddLocation
-                visibility={visibilityAddLocationModel}
-                onHide={() => setVisibilityAddLocationModel(false)}
-                createNewType={() => handleCreateNewLocationTypeShow("ADD")}
-                onCancel={() => setVisibilityAddLocationModel(false)}
-                setAddLocationBtnType={setAddLocationBtnType}
+                show={visibilityAddLocationModel}
+                handleClose={() => setVisibilityAddLocationModel(false)}
+                handleAddType={() => {
+                  setAddLocationTypeModelBase('ADD_LOCATION');
+                  setVisibilityAddLocationModel(false);
+                  setVisibilityAddLocationTypeModal(true);
+                }}
               />
-            )}
-          </Col>
-          <Col lg={12}>
-            <AddType
-              show={visibilityAddLocationTypeModel}
-              handleClose={() => {
-                !typeModalStatus
-                  ? handleAddLocationTypeHide(addLocationTypeModelBase)
-                  : setVisibilityAddLocationTypeModel(false);
-              }}
-              handleAddLocation={() => setVisibilityAddLocationTypeModel(false)}
-            />
+            }
+
           </Col>
           {/* Add Group Model */}
         </Container>
       </div>
       <div className="table-models">
-        {visibilityDeleteLocationTypeModal && (
+        {
+          visibilityDeleteLocationTypeModal &&
           <DeleteLocationTypeModel
             visibility={visibilityDeleteLocationTypeModal}
             onHide={() => {
-              if (deleteLocationTypeModelBase === "EDIT") {
+              if (deleteLocationTypeModelBase === 'EDIT') {
                 setLocationTypeDetailsForEdit(locationTypeDetailsForDelete);
                 setVisibilityEditLocationTypeModal(true);
-              } else if (deleteLocationTypeModelBase === "VIEW") {
+              } else if (deleteLocationTypeModelBase === 'VIEW') {
                 setLocationTypeDetailsForView(locationTypeDetailsForDelete);
                 setVisibilityViewLocationTypeModal(true);
               }
-              setDeleteLocationTypeModelBase("");
+              setDeleteLocationTypeModelBase('');
               setLocationTypeDetailsForDelete({});
               setVisibilityDeleteLocationTypeModal(false);
             }}
             onCancel={() => {
-              if (deleteLocationTypeModelBase === "EDIT") {
+              if (deleteLocationTypeModelBase === 'EDIT') {
                 setLocationTypeDetailsForEdit(locationTypeDetailsForDelete);
                 setVisibilityEditLocationTypeModal(true);
-              } else if (deleteLocationTypeModelBase === "VIEW") {
+              } else if (deleteLocationTypeModelBase === 'VIEW') {
                 setLocationTypeDetailsForView(locationTypeDetailsForDelete);
                 setVisibilityViewLocationTypeModal(true);
               }
-              setDeleteLocationTypeModelBase("");
+              setDeleteLocationTypeModelBase('');
               setLocationTypeDetailsForDelete({});
-              setVisibilityDeleteLocationTypeModal(false);
+              setVisibilityDeleteLocationTypeModal(false)
             }}
             onDelete={() => {
               setVisibilityDeleteLocationTypeModal(false);
@@ -621,9 +554,10 @@ function LocationTypes() {
             }}
             locationTypeDetails={locationTypeDetailsForDelete}
           />
-        )}
+        }
 
-        {visibilityDeleteAllLocationTypeModal && (
+        {
+          visibilityDeleteAllLocationTypeModal &&
           <DeleteAllLocationTypeModel
             visibility={visibilityDeleteAllLocationTypeModal}
             onHide={() => setVisibilityDeleteAllLocationTypeModal(false)}
@@ -637,7 +571,7 @@ function LocationTypes() {
             }}
             selectLocationTypes={selectedLocationTypeList}
           />
-        )}
+        }
       </div>
     </LayoutContainer>
   );

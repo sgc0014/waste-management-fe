@@ -223,7 +223,7 @@ function Cities() {
       return false;
     }
     if (
-      CheckIsItAccessible("assignCustomer", "customer") &&
+      CheckIsItAccessible("assignCustomer", "zone_group") &&
       tempCustomers.length === 0
     ) {
       toast.error("Please select customer");
@@ -1033,7 +1033,7 @@ function Cities() {
                       </Col>
                     </Row>
                     <Row style={{ marginTop: "15px" }}>
-                      {CheckIsItAccessible("assignCustomer", "customer") && (
+                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
                         <>
                           <Col lg={12}>
                             <Form.Group className="mb-3" controlId="">
@@ -1166,7 +1166,10 @@ function Cities() {
                         </Col>
                       </Row>
                       <Row style={{ marginTop: "15px" }}>
-                        {CheckIsItAccessible("assignCustomer", "customer") && (
+                        {CheckIsItAccessible(
+                          "assignCustomer",
+                          "zone_group"
+                        ) && (
                           <>
                             <Col lg={12}>
                               <Form.Group className="mb-3" controlId="">
@@ -1176,7 +1179,7 @@ function Cities() {
                                 </Form.Label>
                                 <CustomMultiSelect
                                   options={CustomerOptions}
-                                  displayValue="name"
+                                  displayValue="customer_name"
                                   selectedValues={CityCustomer}
                                   onSelect={(data) => setCityCustomer(data)}
                                   onRemove={(data) => setCityCustomer(data)}
