@@ -537,7 +537,7 @@ function Customertypes() {
                     <tbody>
                       {allCustomerType?.results?.map((data, index) => {
                         return (
-                          <tr>
+                          <tr key={index}>
                             <td>
                               <Form.Check
                                 className="table-check-box"
