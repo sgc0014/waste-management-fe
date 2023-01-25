@@ -733,7 +733,6 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   }
   const getDataFromQuery = (name, multiple = true, boolean = false) => {
     const getValueFromQueryString = (value) => {
-      console.log('favorite?.value', favorite?.value)
       const urlParams = new URLSearchParams(favorite?.value);
       const myParam = urlParams.get(value);
 
