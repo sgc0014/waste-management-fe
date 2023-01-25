@@ -148,7 +148,8 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       ...filterQueryParams,
       event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
       export: allEvents ? 'queue' : undefined,
-      offset: allEvents ? 999999999 : rows.length,
+      offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
+
       type: 'email',
       file_format: type,
       email,
