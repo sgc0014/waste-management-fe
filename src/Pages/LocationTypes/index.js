@@ -36,6 +36,7 @@ import DeleteAllLocationTypeModel from "./DeleteAllLocationModel";
 import DeleteLocationTypeModel from './DeleteLocationModel';
 import FilterLocationTypeModel from "./FilterLocationTypeModel";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
+import { isEmpty } from 'lodash';
 
 let PageSize = 10;
 function LocationTypes() {
@@ -79,7 +80,7 @@ function LocationTypes() {
 
   const [visibilityDeleteAllLocationTypeModal, setVisibilityDeleteAllLocationTypeModal] = useState(false);
   const [visibilityEditLocationModel, setVisibilityEditLocationModel] =
-  useState(false);
+    useState(false);
   const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
     useState(false);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
@@ -100,15 +101,15 @@ function LocationTypes() {
     setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
 
-    useEffect(() => {
-      if (successAddLocation.status === 201) {
-        toast.success("Location Added Sucessfully.");
-        if (!(AddLocationBtnType === "save&add")) {
-          setVisibilityAddLocationModel(false);
-        }
-        dispatch(setInitialVal());
-      } // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [successAddLocation]);
+  useEffect(() => {
+    if (successAddLocation.status === 201) {
+      toast.success("Location Added Sucessfully.");
+      if (!(AddLocationBtnType === "save&add")) {
+        setVisibilityAddLocationModel(false);
+      }
+      dispatch(setInitialVal());
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [successAddLocation]);
 
   useEffect(() => {
     setVisibilityDeleteButton(Boolean(selectedLocationTypeCount));
@@ -116,10 +117,12 @@ function LocationTypes() {
 
 
   useEffect(() => {
-    if (successAddLocationType?.id) {
+    if (successAddLocationType.status === 201) {
       toast.success("Location Type Added Successfully.");
       dispatch(getLocationTypesList(1, PageSize));
       dispatch(setInitialVal());
+    } else if (successAddLocationType.status === 400) {
+      toast.error(successAddLocationType?.data?.detail);
     }
   }, [successAddLocationType]);
 
@@ -151,16 +154,16 @@ function LocationTypes() {
     setVisibilityFilterModel(false);
   };
 
-    function handleCreateNewLocationTypeShow(type) {
-      setAddLocationTypeModelBase(type);
-      if (type === "EDIT") {
-        setVisibilityEditLocationModel(false);
-      }
-      if (type === "ADD") {
-        setVisibilityAddLocationModel(false);
-      }
-      setVisibilityAddLocationTypeModel(true);
+  function handleCreateNewLocationTypeShow(type) {
+    setAddLocationTypeModelBase(type);
+    if (type === "EDIT") {
+      setVisibilityEditLocationModel(false);
     }
+    if (type === "ADD") {
+      setVisibilityAddLocationModel(false);
+    }
+    setVisibilityAddLocationTypeModel(true);
+  }
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
@@ -169,15 +172,15 @@ function LocationTypes() {
     }
   }
 
-    const handleAddLocationTypeHide = (type) => {
-      setVisibilityAddLocationTypeModel(false);
-      if (type === "EDIT") {
-        setVisibilityEditLocationModel(true);
-      }
-      if (type === "ADD") {
-        setVisibilityAddLocationModel(true);
-      }
-    };
+  const handleAddLocationTypeHide = (type) => {
+    setVisibilityAddLocationTypeModel(false);
+    if (type === "EDIT") {
+      setVisibilityEditLocationModel(true);
+    }
+    if (type === "ADD") {
+      setVisibilityAddLocationModel(true);
+    }
+  };
 
   return (
     <LayoutContainer>
@@ -457,52 +460,52 @@ function LocationTypes() {
                                         "view",
                                         "locationtype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setVisibilityViewLocationTypeModal(
-                                              true
-                                            );
-                                            setLocationTypeDetailsForView(data);
-                                          }}
-                                        >
-                                          View
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setVisibilityViewLocationTypeModal(
+                                                true
+                                              );
+                                              setLocationTypeDetailsForView(data);
+                                            }}
+                                          >
+                                            View
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "change",
                                         "locationtype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setLocationTypeDetailsForEdit(data);
-                                            setVisibilityEditLocationTypeModal(
-                                              true
-                                            );
-                                          }}
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setLocationTypeDetailsForEdit(data);
+                                              setVisibilityEditLocationTypeModal(
+                                                true
+                                              );
+                                            }}
+                                          >
+                                            Edit
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "delete",
                                         "locationtype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setVisibilityDeleteLocationTypeModal(
-                                              true
-                                            );
-                                            setLocationTypeDetailsForDelete(
-                                              data
-                                            );
-                                          }}
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setVisibilityDeleteLocationTypeModal(
+                                                true
+                                              );
+                                              setLocationTypeDetailsForDelete(
+                                                data
+                                              );
+                                            }}
+                                          >
+                                            Delete
+                                          </Dropdown.Item>
+                                        )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>
