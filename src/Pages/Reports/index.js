@@ -37,7 +37,7 @@ import { FormControlLabel, FormGroup, IconButton, Popover, Typography } from '@m
 import { Stack } from '@mui/system';
 import _, { uniq } from 'lodash';
 import LayoutContainer from '../../Containers/NewLayout1';
-import axios1 from '../../axiosConfig1';
+import axios1, { API } from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
 import { ContentCopy } from '@mui/icons-material';
@@ -492,7 +492,8 @@ function EnhancedTableToolbar(props) {
       )
       .then((res) => {
         if (allEvents) {
-          window.open(window.location.protocol + "//" + window.location.host + res?.data, '_blank');
+          //remove / from api url and push to it
+          window.open(API.slice(0, -1) + res?.data, '_blank');
         } else {
           link.href = URL.createObjectURL(
             new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
