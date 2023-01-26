@@ -377,7 +377,7 @@ const FavoriteHeader = ({ favoriteList }) => {
       pb={'20px'}
       gap={'21px'}
     >
-      <Typography3>Your Favorites {!!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
+      <Typography3>Your Favorites {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
 
     </Box>
   );
