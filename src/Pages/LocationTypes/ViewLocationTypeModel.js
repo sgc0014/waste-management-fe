@@ -20,7 +20,7 @@ function ViewLocationTypeModel(props) {
         setLocationTypeName(locationTypeDetails?.name);
         setLocationDescription(locationTypeDetails?.description);
         setLocationTypeAttribute(locationTypeDetails?.attribute || "");
-        setCustomerGroups(locationTypeDetails?.customers);
+        setCustomerGroups(locationTypeDetails?.customer);
         setCreatedBy(`${locationTypeDetails?.created_by?.username} ${moment(locationTypeDetails?.createdAt).format("DD-MM-YYYY")}`);
     }, [locationTypeDetails]);
 
@@ -95,7 +95,7 @@ function ViewLocationTypeModel(props) {
                                 <Col lg={12} className="my-3">
                                     <Form.Label>Assign Customer(s)</Form.Label>
                                     <CustomMultiSelect
-                                        displayValue="name"
+                                        displayValue="customer_name"
                                         selectedValues={customerGroups}
                                         disabled
                                     />

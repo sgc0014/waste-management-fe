@@ -37,6 +37,8 @@ function ViewLocationModel(props) {
   }, []);
 
   useEffect(() => {
+    const customer_ids = locationDetails?.customer?.map((data) => data.id);
+    setCustomerIds(customer_ids);
     setLocationName(locationDetails?.name);
     setLocationType(locationDetails?.locationType || "");
     setDescription(locationDetails?.description);
@@ -51,15 +53,14 @@ function ViewLocationModel(props) {
       lat: locationDetails?.latitude,
       lng: locationDetails?.longitude,
     });
-    setCustomerIds(locationDetails?.customers);
     setCustomerGroups(
-      customerIds?.map((customerId) => {
-        let result = allCustomerNamesList.results.find(
+      customer_ids?.map((customerId) => {
+        let result = allCustomerNamesList?.find(
           (data) => data.id === customerId
         );
         return {
-          id: result.id,
-          name: result.customer_name,
+          id: result?.id,
+          name: result?.customer_name,
         };
       })
     );
@@ -119,7 +120,7 @@ function ViewLocationModel(props) {
                       {customerIds?.length > 0 &&
                         customerGroups?.map((row, key) => (
                           <li key={key}>
-                            <span class="customer-list mb-1">{row.name}</span>
+                            <span className="customer-list mb-1">{row.name}</span>
                           </li>
                         ))}
                     </ul>

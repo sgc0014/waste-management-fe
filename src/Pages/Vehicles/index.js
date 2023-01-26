@@ -1363,7 +1363,7 @@ function Vehicles() {
                       ""
                     )}
                     {ActionType === "view" &&
-                      CheckIsItAccessible("edit", "vehicle") && (
+                      CheckIsItAccessible("change", "vehicle") && (
                         <Button
                           className="btn-fill"
                           variant=""
@@ -1686,7 +1686,7 @@ function Vehicles() {
                                         </Dropdown.Item>
                                       )}
                                       {CheckIsItAccessible(
-                                        "edit",
+                                        "change",
                                         "vehicle"
                                       ) && (
                                         <Dropdown.Item
