@@ -80,6 +80,7 @@ function AddLocationTypeModal(props) {
                                     type="text"
                                     name="nameLocationType"
                                     placeholder="Name Here"
+                                    value={locationTypeName}
                                     onChange={(e) => setLocationTypeName(e.target.value)}
                                 />
                             </Form.Group>
@@ -114,6 +115,7 @@ function AddLocationTypeModal(props) {
                                         as="textarea"
                                         placeholder="Short Description Here (50 words)"
                                         style={{ height: "150px" }}
+                                        value={locationDescription}
                                         onChange={(e) => setLocationDescription(e.target.value)}
                                     />
                                 </FloatingLabel>
