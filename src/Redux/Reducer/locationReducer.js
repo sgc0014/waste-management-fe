@@ -33,14 +33,14 @@ import {
 
 const initialState = {
   allLocation: {},
-  allLocationGroup: {},
+  allLocationGroup: [],
   allLocationType: {},
   successAddLocationGroup: {},
   successAddLocationType: {},
   successAddLocationToGroup: {},
   deleteLocationById: {},
   suceessDeleteLocationType: {},
-  suceessDeleteLocationGroup: {},
+  successDeleteLocationGroup: {},
   singleLocationGroup: {},
   successUpdatedSingleLocationGroup: {},
   successSelectedDeleteLocation: {},
@@ -104,7 +104,7 @@ const locationReducer = (state = initialState, action) => {
     case DELETE_LOCATION_GROUP:
       return {
         ...state,
-        suceessDeleteLocationGroup: action.payload,
+        successDeleteLocationGroup: action.payload,
       };
 
     case GET_SINGLE_LOCATION_GROUP_DETAIL:

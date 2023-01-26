@@ -45,7 +45,7 @@ import {
 } from "../Action/types.js";
 
 const initialState = {
-  allCustomer: {},
+  allCustomer: [],
   successDeleteCustomer: {},
   successDeleteSelectedCustomer: {},
   allCustomerType: {},
