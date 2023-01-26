@@ -306,7 +306,8 @@ const FavoriteSection = () => {
                 bgcolor="#F8F8F8"
                 sx={{
                   border: '1px solid',
-                  borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main'
+                  borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main',
+                  cursor: 'pointer'
                 }}
                 onClick={() => selectFavorite(favorite)}
               >
@@ -322,7 +323,13 @@ const FavoriteSection = () => {
               </Box>
               <Box display={'flex'} flexDirection={'column'}>
                 <Box display={'flex'} alignItems={'center'} gap='4px'>
-                  <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
+                  <Box
+                    onClick={() => selectFavorite(favorite)}
+                    sx={{ cursor: 'pointer' }}
+                  >
+
+                    <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
+                  </Box>
                   <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(favorite)}>
                     <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
                   </IconButton>
@@ -334,7 +341,7 @@ const FavoriteSection = () => {
                   {favorite?.type === "filter" &&
 
                     getValueFromQueryString(favorite.value, 'isDynamicDate') === 'true' ?
-                    getValueFromQueryString(favorite.value, 'selectedDateName')
+                    `${getValueFromQueryString(favorite.value, 'selectedDateName')} `
                     :
                     (`${formatMomentDate(favorite.value, 'dateFrom', 'D MMM')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
                   {favorite?.type === "filter" && getValueFromQueryString(favorite.value, 'selectedCity') && (`(${getValueFromQueryString(favorite.value, 'selectedCity').split(':').length}) city`)}
