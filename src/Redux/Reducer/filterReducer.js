@@ -198,7 +198,8 @@ const initialState = {
   userFilterData: null,
   cityData: [],
   favorite: null,
-  filterTabValue: 0
+  filterTabValue: 0,
+  favoriteLoading: false
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -321,10 +322,12 @@ const filterReducer = (state = initialState, action) => {
     case FAVORITE_DASHBOARD_DELETE_START:
     case FETCH_FAVORITE_DASHBOARD_START:
     case FAVORITE_DASHBOARD_START:
+
       return {
         ...state,
-        loading: true,
-      };
+        favoriteLoading: true
+      }
+
     case FAVORITE_DASHBOARD_SUCCESS:
       let finalFavoriteList = state.favoriteList
       if (action.payload?.edit) {
@@ -339,7 +342,7 @@ const filterReducer = (state = initialState, action) => {
       }
       return {
         ...state,
-        loading: false,
+        favoriteLoading: false,
         favoriteList: finalFavoriteList,
         favorite: !action.payload?.edit ? action.payload[0] : action.payload.data,
         filterTabValue: !action.payload?.edit ? finalFavoriteList.length : state.filterTabValue
@@ -351,14 +354,15 @@ const filterReducer = (state = initialState, action) => {
     case FAVORITE_DASHBOARD_FAIL:
       return {
         ...state,
-        loading: false,
+        favoriteLoading: false,
         error: action.payload
       };
 
     case FETCH_FAVORITE_DASHBOARD_SUCCESS:
       return {
         ...state,
-        favoriteList: action.payload
+        favoriteList: action.payload,
+        favoriteLoading:false
       };
 
 
@@ -366,7 +370,7 @@ const filterReducer = (state = initialState, action) => {
     case FAVORITE_DASHBOARD_DELETE_SUCCESS:
       return {
         ...state,
-        loading: false,
+        favoriteLoading: false,
         favoriteList: state.favoriteList.filter((elem) => elem?._id !== action.payload),
         favorite: action.payload === state.favorite?._id ? null : state?.favorite,
         filterTabValue: 0

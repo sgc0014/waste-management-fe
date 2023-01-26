@@ -47,14 +47,15 @@ export default function RoutesWrapper() {
   useSetFilterFromQuery()
   const {
     vechiles,
-    destinations
+    destinations,
+    loading
   } = useSelector((state) => state.filterReducer);
 
 
 
 
   useEffect(() => {
-    if (isEmpty(destinations) && isEmpty(vechiles)) {
+    if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
       dispatch(fetchFavoriteDashboard())
       dispatch(fetchDefaultData());
     }
