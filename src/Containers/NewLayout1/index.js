@@ -107,6 +107,8 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedVechile, setSelectedVechile] = useState([])
   const [stateSelectedMeasure, setSelectedMeasure] = useState([])
   const [stateIsFlexible, setStateIsFlexible] = useState(true)
+  const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true)
+
 
 
   const [stateSelectedDate, setStateSelectedDate] = useState(
@@ -152,7 +154,8 @@ const LayoutContainer = ({ children }) => {
         selectedZone: stateSelectedZone
         , selectedVechile: stateSelectedVechile,
         selectedMeasures: stateSelectedMeasure,
-        isFlexible: stateIsFlexible
+        isFlexible: stateIsFlexible,
+        isDynamicDate: stateIsDynamicDate
       })
     )
 
@@ -225,6 +228,7 @@ const LayoutContainer = ({ children }) => {
                   stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
                   stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
                   stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
+                  setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
 
                   handleFilter={handleFilter}
 

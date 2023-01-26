@@ -117,6 +117,8 @@ const CustomPickersDay = styled(PickersDay, {
 }));
 function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange, setStateSelectedRange,
   stateIsFlexible, setStateIsFlexible,
+  stateIsDynamicDate, setStateIsDynamicDate,
+
 
 }) {
   const dispatch = useDispatch();
@@ -160,6 +162,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   useEffect(() => {
     if (stateIsFlexible) {
       setValue(0)
+      setStateIsDynamicDate(false) //on flexible remove flexible condition
     } else {
       setValue(1)
     }
@@ -180,6 +183,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
     if (calendarData && calendarData?.value) {
       setSelectedCalendarChip(calendarData);
       setDate(calendarData?.value);
+      setStateIsDynamicDate(true)
+
       handleSetSelectedDate({
         name: calendarData?.name,
         dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
@@ -190,6 +195,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
         name: calendarData?.name
       });
       setDate([null, null]);
+      setStateIsDynamicDate(false)
+
       handleSetSelectedDate({
         name: calendarData?.name,
         dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),

@@ -200,8 +200,8 @@ export const filterQueryParams = (authState, filterState) => {
       vechilePerformance,
     },
     favorite,
-    isFlexible
-
+    isFlexible,
+    isDynamicDate
   } = filterState;
   let queryParams = ({
     id: favorite ? favorite?._id : undefined,
@@ -228,7 +228,8 @@ export const filterQueryParams = (authState, filterState) => {
     average,
     totalVechile,
     vechilePerformance,
-    isFlexible: isFlexible
+    isFlexible: isFlexible,
+    isDynamicDate
   })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -791,11 +792,14 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   dispatch(setAllFilter(filteredNullValues))
 
   dispatch(setFavorite(favorite?._id));
-  if (router.pathname.includes('dashboard')) {
-    dispatch(filterStart());
-  } else if (router.pathname.includes('reports')) {
-    dispatch(filterReport());
+  if (router) {
+    if (router.pathname.includes('dashboard')) {
+      dispatch(filterStart());
+    } else if (router.pathname.includes('reports')) {
+      dispatch(filterReport());
+    }
   }
+
 
 };
 

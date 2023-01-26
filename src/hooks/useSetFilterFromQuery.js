@@ -4,6 +4,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 
 
 import { fetchFavoriteDashboard, fetchWasteBinMore, filterReport, filterStart, onSelectFavorite, setAllFilter } from '../Redux/Action/filterAction';
+import moment from 'moment';
 
 export default function useSetFilterFromQuery() {
   const dispatch = useDispatch();
@@ -32,6 +33,7 @@ export default function useSetFilterFromQuery() {
       }
 
       const queryParams = ({
+        isDynamicDate: getDataFromQuery('isDynamicDate', false, true),
         isFlexible: getDataFromQuery('isFlexible', false, true),
         selectedZone: getDataFromQuery('selectedZone'),
         selectedCity: getDataFromQuery('selectedCity'),
@@ -62,10 +64,37 @@ export default function useSetFilterFromQuery() {
 
         }
       })
+      if (queryParams?.isDynamicDate && queryParams?.selectedDate
+        && !queryParams?.selectedDate?.name?.includes('Exact')) {
+        //set dynamic date for last day , last 7 day last 14 days...
+        let date0 = queryParams?.selectedDate?.dateFrom
+        let date1 = queryParams?.selectedDate?.dateTo
+        console.log('queryParams?.selectedDate?.name', queryParams?.selectedDate?.name)
+        if (queryParams?.selectedDate?.name?.includes('7')) {
+          console.log('7')
+          date0 = moment().subtract(7, 'days').format('YYYY-MM-DD')
+          date1 = moment().format('YYYY-MM-DD')
 
+        } else if (queryParams?.selectedDate?.name?.includes('14')) {
+          date0 = moment().subtract(14, 'days').format('YYYY-MM-DD')
+          date1 = moment().format('YYYY-MM-DD')
+
+        } else if (queryParams?.selectedDate?.name?.includes('30')) {
+          date0 = moment().subtract(30, 'days').format('YYYY-MM-DD')
+          date1 = moment().format('YYYY-MM-DD')
+
+        } else {
+          date0 = moment().subtract(1, 'days').format('YYYY-MM-DD')
+          date1 = moment().format('YYYY-MM-DD')
+
+        }
+        queryParams.selectedDate.dateFrom = date0
+        queryParams.selectedDate.dateTo = date1
+      }
       let filteredNullValues = Object.fromEntries(
         Object.entries(queryParams).filter(([_, v]) => v != null)
       );
+      console.log('filteredNullValues', filteredNullValues)
       dispatch(setAllFilter(filteredNullValues))
       dispatch(onSelectFavorite(getDataFromQuery('id', false),))
 

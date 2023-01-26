@@ -102,6 +102,7 @@ const initialState = {
     dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
   },
   isFlexible: true,
+  isDynamicDate: false,
   selectedCapacityOptions: [],
   selectBinPositionOptions: [],
   selectBinColorOptions: [],
@@ -336,7 +337,6 @@ const filterReducer = (state = initialState, action) => {
       } else {
         finalFavoriteList = [...state.favoriteList, ...action.payload];
       }
-      console.log('finalFavoriteList')
       return {
         ...state,
         loading: false,
