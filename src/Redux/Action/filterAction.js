@@ -199,7 +199,8 @@ export const filterQueryParams = (authState, filterState) => {
       totalVechile,
       vechilePerformance,
     },
-    favorite
+    favorite,
+    isFlexible
 
   } = filterState;
   let queryParams = ({
@@ -227,7 +228,7 @@ export const filterQueryParams = (authState, filterState) => {
     average,
     totalVechile,
     vechilePerformance,
-
+    isFlexible: isFlexible
   })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)

@@ -101,6 +101,7 @@ const initialState = {
     dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
     dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
   },
+  isFlexible: true,
   selectedCapacityOptions: [],
   selectBinPositionOptions: [],
   selectBinColorOptions: [],

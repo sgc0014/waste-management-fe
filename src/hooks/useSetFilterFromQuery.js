@@ -32,6 +32,7 @@ export default function useSetFilterFromQuery() {
       }
 
       const queryParams = ({
+        isFlexible: getDataFromQuery('isFlexible', false, true),
         selectedZone: getDataFromQuery('selectedZone'),
         selectedCity: getDataFromQuery('selectedCity'),
         selectedVechile: getDataFromQuery('selectedVechile'),
