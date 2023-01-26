@@ -50,7 +50,7 @@ export const Filter = ({
             >
               <option value="">Select Created By</option>
               {createdByOfZoneList?.map((data) => (
-                <option value={data?.id}>{data?.username}</option>
+                <option value={data?.id}>{data?.created_by}</option>
               ))}
             </Form.Select>
           </Col>
@@ -73,5 +73,5 @@ export const Filter = ({
         </div>
       </div>
     </div>
-  ) 
+  ); 
 };

@@ -52,7 +52,7 @@ export const FilterZoneGroupModal = ({
             >
               <option value="">Select Created By</option>
               {createdByOfZoneGroupList?.map((data) => (
-                <option value={data?.id}>{data?.username}</option>
+                <option value={data?.id}>{data?.created_by}</option>
               ))}
             </Form.Select>
           </Col>

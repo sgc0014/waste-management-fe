@@ -37,15 +37,11 @@ function FilterZoneTypeModal(props) {
                 <Form.Select
                   aria-label="Default select example"
                   defaultValue={props.CreatedByFilter}
-                  onChange={(e) =>
-                    props.setCreatedByFilter(e.target.value)
-                  }
+                  onChange={(e) => props.setCreatedByFilter(e.target.value)}
                 >
                   <option value="">Select Created By</option>
                   {props.createdByOfZoneTypeList?.map((data) => (
-                    <option value={data?.id}>
-                      {data?.username}
-                    </option>
+                    <option value={data?.id}>{data?.created_by}</option>
                   ))}
                 </Form.Select>
               </Col>
