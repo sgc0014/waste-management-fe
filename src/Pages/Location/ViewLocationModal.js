@@ -17,7 +17,6 @@ import ViewGroupModal from "./ViewGroupModal";
 
 function ViewLocationModel(props) {
   const { locationDetails } = props;
-
   const dispatch = useDispatch();
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
@@ -40,7 +39,7 @@ function ViewLocationModel(props) {
     const customer_ids = locationDetails?.customer?.map((data) => data.id);
     setCustomerIds(customer_ids);
     setLocationName(locationDetails?.name);
-    setLocationType(locationDetails?.locationType || "");
+    setLocationType(locationDetails?.type?.name || "");
     setDescription(locationDetails?.description);
     setAddress(locationDetails?.address);
     setCreatedBy(

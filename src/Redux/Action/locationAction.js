@@ -30,6 +30,8 @@ import {
   EDIT_LOCATION_TYPE_REQUEST,
   EDIT_LOCATION_TYPE_SUCCESS,
   EDIT_LOCATION_TYPE_FAILED,
+  GET_ALL_LOCATION_BY_CUSTOMER_REQUEST,
+  GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
 } from "./types.js";
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
@@ -49,6 +51,23 @@ export const getLocationDetail =
 export const getAllLocation = (allLocation) => {
   return { type: GET_ALL_LOCATION_DETAIL, payload: allLocation };
 };
+
+export const getLocationByCustomer =
+  (customer_id) =>
+  (dispatch) => {
+    var baseurl =
+      `/location/allLocationsByCustomer/${customer_id}`;
+    axios
+      .get(baseurl)
+      .then((response) => {
+        console.log("response?.data?.results---->", response?.data?.results);
+        return dispatch({
+          type: GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
+          payload: response?.data?.results,
+        });
+      });
+  };
+
 
 export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
   try {

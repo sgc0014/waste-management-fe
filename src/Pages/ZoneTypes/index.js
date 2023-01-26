@@ -30,6 +30,7 @@ import {
 } from "../../Redux/Action/zoneAction.js";
 import CustomPagination from "../../CustomPagination";
 import {
+  getAllCustomerNamesList,
   getAllCustomers,
   // getAllCustomerTypes,
 } from "../../Redux/Action/userAction";
@@ -54,7 +55,9 @@ function Zones() {
     (state) => state.zoneReducer
   );
   const { total = 0, page = 1 } = allZoneType
-  const { allCustomer } = useSelector((state) => state.userReducer);
+  const { allCustomer, allCustomerNamesList } = useSelector(
+    (state) => state.userReducer
+  );
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
   const [show, setShow] = useState(false);
 
@@ -103,7 +106,7 @@ function Zones() {
   }, [zoneTypes]);
 
   useEffect(() => {
-    dispatch(getAllCustomers());
+    dispatch(getAllCustomerNamesList());
     dispatch(getAllCreatedByZoneType())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -258,7 +261,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-        `zone/updateSingleZoneTypes/${editId}/`,
+        `zone/updateSingleZoneType/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
@@ -415,7 +418,11 @@ function Zones() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
+                      <Form.Control
+                        type="search"
+                        placeholder="Search"
+                        onChange={(e) => handleSearch(e.target.value)}
+                      />
                     </Form.Group>
 
                     <FilterZoneTypeModal
@@ -500,47 +507,48 @@ function Zones() {
                       </tr>
                     </thead>
                     <tbody>
-                      {allZoneType?.results?.length > 0 ? allZoneType?.results?.map((data, index) => {
-                        return (
-                          <>
-                            <tr key={index}>
-                              <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
-                              </td>
-                              <td>{data.name}</td>
-                              <td>
-                                <p className="description-data">
-                                  {data.description}
-                                </p>
-                              </td>
-                              <td>{data?.created_by?.username}</td>
-                              <td>
-                                <p className="date-data">
-                                  {moment(data.updatedAt).format(
-                                    "DD-MM-YYYY hh:mm:ss"
-                                  )}
-                                </p>
-                              </td>
-                              <td>
-                                <Dropdown className="action-dropdown">
-                                  <Dropdown.Toggle
-                                    variant=""
-                                    id="dropdown-basic"
-                                  >
-                                    Action
-                                  </Dropdown.Toggle>
-                                  <Dropdown.Menu>
-                                    {CheckIsItAccessible(
-                                      "view",
-                                      "zonetype"
-                                    ) && (
+                      {allZoneType?.results?.length > 0 ? (
+                        allZoneType?.results?.map((data, index) => {
+                          return (
+                            <>
+                              <tr key={index}>
+                                <td>
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, data.id)
+                                    }
+                                    checked={CheckboxList[data.id]}
+                                  />
+                                </td>
+                                <td>{data.name}</td>
+                                <td>
+                                  <p className="description-data">
+                                    {data.description}
+                                  </p>
+                                </td>
+                                <td>{data?.created_by?.username}</td>
+                                <td>
+                                  <p className="date-data">
+                                    {moment(data.updated_at).format(
+                                      "DD-MM-YYYY hh:mm:ss"
+                                    )}
+                                  </p>
+                                </td>
+                                <td>
+                                  <Dropdown className="action-dropdown">
+                                    <Dropdown.Toggle
+                                      variant=""
+                                      id="dropdown-basic"
+                                    >
+                                      Action
+                                    </Dropdown.Toggle>
+                                    <Dropdown.Menu>
+                                      {CheckIsItAccessible(
+                                        "view",
+                                        "zonetype"
+                                      ) && (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
@@ -550,10 +558,10 @@ function Zones() {
                                           View
                                         </Dropdown.Item>
                                       )}
-                                    {CheckIsItAccessible(
-                                      "change",
-                                      "zonetype"
-                                    ) && (
+                                      {CheckIsItAccessible(
+                                        "change",
+                                        "zonetype"
+                                      ) && (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
@@ -563,33 +571,36 @@ function Zones() {
                                           Edit
                                         </Dropdown.Item>
                                       )}
-                                    {CheckIsItAccessible(
-                                      "delete",
-                                      "zonetype"
-                                    ) && (
+                                      {CheckIsItAccessible(
+                                        "delete",
+                                        "zonetype"
+                                      ) && (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
                                             handleLocationTypeDelete(data.id);
                                           }}
-                                        // onClick={setshowDeleteModal}
+                                          // onClick={setshowDeleteModal}
                                         >
                                           Delete
                                         </Dropdown.Item>
                                       )}
-                                  </Dropdown.Menu>
-                                </Dropdown>
-                              </td>
-                            </tr>
-                          </>
-                        );
-                      }) : <tr>
-                        <td colSpan="6">
-                          <div className="no-record-found">
-                            <p>no record found</p>
-                          </div>
-                        </td>
-                      </tr>}
+                                    </Dropdown.Menu>
+                                  </Dropdown>
+                                </td>
+                              </tr>
+                            </>
+                          );
+                        })
+                      ) : (
+                        <tr>
+                          <td colSpan="6">
+                            <div className="no-record-found">
+                              <p>no record found</p>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
                     </tbody>
                   </Table>
                   <Row>
@@ -599,9 +610,7 @@ function Zones() {
                         currentPage={currentPage}
                         totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) =>
-                          handlePageChange(page)
-                        }
+                        onPageChange={(page) => handlePageChange(page)}
                       />
                     </Col>
                   </Row>
@@ -629,7 +638,7 @@ function Zones() {
           setNameEdit={setNameEdit}
           nameDescriptionEdit={nameDescriptionEdit}
           setDescriptionEdit={setDescriptionEdit}
-          CustomersOptions={CustomersOptions}
+          allCustomerNamesList={allCustomerNamesList}
           Customers={Customers}
           setCustomers={setCustomers}
           handleLocationTypeDelete={handleLocationTypeDelete}

@@ -60,26 +60,24 @@ function ViewZoneTypeModal(props) {
                 </FloatingLabel>
               </Form.Group>
             </Col>
-            {CheckIsItAccessible(
-              "assignCustomer",
-              "customer"
-            ) && (
-                <Col lg={12}>
-                  <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
-                  <CustomMultiSelect
-                    options={props.CustomersOptions}
-                    displayValue="name"
-                    selectedValues={props.Customers}
-                    onSelect={(data) => props.setCustomers(data)}
-                    onRemove={(data) => props.setCustomers(data)}
-                  />
-                </Col>)}
+            {CheckIsItAccessible("assignCustomer", "customer") && (
+              <Col lg={12}>
+                <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
+                <CustomMultiSelect
+                  options={props.allCustomerNamesList}
+                  displayValue="customer_name"
+                  selectedValues={props.Customers}
+                  onSelect={(data) => props.setCustomers(data)}
+                  onRemove={(data) => props.setCustomers(data)}
+                />
+              </Col>
+            )}
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>Created by</Form.Label>
                 <Form.Control
                   type="text"
-                  placeholder="Admin     23-08-2022"
+                  placeholder="Admin 23-08-2022"
                   // value={createdBy}
                   readOnly={props.viewAction}
                 />
@@ -90,7 +88,11 @@ function ViewZoneTypeModal(props) {
       </Modal.Body>
       <Modal.Footer>
         <div className="model-footer-left">
-          <Button className="btn-null" variant="" onClick={props.handleEditClose}>
+          <Button
+            className="btn-null"
+            variant=""
+            onClick={props.handleEditClose}
+          >
             Cancel
           </Button>
         </div>
@@ -112,7 +114,11 @@ function ViewZoneTypeModal(props) {
             </Button>
           )}
           {!props.viewAction ? (
-            <Button className="btn-fill" variant="" onClick={props.editZoneType}>
+            <Button
+              className="btn-fill"
+              variant=""
+              onClick={props.editZoneType}
+            >
               Save
             </Button>
           ) : (
