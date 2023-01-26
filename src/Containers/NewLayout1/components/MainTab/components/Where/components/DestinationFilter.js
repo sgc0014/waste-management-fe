@@ -331,7 +331,12 @@ const FavoriteSection = () => {
                   sx={{ fontSize: '12px', fontWeight: '500' }}
                   color={'grey1.main'}
                 >
-                  {favorite?.type === "filter" && (`${formatMomentDate(favorite.value, 'dateFrom', 'D')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
+                  {favorite?.type === "filter" &&
+
+                    getValueFromQueryString(favorite.value, 'isDynamicDate') === 'true' ?
+                    getValueFromQueryString(favorite.value, 'selectedDateName')
+                    :
+                    (`${formatMomentDate(favorite.value, 'dateFrom', 'D MMM')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
                   {favorite?.type === "filter" && getValueFromQueryString(favorite.value, 'selectedCity') && (`(${getValueFromQueryString(favorite.value, 'selectedCity').split(':').length}) city`)}
                   {returnLength(favorite, 'selectedCity', 'city')}
                   {returnLength(favorite, 'selectedVechile', 'vehicle')}

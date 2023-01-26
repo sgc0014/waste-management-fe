@@ -43,7 +43,9 @@ function When({
   stateSelectedDate,
   setStateSelectedDate,
   stateSelectedRange, setStateSelectedRange,
-  stateIsFlexible, setStateIsFlexible
+  stateIsFlexible, setStateIsFlexible,
+  stateIsDynamicDate, setStateIsDynamicDate,
+
 }) {
   const anchorRef = React.useRef(null);
 
@@ -124,6 +126,7 @@ function When({
                 setStateSelectedDate={setStateSelectedDate}
                 stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
                 stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
+                setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
 
               />
 
