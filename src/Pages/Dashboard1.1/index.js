@@ -115,6 +115,8 @@ function TotalChart(props) {
 function Dashboard() {
   const dispatch = useDispatch();
   const {
+    isFlexible,
+    selectedDate,
     vechiles,
     selectedRange,
     capacityOptions,
@@ -174,7 +176,7 @@ function Dashboard() {
       captionpadding: '0',
       decimals: '1',
       theme: 'fusion',
-      
+
     },
     data: binData && binData.map(el => {
       return { ...el, color: '#f8bd19' }
@@ -282,8 +284,12 @@ function Dashboard() {
       })
     );
   };
-  const selectedFilterRange = selectedRange?.name ?
-    selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : ''
+  const selectedFilterRange = isFlexible ?
+    (selectedRange?.name ?
+      selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : '')
+    :
+    (selectedDate?.name ?
+      selectedDate?.name : '')
 
   const name = group_by?.name.toLowerCase().includes('vehicle') ? 'selectedVechile' : group_by?.name.toLowerCase().includes('city') ? 'selectedCity' : 'selectedZone'
   return (
