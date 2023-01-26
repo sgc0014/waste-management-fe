@@ -106,6 +106,8 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedZone, setSelectedZone] = useState([])
   const [stateSelectedVechile, setSelectedVechile] = useState([])
   const [stateSelectedMeasure, setSelectedMeasure] = useState([])
+  const [stateIsFlexible, setStateIsFlexible] = useState(true)
+
 
   const [stateSelectedDate, setStateSelectedDate] = useState(
     {
@@ -140,7 +142,7 @@ const LayoutContainer = ({ children }) => {
   };
   const { loading } = useSelector((state) => state.filterReducer);
 
- 
+
   const handleFilter = () => {
     dispatch(
       setAllFilter({
@@ -149,7 +151,8 @@ const LayoutContainer = ({ children }) => {
         selectedCity: stateSelectedCity,
         selectedZone: stateSelectedZone
         , selectedVechile: stateSelectedVechile,
-        selectedMeasures: stateSelectedMeasure
+        selectedMeasures: stateSelectedMeasure,
+        isFlexible: stateIsFlexible
       })
     )
 
@@ -221,7 +224,10 @@ const LayoutContainer = ({ children }) => {
                   stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
                   stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
                   stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+                  stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
+
                   handleFilter={handleFilter}
+
                   handleClickAway={handleClickAway}
                 />
               </Box>

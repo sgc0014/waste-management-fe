@@ -45,6 +45,7 @@ function MainTab({ toggleExpand, expand,
   stateSelectedMeasure, setSelectedMeasure,
   stateSelectedDate, setStateSelectedDate,
   stateSelectedRange, setStateSelectedRange,
+  stateIsFlexible, setStateIsFlexible,
   handleFilter
 }) {
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -113,6 +114,8 @@ function MainTab({ toggleExpand, expand,
             stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
             stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
             stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+            stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
+
           />
           <FavoriteButton
             sx={{}}

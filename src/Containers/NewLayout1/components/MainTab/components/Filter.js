@@ -19,11 +19,12 @@ function Filter({ expand, toggleExpand,
   stateSelectedMeasure, setSelectedMeasure,
   stateSelectedDate, setStateSelectedDate,
   stateSelectedRange, setStateSelectedRange,
+  stateIsFlexible, setStateIsFlexible,
   handleFilter
 }) {
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
-
+    isFlexible
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
@@ -53,6 +54,11 @@ function Filter({ expand, toggleExpand,
   useEffect(() => {
     setSelectedMeasure(selectedMeasures)
   }, [selectedMeasures])
+
+  useEffect(() => {
+    setStateIsFlexible(isFlexible)
+  }, [isFlexible])
+
 
 
   const handleReset = () => {
@@ -85,6 +91,7 @@ function Filter({ expand, toggleExpand,
         handleReset={handleReset}
         stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
         stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+        stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
 
 
       />
@@ -99,6 +106,7 @@ function Filter({ expand, toggleExpand,
         selectedZone={stateSelectedZone}
         selectedVechile={stateSelectedVechile}
         stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+
         handleFilter={handleFilter}
 
       />

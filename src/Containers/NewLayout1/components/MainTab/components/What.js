@@ -65,6 +65,7 @@ function What({
   setActiveTab,
   handleReset,
   stateSelectedMeasure, setSelectedMeasure,
+  
   handleFilter
 }) {
   const anchorRef = React.useRef(null)
