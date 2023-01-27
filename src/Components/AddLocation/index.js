@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
 import {
+  getLocationTypesList,
   getLocationTypesListByCustomer,
   saveLocation,
 } from "../../Redux/Action/locationAction.js";
@@ -34,10 +35,15 @@ function AddLocation(props) {
     setLocationName("");
     setLocationType("");
     setDescription("");
+    setAddress("");
     setGeofenceRadius(500);
     setCoords({});
     setCustomerGroups([]);
   };
+
+  useEffect(()=>{
+    dispatch(getLocationTypesList());
+  },[])
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
