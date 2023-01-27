@@ -143,7 +143,34 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         :
         undefined;
 
-
+    const headers = headCells.map(el => {
+      if (el?.id.includes('EVENT_ID')) {
+        return {
+          ...el,
+          id: 'LIFT_ID'
+        }
+      }
+      if (el?.id.includes('PLATE_ID')) {
+        return {
+          ...el,
+          id: 'LICENSE_PLATE_ID'
+        }
+      }
+      if (el?.id.includes('START_TIME')) {
+        return {
+          ...el,
+          id: 'EVENT_START'
+        }
+      }
+      if (el?.id.includes('END_TIME')) {
+        return {
+          ...el,
+          id: 'EVENT_END'
+        }
+      }
+      return el
+    })
+      .filter(el => el?.visible).map(elem => elem?.id)
     const finalQuery = {
       ...filterQueryParams,
       event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
@@ -153,21 +180,23 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       type: 'email',
       file_format: type,
       email,
-      columns_headers: headCells
-        .map(el => {
-          if (el?.id.includes('TOTAL_BINS')) {
-            return {
-              ...el,
-              id: 'BIN_UNIQUE'
-            }
-          }
-          return el
-        })
-        .filter(el => el?.visible).map(elem => elem?.id),
+      columns_headers: [...headers,
+        "UNIQUE_BIN",
+        "PIC_URL",
+        "BIN_POSITION",
+        "BIN_POSITION_URL",
+        "BIN_COLOR",
+        "BIN_COLOR_URL",
+        "BIN_SIZE",
+        "BIN_SIZE_URL",
+        "BIN_CAPACITY",
+        "BIN_CAPACITY_URL"
+      ]
+
     }
 
     axios1
-      .post('api/get_doc',
+      .post('api/get_doc_v2',
         {
           ...finalQuery
         }
