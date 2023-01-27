@@ -7,6 +7,8 @@ import { fetchDefaultData, fetchFavoriteDashboard } from '../Redux/Action/filter
 import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
+import "react-toastify/dist/ReactToastify.css";
+
 const AdminContract = loadable(() => import('../Pages/AdminDashboard/contract'));
 const CustomFields = loadable(() => import('../Pages/AdminDashboard/customfields'));
 const General = loadable(() => import('../Pages/AdminDashboard/general'));
