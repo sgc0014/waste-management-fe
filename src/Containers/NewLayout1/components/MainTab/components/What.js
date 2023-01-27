@@ -65,9 +65,10 @@ function What({
   setActiveTab,
   handleReset,
   stateSelectedMeasure, setSelectedMeasure,
-  
+  stateGroupBy, setStateGroupBy,
   handleFilter
 }) {
+
   const anchorRef = React.useRef(null)
 
 
@@ -205,7 +206,10 @@ function What({
                   stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
                 />
               ) : value === 1 ? (
-                <MeasuresComponent handleReset={handleReset} />
+                <MeasuresComponent handleReset={handleReset}
+                  stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+
+                />
               ) : (
                 <PowerComponent handleReset={handleReset} />
               )}
@@ -287,7 +291,7 @@ export const ClassesComponent = ({ handleReset, stateSelectedMeasure, setSelecte
   )
 }
 
-export const MeasuresComponent = ({ handleReset, value, handleToggle }) => {
+export const MeasuresComponent = ({ handleReset, value, handleToggle, stateGroupBy, setStateGroupBy }) => {
   const {
     filterControl: {
       totalLifts,
@@ -300,6 +304,7 @@ export const MeasuresComponent = ({ handleReset, value, handleToggle }) => {
     filterBy,
     group_by
   } = useSelector(state => state.filterReducer)
+
   const dispatch = useDispatch()
   // setFilterControl
   const measureOptions = [
@@ -336,12 +341,7 @@ export const MeasuresComponent = ({ handleReset, value, handleToggle }) => {
   ]
 
   const handleAddFilterType = (value) => {
-    dispatch(
-      setFilter({
-        name: 'group_by',
-        value: value
-      })
-    );
+    setStateGroupBy(value)
   }
 
   return (
@@ -349,7 +349,7 @@ export const MeasuresComponent = ({ handleReset, value, handleToggle }) => {
       <ResetButton handleReset={handleReset} />
       <Box>
         {filterBy?.map(filter => (
-          <AltListItem selected={group_by} value={filter} handleAddFilterType={handleAddFilterType} />
+          <AltListItem selected={stateGroupBy} value={filter} handleAddFilterType={handleAddFilterType} />
         ))}
       </Box>
 

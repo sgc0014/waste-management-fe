@@ -47,13 +47,15 @@ function MainTab({ toggleExpand, expand,
   stateSelectedRange, setStateSelectedRange,
   stateIsFlexible, setStateIsFlexible,
   stateIsDynamicDate, setStateIsDynamicDate,
+  stateGroupBy, setStateGroupBy,
   handleFilter
 }) {
+
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
   const dispatch = useDispatch()
   const router = useLocation()
-  const { favorite, favoriteList, filterTabValue,vechiles } = useSelector(state => state.filterReducer)
+  const { favorite, favoriteList, filterTabValue, vechiles } = useSelector(state => state.filterReducer)
 
   const handleChange = (event, newValue) => {
     setActiveTab('where')
@@ -117,6 +119,7 @@ function MainTab({ toggleExpand, expand,
             stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
             stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
             setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
+            stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
 
 
           />
