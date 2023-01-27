@@ -326,7 +326,6 @@ export const filterStart = () => async (dispatch, getState) => {
       filterResponse,
       averageResponse,
       vechilePerformanceResponse,
-      zoneResponse
     ] = await Promise.all([
       axios.get(`api/lift_count`, {
         params: {
@@ -368,12 +367,7 @@ export const filterStart = () => async (dispatch, getState) => {
         }
       }),
 
-      axios.get(`api/zone_polygon_list`, {
-        params: {
-          ...queryParams,
-          cid: authState?.AuthData?.user_id ?? undefined
-        }
-      })
+    
     ]);
 
     //vechile performance data sanitize
@@ -439,7 +433,6 @@ export const filterStart = () => async (dispatch, getState) => {
       : [];
 
     dispatch(fetchCity(cityPolygon));
-    dispatch(fetchZone(zoneResponse?.data));
 
     dispatch(
       fetchBinDataCountSuccess({
