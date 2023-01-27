@@ -138,7 +138,7 @@ export default function MultilevelPieChart({
   };
 
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }} key={data && data[0] && data[0]?.category && `${data[0]?.category[0]?.value}${data[0]?.category[0]?.label}`}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={data && data[0] && data[0]?.category && `${data[0]?.category[0]?.value}${data[0]?.category[0]?.label} ${group_by?.name}`}>
       <CardContent>
         <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}

@@ -28,6 +28,7 @@ import {
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
+  SELECT_FAVORITE_START,
   SET_ALL_FILTER,
   SET_FILTER,
   SET_FILTER_CONTROL,
@@ -719,8 +720,14 @@ export const favoriteDashboardDeleteFail = () => {
     payload: {}
   };
 };
+export const selectFavoriteStart = () => {
+  return {
+    type:SELECT_FAVORITE_START,
+  }
+}
 export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   const { favoriteList } = getState().filterReducer;
+  dispatch(selectFavoriteStart())
   const favorite = favoriteList.find(el => el?._id === id)
   const favoriteIndexToSetOnDahboardTab = favoriteList.findIndex(elem => elem?._id === favorite?._id)
   if (favoriteIndexToSetOnDahboardTab !== -1) {
