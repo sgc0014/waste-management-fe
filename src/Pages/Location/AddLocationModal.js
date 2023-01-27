@@ -38,7 +38,6 @@ function AddLocationModel(props) {
   const [coords, setCoords] = useState({});
   const [customerGroups, setCustomerGroups] = useState([]);
   const [locationTypeData, setLocationTypeData] = useState([]);
-  console.log("locationTypeData---->", locationTypeData);
   const resetForm = () => {
     setLocationName("");
     setLocationType("");

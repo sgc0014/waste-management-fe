@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
 import {
+  getLocationTypesList,
   getLocationTypesListByCustomer,
   saveLocation,
 } from "../../Redux/Action/locationAction.js";
@@ -35,6 +36,7 @@ function AddLocation(props) {
     setLocationName("");
     setLocationType("");
     setDescription("");
+    setAddress("");
     setGeofenceRadius(500);
     setCoords({});
     setAddress('')
@@ -46,6 +48,10 @@ function AddLocation(props) {
       resetForm();
     }
   }, [successAddLocation]);
+
+  useEffect(() => {
+    dispatch(getLocationTypesList());
+  }, [])
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
@@ -150,7 +156,6 @@ function AddLocation(props) {
                 />
               </Form.Group>
             </Col>
-            {console.log("lol Test", CheckIsItAccessible("assignCustomer", "customer"))}
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
                 <Form.Label>Assign Customer(s)</Form.Label>
