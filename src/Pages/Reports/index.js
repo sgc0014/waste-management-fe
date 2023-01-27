@@ -468,24 +468,55 @@ function EnhancedTableToolbar(props) {
         )
         :
         undefined;
-
+    const headers = headCells.map(el => {
+      if (el?.id.includes('EVENT_ID')) {
+        return {
+          ...el,
+          id: 'LIFT_ID'
+        }
+      }
+      if (el?.id.includes('PLATE_ID')) {
+        return {
+          ...el,
+          id: 'LICENSE_PLATE_ID'
+        }
+      }
+      if (el?.id.includes('START_TIME')) {
+        return {
+          ...el,
+          id: 'EVENT_START'
+        }
+      }
+      if (el?.id.includes('END_TIME')) {
+        return {
+          ...el,
+          id: 'EVENT_END'
+        }
+      }
+      return el
+    })
+      .filter(el => el?.visible).map(elem => elem?.id)
+    console.log(headers)
     axios1
-      .post('/api/get_doc',
+      .post('/api/get_doc_v2',
         {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
           offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
           export: allEvents ? 'queue' : undefined,
           file_format: type,
-          columns_headers: headCells.map(el => {
-            if (el?.id.includes('TOTAL_BINS')) {
-              return {
-                ...el,
-                id: 'BIN_UNIQUE'
-              }
-            }
-            return el
-          }).filter(el => el?.visible).map(elem => elem?.id)
+          columns_headers: [...headers,
+            "UNIQUE_BIN",
+            "PIC_URL",
+            "BIN_POSITION",
+            "BIN_POSITION_URL",
+            "BIN_COLOR",
+            "BIN_COLOR_URL",
+            "BIN_SIZE",
+            "BIN_SIZE_URL",
+            "BIN_CAPACITY",
+            "BIN_CAPACITY_URL"
+          ]
 
         },
         { responseType: allEvents ? 'json' : 'blob' }
