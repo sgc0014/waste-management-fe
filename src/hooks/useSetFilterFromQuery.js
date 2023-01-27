@@ -64,12 +64,12 @@ export default function useSetFilterFromQuery() {
 
         }
       })
-      if (queryParams?.isDynamicDate && queryParams?.selectedDate
+      if (queryParams?.isDynamicDate && !queryParams?.isFlexible && queryParams?.selectedDate
         && !queryParams?.selectedDate?.name?.includes('Exact')) {
+
         //set dynamic date for last day , last 7 day last 14 days...
         let date0 = queryParams?.selectedDate?.dateFrom
         let date1 = queryParams?.selectedDate?.dateTo
-        console.log('queryParams?.selectedDate?.name', queryParams?.selectedDate?.name)
         if (queryParams?.selectedDate?.name?.includes('7')) {
           console.log('7')
           date0 = moment().subtract(7, 'days').format('YYYY-MM-DD')
@@ -94,9 +94,8 @@ export default function useSetFilterFromQuery() {
       let filteredNullValues = Object.fromEntries(
         Object.entries(queryParams).filter(([_, v]) => v != null)
       );
-      console.log('filteredNullValues', filteredNullValues)
       dispatch(setAllFilter(filteredNullValues))
-      dispatch(onSelectFavorite(getDataFromQuery('id', false),))
+      if (getDataFromQuery('id', false)) { dispatch(onSelectFavorite(getDataFromQuery('id', false),)) }
 
       if (router.pathname.includes('dashboard')) {
         if (vechiles.length) {
