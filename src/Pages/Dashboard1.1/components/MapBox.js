@@ -24,7 +24,7 @@ import {
 import './custom.css';
 import { useMemo } from 'react';
 import axios1 from '../../../axiosConfig1';
-import { isEmpty } from 'lodash';
+import { find, isEmpty } from 'lodash';
 
 const containerStyle = {
   width: '100%',
@@ -56,42 +56,81 @@ const Content = styled((props) => {
 
 const CustomMarker = (props) => {
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
+  const [finalData, setFinalData] = React.useState(null);
 
-  const { data, lat, lng, id, selectedMarker, setSelectedMarker, clusterer, setMarkerDetails, markerDetails, selectedMarkerDetail, setSelectedMarkerDetail } = props;
+
+  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer,
+  } = props;
 
   const [loading, setLoading] = React.useState(false)
 
   const handleMouseOver = (e) => {
-    setSelectedMarker(id);
-
+    setShowInfoWindow(id)
   };
   const handleMouseExit = (e) => {
-    setLoading(false)
-    setSelectedMarker(null);
-
+    setShowInfoWindow(null)
   };
 
   React.useEffect(() => {
-    if (selectedMarker === id) {
+    if (!finalData && (showInfoWindow || selectedMarker === id)) {
       setLoading(true)
-      const selectedMarkerDetails = markerDetails.find(el => el?.EVENT_ID === selectedMarker)
-      if (!selectedMarkerDetails) {
-        fetchMarkerData()
-      } else {
-        setSelectedMarkerDetail(selectedMarkerDetails)
-        setLoading(false)
+      fetchMarkerData(id)
 
+    }
+  }, [showInfoWindow, selectedMarker])
+
+
+
+  const formatPopupData = (data) => {
+    if (data) {
+      return {
+        lat: data?.lat,
+        lng: data?.lng,
+        plate_id: data?.PLATE_ID,
+        datetime: data?.OCCURENCE_TIME,
+        position: data?.POSITION_OPEN
+          ? 'Open'
+          : data?.POSITION_CLOSE
+            ? 'Close'
+            : '',
+        size: data?.SIZE_240_360
+          ? '240/360'
+          : data?.SIZE_770_1100
+            ? '770/1100'
+            : '',
+        color: data?.COLOR_BLUE
+          ? 'BLUE'
+          : data?.COLOR_GREEN
+            ? 'GREEN'
+            : data?.COLOR_ORANGE
+              ? 'ORANGE'
+              : data?.COLOR_UNKNOWN
+                ? 'UNKNOWN'
+                : '',
+        capacity: data?.CAPACITY_0
+          ? '0%'
+          : data?.CAPACITY_50
+            ? '50%'
+            : data?.CAPACITY_100
+              ? '100%'
+              : '',
+        binCount: data?.BIN_UNIQUE,
+
+        img_url: data?.PIC_URL
       }
     }
-  }, [selectedMarker])
-  const fetchMarkerData = async () => {
+    return null
+
+  }
+  const fetchMarkerData = async (id, hover) => {
+
     try {
-      const { data } = await axios1.get(`/api/preview_bin/${selectedMarker}`)
+      const { data } = await axios1.get(`/api/preview_bin/${id}`)
       setLoading(false)
       console.log(data)
       if (!isEmpty(data)) {
-        setMarkerDetails([...markerDetails, data[0]])
-        setSelectedMarkerDetail(data[0])
+
+        setFinalData(formatPopupData(data[0]))
 
       }
     } catch (error) {
@@ -109,22 +148,25 @@ const CustomMarker = (props) => {
       onMouseOver={handleMouseOver}
       onMouseOut={handleMouseExit}
       onClick={() => {
-        setLoading(true)
 
-        setSelectedMarker(id);
+        setShowInfoWindow(null)
+        setSelectedMarker(id)
+
+
       }}
       clusterer={clusterer}
     >
-      {(selectedMarker === id) && (
+      {((showInfoWindow === id) || (selectedMarker === id)) && (
         <InfoWindow
-          visible={selectedMarker === id}
+          visible={(showInfoWindow === id) || (selectedMarker === id)}
           onCloseClick={() => {
             handleMouseExit();
-            setSelectedMarker(null);
+            setShowInfoWindow(null);
+            setSelectedMarker(null)
           }}
           options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
         >
-          {loading || !data ?
+          {!finalData ?
             <Box>
               <StyledTypo>Loading</StyledTypo>
 
@@ -132,8 +174,8 @@ const CustomMarker = (props) => {
 
             <Box>
               <Avatar
-                alt={data?.plate_id}
-                src={data?.img_url}
+                alt={finalData?.plate_id}
+                src={finalData?.img_url}
                 sx={{
                   width: '100%',
                   height: 90,
@@ -150,7 +192,7 @@ const CustomMarker = (props) => {
                     <StyledTypo>Truck No</StyledTypo>
                   </th>
                   <td>
-                    <Content>{data?.plate_id}</Content>
+                    <Content>{finalData?.plate_id}</Content>
                   </td>
                 </tr>
                 <tr>
@@ -159,7 +201,7 @@ const CustomMarker = (props) => {
                   </th>
                   <td>
                     <Content>
-                      {moment(data?.datetime).format('YYYY-MM-DD')}
+                      {moment(finalData?.datetime).format('YYYY-MM-DD')}
                     </Content>
                   </td>
                 </tr>
@@ -168,7 +210,7 @@ const CustomMarker = (props) => {
                     <StyledTypo>Time</StyledTypo>
                   </th>
                   <td>
-                    <Content>{moment(data?.datetime).format('hh:mm:ss')}</Content>
+                    <Content>{moment(finalData?.datetime).format('hh:mm:ss')}</Content>
                   </td>
                 </tr>
                 <tr>
@@ -176,7 +218,7 @@ const CustomMarker = (props) => {
                     <StyledTypo>Color</StyledTypo>
                   </th>
                   <td>
-                    <Content>{data?.color}</Content>
+                    <Content>{finalData?.color}</Content>
                   </td>
                 </tr>
                 <tr>
@@ -184,7 +226,7 @@ const CustomMarker = (props) => {
                     <StyledTypo>Size</StyledTypo>
                   </th>
                   <td>
-                    <Content>{data?.size}</Content>
+                    <Content>{finalData?.size}</Content>
                   </td>
                 </tr>
                 <tr>
@@ -192,7 +234,7 @@ const CustomMarker = (props) => {
                     <StyledTypo>Capacity</StyledTypo>
                   </th>
                   <td>
-                    <Content>{data?.capcity ?? '-'}</Content>
+                    <Content>{finalData?.capcity ?? '-'}</Content>
                   </td>
                 </tr>
                 <tr>
@@ -200,7 +242,7 @@ const CustomMarker = (props) => {
                     <StyledTypo>Bin Count</StyledTypo>
                   </th>
                   <td>
-                    <Content>{data?.binCount}</Content>
+                    <Content>{finalData?.binCount}</Content>
                   </td>
                 </tr>
               </table>
@@ -215,9 +257,6 @@ export default function MapBox() {
   const [expanded, setExpanded] = React.useState(false);
   const [zoom, setZoom] = React.useState(6);
   const [selectedMarker, setSelectedMarker] = React.useState(null);
-  const [markerDetails, setMarkerDetails] = React.useState([]);
-  const [selectedMarkerDetail, setSelectedMarkerDetail] = React.useState(null);
-
 
 
   const { isLoaded } = useJsApiLoader({
@@ -325,6 +364,8 @@ export default function MapBox() {
     }
     return coordArr
   }) : []
+
+
   return (
     <Card>
       <Grid
@@ -409,47 +450,14 @@ export default function MapBox() {
                       clusterer={clusterer}
                       onClick={onClickMarker}
                       id={mark['EVENT_ID']}
-                      data={{
-                        lat: selectedMarkerDetail?.lat,
-                        lng: selectedMarkerDetail?.lng,
-                        plate_id: selectedMarkerDetail?.PLATE_ID,
-                        datetime: selectedMarkerDetail?.OCCURENCE_TIME,
-                        position: selectedMarkerDetail?.POSITION_OPEN
-                          ? 'Open'
-                          : selectedMarkerDetail?.POSITION_CLOSE
-                            ? 'Close'
-                            : '',
-                        size: selectedMarkerDetail?.SIZE_240_360
-                          ? '240/360'
-                          : selectedMarkerDetail?.SIZE_770_1100
-                            ? '770/1100'
-                            : '',
-                        color: selectedMarkerDetail?.COLOR_BLUE
-                          ? 'BLUE'
-                          : selectedMarkerDetail?.COLOR_GREEN
-                            ? 'GREEN'
-                            : selectedMarkerDetail?.COLOR_ORANGE
-                              ? 'ORANGE'
-                              : selectedMarkerDetail?.COLOR_UNKNOWN
-                                ? 'UNKNOWN'
-                                : '',
-                        capacity: selectedMarkerDetail?.CAPACITY_0
-                          ? '0%'
-                          : selectedMarkerDetail?.CAPACITY_50
-                            ? '50%'
-                            : selectedMarkerDetail?.CAPACITY_100
-                              ? '100%'
-                              : '',
-                        binCount: selectedMarkerDetail?.BIN_UNIQUE,
+                      // data={
+                      //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
+                      //   )
 
-                        img_url: selectedMarkerDetail?.PIC_URL
-                      }}
+                      // }
                       selectedMarker={selectedMarker}
                       setSelectedMarker={setSelectedMarker}
-                      setMarkerDetails={setMarkerDetails}
-                      markerDetails={markerDetails}
-                      setSelectedMarkerDetail={setSelectedMarkerDetail}
-                      selectedMarkerDetail={selectedMarkerDetail}
+
                     />
                   );
                 })}
