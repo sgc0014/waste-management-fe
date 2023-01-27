@@ -27,6 +27,7 @@ import {
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
+  SELECT_FAVORITE_START,
   SET_ALL_FILTER,
   SET_FILTER,
   SET_FILTER_CONTROL,
@@ -362,7 +363,7 @@ const filterReducer = (state = initialState, action) => {
       return {
         ...state,
         favoriteList: action.payload,
-        favoriteLoading:false
+        favoriteLoading: false
       };
 
 
@@ -376,11 +377,17 @@ const filterReducer = (state = initialState, action) => {
         filterTabValue: 0
 
       };
-
+    case SELECT_FAVORITE_START:
+      return {
+        ...state,
+        favoriteLoading: true,
+      }
     case SELECT_FAVORITE:
       return {
         ...state,
-        favorite: state.favoriteList.find((elem) => elem?._id === action.payload)
+        favorite: state.favoriteList.find((elem) => elem?._id === action.payload),
+        favoriteLoading: false,
+
       }
     case SET_FILTER_TAB_VALUE:
       return {

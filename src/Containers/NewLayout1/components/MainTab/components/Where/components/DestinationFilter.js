@@ -32,7 +32,7 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import moment from 'moment';
 import Close from '@mui/icons-material/Close';
-import { favoriteDashboardDelete, onSelectFavorite, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
+import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
 import { isEmpty } from 'lodash';
 
 const ITEM_HEIGHT = 48;
@@ -266,8 +266,13 @@ const FavoriteSection = () => {
     dispatch(favoriteDashboardDelete(favorite?._id))
   }
   const selectFavorite = (favorite) => {
+    if (selectedFavorite && selectedFavorite?._id === favorite?._id) {
+      dispatch(resetFilterAndFilter())
+      dispatch(setFilterTabValue(0))
 
-    dispatch(onSelectFavorite(favorite?._id, router))
+    } else {
+      dispatch(onSelectFavorite(favorite?._id, router))
+    }
   }
   const checkIfSelected = (favorite) => {
     return favorite?._id === selectedFavorite?._id
