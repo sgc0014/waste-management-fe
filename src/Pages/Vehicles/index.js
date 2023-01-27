@@ -165,7 +165,7 @@ function Vehicles() {
     dispatch(getLocationTypesList());
     dispatch(getLocationDetail());
     dispatch(getAllVehicleTypes());
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
     dispatch(getZoneList());
     dispatch(getZoneGroupList());
 
@@ -200,39 +200,39 @@ function Vehicles() {
     }
   }, [allCustomerNamesList]);
 
-    const validateVehicleDetails = (vehicleProps) => {
-      const {
-        VehicleName,
-        VehicleType,
-        LicensePlate,
-        VehicleIdentiNumber,
-        VehicleCustomer,
-      } = vehicleProps;
-      if (VehicleName === "") {
-        toast.error("Please enter vehicle name");
-        return false;
-      }
-      if (VehicleType === "") {
-        toast.error("Please select vehicle type");
-        return false;
-      }
-      if (LicensePlate === "") {
-        toast.error("Please enter license plate");
-        return false;
-      }
-      if (VehicleIdentiNumber === "") {
-        toast.error("Please enter Vehicle Identification Number");
-        return false;
-      }
-      if (
-        CheckIsItAccessible("assignCustomer", "customer") &&
-        VehicleCustomer.length === 0
-      ) {
-        toast.error("Please select customer");
-        return false;
-      }
-      return true;
-    };
+  const validateVehicleDetails = (vehicleProps) => {
+    const {
+      VehicleName,
+      VehicleType,
+      LicensePlate,
+      VehicleIdentiNumber,
+      VehicleCustomer,
+    } = vehicleProps;
+    if (VehicleName === "") {
+      toast.error("Please enter vehicle name");
+      return false;
+    }
+    if (VehicleType === "") {
+      toast.error("Please select vehicle type");
+      return false;
+    }
+    if (LicensePlate === "") {
+      toast.error("Please enter license plate");
+      return false;
+    }
+    if (VehicleIdentiNumber === "") {
+      toast.error("Please enter Vehicle Identification Number");
+      return false;
+    }
+    if (
+      CheckIsItAccessible("assignCustomer", "customer") &&
+      VehicleCustomer.length === 0
+    ) {
+      toast.error("Please select customer");
+      return false;
+    }
+    return true;
+  };
   const handleSaveVehicle = (buttonType) => {
     setButtonType(buttonType);
     const validateStatus = validateVehicleDetails({
@@ -779,8 +779,8 @@ function Vehicles() {
                     {ActionType === "view"
                       ? "View"
                       : ActionType === "add"
-                      ? "Add New"
-                      : "Edit"}{" "}
+                        ? "Add New"
+                        : "Edit"}{" "}
                     Vehicle
                   </Modal.Title>
                 </Modal.Header>
@@ -1323,7 +1323,7 @@ function Vehicles() {
                   </div>
                   <div className="model-footer-right">
                     {(ActionType === "edit" || ActionType === "view") &&
-                    CheckIsItAccessible("delete", "vehicle") ? (
+                      CheckIsItAccessible("delete", "vehicle") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1590,7 +1590,7 @@ function Vehicles() {
                                 <td>{data?.vehicle_type?.name}</td>
                                 <td>
                                   {data.schedule &&
-                                  Object.entries(data.schedule).length > 0 ? (
+                                    Object.entries(data.schedule).length > 0 ? (
                                     <div className="tableBadge">
                                       <Badge
                                         className="tableBadge-schedule"
@@ -1602,7 +1602,7 @@ function Vehicles() {
                                         See Schedule
                                       </Badge>
                                       {showText &&
-                                      ScheduleDataId === data.id ? (
+                                        ScheduleDataId === data.id ? (
                                         <div className="schedule-box">
                                           <ul>
                                             {data.schedule &&
@@ -1642,14 +1642,14 @@ function Vehicles() {
                                   "assignCustomer",
                                   "customer"
                                 ) && (
-                                  <td>
-                                    {data.customer.map((custData) => (
-                                      <div className="customer-detail">
-                                        <p>{custData?.name}</p>
-                                      </div>
-                                    ))}
-                                  </td>
-                                )}
+                                    <td>
+                                      {data.customer.map((custData) => (
+                                        <div className="customer-detail">
+                                          <p>{custData?.name}</p>
+                                        </div>
+                                      ))}
+                                    </td>
+                                  )}
                                 <td>{data?.created_by?.email}</td>
                                 <td>
                                   <p className="date-data">
@@ -1672,49 +1672,49 @@ function Vehicles() {
                                         "view",
                                         "vehicle"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleViewEditAction(
-                                              "view",
-                                              data.id,
-                                              data
-                                            )
-                                          }
-                                        >
-                                          View{" "}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() =>
+                                              handleViewEditAction(
+                                                "view",
+                                                data.id,
+                                                data
+                                              )
+                                            }
+                                          >
+                                            View{" "}
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "change",
                                         "vehicle"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleViewEditAction(
-                                              "edit",
-                                              data.id,
-                                              data
-                                            )
-                                          }
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() =>
+                                              handleViewEditAction(
+                                                "edit",
+                                                data.id,
+                                                data
+                                              )
+                                            }
+                                          >
+                                            Edit
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "delete",
                                         "vehicle"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleDeleteVehicle(data.id)
-                                          }
-                                        >
-                                          Delete{" "}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() =>
+                                              handleDeleteVehicle(data.id)
+                                            }
+                                          >
+                                            Delete{" "}
+                                          </Dropdown.Item>
+                                        )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>

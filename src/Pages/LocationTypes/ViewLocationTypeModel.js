@@ -90,7 +90,7 @@ function ViewLocationTypeModel(props) {
                         </Col>
                         {CheckIsItAccessible(
                             "assignCustomer",
-                            "locationtype"
+                            "customer"
                         ) && (
                                 <Col lg={12} className="my-3">
                                     <Form.Label>Assign Customer(s)</Form.Label>

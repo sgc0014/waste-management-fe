@@ -135,7 +135,7 @@ function Cities() {
   const [queryString, setQueryString] = useState("");
   const [selectedCustomers, setSelectedCustomers] = useState([]);
   const [selectedVehicles, setSelectedVehicles] = useState([]);
-  const [cityCustomerID, setCityCustomerID] = useState(null);
+  const [cityCustomerID, setCityCustomerID] = useState([]);
   const [cityVehicleID, setCityVehicleID] = useState(null);
   const [FilteredCities, setFilteredCities] = useState([]);
   const [selectedCityContacts, setSelectedCityContacts] = useState({});
@@ -150,12 +150,12 @@ function Cities() {
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
   const addCityHandleShow = () => {
+    dispatch(getAllCustomerNamesList());
     setCityName("");
     setCityLocation("");
     setAutocompleteList([]);
     setCityCustomer([]);
     setaddCiteyshow(true);
-    dispatch(getAllCustomerNamesList());
   };
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
@@ -308,6 +308,7 @@ function Cities() {
 
   useEffect(() => {
     if (allCustomerNamesList?.length > 0) {
+
       setCustomerOptions(allCustomerNamesList);
     }
   }, [allCustomerNamesList]);
@@ -709,7 +710,7 @@ function Cities() {
   const handleCityFilterModal = () => {
     if (!CityFilterModal) {
       setCityFilterModal(true);
-      dispatch(getAllCustomers());
+      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
       dispatch(getAllCreatedByCity());
     } else setCityFilterModal(false);
   };
@@ -759,7 +760,7 @@ function Cities() {
                                 value="all"
                                 checked={
                                   allCustomer?.results?.length ===
-                                    selectedCustomers.length &&
+                                  selectedCustomers.length &&
                                   selectedCustomers.length > 0
                                 }
                                 onChange={(e) =>
@@ -869,7 +870,7 @@ function Cities() {
                                 value="all"
                                 checked={
                                   allVehicle?.results?.length ===
-                                    selectedVehicles.length &&
+                                  selectedVehicles.length &&
                                   selectedVehicles.length > 0
                                 }
                                 onChange={(e) =>
@@ -1176,7 +1177,7 @@ function Cities() {
                                 </Form.Label>
                                 <CustomMultiSelect
                                   options={CustomerOptions}
-                                  displayValue="name"
+                                  displayValue="customer_name"
                                   selectedValues={CityCustomer}
                                   onSelect={(data) => setCityCustomer(data)}
                                   onRemove={(data) => setCityCustomer(data)}
@@ -1383,7 +1384,7 @@ function Cities() {
                                 variant=""
                                 onClick={() => {
                                   seteditCityshow(true);
-                                  dispatch(getAllCustomers());
+                                  CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
                                 }}
                                 disabled={ActionType === "view"}
                               >
@@ -1398,13 +1399,13 @@ function Cities() {
                             </div>
                             {localStorage.getItem("showCustomer") ===
                               "true" && (
-                              <div className="data-box">
-                                <h5>
-                                  {selectedCityDetails?.customer?.length ?? 0}
-                                </h5>
-                                <p>Customers</p>
-                              </div>
-                            )}
+                                <div className="data-box">
+                                  <h5>
+                                    {selectedCityDetails?.customer?.length ?? 0}
+                                  </h5>
+                                  <p>Customers</p>
+                                </div>
+                              )}
                             <div className="data-box">
                               <h5>{VehiclesCount ?? 0}</h5>
                               <p>Vehicles</p>
@@ -1436,12 +1437,12 @@ function Cities() {
                                 </Nav.Item>
                                 {localStorage.getItem("showCustomer") ===
                                   "true" && (
-                                  <Nav.Item>
-                                    <Nav.Link eventKey="customers">
-                                      Customers
-                                    </Nav.Link>
-                                  </Nav.Item>
-                                )}
+                                    <Nav.Item>
+                                      <Nav.Link eventKey="customers">
+                                        Customers
+                                      </Nav.Link>
+                                    </Nav.Item>
+                                  )}
                                 <Nav.Item>
                                   <Nav.Link eventKey="vehicles">
                                     Vehicles

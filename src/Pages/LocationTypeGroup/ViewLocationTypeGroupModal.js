@@ -34,7 +34,7 @@ function ViewLocationTypeGroupModal(props) {
 
     useEffect(() => {
         dispatch(getLocationDetail());
-        dispatch(getAllCustomers());
+        CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
         setLocationTypeGroupName(locationTypeGroupDetails.name);
         setLocationTypeGroupDescription(locationTypeGroupDetails.description);
         setSelectedLocationList(locationTypeGroupDetails.location);

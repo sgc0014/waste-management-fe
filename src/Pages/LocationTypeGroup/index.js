@@ -130,7 +130,7 @@ function LocationTypeGroup() {
       if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
-      dispatch(getAllCustomerNamesList());
+      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
       dispatch(getLocationDetail(1, PageSize, "", ""));
     } else if (
       successAddLocation.status === 409 ||
@@ -431,7 +431,7 @@ function LocationTypeGroup() {
                                 variant=""
                                 onClick={() => {
                                   setVisibilityAddLocationModel(true);
-                                  dispatch(getAllCustomerNamesList());
+                                  CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
                                 }}
                                 icon={addIconColor}
                                 name="Add Location"

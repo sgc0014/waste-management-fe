@@ -112,7 +112,7 @@ const Zones = () => {
     setSelectedVehicles([]);
     setSelectedVehicleGroups([]);
     setCustomers([]);
-    dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") &&dispatch(getAllCustomers());
     dispatch(getAllVehicles());
     dispatch(getZoneTypesList());
     dispatch(getAllVehicleGroups());
@@ -239,7 +239,7 @@ const Zones = () => {
     dispatch(getZoneTypesList());
     dispatch(getSingleZone(id));
     dispatch(getAllVehicles());
-    dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") &&dispatch(getAllCustomers());
     dispatch(getAllVehicleGroups());
   };
 
@@ -457,7 +457,7 @@ const Zones = () => {
   const handleZoneFilterModal = () => {
     if (!ZoneFilterModal) {
       setZoneFilterModal(true);
-      dispatch(getAllCustomers());
+      CheckIsItAccessible("assignCustomer", "customer") &&dispatch(getAllCustomers());
       dispatch(getAllCreatedByZone());
       dispatch(getZoneTypesList());
     } else setZoneFilterModal(false);

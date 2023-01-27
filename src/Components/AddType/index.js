@@ -58,17 +58,25 @@ const AddType = (props) => {
   };
 
   useEffect(() => {
-    if (successAddLocationType?.id) {
+    console.log('successAddLocationType', successAddLocationType);
+    if (successAddLocationType?.status === 201) {
       toast.success('Location Type Added Successfully.');
       if (buttonType === 'save&add') {
         setnameLocationType('');
         setlocationTypeAttribute('');
         setdescriptionLoationType('');
+        props.onSaveAndAdd();
       } else {
         handleClose();
         dispatch(getLocationTypesList());
+        props.onSave();
         // handleAddLocation();
       }
+      dispatch(setInitialVal());
+    } else if (
+      successAddLocationType?.status === 400 ||
+      successAddLocationType?.status === 500) {
+      toast.error(successAddLocationType?.data?.detail || 'Something went wrong');
       dispatch(setInitialVal());
     }
   }, [successAddLocationType]);
@@ -85,7 +93,7 @@ const AddType = (props) => {
   }, [allCustomer]);
 
   useEffect(() => {
-    dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

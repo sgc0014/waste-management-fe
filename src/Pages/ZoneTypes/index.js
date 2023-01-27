@@ -106,7 +106,7 @@ function Zones() {
   }, [zoneTypes]);
 
   useEffect(() => {
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
     dispatch(getAllCreatedByZoneType())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -549,42 +549,42 @@ function Zones() {
                                         "view",
                                         "zonetype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationEdit(data.id, "View");
-                                          }}
-                                        >
-                                          View
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              handleLocationEdit(data.id, "View");
+                                            }}
+                                          >
+                                            View
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "change",
                                         "zonetype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationEdit(data.id, "Edit");
-                                          }}
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              handleLocationEdit(data.id, "Edit");
+                                            }}
+                                          >
+                                            Edit
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "delete",
                                         "zonetype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationTypeDelete(data.id);
-                                          }}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              handleLocationTypeDelete(data.id);
+                                            }}
                                           // onClick={setshowDeleteModal}
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
+                                          >
+                                            Delete
+                                          </Dropdown.Item>
+                                        )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import { Row, Col, Form, Button } from 'react-bootstrap';
 import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
+import { CheckIsItAccessible } from './../../Helper';
 
 function FilterLocationTypeGroupModel(props) {
     const dispatch = useDispatch();
@@ -16,7 +17,7 @@ function FilterLocationTypeGroupModel(props) {
 
     useEffect(() => {
         dispatch(getLocationDetail());
-        dispatch(getAllCustomers());
+        CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
         dispatch(getAllCreatedByLocationGroup());
     }, []);
 
@@ -38,16 +39,19 @@ function FilterLocationTypeGroupModel(props) {
             </div>
             <div className="filter-body">
                 <Row>
-                    <Col lg={12}>
-                        <Form.Label>Customer(s)</Form.Label>
-                        <CustomMultiSelect
-                            options={customerList}
-                            displayValue="name"
-                            selectedValues={props.selectedCustomers}
-                            onSelect={(data) => props.onSelectCustomers(data)}
-                            onRemove={(data) => props.onSelectCustomers(data)}
-                        />
-                    </Col>
+                    {
+                        CheckIsItAccessible("assignCustomer", "customer") &&
+                        <Col lg={12}>
+                            <Form.Label>Customer(s)</Form.Label>
+                            <CustomMultiSelect
+                                options={customerList}
+                                displayValue="name"
+                                selectedValues={props.selectedCustomers}
+                                onSelect={(data) => props.onSelectCustomers(data)}
+                                onRemove={(data) => props.onSelectCustomers(data)}
+                            />
+                        </Col>
+                    }
                     <Col lg={12}>
                         <Form.Group
                             className="location-label"

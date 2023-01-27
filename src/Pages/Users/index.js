@@ -101,9 +101,9 @@ const Users = () => {
     setActionType(type);
     setAddShow(true);
     dispatch(getAllRoles());
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   };
-  
+
   useEffect(() => {
     dispatch(getAllCustomerUsers(currentPage, PageSize));
     dispatch(getAllCustomerAdmins());
@@ -535,7 +535,7 @@ const Users = () => {
                                 {CheckIsItAccessible("view", "user") && (
                                   <Dropdown.Item
                                     href={"/userdetails/" + data.id}
-                                    // onClick={userViewHandleShow}
+                                  // onClick={userViewHandleShow}
                                   >
                                     View
                                   </Dropdown.Item>
@@ -645,8 +645,8 @@ const Users = () => {
                 {ActionType === "invite"
                   ? "Invite New User"
                   : ActionType === "edit"
-                  ? "Edit User"
-                  : "Add New User"}
+                    ? "Edit User"
+                    : "Add New User"}
               </Modal.Title>
             </Modal.Header>
             <Modal.Body>
@@ -832,8 +832,8 @@ const Users = () => {
                   {ActionType === "invite"
                     ? "Invite"
                     : ActionType === "edit"
-                    ? "Update"
-                    : "Create"}
+                      ? "Update"
+                      : "Create"}
                 </button>
               </div>
             </Modal.Footer>

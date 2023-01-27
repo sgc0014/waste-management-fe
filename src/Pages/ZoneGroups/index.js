@@ -94,7 +94,7 @@ function ZoneGroup() {
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => {
     dispatch(getZoneList());
-    dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     addZonesetShow(true);
   };
 
@@ -392,7 +392,7 @@ function ZoneGroup() {
   const handleFilterModal = () => {
     if (!FilterModal) {
       setFilterModal(true)
-      dispatch(getAllCustomers())
+      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers())
       dispatch(getZoneList())
       dispatch(getAllCreatedByZoneGroup())
     } else setFilterModal(false)
