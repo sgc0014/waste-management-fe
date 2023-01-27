@@ -32,7 +32,7 @@ function AddLocationTypeGroupModal(props) {
 
   console.log("allLocationByCustomer---->", allLocationByCustomer);
   useEffect(() => {
-    dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
   }, []);
 
   useEffect(() => {

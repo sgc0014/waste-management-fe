@@ -32,7 +32,7 @@ function ViewLocationModel(props) {
   const [customerGroups, setCustomerGroups] = useState([]);
 
   useEffect(() => {
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   }, []);
 
   useEffect(() => {

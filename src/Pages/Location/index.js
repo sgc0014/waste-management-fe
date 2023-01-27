@@ -158,8 +158,8 @@ function Location() {
 
     for (const key in queryObject) {
       const value = queryObject[key];
-      if(value)
-      queryString += `&${key}=${value}`;
+      if (value)
+        queryString += `&${key}=${value}`;
     }
     return queryString;
   };
@@ -256,7 +256,7 @@ function Location() {
 
   useEffect(() => {
     getLocation();
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -293,7 +293,7 @@ function Location() {
       customerIds,
     } = locationDetailsProps;
     const { lat, lng } = coords;
-    
+
     return {
       name: locationName,
       description,
@@ -316,7 +316,7 @@ function Location() {
       if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
-      dispatch(getAllCustomerNamesList());
+      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
       dispatch(getLocationDetail(1, PageSize, "", ""));
     } else if (
       successAddLocation.status === 409 ||
@@ -324,7 +324,7 @@ function Location() {
       successAddLocation.status === 400 ||
       successAddLocation.status === 500
     ) {
-      toast.error(successAddLocation.data.detail);
+      toast.error(successAddLocation.data.detail || 'Something went wrong!');
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
@@ -352,7 +352,7 @@ function Location() {
       //   toast.success("Location Updated Sucessfully.");
       //   setVisibilityEditLocationModel(false);
       //   dispatch(getLocationDetail(1, PageSize, "", ""));
-        
+
       // }
     }
   }
@@ -479,7 +479,7 @@ function Location() {
   const handleFilterModal = () => {
     if (!FilterModal) {
       setFilterModal(true);
-      dispatch(getAllCustomerNamesList());
+      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
       dispatch(getLocationTypesList());
       dispatch(getAllCreatedByLocation());
     } else setFilterModal(false);
@@ -495,7 +495,7 @@ function Location() {
             </Col>
             <Col lg={12}>
               {
-                visibilityAddLocationModel && 
+                visibilityAddLocationModel &&
                 <AddLocation
                   visibility={visibilityAddLocationModel}
                   onHide={() => setVisibilityAddLocationModel(false)}
@@ -627,7 +627,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Type"
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
@@ -639,13 +639,13 @@ function Location() {
                               if (
                                 !CheckIsItAccessible(
                                   "assignCustomer",
-                                  "location"
+                                  "customer"
                                 )
                               ) {
                                 dispatch(getLocationTypesList());
                               }
                               dispatch(getLocationGroupsList());
-                              dispatch(getAllCustomerNamesList());
+                              CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
                               setFilterModal(false);
                               setTypeModalStatus(false);
                             }}
@@ -863,7 +863,7 @@ function Location() {
           </Row>
         </Container>
         <Col lg={12}>
-          <AddType
+          {visibilityAddLocationTypeModel && <AddType
             show={visibilityAddLocationTypeModel}
             handleClose={() => {
               !typeModalStatus
@@ -871,7 +871,10 @@ function Location() {
                 : setVisibilityAddLocationTypeModel(false);
             }}
             handleAddLocation={() => setVisibilityAddLocationTypeModel(false)}
-          />
+            onSave={() => {
+              setVisibilityAddLocationTypeModel(false);
+            }}
+          />}
         </Col>
         <Col lg={12}>
           {showLocationGroupModalLG && (

@@ -363,7 +363,7 @@ function LocationTypes() {
                               setVisibilityFilterModel(false);
                               setVisibilityAddLocationModel(true);
                               setTypeModalStatus(false);
-                              dispatch(getAllCustomerNamesList());
+                              CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
                             }}
                           />
                         )}
@@ -575,7 +575,7 @@ function LocationTypes() {
             )}
           </Col>
           <Col lg={12}>
-            <AddType
+            {visibilityAddLocationTypeModel && <AddType
               show={visibilityAddLocationTypeModel}
               handleClose={() => {
                 !typeModalStatus
@@ -584,6 +584,7 @@ function LocationTypes() {
               }}
               handleAddLocation={() => setVisibilityAddLocationTypeModel(false)}
             />
+            }
           </Col>
           {/* Add Group Model */}
         </Container>

@@ -1,6 +1,9 @@
 export function CheckIsItAccessible(type, module) {
   var permi = localStorage.getItem("permissions");
   var permissions = JSON.parse(permi);
+  console.log("lol permissions",permissions);
+  permissions = permissions[module]
+  // console.log(permissions['customer'])
   // var role = localStorage.getItem("role");
   var res = false;
   // if (role === "admin") {
@@ -14,26 +17,24 @@ export function CheckIsItAccessible(type, module) {
   // }
   // else {
   //   if (type === "menu" && permissions?.[module]) {
-  if (type === "menu" && permissions?.[module]?.view) {
+  if (type === "menu" && permissions?.view) {
     res = true;
-  } else if (type === "add" && permissions?.[module]?.add) {
+  } else if (type === "add" && permissions?.add) {
     res = true;
-  } else if (type === "change" && permissions?.[module]?.change) {
+  } else if (type === "change" && permissions?.change) {
     res = true;
-  } else if (type === "edit" && permissions?.[module]?.change) {
+  } else if (type === "edit" && permissions?.change) {
     res = true;
-  } else if (type === "delete" && permissions?.[module]?.delete) {
+  } else if (type === "delete" && permissions?.delete) {
     res = true;
-  } else if (type === "view" && permissions?.[module]?.view) {
+  } else if (type === "view" && permissions?.view) {
     res = true;
   } else if (
     type === "assignCustomer" &&
-    permissions?.[module]?.view
-    // (role === "admin" || role === "serviceProvider" || role === "serviceProviderAdmin" || role === "serviceProviderAdminUser")
+    permissions?.view
   ) {
     res = true;
   }
-  // }
   return res;
 }
 
@@ -98,8 +99,8 @@ export function inWords(num) {
   str +=
     n[5] != 0
       ? (str != "" ? "and " : "") +
-        (a[Number(n[5])] || b[n[5][0]] + " " + a[n[5][1]]) +
-        "only "
+      (a[Number(n[5])] || b[n[5][0]] + " " + a[n[5][1]]) +
+      "only "
       : "";
   return str;
 }

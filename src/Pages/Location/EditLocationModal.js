@@ -35,12 +35,12 @@ function EditLocationModel(props) {
   const [customerIds, setCustomerIds] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
   useEffect(() => {
-    if(customerIds?.length)
-    dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
+    if (customerIds?.length)
+      dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
   }, [customerIds]);
 
   useEffect(() => {
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   }, []);
   useEffect(() => {
     const customer_ids = locationDetails?.customer?.map((data) => data.id);
@@ -51,8 +51,8 @@ function EditLocationModel(props) {
     setAddress(locationDetails?.address);
     setCreatedBy(
       locationDetails?.created_by?.username +
-        " " +
-        moment(locationDetails?.createdAt).format("DD-MM-YYYY")
+      " " +
+      moment(locationDetails?.createdAt).format("DD-MM-YYYY")
     );
     setGeofenceRadius(500);
     setCoords({
@@ -105,14 +105,14 @@ function EditLocationModel(props) {
   }
 
   const saveLocation = () => {
-    const locationId = locationType?.id || locationType ;
+    const locationId = locationType?.id || locationType;
     props.onSave({
       locationName,
       description,
       address,
       coords,
       geofenceRadius,
-      locationType:locationId,
+      locationType: locationId,
       customerIds,
     });
   };

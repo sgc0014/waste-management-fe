@@ -24,7 +24,7 @@ function AddLocationTypeModal(props) {
     const [customersOptions, setCustomersOptions] = useState([]);
 
     useEffect(() => {
-        dispatch(getAllCustomers());
+        CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     }, []);
 
     useEffect(() => {
@@ -121,7 +121,7 @@ function AddLocationTypeModal(props) {
                                 </FloatingLabel>
                             </Form.Group>
                         </Col>
-                        {CheckIsItAccessible("assignCustomer", "locationtype") && (
+                        {CheckIsItAccessible("assignCustomer", "customer") && (
                             <Col lg={12} className="my-3">
                                 <Form.Label>Assign Customer(s)</Form.Label>
                                 <CustomMultiSelect

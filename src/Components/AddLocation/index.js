@@ -15,11 +15,12 @@ import "../../Css/LocationTable.css";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import { validateLocationDetails } from "../../helpers/Validation.js";
+import { useEffect } from "react";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
 
-  const { allLocationType } = useSelector((state) => state.locationReducer);
+  const { allLocationType, successAddLocation } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
 
   const [locationName, setLocationName] = useState("");
@@ -36,8 +37,15 @@ function AddLocation(props) {
     setDescription("");
     setGeofenceRadius(500);
     setCoords({});
+    setAddress('')
     setCustomerGroups([]);
   };
+
+  useEffect(() => {
+    if (successAddLocation.status === 201) {
+      resetForm();
+    }
+  }, [successAddLocation]);
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
@@ -47,7 +55,7 @@ function AddLocation(props) {
     );
     if (
       customerIds.length > 0 &&
-      CheckIsItAccessible("assignCustomer", "location")
+      CheckIsItAccessible("assignCustomer", "customer")
     ) {
       dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
     }
@@ -113,7 +121,6 @@ function AddLocation(props) {
         customerIds,
       });
       dispatch(saveLocation(locationDetailsJson));
-      resetForm();
     }
   }
 
@@ -143,8 +150,8 @@ function AddLocation(props) {
                 />
               </Form.Group>
             </Col>
-
-            {CheckIsItAccessible("assignCustomer", "location") && (
+            {console.log("lol Test", CheckIsItAccessible("assignCustomer", "customer"))}
+            {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
                 <Form.Label>Assign Customer(s)</Form.Label>
                 <CustomMultiSelect
@@ -161,7 +168,7 @@ function AddLocation(props) {
               <Form.Group className=" ">
                 <Form.Label>
                   {" "}
-                  Location Type <span className="require-star">*</span>
+                  Location Type<span className="require-star">*</span>
                 </Form.Label>
                 <Form.Select
                   aria-label="Default select example"
