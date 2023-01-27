@@ -102,14 +102,16 @@ export const getAllLocationGroups = (allLocationGroups) => {
 export const getLocationTypesList =
   (page, page_size, queryString = "", searchString = "") =>
     (dispatch) =>
-      axios
-        .get(
-          "/location/allLocationTypes/?" +
-          queryString +
-          (searchString ? `&q=${searchString}` : ``) +
-          (page && page_size ? `&page=${page}&page_size=${page_size}` : ``)
-        )
-        .then((response) => dispatch(getAllLocationTypes(response.data)));
+      {axios
+          .get(
+            page &&
+        page_size &&
+        queryString &&
+        searchString ? "/location/allLocationTypes/?" +
+              queryString +
+              (searchString ? `&q=${searchString}` : ``) +
+              (page && page_size ? `&page=${page}&page_size=${page_size}` : ``) : "/location/allLocationTypes")
+          .then((response) => dispatch(getAllLocationTypes(response.data))); }
 
 export const getAllLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
