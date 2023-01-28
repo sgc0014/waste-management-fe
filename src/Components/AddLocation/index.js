@@ -16,7 +16,6 @@ import "../../Css/LocationTable.css";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import { validateLocationDetails } from "../../helpers/Validation.js";
-import { useEffect } from "react";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
