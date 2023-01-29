@@ -37,21 +37,59 @@ import {
 
 import axios from '../../axiosConfig1';
 
+const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
+  const getValueFromQueryString = (value) => {
+    const urlParams = new URLSearchParams(favValue);
+    const myParam = urlParams.get(value);
 
+    return myParam ?? ''
+  }
+  const data = getValueFromQueryString(name)
+  if (data || boolean) {
+    if (multiple) {
+      return data.split(':')
+    }
+    if (boolean) {
+      return data === 'false' ? false : true
+    }
 
-export const onClickChart = (label, name) => async (dispatch, getState) => {
+    return data
+  }
+  return null
+}
+
+export const onClickChart = (label, name, dontAllowDeselection = false, checkForFavorite = false) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   if (filterState[name].includes(label)) {
     //if filterState[name] === 1 it means solo vechile is selected so reset it
     if (filterState[name].length > 1) {
       dispatch(setFilter({ name: name, value: [label] }));
     } else {
-      dispatch(setFilter({ name: name, value: [] }));
+      //if true dont allow reseting state. This is used in multilevel chart
+      if (!dontAllowDeselection) {
+        //if there is favorite reset to favorite state
+        if (!checkForFavorite) {
+
+          dispatch(setFilter({ name: name, value: [] }));
+        } else {
+          if (filterState?.favorite) {
+            dispatch(setFilter({ name: name, value: getDataFromQuery(filterState?.favorite?.value, name) ? getDataFromQuery(filterState?.favorite?.value, name) : [], }));
+
+          } else {
+            dispatch(setFilter({ name: name, value: [] }));
+
+          }
+
+        }
+      }
     }
   } else {
     dispatch(setFilter({ name: name, value: [label] }));
   }
-  dispatch(filterStart());
+  if (!dontAllowDeselection) {
+
+    dispatch(filterStart());
+  }
 };
 
 
@@ -344,7 +382,7 @@ export const filterStart = () => async (dispatch, getState) => {
         params: {
           ...queryParams,
           page: 1,
-          offset: 10000,
+          offset: 10,
           cid: authState?.AuthData?.user_id ?? undefined,
           bin_type: undefined
         }
@@ -368,7 +406,7 @@ export const filterStart = () => async (dispatch, getState) => {
         }
       }),
 
-    
+
     ]);
 
     //vechile performance data sanitize
@@ -722,7 +760,7 @@ export const favoriteDashboardDeleteFail = () => {
 };
 export const selectFavoriteStart = () => {
   return {
-    type:SELECT_FAVORITE_START,
+    type: SELECT_FAVORITE_START,
   }
 }
 export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
