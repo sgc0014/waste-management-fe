@@ -104,7 +104,7 @@ export default function CardOverview({
   const chartClickEvent = (eventObj, dataObj) => {
     let label = dataObj?.categoryLabel;
 
-    dispatch(onClickChart(label, name));
+    dispatch(onClickChart(label, name, false, true));
   };
 
   return (
