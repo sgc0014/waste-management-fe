@@ -39,14 +39,17 @@ import axios from '../../axiosConfig1';
 
 
 
-export const onClickChart = (label, name) => async (dispatch, getState) => {
+export const onClickChart = (label, name, dontAllowDeselection = false) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   if (filterState[name].includes(label)) {
     //if filterState[name] === 1 it means solo vechile is selected so reset it
     if (filterState[name].length > 1) {
       dispatch(setFilter({ name: name, value: [label] }));
     } else {
-      dispatch(setFilter({ name: name, value: [] }));
+      if (!dontAllowDeselection) {
+
+        dispatch(setFilter({ name: name, value: [] }));
+      }
     }
   } else {
     dispatch(setFilter({ name: name, value: [label] }));
@@ -344,7 +347,7 @@ export const filterStart = () => async (dispatch, getState) => {
         params: {
           ...queryParams,
           page: 1,
-          offset: 10000,
+          offset: 10,
           cid: authState?.AuthData?.user_id ?? undefined,
           bin_type: undefined
         }
@@ -368,7 +371,7 @@ export const filterStart = () => async (dispatch, getState) => {
         }
       }),
 
-    
+
     ]);
 
     //vechile performance data sanitize
@@ -722,7 +725,7 @@ export const favoriteDashboardDeleteFail = () => {
 };
 export const selectFavoriteStart = () => {
   return {
-    type:SELECT_FAVORITE_START,
+    type: SELECT_FAVORITE_START,
   }
 }
 export const onSelectFavorite = (id, router) => async (dispatch, getState) => {

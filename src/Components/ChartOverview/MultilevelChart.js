@@ -21,7 +21,7 @@ import Multilevelpie from 'fusioncharts/viz/multilevelpie';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import ReactFC from 'react-fusioncharts';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart, onClickChart1 } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart, onClickChart1, setFilter } from '../../Redux/Action/filterAction';
 
 
 // Resolves charts dependancy
@@ -104,6 +104,7 @@ export default function MultilevelPieChart({
     dispatch(filterStart());
   };
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
+    console.log('eventObj', eventObj, eventObj?.sender?.args?.dataSource, 'dataObj', dataObj)
 
     const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
 
@@ -118,6 +119,9 @@ export default function MultilevelPieChart({
 
         dispatch(onClickChart(label, name));
       } else {
+        const getCategoryName = eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
+
+        dispatch(setFilter({ name: name, value: [getCategoryName] }));
 
         if (groupBy && (groupBy?.name.toLowerCase().includes('vehicle'))) {
 
@@ -138,7 +142,8 @@ export default function MultilevelPieChart({
   };
 
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }} key={data && data[0] && data[0]?.category && `${data[0]?.category[0]?.value}${data[0]?.category[0]?.label} ${group_by?.name}`}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }
+    } key={data && data[0] && data[0]?.category && `$ ${data[0]?.category[0]?.value}${data[0]?.category[0]?.label} ${data} ${group_by?.name}`}>
       <CardContent>
         <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
@@ -160,7 +165,7 @@ export default function MultilevelPieChart({
         </IconButton>
       </CardContent>
 
-      <ReactFC
+      {<ReactFC
         type="multilevelpie"
         width="100%"
         height="300"
@@ -185,7 +190,7 @@ export default function MultilevelPieChart({
         }}
 
         fcEvent-dataplotClick={(el, d) => chartClickEvent(el, d, group_by)}
-      />
+      />}
 
       <Popover
         id={id}
