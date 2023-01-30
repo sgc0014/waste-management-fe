@@ -382,7 +382,7 @@ export const filterStart = () => async (dispatch, getState) => {
         params: {
           ...queryParams,
           page: 1,
-          offset: 10,
+          offset: 10000,
           cid: authState?.AuthData?.user_id ?? undefined,
           bin_type: undefined
         }
@@ -458,7 +458,7 @@ export const filterStart = () => async (dispatch, getState) => {
     let capacityData = filterResponse?.data?.Capacity ?? [];
     let sizeData = filterResponse?.data?.Size ?? [];
 
-    dispatch(fetchMarker(mapResponse?.data));
+    dispatch(fetchMarker(uniqBy(mapResponse?.data, 'EVENT_ID')));
 
     // filterState?.destinations
     const filteredCity =
