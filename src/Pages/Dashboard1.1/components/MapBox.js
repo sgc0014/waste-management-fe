@@ -1,33 +1,27 @@
-import * as React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { styled } from '@mui/material/styles';
+import ImageIcon from '@mui/icons-material/Image';
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
-import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
-import Avatar from '@mui/material/Avatar';
-import ImageIcon from '@mui/icons-material/Image';
-import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 import moment from 'moment';
+import * as React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import {
   GoogleMap,
-  useJsApiLoader,
-  Marker,
   InfoWindow,
+  Marker,
   Polygon,
-  LoadScript,
-  MarkerClusterer,
-  Data
+  useJsApiLoader
 } from '@react-google-maps/api';
 
-import './custom.css';
-import { useMemo } from 'react';
-import axios1 from '../../../axiosConfig1';
-import { find, isEmpty } from 'lodash';
+import { isEmpty } from 'lodash';
 import { fetchMarker } from '../../../Redux/Action/filterAction';
+import axios1 from '../../../axiosConfig1';
+import './custom.css';
 // import Test from '../../../assets/images/Marker.png';
-import Test from './Test.svg'
 import { CircularProgress } from '@mui/material';
 
 
