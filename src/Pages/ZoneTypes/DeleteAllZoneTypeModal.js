@@ -9,7 +9,7 @@ function DeleteAllZoneTypeModal(props) {
             onHide={props.handleMultipleDeleteModalClose}
         >
             <Modal.Header closeButton>
-                <Modal.Title>Delete Location</Modal.Title>
+                <Modal.Title>Delete Zone Type</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 Are you sure you want to delete all selected Location groups?

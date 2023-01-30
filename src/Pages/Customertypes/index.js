@@ -557,7 +557,7 @@ function Customertypes() {
                             <td>{data?.created_by?.email}</td>
                             <td>
                               <p className="date-data">
-                                {moment(data.updatedAt).format(
+                                {moment(data.updated_at).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
                               </p>
@@ -663,7 +663,7 @@ function Customertypes() {
         onHide={handleMultipleDeleteModalClose}
       >
         <Modal.Header closeButton>
-          <Modal.Title>Delete Location</Modal.Title>
+          <Modal.Title>Delete Customer Type</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           Are you sure you want to delete all selected customer types?

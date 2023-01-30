@@ -64,7 +64,7 @@ export const getSingleDriverDetails = (singleDriverDetails) => {
 // Delete Driver by id
 export const deleteSingleDriver = (id) => (dispatch) =>
   axios
-    .delete(`fleet/accessSingleDriver/${id}`)
+    .delete(`fleet/deleteSingleDriver/${id}`)
     .then((response) => dispatch(getDeletedSingleDriver(response.status)));
 
 export const getDeletedSingleDriver = (deletedDriver) => {
@@ -85,7 +85,7 @@ export const getDeletedSelectedDriver = (deletedDriver) => {
 
 export const updateSingleDriver = (id, data) => (dispatch) =>
   axios
-    .put(`fleet/accessSingleDriver/${id}`, data)
+    .put(`fleet/updateSingleDriver/${id}`, data)
     .then((response) => dispatch(updateSingleDriverData(response.status)));
 
 export const updateSingleDriverData = (updatedDriver) => {

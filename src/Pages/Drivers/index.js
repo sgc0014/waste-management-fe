@@ -948,7 +948,7 @@ function Drivers() {
                               <td>{data?.created_by?.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updatedAt).format(
+                                  {moment(data.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>

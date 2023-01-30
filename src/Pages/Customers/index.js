@@ -951,7 +951,7 @@ function Customers() {
                               <td>{data.created_by.email}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updatedAt).format(
+                                  {moment(data.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -1059,10 +1059,10 @@ function Customers() {
         onHide={handleMultipleDeleteModalClose}
       >
         <Modal.Header closeButton>
-          <Modal.Title>Delete Location</Modal.Title>
+          <Modal.Title>Delete Customers</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          Are you sure you want to delete all selected Location?
+          Are you sure you want to delete all selected Customers?
         </Modal.Body>
         <Modal.Footer>
           <Button

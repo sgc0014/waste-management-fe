@@ -69,7 +69,7 @@ export const updateCityDetailsError = (error) => ({
 export const updateCityDetails = (id, data) => (dispatch) => {
   dispatch(updateCityDetailsRequest());
   axios
-    .put(`city/accessSingleCity/${id}`, data)
+    .put(`city/updateSingleCity/${id}`, data)
     .then((response) => {
       if (response.status === 200) {
         dispatch(getUpdatedCityDetailsResponse(response.status));
@@ -142,7 +142,7 @@ export const getAddedCitiesResponse = (addedCities) => {
 // delete city
 export const deleteCity = (id) => (dispatch) =>
   axios
-    .delete(`/city/accessSingleCity/${id}`)
+    .delete(`/city/deleteSingleCity/${id}`)
     .then((response) => dispatch(getDeletedCityResponse(response.status)));
 
 export const getDeletedCityResponse = (deletedCities) => {
@@ -153,7 +153,7 @@ export const getDeletedCityResponse = (deletedCities) => {
 export const postAddCityContact = (data) => (dispatch) => {
   dispatch({ type: POST_ADD_CITY_CONTACT_REQUEST })
   axios
-    .post("city/addContact/", data)
+    .post("city/accessSingleContact/", data)
     .then((response) => dispatch(postAddCityContactResponse(response)));
 }
 
@@ -165,7 +165,7 @@ const postAddCityContactResponse = (addedContactRes) => {
 export const putUpdateCityContact = (id, data) => (dispatch) => {
   dispatch({ type: PUT_UPDATE_CITY_CONTACT_REQUEST })
   axios
-    .put(`/city/accessSingleContact/${id}`, data)
+    .put(`/city/updateSingleContact/${id}`, data)
     .then((response) => dispatch(putUpdateCityContactResponse(response)));
 }
 
@@ -177,7 +177,7 @@ const putUpdateCityContactResponse = (updatedContactRes) => {
 export const deleteCityContact = (id) => (dispatch) => {
   dispatch({ type: DELETE_CITY_CONTACT_REQUEST })
   axios
-    .delete(`/city/accessSingleContact/${id}`)
+    .delete(`/city/deleteSingleContact/${id}`)
     .then((response) => dispatch(deleteCityContactResponse(response)));
 }
 
