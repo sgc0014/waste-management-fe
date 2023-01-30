@@ -7,6 +7,40 @@ import { fetchDefaultData, fetchFavoriteDashboard } from '../Redux/Action/filter
 import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
+import "react-toastify/dist/ReactToastify.css";
+
+import "../Css/create.css";
+import "../Css/LocationTable.css";
+import "../Css/ZoneTypes.css";
+import "../Css/HomeScreen.css";
+import "../Css/AdminDashboard.css";
+import "../Css/Bins.css";
+import "../Css/Cities.css";
+import "../Css/Contracts.css";
+import "../Css/Customertypes.css";
+import "../Css/Customers.css";
+import "../Css/Dashboard.css";
+import "../Css/Drivers.css";
+import "../Css/HomeScreen.css";
+import "../Css/LocationTable.css";
+import "../Css/LocationTypeGroup.css";
+import "../Css/LocationTypes.css";
+import "../Css/Login.css";
+import "../Css/Mapboxmap.css";
+import "../Css/Mapboxviewmap.css";
+import "../Css/Objects.css";
+import "../Css/PolygonGoogleMap.css";
+import "../Css/Roles.css";
+import "../Css/UserList.css";
+import "../Css/UserVerify.css";
+import "../Css/VehicleGroups.css";
+import "../Css/Vehicles.css";
+import "../Css/Zones.css";
+import "../Css/ZonesGroups.css";
+import "../Css/ZoneTypes.css";
+
+
+
 const AdminContract = loadable(() => import('../Pages/AdminDashboard/contract'));
 const CustomFields = loadable(() => import('../Pages/AdminDashboard/customfields'));
 const General = loadable(() => import('../Pages/AdminDashboard/general'));
