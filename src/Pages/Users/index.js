@@ -441,7 +441,7 @@ const Users = () => {
                         <button>
                           <span>{CheckboxListCount}</span> Selected
                         </button>
-                        {CheckIsItAccessible("delete", "user") && (
+                        {CheckIsItAccessible("delete", "user_data") && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -461,7 +461,8 @@ const Users = () => {
                       </Button>
                     )}
 
-                    {!buttonVisible && CheckIsItAccessible("add", "user") ? (
+                    {!buttonVisible &&
+                    CheckIsItAccessible("add", "user_data") ? (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -532,15 +533,15 @@ const Users = () => {
                                 Action
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "user") && (
+                                {CheckIsItAccessible("view", "user_data") && (
                                   <Dropdown.Item
                                     href={"/userdetails/" + data.id}
-                                  // onClick={userViewHandleShow}
+                                    // onClick={userViewHandleShow}
                                   >
                                     View
                                   </Dropdown.Item>
                                 )}
-                                {CheckIsItAccessible("edit", "user") && (
+                                {CheckIsItAccessible("edit", "user_data") && (
                                   <Dropdown.Item
                                     href=""
                                     onClick={() => handleUserUpdate(data.id)}
@@ -548,7 +549,7 @@ const Users = () => {
                                     Edit
                                   </Dropdown.Item>
                                 )}
-                                {CheckIsItAccessible("delete", "user") && (
+                                {CheckIsItAccessible("delete", "user_data") && (
                                   <Dropdown.Item
                                     href=""
                                     onClick={() =>
@@ -645,8 +646,8 @@ const Users = () => {
                 {ActionType === "invite"
                   ? "Invite New User"
                   : ActionType === "edit"
-                    ? "Edit User"
-                    : "Add New User"}
+                  ? "Edit User"
+                  : "Add New User"}
               </Modal.Title>
             </Modal.Header>
             <Modal.Body>
@@ -832,8 +833,8 @@ const Users = () => {
                   {ActionType === "invite"
                     ? "Invite"
                     : ActionType === "edit"
-                      ? "Update"
-                      : "Create"}
+                    ? "Update"
+                    : "Create"}
                 </button>
               </div>
             </Modal.Footer>

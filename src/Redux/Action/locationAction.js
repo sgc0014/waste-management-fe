@@ -74,6 +74,7 @@ export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
     axios
       .put(`location/updateSingleLocation/${id}/`, locationDetailsJson)
       .then((response) => {
+        console.log("response--->",response);
         return dispatch({ type: EDIT_LOCATION_SUCCESS, payload: response });
       });
   } catch (err) {
@@ -104,10 +105,10 @@ export const getLocationTypesList =
     (dispatch) =>
       {axios
           .get(
-            page &&
-        page_size &&
-        queryString &&
-        searchString ? "/location/allLocationTypes/?" +
+            (page ||
+        page_size ||
+        queryString ||
+        searchString) ? "/location/allLocationTypes/?" +
               queryString +
               (searchString ? `&q=${searchString}` : ``) +
               (page && page_size ? `&page=${page}&page_size=${page_size}` : ``) : "/location/allLocationTypes")

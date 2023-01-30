@@ -150,7 +150,7 @@ function LocationTypes() {
     }
 
     setQueryString(queryString)
-    dispatch(getLocationTypesList(1, PageSize, queryString));
+    dispatch(getLocationTypesList(1, PageSize, queryString, ""));
     setVisibilityFilterModel(false);
   };
 

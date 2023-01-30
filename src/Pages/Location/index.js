@@ -44,6 +44,7 @@ import DeleteLocationModal from "./DeleteLocationModal";
 import EditLocationModal from "./EditLocationModal";
 import FilterLocationModal from "./FilterLocationModal";
 import ViewLocationModal from "./ViewLocationModal";
+import { EDIT_LOCATION_FAILED, EDIT_LOCATION_SUCCESS } from "../../Redux/Action/types.js";
 
 let PageSize = 10;
 
@@ -242,6 +243,8 @@ function Location() {
       toast.success("Location Updated Sucessfully.");
       dispatch(getLocationDetail(1, PageSize, "", ""));
       setVisibilityEditLocationModel(false);
+      // it's for reseting object.
+      dispatch({ type: EDIT_LOCATION_FAILED, payload: {} });
     }
   }, [successUpdateLocation]);
 
@@ -343,6 +346,7 @@ function Location() {
   // Start Edit Location function
   function editLocation(locationDetails) {
     const isValidLocationDetails = validateLocationDetails(locationDetails);
+    console.log("isValidLocationDetails--->", isValidLocationDetails);
     if (isValidLocationDetails) {
       const locationDetailsJson = generateLocationDetailsJson(locationDetails);
       dispatch(

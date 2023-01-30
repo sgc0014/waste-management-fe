@@ -1645,7 +1645,7 @@ function Vehicles() {
                                     <td>
                                       {data.customer.map((custData) => (
                                         <div className="customer-detail">
-                                          <p>{custData?.name}</p>
+                                          <p>{custData?.customer_name}</p>
                                         </div>
                                       ))}
                                     </td>
@@ -1653,7 +1653,7 @@ function Vehicles() {
                                 <td>{data?.created_by?.email}</td>
                                 <td>
                                   <p className="date-data">
-                                    {moment(data.created_at).format(
+                                    {moment(data.updated_at).format(
                                       "DD-MM-YYYY hh:mm:ss"
                                     )}
                                   </p>

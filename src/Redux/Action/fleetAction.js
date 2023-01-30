@@ -83,7 +83,7 @@ export const getSingleVehicleGroupsResponse = (singleVehicleGroup) => {
 // Update single vehicle group
 export const updateSingleVehicleGroup = (data, id) => (dispatch) =>
   axios
-    .put(`/fleet/accessSingleVehicleGroup/${id}`, data)
+    .put(`/fleet/updateSingleVehicleGroup/${id}`, data)
     .then((response) =>
       dispatch(getSingleUpdatedVehicleResponse(response.status))
     );
@@ -98,7 +98,7 @@ export const getSingleUpdatedVehicleResponse = (SingleVehicleGroup) => {
 //delete single vehicle group
 export const deleteSingleVehicleGroup = (id) => (dispatch) =>
   axios
-    .delete(`/fleet/accessSingleVehicleGroup/${id}`)
+    .delete(`/fleet/deleteSingleVehicleGroup/${id}`)
     .then((response) => dispatch(deletedSingleVehicleGroupResponse(response)));
 
 export const deletedSingleVehicleGroupResponse = (deletedVehicle) => {
@@ -143,13 +143,13 @@ const updateVehicleError = (error) => ({
 export const updateVehicle = (data, id) => (dispatch) => {
   dispatch(updateVehicleRequest())
   axios
-    .patch(`/fleet/accessSingleVehicle/${id}`, data)
+    .patch(`/fleet/updateSingleVehicle/${id}`, data)
     .then((response) => {
       if (response.status === 200) {
-        dispatch(getSingleVehicleUpdateResponse(response.status))
-      } else dispatch(updateVehicleError(response))
+        dispatch(getSingleVehicleUpdateResponse(response.status));
+      } else dispatch(updateVehicleError(response));
     })
-    .catch((error) => dispatch(updateVehicleError(error.response)))
+    .catch((error) => dispatch(updateVehicleError(error.response)));
 }
 
 export const getSingleVehicleUpdateResponse = (SingleVehicle) => {
@@ -197,7 +197,7 @@ export const AddVehicle = (data) => (dispatch) => {
 //delete single vehicle
 export const deleteSingleVehicle = (id) => (dispatch) =>
   axios
-    .delete(`/fleet/accessSingleVehicle/${id}`)
+    .delete(`/fleet/deleteSelectedVehicle/${id}`)
     .then((response) => dispatch(deletedSingleVehicle(response)));
 
 export const deletedSingleVehicle = (deletedVehicle) => {

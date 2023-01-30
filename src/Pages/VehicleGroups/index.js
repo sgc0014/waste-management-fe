@@ -1586,7 +1586,7 @@ function VehicleGroups() {
                               <td>{data?.created_by?.email}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updatedAt).format(
+                                  {moment(data.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -1697,7 +1697,7 @@ function VehicleGroups() {
         >
           <Modal.Header closeButton>
             {" "}
-            <Modal.Title>Delete Vehicles</Modal.Title>
+            <Modal.Title>Delete Vehicle Groups</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             {" "}
