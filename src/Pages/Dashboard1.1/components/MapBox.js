@@ -1,32 +1,30 @@
-import * as React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { styled } from '@mui/material/styles';
+import ImageIcon from '@mui/icons-material/Image';
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
-import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
-import Avatar from '@mui/material/Avatar';
-import ImageIcon from '@mui/icons-material/Image';
-
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 import moment from 'moment';
+import * as React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import {
   GoogleMap,
-  useJsApiLoader,
-  Marker,
   InfoWindow,
+  Marker,
   Polygon,
-  LoadScript,
-  MarkerClusterer,
-  Data
+  useJsApiLoader
 } from '@react-google-maps/api';
 
-import './custom.css';
-import { useMemo } from 'react';
-import axios1 from '../../../axiosConfig1';
-import { find, isEmpty } from 'lodash';
+import { isEmpty } from 'lodash';
 import { fetchMarker } from '../../../Redux/Action/filterAction';
+import axios1 from '../../../axiosConfig1';
+import './custom.css';
+// import Test from '../../../assets/images/Marker.png';
 import { CircularProgress } from '@mui/material';
+
+
 
 const containerStyle = {
   width: '100%',
@@ -236,14 +234,26 @@ const CustomMarker = (props) => {
 
 const CityMarker = (props) => {
   const { lat, lng, data, handleClick } = props;
+  const svg = `
+  <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
+  <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
+  <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.TOTAL_LIFTS}</text>
+  </svg>`
   return (
     <Marker
       position={{ lat, lng }}
       onClick={() => {
         handleClick(data)
       }}
-      label={`${data?.TOTAL_LIFTS}` ?? ''}
-    ></Marker>
+      icon={{
+        // path: google.maps.SymbolPath.CIRCLE,
+        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
+        fillColor: '#EB00FF',
+      }
+      }
+    >
+    </Marker>
   );
 };
 export default function MapBox() {
@@ -373,11 +383,12 @@ export default function MapBox() {
         return coordArr;
       })
       : [];
+  console.log('polygons', polygons)
   const handleCityClick = (city) => {
-    setCenter({
-      lat: Number(city?.lat),
-      lng: Number(city?.lng)
-    });
+    // setCenter({
+    //   lat: Number(city?.lat),
+    //   lng: Number(city?.lng)
+    // });
 
     dispatch(
       fetchMarker(city, (data, city) => {
@@ -516,7 +527,7 @@ export default function MapBox() {
             <Polygon
               paths={path}
               options={{
-                fillColor: '#004953',
+                fillColor: '#E4E3E1',
                 strokeColor: '#228B22',
                 strokeWeight: 1
               }}

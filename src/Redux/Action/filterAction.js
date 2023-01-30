@@ -175,7 +175,8 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
 
       }
     })
-    const uniqData = uniqBy(data.filter((el) => el?.GPSLAT !== 0)
+
+    const uniqData = uniqBy(data.filter((el) => el?.GPSLAT !== 0 && el?.GPSLAT !== null)
       .map((el) => {
         return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
       }), 'EVENT_ID')
@@ -516,7 +517,7 @@ export const filterStart = () => async (dispatch, getState) => {
 
 
 
-    const finalData = uniqBy(mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
+    const finalData = uniqBy(mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0 && el?.GPSLAT_POLYGON !== null)
       .map((el) => {
         return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
       }), 'CITY_ID')
