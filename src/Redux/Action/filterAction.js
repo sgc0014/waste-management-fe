@@ -18,6 +18,9 @@ import {
   FETCH_FAVORITE_DASHBOARD_START,
   FETCH_FAVORITE_DASHBOARD_SUCCESS,
   FETCH_MARKER,
+  FETCH_MARKER_CLUSTER,
+  FETCH_MARKER_FAIL,
+  FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
@@ -154,9 +157,62 @@ export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   }
 };
 
-export const fetchMarker = (data) => ({
+export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
+  const authState = getState().authReducer;
+  const filterState = getState().filterReducer;
+
+  try {
+    dispatch(fetchMarkerStart())
+    const queryParams = filterQueryParams(authState, filterState);
+
+    const { data } = await axios.get(`api/map_list`, {
+      params: {
+        ...queryParams,
+        page: 1,
+        offset: 9999999,
+        cid: authState?.AuthData?.user_id ?? undefined,
+        city_list: cityData?.CITY,
+
+      }
+    })
+    const uniqData = uniqBy(data.filter((el) => el?.GPSLAT !== 0)
+      .map((el) => {
+        return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
+      }), 'EVENT_ID')
+
+
+    if (cb) {
+
+      cb(uniqData, cityData)
+    }
+
+
+    dispatch(
+      fetchMarkerSuccess(uniqData)
+    )
+
+  }
+  catch (error) {
+    dispatch(fetchMarkerFail(error))
+
+  }
+
+
+};
+export const fetchMarkerStart = (data) => ({
+  type: FETCH_MARKER_START,
+});
+export const fetchMarkerFail = (data) => ({
+  type: FETCH_MARKER_FAIL,
+  payload: data
+});
+export const fetchMarkerSuccess = (data) => ({
   type: FETCH_MARKER,
-  payload: uniqBy(data, 'EVENT_ID')
+  payload: data
+});
+export const fetchMapCluster = (data) => ({
+  type: FETCH_MARKER_CLUSTER,
+  payload: data
 });
 export const fetchZone = (data) => ({
   type: FETCH_ZONE_POLYGON,
@@ -378,11 +434,11 @@ export const filterStart = () => async (dispatch, getState) => {
           cid: authState?.AuthData?.user_id ?? undefined
         }
       }),
-      axios.get(`api/map_list`, {
+      axios.get(`api/bin_count_with_city`, {
         params: {
           ...queryParams,
           page: 1,
-          offset: 10000,
+          offset: 100,
           cid: authState?.AuthData?.user_id ?? undefined,
           bin_type: undefined
         }
@@ -458,7 +514,13 @@ export const filterStart = () => async (dispatch, getState) => {
     let capacityData = filterResponse?.data?.Capacity ?? [];
     let sizeData = filterResponse?.data?.Size ?? [];
 
-    dispatch(fetchMarker(uniqBy(mapResponse?.data, 'EVENT_ID')));
+
+
+    const finalData = uniqBy(mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
+      .map((el) => {
+        return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
+      }), 'CITY_ID')
+    dispatch(fetchMapCluster(finalData));
 
     // filterState?.destinations
     const filteredCity =
@@ -878,7 +940,7 @@ export const fetchWasteBinMore =
           params: {
             ...queryParams,
             page: 1,
-            offset: 10000,
+            offset: 100,
             cid: authState?.AuthData?.user_id ?? undefined
           }
         })
