@@ -367,7 +367,7 @@ export default function MapBox() {
   //   zIndex: 1
   // }
   const polygons =
-    !loading
+    !loading && !!selectedCity.length
       ? cityPolygon?.map((el) => {
         let coordinates = el?.geojson?.coordinates[0] ?? [];
         let coordArr = [];

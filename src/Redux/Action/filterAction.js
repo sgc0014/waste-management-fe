@@ -530,8 +530,8 @@ export const filterStart = () => async (dispatch, getState) => {
           filterState?.selectedCity.includes(el?.name)
         )
         : [];
-    const cityPolygon = !!filterState?.cityData.length
-      ? filterState?.cityData.map((data) => data?.city_coordinates)
+    const cityPolygon = !!filteredCity.length
+      ? filteredCity.map((data) => data?.city_coordinates)
       : [];
 
     dispatch(fetchCity(cityPolygon));
