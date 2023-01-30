@@ -17,6 +17,9 @@ import {
   FETCH_FAVORITE_DASHBOARD_START,
   FETCH_FAVORITE_DASHBOARD_SUCCESS,
   FETCH_MARKER,
+  FETCH_MARKER_CLUSTER,
+  FETCH_MARKER_FAIL,
+  FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
@@ -182,6 +185,7 @@ const initialState = {
     limit: 10
   },
   stateMarkers: [],
+  stateCluster: [],
   loading: false,
   filterControl: {
     totalLifts: true,
@@ -200,7 +204,8 @@ const initialState = {
   cityData: [],
   favorite: null,
   filterTabValue: 0,
-  favoriteLoading: false
+  favoriteLoading: false,
+  mapLoading: false
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -277,10 +282,32 @@ const filterReducer = (state = initialState, action) => {
         ...initialState
 
       }
+
+    case FETCH_MARKER_START:
+      return {
+        ...state,
+        mapLoading: true
+      }
     case FETCH_MARKER:
       return {
         ...state,
         stateMarkers: uniq([...action.payload]),
+        loading: false,
+        mapLoading: false
+
+      };
+    case FETCH_MARKER_FAIL:
+      return {
+        ...state,
+        loading: false,
+        mapLoading: false,
+        error: action.payload
+
+      }
+    case FETCH_MARKER_CLUSTER:
+      return {
+        ...state,
+        stateCluster: uniq([...action.payload]),
         loading: false
       };
 
