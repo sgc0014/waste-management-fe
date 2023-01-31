@@ -92,6 +92,9 @@ export default function CardOverview({
   const handleResetFilter = () => {
     setPersonName([]);
     handleFilter([], name);
+    dispatch(filterStart());
+    handleClose();
+
 
     if (handleReset) {
       handleReset();
