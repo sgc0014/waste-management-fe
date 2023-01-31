@@ -1,6 +1,7 @@
-import { Button, Row, Col, Form } from 'react-bootstrap';
-import { HiFilter } from 'react-icons/hi';
-import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
+import { Button, Row, Col, Form } from "react-bootstrap";
+import { HiFilter } from "react-icons/hi";
+import { CheckIsItAccessible } from "../../Helper";
+import CustomMultiSelect from "./../../Components/CustomMultiSelect/CustomMultiSelect";
 
 function FilterZoneTypeModal(props) {
   return (
@@ -22,16 +23,18 @@ function FilterZoneTypeModal(props) {
           </div>
           <div className="filter-body">
             <Row>
-              <Col lg={12}>
-                <Form.Label>Customer(s)</Form.Label>
-                <CustomMultiSelect
-                  options={props.CustomersOptions}
-                  displayValue="name"
-                  selectedValues={props.CustomersFilter}
-                  onSelect={(data) => props.setCustomersFilter(data)}
-                  onRemove={(data) => props.setCustomersFilter(data)}
-                />
-              </Col>
+              {CheckIsItAccessible("assignCustomer", "customer") && (
+                <Col lg={12}>
+                  <Form.Label>Customer(s)</Form.Label>
+                  <CustomMultiSelect
+                    options={props.CustomersOptions}
+                    displayValue="name"
+                    selectedValues={props.CustomersFilter}
+                    onSelect={(data) => props.setCustomersFilter(data)}
+                    onRemove={(data) => props.setCustomersFilter(data)}
+                  />
+                </Col>
+              )}
               <Col lg={12}>
                 <Form.Label>Created By</Form.Label>
                 <Form.Select
