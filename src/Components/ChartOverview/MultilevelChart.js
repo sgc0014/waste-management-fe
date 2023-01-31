@@ -21,7 +21,7 @@ import Multilevelpie from 'fusioncharts/viz/multilevelpie';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import ReactFC from 'react-fusioncharts';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart, onClickChart1, setFilter } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart, onClickChart1, setAllFilter, setFilter } from '../../Redux/Action/filterAction';
 
 
 // Resolves charts dependancy
@@ -75,10 +75,8 @@ export default function MultilevelPieChart({
     const {
       target: { value }
     } = event;
-    handleFilter(value, name);
     setPersonName(
-      // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value
+      value
     );
   };
 
@@ -94,16 +92,19 @@ export default function MultilevelPieChart({
   const id = open ? 'simple-popover' : undefined;
 
   const handleResetFilter = () => {
-    setPersonName([]);
-    handleFilter([], name);
+    dispatch(setFilter({ name: name, value: [] }));
+    dispatch(filterStart());
+    handleClose();
 
-    if (handleReset) {
-      handleReset();
-    }
+    
   };
   const handleSave = () => {
-    handleClose();
+
+    dispatch(setFilter({ name: name, value: [personName] }));
+
     dispatch(filterStart());
+    handleClose();
+
   };
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
     console.log('eventObj', eventObj, eventObj?.sender?.args?.dataSource, 'dataObj', dataObj)
@@ -221,18 +222,11 @@ export default function MultilevelPieChart({
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>
             <Select
-              multiple
+
               displayEmpty
               value={personName}
               onChange={handleChange}
               input={<OutlinedInput />}
-              renderValue={(selected) => {
-                if (selected.length === 0) {
-                  return <em>Placeholder</em>;
-                }
-
-                return selected.join(', ');
-              }}
               MenuProps={MenuProps}
               inputProps={{ 'aria-label': 'Without label' }}
             >

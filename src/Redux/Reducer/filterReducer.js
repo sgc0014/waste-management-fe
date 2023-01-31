@@ -128,19 +128,19 @@ const initialState = {
   ],
   binColorOptions: [
     {
-      name: 'green_count',
+      name: 'color_green',
       value: 'GREEN'
     },
     {
-      name: 'blue_count',
+      name: 'color_blue',
       value: 'BLUE'
     },
     {
-      name: 'orange_count',
+      name: 'color_orange',
       value: 'ORANGE'
     },
     {
-      name: 'unknown_count',
+      name: 'color_unknown',
       value: 'UNKNOWN'
     }
   ],
