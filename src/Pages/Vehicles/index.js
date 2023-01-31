@@ -1433,16 +1433,25 @@ function Vehicles() {
                           </div>
                           <div className="filter-body filterScroll">
                             <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <CustomMultiSelect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                              </Col>
+                              {CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && (
+                                <Col lg={12}>
+                                  <Form.Label>Customer(s)</Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={CustomersFilter}
+                                    onSelect={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                    onRemove={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                  />
+                                </Col>
+                              )}
                               <Col lg={12}>
                                 <Form.Label>Cities</Form.Label>
                                 <CustomMultiSelect
