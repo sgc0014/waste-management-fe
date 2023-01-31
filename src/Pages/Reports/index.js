@@ -506,6 +506,7 @@ function EnhancedTableToolbar(props) {
           export: allEvents ? 'queue' : undefined,
           file_format: type,
           columns_headers: [...headers,
+            "ADDRESS",
             "UNIQUE_BIN",
             "PIC_URL",
             "BIN_POSITION",
