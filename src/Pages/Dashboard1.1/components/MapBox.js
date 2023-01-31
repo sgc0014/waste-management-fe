@@ -389,7 +389,6 @@ export default function MapBox() {
         return coordArr;
       })
       : [];
-  console.log('polygons', zoom)
   const handleCityClick = (city) => {
     // setCenter({
     //   lat: Number(city?.lat),
@@ -403,7 +402,7 @@ export default function MapBox() {
         const bounds = new window.google.maps.LatLngBounds();
 
         if (data.length) {
-          data.forEach((pos) => {
+          data.slice(0, 1000).forEach((pos) => {
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
           });
           map.fitBounds(bounds);
@@ -496,7 +495,6 @@ export default function MapBox() {
               <CircularProgress />
             </Box>
           )}
-          {console.log('allMarkers', allMarkers)}
           {
             cityMode ?
               allMarkers &&
@@ -515,7 +513,8 @@ export default function MapBox() {
               :
               <MarkerClusterer
                 minimumClusterSize={50}
-                gridSize={100}
+                gridSize={80}
+                maxZoom={15}
               >
 
                 {/* Child components, such as markers, info windows, etc. */}
