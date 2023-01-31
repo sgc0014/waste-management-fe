@@ -24,7 +24,7 @@ import {
 import './custom.css';
 import { useMemo } from 'react';
 import axios1 from '../../../axiosConfig1';
-import { find, isEmpty } from 'lodash';
+import { find, isEmpty, truncate } from 'lodash';
 import { fetchMarker } from '../../../Redux/Action/filterAction';
 // import Test from '../../../assets/images/Marker.png';
 import { CircularProgress } from '@mui/material';
@@ -266,6 +266,8 @@ export default function MapBox() {
   const dispatch = useDispatch();
   const [expanded, setExpanded] = React.useState(false);
   const [cityMode, setCityMode] = React.useState(true);
+  const [firstLoading, setFirstLoading] = React.useState(false);
+
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
@@ -329,10 +331,18 @@ export default function MapBox() {
       const bounds = new window.google.maps.LatLngBounds();
 
       if (stateCluster.length) {
-        stateCluster.forEach((pos) => {
-          bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
-        });
-        map.fitBounds(bounds);
+        //only use bound for first time loading to avoid too much zoom in one marker
+        if (firstLoading) {
+          setZoom(7);
+
+        } else {
+          stateCluster.forEach((pos) => {
+            bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+          });
+          map.fitBounds(bounds);
+          setFirstLoading(true)
+        }
+
       }
     }
   }, [isLoaded, map, stateCluster, loading]);
@@ -341,7 +351,8 @@ export default function MapBox() {
     setMap(null);
   };
 
-  function handleZoomChanged() {
+  function handleZoomChanged(e) {
+    console.log(e)
     setZoom(this.getZoom());
   }
 
@@ -389,6 +400,8 @@ export default function MapBox() {
         return coordArr;
       })
       : [];
+  console.log("cityMode", cityMode, zoom, allMarkers)
+
   const handleCityClick = (city) => {
     // setCenter({
     //   lat: Number(city?.lat),
@@ -402,11 +415,12 @@ export default function MapBox() {
         const bounds = new window.google.maps.LatLngBounds();
 
         if (data.length) {
-          data.slice(0, 1000).forEach((pos) => {
+          data.slice(0, 3000).forEach((pos) => {
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
           });
           map.fitBounds(bounds);
-          // setZoom(7);
+          setZoom(12);
+
         }
       })
     );
@@ -478,6 +492,7 @@ export default function MapBox() {
           onLoad={onLoad}
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
+          onClick={(e) => console.log('e', e)}
         >
           {mapLoading && (
             <Box
@@ -514,7 +529,9 @@ export default function MapBox() {
               <MarkerClusterer
                 minimumClusterSize={50}
                 gridSize={80}
-                maxZoom={15}
+                maxZoom={30}
+                zoomOnClick={true}
+
               >
 
                 {/* Child components, such as markers, info windows, etc. */}
