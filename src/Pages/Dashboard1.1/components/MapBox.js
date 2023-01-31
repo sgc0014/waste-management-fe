@@ -24,7 +24,7 @@ import {
 import './custom.css';
 import { useMemo } from 'react';
 import axios1 from '../../../axiosConfig1';
-import { find, isEmpty } from 'lodash';
+import { find, isEmpty, truncate } from 'lodash';
 import { fetchMarker } from '../../../Redux/Action/filterAction';
 // import Test from '../../../assets/images/Marker.png';
 import { CircularProgress } from '@mui/material';
@@ -292,7 +292,7 @@ export default function MapBox() {
   } = useSelector((state) => state.filterReducer);
 
   React.useEffect(() => {
-    if (zoom < 12) {
+    if (zoom < 11) {
       setAllMarkers(stateCluster);
       setCityMode(true);
       setSelectedMarker(null);
@@ -329,7 +329,7 @@ export default function MapBox() {
       const bounds = new window.google.maps.LatLngBounds();
 
       if (stateCluster.length) {
-        stateCluster.forEach((pos) => {
+        stateCluster.slice(0, 1000).forEach((pos) => {
           bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
         });
         map.fitBounds(bounds);
@@ -348,6 +348,7 @@ export default function MapBox() {
   const handleExpandClick = () => {
     setExpanded(!expanded);
   };
+  console.log("cityMode", cityMode, allMarkers, zoom)
   const onClickMarker = (e) => {
     console.log('e', e);
   };
@@ -406,7 +407,7 @@ export default function MapBox() {
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
           });
           map.fitBounds(bounds);
-          // setZoom(7);
+          setZoom(12);
         }
       })
     );
@@ -514,7 +515,9 @@ export default function MapBox() {
               <MarkerClusterer
                 minimumClusterSize={50}
                 gridSize={80}
-                maxZoom={15}
+                maxZoom={20}
+                zoomOnClick={true}
+
               >
 
                 {/* Child components, such as markers, info windows, etc. */}
