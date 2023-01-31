@@ -294,7 +294,7 @@ export default function MapBox() {
   } = useSelector((state) => state.filterReducer);
 
   React.useEffect(() => {
-    if (zoom < 11) {
+    if (zoom < 12) {
       setAllMarkers(stateCluster);
       setCityMode(true);
       setSelectedMarker(null);
