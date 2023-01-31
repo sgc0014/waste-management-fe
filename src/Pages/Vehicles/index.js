@@ -36,8 +36,12 @@ import { getAllCities } from "../../Redux/Action/cityAction.js";
 import {
   getLocationTypesList,
   getLocationDetail,
+  getLocationByCustomer,
 } from "../../Redux/Action/locationAction.js";
-import { getAllCustomerNamesList, getAllCustomers } from "../../Redux/Action/userAction.js";
+import {
+  getAllCustomerNamesList,
+  getAllCustomers,
+} from "../../Redux/Action/userAction.js";
 import {
   getZoneList,
   getZoneGroupList,
@@ -64,7 +68,7 @@ function Vehicles() {
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
-  const { allLocation, allLocationType } = useSelector(
+  const { allLocation, allLocationType, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
   const { allZone } = useSelector((state) => state.zoneReducer);
@@ -85,6 +89,7 @@ function Vehicles() {
   } = useSelector((state) => state.fleetReducer);
   const { total = 0, page = 1 } = allVehicle;
   const [showDeleteModal, deleteModaSetShow] = useState(false);
+  const [zoneData, setZoneData] = useState([]);
   const [showText, setShowText] = useState(false);
   const [CurrentPageVehicles, SetCurrentPageVehicles] = useState(1);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
@@ -96,13 +101,13 @@ function Vehicles() {
   const [LicensePlate, setLicensePlate] = useState("");
   const [VehicleIdentiNumber, setVehicleIdentiNumber] = useState("");
   const [ScheduleDataId, setScheduleDataId] = useState("");
-  const [VehicleCity, setVehicleCity] = useState("");
+  const [VehicleCity, setVehicleCity] = useState([]);
   const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [VehicleStatus, setVehicleStatus] = useState("");
   const [VehicleObject, setVehicleObject] = useState(null);
   const [VehicleLocationType, setVehicleLocationType] = useState([]);
   const [VehicleLocation, setVehicleLocation] = useState([]);
-  const [VehicleZone, setVehicleZone] = useState("");
+  const [VehicleZone, setVehicleZone] = useState([]);
   // const [VehicleDriver, setVehicleDriver] = useState("");
   const [ButtonType, setButtonType] = useState("");
   const [VehicleType, setVehicleType] = useState("");
@@ -165,20 +170,26 @@ function Vehicles() {
     dispatch(getLocationTypesList());
     dispatch(getLocationDetail());
     dispatch(getAllVehicleTypes());
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomerNamesList());
     dispatch(getZoneList());
     dispatch(getZoneGroupList());
-
     // dispatch(getAllObjects());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (allZone?.results?.length > 0) {
+      setZoneData(allZone?.results);
+    }
+  }, [allZone?.results]);
 
   const handleAddVehicle = () => {
     handleShow();
     setActionType("add");
     setVehicleType("");
     // setVehicleDriver("");
-    setVehicleZone("");
+    setVehicleZone([]);
     // setVehicleZoneGroup("");
     setVehicleLocation([]);
     setVehicleLocationType([]);
@@ -186,7 +197,7 @@ function Vehicles() {
     setVehicleStatus("");
     setVehicleCustomer([]);
     addAssignCustomerRef?.current?.resetSelectedValues();
-    setVehicleCity("");
+    setVehicleCity([]);
     setScheduleDataId("");
     setVehicleIdentiNumber("");
     setLicensePlate("");
@@ -303,7 +314,7 @@ function Vehicles() {
       } else {
         setVehicleType("");
         // setVehicleDriver("");
-        setVehicleZone("");
+        setVehicleZone([]);
         // setVehicleZoneGroup("");
         setVehicleLocation([]);
         setVehicleLocationType([]);
@@ -311,7 +322,7 @@ function Vehicles() {
         setVehicleStatus("");
         setVehicleCustomer([]);
         addAssignCustomerRef?.current?.resetSelectedValues();
-        setVehicleCity("");
+        setVehicleCity([]);
         setScheduleDataId("");
         setVehicleIdentiNumber("");
         setLicensePlate("");
@@ -755,6 +766,12 @@ function Vehicles() {
     }
   };
 
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    const customerIds = selectedCustomerList.map((customer) => customer.id);
+    dispatch(getLocationByCustomer(customerIds.join(",")));
+    setVehicleCustomer(selectedCustomerList);
+  };
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -779,8 +796,8 @@ function Vehicles() {
                     {ActionType === "view"
                       ? "View"
                       : ActionType === "add"
-                        ? "Add New"
-                        : "Edit"}{" "}
+                      ? "Add New"
+                      : "Edit"}{" "}
                     Vehicle
                   </Modal.Title>
                 </Modal.Header>
@@ -857,7 +874,7 @@ function Vehicles() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link City</Form.Label>
                           <CustomMultiSelect
@@ -870,7 +887,7 @@ function Vehicles() {
                             disable={ActionType === "view"}
                           />
                         </Form.Group>
-                      </Col>
+                      </Col> */}
                       {CheckIsItAccessible("assignCustomer", "customer") && (
                         <>
                           <Col lg={6}>
@@ -883,8 +900,8 @@ function Vehicles() {
                                 options={CustomerOptions}
                                 displayValue="customer_name"
                                 selectedValues={VehicleCustomer}
-                                onSelect={(data) => setVehicleCustomer(data)}
-                                onRemove={(data) => setVehicleCustomer(data)}
+                                onSelect={(data) => handleAssignCustomer(data)}
+                                onRemove={(data) => handleAssignCustomer(data)}
                                 // disablePreSelectedValues={ActionType === "view"}
                                 disable={ActionType === "view"}
                               />
@@ -921,25 +938,25 @@ function Vehicles() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Link Zone</Form.Label>
-                          <CustomMultiSelect
-                            options={allZone?.results}
-                            displayValue="name"
-                            selectedValues={VehicleZone}
-                            onSelect={(data) => setVehicleZone(data)}
-                            onRemove={(data) => setVehicleZone(data)}
-                            // disablePreSelectedValues={ActionType === "view"}
-                            disable={ActionType === "view"}
-                          />
-                        </Form.Group>
-                      </Col>
+                        <Col lg={6}>
+                          <Form.Group className="mb-3" controlId="">
+                            <Form.Label>Link Zone</Form.Label>
+                            <CustomMultiSelect
+                              options={zoneData}
+                              displayValue="name"
+                              selectedValues={VehicleZone}
+                              onSelect={(data) => setVehicleZone(data)}
+                              onRemove={(data) => setVehicleZone(data)}
+                              // disablePreSelectedValues={ActionType === "view"}
+                              disable={ActionType === "view"}
+                            />
+                          </Form.Group>
+                        </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Location </Form.Label>
                           <CustomMultiSelect
-                            options={allLocation?.results}
+                            options={allLocationByCustomer}
                             displayValue="name"
                             selectedValues={VehicleLocation}
                             onSelect={(data) => setVehicleLocation(data)}
@@ -1323,7 +1340,7 @@ function Vehicles() {
                   </div>
                   <div className="model-footer-right">
                     {(ActionType === "edit" || ActionType === "view") &&
-                      CheckIsItAccessible("delete", "vehicle") ? (
+                    CheckIsItAccessible("delete", "vehicle") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1590,7 +1607,7 @@ function Vehicles() {
                                 <td>{data?.vehicle_type?.name}</td>
                                 <td>
                                   {data.schedule &&
-                                    Object.entries(data.schedule).length > 0 ? (
+                                  Object.entries(data.schedule).length > 0 ? (
                                     <div className="tableBadge">
                                       <Badge
                                         className="tableBadge-schedule"
@@ -1602,7 +1619,7 @@ function Vehicles() {
                                         See Schedule
                                       </Badge>
                                       {showText &&
-                                        ScheduleDataId === data.id ? (
+                                      ScheduleDataId === data.id ? (
                                         <div className="schedule-box">
                                           <ul>
                                             {data.schedule &&
@@ -1642,14 +1659,14 @@ function Vehicles() {
                                   "assignCustomer",
                                   "customer"
                                 ) && (
-                                    <td>
-                                      {data.customer.map((custData) => (
-                                        <div className="customer-detail">
-                                          <p>{custData?.customer_name}</p>
-                                        </div>
-                                      ))}
-                                    </td>
-                                  )}
+                                  <td>
+                                    {data.customer.map((custData) => (
+                                      <div className="customer-detail">
+                                        <p>{custData?.customer_name}</p>
+                                      </div>
+                                    ))}
+                                  </td>
+                                )}
                                 <td>{data?.created_by?.email}</td>
                                 <td>
                                   <p className="date-data">
@@ -1672,49 +1689,49 @@ function Vehicles() {
                                         "view",
                                         "vehicle"
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() =>
-                                              handleViewEditAction(
-                                                "view",
-                                                data.id,
-                                                data
-                                              )
-                                            }
-                                          >
-                                            View{" "}
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleViewEditAction(
+                                              "view",
+                                              data.id,
+                                              data
+                                            )
+                                          }
+                                        >
+                                          View{" "}
+                                        </Dropdown.Item>
+                                      )}
                                       {CheckIsItAccessible(
                                         "change",
                                         "vehicle"
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() =>
-                                              handleViewEditAction(
-                                                "edit",
-                                                data.id,
-                                                data
-                                              )
-                                            }
-                                          >
-                                            Edit
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleViewEditAction(
+                                              "edit",
+                                              data.id,
+                                              data
+                                            )
+                                          }
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                      )}
                                       {CheckIsItAccessible(
                                         "delete",
                                         "vehicle"
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() =>
-                                              handleDeleteVehicle(data.id)
-                                            }
-                                          >
-                                            Delete{" "}
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleDeleteVehicle(data.id)
+                                          }
+                                        >
+                                          Delete{" "}
+                                        </Dropdown.Item>
+                                      )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>

@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 import {
   getAllLocationByCustomer,
   getLocationByCustomer,
+  getLocationDetail,
   saveLocationGroup,
 } from "../../Redux/Action/locationAction";
 import { getAllCustomers } from "./../../Redux/Action/userAction";
@@ -30,9 +31,9 @@ function AddLocationTypeGroupModal(props) {
   const [customerList, setCustomerList] = useState([]);
   const { allCustomer } = useSelector((state) => state.userReducer);
 
-  console.log("allLocationByCustomer---->", allLocationByCustomer);
   useEffect(() => {
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+    dispatch(getLocationDetail());
   }, []);
 
   useEffect(() => {
@@ -175,7 +176,11 @@ function AddLocationTypeGroupModal(props) {
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <CustomMultiSelect
-                  options={allLocationByCustomer}
+                  options={
+                    selectedCustomerList.length === 0
+                      ? allLocation?.results
+                      : allLocationByCustomer
+                  }
                   displayValue="name"
                   selectedValues={selectedLocationList}
                   onSelect={(data) => setSelectedLocationList(data)}

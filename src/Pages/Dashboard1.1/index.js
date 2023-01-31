@@ -279,7 +279,6 @@ function Dashboard() {
       })
     );
   };
-  console.log('selectedRange?.name', selectedRange?.name)
   const selectedFilterRange = selectedRange?.name ?
     selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : ''
 
@@ -438,7 +437,6 @@ function Dashboard() {
 
               />
             </Grid>}
-            {console.log('positionData', positionData)}
 
           </Grid>
           <Grid

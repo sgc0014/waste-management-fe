@@ -58,7 +58,6 @@ const AddType = (props) => {
   };
 
   useEffect(() => {
-    console.log('successAddLocationType', successAddLocationType);
     if (successAddLocationType?.status === 201) {
       toast.success('Location Type Added Successfully.');
       if (buttonType === 'save&add') {

@@ -419,7 +419,6 @@ function LocationTypeGroup() {
                               <CustomizedButton
                                 variant=""
                                 onClick={() => {
-                                  console.log("Add Location")
                                   setVisibilityAddLocationTypeModel(true);
                                 }}
                                 icon={addIconColor}

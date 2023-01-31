@@ -61,7 +61,6 @@ export const reset = () => ({
 });
 export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   dispatch(reset());
-  console.log(router);
   if (router.pathname.includes('reports')) {
     dispatch(filterReport());
   } else {
@@ -132,7 +131,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       const allCity = !!authState?.userFilterData.city_output
         ? authState?.userFilterData.city_output.map(data => data?.name) : []
       const cityPolygon = !!authState?.userFilterData.city_output.length ? authState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
-      console.log("cityPolygon", cityPolygon, allCity)
       dispatch(fetchCity(cityPolygon));
       dispatch(
         fetchDefaultSuccess({
@@ -164,7 +162,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       );
     }
   } catch (error) {
-    console.log('error', error);
     dispatch(fetchDefaultFail());
   }
 };
@@ -393,8 +390,6 @@ export const filterStart = () => async (dispatch, getState) => {
     // filterState?.destinations
     const filteredCity = !!filterState?.selectedCity.length && authState?.userFilterData?.city_output.length ? _.filter(authState?.userFilterData?.city_output, (el) => filterState?.selectedCity.includes(el?.name)) : []
     const cityPolygon = !!filteredCity.length ? filteredCity.map(data => data?.city_coordinates) : []
-
-    console.log('mew cityPolygon', cityPolygon, filteredCity)
     dispatch(fetchCity(cityPolygon));
     dispatch(fetchZone(zoneResponse?.data));
 

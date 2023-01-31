@@ -220,7 +220,7 @@ function LocationTypes() {
                   onHide={() => {
                     if (editLocationTypeModelBase === "VIEW") {
                       setLocationTypeDetailsForView(locationTypeDetailsForEdit);
-                      setVisibilityViewLocationTypeModal(true);
+                      setVisibilityViewLocationTypeModal(false);
                     }
                     setVisibilityEditLocationTypeModal(false);
                     setLocationTypeDetailsForEdit({});

@@ -101,7 +101,6 @@ export default function CardOverview({
   const id = open ? 'simple-popover' : undefined;
 
   const chartClickEvent = (eventObj, dataObj, filterName) => {
-    console.log('eventObj', eventObj)
     let label = dataObj?.categoryLabel;
     dispatch(onClickChart(label, filterName));
   };

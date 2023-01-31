@@ -110,7 +110,6 @@ function Drivers() {
     createdByOfDriverList
   } = useSelector((state) => state.driverReducer);
   const { total = 0, page = 1 } = allDrivers
-  console.log('createdByOfDriverList', createdByOfDriverList)
   useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
     setPaginationMode("search")

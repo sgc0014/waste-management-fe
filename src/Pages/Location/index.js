@@ -346,7 +346,6 @@ function Location() {
   // Start Edit Location function
   function editLocation(locationDetails) {
     const isValidLocationDetails = validateLocationDetails(locationDetails);
-    console.log("isValidLocationDetails--->", isValidLocationDetails);
     if (isValidLocationDetails) {
       const locationDetailsJson = generateLocationDetailsJson(locationDetails);
       dispatch(

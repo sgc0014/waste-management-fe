@@ -186,7 +186,6 @@ const filterReducer = (state = initialState, action) => {
         filterControl: { ...state.filterControl, ...action.payload }
       };
     case SET_FILTER:
-      console.log('action', action);
       return {
         ...state,
         [action?.payload?.name]: action?.payload?.value,
@@ -242,7 +241,6 @@ const filterReducer = (state = initialState, action) => {
 
       }
     case FETCH_MARKER:
-      console.log(action.payload);
       return {
         ...state,
         stateMarkers: [...action.payload],
