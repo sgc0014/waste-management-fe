@@ -69,7 +69,7 @@ export default function MultilevelPieChart({
 
 
   const [anchorEl, setAnchorEl] = React.useState(null);
-  const [personName, setPersonName] = React.useState([]);
+  const [personName, setPersonName] = React.useState('');
 
   const handleChange = (event) => {
     const {
@@ -96,7 +96,7 @@ export default function MultilevelPieChart({
     dispatch(filterStart());
     handleClose();
 
-    
+
   };
   const handleSave = () => {
 
@@ -231,7 +231,7 @@ export default function MultilevelPieChart({
               inputProps={{ 'aria-label': 'Without label' }}
             >
               <MenuItem disabled value="">
-                <em>Placeholder</em>
+                <em>Select a value</em>
               </MenuItem>
               {options &&
                 options.map((item) => (
@@ -265,6 +265,7 @@ export default function MultilevelPieChart({
               aria-label="Explore Bahamas Islands"
               sx={{ ml: 'auto', fontWeight: 600 }}
               onClick={handleSave}
+              disabled={!!personName.length ? false : true}
             >
               Apply
             </Button>
