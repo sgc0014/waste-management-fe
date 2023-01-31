@@ -291,7 +291,6 @@ const GeneralSettings = () => {
                             }
                           >
                             <option value="">Open this select menu</option>
-                            {console.log(countryOptions)}
                             {countryOptions?.map((country, index) => (
                               < option value={country?.name}
                                 selected={index == CompanyCountry}>

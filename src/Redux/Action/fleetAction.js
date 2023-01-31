@@ -197,7 +197,7 @@ export const AddVehicle = (data) => (dispatch) => {
 //delete single vehicle
 export const deleteSingleVehicle = (id) => (dispatch) =>
   axios
-    .delete(`/fleet/deleteSelectedVehicle/${id}`)
+    .delete(`/fleet/deleteSingleVehicle/${id}`)
     .then((response) => dispatch(deletedSingleVehicle(response)));
 
 export const deletedSingleVehicle = (deletedVehicle) => {

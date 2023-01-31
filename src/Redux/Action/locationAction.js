@@ -60,7 +60,6 @@ export const getLocationByCustomer =
     axios
       .get(baseurl)
       .then((response) => {
-        console.log("response?.data?.results---->", response?.data?.results);
         return dispatch({
           type: GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
           payload: response?.data?.results,
@@ -74,7 +73,6 @@ export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
     axios
       .put(`location/updateSingleLocation/${id}/`, locationDetailsJson)
       .then((response) => {
-        console.log("response--->",response);
         return dispatch({ type: EDIT_LOCATION_SUCCESS, payload: response });
       });
   } catch (err) {
