@@ -1381,6 +1381,7 @@ function VehicleGroups() {
                           </div>
                           <div className="filter-body filterScroll">
                             <Row>
+                            {CheckIsItAccessible("assignCustomer", "customer") && (
                               <Col lg={12}>
                                 <Form.Label>Customer(s)</Form.Label>
                                 <CustomMultiSelect
@@ -1391,6 +1392,7 @@ function VehicleGroups() {
                                   onRemove={(data) => setCustomersFilter(data)}
                                 />
                               </Col>
+                            )}
                               <Col lg={12}>
                                 <Form.Label>Cities</Form.Label>
                                 <CustomMultiSelect

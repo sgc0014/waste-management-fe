@@ -713,6 +713,7 @@ const Users = () => {
                   ) : (
                     ""
                   )}
+                   {CheckIsItAccessible("assignCustomer", "customer") && (
                   <Col lg={12} className="my-3">
                     <Form.Label>Customer</Form.Label>
                     <CustomMultiSelect
@@ -723,7 +724,7 @@ const Users = () => {
                       onSelect={(data) => setCustomer(data)}
                       onRemove={(data) => setCustomer(data)}
                     />
-                  </Col>
+                  </Col>)}
                   {CheckIsItAccessible("view", "role") && (
                     <>
                       <Col lg={12}>

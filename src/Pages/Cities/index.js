@@ -308,7 +308,6 @@ function Cities() {
 
   useEffect(() => {
     if (allCustomerNamesList?.length > 0) {
-
       setCustomerOptions(allCustomerNamesList);
     }
   }, [allCustomerNamesList]);
@@ -710,7 +709,8 @@ function Cities() {
   const handleCityFilterModal = () => {
     if (!CityFilterModal) {
       setCityFilterModal(true);
-      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomers());
       dispatch(getAllCreatedByCity());
     } else setCityFilterModal(false);
   };
@@ -760,7 +760,7 @@ function Cities() {
                                 value="all"
                                 checked={
                                   allCustomer?.results?.length ===
-                                  selectedCustomers.length &&
+                                    selectedCustomers.length &&
                                   selectedCustomers.length > 0
                                 }
                                 onChange={(e) =>
@@ -870,7 +870,7 @@ function Cities() {
                                 value="all"
                                 checked={
                                   allVehicle?.results?.length ===
-                                  selectedVehicles.length &&
+                                    selectedVehicles.length &&
                                   selectedVehicles.length > 0
                                 }
                                 onChange={(e) =>
@@ -1235,16 +1235,25 @@ function Cities() {
                           </div>
                           <div className="filter-body">
                             <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <CustomMultiSelect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                              </Col>
+                              {CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && (
+                                <Col lg={12}>
+                                  <Form.Label>Customer(s)</Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={CustomersFilter}
+                                    onSelect={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                    onRemove={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                  />
+                                </Col>
+                              )}
                               <Col lg={12} className="">
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
@@ -1384,7 +1393,10 @@ function Cities() {
                                 variant=""
                                 onClick={() => {
                                   seteditCityshow(true);
-                                  CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+                                  CheckIsItAccessible(
+                                    "assignCustomer",
+                                    "customer"
+                                  ) && dispatch(getAllCustomers());
                                 }}
                                 disabled={ActionType === "view"}
                               >
@@ -1399,13 +1411,13 @@ function Cities() {
                             </div>
                             {localStorage.getItem("showCustomer") ===
                               "true" && (
-                                <div className="data-box">
-                                  <h5>
-                                    {selectedCityDetails?.customer?.length ?? 0}
-                                  </h5>
-                                  <p>Customers</p>
-                                </div>
-                              )}
+                              <div className="data-box">
+                                <h5>
+                                  {selectedCityDetails?.customer?.length ?? 0}
+                                </h5>
+                                <p>Customers</p>
+                              </div>
+                            )}
                             <div className="data-box">
                               <h5>{VehiclesCount ?? 0}</h5>
                               <p>Vehicles</p>
@@ -1437,12 +1449,12 @@ function Cities() {
                                 </Nav.Item>
                                 {localStorage.getItem("showCustomer") ===
                                   "true" && (
-                                    <Nav.Item>
-                                      <Nav.Link eventKey="customers">
-                                        Customers
-                                      </Nav.Link>
-                                    </Nav.Item>
-                                  )}
+                                  <Nav.Item>
+                                    <Nav.Link eventKey="customers">
+                                      Customers
+                                    </Nav.Link>
+                                  </Nav.Item>
+                                )}
                                 <Nav.Item>
                                   <Nav.Link eventKey="vehicles">
                                     Vehicles
