@@ -1,26 +1,31 @@
-import ImageIcon from '@mui/icons-material/Image';
-import Avatar from '@mui/material/Avatar';
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
-import { styled } from '@mui/material/styles';
-import moment from 'moment';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Typography from '@mui/material/Typography';
+import Grid from '@mui/material/Grid';
+import Avatar from '@mui/material/Avatar';
+import ImageIcon from '@mui/icons-material/Image';
+import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
+import moment from 'moment';
 
 import {
   GoogleMap,
-  InfoWindow,
+  useJsApiLoader,
   Marker,
+  InfoWindow,
   Polygon,
-  useJsApiLoader
+  LoadScript,
+  MarkerClusterer,
+  Data
 } from '@react-google-maps/api';
 
-import { isEmpty } from 'lodash';
-import { fetchMarker } from '../../../Redux/Action/filterAction';
-import axios1 from '../../../axiosConfig1';
 import './custom.css';
+import { useMemo } from 'react';
+import axios1 from '../../../axiosConfig1';
+import { find, isEmpty } from 'lodash';
+import { fetchMarker } from '../../../Redux/Action/filterAction';
 // import Test from '../../../assets/images/Marker.png';
 import { CircularProgress } from '@mui/material';
 
@@ -51,7 +56,7 @@ const CustomMarker = (props) => {
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
   const [finalData, setFinalData] = React.useState(null);
 
-  const { lat, lng, id, selectedMarker, setSelectedMarker } = props;
+  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer } = props;
 
   const [loading, setLoading] = React.useState(false);
 
@@ -132,6 +137,7 @@ const CustomMarker = (props) => {
         setShowInfoWindow(null);
         setSelectedMarker(id);
       }}
+      clusterer={clusterer}
     >
       {(showInfoWindow === id || selectedMarker === id) && (
         <InfoWindow
@@ -383,7 +389,6 @@ export default function MapBox() {
         return coordArr;
       })
       : [];
-  console.log('polygons', polygons)
   const handleCityClick = (city) => {
     // setCenter({
     //   lat: Number(city?.lat),
@@ -397,7 +402,7 @@ export default function MapBox() {
         const bounds = new window.google.maps.LatLngBounds();
 
         if (data.length) {
-          data.forEach((pos) => {
+          data.slice(0, 1000).forEach((pos) => {
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
           });
           map.fitBounds(bounds);
@@ -490,38 +495,59 @@ export default function MapBox() {
               <CircularProgress />
             </Box>
           )}
+          {
+            cityMode ?
+              allMarkers &&
+              allMarkers?.map((mark) => {
+                return (
+                  <CityMarker
+                    key={mark['EVENT_ID']}
+                    lat={mark?.lat}
+                    lng={mark?.lng}
+                    data={mark}
+                    handleClick={handleCityClick}
+                  />
+                );
+              })
 
-          {allMarkers &&
-            allMarkers?.map((mark) => {
-              return (
-                <>
-                  {cityMode ? (
-                    <CityMarker
-                      key={mark['EVENT_ID']}
-                      lat={mark?.lat}
-                      lng={mark?.lng}
-                      data={mark}
-                      handleClick={handleCityClick}
-                    />
-                  ) : (
-                    <CustomMarker
-                      key={mark['EVENT_ID']}
-                      lat={mark?.lat}
-                      lng={mark?.lng}
-                      onClick={onClickMarker}
-                      id={mark['EVENT_ID']}
-                      // data={
-                      //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
-                      //   )
+              :
+              <MarkerClusterer
+                minimumClusterSize={50}
+                gridSize={80}
+                maxZoom={15}
+              >
 
-                      // }
-                      selectedMarker={selectedMarker}
-                      setSelectedMarker={setSelectedMarker}
-                    />
-                  )}
-                </>
-              );
-            })}
+                {/* Child components, such as markers, info windows, etc. */}
+                {
+                  (clusterer) =>
+
+                    allMarkers &&
+                    allMarkers?.map((mark) => {
+                      return (
+
+                        <CustomMarker
+                          clusterer={clusterer}
+                          key={mark['EVENT_ID']}
+                          lat={mark?.lat}
+                          lng={mark?.lng}
+                          onClick={onClickMarker}
+                          id={mark['EVENT_ID']}
+                          // data={
+                          //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
+                          //   )
+
+                          // }
+                          selectedMarker={selectedMarker}
+                          setSelectedMarker={setSelectedMarker}
+                        />
+                      );
+                    })
+                }
+              </MarkerClusterer>
+
+          }
+
+
 
           {polygons?.map((path) => (
             <Polygon
