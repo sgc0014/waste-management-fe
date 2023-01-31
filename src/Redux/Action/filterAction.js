@@ -515,12 +515,21 @@ export const filterStart = () => async (dispatch, getState) => {
     let capacityData = filterResponse?.data?.Capacity ?? [];
     let sizeData = filterResponse?.data?.Size ?? [];
 
-
-
-    const finalData = uniqBy(mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0 && el?.GPSLAT_POLYGON !== null)
+    const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
+    const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
+    const finalData = mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
       .map((el) => {
-        return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
-      }), 'CITY_ID')
+        if (el?.GPSLAT_POLYGON !== null) {
+          return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
+        }
+
+        const latLngData = array[randomNumber]
+        console.log('latLngData', latLngData, Number(latLngData?.lat), randomNumber)
+
+        return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
+      })
+    console.log('finalData', finalData)
+
     dispatch(fetchMapCluster(finalData));
 
     // filterState?.destinations
