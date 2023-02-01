@@ -90,9 +90,9 @@ export const getAllCustomerNamesList = () => (dispatch) => {
 export const getAllCustomerUsers = (page, pageSize) => (dispatch) => {
   axios
     .get(
-      (page && pageSize)
-        ? `/contract/listCustomerUsers/?page=${page}&page_size=${pageSize}`
-        : `/contract/listCustomerUsers/`
+      page && pageSize
+        ? `/contract/listContractUsers/?page=${page}&page_size=${pageSize}`
+        : `/contract/listContractUsers/`
     )
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
   }
@@ -144,7 +144,7 @@ export const getAllCustomerAdminsResponse = (allServiceProviderAdmins) => {
 // Add customer
 export const AddCustomer = (data) => (dispatch) =>
   axios
-    .post("/contract/addCustomer/", data)
+    .post("/contract/addContractUser/", data)
     .then((response) => dispatch(getAddCustomerResponse(response)))
     .catch((e) => dispatch(getAddCustomerErrorResponse(e.response)));
 
@@ -284,7 +284,7 @@ export const getAddCustomerTypesResponse = (allCustomerTypes) => {
 // Get single customers
 export const getSingleCustomer = (id) => (dispatch) =>
   axios
-    .get(`/contract/operateSingleCustomer/${id}/`)
+    .get(`/contract/operateSingleContractUser/${id}/`)
     .then((response) => dispatch(getSingleCustomersResponse(response.data)));
 
 export const getSingleCustomersResponse = (SingleCustomers) => {
@@ -294,7 +294,7 @@ export const getSingleCustomersResponse = (SingleCustomers) => {
 // Delete single customer
 export const deleteSingleCustomer = (id) => (dispatch) =>
   axios
-    .delete(`/contract/operateSingleCustomer/${id}/`)
+    .delete(`/contract/operateSingleContractUser/${id}/`)
     .then((response) => dispatch(getDeleteCustomerResponse(response.status)));
 
 export const getDeleteCustomerResponse = (SingleCustomer) => {
@@ -304,7 +304,7 @@ export const getDeleteCustomerResponse = (SingleCustomer) => {
 // Delete all customer
 export const deleteSelectedCustomers = (id) => (dispatch) =>
   axios
-    .delete(`/contract/deleteSelectedCustomer/${id}/`)
+    .delete(`/contract/deleteSelectedContractUser/${id}/`)
     .then((response) => dispatch(getDeletedCustomerResponse(response.status)));
 
 export const getDeletedCustomerResponse = (SingleCustomer) => {
@@ -317,7 +317,7 @@ export const getDeletedCustomerResponse = (SingleCustomer) => {
 // Update Single customer
 export const updateSelectedCustomer = (id, data) => (dispatch) =>
   axios
-    .patch(`/contract/operateSingleCustomer/${id}/`, data)
+    .patch(`/contract/operateSingleContractUser/${id}/`, data)
     .then((response) => dispatch(getUpdatedCustomerResponse(response.status)));
 
 export const getUpdatedCustomerResponse = (SingleCustomer) => {
