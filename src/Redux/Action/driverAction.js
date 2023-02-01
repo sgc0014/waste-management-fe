@@ -40,10 +40,16 @@ export const saveDriver = (data) => (dispatch) => {
 };
 
 //GET ALL DRIVERS
-export const getDrivers = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
+export const getDrivers = (page, page_size, queryString = "", searchString = "") => (dispatch) =>{
+  const pageNo = (page - 1) * page_size;
   axios
-    .get(`/fleet/allDriver/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllDrivers(response.data)));
+    .get(
+      `/fleet/allDriver/?` +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
+    .then((response) => dispatch(getAllDrivers(response.data)));}
 
 export const getAllDrivers = (allDrivers) => {
   return { type: GET_ALL_DRIVER, payload: allDrivers };

@@ -27,7 +27,12 @@ import {
 
 // Get all vehicles
 export const getAllVehicles = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  let baseurl = `/fleet/allVehicles/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
+  const pageNo = (page - 1) * page_size;
+  let baseurl =
+    `/fleet/allVehicles/?` +
+    queryString +
+    (searchString ? `&q=${searchString}` : ``) +
+    (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
   axios
     .get(baseurl)
     .then((response) => dispatch(getAllVehiclesResponse(response.data)));
@@ -38,10 +43,16 @@ export const getAllVehiclesResponse = (allVehicles) => {
 };
 
 // Get all vehicle groups
-export const getAllVehicleGroups = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
+export const getAllVehicleGroups = (page, page_size, queryString = "", searchString = "") => (dispatch) =>{
+  const pageNo = (page - 1) * page_size;
   axios
-    .get(`/fleet/allVehicleGroup/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllVehicleGroupsResponse(response.data)));
+    .get(
+      `/fleet/allVehicleGroup/?` +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
+    .then((response) => dispatch(getAllVehicleGroupsResponse(response.data)));}
 
 export const getAllVehicleGroupsResponse = (allVehicleGroups) => {
   return { type: GET_ALL_VEHICLE_GROUPS, payload: allVehicleGroups };
