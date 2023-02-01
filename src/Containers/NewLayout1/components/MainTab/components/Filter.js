@@ -24,7 +24,7 @@ function Filter({ expand, toggleExpand,
   stateGroupBy, setStateGroupBy,
   handleFilter
 }) {
-  
+
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
     isFlexible, isDynamicDate
@@ -112,11 +112,12 @@ function Filter({ expand, toggleExpand,
         stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
         selectedCity={stateSelectedCity}
         selectedZone={stateSelectedZone}
-        selectedVechile={stateSelectedVechile}
-        stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
-        stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+        selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
 
-        handleFilter={handleFilter}
+      stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+      stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+
+      handleFilter={handleFilter}
 
       />
       <Divider className={styles.divider} />
