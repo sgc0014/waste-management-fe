@@ -62,7 +62,7 @@ function ViewZoneTypeModal(props) {
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
-                <Form.Label>Assign Cutomer(s) to Zone(s)</Form.Label>
+                <Form.Label>Assign Customer(s) to Zone(s)</Form.Label>
                 <CustomMultiSelect
                   options={props.allCustomerNamesList}
                   displayValue="customer_name"

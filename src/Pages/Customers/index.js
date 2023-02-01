@@ -353,7 +353,11 @@ function Customers() {
       zones: tempZones,
       zone_group: tempZoneGroups,
     };
-    validateStatus && dispatch(AddCustomer(customerData));
+    if(validateStatus)
+    {
+      dispatch(AddCustomer(customerData));
+      setCurrentPage(1);
+    }
   };
 
   useEffect(() => {

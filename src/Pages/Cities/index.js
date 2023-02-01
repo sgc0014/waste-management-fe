@@ -251,6 +251,7 @@ function Cities() {
   useEffect(() => {
     if (successAddedCities.status === 201) {
       toast.success("City created successfully");
+      setCurrentPage(1);
       dispatch(getAllCities(1, PageSize, "", ""));
       dispatch(setInitialVal());
       addCityHandleClose();
@@ -663,7 +664,7 @@ function Cities() {
 
   useEffect(() => {
     dispatch(handleShowLoader(false));
-    setCurrentPage(page);
+    // setCurrentPage(page);
   }, [allCity]);
 
   const hanldePageChange = (page) => {
@@ -1409,8 +1410,10 @@ function Cities() {
                               <h5>{selectedCityContacts?.total ?? 0}</h5>
                               <p>Contacts</p>
                             </div>
-                            {localStorage.getItem("showCustomer") ===
-                              "true" && (
+                            {CheckIsItAccessible(
+                              "assignCustomer",
+                              "customer"
+                            ) && (
                               <div className="data-box">
                                 <h5>
                                   {selectedCityDetails?.customer?.length ?? 0}
@@ -1447,8 +1450,10 @@ function Cities() {
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
-                                {localStorage.getItem("showCustomer") ===
-                                  "true" && (
+                                {CheckIsItAccessible(
+                                  "assignCustomer",
+                                  "customer"
+                                ) && (
                                   <Nav.Item>
                                     <Nav.Link eventKey="customers">
                                       Customers
@@ -2006,7 +2011,10 @@ function Cities() {
                                     </Row>
                                   </Row>
                                 </Tab.Pane>
-                                {localStorage.getItem("showCustomer") && (
+                                {CheckIsItAccessible(
+                                  "assignCustomer",
+                                  "customer"
+                                ) && (
                                   <Tab.Pane eventKey="customers" id="customers">
                                     <Row>
                                       <Col lg={6}>

@@ -126,16 +126,9 @@ function Zones() {
   };
 
   useEffect(() => {
-    let temp = [];
-    allCustomer?.results?.forEach((data) => {
-      temp.push({
-        id: data.id,
-        name: data.customer_name,
-      });
-    });
-    setCustomersOptions(temp);
+    setCustomersOptions(allCustomerNamesList);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allCustomer]);
+  }, [allCustomerNamesList]);
   //End  Display Data
 
   // Start Add Zone Types
@@ -162,6 +155,7 @@ function Zones() {
       .then((response) => {
         // notifySuccess();
         toast.success("Zone Type Successfully Added.");
+        setCurrentPage(1);
         if (type === "save") {
           handleClose();
         } else {

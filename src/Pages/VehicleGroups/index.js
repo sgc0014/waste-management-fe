@@ -343,6 +343,7 @@ function VehicleGroups() {
   useEffect(() => {
     if (successAddedVehicleGroup?.status === 201) {
       toast.success("Vehicle group created successfully");
+      setCurrentPage(1);
       dispatch(getAllVehicleGroups());
       dispatch(setInitialVal());
       clearAllCheckbox();

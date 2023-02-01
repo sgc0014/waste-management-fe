@@ -355,7 +355,7 @@ function Drivers() {
     //   requiredCheck = true;
     // }
     dispatch(saveDriver(DriverData));
-
+    setCurrentPage(1);
     // addDriverHandleClose()
   };
 

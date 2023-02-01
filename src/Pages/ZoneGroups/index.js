@@ -327,6 +327,7 @@ function ZoneGroup() {
       customer: tempCustomers,
     };
     dispatch(saveZoneGroup(insertData));
+    setCurrentPage(1);
   };
 
   const applyFilter = () => {
