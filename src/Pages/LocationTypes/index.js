@@ -211,6 +211,7 @@ function LocationTypes() {
                   onSave={() => {
                     setVisibilityAddLocationTypeModal(false);
                     setAddLocationTypeModelBase("");
+                    setCurrentPage(1);
                   }}
                 />
               )}

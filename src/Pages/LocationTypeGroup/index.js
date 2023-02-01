@@ -279,6 +279,8 @@ function LocationTypeGroup() {
                   onSave={() => {
                     setVisibilityAddLocationTypeGroup(false);
                     dispatch(setInitialVal());
+                    setCurrentPage(1);
+                    dispatch(getLocationGroupsList(1, PageSize));
                   }}
                   onSaveAndAdd={() => {
                     dispatch(setInitialVal());

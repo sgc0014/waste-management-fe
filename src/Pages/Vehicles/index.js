@@ -300,7 +300,10 @@ function Vehicles() {
       link_location: tempLinkLocation,
       link_object: tempObject,
     };
-    validateStatus && dispatch(AddVehicle(vehicleData));
+    if(validateStatus){
+      dispatch(AddVehicle(vehicleData));
+      SetCurrentPageVehicles(1);
+    }
   };
 
   useEffect(() => {

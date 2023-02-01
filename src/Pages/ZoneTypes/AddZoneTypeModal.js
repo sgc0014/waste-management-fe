@@ -59,11 +59,11 @@ function AddZoneTypeModel(props) {
                         ) && (
                                 <Col lg={12}>
                                     <Form.Label>
-                                        Assign Cutomer(s) to Zone(s)
+                                        Assign Customer(s) to Zone(s)
                                     </Form.Label>
                                     <CustomMultiSelect
-                                        options={props.CustomersOptions}
-                                        displayValue="name"
+                                        options={props?.CustomersOptions}
+                                        displayValue="customer_name"
                                         selectedValues={props.Customers}
                                         onSelect={(data) => props.setCustomers(data)}
                                         onRemove={(data) => props.setCustomers(data)}

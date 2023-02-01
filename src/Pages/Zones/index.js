@@ -222,6 +222,7 @@ const Zones = () => {
   useEffect(() => {
     if (SuccessAddZone.status === 201) {
       toast.success("Zone created sucessfully.");
+      setCurrentPageZone(1);
       handleClose();
       dispatch(getZoneList(1, PageSize, "", ""));
       dispatch(setInitialVal());
