@@ -64,7 +64,7 @@ function Vehicles() {
   const browserLocation = useLocation();
   const { allObject } = useSelector((state) => state.objectReducer);
   const { showLoader } = useSelector((state) => state.contractReducer);
-  const isLoading = showLoader;
+  const isLoading = false;
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);

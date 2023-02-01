@@ -193,7 +193,7 @@ function Location() {
   }, [debouncedSearch]);
 
   useEffect(() => {
-    setCurrentPage(page);
+    // setCurrentPage(page);
 
     if (
       LocationTypeAndCreatedByFilter.length === 0 &&
