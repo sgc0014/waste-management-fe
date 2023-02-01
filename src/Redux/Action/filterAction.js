@@ -382,6 +382,7 @@ export const filterQueryParams = (authState, filterState) => {
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+    blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
     green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
     orange_count: selectBinColorOptions?.includes('color_orange')
       ? 1
