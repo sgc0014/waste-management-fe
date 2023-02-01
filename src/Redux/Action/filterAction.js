@@ -235,7 +235,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     );
     let city_list = [],
       zone_list = [],
-      vechiles = [];
+      vechiles = [],
+      locations = [];
+
     if (userFilterData?.data?.city_output) {
       city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
     }
@@ -246,6 +248,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     if (userFilterData?.data?.liscense_plate) {
 
       vechiles = userFilterData?.data?.liscense_plate;
+
+    }
+    if (userFilterData?.data?.location_output) {
+
+      locations = userFilterData?.data?.location_output.map(elem => elem?.name);
 
     }
 
@@ -259,7 +266,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         destinations: _.uniq(city_list),
         zones: zone_list,
         vechiles: vechiles,
-        cityData: userFilterData?.data?.city_output
+        cityData: userFilterData?.data?.city_output,
+        locations,
+        locationsData: userFilterData?.data?.location_output,
+
       })
     );
   } catch (error) {

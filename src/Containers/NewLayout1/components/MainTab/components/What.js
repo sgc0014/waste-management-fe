@@ -9,7 +9,9 @@ import {
   Paper,
   Popper,
   styled,
-  Typography as MuiTypography
+  Typography as MuiTypography,
+  TextField,
+  InputAdornment
 } from '@mui/material'
 import { Box } from '@mui/system'
 import AddIcon from '@mui/icons-material/Add'
@@ -28,6 +30,8 @@ import DoneIcon from '@mui/icons-material/Done'
 import ResetButton from './ResetButton'
 import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs'
 import { map } from 'lodash'
+import SearchIcon from '@mui/icons-material/Search'
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
@@ -189,7 +193,7 @@ function What({
               component={Paper}
               p={'20px'}
               style={{ borderRadius: '30px' }}
-              width={'585px'}
+              width={'775px'}
               boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
             >
               <StyledTabs
@@ -197,22 +201,36 @@ function What({
                 onChange={handleChange}
                 whatSection={true}
               >
+                <StyledTab whatSection={true} label='Source' />
+
                 <StyledTab whatSection={true} label='Classes' />
                 <StyledTab whatSection={true} label='Measures' />
                 <StyledTab whatSection={true} label='Power Analytics' />
               </StyledTabs>
               {value === 0 ? (
-                <ClassesComponent handleReset={handleReset}
+                <SourceComponent handleReset={handleReset}
                   stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
                 />
               ) : value === 1 ? (
-                <MeasuresComponent handleReset={handleReset}
-                  stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
-
+                <ClassesComponent handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
                 />
-              ) : (
-                <PowerComponent handleReset={handleReset} />
-              )}
+              )
+
+                : value === 1 ? (
+                  <MeasuresComponent handleReset={handleReset}
+                    stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+
+                  />
+                )
+                  : value === 2 ? (
+                    <MeasuresComponent handleReset={handleReset}
+                      stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+
+                    />
+                  ) : (
+                    <PowerComponent handleReset={handleReset} />
+                  )}
             </Box>
           </Grow>
         )}
@@ -220,7 +238,229 @@ function What({
     </div>
   )
 }
+export const SourceComponent = ({ handleReset, stateSelectedMeasure, setSelectedMeasure }) => {
+  const { vechiles, measureOptions, } = useSelector(
+    state => state.filterReducer
+  )
+  const dispatch = useDispatch()
+  const checkifAlreadyExists = value => stateSelectedMeasure.includes(value)
 
+  const [enable, setEnable] = useState(false)
+
+  return (
+    <Box>
+
+      {enable ?
+        <Box display={'flex'} flexDirection={'column'}>
+
+          <Box
+            width={'100%'}
+            display={'flex'}
+            alignItems={'center'}
+            p={'16px 0'}
+            gap={'10px'}
+          >
+            <Button color="inherit" onClick={() => {
+              setEnable(false)
+
+            }}>
+              <ArrowBackIosNewIcon sx={{ width: '10px', height: '10px' }} />
+              <Typography3 sx={{ fontWeight: 400, textTransform: 'capitalize' }}>
+
+                Bins
+              </Typography3>
+            </Button>
+            <Typography1 sx={{ fontWeight: 400 }} color={'grey1.main'}>
+              (10% Selected)
+            </Typography1>
+            <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
+              Apply
+            </Button>
+          </Box>
+          <Box
+            width={'100%'}
+          >
+            <TextField sx={{ maxWidth: '160px' }}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon />
+                  </InputAdornment>
+                ),
+                style: {
+                  height: '33px',
+                  borderRadius: '40px'
+                },
+
+              }}
+
+              placeholder={'Search'}
+            />
+          </Box>
+          <Box
+            display={'flex'}
+            flexDirection={'column'}
+          >
+            <Box
+              width={'100%'}
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              p={'16px 0'}
+              borderBottom={'1px solid #E2E2E2'}
+            >
+              <Typography3>
+                10%
+                {(
+                  <DoneIcon
+                    fontSize='small'
+                    style={{ color: '#41C76D', marginLeft: '9px' }}
+                  />
+                )}
+              </Typography3>
+              <Box display={'flex'} gap={'4px'}>
+                <IconButton
+                  onClick={() => {
+
+                  }}
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <AddIcon />
+                </IconButton>
+                <IconButton
+                  onClick={() => {
+
+
+
+                  }}
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <RemoveIcon />
+                </IconButton>
+              </Box>
+            </Box>
+            <Box
+              width={'100%'}
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              p={'16px 0'}
+              borderBottom={'1px solid #E2E2E2'}
+            >
+              <Typography3>
+                10%
+                {(
+                  <DoneIcon
+                    fontSize='small'
+                    style={{ color: '#41C76D', marginLeft: '9px' }}
+                  />
+                )}
+              </Typography3>
+              <Box display={'flex'} gap={'4px'}>
+                <IconButton
+                  onClick={() => {
+
+                  }}
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <AddIcon />
+                </IconButton>
+                <IconButton
+                  onClick={() => {
+
+
+
+                  }}
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <RemoveIcon />
+                </IconButton>
+              </Box>
+            </Box>
+          </Box>
+
+        </Box>
+        :
+        <Box display={'flex'} flexDirection={'column'}>
+          {measureOptions.map(option => (
+            <Box
+              width={'100%'}
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              p={'16px 0'}
+              borderBottom={'1px solid #E2E2E2'}
+            >
+              <Typography3 onClick={() => {
+                setEnable(true)
+              }}>
+                {option?.name}
+                {checkifAlreadyExists(option?.value) && (
+                  <DoneIcon
+                    fontSize='small'
+                    style={{ color: '#41C76D', marginLeft: '9px' }}
+                  />
+                )}
+              </Typography3>
+              <Box display={'flex'} gap={'4px'}>
+                <IconButton
+                  disabled={checkifAlreadyExists(option?.value)}
+                  onClick={() => {
+
+                    setSelectedMeasure([...stateSelectedMeasure, option?.value])
+                  }}
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <AddIcon />
+                </IconButton>
+                <IconButton
+                  disabled={!checkifAlreadyExists(option?.value)}
+                  onClick={() => {
+
+                    setSelectedMeasure(stateSelectedMeasure?.filter(
+                      value => value !== option?.value
+                    ))
+
+                  }}
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <RemoveIcon />
+                </IconButton>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+
+      }
+      <ResetButton handleReset={handleReset} />
+
+    </Box>
+  )
+}
 export const ClassesComponent = ({ handleReset, stateSelectedMeasure, setSelectedMeasure }) => {
   const { vechiles, measureOptions, } = useSelector(
     state => state.filterReducer

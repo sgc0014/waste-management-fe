@@ -89,7 +89,7 @@ function DestinationFilter({
   const [searchZone, setSearchZone] = useState('');
   const [searchVechile, setSearchVechile] = useState('');
 
-  const { destinations, zones, vechiles, favoriteList } = useSelector(
+  const { destinations, zones, locations: vechiles, favoriteList } = useSelector(
     (state) => state.filterReducer
   );
 
