@@ -882,7 +882,7 @@ function Customers() {
                             <img src={addIconColor} alt="" /> Add Customer Type
                           </Button>
                         )}
-                        {/* {CheckIsItAccessible("add", "customer") && (
+                        {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
                             className="btn btn-fill"
@@ -893,7 +893,7 @@ function Customers() {
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>
-                        )} */}
+                        )}
                       </>
                     )}
                   </div>

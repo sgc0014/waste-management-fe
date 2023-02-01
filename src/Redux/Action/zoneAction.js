@@ -27,10 +27,16 @@ import {
 } from "./types.js";
 
 // Get zone types
-export const getZoneTypesList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
+export const getZoneTypesList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>{
+  const pageNo = (page - 1) * page_size;
   axios
-    .get("/zone/allZoneTypes/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllZoneTypes(response.data)));
+    .get(
+      "/zone/allZoneTypes/?" +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
+    .then((response) => dispatch(getAllZoneTypes(response.data)));}
 
 export const getAllZoneTypes = (allZoneTypes) => {
   return { type: GET_ALL_ZONE_TYPE_DETAIL, payload: allZoneTypes };
@@ -38,7 +44,14 @@ export const getAllZoneTypes = (allZoneTypes) => {
 
 // Get zones
 export const getZoneList = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  let baseurl = `/zone/allZones/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
+  const pageNo = (page-1) * page_size;
+  let baseurl =
+    `/zone/allZones/?` +
+    queryString +
+    (searchString ? `&q=${searchString}` : ``) +
+    (page || page_size
+      ? `&page=${pageNo}&page_size=${page_size}`
+      : ``);
   axios
     .get(baseurl)
     .then((response) => dispatch(getAllZones(response.data)));
@@ -132,10 +145,16 @@ export const getDeleteZoneGroupResponse = (updateSingleZone) => {
 };
 
 // get zone gorup list
-export const getZoneGroupList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
+export const getZoneGroupList = (page, page_size, queryString = "", searchString = "") => (dispatch) =>{
+  const pageNo = (page - 1) * page_size;
   axios
-    .get("/zone/allZoneGroups/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllZoneGroups(response.data)));
+    .get(
+      "/zone/allZoneGroups/?" +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
+    .then((response) => dispatch(getAllZoneGroups(response.data)));}
 
 export const getAllZoneGroups = (allZoneGroups) => {
   return { type: GET_ALL_ZONE_GROUP_DETAIL, payload: allZoneGroups };

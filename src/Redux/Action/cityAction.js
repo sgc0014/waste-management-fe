@@ -84,9 +84,14 @@ export const getUpdatedCityDetailsResponse = (city) => {
 
 // Get one city contacts
 export const getCityContacts = (id, page, page_size) => (dispatch) =>
-  axios
-    .get(`city/allContacts/${id}/?` + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getCityContactsResponse(response.data)));
+  {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        `city/allContacts/${id}/?` +
+          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      )
+      .then((response) => dispatch(getCityContactsResponse(response.data)));}
 
 export const getCityContactsResponse = (contacts) => {
   return { type: GET_CITY_CONTACTS, payload: contacts };
@@ -118,7 +123,8 @@ const getAllCitiesRequest = () => ({
 
 export const getAllCities = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
   dispatch(getAllCitiesRequest());
-  let baseurl = `/city/allCities/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
+  const pageNo = (page - 1) * page_size;
+  let baseurl = `/city/allCities/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page || page_size) ? `&page=${pageNo}&page_size=${page_size}` : ``);
   axios
     .get(baseurl)
     .then((response) => dispatch(getAllCitiesResponse(response.data)));

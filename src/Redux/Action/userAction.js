@@ -48,10 +48,16 @@ import {
 } from "./types.js";
 
 // Get all customers
-export const getAllCustomers = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
+export const getAllCustomers = (page, page_size, queryString = "", searchString = "") => (dispatch) =>{
+  const pageNo = (page - 1) * page_size;
   axios
-    .get(`/contract/listCustomers/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllCustomersResponse(response.data)));
+    .get(
+      `/contract/listCustomers/?` +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
+    .then((response) => dispatch(getAllCustomersResponse(response.data)));}
 
 export const getAllCustomersResponse = (allCustomers) => {
   return { type: GET_ALL_CUSTOMERS, payload: allCustomers };
@@ -88,10 +94,11 @@ export const getAllCustomerNamesList = () => (dispatch) => {
 
 // Get all customer Users
 export const getAllCustomerUsers = (page, pageSize) => (dispatch) => {
+  const pageNo = (page - 1) * pageSize;
   axios
     .get(
-      page && pageSize
-        ? `/contract/listContractUsers/?page=${page}&page_size=${pageSize}`
+      page || pageSize
+        ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}`
         : `/contract/listContractUsers/`
     )
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
@@ -261,10 +268,16 @@ export const getSelectedUserDeleteResponse = (AddedCustomer) => {
 };
 
 // Get all customer types
-export const getAllCustomerTypes = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
+export const getAllCustomerTypes = (page, page_size, queryString = "", searchString = "") => (dispatch) =>{
+  const pageNo = (page - 1) * page_size;
   axios
-    .get("/contract/allCustomerType/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));
+    .get(
+      "/contract/allCustomerType/?" +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
+    .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));}
 
 export const getAllCustomerTypesResponse = (allCustomerTypes) => {
   return { type: GET_ALL_CUSTOMER_TYPES, payload: allCustomerTypes };
