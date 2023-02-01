@@ -392,7 +392,7 @@ const Zones = () => {
 
   useEffect(() => {
     dispatch(handleShowLoader(false));
-    setCurrentPageZone(page);
+    // setCurrentPageZone(page);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allZone]);
 
