@@ -491,6 +491,7 @@ const Users = () => {
                         <th>ROLE</th>
                         <th>Service Provider</th>
                         <th>Customer</th>
+                        <th>Created By</th>
                         <th>status</th>
                         <th>lAST LOGIN</th>
                         <th>Joined date</th>
@@ -514,11 +515,16 @@ const Users = () => {
                           </td>
                           <td>{data?.role?.name}</td>
                           <td>{data?.service_provider?.name}</td>
-                          <td>{data?.customer?.name}</td>
+                          <td>{data?.customer?.customer_name}</td>
+                          <td>{data?.created_by?.email}</td>
                           <td>
                             <span className="active-status">{data.status}</span>
                           </td>
-                          <td>{data.lastlogin}</td>
+                          <td>
+                            {moment(data.updated_at).format(
+                              "DD-MM-YYYY hh:mm:ss"
+                            )}
+                          </td>
                           <td>
                             {moment(data.created_at).format(
                               "DD-MM-YYYY hh:mm:ss"
@@ -713,18 +719,19 @@ const Users = () => {
                   ) : (
                     ""
                   )}
-                   {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <Col lg={12} className="my-3">
-                    <Form.Label>Customer</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={allCustomerNamesList}
-                      displayValue="customer_name"
-                      selectedValues={Customer}
-                      onSelect={(data) => setCustomer(data)}
-                      onRemove={(data) => setCustomer(data)}
-                    />
-                  </Col>)}
+                  {CheckIsItAccessible("assignCustomer", "customer") && (
+                    <Col lg={12} className="my-3">
+                      <Form.Label>Customer</Form.Label>
+                      <CustomMultiSelect
+                        singleSelect
+                        options={allCustomerNamesList}
+                        displayValue="customer_name"
+                        selectedValues={Customer}
+                        onSelect={(data) => setCustomer(data)}
+                        onRemove={(data) => setCustomer(data)}
+                      />
+                    </Col>
+                  )}
                   {CheckIsItAccessible("view", "role") && (
                     <>
                       <Col lg={12}>

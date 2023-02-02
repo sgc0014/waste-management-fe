@@ -147,6 +147,10 @@ function Cities() {
     setCurrentContactsPage(cityContacts?.page);
   }, [cityContacts]);
 
+  useEffect(()=>{
+    dispatch(getAllCustomers());
+  },[]);
+
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
   const addCityHandleShow = () => {
@@ -2337,7 +2341,9 @@ function Cities() {
                                                           </td>
                                                           <td>
                                                             <p className="name-key">
-                                                              {vehicle?.name}
+                                                              {
+                                                                vehicle?.vehicle_name
+                                                              }
                                                             </p>
                                                           </td>
                                                           <td>
@@ -2345,7 +2351,7 @@ function Cities() {
                                                           </td>
                                                           <td>
                                                             <span className="table-badge">
-                                                              {vehicle?.driver}
+                                                              {vehicle?.driver || "-"}
                                                             </span>
                                                           </td>
                                                           <td>
