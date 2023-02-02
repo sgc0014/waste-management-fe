@@ -356,7 +356,6 @@ export default function MapBox() {
   };
 
   function handleZoomChanged(e) {
-    console.log(e)
     setZoom(this.getZoom());
   }
 
@@ -364,7 +363,6 @@ export default function MapBox() {
     setExpanded(!expanded);
   };
   const onClickMarker = (e) => {
-    console.log('e', e);
   };
 
   /* polygon */
@@ -416,7 +414,6 @@ export default function MapBox() {
         setAllMarkers(data);
         setCityMode(false);
         const bounds = new window.google.maps.LatLngBounds();
-        console.log('123', city)
 
         if (data.length) {
 
@@ -427,7 +424,6 @@ export default function MapBox() {
             map.fitBounds(bounds);
             setZoom(12);
           } else {
-            console.log('unknown')
 
             data.slice(0, 1).forEach((pos) => {
               bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
@@ -507,7 +503,6 @@ export default function MapBox() {
           onLoad={onLoad}
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
-          onClick={(e) => console.log('e', e)}
         >
           {mapLoading && (
             <Box
