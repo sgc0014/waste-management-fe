@@ -334,6 +334,10 @@ export default function MapBox() {
         //only use bound for first time loading to avoid too much zoom in one marker
         if (firstLoading) {
           setZoom(7);
+          setCenter({
+            lat: 32.0879994,
+            lng: 34.7622266
+          })
 
         } else {
           stateCluster.forEach((pos) => {
