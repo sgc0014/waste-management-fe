@@ -176,7 +176,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
       }
     })
 
-    const uniqData = uniqBy(data.filter((el) => el?.GPSLAT !== 0 && el?.GPSLAT !== null)
+    const uniqData = uniqBy(data.filter((el) => el?.GPSLAT !== 0 && el?.GPSLAT !== '0' && el?.GPSLAT !== null)
       .map((el) => {
         return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
       }), 'EVENT_ID')
