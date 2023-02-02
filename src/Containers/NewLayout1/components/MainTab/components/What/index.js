@@ -200,7 +200,7 @@ function What({
                     stateSelectedMeasure={stateSelectedMeasure}
                     setSelectedMeasure={setSelectedMeasure}
                   />
-                ) : value === 1 ? (
+                ) : value === 2 ? (
                   <MeasuresComponent
                     handleReset={handleReset}
                     stateGroupBy={stateGroupBy}

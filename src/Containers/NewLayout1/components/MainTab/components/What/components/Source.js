@@ -54,7 +54,11 @@ const SourceComponent = ({
         title={'Truck Disposals'}
         handleSetTab={handleSetTab}
         data={vechiles}
+        handleAddParentData={() => { }}
+        handleRemoveParentData={() => { }}
+        parentSelected={false}
         activeTab={'vehicle'}
+
       />
       <CollapseList
         selectedData={selectedVechile}
@@ -65,7 +69,11 @@ const SourceComponent = ({
         title={'Street litter containers'}
         handleSetTab={handleSetTab}
         data={vechiles}
+        handleAddParentData={() => { }}
+        handleRemoveParentData={() => { }}
+        parentSelected={false}
         activeTab={'container'}
+
 
       />
       <CollapseList
@@ -77,7 +85,11 @@ const SourceComponent = ({
         title={'Street cleaners'}
         handleSetTab={handleSetTab}
         data={vechiles}
+        handleAddParentData={() => { }}
+        handleRemoveParentData={() => { }}
+        parentSelected={false}
         activeTab={'cleaners'}
+
 
       />
 

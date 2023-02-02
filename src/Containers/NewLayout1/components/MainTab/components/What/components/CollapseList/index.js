@@ -44,7 +44,10 @@ const CollapseList = ({
   title,
   selectedData,
   handleSetTab,
-  data
+  data,
+  handleAddParentData,
+  handleRemoveParentData,
+  parentSelected
 }) => {
   const [search, setSearch] = useState('')
   return (
@@ -172,7 +175,7 @@ const CollapseList = ({
           >
             <Button>
               <Typography3
-                active={!!selectedData.length}
+                active={parentSelected}
                 onClick={() => {
                   handleSetTab(activeTab)
 
@@ -199,7 +202,7 @@ const CollapseList = ({
                 }}
               />}
 
-              {selectedData.length > 0 && <DoneIcon
+              {parentSelected && <DoneIcon
                 fontSize='small'
                 style={{ color: '#41C76D', marginLeft: '9px' }}
               />}
@@ -207,7 +210,10 @@ const CollapseList = ({
 
             <Box display={'flex'} gap={'4px'}>
               <IconButton
-                onClick={() => { }}
+                onClick={() => {
+                  handleAddParentData()
+                }}
+                disabled={parentSelected}
                 sx={{
                   border: '1px solid #5E5E5E',
                   width: '32px',
@@ -217,7 +223,10 @@ const CollapseList = ({
                 <AddIcon />
               </IconButton>
               <IconButton
-                onClick={() => { }}
+                onClick={() => {
+                  handleRemoveParentData()
+                }}
+                disabled={!parentSelected}
                 sx={{
                   border: '1px solid #5E5E5E',
                   width: '32px',

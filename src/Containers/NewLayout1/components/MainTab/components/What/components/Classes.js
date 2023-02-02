@@ -6,11 +6,12 @@ import {
   styled
 } from '@mui/material'
 import { Box } from '@mui/system'
-import React from 'react'
+import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import DoneIcon from '@mui/icons-material/Done'
 import ResetButton from '../../ResetButton'
+import CollapseList from './CollapseList'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -27,67 +28,90 @@ const ClassesComponent = ({
   stateSelectedMeasure,
   setSelectedMeasure
 }) => {
-  const { vechiles, measureOptions } = useSelector(state => state.filterReducer)
+  const { vechiles, measureOptions, capacityOptions, binColorOptions, binSizeOptions, binPositionOptions } = useSelector(state => state.filterReducer)
   const dispatch = useDispatch()
   const checkifAlreadyExists = value => stateSelectedMeasure.includes(value)
 
+
+  const [enableTab, setEnableTab] = useState(null)
+
+  const handleAddVechile = vechile => {
+  }
+  const handleRemoveVechile = vechile => {
+  }
+  const handleSetTab = (value) => {
+    console.log('enableTab', value)
+
+    setEnableTab(value)
+  }
+
+  const handleAddParentData = (option) => {
+    setSelectedMeasure([...stateSelectedMeasure, option?.value])
+  }
+
+  const handleRemoveParentData = (option) => {
+    console.log(['as'])
+    setSelectedMeasure(
+      stateSelectedMeasure?.filter(
+        value => value !== option?.value
+      ))
+  }
+
+
+
+
+
+  const newOptions = measureOptions?.map(el => {
+    if (el?.name?.toLowerCase().includes('capacity')) {
+      return {
+        ...el,
+        options: capacityOptions
+      }
+    }
+    if (el?.name?.toLowerCase().includes('position')) {
+      return {
+        ...el,
+        options: binPositionOptions
+      }
+    }
+    if (el?.name?.toLowerCase().includes('size')) {
+      return {
+        ...el,
+        options: binSizeOptions
+      }
+    }
+    if (el?.name?.toLowerCase().includes('color')) {
+      return {
+        ...el,
+        options: binColorOptions
+      }
+    }
+    return el
+  }
+  )
   return (
     <Box>
       <ResetButton handleReset={handleReset} />
 
       <Box display={'flex'} flexDirection={'column'}>
-        {measureOptions.map(option => (
-          <Box
-            width={'100%'}
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            p={'16px 0'}
-            borderBottom={'1px solid #E2E2E2'}
-          >
-            <Typography3>
-              {option?.name}
-              {checkifAlreadyExists(option?.value) && (
-                <DoneIcon
-                  fontSize='small'
-                  style={{ color: '#41C76D', marginLeft: '9px' }}
-                />
-              )}
-            </Typography3>
-            <Box display={'flex'} gap={'4px'}>
-              <IconButton
-                disabled={checkifAlreadyExists(option?.value)}
-                onClick={() => {
-                  setSelectedMeasure([...stateSelectedMeasure, option?.value])
-                }}
-                sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
-                }}
-              >
-                <AddIcon />
-              </IconButton>
-              <IconButton
-                disabled={!checkifAlreadyExists(option?.value)}
-                onClick={() => {
-                  setSelectedMeasure(
-                    stateSelectedMeasure?.filter(
-                      value => value !== option?.value
-                    )
-                  )
-                }}
-                sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
-                }}
-              >
-                <RemoveIcon />
-              </IconButton>
-            </Box>
-          </Box>
+        {newOptions.map(option => (
+          <CollapseList
+            selectedData={[]}
+            handleAddData={handleAddVechile}
+            handleRemoveData={handleRemoveVechile}
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={option?.name}
+            handleSetTab={handleSetTab}
+            data={option?.options?.map(el => el?.name)}
+            activeTab={option?.name}
+            handleAddParentData={() => handleAddParentData(option)}
+            handleRemoveParentData={() => handleRemoveParentData(option)}
+            parentSelected={checkifAlreadyExists(option?.value)}
+          />
         ))}
+
+
       </Box>
     </Box>
   )
