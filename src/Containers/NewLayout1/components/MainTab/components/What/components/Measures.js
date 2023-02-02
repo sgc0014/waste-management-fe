@@ -3,7 +3,7 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import ResetButton from '../../ResetButton'
-import { AltListItem, ListItem } from './components'
+import { AltListItem, ListItem } from './ListItem'
 
 
 const MeasuresComponent = ({

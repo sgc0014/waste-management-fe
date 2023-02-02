@@ -3,7 +3,7 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 
 import ResetButton from '../../ResetButton'
-import { ListItem } from './components'
+import { ListItem } from './ListItem'
 
 
 const PowerComponent = ({ handleReset }) => {
