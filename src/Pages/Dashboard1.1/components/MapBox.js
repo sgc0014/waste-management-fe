@@ -404,7 +404,6 @@ export default function MapBox() {
         return coordArr;
       })
       : [];
-  console.log("cityMode", cityMode, zoom, allMarkers)
 
   const handleCityClick = (city) => {
     // setCenter({
@@ -417,13 +416,25 @@ export default function MapBox() {
         setAllMarkers(data);
         setCityMode(false);
         const bounds = new window.google.maps.LatLngBounds();
+        console.log('123', city)
 
         if (data.length) {
-          data.slice(0, 3000).forEach((pos) => {
-            bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
-          });
-          map.fitBounds(bounds);
-          setZoom(12);
+
+          if (city?.CITY !== 'unknown') {
+            data.slice(0, 3000).forEach((pos) => {
+              bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+            });
+            map.fitBounds(bounds);
+            setZoom(12);
+          } else {
+            console.log('unknown')
+
+            data.slice(0, 1).forEach((pos) => {
+              bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+            });
+            map.fitBounds(bounds);
+            setZoom(12);
+          }
 
         }
       })
