@@ -115,15 +115,20 @@ const CustomPickersDay = styled(PickersDay, {
     }
   })
 }));
-function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange, setStateSelectedRange }) {
+function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange, setStateSelectedRange,
+  stateIsFlexible, setStateIsFlexible,
+  stateIsDynamicDate, setStateIsDynamicDate,
+
+
+}) {
   const dispatch = useDispatch();
+  const { selectedDate: { dateFrom, dateTo, name }, isFlexible, } = useSelector(state => state.filterReducer)
 
   const [value, setValue] = useState(0);
   const [date, setDate] = useState([null, null]);
   const [selectedCalendarChip, setSelectedCalendarChip] = useState({
     name: 'Exact Dates'
   });
-
   const calendarChip = [
     {
       name: 'Exact Dates'
@@ -147,40 +152,56 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   ];
 
   useEffect(() => {
-    if (value === 1 && date.length === 2 && date[0] && date[1]) {
-      handleSetSelectedDate({
-        name: '2022',
-        dateFrom: date[0].format('YYYY-MM-DD'),
-        dateTo: date[1].format('YYYY-MM-DD')
-      });
+    if (!isFlexible && dateTo && dateFrom) {
+      setDate([dateFrom, dateTo])
+      setSelectedCalendarChip({ name })
+      // setSelectedCalendarChip
     }
-  }, [date]);
+  }, [dateFrom, isFlexible]);
+
+  useEffect(() => {
+    if (stateIsFlexible) {
+      setValue(0)
+      setStateIsDynamicDate(false) //on flexible remove flexible condition
+    } else {
+      setValue(1)
+    }
+  }, [stateIsFlexible])
+
 
   const handleChange = (event, newValue) => {
-    setValue(newValue);
+    if (newValue === 0) {
+      setStateIsFlexible(true)
+
+    } else {
+      setStateIsFlexible(false)
+
+    }
   };
 
   const handleCalendarChipClick = (calendarData) => {
     if (calendarData && calendarData?.value) {
       setSelectedCalendarChip(calendarData);
       setDate(calendarData?.value);
-      dispatch(
-        setFilter({
-          name: 'selectedRange',
-          value: calendarData
-        })
-      );
+      setStateIsDynamicDate(true)
+
+      handleSetSelectedDate({
+        name: calendarData?.name,
+        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
+        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
+      });
     } else {
       setSelectedCalendarChip({
-        name: 'Exact Dates'
+        name: calendarData?.name
       });
       setDate([null, null]);
-      dispatch(
-        setFilter({
-          name: 'selectedRange',
-          value: calendarData
-        })
-      );
+      setStateIsDynamicDate(false)
+
+      handleSetSelectedDate({
+        name: calendarData?.name,
+        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
+        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
+      });
     }
   };
 
@@ -230,8 +251,21 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
                   if (newValue[0] && !newValue[1]) {
                     setDate([newValue[0], newValue[0]]);
+                    setSelectedCalendarChip({ name: 'Exact Dates' })
+
+                    handleSetSelectedDate({
+                      name: 'Exact Dates',
+                      dateFrom: newValue[0].format('YYYY-MM-DD'),
+                      dateTo: newValue[0].format('YYYY-MM-DD')
+                    });
                   } else {
                     setDate(newValue);
+                    setSelectedCalendarChip({ name: 'Exact Dates' })
+                    handleSetSelectedDate({
+                      name: 'Exact Dates',
+                      dateFrom: newValue[0].format('YYYY-MM-DD'),
+                      dateTo: newValue[1].format('YYYY-MM-DD')
+                    });
                   }
                 }}
                 renderInput={(startProps, endProps) => (

@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useSearchParams } from 'react-router-dom';
 
 
-import { fetchFavoriteDashboard, filterReport, filterStart, onSelectFavorite, setAllFilter } from '../Redux/Action/filterAction';
+import { fetchFavoriteDashboard, fetchWasteBinMore, filterReport, filterStart, onSelectFavorite, setAllFilter } from '../Redux/Action/filterAction';
+import moment from 'moment';
 
 export default function useSetFilterFromQuery() {
   const dispatch = useDispatch();
@@ -32,6 +33,8 @@ export default function useSetFilterFromQuery() {
       }
 
       const queryParams = ({
+        isDynamicDate: getDataFromQuery('isDynamicDate', false, true),
+        isFlexible: getDataFromQuery('isFlexible', false, true),
         selectedZone: getDataFromQuery('selectedZone'),
         selectedCity: getDataFromQuery('selectedCity'),
         selectedVechile: getDataFromQuery('selectedVechile'),
@@ -61,12 +64,38 @@ export default function useSetFilterFromQuery() {
 
         }
       })
+      if (queryParams?.isDynamicDate && !queryParams?.isFlexible && queryParams?.selectedDate
+        && !queryParams?.selectedDate?.name?.includes('Exact')) {
 
+        //set dynamic date for last day , last 7 day last 14 days...
+        let date0 = queryParams?.selectedDate?.dateFrom
+        let date1 = queryParams?.selectedDate?.dateTo
+        if (queryParams?.selectedDate?.name?.includes('7')) {
+          console.log('7')
+          date0 = moment().subtract(7, 'days').format('YYYY-MM-DD')
+          date1 = moment().format('YYYY-MM-DD')
+
+        } else if (queryParams?.selectedDate?.name?.includes('14')) {
+          date0 = moment().subtract(14, 'days').format('YYYY-MM-DD')
+          date1 = moment().format('YYYY-MM-DD')
+
+        } else if (queryParams?.selectedDate?.name?.includes('30')) {
+          date0 = moment().subtract(30, 'days').format('YYYY-MM-DD')
+          date1 = moment().format('YYYY-MM-DD')
+
+        } else {
+          date0 = moment().subtract(1, 'days').format('YYYY-MM-DD')
+          date1 = moment().format('YYYY-MM-DD')
+
+        }
+        queryParams.selectedDate.dateFrom = date0
+        queryParams.selectedDate.dateTo = date1
+      }
       let filteredNullValues = Object.fromEntries(
         Object.entries(queryParams).filter(([_, v]) => v != null)
       );
       dispatch(setAllFilter(filteredNullValues))
-      dispatch(onSelectFavorite(getDataFromQuery('id', false),))
+      if (getDataFromQuery('id', false)) { dispatch(onSelectFavorite(getDataFromQuery('id', false),)) }
 
       if (router.pathname.includes('dashboard')) {
         if (vechiles.length) {

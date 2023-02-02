@@ -19,15 +19,18 @@ function Filter({ expand, toggleExpand,
   stateSelectedMeasure, setSelectedMeasure,
   stateSelectedDate, setStateSelectedDate,
   stateSelectedRange, setStateSelectedRange,
+  stateIsFlexible, setStateIsFlexible,
+  stateIsDynamicDate, setStateIsDynamicDate,
+  stateGroupBy, setStateGroupBy,
   handleFilter
 }) {
+  
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
-
+    isFlexible, isDynamicDate
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
-
 
 
   useEffect(() => {
@@ -53,6 +56,16 @@ function Filter({ expand, toggleExpand,
   useEffect(() => {
     setSelectedMeasure(selectedMeasures)
   }, [selectedMeasures])
+
+  useEffect(() => {
+    setStateIsFlexible(isFlexible)
+  }, [isFlexible])
+
+
+  useEffect(() => {
+    setStateIsDynamicDate(isDynamicDate)
+  }, [isDynamicDate])
+
 
 
   const handleReset = () => {
@@ -85,6 +98,8 @@ function Filter({ expand, toggleExpand,
         handleReset={handleReset}
         stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
         stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+        stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
+        setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
 
 
       />
@@ -99,6 +114,8 @@ function Filter({ expand, toggleExpand,
         selectedZone={stateSelectedZone}
         selectedVechile={stateSelectedVechile}
         stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+        stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+
         handleFilter={handleFilter}
 
       />

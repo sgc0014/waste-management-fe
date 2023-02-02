@@ -39,6 +39,8 @@ import "../Css/Zones.css";
 import "../Css/ZonesGroups.css";
 import "../Css/ZoneTypes.css";
 
+
+
 const AdminContract = loadable(() => import('../Pages/AdminDashboard/contract'));
 const CustomFields = loadable(() => import('../Pages/AdminDashboard/customfields'));
 const General = loadable(() => import('../Pages/AdminDashboard/general'));
@@ -82,14 +84,15 @@ export default function RoutesWrapper() {
   useSetFilterFromQuery()
   const {
     vechiles,
-    destinations
+    destinations,
+    loading
   } = useSelector((state) => state.filterReducer);
 
 
 
 
   useEffect(() => {
-    if (isEmpty(destinations) && isEmpty(vechiles)) {
+    if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
       dispatch(fetchFavoriteDashboard())
       dispatch(fetchDefaultData());
     }

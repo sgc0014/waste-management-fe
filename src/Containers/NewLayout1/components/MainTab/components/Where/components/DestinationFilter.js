@@ -32,7 +32,7 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import moment from 'moment';
 import Close from '@mui/icons-material/Close';
-import { favoriteDashboardDelete, onSelectFavorite, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
+import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
 import { isEmpty } from 'lodash';
 
 const ITEM_HEIGHT = 48;
@@ -117,11 +117,11 @@ function DestinationFilter({
 
   const [favoriteMode, setFavoriteMode] = useState(false);
 
-  // useEffect(() => {
-  //   if (!isEmpty(favoriteList)) {
-  //     setFavoriteMode(true)
-  //   }
-  // }, [favoriteList])
+  useEffect(() => {
+    if (!isEmpty(favoriteList)) {
+      setFavoriteMode(true)
+    }
+  }, [favoriteList])
 
 
   return (
@@ -213,7 +213,7 @@ function DestinationFilter({
               handleSelectAll={handleSelectAll}
               setSearchVechile={setSearchVechile}
             />
-            {/* <Box pt={'26px'} textAlign={'end'}>
+            <Box pt={'26px'} textAlign={'end'}>
               <Button
                 onClick={() => {
                   setFavoriteMode(!favoriteMode);
@@ -224,7 +224,7 @@ function DestinationFilter({
                   Favorite list
                 </Typography5>
               </Button>
-            </Box> */}
+            </Box>
           </Grid>
         </Fragment>
       )}
@@ -232,11 +232,9 @@ function DestinationFilter({
   );
 }
 const FavoriteSection = () => {
-  let [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch()
   const router = useLocation()
   const [personName, setPersonName] = React.useState([]);
-  const [favoriteType, setFavoriteType] = React.useState('All');
   const { favoriteList, favorite: selectedFavorite } = useSelector((state) => state.filterReducer)
 
   const handleChange = (event) => {
@@ -250,7 +248,7 @@ const FavoriteSection = () => {
   };
 
 
-  const filteredFavoriteList = favoriteList.filter(elem => favoriteType === 'All' || favoriteType === elem?.type)
+  const filteredFavoriteList = favoriteList
 
   const getValueFromQueryString = (query, value) => {
     const urlParams = new URLSearchParams(query);
@@ -268,12 +266,13 @@ const FavoriteSection = () => {
     dispatch(favoriteDashboardDelete(favorite?._id))
   }
   const selectFavorite = (favorite) => {
-    const favoriteIndexToSetOnDahboardTab = favoriteList.findIndex(elem => elem?._id === favorite?._id)
-    if (favoriteIndexToSetOnDahboardTab !== -1) {
-      dispatch(setFilterTabValue(favoriteIndexToSetOnDahboardTab + 1))
+    if (selectedFavorite && selectedFavorite?._id === favorite?._id) {
+      dispatch(resetFilterAndFilter())
+      dispatch(setFilterTabValue(0))
 
+    } else {
+      dispatch(onSelectFavorite(favorite?._id, router))
     }
-    dispatch(onSelectFavorite(favorite?._id, router))
   }
   const checkIfSelected = (favorite) => {
     return favorite?._id === selectedFavorite?._id
@@ -284,7 +283,7 @@ const FavoriteSection = () => {
   }
   return (
     <Fragment>
-      <FavoriteHeader favoriteList={filteredFavoriteList} favoriteType={favoriteType} setFavoriteType={setFavoriteType} />
+      <FavoriteHeader favoriteList={filteredFavoriteList} />
       <Box
         display="flex"
         flexDirection={'column'}
@@ -312,7 +311,8 @@ const FavoriteSection = () => {
                 bgcolor="#F8F8F8"
                 sx={{
                   border: '1px solid',
-                  borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main'
+                  borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main',
+                  cursor: 'pointer'
                 }}
                 onClick={() => selectFavorite(favorite)}
               >
@@ -328,7 +328,13 @@ const FavoriteSection = () => {
               </Box>
               <Box display={'flex'} flexDirection={'column'}>
                 <Box display={'flex'} alignItems={'center'} gap='4px'>
-                  <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
+                  <Box
+                    onClick={() => selectFavorite(favorite)}
+                    sx={{ cursor: 'pointer' }}
+                  >
+
+                    <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
+                  </Box>
                   <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(favorite)}>
                     <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
                   </IconButton>
@@ -337,7 +343,12 @@ const FavoriteSection = () => {
                   sx={{ fontSize: '12px', fontWeight: '500' }}
                   color={'grey1.main'}
                 >
-                  {favorite?.type === "filter" && (`${formatMomentDate(favorite.value, 'dateFrom', 'D')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
+                  {favorite?.type === "filter" &&
+
+                    getValueFromQueryString(favorite.value, 'isDynamicDate') === 'true' ?
+                    `${getValueFromQueryString(favorite.value, 'selectedDateName')} `
+                    :
+                    (`${formatMomentDate(favorite.value, 'dateFrom', 'D MMM')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
                   {favorite?.type === "filter" && getValueFromQueryString(favorite.value, 'selectedCity') && (`(${getValueFromQueryString(favorite.value, 'selectedCity').split(':').length}) city`)}
                   {returnLength(favorite, 'selectedCity', 'city')}
                   {returnLength(favorite, 'selectedVechile', 'vehicle')}
@@ -372,11 +383,9 @@ const FavoriteSection = () => {
   );
 };
 
-const FavoriteHeader = ({ setFavoriteType, favoriteType, favoriteList }) => {
+const FavoriteHeader = ({ favoriteList }) => {
 
-  const handleFavoriteType = (value) => {
-    setFavoriteType(value)
-  }
+
   return (
     <Box
       display={'flex'}
@@ -385,35 +394,8 @@ const FavoriteHeader = ({ setFavoriteType, favoriteType, favoriteList }) => {
       pb={'20px'}
       gap={'21px'}
     >
-      <Typography3>Your Favorites {!!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
-      <Box display={'flex'} alignItems="center" s gap={'14px'}>
-        <Button variant="text" onClick={() => { handleFavoriteType('dashboard') }}>
-          <Typography5 active={favoriteType === 'dashboard'}>Dashboard</Typography5>
-        </Button>
-        <Box
-          width={'2px'}
-          height={'2px'}
-          sx={{ background: '#717171', borderRadius: '50%' }}
-        />
-        <Button variant="text" onClick={() => { handleFavoriteType('filter') }}>
-          <Typography5 active={favoriteType === 'filter'}>Power Filter</Typography5>
-        </Button>
-        <Box
-          width={'2px'}
-          height={'2px'}
-          sx={{ background: '#717171', borderRadius: '50%' }}
-        />
+      <Typography3>Your Favorites {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
 
-        <Button variant="text" onClick={() => { handleFavoriteType('All') }}>
-          <Typography5 active={favoriteType === 'All'}>All</Typography5>
-        </Button>
-      </Box>
-      <Box flex={1} textAlign={'end'}>
-        <IconButton>
-          {/* <FavoriteBorder sx={{ fill: 'black' }} /> */}
-          <Favorite fontSize="small" sx={{ fill: 'black' }} />
-        </IconButton>
-      </Box>
     </Box>
   );
 };

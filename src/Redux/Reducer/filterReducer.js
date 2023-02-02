@@ -17,6 +17,10 @@ import {
   FETCH_FAVORITE_DASHBOARD_START,
   FETCH_FAVORITE_DASHBOARD_SUCCESS,
   FETCH_MARKER,
+  FETCH_MARKER_CLUSTER,
+  FETCH_MARKER_FAIL,
+  FETCH_MARKER_START,
+  FETCH_MORE_WASTE_BIN,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -26,6 +30,7 @@ import {
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
+  SELECT_FAVORITE_START,
   SET_ALL_FILTER,
   SET_FILTER,
   SET_FILTER_CONTROL,
@@ -100,6 +105,8 @@ const initialState = {
     dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
     dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
   },
+  isFlexible: true,
+  isDynamicDate: false,
   selectedCapacityOptions: [],
   selectBinPositionOptions: [],
   selectBinColorOptions: [],
@@ -121,19 +128,19 @@ const initialState = {
   ],
   binColorOptions: [
     {
-      name: 'green_count',
+      name: 'color_green',
       value: 'GREEN'
     },
     {
-      name: 'blue_count',
+      name: 'color_blue',
       value: 'BLUE'
     },
     {
-      name: 'orange_count',
+      name: 'color_orange',
       value: 'ORANGE'
     },
     {
-      name: 'unknown_count',
+      name: 'color_unknown',
       value: 'UNKNOWN'
     }
   ],
@@ -178,6 +185,7 @@ const initialState = {
     limit: 10
   },
   stateMarkers: [],
+  stateCluster: [],
   loading: false,
   filterControl: {
     totalLifts: true,
@@ -195,7 +203,9 @@ const initialState = {
   userFilterData: null,
   cityData: [],
   favorite: null,
-  filterTabValue: 0
+  filterTabValue: 0,
+  favoriteLoading: false,
+  mapLoading: false
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -272,10 +282,39 @@ const filterReducer = (state = initialState, action) => {
         ...initialState
 
       }
+
+    case FETCH_MARKER_START:
+      return {
+        ...state,
+        mapLoading: true
+      }
     case FETCH_MARKER:
       return {
         ...state,
         stateMarkers: uniq([...action.payload]),
+        loading: false,
+        mapLoading: false
+
+      };
+    case FETCH_MARKER_FAIL:
+      return {
+        ...state,
+        loading: false,
+        mapLoading: false,
+        error: action.payload
+
+      }
+    case FETCH_MARKER_CLUSTER:
+      return {
+        ...state,
+        stateCluster: uniq([...action.payload]),
+        loading: false
+      };
+
+    case FETCH_MORE_WASTE_BIN:
+      return {
+        ...state,
+        stateMarkers: [...state.stateMarkers, ...action.payload],
         loading: false
       };
 
@@ -311,10 +350,12 @@ const filterReducer = (state = initialState, action) => {
     case FAVORITE_DASHBOARD_DELETE_START:
     case FETCH_FAVORITE_DASHBOARD_START:
     case FAVORITE_DASHBOARD_START:
+
       return {
         ...state,
-        loading: true,
-      };
+        favoriteLoading: true
+      }
+
     case FAVORITE_DASHBOARD_SUCCESS:
       let finalFavoriteList = state.favoriteList
       if (action.payload?.edit) {
@@ -327,10 +368,9 @@ const filterReducer = (state = initialState, action) => {
       } else {
         finalFavoriteList = [...state.favoriteList, ...action.payload];
       }
-      console.log('finalFavoriteList')
       return {
         ...state,
-        loading: false,
+        favoriteLoading: false,
         favoriteList: finalFavoriteList,
         favorite: !action.payload?.edit ? action.payload[0] : action.payload.data,
         filterTabValue: !action.payload?.edit ? finalFavoriteList.length : state.filterTabValue
@@ -342,14 +382,15 @@ const filterReducer = (state = initialState, action) => {
     case FAVORITE_DASHBOARD_FAIL:
       return {
         ...state,
-        loading: false,
+        favoriteLoading: false,
         error: action.payload
       };
 
     case FETCH_FAVORITE_DASHBOARD_SUCCESS:
       return {
         ...state,
-        favoriteList: action.payload
+        favoriteList: action.payload,
+        favoriteLoading: false
       };
 
 
@@ -357,23 +398,30 @@ const filterReducer = (state = initialState, action) => {
     case FAVORITE_DASHBOARD_DELETE_SUCCESS:
       return {
         ...state,
-        loading: false,
+        favoriteLoading: false,
         favoriteList: state.favoriteList.filter((elem) => elem?._id !== action.payload),
         favorite: action.payload === state.favorite?._id ? null : state?.favorite,
         filterTabValue: 0
 
       };
-
+    case SELECT_FAVORITE_START:
+      return {
+        ...state,
+        favoriteLoading: true,
+      }
     case SELECT_FAVORITE:
       return {
         ...state,
-        favorite: state.favoriteList.find((elem) => elem?._id === action.payload)
+        favorite: state.favoriteList.find((elem) => elem?._id === action.payload),
+        favoriteLoading: false,
+
       }
     case SET_FILTER_TAB_VALUE:
       return {
         ...state,
         filterTabValue: action.payload
       }
+
     default:
       return state;
   }

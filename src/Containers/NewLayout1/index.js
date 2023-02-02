@@ -106,6 +106,11 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedZone, setSelectedZone] = useState([])
   const [stateSelectedVechile, setSelectedVechile] = useState([])
   const [stateSelectedMeasure, setSelectedMeasure] = useState([])
+  const [stateIsFlexible, setStateIsFlexible] = useState(true)
+  const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true)
+  const [stateGroupBy, setStateGroupBy] = useState({ name: 'Vehicle', value: 'plate' })
+
+
 
   const [stateSelectedDate, setStateSelectedDate] = useState(
     {
@@ -138,13 +143,9 @@ const LayoutContainer = ({ children }) => {
       setExpand(false);
     }, 200);
   };
-  const { loading } = useSelector((state) => state.filterReducer);
+  const { loading, favoriteLoading } = useSelector((state) => state.filterReducer);
 
-  const handleFavorite = () => {
-    setOpenFavModal(true)
-    toggleExpand()
 
-  }
   const handleFilter = () => {
     dispatch(
       setAllFilter({
@@ -153,7 +154,10 @@ const LayoutContainer = ({ children }) => {
         selectedCity: stateSelectedCity,
         selectedZone: stateSelectedZone
         , selectedVechile: stateSelectedVechile,
-        selectedMeasures: stateSelectedMeasure
+        selectedMeasures: stateSelectedMeasure,
+        isFlexible: stateIsFlexible,
+        isDynamicDate: stateIsDynamicDate,
+        group_by: stateGroupBy
       })
     )
 
@@ -167,20 +171,17 @@ const LayoutContainer = ({ children }) => {
         dispatch(filterReport())
       }
     }
-
-    toggleExpand()
-    setActiveTab(null)
+    handleClickAway()
   }
-  const favoriteSelected = favorite && favorite.type === 'dashboard' ? favorite : false
 
 
   return (
     <Box>
-      {(loading) && <Loader />
+      {(loading || favoriteLoading) && <Loader />
       }
 
       <ToastContainer />
-      <FavoriteModal type={'dashboard'} open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} />
+      {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
 
       <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
         <ClickAwayListener onClickAway={handleClickAway}>
@@ -212,46 +213,9 @@ const LayoutContainer = ({ children }) => {
                     alignItems={expand ? 'initial' : 'center'}
                   >
                     <Typography color={'text.primary'}>
-                      {favorite?.name ?? 'Dashboard Analytics'}
+                      {favorite?.name ?? 'Dashboard'}
                     </Typography>
-                    {/* {expand ?
-                      <Grow in={true}>
-                        <FavoriteButton
-                          sx={{ maxWidth: '209px' }}
-                          favoriteSelected={favoriteSelected}
-                          onClick={() => {
-                            handleFavorite()
-                          }}
-                          variant={'outlined'} color={'inherit'} startIcon={
-                            favoriteSelected
-                              ?
-                              <FavoriteOutlined fontSize="small" />
-                              :
-                              <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />
 
-
-                          }>
-                          <Typography1 isFavorite={favoriteSelected}>
-                            {favoriteSelected ? 'Edit Favorites' : 'Add to Favorites'}
-                          </Typography1>
-                        </FavoriteButton>
-                      </Grow> :
-                      <IconButton
-                        sx={{ maxWidth: '190px' }}
-                        favoriteSelected={favoriteSelected}
-                        onClick={() => {
-                          handleFavorite()
-
-                        }}
-                        variant={'outlined'} color={'inherit'} >
-                        {favoriteSelected
-                          ?
-                          <FavoriteOutlined fontSize="small" sx={{ fill: '#000' }} />
-                          :
-                          <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />}
-                      </IconButton>
-
-                    } */}
                   </Box>
                 )}
                 <MainTab
@@ -265,7 +229,12 @@ const LayoutContainer = ({ children }) => {
                   stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
                   stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
                   stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+                  stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
+                  setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
+                  stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
                   handleFilter={handleFilter}
+
+                  handleClickAway={handleClickAway}
                 />
               </Box>
             </Toolbar>

@@ -16,6 +16,8 @@ import PropTypes from 'prop-types';
 import * as React from 'react';
 import axios1 from '../../../axiosConfig1';
 import { ToastContainer, toast } from 'react-toastify';
+import "react-toastify/dist/ReactToastify.css";
+
 import { useDispatch, useSelector } from 'react-redux';
 import { favoriteDashboard, filterStart } from '../../../Redux/Action/filterAction';
 
