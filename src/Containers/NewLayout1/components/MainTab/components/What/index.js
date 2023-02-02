@@ -1,38 +1,32 @@
-import React, { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { useLocation } from 'react-router-dom'
-import clsx from 'clsx'
+import AddIcon from '@mui/icons-material/Add'
+import RemoveIcon from '@mui/icons-material/Remove'
 import {
   Button,
   Grow,
   IconButton,
+  InputAdornment,
+  Typography as MuiTypography,
   Paper,
   Popper,
-  styled,
-  Typography as MuiTypography,
   TextField,
-  InputAdornment
+  styled
 } from '@mui/material'
 import { Box } from '@mui/system'
-import AddIcon from '@mui/icons-material/Add'
-import RemoveIcon from '@mui/icons-material/Remove'
+import clsx from 'clsx'
+import React, { useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 
-import {
-  filterStart,
-  filterReport,
-  setFilter,
-  setFilterControl,
-  setAllFilter
-} from '../../../../../Redux/Action/filterAction'
-import charger from '../../../../../assets/images/charger.svg'
-import styles from '../../../layout.module.css'
-import DoneIcon from '@mui/icons-material/Done'
-import ResetButton from './ResetButton'
-import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs'
-import { map } from 'lodash'
-import SearchIcon from '@mui/icons-material/Search'
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
 import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos'
+import DoneIcon from '@mui/icons-material/Done'
+import SearchIcon from '@mui/icons-material/Search'
+import { StyledTab, StyledTabs } from '../../../../../../Components/CustomTabs'
+import {
+  setFilterControl
+} from '../../../../../../Redux/Action/filterAction'
+import charger from '../../../../../../assets/images/charger.svg'
+import styles from '../../../../layout.module.css';
+import ResetButton from '../ResetButton'
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
