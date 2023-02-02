@@ -1,5 +1,6 @@
 import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { CheckIsItAccessible } from "../../Helper";
 
 export const FilterZoneGroupModal = ({
   CustomersOptions,
@@ -21,7 +22,7 @@ export const FilterZoneGroupModal = ({
       </div>
       <div className="filter-body">
         <Row>
-          <Col lg={12}>
+          {CheckIsItAccessible("assignCustomer","customer") && <Col lg={12}>
             <Form.Label>Customer(s)</Form.Label>
             <CustomMultiSelect
               options={CustomersOptions}
@@ -30,7 +31,7 @@ export const FilterZoneGroupModal = ({
               onSelect={(data) => setCustomersFilter(data)}
               onRemove={(data) => setCustomersFilter(data)}
             />
-          </Col>
+          </Col>}
           <Col lg={12}>
             <Form.Group className=" " controlId="">
               <Form.Label>Zone(s)</Form.Label>
