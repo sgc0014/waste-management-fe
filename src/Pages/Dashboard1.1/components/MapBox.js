@@ -495,7 +495,7 @@ export default function MapBox() {
           </Typography>
         </Grid>
       </Grid>
-      {isLoaded ? (
+      {isLoaded && !loading ? (
         <GoogleMap
           mapContainerStyle={containerStyle}
           center={center}

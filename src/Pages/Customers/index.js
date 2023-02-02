@@ -590,7 +590,7 @@ function Customers() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={12}>
+                      {/* <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Zone </Form.Label>
                           <CustomMultiSelect
@@ -603,7 +603,7 @@ function Customers() {
                             disable={ActionType === "view"}
                           />
                         </Form.Group>
-                      </Col>
+                      </Col> */}
 
                       <p className="model-fields-title">Contact information</p>
                       <Col lg={6}>

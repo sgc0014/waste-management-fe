@@ -209,7 +209,7 @@ export const fetchMarkerFail = (data) => ({
 });
 export const fetchMarkerSuccess = (data) => ({
   type: FETCH_MARKER,
-  payload: data
+  payload: uniqBy(data, 'EVENT_ID')
 });
 export const fetchMapCluster = (data) => ({
   type: FETCH_MARKER_CLUSTER,
