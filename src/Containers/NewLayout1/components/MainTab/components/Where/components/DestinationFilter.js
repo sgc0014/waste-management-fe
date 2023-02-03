@@ -1,39 +1,31 @@
-import { Favorite, FavoriteBorder } from '@mui/icons-material';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import CloseIcon from '@mui/icons-material/Close';
+import { default as Close, default as CloseIcon } from '@mui/icons-material/Close';
 import DirectionsCarFilledIcon from '@mui/icons-material/DirectionsCarFilled';
+import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import DoneIcon from '@mui/icons-material/Done';
 import FmdGoodIcon from '@mui/icons-material/FmdGood';
 import SearchIcon from '@mui/icons-material/Search';
 import {
   Button,
-  Checkbox,
-  FormControl,
   Grid,
   IconButton,
   InputAdornment,
-  InputLabel,
-  ListItemText,
-  MenuItem,
   Typography as MuiTypography,
-  OutlinedInput,
-  Select,
   TextField,
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
+import { isEmpty } from 'lodash';
+import moment from 'moment';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router-dom';
+import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
+import darkBar from '../../../../../../../assets/images/darkBar.svg';
 import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
 import successCharger from '../../../../../../../assets/images/successCharger.svg';
-import darkBar from '../../../../../../../assets/images/darkBar.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
-import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-import { useLocation, useSearchParams } from 'react-router-dom';
-import moment from 'moment';
-import Close from '@mui/icons-material/Close';
-import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
-import { isEmpty } from 'lodash';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -83,13 +75,15 @@ function DestinationFilter({
   selectedVechile,
   setSelectedCity,
   setSelectedZone,
-  setSelectedVechile
+  setSelectedVechile,
+  selectedLocation,
+  setSelectedLocation
 }) {
   const [searchCity, setSearchCity] = useState('');
   const [searchZone, setSearchZone] = useState('');
   const [searchVechile, setSearchVechile] = useState('');
 
-  const { destinations, zones, locations: vechiles, favoriteList } = useSelector(
+  const { destinations, zones, locations, favoriteList } = useSelector(
     (state) => state.filterReducer
   );
 
@@ -107,7 +101,8 @@ function DestinationFilter({
         )
       );
     } else {
-      setSelectedVechile(
+
+      setSelectedLocation(
         value?.filter((el) =>
           el?.toLowerCase().includes(searchVechile.toLowerCase())
         )
@@ -162,7 +157,7 @@ function DestinationFilter({
                 endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
               >
                 <Typography5 sx={{ color: '#717171' }}>
-                  Select City, Zone, Vehicle
+                  Select City, Zone, Location
                 </Typography5>
               </Button>
             </Box>
@@ -206,10 +201,10 @@ function DestinationFilter({
           </Grid>
           <Grid item xs={4} sx={{ paddingRight: '15px' }}>
             <VehicleSection
-              selectedVechile={selectedVechile}
-              vechiles={vechiles}
+              selectedVechile={selectedLocation}
+              vechiles={locations}
               searchVechile={searchVechile}
-              setSelectedVechile={setSelectedVechile}
+              setSelectedVechile={setSelectedLocation}
               handleSelectAll={handleSelectAll}
               setSearchVechile={setSearchVechile}
             />
@@ -625,7 +620,7 @@ const VehicleSection = ({
         value={searchVechile}
         setValue={setSearchVechile}
         flexDirection={'column'}
-        header={'Select Vechile'}
+        header={'Select Location'}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedVechile}
@@ -677,7 +672,7 @@ const VehicleSection = ({
                       : 'none'
                   }}
                 >
-                  <DirectionsCarFilledIcon
+                  <FlagOutlinedIcon
                     sx={{
                       color: selectedVechile.includes(item)
                         ? 'success.main'
@@ -712,7 +707,7 @@ const VehicleSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedVechile.length} Vehicle selected :{' '}
+          {selectedVechile.length} Location selected :{' '}
           {selectedVechile?.join(',')}
         </Typography5>
       </Box>

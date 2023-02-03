@@ -49,7 +49,7 @@ const initialState = {
   userFilterData: null,
   locationsData: []
   ,
-  locations:[],
+  locations: [],
   cityData: [],
 
   filterBy: [
@@ -104,6 +104,7 @@ const initialState = {
   selectedCity: [],
   selectedZone: [],
   selectedVechile: [],
+  selectedLocation: [],
   selectedRange: {
     name: 'Last Year'
   },

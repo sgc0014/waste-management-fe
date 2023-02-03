@@ -75,7 +75,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   selectedVechile,
   setSelectedCity,
   setSelectedZone,
-  setSelectedVechile
+  setSelectedVechile,
+  selectedLocation, setSelectedLocation,
+
 }) {
   const anchorRef = React.useRef(null);
 
@@ -111,8 +113,8 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               <Typography2 color="black">
                 {inWords(selectedCity.length)} ({selectedCity.length}) City,{' '}
                 {inWords(selectedZone.length)} ({selectedZone.length}) Zone,{' '}
-                {inWords(selectedVechile.length)} ({selectedVechile.length})
-                Vehicle
+                {inWords(selectedLocation.length)} ({selectedLocation.length})
+                Location
               </Typography2>
             ) : (
               <Typography1 color="black">{'Search Destination'}</Typography1>
@@ -158,6 +160,8 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
                   setSelectedCity={setSelectedCity}
                   setSelectedZone={setSelectedZone}
                   setSelectedVechile={setSelectedVechile}
+                  selectedLocation={selectedLocation}
+                  setSelectedLocation={setSelectedLocation}
                 />
                 {/* <Box textAlign={'end'}>
                   <Button endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}>
