@@ -58,26 +58,6 @@ export const AddZoneGroupModal = ({
                 </FloatingLabel>
               </Form.Group>
             </Col>
-            <Col lg={12} className="hide-option-preview">
-              <Form.Group
-                className="mb-3 zone-type-created add-location-field"
-                controlId=""
-              >
-                <Form.Label>
-                  Add Zone(s)<span className="require-star">*</span>
-                </Form.Label>
-                <CustomMultiSelect
-                  options={zoneGorups}
-                  displayValue="name"
-                  selectedValues={locationTypeGroupLocation}
-                  onSelect={(data) => setLocationTypeGroupLocation(data)}
-                  // onRemove={(data) =>
-                  //   setLocationTypeGroupLocation(data)
-                  // }
-                />
-              </Form.Group>
-            </Col>
-
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
                 <Form.Label>Assign Customer(s)</Form.Label>
@@ -90,6 +70,25 @@ export const AddZoneGroupModal = ({
                 />
               </Col>
             )}
+            <Col lg={12} className="hide-option-preview">
+              <Form.Group
+                className=" zone-type-created add-location-field"
+                controlId=""
+              >
+                <Form.Label>
+                  Add Zone(s)<span className="require-star">*</span>
+                </Form.Label>
+                <CustomMultiSelect
+                  options={zoneGorups}
+                  displayValue="name"
+                  selectedValues={locationTypeGroupLocation}
+                  onSelect={(data) => setLocationTypeGroupLocation(data)}
+                // onRemove={(data) =>
+                //   setLocationTypeGroupLocation(data)
+                // }
+                />
+              </Form.Group>
+            </Col>
           </Row>
         </Form>
       </Modal.Body>

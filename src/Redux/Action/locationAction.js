@@ -55,18 +55,18 @@ export const getAllLocation = (allLocation) => {
 
 export const getLocationByCustomer =
   (customer_id) =>
-  (dispatch) => {
-    var baseurl =
-      `/location/allLocationsByCustomer/${customer_id}`;
-    axios
-      .get(baseurl)
-      .then((response) => {
-        return dispatch({
-          type: GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
-          payload: response?.data?.results,
+    (dispatch) => {
+      var baseurl =
+        `/location/allLocationsByCustomer/${customer_id}`;
+      axios
+        .get(baseurl)
+        .then((response) => {
+          return dispatch({
+            type: GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
+            payload: response?.data?.results,
+          });
         });
-      });
-  };
+    };
 
 
 export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
@@ -84,16 +84,17 @@ export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
 // Get location group lists
 export const getLocationGroupsList =
   (page, page_size, queryString = "", searchString = "") =>
-    (dispatch) =>{
+    (dispatch) => {
       const pageNo = (page - 1) * page_size;
       axios
         .get(
           `/location/allLocationGroups/?` +
-            queryString +
-            (searchString ? `&q=${searchString}` : ``) +
-            (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+          queryString +
+          (searchString ? `&q=${searchString}` : ``) +
+          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
         )
-        .then((response) => dispatch(getAllLocationGroups(response.data)));}
+        .then((response) => dispatch(getAllLocationGroups(response.data)));
+    }
 
 export const getAllLocationGroups = (allLocationGroups) => {
   return { type: GET_ALL_LOCATION_GROUP_DETAIL, payload: allLocationGroups };
@@ -102,21 +103,21 @@ export const getAllLocationGroups = (allLocationGroups) => {
 // Get location types
 export const getLocationTypesList =
   (page, page_size, queryString = "", searchString = "") =>
-    (dispatch) =>
-      {
-        const pageNo = (page - 1) * page_size;
-        axios
-          .get(
-            page || page_size || queryString || searchString
-              ? "/location/allLocationTypes/?" +
-                  queryString +
-                  (searchString ? `&q=${searchString}` : ``) +
-                  (page || page_size
-                    ? `&page=${pageNo}&page_size=${page_size}`
-                    : ``)
-              : "/location/allLocationTypes"
-          )
-          .then((response) => dispatch(getAllLocationTypes(response.data))); }
+    (dispatch) => {
+      const pageNo = (page - 1) * page_size;
+      axios
+        .get(
+          page || page_size || queryString || searchString
+            ? "/location/allLocationTypes/?" +
+            queryString +
+            (searchString ? `&q=${searchString}` : ``) +
+            (page || page_size
+              ? `&page=${pageNo}&page_size=${page_size}`
+              : ``)
+            : "/location/allLocationTypes"
+        )
+        .then((response) => dispatch(getAllLocationTypes(response.data)));
+    }
 
 export const getAllLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };

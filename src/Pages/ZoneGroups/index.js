@@ -38,6 +38,7 @@ import { FilterZoneGroupModal } from "./FilterZoneGroupModal.js";
 import { SingleDeleteZoneModal } from "./SingleDeleteZoneModal.js";
 import { MultipleDeleteZoneModal } from "./MultipleDeleteZoneModal.js";
 import { ZoneGroupList } from "./ZoneGroupList.js";
+import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
 let PageSize = 10;
 
 function ZoneGroup() {
@@ -413,6 +414,25 @@ function ZoneGroup() {
       dispatch(getZoneGroupList(page, PageSize));
     }
   }
+
+
+  useEffect(() => {
+    if (Customers && Customers.length) {
+      const customerIds = Customers.map((customer) => customer.id);
+      dispatch(allZoneByCustomer(customerIds));
+    } else {
+      dispatch(getZoneList());
+    }
+  }, [Customers, EditCustomers])
+
+  useEffect(() => {
+    if ( && EditCustomers.length) {
+      const customerIds = EditCustomers.map((customer) => customer.id);
+      dispatch(allZoneByCustomer(customerIds));
+    } else {
+      dispatch(getZoneList());
+    }
+  }, [EditCustomers])
 
   return (
     <LayoutContainer>

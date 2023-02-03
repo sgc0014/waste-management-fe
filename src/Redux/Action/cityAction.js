@@ -27,6 +27,8 @@ import {
   POST_ADD_CITY_CONTACT_REQUEST,
   DELETE_CITY_CONTACT_REQUEST,
   PUT_UPDATE_CITY_CONTACT_REQUEST,
+
+  GET_ALL_CITY_REQUEST_FAIL,
 } from "./types.js";
 
 // Get one city details
@@ -128,6 +130,15 @@ export const getAllCities = (page, page_size, queryString = "", searchString = "
   axios
     .get(baseurl)
     .then((response) => dispatch(getAllCitiesResponse(response.data)));
+};
+
+export const getAllCitiesByCustomer = (customerIds = []) => (dispatch) => {
+  dispatch(getAllCitiesRequest());
+  let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}`;
+  axios
+    .get(baseurl)
+    .then((response) => ({ type: GET_ALL_CITIES, payload: response.data }))
+    .catch((error) => ({ type: GET_ALL_CITY_REQUEST_FAIL, payload: error.response }));
 };
 
 export const getAllCitiesResponse = (allCities) => {
