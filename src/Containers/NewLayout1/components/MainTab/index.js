@@ -48,6 +48,7 @@ function MainTab({ toggleExpand, expand,
   stateIsFlexible, setStateIsFlexible,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
+  stateSelectedLocation, setSelectedLocation,
   handleFilter
 }) {
 
@@ -120,6 +121,7 @@ function MainTab({ toggleExpand, expand,
             stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
             setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
             stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+            stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
 
 
           />
