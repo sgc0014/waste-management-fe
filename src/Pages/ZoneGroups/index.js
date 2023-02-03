@@ -426,7 +426,7 @@ function ZoneGroup() {
   }, [Customers, EditCustomers])
 
   useEffect(() => {
-    if ( && EditCustomers.length) {
+    if (EditCustomers && EditCustomers.length) {
       const customerIds = EditCustomers.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
     } else {
