@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import DoneIcon from '@mui/icons-material/Done'
 import ResetButton from '../../ResetButton'
 import CollapseList from './CollapseList'
+import { setFilter, setFilterControl } from '../../../../../../../Redux/Action/filterAction'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -28,16 +29,34 @@ const ClassesComponent = ({
   stateSelectedMeasure,
   setSelectedMeasure
 }) => {
-  const { vechiles, measureOptions, capacityOptions, binColorOptions, binSizeOptions, binPositionOptions } = useSelector(state => state.filterReducer)
+  const filterState = useSelector(state => state.filterReducer)
+  const { filterControl: {
+    totalLifts,
+    totalBins,
+    binPosition,
+    binSize,
+    binColor,
+    binCapacity,
+    selectedCapacityOptions,
+    selectBinPositionOptions,
+    selectBinColorOptions,
+    selectBinSizeOptions,
+  }, measureOptions, capacityOptions, binColorOptions, binSizeOptions, binPositionOptions } = filterState
   const dispatch = useDispatch()
   const checkifAlreadyExists = value => stateSelectedMeasure.includes(value)
 
-
   const [enableTab, setEnableTab] = useState(null)
 
-  const handleAddVechile = vechile => {
+  const handleAddVechile = (option, showOnlyName) => {
+    dispatch(setFilter({ name: showOnlyName, value: [...filterState[showOnlyName], option] }));
+
+
+
   }
-  const handleRemoveVechile = vechile => {
+  const handleRemoveVechile = (option, showOnlyName) => {
+    dispatch(setFilter({ name: showOnlyName, value: filterState[showOnlyName].filter(el => el !== option) }));
+
+
   }
   const handleSetTab = (value) => {
     console.log('enableTab', value)
@@ -46,11 +65,18 @@ const ClassesComponent = ({
   }
 
   const handleAddParentData = (option) => {
+    console.log(option)
+    dispatch(setFilterControl({
+      [option?.filterName]: true
+    }))
     setSelectedMeasure([...stateSelectedMeasure, option?.value])
   }
 
   const handleRemoveParentData = (option) => {
     console.log(['as'])
+    dispatch(setFilterControl({
+      [option?.filterName]: false
+    }))
     setSelectedMeasure(
       stateSelectedMeasure?.filter(
         value => value !== option?.value
@@ -60,35 +86,55 @@ const ClassesComponent = ({
 
 
 
-
   const newOptions = measureOptions?.map(el => {
     if (el?.name?.toLowerCase().includes('capacity')) {
       return {
         ...el,
-        options: capacityOptions
+        options: capacityOptions,
+        filterName: 'binCapacity',
+        filterValue: binCapacity,
+        showOnlyName: 'selectedCapacityOptions'
+
       }
     }
     if (el?.name?.toLowerCase().includes('position')) {
       return {
         ...el,
-        options: binPositionOptions
+        options: binPositionOptions,
+        filterName: 'binPosition',
+        filterValue: binPosition,
+        showOnlyName: 'selectBinPositionOptions'
+
+
       }
     }
     if (el?.name?.toLowerCase().includes('size')) {
       return {
         ...el,
-        options: binSizeOptions
+        options: binSizeOptions,
+        filterName: 'binSize',
+        filterValue: binSize,
+        showOnlyName: 'selectBinSizeOptions'
+
+
       }
     }
     if (el?.name?.toLowerCase().includes('color')) {
       return {
         ...el,
-        options: binColorOptions
+        options: binColorOptions,
+        filterName: 'binColor',
+        filterValue: binColor,
+        showOnlyName: 'selectBinColorOptions'
+
+
       }
     }
     return el
   }
   )
+
+
   return (
     <Box>
       <ResetButton handleReset={handleReset} />
@@ -96,14 +142,15 @@ const ClassesComponent = ({
       <Box display={'flex'} flexDirection={'column'}>
         {newOptions.map(option => (
           <CollapseList
-            selectedData={[]}
-            handleAddData={handleAddVechile}
-            handleRemoveData={handleRemoveVechile}
+            displaySelectedValue
+            selectedData={filterState[option?.showOnlyName]}
+            handleAddData={(data) => handleAddVechile(data, option?.showOnlyName)}
+            handleRemoveData={(data) => handleRemoveVechile(data, option?.showOnlyName)}
             enableTab={enableTab}
             handleReset={handleReset}
             title={option?.name}
             handleSetTab={handleSetTab}
-            data={option?.options?.map(el => el?.name)}
+            data={option?.options}
             activeTab={option?.name}
             handleAddParentData={() => handleAddParentData(option)}
             handleRemoveParentData={() => handleRemoveParentData(option)}

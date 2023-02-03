@@ -77,9 +77,9 @@ const CollapseList = ({
             <Typography1 sx={{ fontWeight: 400 }} color={'grey1.main'}>
               ({selectedData.length} Selected)
             </Typography1>
-            <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
+            {/* <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
               Apply
-            </Button>
+            </Button> */}
           </Box>
           <Box width={'100%'} pb={'10px'}>
             <TextField
@@ -108,12 +108,18 @@ const CollapseList = ({
           >
             {data &&
               data
-                .filter(el => el?.toLowerCase().includes(search.toLowerCase()))
+                .filter(el => el?.name ?
+                  el?.name.toLowerCase().includes(search.toLowerCase())
+                  :
+                  el.toLowerCase().includes(search.toLowerCase()
+                  )
+                )
                 .map(vechile => {
-                  const selected = selectedData.includes(vechile)
+                  const selected = selectedData.includes(vechile?.name ?? vechile)
+                  const label = vechile?.name ?? vechile;
                   return (
                     <Box
-                      key={vechile}
+                      key={label}
                       width={'100%'}
                       display={'flex'}
                       alignItems={'center'}
@@ -122,7 +128,7 @@ const CollapseList = ({
                       borderBottom={'1px solid #E2E2E2'}
                     >
                       <Typography3 active={selected}>
-                        {vechile}
+                        {vechile?.value ?? vechile}
                         {selected && (
                           <DoneIcon
                             fontSize='small'
@@ -134,7 +140,7 @@ const CollapseList = ({
                         <IconButton
                           disabled={selected}
                           onClick={() => {
-                            handleAddData(vechile)
+                            handleAddData(label)
                           }}
                           sx={{
                             border: '1px solid #5E5E5E',
@@ -147,7 +153,7 @@ const CollapseList = ({
                         <IconButton
                           disabled={!selected}
                           onClick={() => {
-                            handleRemoveData(vechile)
+                            handleRemoveData(label)
                           }}
                           sx={{
                             border: '1px solid #5E5E5E',
@@ -186,14 +192,14 @@ const CollapseList = ({
                 <Typography1
                   component={'span'}
                   sx={{ fontWeight: 400 }}
-                  color={selectedData.length > 0 ? 'success.main' : 'grey1.main'}
+                  color={parentSelected ? 'success.main' : 'grey1.main'}
                 >
                   {selectedData.length > 0
                     ? `(${selectedData.length})`
                     : ''}
                 </Typography1>
               </Typography3>
-              {selectedData.length === 0 && <ArrowForwardIos
+              {<ArrowForwardIos
                 sx={{
                   width: '12px',
                   height: '12px',
