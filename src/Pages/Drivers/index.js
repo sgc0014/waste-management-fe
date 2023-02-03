@@ -33,8 +33,9 @@ import {
   updateSingleDriver,
   deleteMultipleDriver,
   getAllCreatedByOfDriver,
+  getAllDriverByCustomer,
 } from "../../Redux/Action/driverAction";
-import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import { getAllVehicleByCustomer, getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
@@ -110,6 +111,7 @@ function Drivers() {
     createdByOfDriverList
   } = useSelector((state) => state.driverReducer);
   const { total = 0, page = 1 } = allDrivers
+
   useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
     setPaginationMode("search")
@@ -511,6 +513,24 @@ function Drivers() {
     } else setShowFilterModal1(false);
   }
 
+  useEffect(() => {
+    if (Customers && Customers.length) {
+      const customerIds = Customers.map((customer) => customer.id);
+      dispatch(getAllVehicleByCustomer(customerIds))
+    } else {
+      dispatch(getAllVehicles())
+    }
+  }, [Customers])
+
+  useEffect(() => {
+    if (EditDriverCustomer && EditDriverCustomer.length) {
+      const customerIds = EditDriverCustomer.map((customer) => customer.id);
+      dispatch(getAllVehicleByCustomer(customerIds))
+    } else {
+      dispatch(getAllVehicles())
+    }
+  }, [EditDriverCustomer])
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -563,18 +583,18 @@ function Drivers() {
                           </div>
                           <div className="filter-body filterScroll">
                             <Row>
-                            {CheckIsItAccessible("assignCustomer", "customer") && (
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <CustomMultiSelect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                              </Col>
-                            )}
+                              {CheckIsItAccessible("assignCustomer", "customer") && (
+                                <Col lg={12}>
+                                  <Form.Label>Customer(s)</Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={CustomersFilter}
+                                    onSelect={(data) => setCustomersFilter(data)}
+                                    onRemove={(data) => setCustomersFilter(data)}
+                                  />
+                                </Col>
+                              )}
                               <Col lg={12}>
                                 <Form.Label>Vehicle</Form.Label>
                                 <CustomMultiSelect
@@ -686,7 +706,7 @@ function Drivers() {
                           <Button
                             className="btn-fill"
                             variant=""
-                            onClick={() => {}}
+                            onClick={() => { }}
                           >
                             Apply
                           </Button>
@@ -828,6 +848,25 @@ function Drivers() {
                               </Form.Group>
                             </Col>
                             <Col lg={12}>
+                              {CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && (
+                                  <>
+                                    <br />
+                                    <Form.Group className="" controlId="">
+                                      <Form.Label>Assign Customer(s)</Form.Label>
+                                      <CustomMultiSelect
+                                        options={CustomersOptions}
+                                        displayValue="name"
+                                        selectedValues={Customers}
+                                        onSelect={(data) => setCustomers(data)}
+                                        onRemove={(data) => setCustomers(data)}
+                                      // disable={ActionType=='view'}
+                                      />
+                                    </Form.Group>
+                                  </>
+                                )}
                               <Form.Group className="" controlId="">
                                 <Form.Label>Assign Vehicle(s)</Form.Label>
                                 <div className="custom-search">
@@ -840,25 +879,6 @@ function Drivers() {
                                   />
                                 </div>
                               </Form.Group>
-                              {CheckIsItAccessible(
-                                "assignCustomer",
-                                "customer"
-                              ) && (
-                                <>
-                                  <br />
-                                  <Form.Group className="" controlId="">
-                                    <Form.Label>Assign Customer(s)</Form.Label>
-                                    <CustomMultiSelect
-                                      options={CustomersOptions}
-                                      displayValue="name"
-                                      selectedValues={Customers}
-                                      onSelect={(data) => setCustomers(data)}
-                                      onRemove={(data) => setCustomers(data)}
-                                      // disable={ActionType=='view'}
-                                    />
-                                  </Form.Group>
-                                </>
-                              )}
                             </Col>
                           </Row>
                         </Form>
@@ -985,14 +1005,14 @@ function Drivers() {
                                       "delete",
                                       "driver"
                                     ) && (
-                                      <Dropdown.Item
-                                        onClick={() => {
-                                          EditViewGroup("delete", data.id);
-                                        }}
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          onClick={() => {
+                                            EditViewGroup("delete", data.id);
+                                          }}
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1119,6 +1139,22 @@ function Drivers() {
                 <Row>
                   {!viewAction && editAction ? (
                     <Col lg={12}>
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
+                        <>
+                          <Form.Group className="" controlId="">
+                            <Form.Label>Assign Customer(s)</Form.Label>
+                            <CustomMultiSelect
+                              options={CustomersOptions}
+                              displayValue="name"
+                              selectedValues={EditDriverCustomer}
+                              onSelect={(data) => setEditDriverCustomer(data)}
+                              onRemove={(data) => setEditDriverCustomer(data)}
+                              disable={viewAction}
+                            />
+                          </Form.Group>
+                          <br />
+                        </>
+                      )}
                       <Form.Group className="" controlId="">
                         <Form.Label>Assign Vehicle(s)</Form.Label>
                         <div className="custom-search">
@@ -1131,22 +1167,6 @@ function Drivers() {
                           />
                         </div>
                       </Form.Group>
-                      {CheckIsItAccessible("assignCustomer", "customer") && (
-                        <>
-                          <br />
-                          <Form.Group className="" controlId="">
-                            <Form.Label>Assign Customer(s)</Form.Label>
-                            <CustomMultiSelect
-                              options={CustomersOptions}
-                              displayValue="name"
-                              selectedValues={EditDriverCustomer}
-                              onSelect={(data) => setEditDriverCustomer(data)}
-                              onRemove={(data) => setEditDriverCustomer(data)}
-                              disable={viewAction}
-                            />
-                          </Form.Group>
-                        </>
-                      )}
                     </Col>
                   ) : (
                     ""
@@ -1195,8 +1215,8 @@ function Drivers() {
                 </Button>
               )}
               {viewAction &&
-              !editAction &&
-              CheckIsItAccessible("edit", "driver") ? (
+                !editAction &&
+                CheckIsItAccessible("edit", "driver") ? (
                 <Button
                   className="btn-fill"
                   variant=""

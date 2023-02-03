@@ -21,6 +21,8 @@ import {
 import {
   getAllVehicles,
   getAllVehicleGroups,
+  getAllVehicleByCustomer,
+  getAllVehicleGroupByCustomer,
 } from "../../Redux/Action/fleetAction.js";
 import { handleShowLoader } from "../../Redux/Action/contractAction.js";
 import { useDispatch, useSelector } from "react-redux";
@@ -112,8 +114,7 @@ const Zones = () => {
     setSelectedVehicles([]);
     setSelectedVehicleGroups([]);
     setCustomers([]);
-    CheckIsItAccessible("assignCustomer", "customer") &&dispatch(getAllCustomers());
-    dispatch(getAllVehicles());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     dispatch(getZoneTypesList());
     dispatch(getAllVehicleGroups());
     handleShow();
@@ -240,7 +241,7 @@ const Zones = () => {
     dispatch(getZoneTypesList());
     dispatch(getSingleZone(id));
     dispatch(getAllVehicles());
-    CheckIsItAccessible("assignCustomer", "customer") &&dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     dispatch(getAllVehicleGroups());
   };
 
@@ -458,11 +459,33 @@ const Zones = () => {
   const handleZoneFilterModal = () => {
     if (!ZoneFilterModal) {
       setZoneFilterModal(true);
-      CheckIsItAccessible("assignCustomer", "customer") &&dispatch(getAllCustomers());
+      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
       dispatch(getAllCreatedByZone());
       dispatch(getZoneTypesList());
     } else setZoneFilterModal(false);
   };
+
+  useEffect(() => {
+    if (Customers && Customers.length) {
+      const customerIds = Customers.map((customer) => customer.id);
+      dispatch(getAllVehicleByCustomer(customerIds));
+      dispatch(getAllVehicleGroupByCustomer(customerIds));
+    } else {
+      dispatch(getAllVehicles());
+      dispatch(getAllVehicleGroups());
+    }
+  }, [Customers])
+
+  useEffect(() => {
+    if (EditCustomers && EditCustomers.length) {
+      const customerIds = EditCustomers.map((customer) => customer.id);
+      dispatch(getAllVehicleByCustomer(customerIds));
+      dispatch(getAllVehicleGroupByCustomer(customerIds));
+    } else {
+      dispatch(getAllVehicles());
+      dispatch(getAllVehicleGroups());
+    }
+  }, [EditCustomers])
 
   // ===============================End Zone Add================================
   return (

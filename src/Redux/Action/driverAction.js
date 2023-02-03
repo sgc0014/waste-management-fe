@@ -12,10 +12,18 @@ import {
   GET_ALL_CREATEDBY_OF_DRIVER_START,
   GET_ALL_CREATEDBY_OF_DRIVER_ERROR,
   GET_ALL_CREATEDBY_OF_DRIVER_SUCCESS,
+
+  GET_ALL_DRIVER_REQUEST_FAIL
 } from "../Action/types";
 
-//ADD NEW DRIVER
+export const getAllDriverByCustomer = (customerIds = []) => (dispatch) => {
+  axios
+    .get(`/fleet/allDriverByCustomer/${customerIds.join(",")}`)
+    .then((response) => dispatch(getAllDrivers(response.data)))
+    .catch((error) => ({ type: GET_ALL_DRIVER_REQUEST_FAIL, payload: error.response }));
+}
 
+//ADD NEW DRIVER
 const addNewDriverRequest = () => ({
   type: ADD_DRIVER_REQUEST,
 });
@@ -40,16 +48,17 @@ export const saveDriver = (data) => (dispatch) => {
 };
 
 //GET ALL DRIVERS
-export const getDrivers = (page, page_size, queryString = "", searchString = "") => (dispatch) =>{
+export const getDrivers = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
   const pageNo = (page - 1) * page_size;
   axios
     .get(
       `/fleet/allDriver/?` +
-        queryString +
-        (searchString ? `&q=${searchString}` : ``) +
-        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      queryString +
+      (searchString ? `&q=${searchString}` : ``) +
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
     )
-    .then((response) => dispatch(getAllDrivers(response.data)));}
+    .then((response) => dispatch(getAllDrivers(response.data)));
+}
 
 export const getAllDrivers = (allDrivers) => {
   return { type: GET_ALL_DRIVER, payload: allDrivers };
