@@ -294,7 +294,7 @@ export default function MapBox() {
   } = useSelector((state) => state.filterReducer);
 
   React.useEffect(() => {
-    if (zoom < 9) {
+    if (zoom < 10) {
       setAllMarkers(stateCluster);
       setCityMode(true);
       setSelectedMarker(null);
@@ -354,7 +354,7 @@ export default function MapBox() {
   const onUnmount = (map) => {
     setMap(null);
   };
-
+  console.log(zoom)
   function handleZoomChanged(e) {
     setZoom(this.getZoom());
   }
@@ -422,14 +422,14 @@ export default function MapBox() {
               bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
             });
             map.fitBounds(bounds);
-            setZoom(9);
+            setZoom(10);
           } else {
 
             data.slice(0, 1).forEach((pos) => {
               bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
             });
             map.fitBounds(bounds);
-            setZoom(9);
+            setZoom(10);
           }
 
         }
