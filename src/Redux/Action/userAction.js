@@ -44,7 +44,8 @@ import {
   GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS,
   GET_ALL_CUSTOMER_NAME_LIST_START,
   GET_ALL_CUSTOMER_NAME_LIST_ERROR,
-  GET_ALL_CUSTOMER_NAME_LIST_SUCCESS
+  GET_ALL_CUSTOMER_NAME_LIST_SUCCESS,
+  GET_ALL_CREATED_BY_USER_LIST_SUCCESS
 } from "./types.js";
 
 // Get all customers
@@ -93,12 +94,12 @@ export const getAllCustomerNamesList = () => (dispatch) => {
 };
 
 // Get all customer Users
-export const getAllCustomerUsers = (page, pageSize) => (dispatch) => {
+export const getAllCustomerUsers = (page, pageSize, queryString) => (dispatch) => {
   const pageNo = (page - 1) * pageSize;
   axios
     .get(
       page || pageSize
-        ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}`
+        ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}${queryString}`
         : `/contract/listContractUsers/`
     )
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
@@ -106,6 +107,20 @@ export const getAllCustomerUsers = (page, pageSize) => (dispatch) => {
 
 export const getAllCustomerUsersResponse = (allCustomerUsers) => {
   return { type: GET_ALL_CUSTOMER_USERS, payload: allCustomerUsers };
+};
+
+// Get all created by users
+export const getAllCreatedByUsers = () => (dispatch) => {
+  axios
+    .get(`/contract/allUserofContractuser`)
+    .then((response) => dispatch(getAllCreatedByUserList(response.data)));
+};
+
+export const getAllCreatedByUserList = (allUser) => {
+  return {
+    type: GET_ALL_CREATED_BY_USER_LIST_SUCCESS,
+    payload: allUser,
+  };
 };
 
 // Get all service provider admins
