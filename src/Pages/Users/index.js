@@ -35,6 +35,7 @@ import {
   getAllServiceProviderAdmins,
   getAllCustomerAdmins,
   getAllCustomerNamesList,
+  getAllCreatedByUsers,
 } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -58,8 +59,10 @@ const Users = () => {
     successDeleteSelectedUser,
     allCustomerNamesList,
     total,
+    getAllCreatedByUser,
   } = useSelector((state) => state.userReducer);
 
+  console.log("getAllCreatedByUser---->", getAllCreatedByUser,"----\n", allRoles);
   // const [InviteUserShow, setShow] = useState(false);
   const [addUserShow, setAddShow] = useState(false);
   // const [userView, userSetShow] = useState(false);
@@ -68,6 +71,8 @@ const Users = () => {
   const [selectAllUsers, setselectAllUsers] = useState(false);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [RoleByFilter, setRoleByFilter] = useState("");
   // const [editUserShow, editUserSetShow] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [FirstName, setFirstName] = useState("");
@@ -84,6 +89,7 @@ const Users = () => {
   const [SelectedUsers, setSelectedUsers] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [RoleVal, setRoleVal] = useState("");
+  const [queryString, setQueryString] = useState("");
 
   // const editUserHandleClose = () => editUserSetShow(false);
   // const editUserHandleShow = () => editUserSetShow(true);
@@ -104,6 +110,10 @@ const Users = () => {
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   };
 
+  useEffect(()=>{
+    dispatch(getAllCreatedByUsers());
+    dispatch(getAllRoles());
+  },[])
   useEffect(() => {
     dispatch(getAllCustomerUsers(currentPage, PageSize));
     dispatch(getAllCustomerAdmins());
@@ -343,6 +353,19 @@ const Users = () => {
     dispatch(deleteSelectedUsers(Ids));
   };
 
+    const applyFilter = () => {
+     let queryString = "";
+      if (CreatedByFilter !== "") {
+        queryString += "&created_by=" + CreatedByFilter;
+      }
+      if (RoleByFilter !== "") {
+        queryString += "&role=" + RoleByFilter;
+      }
+      setQueryString(queryString);
+      dispatch(getAllCustomerUsers(1, PageSize,queryString));
+      setShowFilterModal(false);
+    };
+
   useEffect(() => {
     if (successDeleteSelectedUser === 204) {
       toast.success("Selected users Deleted Successfully!");
@@ -392,25 +415,42 @@ const Users = () => {
                           </div>
                           <div className="filter-body">
                             <Row>
+                              <Col lg={12} className="">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={CreatedByFilter}
+                                  onChange={(e) =>
+                                    setCreatedByFilter(e.target.value)
+                                  }
+                                >
+                                  <option value="">Select Created By</option>
+                                  {getAllCreatedByUser?.map((data) => (
+                                    <option value={data?.id}>
+                                      {data?.username}
+                                    </option>
+                                  ))}
+                                </Form.Select>
+                              </Col>
                               <Col lg={12}>
                                 <Form.Group className=" " controlId="">
                                   <Form.Label>
                                     Role
                                     <span className="require-star">*</span>{" "}
                                   </Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Attribute </option>
-                                  </Form.Select>
-                                </Form.Group>
-                              </Col>
-                              <Col lg={12}>
-                                <Form.Group className=" " controlId="">
-                                  <Form.Label>
-                                    Status
-                                    <span className="require-star">*</span>{" "}
-                                  </Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Attribute </option>
+                                  <Form.Select
+                                    aria-label="Default select example"
+                                    defaultValue={RoleByFilter}
+                                    onChange={(e) =>
+                                      setRoleByFilter(e.target.value)
+                                    }
+                                  >
+                                    <option>Select Role </option>
+                                    {allRoles?.results?.map((data) => (
+                                      <option value={data?.id}>
+                                        {data?.name}
+                                      </option>
+                                    ))}
                                   </Form.Select>
                                 </Form.Group>
                               </Col>
@@ -426,7 +466,11 @@ const Users = () => {
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn">
+                              <button
+                                type="button"
+                                class="btn-fill btn"
+                                onClick={applyFilter}
+                              >
                                 Save Place
                               </button>
                             </div>
@@ -492,7 +536,6 @@ const Users = () => {
                         <th>Service Provider</th>
                         <th>Customer</th>
                         <th>Created By</th>
-                        <th>status</th>
                         <th>lAST LOGIN</th>
                         <th>Joined date</th>
                         <th>Actions</th>
@@ -514,12 +557,9 @@ const Users = () => {
                             {data.email}
                           </td>
                           <td>{data?.role?.name}</td>
-                          <td>{data?.service_provider?.name}</td>
+                          <td>{data?.contract?.contract_name}</td>
                           <td>{data?.customer?.customer_name}</td>
                           <td>{data?.created_by?.email}</td>
-                          <td>
-                            <span className="active-status">{data.status}</span>
-                          </td>
                           <td>
                             {moment(data.updated_at).format(
                               "DD-MM-YYYY hh:mm:ss"

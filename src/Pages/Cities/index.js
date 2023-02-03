@@ -1049,7 +1049,7 @@ function Cities() {
                               </Form.Label>
                               <CustomMultiSelect
                                 options={CustomerOptions}
-                                displayValue="customer_name"
+                                displayValue="name"
                                 selectedValues={CityCustomer}
                                 onSelect={(data) => setCityCustomer(data)}
                                 onRemove={(data) => setCityCustomer(data)}
