@@ -1,6 +1,6 @@
 import { Autocomplete, Button, Divider, FormControl, FormLabel, Grid, TextField, Typography } from '@mui/material';
 import { Box, } from '@mui/system';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { filterStart, setFilter } from '../../../../Redux/Action/filterAction';
 
@@ -16,37 +16,44 @@ const MenuProps = {
   }
 };
 
-function FilterMenu({ handleClose, }) {
+function FilterMenu({ handleClose, selectedSort, setSelectedSort }) {
 
-
-  const [selectedSort, setSelectedSort] = React.useState('');
+  const [selectedMenu, setSelectedMenu] = useState('')
 
   const dispatch = useDispatch()
 
+  useEffect(() => {
+    if (selectedSort) {
+      setSelectedMenu(`Top ${selectedSort}`)
+    }
+  }, [selectedSort])
+
+
 
   const handleReset = () => {
-    dispatch(
-      setFilter({
-        name: 'selectedCity',
-        value: []
-      })
-    );
-    dispatch(
-      setFilter({
-        name: 'selectedVechile',
-        value: []
-      })
-    );
-    dispatch(
-      setFilter({
-        name: 'selectedZone',
-        value: []
-      })
-    );
+    setSelectedSort(null)
+    setSelectedMenu('')
+    handleClose()
+
+
   }
   const handleApply = () => {
+    if (!!selectedMenu.length) {
+      if (selectedMenu.includes('6')) {
+        setSelectedSort(6)
+
+      }
+      if (selectedMenu.includes('5')) {
+        setSelectedSort(5)
+
+      }
+      if (selectedMenu.includes('4')) {
+        setSelectedSort(4)
+
+      }
+    }
     handleClose()
-    dispatch(filterStart())
+    // dispatch(filterStart())
   }
 
   const sortOptions = [
@@ -71,9 +78,9 @@ function FilterMenu({ handleClose, }) {
               options={sortOptions}
               autoHighlight
               getOptionLabel={(option) => option}
-              value={selectedSort}
+              value={selectedMenu}
               onChange={(e, value) => {
-                setSelectedSort(value)
+                setSelectedMenu(value)
 
               }}
               renderInput={(params) => (

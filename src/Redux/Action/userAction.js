@@ -234,7 +234,7 @@ export const getForgotPasswordResponse = (ForgotPasswordResponse) => {
 // Get single user
 export const getSingleUser = (id) => (dispatch) =>
   axios
-    .get(`/contract/operateSingleContractUser/${id}/`)
+    .get(`/contract/operateSingleCustomerUser/${id}/`)
     .then((response) => dispatch(getSingleUserResponse(response.data)));
 
 export const getSingleUserResponse = (AddedCustomer) => {
@@ -247,7 +247,7 @@ export const getSingleUserResponse = (AddedCustomer) => {
 // Update single user
 export const updateSingleUser = (id, data) => (dispatch) =>
   axios
-    .put(`/contract/operateSingleContractUser/${id}/`, data)
+    .put(`/contract/operateSingleCustomerUser/${id}/`, data)
     .then((response) => dispatch(getSingleUserUpdateResponse(response.status)));
 
 export const getSingleUserUpdateResponse = (AddedCustomer) => {
@@ -260,7 +260,7 @@ export const getSingleUserUpdateResponse = (AddedCustomer) => {
 // Delete single user
 export const deleteSingleUser = (id) => (dispatch) =>
   axios
-    .delete(`/contract/operateSingleContractUser/${id}/`)
+    .delete(`/contract/operateSingleCustomerUser/${id}/`)
     .then((response) => dispatch(getSingleUserDeleteResponse(response.status)));
 
 export const getSingleUserDeleteResponse = (AddedCustomer) => {
@@ -273,7 +273,7 @@ export const getSingleUserDeleteResponse = (AddedCustomer) => {
 // Delete selected user
 export const deleteSelectedUsers = (ids) => (dispatch) =>
   axios
-    .delete(`/contract/deleteSelectedContractUser/${ids}/`)
+    .delete(`/contract/deleteSelectedCustomerUser/${ids}/`)
     .then((response) => dispatch(getSelectedUserDeleteResponse(response.status)));
 
 export const getSelectedUserDeleteResponse = (AddedCustomer) => {
@@ -455,7 +455,7 @@ export const getSingleRoleUpdatedResponse = (singleCustomers) => {
 // Add customer user
 export const AddCustomerUser = (data) => (dispatch) =>
   axios
-    .post("/contract/addContractUser/", data)
+    .post("/contract/addCustomerUser/", data)
     .then((response) => dispatch(getAddCustomerAddedResponse(response)))
     .catch((error) => dispatch(getAddCustomerAddedResponse(error.response)));
 

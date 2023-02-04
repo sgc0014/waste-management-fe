@@ -173,7 +173,7 @@ const AddGroup = (props) => {
                   />
                 </Form.Group>
               </Col>
-              {CheckIsItAccessible("assignCustomer", "customer") && (
+              {CheckIsItAccessible("assignCustomer", "location_group") && (
                 <Col lg={12} className="my-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
                   <CustomMultiSelect

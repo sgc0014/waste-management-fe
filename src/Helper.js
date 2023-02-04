@@ -1,6 +1,8 @@
 export function CheckIsItAccessible(type, module) {
   var permi = localStorage.getItem("permissions");
   var permissions = JSON.parse(permi);
+  console.log("lol TEst",permissions)
+
   permissions = permissions[module]
   // console.log(permissions['customer'])
   // var role = localStorage.getItem("role");

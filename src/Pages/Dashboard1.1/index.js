@@ -63,7 +63,7 @@ function VechileChart(props) {
     currentValue?.includes('Bins') ? vechileBin : currentValue?.includes('Lift') ? vechileLift : currentValue.includes('Hours') ? vechileWorkingHours : vechileWorkingDays
   return (
     <BarChart
-      title="Vechile Performance"
+      title="Vehicle Performance"
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
@@ -96,10 +96,9 @@ function TotalChart(props) {
 
   const final =
     liftData
-  console.log(_.chain(final).orderBy('value', 'desc').value(), final)
   return (
     <BarChart
-      title="Total Vechile"
+      title="Total Vehicle"
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
@@ -116,6 +115,8 @@ function TotalChart(props) {
 function Dashboard() {
   const dispatch = useDispatch();
   const {
+    isFlexible,
+    selectedDate,
     vechiles,
     selectedRange,
     capacityOptions,
@@ -151,7 +152,7 @@ function Dashboard() {
       binCapacity,
     }
   } = useSelector((state) => state.filterReducer);
-
+  const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   const liftSource = {
     chart: {
       showLabels: '0',
@@ -162,7 +163,9 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: liftData
+    data: liftData && liftData.map(el => {
+      return { ...el, color: '#49ccff' }
+    })
   };
   const binSource = {
     chart: {
@@ -172,9 +175,12 @@ function Dashboard() {
       aligncaptionwithcanvas: '0',
       captionpadding: '0',
       decimals: '1',
-      theme: 'fusion'
+      theme: 'fusion',
+
     },
-    data: binData
+    data: binData && binData.map(el => {
+      return { ...el, color: '#f8bd19' }
+    })
   };
   const positionSource = {
     chart: {
@@ -196,7 +202,7 @@ function Dashboard() {
           .sum()
           .value() ?? 0
       ,
-      category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+      category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }]
   };
   const colorSource = {
@@ -219,7 +225,7 @@ function Dashboard() {
           .value() ?? 0
       ,
 
-      category: colorData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+      category: colorData.map((elem, index) => { return { ...elem, color: colors[index] ?? '#DDDDDD', showLabel: '1', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }]
   };
   const sizeSource = {
@@ -242,7 +248,7 @@ function Dashboard() {
           .value() ?? 0
       ,
 
-      category: sizeData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+      category: sizeData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }]
   };
   const capacitySource = {
@@ -264,8 +270,7 @@ function Dashboard() {
           .sum()
           .value() ?? 0
       ,
-
-      category: capacityData.map((elem, index) => { return { ...elem, showLabel: '1', category: elem?.category?.map((el) => { return { ...el } }) } })
+      category: capacityData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }]
   };
 
@@ -279,8 +284,12 @@ function Dashboard() {
       })
     );
   };
-  const selectedFilterRange = selectedRange?.name ?
-    selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : ''
+  const selectedFilterRange = isFlexible ?
+    (selectedRange?.name ?
+      selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : '')
+    :
+    (selectedDate?.name ?
+      selectedDate?.name : '')
 
   const name = group_by?.name.toLowerCase().includes('vehicle') ? 'selectedVechile' : group_by?.name.toLowerCase().includes('city') ? 'selectedCity' : 'selectedZone'
   return (

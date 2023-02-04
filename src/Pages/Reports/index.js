@@ -29,17 +29,22 @@ import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
-import { FormControlLabel, FormGroup, Popover, Typography } from '@mui/material';
+import { FormControlLabel, FormGroup, IconButton, Popover, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
 import _, { uniq } from 'lodash';
 import LayoutContainer from '../../Containers/NewLayout1';
-import axios1 from '../../axiosConfig1';
+import axios1, { API } from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
+import { ContentCopy } from '@mui/icons-material';
+import { ToastContainer, toast } from 'react-toastify';
 
+import { CopyToClipboard } from 'react-copy-to-clipboard';
+import moment from 'moment';
 
 
 
@@ -73,8 +78,8 @@ const CheckboxLabel = styled((props) => {
 }));
 
 export default function EnhancedTable() {
-  const [order, setOrder] = React.useState(null);
-  const [orderBy, setOrderBy] = React.useState(null);
+  const [order, setOrder] = React.useState('desc');
+  const [orderBy, setOrderBy] = React.useState('START_TIME');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -87,24 +92,6 @@ export default function EnhancedTable() {
       sortable: true,
       label: 'Lift ID',
       visible: true
-    },
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'City',
-      visible: true
-
-    },
-    {
-      id: 'ZONE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'Zone',
-      visible: true
-
     },
     {
       id: 'PLATE_ID',
@@ -133,6 +120,25 @@ export default function EnhancedTable() {
       visible: true
 
     },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'City',
+      visible: true
+
+    },
+    {
+      id: 'ZONE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Zone',
+      visible: true
+
+    },
+
     {
       id: 'TOTAL_BINS',
       numeric: true,
@@ -181,7 +187,7 @@ export default function EnhancedTable() {
       : undefined;
 
     const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}|${s.toLowerCase()}`)
       : undefined;
 
     const finalVechile = !!selectedVechile.length
@@ -198,7 +204,7 @@ export default function EnhancedTable() {
     const filterQueryParams = {
       bin_type: 'Waste_Bin_Lift',
       zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      city_list: finalCity ? finalCity : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
@@ -438,42 +444,106 @@ function EnhancedTableToolbar(props) {
   const { numSelected,
     headCells,
     setHeadCells,
-    selected
+    selected,
+    rows
   } = props;
-
   const [allEvents, setAllEvents] = React.useState(false);
 
   const generateDoc = async (type) => {
-
+    setLoading(true)
     const filterQueryParams = props.filterParamsData();
 
     const link = document.createElement('a');
     link.target = '_blank';
     link.download = 'report_' + new Date().getTime();
+    const rowsId = !selected.length && !!rows.length && rows.map(el => el?.EVENT_ID)
+
     const finalEventId = !!selected.length
       ? selected.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
       )
-      : undefined;
+      : rowsId && !!rowsId.length ?
+        rowsId.reduce(
+          (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
+        )
+        :
+        undefined;
+    const headers = headCells.map(el => {
+      if (el?.id.includes('EVENT_ID')) {
+        return {
+          ...el,
+          id: 'LIFT_ID'
+        }
+      }
+      if (el?.id.includes('PLATE_ID')) {
+        return {
+          ...el,
+          id: 'LICENSE_PLATE_ID'
+        }
+      }
+      if (el?.id.includes('START_TIME')) {
+        return {
+          ...el,
+          id: 'EVENT_START'
+        }
+      }
+      if (el?.id.includes('END_TIME')) {
+        return {
+          ...el,
+          id: 'EVENT_END'
+        }
+      }
+      return el
+    })
+      .filter(el => el?.visible).map(elem => elem?.id)
+    console.log(headers)
     axios1
-      .post('/api/get_doc',
+      .post('/api/get_doc_v2',
         {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 999999999 : 1000,
-          file_format: type
+          offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
+          export: allEvents ? 'queue' : undefined,
+          file_format: type,
+          columns_headers: [...headers,
+            "ADDRESS",
+            "UNIQUE_BIN",
+            "PIC_URL",
+            "BIN_POSITION",
+            "BIN_POSITION_URL",
+            "BIN_COLOR",
+            "BIN_COLOR_URL",
+            "BIN_SIZE",
+            "BIN_SIZE_URL",
+            "BIN_CAPACITY",
+            "BIN_CAPACITY_URL"
+          ]
 
         },
-        { responseType: 'blob' }
+        { responseType: allEvents ? 'json' : 'blob' }
       )
       .then((res) => {
-        link.href = URL.createObjectURL(
-          new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
-        );
-        link.click();
-      });
+        if (allEvents) {
+          //remove / from api url and push to it
+          window.open(API.slice(0, -1) + res?.data, '_blank');
+        } else {
+          link.href = URL.createObjectURL(
+            new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
+          );
+          link.click();
+        }
+        setLoading(false)
+
+      }).catch((err) => {
+        console.log(err)
+        setLoading(false)
+
+      })
+      ;
   };
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [loading, setLoading] = React.useState(false);
+
 
 
 
@@ -589,10 +659,11 @@ function EnhancedTableToolbar(props) {
         </Stack>
 
       </FormGroup>
-      <Share filterParamsData={props.filterParamsData} selected={selected} />
+      <Share allEvents={allEvents} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells} rows={rows} />
 
       <Button variant="outlined" sx={{ ml: 2 }}
         onClick={() => generateDoc('pdf')}
+        disabled={loading}
       >
         Save as PDF
       </Button>
@@ -601,6 +672,7 @@ function EnhancedTableToolbar(props) {
         variant="outlined"
         sx={{ ml: 2, textDecoration: 'none' }}
         onClick={() => generateDoc()}
+        disabled={loading}
       >
         Save as CSV
       </Button>
@@ -687,9 +759,36 @@ function TreeTable(props) {
   const handleExpandClick = () => {
     setExpanded(!expanded);
   };
+  const handleCopy = (row) => {
+    console.log('row', row, row?.EVENT_ID, row['EVENT_ID'])
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(row?.EVENT_ID)
 
+    } else {
+      var textArea = document.createElement("textarea");
+      textArea.value = row['EVENT_ID'];
+      textArea.style.position = "fixed";  //avoid scrolling to bottom
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        var successful = document.execCommand('copy');
+        toast.success('Event Id copied.')
+
+      } catch (err) {
+        console.log(err)
+      }
+
+      document.body.removeChild(textArea)
+      return;
+    }
+
+  }
   return (
     <>
+      <ToastContainer />
+
       <TableRow
         hover
         role="checkbox"
@@ -721,16 +820,23 @@ function TreeTable(props) {
                     aria-label="show more"
                     disableRipple
                   >
-                    {row[head?.id]}
+                    {row[head?.id] ?? '-'}
                   </ExpandMore>
                 </>
               ) : (
-                row[head?.id]
+                row[head?.id] ?? '-'
               )}
+
+
+
+              <IconButton onClick={() => handleCopy(row)} >
+                <ContentCopy sx={{ width: '14px', height: '14px' }} />
+              </IconButton>
+
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
-              <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
+              <TableCell align="right">{row['BIN_UNIQUE'] ?? '-'}</TableCell>
               :
               head?.id === 'actions' ?
                 <TableCell align="right">
@@ -775,7 +881,11 @@ function TreeTable(props) {
                   </StyledMenu>
                 </TableCell>
                 :
-                <TableCell align="right">{row[head?.id]}</TableCell>
+                head?.id.includes('START') || head?.id.includes('END') ?
+                  <TableCell align="right">{moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}</TableCell>
+
+                  :
+                  <TableCell align="right">{row[head?.id]}</TableCell>
         ))}
 
         {/* <TableCell component="th" id={labelId} scope="row" padding="none">
@@ -844,62 +954,64 @@ function TreeTable(props) {
           </StyledMenu>
         </TableCell> */}
       </TableRow>
-      {expanded ? (
-        <TableRow>
-          <TableCell colSpan="8">
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell>Category</TableCell>
-                  <TableCell>Value</TableCell>
-                  <TableCell>Category Picture Url</TableCell>
-                  <TableCell>Category Video Url</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {row['PIC_URLS'].map((row1) => {
-                  if (row1['urls'].length > 0) {
-                    return row1['urls'].map((row2) => {
-                      return (
-                        <TableRow>
-                          <TableCell>{row1['class_name']}</TableCell>
-                          <TableCell>{row2['value']}</TableCell>
-                          <TableCell>
-                            <a
-                              href={row2['url']}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              <Avatar
-                                alt={row2['value']}
-                                src={row2['url']}
-                                sx={{ width: 148, height: 148 }}
-                                variant="rounded"
+      {
+        expanded ? (
+          <TableRow>
+            <TableCell colSpan="8">
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Category</TableCell>
+                    <TableCell>Value</TableCell>
+                    <TableCell>Category Picture Url</TableCell>
+                    <TableCell>Category Video Url</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {row['PIC_URLS'].map((row1) => {
+                    if (row1['urls'].length > 0) {
+                      return row1['urls'].map((row2) => {
+                        return (
+                          <TableRow>
+                            <TableCell>{row1['class_name']}</TableCell>
+                            <TableCell>{row2['value']}</TableCell>
+                            <TableCell>
+                              <a
+                                href={row2['url']}
+                                target="_blank"
+                                rel="noreferrer"
                               >
-                                <ImageIcon />
-                              </Avatar>
-                            </a>
-                          </TableCell>
-                          <TableCell>{ }</TableCell>
-                        </TableRow>
-                      );
-                    });
-                  }
+                                <LazyLoadImage
+                                  alt={row2['value']}
+                                  src={row2['url']}
+                                  width={'148px'}
+                                  height={'148px'}
+                                  effect="blur"
+                                />
 
-                  return (
-                    <TableRow>
-                      <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableCell>
-        </TableRow>
-      ) : null}
+                              </a>
+                            </TableCell>
+                            <TableCell>{ }</TableCell>
+                          </TableRow>
+                        );
+                      });
+                    }
+
+                    return (
+                      <TableRow>
+                        <TableCell>{row1['class_name']}</TableCell>
+                        <TableCell>{ }</TableCell>
+                        <TableCell>{ }</TableCell>
+                        <TableCell>{ }</TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </TableCell>
+          </TableRow>
+        ) : null
+      }
     </>
   );
 }

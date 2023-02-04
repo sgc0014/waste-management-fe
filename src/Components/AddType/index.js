@@ -52,7 +52,7 @@ const AddType = (props) => {
       name: nameLocationType,
       attribute: locationTypeAttribute,
       description: descriptionLocationType,
-      customer: tempCustomers
+      customers: tempCustomers
     };
     dispatch(saveLocationType(locationtypeData));
   };
@@ -160,7 +160,7 @@ const AddType = (props) => {
                     </FloatingLabel>
                   </Form.Group>
                 </Col>
-                {CheckIsItAccessible("assignCustomer", "customer") && (
+                {CheckIsItAccessible("assignCustomer", "location_type") && (
                   <Col lg={12} className="my-3">
                     <Form.Label>Assign Customer(s)</Form.Label>
                     <CustomMultiSelect

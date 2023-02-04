@@ -299,8 +299,6 @@ function Contracts() {
       vehicles: Number(NumberOfVehicles),
       service_level_agreement: ServiceLever,
       services: Services,
-      owner:ContractCustomerEmail,
-      administrator:ContractAdminEmail
     };
     if (contractActionType === "edit") {
       dispatch(UpdateContract(ContractId, contractData));
@@ -353,26 +351,26 @@ function Contracts() {
 
       /* second step */
       /* invite customer */
-      // dispatch(
-      //   InviteServiceProvider(
-      //     {
-      //       ...ContractCustomerInvitation,
-      //       contract: successAddedContract?.data?.id,
-      //     },
-      //     ContractType
-      //   )
-      // );
+      dispatch(
+        InviteServiceProvider(
+          {
+            ...ContractCustomerInvitation,
+            contract: successAddedContract?.data?.id,
+          },
+          ContractType
+        )
+      );
 
-      // /* invite customer admin */
-      // dispatch(
-      //   InvitedServiceProviderAdmin(
-      //     {
-      //       ...ContractAdminInvitation,
-      //       contract: successAddedContract?.data?.id,
-      //     },
-      //     ContractType
-      //   )
-      // );
+      /* invite customer admin */
+      dispatch(
+        InvitedServiceProviderAdmin(
+          {
+            ...ContractAdminInvitation,
+            contract: successAddedContract?.data?.id,
+          },
+          ContractType
+        )
+      );
 
       var newVal = ContactMembers;
       newVal?.forEach((row, inx) => {
@@ -522,8 +520,8 @@ function Contracts() {
       var newmember = [];
       allInvitedCustomerUser.map((customerData) => {
         newmember.push({
-          email: customerData?.user?.email,
-          oldemail: customerData?.user?.email,
+          email: customerData?.email,
+          oldemail: customerData?.email,
           role: customerData?.role?.id,
           invited: true,
           added: true,
@@ -814,13 +812,13 @@ function Contracts() {
   }, [MapCoverageByContract]);
 
   useEffect(() => {
-    if (singleInvitedServicreProvider) {
-      setContractCustomerEmail(singleInvitedServicreProvider?.user?.email);
+    if (singleInvitedServicreProvider.length > 0) {
+      setContractCustomerEmail(singleInvitedServicreProvider[0]?.user?.email);
       setoldContractCustomerEmail(
-        singleInvitedServicreProvider?.user?.email
+        singleInvitedServicreProvider[0]?.user?.email
       );
       let customerInvitation = {
-        email: singleInvitedServicreProvider?.user?.email,
+        email: singleInvitedServicreProvider[0]?.user?.email,
         contract: ContractId,
         process: "update",
       };

@@ -1,28 +1,10 @@
 import axios1 from "axios";
-import axios from "../../axiosConfig.js";
-import { GET_PROFILE_DETAILS, GET_USER_SESSION_DETAIL_FAILURE, GET_USER_SESSION_DETAIL_START, GET_USER_SESSION_DETAIL_SUCCESS, LOGIN, LOGIN_FAIL, LOGOUT, POST_UPDATE_PROFILE_DETAILS, UPDATE_PROFILE_PICTURE } from "./types";
 import { Buffer } from "buffer";
+import axios from "../../axiosConfig.js";
+import { GET_PROFILE_DETAILS, LOGIN, LOGIN_FAIL, LOGOUT, POST_UPDATE_PROFILE_DETAILS, UPDATE_PROFILE_PICTURE } from "./types";
+import { removeFilterData, reset } from "./filterAction.js";
 
-export const fetchUserSession = () => (dispatch) => {
-  dispatch(fetchUserSessionStart())
-  axios
-    .get(process.env.REACT_APP_BASE_API_URL + `user/user_live_data/`)
-    .then((response) => {
-      dispatch(fetchUserSessionSuccess(response.data))
 
-    })
-    .catch((e) => dispatch(fetchUserSessionFail(e.response)));
-
-};
-export const fetchUserSessionStart = () => {
-  return { type: GET_USER_SESSION_DETAIL_START };
-};
-export const fetchUserSessionSuccess = (data) => {
-  return { type: GET_USER_SESSION_DETAIL_SUCCESS, payload: data };
-};
-export const fetchUserSessionFail = (data) => {
-  return { type: GET_USER_SESSION_DETAIL_FAILURE, payload: data };
-};
 // login action
 export const login = (data) => (dispatch) => {
   axios1
@@ -85,8 +67,12 @@ const getLoginErrorResponse = (res) => {
   };
 };
 
-export const logout = () => {
+export const logout = () => (dispatch) => {
   localStorage.clear();
+  dispatch(removeFilterData())
+  dispatch(logoutAction())
+};
+export const logoutAction = () => {
   return { type: LOGOUT, payload: 200 };
 };
 

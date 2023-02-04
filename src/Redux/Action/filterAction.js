@@ -1,6 +1,12 @@
-import _ from 'lodash';
+import _, { uniqBy } from 'lodash';
 
 import {
+  FAVORITE_DASHBOARD_DELETE_FAIL,
+  FAVORITE_DASHBOARD_DELETE_START,
+  FAVORITE_DASHBOARD_DELETE_SUCCESS,
+  FAVORITE_DASHBOARD_FAIL,
+  FAVORITE_DASHBOARD_START,
+  FAVORITE_DASHBOARD_SUCCESS,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -8,165 +14,260 @@ import {
   FETCH_DEFAULT_DATA_FAIL,
   FETCH_DEFAULT_DATA_START,
   FETCH_DEFAULT_DATA_SUCCESS,
+  FETCH_FAVORITE_DASHBOARD_FAIL,
+  FETCH_FAVORITE_DASHBOARD_START,
+  FETCH_FAVORITE_DASHBOARD_SUCCESS,
   FETCH_MARKER,
+  FETCH_MARKER_CLUSTER,
+  FETCH_MARKER_FAIL,
+  FETCH_MARKER_START,
+  FETCH_MORE_WASTE_BIN,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
-  RESET_AND_FETCH,
+  REMOVE_FILTER_DATA,
   RESET_FILTER,
+  SELECT_FAVORITE,
+  SELECT_FAVORITE_START,
   SET_ALL_FILTER,
   SET_FILTER,
-  SET_FILTER_CONTROL
+  SET_FILTER_CONTROL,
+  SET_FILTER_TAB_VALUE
 } from './types';
 
 import axios from '../../axiosConfig1';
 
-export const onClickChart = (label, name) => async (dispatch, getState) => {
+const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
+  const getValueFromQueryString = (value) => {
+    const urlParams = new URLSearchParams(favValue);
+    const myParam = urlParams.get(value);
+
+    return myParam ?? ''
+  }
+  const data = getValueFromQueryString(name)
+  if (data || boolean) {
+    if (multiple) {
+      return data.split(':')
+    }
+    if (boolean) {
+      return data === 'false' ? false : true
+    }
+
+    return data
+  }
+  return null
+}
+
+export const onClickChart = (label, name, dontAllowDeselection = false, checkForFavorite = false) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   if (filterState[name].includes(label)) {
-
     //if filterState[name] === 1 it means solo vechile is selected so reset it
     if (filterState[name].length > 1) {
       dispatch(setFilter({ name: name, value: [label] }));
-
     } else {
-      dispatch(setFilter({ name: name, value: [] }));
+      //if true dont allow reseting state. This is used in multilevel chart
+      if (!dontAllowDeselection) {
+        //if there is favorite reset to favorite state
+        if (!checkForFavorite) {
 
+          dispatch(setFilter({ name: name, value: [] }));
+        } else {
+          if (filterState?.favorite) {
+            dispatch(setFilter({ name: name, value: getDataFromQuery(filterState?.favorite?.value, name) ? getDataFromQuery(filterState?.favorite?.value, name) : [], }));
+
+          } else {
+            dispatch(setFilter({ name: name, value: [] }));
+
+          }
+
+        }
+      }
     }
   } else {
     dispatch(setFilter({ name: name, value: [label] }));
   }
-  dispatch(filterStart());
+  if (!dontAllowDeselection) {
+
+    dispatch(filterStart());
+  }
 };
 
-export const setFilter = (data) => ({
-  type: SET_FILTER,
-  payload: data
-});
-export const setAllFilter = (data) => ({
-  type: SET_ALL_FILTER,
-  payload: data
-});
-export const setFilterControl = (data) => ({
-  type: SET_FILTER_CONTROL,
-  payload: data
-});
 
+export const setFilter = (data) => {
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_FILTER,
+      payload: data
+    });
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
+    //add filter data to url
+    filterQueryParams(authState, filterState);
+
+
+  };
+};
+
+export const setAllFilter = (data) => {
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_ALL_FILTER,
+      payload: data
+    });
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
+    //add filter data to url
+    filterQueryParams(authState, filterState);
+
+
+  };
+};
+
+export const setFilterControl = (data) => {
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_FILTER_CONTROL,
+      payload: data
+    });
+    const authState = getState().authReducer;
+    const filterState = getState().filterReducer;
+    //add filter control data to url
+    filterQueryParams(authState, filterState);
+
+
+  };
+};
 export const reset = () => ({
   type: RESET_FILTER,
   payload: {}
 });
+export const removeFilterData = () => ({
+  type: REMOVE_FILTER_DATA,
+  payload: {}
+})
 export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   dispatch(reset());
-  if (router.pathname.includes('reports')) {
+  if (router && router.pathname.includes('reports')) {
     dispatch(filterReport());
   } else {
     dispatch(filterStart());
   }
 };
 
-export const fetchMarker = (data) => ({
+export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
+  const authState = getState().authReducer;
+  const filterState = getState().filterReducer;
+
+  try {
+    dispatch(fetchMarkerStart())
+    const queryParams = filterQueryParams(authState, filterState);
+
+    const { data } = await axios.get(`api/map_list`, {
+      params: {
+        ...queryParams,
+        page: 1,
+        offset: 9999999,
+        cid: authState?.AuthData?.user_id ?? undefined,
+        city_list: cityData?.CITY,
+
+      }
+    })
+
+    const uniqData = uniqBy(data.filter((el) => el?.GPSLAT !== 0 && el?.GPSLAT !== '0' && el?.GPSLAT !== null)
+      .map((el) => {
+        return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
+      }), 'EVENT_ID')
+
+
+    if (cb) {
+
+      cb(uniqData, cityData)
+    }
+
+
+    dispatch(
+      fetchMarkerSuccess(uniqData)
+    )
+
+  }
+  catch (error) {
+    dispatch(fetchMarkerFail(error))
+
+  }
+
+
+};
+export const fetchMarkerStart = (data) => ({
+  type: FETCH_MARKER_START,
+});
+export const fetchMarkerFail = (data) => ({
+  type: FETCH_MARKER_FAIL,
+  payload: data
+});
+export const fetchMarkerSuccess = (data) => ({
   type: FETCH_MARKER,
+  payload: data
+});
+export const fetchMapCluster = (data) => ({
+  type: FETCH_MARKER_CLUSTER,
   payload: data
 });
 export const fetchZone = (data) => ({
   type: FETCH_ZONE_POLYGON,
   payload: data
-}); export const fetchCity = (data) => ({
+});
+export const fetchCity = (data) => ({
   type: FETCH_CITY_POLYGON,
   payload: data
 });
 
 export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
-  const filterState = getState().filterReducer;
 
   dispatch(fetchDefaultStart());
 
-  const { selectedDate } = filterState;
-  let cid;
-  if (authState?.AuthData && !authState?.AuthData?.is_admin) {
-    cid = authState?.AuthData?.user_id ?? undefined
-  }
-
-
-  const filterParams = {
-    occurence_from: selectedDate?.dateFrom ?? '1000-01-01',
-    occurence_to: selectedDate?.dateTo ?? '3000-01-01',
-    cid: cid
-  };
   try {
-    if (
-      !authState?.AuthData?.is_admin ||
-      !authState?.AuthData?.is_customer_admin
-    ) {
-
-      const finalVechile = !!authState?.userFilterData?.liscense_plate
-        ? authState?.userFilterData?.liscense_plate.reduce(
-          (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-        )
-        : undefined;
-
-      if (!finalVechile) {
-        dispatch(fetchDefaultFail());
-        return;
-      }
-
-      const [zoneResponse] = await Promise.all([
-        axios.get(`api/zone_list`, {
-          params: {
-            ...filterParams,
-            plate_id: finalVechile ? "'" + finalVechile + "'" : undefined,
-            cid: authState?.AuthData?.user_id ?? undefined
-          },
-
-
-        }),
-
-      ]);
-
-      const allCity = !!authState?.userFilterData.city_output
-        ? authState?.userFilterData.city_output.map(data => data?.name) : []
-      const cityPolygon = !!authState?.userFilterData.city_output.length ? authState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
-      dispatch(fetchCity(cityPolygon));
-      dispatch(
-        fetchDefaultSuccess({
-          destinations: _.uniq(allCity),
-          zones: zoneResponse?.data,
-          vechiles: _.uniq(authState?.userFilterData.liscense_plate)
-        })
-      );
-    } else {
-      const [zoneResponse, vechileResponse] = await Promise.all([
-
-        axios.get(`api/zone_list`, {
-          params: filterParams
-        }),
-        axios.get(`api/plate_id_list`, {
-          params: filterParams
-        })
-      ]);
-      const allCity = !!authState?.userFilterData.city_output
-        ? authState?.userFilterData.city_output.map(data => data?.name) : []
-      const cityPolygon = !!authState?.userFilterData.city_output.length ? authState?.userFilterData.city_output.map(data => data?.city_coordinates) : []
-      dispatch(fetchCity(cityPolygon));
-      dispatch(
-        fetchDefaultSuccess({
-          destinations: allCity,
-          zones: zoneResponse?.data,
-          vechiles: vechileResponse?.data
-        })
-      );
+    const userFilterData = await axios.get(
+      process.env.REACT_APP_BASE_API_URL + `user/user_live_data/`
+    );
+    let city_list = [],
+      zone_list = [],
+      vechiles = [];
+    if (userFilterData?.data?.city_output) {
+      city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
     }
+    if (userFilterData?.data?.zone_output) {
+
+      zone_list = userFilterData?.data?.zone_output.map(elem => elem?.name);
+    }
+    if (userFilterData?.data?.liscense_plate) {
+
+      vechiles = userFilterData?.data?.liscense_plate;
+
+    }
+
+    const cityPolygon = !!city_list.length
+      ? city_list.map((data) => data?.city_coordinates)
+      : [];
+
+    dispatch(fetchCity(cityPolygon));
+    dispatch(
+      fetchDefaultSuccess({
+        destinations: _.uniq(city_list),
+        zones: zone_list,
+        vechiles: vechiles,
+        cityData: userFilterData?.data?.city_output
+      })
+    );
   } catch (error) {
     dispatch(fetchDefaultFail());
   }
 };
 
-export const filterQueryParams = (authState, filterState,) => {
+export const filterQueryParams = (authState, filterState) => {
   const {
     zones,
     destinations,
@@ -180,19 +281,51 @@ export const filterQueryParams = (authState, filterState,) => {
     selectBinSizeOptions,
     selectedCapacityOptions,
     selectedMeasures,
-    group_by
+    group_by,
+    selectedRange,
+    filterControl: {
+      totalLifts,
+      totalBins,
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+      average,
+      totalVechile,
+      vechilePerformance,
+    },
+    favorite,
+    isFlexible,
+    isDynamicDate
   } = filterState;
-  const queryParams = ({
-    selectedZone: !!selectedZone.length ? selectedZone.join(',') : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(',') : undefined,
-    selectedVechile: !!selectedVechile.length ? selectedVechile.join(',') : undefined,
-    selectedMeasures: !!selectedMeasures.length ? selectedMeasures.join(',') : undefined,
-    selectBinPositionOptions: !!selectBinPositionOptions.length ? selectBinPositionOptions.join(',') : undefined,
-    selectBinColorOptions: !!selectBinColorOptions.length ? selectBinColorOptions.join(',') : undefined,
-    selectedCapacityOptions: !!selectedCapacityOptions.length ? selectedCapacityOptions.join(',') : undefined,
+  let queryParams = ({
+    id: favorite ? favorite?._id : undefined,
+    selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
+    selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
+    selectedVechile: !!selectedVechile.length ? selectedVechile.join(':') : undefined,
+    selectBinPositionOptions: !!selectBinPositionOptions.length ? selectBinPositionOptions.join(':') : undefined,
+    selectBinColorOptions: !!selectBinColorOptions.length ? selectBinColorOptions.join(':') : undefined,
+    selectedCapacityOptions: !!selectedCapacityOptions.length ? selectedCapacityOptions.join(':') : undefined,
+    dateFrom: selectedDate?.dateFrom ?? undefined,
+    dateTo: selectedDate?.dateTo ?? undefined,
+    selectedDateName: selectedDate?.name ?? undefined,
+    selectedRangeName: selectedRange?.name ?? undefined,
+    filterDashboardSeparator: true, //property below are dashboard query and above are filter query
+    groupByName: group_by?.name ?? undefined,
+    groupByValue: group_by?.value ?? undefined,
+    selectedMeasures: !!selectedMeasures.length ? selectedMeasures.join(':') : undefined,
+    totalLifts,
+    totalBins,
+    binPosition,
+    binSize,
+    binColor,
+    binCapacity,
+    average,
+    totalVechile,
+    vechilePerformance,
+    isFlexible: isFlexible,
+    isDynamicDate
   })
-
-
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
     .map((key) => key + '=' + queryParams[key])
@@ -211,13 +344,11 @@ export const filterQueryParams = (authState, filterState,) => {
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalCity = !!selectedCity.length
-    ? selectedCity.reduce((f, s) => `${f}','${s}`)
+    ? selectedCity.reduce((f, s) => `${f}|${s}`)
     : undefined;
 
   const finalVechile = !!selectedVechile.length
-    ? selectedVechile.reduce(
-      (f, s) => `${f}','${s}`
-    )
+    ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
       ? vechiles.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -236,10 +367,11 @@ export const filterQueryParams = (authState, filterState,) => {
   const params = {
     bin_type: 'Waste_Bin_Lift',
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    city_list: finalCity ? finalCity : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+    blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
     green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
     orange_count: selectBinColorOptions?.includes('color_orange')
       ? 1
@@ -268,7 +400,7 @@ export const filterQueryParams = (authState, filterState,) => {
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
     show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined,
-    group_by: group_by ? group_by?.value : undefined,
+    group_by: group_by ? group_by?.value : undefined
   };
 
   return params;
@@ -280,9 +412,8 @@ export const filterStart = () => async (dispatch, getState) => {
 
   dispatch(filterBegin());
 
-
   try {
-    const queryParams = filterQueryParams(authState, filterState,);
+    const queryParams = filterQueryParams(authState, filterState);
 
     const [
       liftResponse,
@@ -291,48 +422,48 @@ export const filterStart = () => async (dispatch, getState) => {
       filterResponse,
       averageResponse,
       vechilePerformanceResponse,
-      zoneResponse
-
     ] = await Promise.all([
       axios.get(`api/lift_count`, {
-        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
-
+        params: {
+          ...queryParams,
+          cid: authState?.AuthData?.user_id ?? undefined
+        }
       }),
       axios.get(`api/bin_count`, {
         params: {
           ...queryParams,
           cid: authState?.AuthData?.user_id ?? undefined
-        },
-
+        }
       }),
-      axios.get(`api/waste_bin_lists`, {
+      axios.get(`api/bin_count_with_city`, {
         params: {
           ...queryParams,
           page: 1,
           offset: 100,
-          cid: authState?.AuthData?.user_id ?? undefined
+          cid: authState?.AuthData?.user_id ?? undefined,
+          bin_type: undefined
         }
       }),
       axios.get(`api/filter`, {
-        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
-
-      }),
-      axios.get(`api/avg_bin_lift`, {
-        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
-
-      }),
-      axios.get(`api/vehicle_performance`, {
-        params: { ...queryParams, cid: authState?.AuthData?.user_id ?? undefined },
-
-      }),
-
-      axios.get(`api/zone_polygon_list`, {
         params: {
           ...queryParams,
           cid: authState?.AuthData?.user_id ?? undefined
-        },
-
+        }
       }),
+      axios.get(`api/avg_bin_lift`, {
+        params: {
+          ...queryParams,
+          cid: authState?.AuthData?.user_id ?? undefined
+        }
+      }),
+      axios.get(`api/vehicle_performance`, {
+        params: {
+          ...queryParams,
+          cid: authState?.AuthData?.user_id ?? undefined
+        }
+      }),
+
+
     ]);
 
     //vechile performance data sanitize
@@ -384,15 +515,35 @@ export const filterStart = () => async (dispatch, getState) => {
     let capacityData = filterResponse?.data?.Capacity ?? [];
     let sizeData = filterResponse?.data?.Size ?? [];
 
-    dispatch(fetchMarker(mapResponse?.data));
+    const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
+    const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
+    const finalData = mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
+      .map((el) => {
+        if (el?.GPSLAT_POLYGON !== null) {
+          return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
+        }
 
-  
+        const latLngData = array[randomNumber]
+        console.log('latLngData', latLngData, Number(latLngData?.lat), randomNumber)
+
+        return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
+      })
+    console.log('finalData', finalData)
+
+    dispatch(fetchMapCluster(finalData));
+
     // filterState?.destinations
-    const filteredCity = !!filterState?.selectedCity.length && authState?.userFilterData?.city_output.length ? _.filter(authState?.userFilterData?.city_output, (el) => filterState?.selectedCity.includes(el?.name)) : []
-    const cityPolygon = !!filteredCity.length ? filteredCity.map(data => data?.city_coordinates) : []
-    dispatch(fetchCity(cityPolygon));
-    dispatch(fetchZone(zoneResponse?.data));
+    const filteredCity =
+      !!filterState?.selectedCity.length && filterState?.cityData.length
+        ? _.filter(filterState?.cityData, (el) =>
+          filterState?.selectedCity.includes(el?.name)
+        )
+        : [];
+    const cityPolygon = !!filteredCity.length
+      ? filteredCity.map((data) => data?.city_coordinates)
+      : [];
 
+    dispatch(fetchCity(cityPolygon));
 
     dispatch(
       fetchBinDataCountSuccess({
@@ -411,8 +562,7 @@ export const filterStart = () => async (dispatch, getState) => {
           vechileBin,
           vechileLift,
           vechileWorkingDays,
-          vechileWorkingHours,
-
+          vechileWorkingHours
         }
       })
     );
@@ -443,7 +593,6 @@ export const filterReport =
             order,
             sort,
             cid: authState?.AuthData?.user_id ?? undefined
-
           }
         });
 
@@ -456,7 +605,6 @@ export const filterReport =
             order,
             sort,
             cid: authState?.AuthData?.user_id ?? undefined
-
           })
         );
       } catch (error) {
@@ -526,3 +674,292 @@ export const fetchDefaultFail = () => {
     payload: {}
   };
 };
+
+export const favoriteDashboard =
+  (favData, cb) =>
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
+
+      dispatch(favoriteDashboardStart());
+
+      const { favoriteList, favorite } = filterState;
+
+      try {
+        const power_filter_value = window.location.search.slice(1) //remove ? at begining
+        let body = {};
+        let edit = false;
+        body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
+        if (favData?.type === 'filter') {
+          body['power_filter_name'] = favData?.name ?? `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`;
+          body['power_filter_value'] = power_filter_value
+
+        }
+
+        //if favorite is selected and type is same update it or else create
+        if (!favorite || favorite?.type !== favData?.type) {
+          const { data } = await axios.post(`api/favourite_dashboard_filter/create`,
+            {
+              ...body
+            }
+          );
+
+          dispatch(
+            favoriteDashboardSuccess(data)
+          );
+          if (cb) {
+            cb()
+          }
+        } else {
+          edit = true
+          const { data } = await axios.put(`api/favourite_dashboard_filter/${favorite?._id}`,
+            {
+              name: body?.dashboard_name ?? body?.power_filter_name,
+              value: body?.dashboard_value ?? body?.power_filter_value
+            }
+          );
+
+          dispatch(
+            favoriteDashboardSuccess({ data, edit })
+          );
+          if (cb) {
+            cb()
+          }
+        }
+
+      } catch (error) {
+        console.log('error', error);
+        dispatch(favoriteDashboardFail());
+      }
+    };
+
+export const favoriteDashboardStart = () => {
+  return {
+    type: FAVORITE_DASHBOARD_START,
+    payload: {}
+  };
+};
+
+export const favoriteDashboardSuccess = (updatedDriver) => {
+  return { type: FAVORITE_DASHBOARD_SUCCESS, payload: updatedDriver };
+};
+
+export const favoriteDashboardFail = () => {
+  return {
+    type: FAVORITE_DASHBOARD_FAIL,
+    payload: {}
+  };
+};
+
+export const fetchFavoriteDashboard =
+  () =>
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
+
+      dispatch(fetchFavoriteDashboardStart());
+
+
+      try {
+
+        const { data } = await axios.get(`api/favourite_dashboard_filter/list_by_user/${authState?.AuthData?.user_id}`);
+
+        dispatch(
+          fetchFavoriteDashboardSuccess(data)
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(fetchFavoriteDashboardFail(error));
+      }
+    };
+
+export const fetchFavoriteDashboardStart = () => {
+  return {
+    type: FETCH_FAVORITE_DASHBOARD_START,
+    payload: {}
+  };
+};
+
+export const fetchFavoriteDashboardSuccess = (updatedDriver) => {
+  return { type: FETCH_FAVORITE_DASHBOARD_SUCCESS, payload: updatedDriver };
+};
+
+export const fetchFavoriteDashboardFail = () => {
+  return {
+    type: FETCH_FAVORITE_DASHBOARD_FAIL,
+    payload: {}
+  };
+};
+
+
+export const favoriteDashboardDelete =
+  (id) =>
+    async (dispatch, getState) => {
+
+
+      dispatch(favoriteDashboardDeleteStart());
+
+
+      try {
+
+        const { data } = await axios.delete(`api/favourite_dashboard_filter/${id}`);
+
+        dispatch(
+          favoriteDashboardDeleteSuccess(id)
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(favoriteDashboardDeleteFail(error));
+      }
+    };
+
+export const favoriteDashboardDeleteStart = () => {
+  return {
+    type: FAVORITE_DASHBOARD_DELETE_START,
+    payload: {}
+  };
+};
+
+export const favoriteDashboardDeleteSuccess = (updatedDriver) => {
+  return { type: FAVORITE_DASHBOARD_DELETE_SUCCESS, payload: updatedDriver };
+};
+
+export const favoriteDashboardDeleteFail = () => {
+  return {
+    type: FAVORITE_DASHBOARD_DELETE_FAIL,
+    payload: {}
+  };
+};
+export const selectFavoriteStart = () => {
+  return {
+    type: SELECT_FAVORITE_START,
+  }
+}
+export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
+  const { favoriteList } = getState().filterReducer;
+  dispatch(selectFavoriteStart())
+  const favorite = favoriteList.find(el => el?._id === id)
+  const favoriteIndexToSetOnDahboardTab = favoriteList.findIndex(elem => elem?._id === favorite?._id)
+  if (favoriteIndexToSetOnDahboardTab !== -1) {
+    dispatch(setFilterTabValue(favoriteIndexToSetOnDahboardTab + 1))
+
+  }
+  const getDataFromQuery = (name, multiple = true, boolean = false) => {
+    const getValueFromQueryString = (value) => {
+      const urlParams = new URLSearchParams(favorite?.value);
+      const myParam = urlParams.get(value);
+
+      return myParam ?? ''
+    }
+    const data = getValueFromQueryString(name)
+    if (data || boolean) {
+      if (multiple) {
+        return data.split(':')
+      }
+      if (boolean) {
+        return data === 'false' ? false : true
+      }
+
+      return data
+    }
+    return null
+  }
+  const queryParams = ({
+    id: favorite?._id,
+    selectedZone: getDataFromQuery('selectedZone') ? getDataFromQuery('selectedZone') : [],
+    selectedCity: getDataFromQuery('selectedCity') ? getDataFromQuery('selectedCity') : [],
+    selectedVechile: getDataFromQuery('selectedVechile') ? getDataFromQuery('selectedVechile') : [],
+    selectedMeasures: getDataFromQuery('selectedMeasures') ? getDataFromQuery('selectedMeasures') : [],
+    selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
+    selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
+    selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
+    group_by: getDataFromQuery('groupByName', false) && getDataFromQuery('groupByValue', false) ? { name: getDataFromQuery('groupByName', false), value: getDataFromQuery('groupByValue', false) } : null,
+    selectedRange: getDataFromQuery('selectedRangeName', false) ? {
+      name: getDataFromQuery('selectedRangeName', false),
+    } : null,
+    selectedDate: getDataFromQuery('selectedDateName', false) && getDataFromQuery('dateFrom', false) && getDataFromQuery('dateTo', false) ? {
+      name: getDataFromQuery('selectedDateName', false),
+      dateFrom: getDataFromQuery('dateFrom', false),
+      dateTo: getDataFromQuery('dateTo', false),
+    } : null,
+    filterControl: {
+      binPosition: getDataFromQuery('binPosition', false, true),
+      binSize: getDataFromQuery('binSize', false, true),
+      binCapacity: getDataFromQuery('binCapacity', false, true),
+      binColor: getDataFromQuery('binColor', false, true),
+      totalVechile: getDataFromQuery('totalVechile', false, true),
+      vechilePerformance: getDataFromQuery('vechilePerformance', false, true),
+      totalLifts: getDataFromQuery('totalLifts', false, true),
+      totalBins: getDataFromQuery('totalBins', false, true),
+      average: getDataFromQuery('average', false, true),
+
+    }
+  })
+
+  let filteredNullValues = Object.fromEntries(
+    Object.entries(queryParams).filter(([_, v]) => v != null)
+  );
+  dispatch(setAllFilter(filteredNullValues))
+
+  dispatch(setFavorite(favorite?._id));
+  if (router) {
+    if (router.pathname.includes('dashboard')) {
+      dispatch(filterStart());
+    } else if (router.pathname.includes('reports')) {
+      dispatch(filterReport());
+    }
+  }
+
+
+};
+
+export const setFavorite = (id) => {
+  return {
+    type: SELECT_FAVORITE,
+    payload: id
+  };
+};
+
+export const setFilterTabValue = (value) => {
+  return {
+    type: SET_FILTER_TAB_VALUE,
+    payload: value
+  };
+};
+
+
+export const fetchWasteBinMoreSuccess = (value) => {
+  return {
+    type: FETCH_MORE_WASTE_BIN,
+    payload: value
+
+  }
+}
+
+export const fetchWasteBinMore =
+  () =>
+    async (dispatch, getState) => {
+      const authState = getState().authReducer;
+      const filterState = getState().filterReducer;
+
+      try {
+
+        const queryParams = filterQueryParams(authState, filterState);
+
+        const { data } = await axios.get(`api/map_list`, {
+          params: {
+            ...queryParams,
+            page: 1,
+            offset: 100,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        })
+        dispatch(
+          fetchWasteBinMoreSuccess(data)
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(fetchFavoriteDashboardFail(error));
+      }
+    };
+

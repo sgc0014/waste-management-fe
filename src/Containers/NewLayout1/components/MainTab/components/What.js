@@ -21,12 +21,12 @@ import {
   setFilter,
   setFilterControl,
   setAllFilter
-} from '../../../Redux/Action/filterAction'
-import charger from '../../../assets/images/charger.svg'
-import styles from '../layout.module.css'
+} from '../../../../../Redux/Action/filterAction'
+import charger from '../../../../../assets/images/charger.svg'
+import styles from '../../../layout.module.css';
 import DoneIcon from '@mui/icons-material/Done'
 import ResetButton from './ResetButton'
-import { StyledTab, StyledTabs } from '../../../Components/CustomTabs'
+import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs'
 import { map } from 'lodash'
 
 const Typography = styled(MuiTypography, {
@@ -64,44 +64,18 @@ function What({
   activeTab,
   setActiveTab,
   handleReset,
-  stateSelectedDate,
-  stateSelectedRange,
-  selectedCity,
-  selectedZone,
-  selectedVechile,
+  stateSelectedMeasure, setSelectedMeasure,
+  stateGroupBy, setStateGroupBy,
+  handleFilter
 }) {
+
   const anchorRef = React.useRef(null)
-  const dispatch = useDispatch()
-  const location = useLocation()
-  const { vechiles } = useSelector(state => state.filterReducer)
+
 
   const [value, setValue] = useState(0)
 
 
-  const handleFilter = () => {
-    dispatch(
-      setAllFilter({
-        selectedDate: stateSelectedDate,
-        selectedRange: stateSelectedRange,
-        selectedCity: selectedCity,
-        selectedZone: selectedZone
-        , selectedVechile: selectedVechile
-      })
-    )
 
-    if (location.pathname === '/dashboard') {
-      if (vechiles.length) {
-        dispatch(filterStart())
-      }
-    } else if (location.pathname === '/reports') {
-      if (vechiles.length) {
-        dispatch(filterReport())
-      }
-    }
-
-    toggleExpand()
-    setActiveTab(null)
-  }
 
 
   const handleChange = (event, newValue) => {
@@ -192,7 +166,7 @@ function What({
         transition
         placement='bottom-end'
         disablePortal={false}
-        style={{ zIndex: 99999, paddingTop: '17px' }}
+        style={{ zIndex: 1200, paddingTop: '17px' }}
         modifiers={{
           flip: {
             enabled: true
@@ -228,9 +202,14 @@ function What({
                 <StyledTab whatSection={true} label='Power Analytics' />
               </StyledTabs>
               {value === 0 ? (
-                <ClassesComponent handleReset={handleReset} />
+                <ClassesComponent handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+                />
               ) : value === 1 ? (
-                <MeasuresComponent handleReset={handleReset} />
+                <MeasuresComponent handleReset={handleReset}
+                  stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+
+                />
               ) : (
                 <PowerComponent handleReset={handleReset} />
               )}
@@ -242,12 +221,12 @@ function What({
   )
 }
 
-export const ClassesComponent = ({ handleReset }) => {
-  const { vechiles, measureOptions, selectedMeasures } = useSelector(
+export const ClassesComponent = ({ handleReset, stateSelectedMeasure, setSelectedMeasure }) => {
+  const { vechiles, measureOptions, } = useSelector(
     state => state.filterReducer
   )
   const dispatch = useDispatch()
-  const checkifAlreadyExists = value => selectedMeasures.includes(value)
+  const checkifAlreadyExists = value => stateSelectedMeasure.includes(value)
 
   return (
     <Box>
@@ -276,12 +255,8 @@ export const ClassesComponent = ({ handleReset }) => {
               <IconButton
                 disabled={checkifAlreadyExists(option?.value)}
                 onClick={() => {
-                  dispatch(
-                    setFilter({
-                      name: 'selectedMeasures',
-                      value: [...selectedMeasures, option?.value]
-                    })
-                  )
+
+                  setSelectedMeasure([...stateSelectedMeasure, option?.value])
                 }}
                 sx={{
                   border: '1px solid #5E5E5E',
@@ -294,14 +269,11 @@ export const ClassesComponent = ({ handleReset }) => {
               <IconButton
                 disabled={!checkifAlreadyExists(option?.value)}
                 onClick={() => {
-                  dispatch(
-                    setFilter({
-                      name: 'selectedMeasures',
-                      value: selectedMeasures?.filter(
-                        value => value !== option?.value
-                      )
-                    })
-                  )
+
+                  setSelectedMeasure(stateSelectedMeasure?.filter(
+                    value => value !== option?.value
+                  ))
+
                 }}
                 sx={{
                   border: '1px solid #5E5E5E',
@@ -319,7 +291,7 @@ export const ClassesComponent = ({ handleReset }) => {
   )
 }
 
-export const MeasuresComponent = ({ handleReset, value, handleToggle }) => {
+export const MeasuresComponent = ({ handleReset, value, handleToggle, stateGroupBy, setStateGroupBy }) => {
   const {
     filterControl: {
       totalLifts,
@@ -332,6 +304,7 @@ export const MeasuresComponent = ({ handleReset, value, handleToggle }) => {
     filterBy,
     group_by
   } = useSelector(state => state.filterReducer)
+
   const dispatch = useDispatch()
   // setFilterControl
   const measureOptions = [
@@ -368,12 +341,7 @@ export const MeasuresComponent = ({ handleReset, value, handleToggle }) => {
   ]
 
   const handleAddFilterType = (value) => {
-    dispatch(
-      setFilter({
-        name: 'group_by',
-        value: value
-      })
-    );
+    setStateGroupBy(value)
   }
 
   return (
@@ -381,7 +349,7 @@ export const MeasuresComponent = ({ handleReset, value, handleToggle }) => {
       <ResetButton handleReset={handleReset} />
       <Box>
         {filterBy?.map(filter => (
-          <AltListItem selected={group_by} value={filter} handleAddFilterType={handleAddFilterType} />
+          <AltListItem selected={stateGroupBy} value={filter} handleAddFilterType={handleAddFilterType} />
         ))}
       </Box>
 

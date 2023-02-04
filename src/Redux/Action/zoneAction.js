@@ -105,7 +105,7 @@ export const getZonedeletedSuccess = (AddedZone) => {
 // get single zone details
 export const getSingleZone = (id) => (dispatch) =>
   axios
-    .get(`zone/accessSingleZone/${id} /`)
+    .get(`zone/accessSingleZone/${id}/`)
     .then((response) => dispatch(getSingleZoneResponse(response.data)));
 
 export const getSingleZoneResponse = (singleZone) => {
@@ -125,7 +125,7 @@ const updateSingleZoneError = (error) => ({
 export const updateSingleZone = (id, data) => (dispatch) => {
   dispatch(updateSingleZoneRequest())
   axios
-    .put(`zone/updateSingleZone/${id}/`, data)
+    .put(`zone/accessSingleZones/${id}/`, data)
     .then((response) => {
       if (response.status === 200) {
         dispatch(getUpdateSingleZoneResponse(response.status))
@@ -195,7 +195,7 @@ export const getZoneGroupCreatedSuccess = (AddedZoneGroup) => {
 // update zone group
 export const updateZoneGroup = (data, id) => (dispatch) =>
   axios
-    .put(`/zone/updateSingleZoneGroup/${id}/`, data)
+    .put(`/zone/accessSingleZoneGroups/${id}/`, data)
     .then((response) => dispatch(getZoneGroupUpdatedSuccess(response.status)));
 
 export const getZoneGroupUpdatedSuccess = (UpdatedZoneGroup) => {
@@ -205,7 +205,7 @@ export const getZoneGroupUpdatedSuccess = (UpdatedZoneGroup) => {
 // get zone gorup list
 export const getSingleZoneGroup = (id) => (dispatch) =>
   axios
-    .get(`/zone/accessSingleZoneGroup/${id}/`)
+    .get(`/zone/accessSingleZoneGroups/${id}/`)
     .then((response) => dispatch(getSingleZoneGroupReponse(response.data)));
 
 export const getSingleZoneGroupReponse = (SingleZoneGroups) => {
@@ -215,7 +215,7 @@ export const getSingleZoneGroupReponse = (SingleZoneGroups) => {
 // delete single zone groups
 export const deleteSingleZoneGroup = (id) => (dispatch) =>
   axios
-    .delete(`zone/deleteSingleZoneGroup/${id}/`)
+    .delete(`zone/accessSingleZoneGroups/${id}/`)
     .then((response) => dispatch(getDeleteSingleZoneGroupResponse(response.status)));
 
 export const getDeleteSingleZoneGroupResponse = (updateSingleZone) => {

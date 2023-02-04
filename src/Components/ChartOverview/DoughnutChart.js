@@ -62,7 +62,7 @@ export default function CardOverview({
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const filterState = useSelector((state) => state.filterReducer);
+  const { group_by } = useSelector((state) => state.filterReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -92,6 +92,9 @@ export default function CardOverview({
   const handleResetFilter = () => {
     setPersonName([]);
     handleFilter([], name);
+    dispatch(filterStart());
+    handleClose();
+
 
     if (handleReset) {
       handleReset();
@@ -104,11 +107,11 @@ export default function CardOverview({
   const chartClickEvent = (eventObj, dataObj) => {
     let label = dataObj?.categoryLabel;
 
-    dispatch(onClickChart(label, name));
+    dispatch(onClickChart(label, name, false, true));
   };
 
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }} key={total}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name}`}>
       <CardContent>
         <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
@@ -138,7 +141,9 @@ export default function CardOverview({
         dataSource={{
           chart: {
             ...chartConfig,
-            "showPlotBorder": "2",
+            "showPlotBorder": "1",
+            "plotBorderThickness": '2',
+            "plotBorderColor": '#fff',
             showLabels: '0',
             showValues: '0',
             plotToolText: '$label, $dataValue <br> $percentValue of total'
@@ -162,7 +167,7 @@ export default function CardOverview({
           horizontal: 'right'
         }}
         disableScrollLock={true}
-        
+
       >
         <Box sx={{ p: 1 }}>
           <Typography sx={{ p: 2 }}>Filter Option</Typography>
