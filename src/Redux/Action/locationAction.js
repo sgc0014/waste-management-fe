@@ -30,17 +30,20 @@ import {
   EDIT_LOCATION_TYPE_REQUEST,
   EDIT_LOCATION_TYPE_SUCCESS,
   EDIT_LOCATION_TYPE_FAILED,
+  GET_ALL_LOCATION_BY_CUSTOMER_REQUEST,
+  GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
 } from "./types.js";
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
 export const getLocationDetail =
   (page, page_size, queryString = "", searchString = "") =>
     (dispatch) => {
+      const pageNo = (page - 1) * page_size;
       var baseurl =
         `/location/allLocations/?` +
         queryString +
         (searchString ? `&q=${searchString}` : ``) +
-        (page && page_size ? `&page=${page}&page_size=${page_size}` : ``);
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios
         .get(baseurl)
         .then((response) => dispatch(getAllLocation(response.data)));
@@ -49,6 +52,22 @@ export const getLocationDetail =
 export const getAllLocation = (allLocation) => {
   return { type: GET_ALL_LOCATION_DETAIL, payload: allLocation };
 };
+
+export const getLocationByCustomer =
+  (customer_id) =>
+    (dispatch) => {
+      var baseurl =
+        `/location/allLocationsByCustomer/${customer_id}`;
+      axios
+        .get(baseurl)
+        .then((response) => {
+          return dispatch({
+            type: GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
+            payload: response?.data?.results,
+          });
+        });
+    };
+
 
 export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
   try {
@@ -65,15 +84,17 @@ export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
 // Get location group lists
 export const getLocationGroupsList =
   (page, page_size, queryString = "", searchString = "") =>
-    (dispatch) =>
+    (dispatch) => {
+      const pageNo = (page - 1) * page_size;
       axios
         .get(
           `/location/allLocationGroups/?` +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
-          (page && page_size ? `&page=${page}&page_size=${page_size}` : ``)
+          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
         )
         .then((response) => dispatch(getAllLocationGroups(response.data)));
+    }
 
 export const getAllLocationGroups = (allLocationGroups) => {
   return { type: GET_ALL_LOCATION_GROUP_DETAIL, payload: allLocationGroups };
@@ -82,15 +103,21 @@ export const getAllLocationGroups = (allLocationGroups) => {
 // Get location types
 export const getLocationTypesList =
   (page, page_size, queryString = "", searchString = "") =>
-    (dispatch) =>
+    (dispatch) => {
+      const pageNo = (page - 1) * page_size;
       axios
         .get(
-          "/location/allLocationTypes/?" +
-          queryString +
-          (searchString ? `&q=${searchString}` : ``) +
-          (page && page_size ? `&page=${page}&page_size=${page_size}` : ``)
+          page || page_size || queryString || searchString
+            ? "/location/allLocationTypes/?" +
+            queryString +
+            (searchString ? `&q=${searchString}` : ``) +
+            (page || page_size
+              ? `&page=${pageNo}&page_size=${page_size}`
+              : ``)
+            : "/location/allLocationTypes"
         )
         .then((response) => dispatch(getAllLocationTypes(response.data)));
+    }
 
 export const getAllLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
@@ -163,7 +190,11 @@ export const getSavedLocationToGroup = (AddedGroup) => {
 export const saveLocationType = (data) => (dispatch) =>
   axios
     .post("/location/addLocationType/", data)
-    .then((response) => dispatch(getSavedLocationType(response.data)));
+    .then((response) => {
+      dispatch(getSavedLocationType(response));
+    }).catch((error) => {
+      dispatch(getSavedLocationType(error.response));
+    });
 
 export const getSavedLocationType = (AddedGroup) => {
   return { type: SUCCESS_ADD_LOCATION_TYPE, payload: AddedGroup };
@@ -173,7 +204,10 @@ export const getSavedLocationType = (AddedGroup) => {
 export const saveLocationGroup = (data) => (dispatch) =>
   axios
     .post("/location/addLocationGroup/", data)
-    .then((response) => dispatch(getSavedLocationGroup(response.data)));
+    .then((response) => dispatch(getSavedLocationGroup(response)))
+    .catch((error) => {
+      dispatch(getSavedLocationGroup(error.response))
+    });
 
 export const getSavedLocationGroup = (AddedLocationGroup) => {
   return { type: SUCCESS_ADD_LOCATION_GROUP, payload: AddedLocationGroup };

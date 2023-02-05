@@ -24,7 +24,7 @@ function AddLocationTypeModal(props) {
     const [customersOptions, setCustomersOptions] = useState([]);
 
     useEffect(() => {
-        dispatch(getAllCustomers());
+        CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     }, []);
 
     useEffect(() => {
@@ -50,7 +50,7 @@ function AddLocationTypeModal(props) {
                 name: locationTypeName,
                 attribute: locationTypeAttribute,
                 description: locationDescription,
-                customers: customerIds,
+                customer: customerIds,
             };
 
             dispatch(saveLocationType(locationTypesDetailsJson));
@@ -80,6 +80,7 @@ function AddLocationTypeModal(props) {
                                     type="text"
                                     name="nameLocationType"
                                     placeholder="Name Here"
+                                    value={locationTypeName}
                                     onChange={(e) => setLocationTypeName(e.target.value)}
                                 />
                             </Form.Group>
@@ -114,12 +115,13 @@ function AddLocationTypeModal(props) {
                                         as="textarea"
                                         placeholder="Short Description Here (50 words)"
                                         style={{ height: "150px" }}
+                                        value={locationDescription}
                                         onChange={(e) => setLocationDescription(e.target.value)}
                                     />
                                 </FloatingLabel>
                             </Form.Group>
                         </Col>
-                        {CheckIsItAccessible("assignCustomer", "location_type") && (
+                        {CheckIsItAccessible("assignCustomer", "customer") && (
                             <Col lg={12} className="my-3">
                                 <Form.Label>Assign Customer(s)</Form.Label>
                                 <CustomMultiSelect

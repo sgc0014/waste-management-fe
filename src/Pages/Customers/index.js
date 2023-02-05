@@ -60,9 +60,9 @@ function Customers() {
     SingleCustomer,
     successUpdatedCustomer,
     successAddCustomerType,
-    createdByCustomerList
+    createdByCustomerList,
   } = useSelector((state) => state.userReducer);
-  const { total = 0, page = 1 } = allCustomer
+  const { total = 0, page = 1 } = allCustomer;
   const { allCity } = useSelector((state) => state.cityReducer);
 
   // const [showFilterModal, setshowFilterModal] = useState(false);
@@ -93,12 +93,11 @@ function Customers() {
   const [CustomerCreatedByFilter, setCustomerCreatedByFilter] = useState([]);
   const [FilteredCustomers, setFilteredCustomers] = useState([]);
 
-
   const [currentPage, setCurrentPage] = useState(1);
-  const [queryString, setQueryString] = useState("")
-  const [searchString, setSearchString] = useState("")
-  const [paginationMode, setPaginationMode] = useState("")
-  const debouncedSearch = useDebounce(searchString, 600)
+  const [queryString, setQueryString] = useState("");
+  const [searchString, setSearchString] = useState("");
+  const [paginationMode, setPaginationMode] = useState("");
+  const debouncedSearch = useDebounce(searchString, 600);
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -294,14 +293,14 @@ function Customers() {
 
   useEffect(() => {
     dispatch(getAllCustomers(1, PageSize, "", debouncedSearch));
-    setPaginationMode("search")
+    setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
-    dispatch(getAllCreatedByCustomer())
+    dispatch(getAllCreatedByCustomer());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, []);
 
   const validateCustomerDetails = (customerProps) => {
     const { CustName, CustType, CustUserName, CustMobile, CustEmail } =
@@ -330,7 +329,7 @@ function Customers() {
   };
   const handleSaveCustomer = (buttonType) => {
     setButtonType(buttonType);
-    const validateStatus=validateCustomerDetails({
+    const validateStatus = validateCustomerDetails({
       CustName,
       CustType,
       CustUserName,
@@ -354,7 +353,11 @@ function Customers() {
       zones: tempZones,
       zone_group: tempZoneGroups,
     };
-    validateStatus && dispatch(AddCustomer(customerData));
+    if(validateStatus)
+    {
+      dispatch(AddCustomer(customerData));
+      setCurrentPage(1);
+    }
   };
 
   useEffect(() => {
@@ -386,7 +389,7 @@ function Customers() {
   }, [successAddCustomer]);
 
   const handleUpdateCustomer = () => {
-    const validateStatus=validateCustomerDetails({
+    const validateStatus = validateCustomerDetails({
       CustName,
       CustType,
       CustUserName,
@@ -439,11 +442,11 @@ function Customers() {
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    setSearchString(value)
-  }
+    setSearchString(value);
+  };
 
   useEffect(() => {
-    setCurrentPage(page)
+    setCurrentPage(page);
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
     if (allCustomer?.results?.length > 0) {
@@ -464,40 +467,40 @@ function Customers() {
   }, [allCustomer]);
 
   const applyFilter = (event) => {
-    setPaginationMode("filter")
+    setPaginationMode("filter");
     let queryString = "";
     if (CreatedByFilter !== "") {
-      queryString += '&created_by=' + CreatedByFilter;
+      queryString += "&created_by=" + CreatedByFilter;
     }
     if (LocationTypeFilter != "") {
-      queryString += '&customer_type=' + LocationTypeFilter;
+      queryString += "&customer_type=" + LocationTypeFilter;
     }
-    setQueryString(queryString)
+    setQueryString(queryString);
     dispatch(getAllCustomers(1, PageSize, queryString));
     setFilterModal(false);
   };
 
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
-      setCurrentPage(page)
+      setCurrentPage(page);
       if (paginationMode === "search") {
         dispatch(getAllCustomers(page, PageSize, "", searchString));
-        return
+        return;
       }
       if (paginationMode === "filter") {
         dispatch(getAllCustomers(page, PageSize, queryString, ""));
-        return
+        return;
       }
       dispatch(getAllCustomers(page, PageSize));
     }
-  }
+  };
 
   const handleFilterModal = () => {
     if (!FilterModal) {
       setFilterModal(true);
       dispatch(getAllCustomerTypes());
     } else setFilterModal(false);
-  }
+  };
 
   return (
     <LayoutContainer>
@@ -518,8 +521,8 @@ function Customers() {
                     {ActionType === "add"
                       ? "Add New"
                       : ActionType === "edit"
-                        ? "Edit"
-                        : "View"}{" "}
+                      ? "Edit"
+                      : "View"}{" "}
                     Customer
                   </Modal.Title>
                 </Modal.Header>
@@ -703,7 +706,7 @@ function Customers() {
                       ""
                     )}
                     {(ActionType === "edit" || ActionType === "view") &&
-                      CheckIsItAccessible("delete", "customer") ? (
+                    CheckIsItAccessible("delete", "customer") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -730,7 +733,7 @@ function Customers() {
                         Save
                       </Button>
                     ) : (
-                      CheckIsItAccessible("edit", "customer") && (
+                      CheckIsItAccessible("change", "customer") && (
                         <Button
                           className="btn-fill"
                           variant=""
@@ -756,7 +759,11 @@ function Customers() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
+                      <Form.Control
+                        type="search"
+                        placeholder="Search"
+                        onChange={(e) => handleSearch(e.target.value)}
+                      />
                     </Form.Group>
 
                     <div className="filter-box">
@@ -777,27 +784,34 @@ function Customers() {
                           </div>
                           <div className="filter-body">
                             <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer Type</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={LocationTypeFilter}
-                                  onChange={(e) =>
-                                    setLocationTypeFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Type</option>
-                                  {allCustomerType?.results?.map((cusData) => {
-                                    return (
-                                      <>
-                                        <option value={cusData.id}>
-                                          {cusData.name}
-                                        </option>
-                                      </>
-                                    );
-                                  })}
-                                </Form.Select>
-                              </Col>
+                              {CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && (
+                                <Col lg={12}>
+                                  <Form.Label>Customer Type</Form.Label>
+                                  <Form.Select
+                                    aria-label="Default select example"
+                                    defaultValue={LocationTypeFilter}
+                                    onChange={(e) =>
+                                      setLocationTypeFilter(e.target.value)
+                                    }
+                                  >
+                                    <option value="">Select Type</option>
+                                    {allCustomerType?.results?.map(
+                                      (cusData) => {
+                                        return (
+                                          <>
+                                            <option value={cusData.id}>
+                                              {cusData.name}
+                                            </option>
+                                          </>
+                                        );
+                                      }
+                                    )}
+                                  </Form.Select>
+                                </Col>
+                              )}
                               <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
@@ -809,10 +823,7 @@ function Customers() {
                                 >
                                   <option value="">Select Created By</option>
                                   {createdByCustomerList?.map((data, key) => (
-                                    <option
-                                      key={key}
-                                      value={data?.id}
-                                    >
+                                    <option key={key} value={data?.id}>
                                       {data?.username}
                                     </option>
                                   ))}
@@ -875,7 +886,7 @@ function Customers() {
                             <img src={addIconColor} alt="" /> Add Customer Type
                           </Button>
                         )}
-                        {/* {CheckIsItAccessible("add", "customer") && (
+                        {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
                             className="btn btn-fill"
@@ -886,7 +897,7 @@ function Customers() {
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>
-                        )} */}
+                        )}
                       </>
                     )}
                   </div>
@@ -951,7 +962,7 @@ function Customers() {
                               <td>{data.created_by.email}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updatedAt).format(
+                                  {moment(data.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -969,41 +980,41 @@ function Customers() {
                                       "view",
                                       "customer"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            editCustomerOpen("view", data.id)
-                                          }
-                                        >
-                                          View
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          editCustomerOpen("view", data.id)
+                                        }
+                                      >
+                                        View
+                                      </Dropdown.Item>
+                                    )}
                                     {CheckIsItAccessible(
-                                      "edit",
+                                      "change",
                                       "customer"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            editCustomerOpen("edit", data.id)
-                                          }
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          editCustomerOpen("edit", data.id)
+                                        }
+                                      >
+                                        Edit
+                                      </Dropdown.Item>
+                                    )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "customer"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleDeleteCustomer(data.id)
-                                          }
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleDeleteCustomer(data.id)
+                                        }
+                                      >
+                                        Delete
+                                      </Dropdown.Item>
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1059,10 +1070,10 @@ function Customers() {
         onHide={handleMultipleDeleteModalClose}
       >
         <Modal.Header closeButton>
-          <Modal.Title>Delete Location</Modal.Title>
+          <Modal.Title>Delete Customers</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          Are you sure you want to delete all selected Location?
+          Are you sure you want to delete all selected Customers?
         </Modal.Body>
         <Modal.Footer>
           <Button

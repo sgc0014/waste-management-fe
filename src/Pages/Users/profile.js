@@ -968,10 +968,6 @@ const Profile = (props) => {
                                                           let IsVisible = false;
                                                           MyContractDetail?.services?.forEach(
                                                             (serviceData) => {
-                                                              console.log(
-                                                                "serviceData -=-=-= > ",
-                                                                serviceData
-                                                              );
                                                               if (
                                                                 serviceData.id ===
                                                                 data.id
