@@ -127,7 +127,7 @@ export const getAllLocationTypes = (allLocationTypes) => {
 export const getLocationTypesListByCustomer = (ids) => (dispatch) =>
   axios
     .get("/location/allLocationTypesByCustomer/" + ids)
-    .then((response) => dispatch(getAllcustomersLocationTypes(response.data)));
+    .then((response) => dispatch(getAllcustomersLocationTypes(response.data)))
 
 export const getAllcustomersLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
@@ -150,7 +150,8 @@ export const getSingleLocationGroupDetail = (SingleLocationGroup) => {
 export const updateSingleLocationGroup = (id, data) => (dispatch) =>
   axios
     .put("/location/accessSingleLocationGroup/" + id + "/", data)
-    .then((response) => dispatch(successUpdateLocationGroup(response.status)));
+    .then((response) => dispatch(successUpdateLocationGroup(response.status)))
+    .catch((error) => dispatch(successUpdateLocationGroup(error.response.status)));
 
 export const successUpdateLocationGroup = (updateSingleLocationGroup) => {
   return {
@@ -237,7 +238,8 @@ export const getdeleteLocationType = (deleteLocationType) => {
 export const deleteLocationGroup = (id) => (dispatch) =>
   axios
     .delete(`location/accessSingleLocationGroup/${id}/`)
-    .then((response) => dispatch(getdeleteLocationGroup(response.status)));
+    .then((response) => dispatch(getdeleteLocationGroup(response.status)))
+    .catch((error) => dispatch(getdeleteLocationGroup(error.response.status)));
 
 export const getdeleteLocationGroup = (deleteLocationGroup) => {
   return { type: DELETE_LOCATION_GROUP, payload: deleteLocationGroup };
@@ -276,9 +278,8 @@ export const getSelectedDeletedLocationTypeResponse = (
 export const deleteSelectedLocationGroups = (ids) => (dispatch) =>
   axios
     .delete(`location/deleteSelectedLocationGroups/${ids}/`)
-    .then((response) =>
-      dispatch(getSelectedDeletedLocationGroupResponse(response.status))
-    );
+    .then((response) => dispatch(getSelectedDeletedLocationGroupResponse(response.status)))
+    .catch((error) => dispatch(getSelectedDeletedLocationGroupResponse(error.response.status)));
 
 export const getSelectedDeletedLocationGroupResponse = (
   deleteSelectedLocationGroup
