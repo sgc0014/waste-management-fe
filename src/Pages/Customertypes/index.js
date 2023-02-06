@@ -59,7 +59,6 @@ function Customertypes() {
     createdByCustomerTypeList
   } = useSelector((state) => state.userReducer);
   const { total, page = 1 } = allCustomerType
-  console.log("total--->",total);
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allZone } = useSelector((state) => state.zoneReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -133,15 +132,15 @@ function Customertypes() {
     if (page !== currentPage) {
       setCurrentPage(page)
       if (paginationMode === "search") {
-        dispatch(getAllCustomerTypes(1, PageSize, "", searchString));
+        dispatch(getAllCustomerTypes(page, PageSize, "", searchString));
         return
       }
       if (paginationMode === "filter") {
-        dispatch(getAllCustomerTypes(1, PageSize, queryString, ""));
+        dispatch(getAllCustomerTypes(page, PageSize, queryString, ""));
         return
       }
       if (paginationMode === "search" && paginationMode === "filter") {
-        dispatch(getAllCustomerTypes(1, PageSize, queryString, searchString));
+        dispatch(getAllCustomerTypes(page, PageSize, queryString, searchString));
         return;
       }
       dispatch(getAllCustomerTypes(page, PageSize, "", ""));
@@ -149,9 +148,9 @@ function Customertypes() {
   }
 
   /* start checkbox */
-  useEffect(() => {
-    setCurrentPage(page)
-  }, [allCustomerType]);
+  // useEffect(() => {
+  //   setCurrentPage(page)
+  // }, [allCustomerType]);
 
   const handleAllChange = (e) => {
     let newDatas = [];

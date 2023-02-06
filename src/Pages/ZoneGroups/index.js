@@ -264,7 +264,7 @@ function ZoneGroup() {
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
-    setCurrentPage(page)
+    // setCurrentPage(page)
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
     allZoneGroups?.results?.forEach((data) => {
@@ -356,7 +356,7 @@ function ZoneGroup() {
   useEffect(() => {
     if (SuccessAddZoneGroup?.status === 201) {
       dispatch(getZoneGroupList(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone group created successfully");
       if (ZoneGroupBtnType === "Add another") {
