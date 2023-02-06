@@ -294,7 +294,7 @@ export default function MapBox() {
   } = useSelector((state) => state.filterReducer);
 
   React.useEffect(() => {
-    if (zoom < 12) {
+    if (zoom < 10) {
       setAllMarkers(stateCluster);
       setCityMode(true);
       setSelectedMarker(null);
@@ -334,6 +334,10 @@ export default function MapBox() {
         //only use bound for first time loading to avoid too much zoom in one marker
         if (firstLoading) {
           setZoom(7);
+          setCenter({
+            lat: 32.0879994,
+            lng: 34.7622266
+          })
 
         } else {
           stateCluster.forEach((pos) => {
@@ -350,9 +354,8 @@ export default function MapBox() {
   const onUnmount = (map) => {
     setMap(null);
   };
-
+  console.log(zoom)
   function handleZoomChanged(e) {
-    console.log(e)
     setZoom(this.getZoom());
   }
 
@@ -360,7 +363,6 @@ export default function MapBox() {
     setExpanded(!expanded);
   };
   const onClickMarker = (e) => {
-    console.log('e', e);
   };
 
   /* polygon */
@@ -400,7 +402,6 @@ export default function MapBox() {
         return coordArr;
       })
       : [];
-  console.log("cityMode", cityMode, zoom, allMarkers)
 
   const handleCityClick = (city) => {
     // setCenter({
@@ -415,11 +416,21 @@ export default function MapBox() {
         const bounds = new window.google.maps.LatLngBounds();
 
         if (data.length) {
-          data.slice(0, 3000).forEach((pos) => {
-            bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
-          });
-          map.fitBounds(bounds);
-          setZoom(12);
+
+          if (city?.CITY !== 'unknown') {
+            data.slice(0, 1000).forEach((pos) => {
+              bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+            });
+            map.fitBounds(bounds);
+            setZoom(10);
+          } else {
+
+            data.slice(0, 1).forEach((pos) => {
+              bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+            });
+            map.fitBounds(bounds);
+            setZoom(10);
+          }
 
         }
       })
@@ -492,7 +503,6 @@ export default function MapBox() {
           onLoad={onLoad}
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
-          onClick={(e) => console.log('e', e)}
         >
           {mapLoading && (
             <Box
