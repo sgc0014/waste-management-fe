@@ -277,7 +277,9 @@ function Customers() {
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    } else if (successDeleteSelectedCustomer === 500) {
+      toast.error("Something went wrong!!");
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedCustomer]);
 
   useEffect(() => {
@@ -288,6 +290,8 @@ function Customers() {
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
+    } else if (successDeleteCustomer === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteCustomer]);
 
@@ -385,6 +389,10 @@ function Customers() {
     } else if (successAddCustomer?.status === 403) {
       toast.error(successAddCustomer.data);
       // dispatch(setInitialVal());
+    }
+    else if(successAddCustomer?.status === 500)
+    {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomer]);
 
@@ -423,6 +431,8 @@ function Customers() {
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
+    } else if (successUpdatedCustomer === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdatedCustomer]);
 
@@ -431,6 +441,8 @@ function Customers() {
       toast.success("Customer type created successfully");
       dispatch(getAllCustomerTypes());
       dispatch(setInitialVal());
+    } else if (successAddCustomerType === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerType]);
 

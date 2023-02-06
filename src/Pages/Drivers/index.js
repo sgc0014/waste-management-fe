@@ -165,7 +165,7 @@ function Drivers() {
     setViewDriverModalShow(false);
     dispatch(updateSingleDriver(id, DriverData));
   };
-
+  
   useEffect(() => {
     if (updatedDriver === 200) {
       toast.success("Driver Updated Successfully");
@@ -173,7 +173,8 @@ function Drivers() {
       setDeleteDriverModalShow(false);
       setViewDriverModalShow(false);
       setDriverID("");
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
+      dispatch(getDrivers(page, PageSize, ""));
       setDriverData({
         email: "",
         first_name: "",
@@ -182,7 +183,6 @@ function Drivers() {
         work_status: "Off Work",
         vehicle: [],
       });
-      dispatch(getDrivers());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [updatedDriver]);
   // end update driver
@@ -195,7 +195,7 @@ function Drivers() {
   useEffect(() => {
     if (deletedDriver === 204) {
       toast.success("Driver Deleted Successfully");
-      dispatch(getDrivers());
+      dispatch(getDrivers(page, PageSize, ""));
       setEditDriverModalShow(false);
       setDeleteDriverModalShow(false);
       setViewDriverModalShow(false);
@@ -378,7 +378,7 @@ function Drivers() {
       } else {
         addDriverHandleClose();
       }
-      dispatch(getDrivers());
+      dispatch(getDrivers(page, PageSize, ""));
       dispatch(setInitialVal());
     }
     if (currentAction === "ADD_DRIVER_ERROR") {
@@ -459,7 +459,7 @@ function Drivers() {
 
   useEffect(() => {
     if (SuccessDeleteDriver === 204) {
-      dispatch(getDrivers());
+      dispatch(getDrivers(page, PageSize, ""));
       setShowMultipleDeleteModal(false);
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -517,17 +517,13 @@ function Drivers() {
     if (Customers && Customers.length) {
       const customerIds = Customers.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds))
-    } else {
-      dispatch(getAllVehicles())
-    }
+    } 
   }, [Customers])
 
   useEffect(() => {
     if (EditDriverCustomer && EditDriverCustomer.length) {
       const customerIds = EditDriverCustomer.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds))
-    } else {
-      dispatch(getAllVehicles())
     }
   }, [EditDriverCustomer])
 
