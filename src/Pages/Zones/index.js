@@ -403,7 +403,7 @@ const Zones = () => {
 
   useEffect(() => {
     dispatch(setInitialVal());
-    dispatch(getZoneList(1, PageSize, "", debouncedSearch));
+    dispatch(getZoneList(1, PageSize, queryString, debouncedSearch));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch]);
 
@@ -418,15 +418,7 @@ const Zones = () => {
     dispatch(handleShowLoader(true));
     if (page !== CurrentPageZone) {
       setCurrentPageZone(page);
-      if (paginationMode === "search") {
-        dispatch(getZoneList(page, PageSize, "", searchString));
-        return;
-      }
-      if (paginationMode === "filter") {
-        dispatch(getZoneList(page, PageSize, queryString, ""));
-        return;
-      }
-      dispatch(getZoneList(page, PageSize));
+      dispatch(getZoneList(page, PageSize, queryString, searchString));
     }
   };
 
@@ -449,7 +441,7 @@ const Zones = () => {
       queryString += "&customer=" + tempCustomers.join(",");
     }
     setQueryString(queryString);
-    dispatch(getZoneList(1, PageSize, queryString));
+    dispatch(getZoneList(1, PageSize, queryString, searchString));
     setZoneFilterModal(false);
   };
 

@@ -129,7 +129,7 @@ function LocationTypes() {
   }, [successAddLocationType]);
 
   useEffect(() => {
-    dispatch(getLocationTypesList(1, PageSize, "", debouncedSearch));
+    dispatch(getLocationTypesList(1, PageSize, queryString, debouncedSearch));
   }, [debouncedSearch])
 
   const handleSearch = (search) => {
@@ -152,7 +152,7 @@ function LocationTypes() {
     }
 
     setQueryString(queryString)
-    dispatch(getLocationTypesList(1, PageSize, queryString, ""));
+    dispatch(getLocationTypesList(1, PageSize, queryString, searchString));
     setVisibilityFilterModel(false);
   };
 

@@ -65,7 +65,7 @@ function LocationTypeGroup() {
 
   //Start Location Type Group
   useEffect(() => {
-    dispatch(getLocationGroupsList(1, PageSize, "", debouncedSearch));
+    dispatch(getLocationGroupsList(1, PageSize, queryString, debouncedSearch));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch]);
 
@@ -232,7 +232,7 @@ function LocationTypeGroup() {
     }
     setQueryString(queryString);
 
-    dispatch(getLocationGroupsList(1, PageSize, queryString));
+    dispatch(getLocationGroupsList(1, PageSize, queryString, searchString));
     setVisibilityFilterLocationTypeGroup(false);
   };
 
