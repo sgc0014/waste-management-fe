@@ -629,13 +629,13 @@ const Zones = () => {
                   </p>
                 </div>
                 <div class="footer-right">
-                  <button class="nav-link" tabindex="0" href="#">
+                  <button class="nav-link" tabIndex="0" href="#">
                     About
                   </button>
-                  <button class="nav-link" tabindex="0" href="#">
+                  <button class="nav-link" tabIndex="0" href="#">
                     Support
                   </button>
-                  <button class="nav-link" tabindex="0" href="#">
+                  <button class="nav-link" tabIndex="0" href="#">
                     Purchase
                   </button>
                 </div>
