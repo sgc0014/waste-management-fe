@@ -177,7 +177,7 @@ function Location() {
     let queryString = generateQueryString(queryObject);
 
     setQueryString(queryString);
-    dispatch(getLocationDetail(1, PageSize, queryString));
+    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
     setFilterModal(false);
   };
 
@@ -187,7 +187,7 @@ function Location() {
   };
 
   useEffect(() => {
-    dispatch(getLocationDetail(1, PageSize, "", debouncedSearch));
+    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
@@ -466,17 +466,7 @@ function Location() {
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      switch (paginationMode) {
-        case "search":
-          dispatch(getLocationDetail(page, PageSize, "", searchString));
-          break;
-        case "filter":
-          dispatch(getLocationDetail(page, PageSize, queryString, ""));
-          break;
-        default:
-          dispatch(getLocationDetail(page, PageSize));
-          break;
-      }
+      dispatch(getLocationDetail(page, PageSize, queryString, searchString));
     }
   };
 
@@ -685,6 +675,7 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
+                      {console.log({ allLocation })}
                       {allLocation?.results?.length > 0 ? (
                         allLocation?.results?.map((data, index) => {
                           return (
