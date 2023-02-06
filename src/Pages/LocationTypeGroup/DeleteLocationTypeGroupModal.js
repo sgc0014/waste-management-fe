@@ -21,6 +21,9 @@ function DeleteLocationTypeGroupModal(props) {
         if (successDeleteLocationGroup === 204) {
             toast.success("Location Groups Deleted Successfully");
             props.onDelete();
+        } if (successDeleteLocationGroup === 405
+            || successDeleteLocationGroup === 500) {
+            toast.error("Server Error!");
         }
     }, [successDeleteLocationGroup]);
 
