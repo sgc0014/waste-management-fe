@@ -46,7 +46,7 @@ const ClassesComponent = ({
   const checkifAlreadyExists = value => stateSelectedMeasure.includes(value)
 
   const [enableTab, setEnableTab] = useState(null)
-
+  console.log('enableTab', enableTab)
   const handleAddVechile = (option, showOnlyName) => {
     dispatch(setFilter({ name: showOnlyName, value: [...filterState[showOnlyName], option] }));
 

@@ -18,6 +18,7 @@ import ClassesComponent from './components/Classes'
 import MeasuresComponent from './components/Measures'
 import PowerComponent from './components/Power'
 import SourceComponent from './components/Source'
+import Wrapper from '../Wrapper'
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
@@ -141,79 +142,56 @@ function What({
           </Box>
         )}
       </Box>
-      <Popper
-        open={expand && activeTab === 'what' && anchorRef}
-        anchorEl={anchorRef.current}
-        role={undefined}
-        transition
-        placement='bottom-end'
-        disablePortal={false}
-        style={{ zIndex: 1200, paddingTop: '17px' }}
-        modifiers={{
-          flip: {
-            enabled: true
-          },
-          preventOverflow: {
-            enabled: true,
-            boundariesElement: 'scrollParent'
-          }
-        }}
+      <Wrapper
+        placement="bottom-end"
+        expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'what'}
       >
-        {({ TransitionProps, placement }) => (
-          <Grow
-            {...TransitionProps}
-            style={{
-              transformOrigin:
-                placement === 'bottom' ? 'center top' : 'center bottom'
-            }}
-          >
-            <Box
-              component={Paper}
-              p={'20px'}
-              style={{ borderRadius: '30px' }}
-              width={'775px'}
-              boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
-            >
-              <StyledTabs
-                value={value}
-                onChange={handleChange}
-                whatSection={true}
-              >
-                <StyledTab whatSection={true} label='Source' />
 
-                <StyledTab whatSection={true} label='Classes' />
-                <StyledTab whatSection={true} label='Measures' />
-                <StyledTab whatSection={true} label='Power Analytics' />
-              </StyledTabs>
-              <Box pt={'30px'}>
-                {value === 0 ? (
-                  <SourceComponent
-                    handleReset={handleReset}
-                    stateSelectedMeasure={stateSelectedMeasure}
-                    setSelectedMeasure={setSelectedMeasure}
-                    selectedVechile={selectedVechile}
-                    setSelectedVechile={setSelectedVechile}
-                  />
-                ) : value === 1 ? (
-                  <ClassesComponent
-                    handleReset={handleReset}
-                    stateSelectedMeasure={stateSelectedMeasure}
-                    setSelectedMeasure={setSelectedMeasure}
-                  />
-                ) : value === 2 ? (
-                  <MeasuresComponent
-                    handleReset={handleReset}
-                    stateGroupBy={stateGroupBy}
-                    setStateGroupBy={setStateGroupBy}
-                  />
-                ) : (
-                  <PowerComponent handleReset={handleReset} />
-                )}
-              </Box>
-            </Box>
-          </Grow>
-        )}
-      </Popper>
+        <Box
+          component={Paper}
+          p={'20px'}
+          style={{ borderRadius: '30px' }}
+          width={'775px'}
+          boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
+        >
+          <StyledTabs
+            value={value}
+            onChange={handleChange}
+            whatSection={true}
+          >
+            <StyledTab whatSection={true} label='Source' />
+
+            <StyledTab whatSection={true} label='Classes' />
+            <StyledTab whatSection={true} label='Measures' />
+            <StyledTab whatSection={true} label='Power Analytics' />
+          </StyledTabs>
+          <Box pt={'30px'}>
+            {value === 0 ? (
+              <SourceComponent
+                handleReset={handleReset}
+                stateSelectedMeasure={stateSelectedMeasure}
+                setSelectedMeasure={setSelectedMeasure}
+                selectedVechile={selectedVechile}
+                setSelectedVechile={setSelectedVechile}
+              />
+            ) : value === 1 ? (
+              <ClassesComponent
+                handleReset={handleReset}
+                stateSelectedMeasure={stateSelectedMeasure}
+                setSelectedMeasure={setSelectedMeasure}
+              />
+            ) : value === 2 ? (
+              <MeasuresComponent
+                handleReset={handleReset}
+                stateGroupBy={stateGroupBy}
+                setStateGroupBy={setStateGroupBy}
+              />
+            ) : (
+              <PowerComponent handleReset={handleReset} />
+            )}
+          </Box>
+        </Box>
+      </Wrapper>
     </div>
   )
 }
