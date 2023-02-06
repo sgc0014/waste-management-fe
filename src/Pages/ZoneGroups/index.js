@@ -420,8 +420,6 @@ function ZoneGroup() {
     if (Customers && Customers.length) {
       const customerIds = Customers.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
-    } else {
-      dispatch(getZoneList());
     }
   }, [Customers, EditCustomers])
 
@@ -429,8 +427,6 @@ function ZoneGroup() {
     if (EditCustomers && EditCustomers.length) {
       const customerIds = EditCustomers.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
-    } else {
-      dispatch(getZoneList());
     }
   }, [EditCustomers])
 

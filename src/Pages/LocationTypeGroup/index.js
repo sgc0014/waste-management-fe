@@ -104,10 +104,6 @@ function LocationTypeGroup() {
   const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState(false);
 
   useEffect(() => {
-    dispatch(getLocationGroupsList(1, PageSize));
-  }, [])
-
-  useEffect(() => {
     setSelectedLocationTypeGroupCount(0);
     if (selectAllLocationTypeGroup) {
       setSelectedLocationTypeGroupCount(allLocationGroup?.results?.length);
