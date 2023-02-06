@@ -11,6 +11,7 @@ import React from 'react';
 import styles from '../../../layout.module.css';
 import Calendar from './Calendar';
 import ResetButton from './ResetButton';
+import Wrapper from './Wrapper';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -87,53 +88,30 @@ function When({
           </Box>
         )}
       </Box>
-      <Popper
-        open={expand && activeTab === 'when'}
-        anchorEl={anchorRef.current}
-        role={undefined}
-        transition
+      <Wrapper
         placement="bottom"
-        disablePortal={false}
-        style={{ zIndex: 1200, paddingTop: '17px' }}
-        modifiers={{
-          flip: {
-            enabled: true
-          },
-          preventOverflow: {
-            enabled: true,
-            boundariesElement: 'scrollParent'
-          }
-        }}
+        expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'when'}
       >
-        {({ TransitionProps, placement }) => (
-          <Grow
-            {...TransitionProps}
-            style={{
-              transformOrigin:
-                placement === 'bottom' ? 'center top' : 'center bottom'
-            }}
-          >
-            <Box
-              component={Paper}
-              p={'20px'}
-              sx={{ borderRadius: '30px' }}
-              width={'860px'}
-              boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
-            >
-              <Calendar
-                handleReset={handleReset}
-                stateSelectedDate={stateSelectedDate}
-                setStateSelectedDate={setStateSelectedDate}
-                stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
-                stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
-                setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
 
-              />
+        <Box
+          component={Paper}
+          p={'20px'}
+          sx={{ borderRadius: '30px' }}
+          width={'860px'}
+          boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
+        >
+          <Calendar
+            handleReset={handleReset}
+            stateSelectedDate={stateSelectedDate}
+            setStateSelectedDate={setStateSelectedDate}
+            stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+            stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
+            setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
 
-            </Box>
-          </Grow>
-        )}
-      </Popper>
+          />
+
+        </Box>
+      </Wrapper>
     </div>
   );
 }
