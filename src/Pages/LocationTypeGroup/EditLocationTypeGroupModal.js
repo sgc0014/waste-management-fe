@@ -57,14 +57,11 @@ function EditLocationTypeGroupModal(props) {
     if (successUpdatedSingleLocationGroup === 200) {
       toast.success("Location Group Updated Sucessfully.");
       props.onSave();
+    } else if (successUpdatedSingleLocationGroup === 405
+      || successUpdatedSingleLocationGroup === 500) {
+      toast.error("Server Error!");
     }
   }, [successUpdatedSingleLocationGroup])
-
-  useEffect(() => {
-    if (successSelectedDeleteLocationGroup === 204) {
-      toast.success("Location Groups Deleted Successfully");
-    }
-  }, [successSelectedDeleteLocationGroup]);
 
   const validateLocationTypeGroupDetails = () => {
 
