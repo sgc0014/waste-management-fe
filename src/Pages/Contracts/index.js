@@ -62,6 +62,7 @@ import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { logout } from "../../Redux/Action/authAction";
 import trashsolid from "../../assets/images/trash-solid.svg";
+import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 function Contracts() {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -857,38 +858,6 @@ function Contracts() {
     navigate("/");
   };
 
-  const autosuggest = (val) => {
-    const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-    let searchString = val;
-    setAddress(searchString);
-    if (searchString !== "") {
-      fetch(
-        `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
-      )
-        .then((res) => res.json())
-        .then((json) => {
-          var innerHTML = [];
-          if (json.length !== 0) {
-            json?.items?.forEach((item) => {
-              if ((item.position !== undefined) & (item.position !== ""))
-                innerHTML.push({
-                  lat: item.position.lat,
-                  lng: item.position.lng,
-                  title: item.title,
-                });
-              // innerHTMLEdit.push({
-              //   lat: item.position.lat,
-              //   lng: item.position.lng,
-              //   title: item.title,
-              // });
-            });
-          }
-          setAutocompleteList([...innerHTML]);
-          // setAutocompleteListEdit([...innerHTMLEdit]);
-        });
-    }
-  };
-
   const addMarkerToMap = (lat, lng, title) => {
     setAddress(title);
     setAutocompleteList([]);
@@ -941,6 +910,11 @@ function Contracts() {
           setCitiesAutocompleteList([...filterGeoJsonType]);
         });
     }
+  };
+
+  const handleAddressCoords = (data) => {
+    setAddress(data.address);
+    setcoords({ lat: data.lat, lng: data.lng });
   };
 
   const addCitiesMarkerToMap = (data) => {
@@ -2321,14 +2295,12 @@ function Contracts() {
                                               *
                                             </span>
                                           </Form.Label>
-                                          <Form.Control
-                                            readOnly={ContractReadOnly}
-                                            type="name"
-                                            placeholder="Address 01, Area"
-                                            value={Address}
-                                            onChange={(e) =>
-                                              autosuggest(e.target.value)
+                                          <GoogleSearchBox
+                                            handleAddressCoords={
+                                              handleAddressCoords
                                             }
+                                            address={Address}
+                                            setAddress={setAddress}
                                           />
                                           {AutocompleteList.length > 0 ? (
                                             <div class="dropdowndiv">
