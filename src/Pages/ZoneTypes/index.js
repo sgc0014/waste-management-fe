@@ -156,6 +156,8 @@ function Zones() {
         // notifySuccess();
         toast.success("Zone Type Successfully Added.");
         setCurrentPage(1);
+        setZoneTypesName("");
+        setZoneTypesDescription("");
         if (type === "save") {
           handleClose();
         } else {
