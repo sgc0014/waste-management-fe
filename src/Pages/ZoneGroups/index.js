@@ -371,6 +371,10 @@ function ZoneGroup() {
       }
     } else if (SuccessAddZoneGroup?.data?.detail) {
       toast.error(SuccessAddZoneGroup?.data?.detail);
+    }
+    else if (SuccessAddZoneGroup?.status === 500)
+    {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessAddZoneGroup]);
 

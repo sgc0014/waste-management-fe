@@ -441,7 +441,8 @@ function Customers() {
       toast.success("Customer type created successfully");
       dispatch(getAllCustomerTypes());
       dispatch(setInitialVal());
-    } else if (successAddCustomerType === 500) {
+    }
+     else if (successDeleteSelectedCustomer === 500) {
       toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerType]);

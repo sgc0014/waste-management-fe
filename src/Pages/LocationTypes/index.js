@@ -123,6 +123,8 @@ function LocationTypes() {
       dispatch(setInitialVal());
     } else if (successAddLocationType.status === 400) {
       toast.error(successAddLocationType?.data?.detail);
+    } else if (successAddLocationType.status === 500) {
+      toast.error("Something went wrong!!");
     }
   }, [successAddLocationType]);
 
