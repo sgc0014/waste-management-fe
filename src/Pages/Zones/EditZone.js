@@ -55,11 +55,13 @@ export const EditZone = ({
                 disabled={!MapEditMode}
               >
                 <option>Select Zone Type</option>
-                {allZoneType?.results?.map((data) => (
-                  <option value={data.id} selected={EditZoneType === data.id}>
+                {allZoneType?.results?.map((data,index) => {
+                  return(
+                  <option key={index} value={data.id} selected={EditZoneType === data.id}>
                     {data.name}
                   </option>
-                ))}
+                )
+                  })}
               </Form.Select>
             </div>
             <div className="zone-map-right">

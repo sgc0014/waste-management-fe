@@ -253,7 +253,7 @@ const Zones = () => {
       singleZone?.customer &&
         singleZone?.customer.forEach((customerdata) => {
           allCustomer?.results?.forEach((data) => {
-            if (data.id === customerdata) {
+            if (data.id === customerdata.id) {
               tempCustomers.push({
                 id: data.id,
                 name: data.customer_name,
@@ -352,7 +352,7 @@ const Zones = () => {
       singleZone?.customer &&
         singleZone?.customer.forEach((customerdata) => {
           allCustomer?.results?.forEach((data) => {
-            if (data.id === customerdata) {
+            if (data.id === customerdata.id) {
               tempCustomers.push({
                 id: data.id,
                 name: data.customer_name,
@@ -620,20 +620,20 @@ const Zones = () => {
           </Row>
           <Row>
             <Col lg={12}>
-              <div class="footer">
-                <div class="footer-left">
+              <div className="footer">
+                <div className="footer-left">
                   <p>
                     Created by <button>Projaix</button>{" "}
                   </p>
                 </div>
-                <div class="footer-right">
-                  <button class="nav-link" tabIndex="0" href="#">
+                <div className="footer-right">
+                  <button className="nav-link" tabIndex="0" href="#">
                     About
                   </button>
-                  <button class="nav-link" tabIndex="0" href="#">
+                  <button className="nav-link" tabIndex="0" href="#">
                     Support
                   </button>
-                  <button class="nav-link" tabIndex="0" href="#">
+                  <button className="nav-link" tabIndex="0" href="#">
                     Purchase
                   </button>
                 </div>

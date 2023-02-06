@@ -27,7 +27,6 @@ export const ZoneList = ({
           {allZone?.results?.length > 0 &&
             allZone?.results?.map((data, index) => {
               return (
-                <>
                   <li key={index}>
                     <div
                       className="left-items"
@@ -65,7 +64,6 @@ export const ZoneList = ({
                       )}
                     </div>
                   </li>
-                </>
               );
             })}
         </ul>

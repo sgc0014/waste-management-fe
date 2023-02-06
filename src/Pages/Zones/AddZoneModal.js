@@ -63,9 +63,10 @@ export const AddZoneModal = ({
                   value={zoneType}
                 >
                   <option value="">Select Type</option>
-                  {allZoneType?.results?.map((data) => (
-                    <option value={data.id}>{data.name}</option>
-                  ))}
+                  {allZoneType?.results?.map((data,index) => {
+                  return(
+                    <option key={index} value={data.id}>{data.name}</option>
+                  )})}
                 </Form.Select>
               </Form.Group>
             </Col>
