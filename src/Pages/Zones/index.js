@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import { Col, Row, Form, Container, Button, Modal } from "react-bootstrap";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import { BiSearch } from "react-icons/bi";
@@ -111,12 +111,11 @@ const Zones = () => {
     setZoneTypesName("");
     setZoneType("");
     setPolygonFeature([]);
-    setSelectedVehicles([]);
-    setSelectedVehicleGroups([]);
-    setCustomers([]);
+    if (SelectedVehicles && SelectedVehicles.length); setSelectedVehicles([]);
+    if (SelectedVehicleGroups && SelectedVehicleGroups.length) setSelectedVehicleGroups([]);
+    if (Customers && Customers.length) setCustomers([]);
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     dispatch(getZoneTypesList());
-    dispatch(getAllVehicleGroups());
     handleShow();
   };
 
@@ -240,13 +239,11 @@ const Zones = () => {
     setEditId(id);
     dispatch(getZoneTypesList());
     dispatch(getSingleZone(id));
-    dispatch(getAllVehicles());
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
-    dispatch(getAllVehicleGroups());
   };
 
   useEffect(() => {
-    if (singleZone) {
+    if (Object.keys(singleZone).length) {
       setEditZoneName(singleZone.name);
       setEditZoneType(singleZone?.type?.id);
       setEditZonePolygons(singleZone?.polygons);
@@ -470,9 +467,6 @@ const Zones = () => {
       const customerIds = Customers.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
-    } else {
-      dispatch(getAllVehicles());
-      dispatch(getAllVehicleGroups());
     }
   }, [Customers])
 
@@ -481,11 +475,15 @@ const Zones = () => {
       const customerIds = EditCustomers.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
-    } else {
+    }
+  }, [EditCustomers])
+
+  useLayoutEffect(() => {
+    if (!(Customers.length || EditCustomers.length)) {
       dispatch(getAllVehicles());
       dispatch(getAllVehicleGroups());
     }
-  }, [EditCustomers])
+  }, [Customers, EditCustomers]);
 
   // ===============================End Zone Add================================
   return (
