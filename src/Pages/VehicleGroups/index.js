@@ -782,16 +782,17 @@ function VehicleGroups() {
 
   useEffect(() => { setCurrentPage(page) }, [page])
 
+  useEffect(()=>{
+    dispatch(getLocationDetail());
+    dispatch(getZoneList());
+    dispatch(getLocationTypesList());
+  },[])
   useEffect(() => {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
       dispatch(getLocationByCustomer(customerIds.join(',')));
       dispatch(getLocationTypesListByCustomer(customerIds.join(',')));
-    } else {
-      dispatch(getZoneList());
-      dispatch(getLocationDetail());
-      dispatch(getLocationTypesList());
     }
   }, [VehicleCustomer])
 
