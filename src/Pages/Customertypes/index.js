@@ -119,7 +119,7 @@ function Customertypes() {
   };
 
   useEffect(() => {
-    dispatch(getAllCustomerTypes(1, PageSize, "", debouncedSearch));
+    dispatch(getAllCustomerTypes(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -131,19 +131,7 @@ function Customertypes() {
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page)
-      if (paginationMode === "search") {
-        dispatch(getAllCustomerTypes(page, PageSize, "", searchString));
-        return
-      }
-      if (paginationMode === "filter") {
-        dispatch(getAllCustomerTypes(page, PageSize, queryString, ""));
-        return
-      }
-      if (paginationMode === "search" && paginationMode === "filter") {
-        dispatch(getAllCustomerTypes(page, PageSize, queryString, searchString));
-        return;
-      }
-      dispatch(getAllCustomerTypes(page, PageSize, "", ""));
+      dispatch(getAllCustomerTypes(page, PageSize, queryString, searchString));
     }
   }
 
@@ -207,7 +195,7 @@ function Customertypes() {
   useEffect(() => {
     if (successDeleteSelectedCustomerType === 204) {
       toast.success("Customer type deleted successfully");
-      dispatch(getAllCustomerTypes(1,PageSize,"",""));
+      dispatch(getAllCustomerTypes(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -303,7 +291,7 @@ function Customertypes() {
     if (successAddCustomer?.status === 201) {
       toast.success("Customer created successfully");
       // dispatch(getAllCustomerUsers());
-      dispatch(getAllCustomerTypes(1, PageSize, "", searchString));
+      dispatch(getAllCustomerTypes(1, PageSize, queryString, searchString));
       dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
@@ -380,7 +368,7 @@ function Customertypes() {
       queryString += '&created_by=' + CreatedByFilter;
     }
     setQueryString(queryString)
-    dispatch(getAllCustomerTypes(1, PageSize, queryString,""));
+    dispatch(getAllCustomerTypes(1, PageSize, queryString, searchString));
     setShowFilterModal1(false);
   };
 
