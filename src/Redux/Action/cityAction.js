@@ -170,7 +170,7 @@ export const getDeletedCityResponse = (deletedCities) => {
 export const postAddCityContact = (data) => (dispatch) => {
   dispatch({ type: POST_ADD_CITY_CONTACT_REQUEST })
   axios
-    .post("city/accessSingleContact/", data)
+    .post(`city/accessSingleContact/`, data)
     .then((response) => dispatch(postAddCityContactResponse(response)));
 }
 
