@@ -418,7 +418,6 @@ function Cities() {
       dispatch(putUpdateCityContact(cityContactEditID, apiPayload));
       return;
     }
-
     dispatch(postAddCityContact(apiPayload));
   };
 

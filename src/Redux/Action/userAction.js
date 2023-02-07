@@ -99,8 +99,9 @@ export const getAllCustomerUsers = (page, pageSize, queryString) => (dispatch) =
   const pageNo = (page - 1) * pageSize;
   axios
     .get(
-      page || pageSize
+      (page || pageSize) && queryString
         ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}${queryString}`
+        : page || pageSize ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}`
         : `/contract/listContractUsers/`
     )
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
