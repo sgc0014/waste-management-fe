@@ -1270,7 +1270,7 @@ function Cities() {
                                   <option value="">Select Created By</option>
                                   {createdByOfCityList?.map((data) => (
                                     <option value={data?.id}>
-                                      {data?.username}
+                                      {data?.created_by}
                                     </option>
                                   ))}
                                 </Form.Select>
