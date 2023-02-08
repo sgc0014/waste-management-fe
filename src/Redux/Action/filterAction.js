@@ -235,7 +235,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     );
     let city_list = [],
       zone_list = [],
-      vechiles = [];
+      vechiles = [],
+      locations = [];
+
     if (userFilterData?.data?.city_output) {
       city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
     }
@@ -246,6 +248,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     if (userFilterData?.data?.liscense_plate) {
 
       vechiles = userFilterData?.data?.liscense_plate;
+
+    }
+    if (userFilterData?.data?.location_output) {
+
+      locations = userFilterData?.data?.location_output.map(elem => elem?.name);
 
     }
 
@@ -259,7 +266,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         destinations: _.uniq(city_list),
         zones: zone_list,
         vechiles: vechiles,
-        cityData: userFilterData?.data?.city_output
+        cityData: userFilterData?.data?.city_output,
+        locations,
+        locationsData: userFilterData?.data?.location_output,
+
       })
     );
   } catch (error) {
@@ -355,14 +365,19 @@ export const filterQueryParams = (authState, filterState) => {
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  let showAllData = [
-    ...selectBinColorOptions,
-    ...selectBinSizeOptions,
-    ...selectedCapacityOptions,
-    ...selectBinPositionOptions
-  ];
-  const finalShowAll = !!showAllData.length
-    ? showAllData.reduce((f, s) => `${f}','${s}`)
+
+
+  const finalShowColor = !!selectBinColorOptions.length
+    ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalShowSize = !!selectBinSizeOptions.length
+    ? selectBinSizeOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalShowCapacity = !!selectedCapacityOptions.length
+    ? selectedCapacityOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalShowPosition = !!selectBinPositionOptions.length
+    ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const params = {
     bin_type: 'Waste_Bin_Lift',
@@ -399,7 +414,13 @@ export const filterQueryParams = (authState, filterState) => {
       ? 1
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-    show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined,
+    show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
+    show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
+
+    show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
+
+    show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
+
     group_by: group_by ? group_by?.value : undefined
   };
 

@@ -22,12 +22,14 @@ function Filter({ expand, toggleExpand,
   stateIsFlexible, setStateIsFlexible,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
+  stateSelectedLocation, setSelectedLocation,
+  
   handleFilter
 }) {
-  
+
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
-    isFlexible, isDynamicDate
+    isFlexible, isDynamicDate,
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
@@ -89,6 +91,7 @@ function Filter({ expand, toggleExpand,
         selectedCity={stateSelectedCity} setSelectedCity={setSelectedCity}
         selectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
         selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
+        selectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
 
       />
       <Divider className={styles.divider} />
@@ -112,11 +115,12 @@ function Filter({ expand, toggleExpand,
         stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
         selectedCity={stateSelectedCity}
         selectedZone={stateSelectedZone}
-        selectedVechile={stateSelectedVechile}
-        stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
-        stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+        selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
 
-        handleFilter={handleFilter}
+      stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+      stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+
+      handleFilter={handleFilter}
 
       />
       <Divider className={styles.divider} />

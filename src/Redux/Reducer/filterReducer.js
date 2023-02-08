@@ -44,6 +44,13 @@ const initialState = {
   zones: [],
 
   vechiles: [],
+  cityPolygon: null,
+  zonePolygon: null,
+  userFilterData: null,
+  locationsData: []
+  ,
+  locations: [],
+  cityData: [],
 
   filterBy: [
     { name: 'City', value: 'city' },
@@ -97,6 +104,7 @@ const initialState = {
   selectedCity: [],
   selectedZone: [],
   selectedVechile: [],
+  selectedLocation: [],
   selectedRange: {
     name: 'Last Year'
   },
@@ -198,14 +206,11 @@ const initialState = {
     totalVechile: true,
     vechilePerformance: true
   },
-  cityPolygon: null,
-  zonePolygon: null,
-  userFilterData: null,
-  cityData: [],
+
   favorite: null,
   filterTabValue: 0,
   favoriteLoading: false,
-  mapLoading: false
+  mapLoading: false,
 };
 
 const filterReducer = (state = initialState, action) => {

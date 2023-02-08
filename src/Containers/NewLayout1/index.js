@@ -105,6 +105,7 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedCity, setSelectedCity] = useState([])
   const [stateSelectedZone, setSelectedZone] = useState([])
   const [stateSelectedVechile, setSelectedVechile] = useState([])
+  const [stateSelectedLocation, setSelectedLocation] = useState([])
   const [stateSelectedMeasure, setSelectedMeasure] = useState([])
   const [stateIsFlexible, setStateIsFlexible] = useState(true)
   const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true)
@@ -153,11 +154,13 @@ const LayoutContainer = ({ children }) => {
         selectedRange: stateSelectedRange,
         selectedCity: stateSelectedCity,
         selectedZone: stateSelectedZone
-        , selectedVechile: stateSelectedVechile,
+        ,selectedVechile: stateSelectedVechile,
+        selectedLocation:stateSelectedLocation,
         selectedMeasures: stateSelectedMeasure,
         isFlexible: stateIsFlexible,
         isDynamicDate: stateIsDynamicDate,
-        group_by: stateGroupBy
+        group_by: stateGroupBy,
+        selectedLocation:stateSelectedLocation
       })
     )
 
@@ -231,6 +234,7 @@ const LayoutContainer = ({ children }) => {
                   stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
                   stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
                   setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
+                  stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
                   stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
                   handleFilter={handleFilter}
 
