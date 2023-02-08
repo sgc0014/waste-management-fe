@@ -675,7 +675,6 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
-                      {console.log({ allLocation })}
                       {allLocation?.results?.length > 0 ? (
                         allLocation?.results?.map((data, index) => {
                           return (

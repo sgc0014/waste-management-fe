@@ -180,23 +180,23 @@ const GeneralSettings = () => {
       return;
     }
     if (CompanyCountry === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter Country");
       return;
     }
     if (CompanyState === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter State");
       return;
     }
     if (CompanyCity === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter City");
       return;
     }
     if (CompanyAddress === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter Address ");
       return;
     }
     if (CompanyTimezone === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter Timezone");
       return;
     }
 

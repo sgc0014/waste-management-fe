@@ -301,6 +301,7 @@ function VehicleGroups() {
     let tempObject = [];
     let tempLinkCity = [];
     // VehicleCity && VehicleCity?.map((data) => tempCities.push(data.id));
+    
     VehicleCustomer &&
       VehicleCustomer?.forEach((data) => tempCustomers.push(data.id));
     VehicleZone && VehicleZone?.forEach((data) => tempZones.push(data.id));
@@ -1589,7 +1590,7 @@ function VehicleGroups() {
                                   <td>
                                     <div className="customer-detail">
                                       {data?.customer.map((custData) => {
-                                        return <p>{custData.name}</p>;
+                                        return <p>{custData?.customer_name}</p>;
                                       })}
                                     </div>
                                   </td>
