@@ -102,6 +102,7 @@ function Cities() {
   const [selectedOption, setselectedOption] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [ActionId, setActionId] = useState("");
+  const [cityId, setCityId] = useState();
   const [ActionType, setActionType] = useState("");
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showVehicleModal, setshowVehicleModal] = useState(false);
@@ -354,6 +355,7 @@ function Cities() {
   };
 
   const handleGetCityChange = (id) => {
+    setCityId(id);
     setActionId(id);
     dispatch(getCityDetails(id));
     dispatch(getCityContacts(id, 1, PageSize));
@@ -404,14 +406,13 @@ function Cities() {
       toast.error("Please Enter Mobile");
       return;
     }
-
     let apiPayload = {
       name: cityContactName,
       email: cityContactPosition,
       position: cityContactEmail,
       phone: cityContactPhone,
       mobile: cityContactMobile,
-      city: selectedCityDetails.id,
+      city: cityId,
     };
 
     if (editCityContactshow && cityContactEditID) {
