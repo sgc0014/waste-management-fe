@@ -61,8 +61,6 @@ const Users = () => {
     total,
     getAllCreatedByUser,
   } = useSelector((state) => state.userReducer);
-
-  console.log("getAllCreatedByUser---->", getAllCreatedByUser,"----\n", allRoles);
   // const [InviteUserShow, setShow] = useState(false);
   const [addUserShow, setAddShow] = useState(false);
   // const [userView, userSetShow] = useState(false);
@@ -353,13 +351,17 @@ const Users = () => {
     dispatch(deleteSelectedUsers(Ids));
   };
 
-    const applyFilter = () => {
+    const applyFilter = (searchString="") => {
      let queryString = "";
       if (CreatedByFilter !== "") {
         queryString += "&created_by=" + CreatedByFilter;
       }
       if (RoleByFilter !== "") {
         queryString += "&role=" + RoleByFilter;
+      }
+      if (searchString !== "")
+      {
+        queryString += "&q=" + searchString;
       }
       setQueryString(queryString);
       dispatch(getAllCustomerUsers(1, PageSize,queryString));
@@ -395,7 +397,9 @@ const Users = () => {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search" onChange={(e)=>{
+                        applyFilter(e.target.value)
+                      }} />
                     </Form.Group>
                     <div className="filter-box">
                       <Button
