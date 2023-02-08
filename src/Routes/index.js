@@ -74,6 +74,8 @@ const Vehicles = loadable(() => import('../Pages/Vehicles'));
 const ZoneGroups = loadable(() => import('../Pages/ZoneGroups'));
 const ZoneTypes = loadable(() => import('../Pages/ZoneTypes'));
 const AddZone = loadable(() => import('../Pages/Zones/create'));
+const Workplan = loadable(() => import('../Pages/Workplan'));
+
 
 
 
@@ -123,6 +125,7 @@ export default function RoutesWrapper() {
           <Route path="/object/properties" element={<ObjectsProperties />} />
           <Route path="/object/types" element={<ObjectsTypes />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/workplan" element={<Workplan />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/drivers" element={<Drivers />} />
           <Route path="/userdetails/:id" element={<UserDetails />} />
