@@ -450,7 +450,7 @@ function Drivers() {
 
   /* end checkbox */
 
-  useEffect(() => { setCurrentPage(page) }, [allDrivers])
+  // useEffect(() => { setCurrentPage(page) }, [allDrivers])
 
   const handleMultipleDriverDelete = () => {
     const Ids = SelectedLocationGroup.join(",");

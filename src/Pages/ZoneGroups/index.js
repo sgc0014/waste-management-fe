@@ -204,7 +204,7 @@ function ZoneGroup() {
     if (SuccessDeleteZoneGroup === 204) {
       dispatch(getZoneGroupList(1, PageSize));
       handleDeleteModalClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleViewModalClose();
       toast.success("Zone group Deleted");
