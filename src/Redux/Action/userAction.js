@@ -456,7 +456,7 @@ export const getSingleRoleUpdatedResponse = (singleCustomers) => {
 // Add customer user
 export const AddCustomerUser = (data) => (dispatch) =>
   axios
-    .post("/contract/addCustomerUser/", data)
+    .post("/contract/addContractUser/", data)
     .then((response) => dispatch(getAddCustomerAddedResponse(response)))
     .catch((error) => dispatch(getAddCustomerAddedResponse(error.response)));
 
