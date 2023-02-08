@@ -27,7 +27,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   saveDriver,
   getDrivers,
-  setInitialVal,
+  // setInitialVal,
   getSingleDriver,
   deleteSingleDriver,
   updateSingleDriver,
@@ -201,7 +201,7 @@ function Drivers() {
       setViewDriverModalShow(false);
       setEditDriverModalShow(false);
       setDriverID("");
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       setDriverData({
         email: "",
         first_name: "",
@@ -379,7 +379,7 @@ function Drivers() {
         addDriverHandleClose();
       }
       dispatch(getDrivers(page, PageSize, ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     }
     if (currentAction === "ADD_DRIVER_ERROR") {
       if (addNewDriverError?.data?.hasOwnProperty("detail")) {
@@ -461,7 +461,7 @@ function Drivers() {
     if (SuccessDeleteDriver === 204) {
       dispatch(getDrivers(page, PageSize, ""));
       setShowMultipleDeleteModal(false);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Drivers Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps

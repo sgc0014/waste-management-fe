@@ -275,7 +275,7 @@ function Customers() {
       toast.success("Customer deleted successfully");
       dispatch(getAllCustomers(1, PageSize));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
     } else if (successDeleteSelectedCustomer === 500) {
       toast.error("Something went wrong!!");
@@ -287,7 +287,7 @@ function Customers() {
       toast.success("Customer deleted successfully");
       deleteModalHandleClose();
       dispatch(getAllCustomers(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
     } else if (successDeleteCustomer === 500) {
@@ -367,7 +367,7 @@ function Customers() {
     if (successAddCustomer?.status === 201) {
       toast.success("Customer create successfully");
       dispatch(getAllCustomers(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
         handleClose();
@@ -384,10 +384,10 @@ function Customers() {
       }
     } else if (successAddCustomer?.status === 409) {
       toast.error(successAddCustomer.data);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } else if (successAddCustomer?.status === 403) {
       toast.error(successAddCustomer.data);
-      // dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
     }
     else if (successAddCustomer?.status === 500) {
       toast.error("Something went wrong!!");
@@ -426,7 +426,7 @@ function Customers() {
     if (successUpdatedCustomer === 200) {
       toast.success("Customer updated successfully");
       dispatch(getAllCustomers(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
     } else if (successUpdatedCustomer === 500) {
@@ -438,7 +438,7 @@ function Customers() {
     if (successAddCustomerType === 201) {
       toast.success("Customer type created successfully");
       dispatch(getAllCustomerTypes());
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     }
     else if (successDeleteSelectedCustomer === 500) {
       toast.error("Something went wrong!!");

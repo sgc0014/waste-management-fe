@@ -258,7 +258,7 @@ function Cities() {
       toast.success("City created successfully");
       setCurrentPage(1);
       dispatch(getAllCities(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       addCityHandleClose();
     } else if (successAddedCities?.data?.detail) {
       toast.error(successAddedCities?.data?.detail);
@@ -286,7 +286,7 @@ function Cities() {
       toast.success("City updated successfully");
       dispatch(getAllCities(1, PageSize, "", ""));
       dispatch(getCityDetails(ActionId));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       editCityHandleClose();
     }
     if (currentAction === "GET_UPDATED_CITY_DETAILS_ERROR") {
@@ -372,7 +372,7 @@ function Cities() {
       toast.success("City deleted successfully");
       dispatch(getAllCities(1, PageSize, "", ""));
       deleteModalHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       // clearAllCheckbox();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeletedCity]);
@@ -662,7 +662,7 @@ function Cities() {
   };
 
   useEffect(() => {
-    dispatch(setInitialVal());
+    // dispatch(setInitialVal());
     dispatch(getAllCities(1, PageSize, "", debouncedSearch));
   }, [browserLocation, debouncedSearch]);
 

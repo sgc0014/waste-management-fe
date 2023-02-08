@@ -116,7 +116,7 @@ function ZoneGroup() {
 
   useEffect(() => {
     return () => {
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -182,7 +182,7 @@ function ZoneGroup() {
     if (SuccessUpdateZoneGroup === 200) {
       dispatch(getZoneGroupList(1, PageSize));
       handleViewModalClose();
-      dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone group updated successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -204,7 +204,7 @@ function ZoneGroup() {
     if (SuccessDeleteZoneGroup === 204) {
       dispatch(getZoneGroupList(1, PageSize));
       handleDeleteModalClose();
-      // dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
       clearAllCheckbox();
       handleViewModalClose();
       toast.success("Zone group Deleted");
@@ -294,7 +294,7 @@ function ZoneGroup() {
     if (SuccessDeleteSelectedZoneGroup === 204) {
       dispatch(getZoneGroupList(1, PageSize));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone Group Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -356,7 +356,7 @@ function ZoneGroup() {
   useEffect(() => {
     if (SuccessAddZoneGroup?.status === 201) {
       dispatch(getZoneGroupList(1, PageSize));
-      // dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone group created successfully");
       if (ZoneGroupBtnType === "Add another") {

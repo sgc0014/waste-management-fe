@@ -107,7 +107,7 @@ function LocationTypes() {
       if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
       }
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
 
@@ -120,7 +120,7 @@ function LocationTypes() {
     if (successAddLocationType.status === 201) {
       toast.success("Location Type Added Successfully.");
       dispatch(getLocationTypesList(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } else if (successAddLocationType.status === 400) {
       toast.error(successAddLocationType?.data?.detail);
     } else if (successAddLocationType.status === 500) {
@@ -241,7 +241,7 @@ function LocationTypes() {
                   onSave={() => {
                     dispatch(getLocationTypesList(1, PageSize));
                     setVisibilityEditLocationTypeModal(false);
-                    dispatch(setInitialVal());
+                    // dispatch(setInitialVal());
                     setEditLocationTypeModelBase("");
                   }}
                   onDelete={() => {
@@ -623,7 +623,7 @@ function LocationTypes() {
             onDelete={() => {
               setVisibilityDeleteLocationTypeModal(false);
               dispatch(getLocationTypesList(1, PageSize));
-              dispatch(setInitialVal());
+              // dispatch(setInitialVal());
               setSelectAllLocationType(false);
             }}
             locationTypeDetails={locationTypeDetailsForDelete}
@@ -638,7 +638,7 @@ function LocationTypes() {
             onDelete={() => {
               setVisibilityDeleteAllLocationTypeModal(false);
               dispatch(getLocationTypesList(1, PageSize));
-              dispatch(setInitialVal());
+              // dispatch(setInitialVal());
               setSelectAllLocationType(false);
               setVisibilityDeleteButton(false);
             }}
