@@ -366,14 +366,19 @@ export const filterQueryParams = (authState, filterState) => {
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  let showAllData = [
-    ...selectBinColorOptions,
-    ...selectBinSizeOptions,
-    ...selectedCapacityOptions,
-    ...selectBinPositionOptions
-  ];
-  const finalShowAll = !!showAllData.length
-    ? showAllData.reduce((f, s) => `${f}','${s}`)
+
+
+  const finalShowColor = !!selectBinColorOptions.length
+    ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalShowSize = !!selectBinSizeOptions.length
+    ? selectBinSizeOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalShowCapacity = !!selectedCapacityOptions.length
+    ? selectedCapacityOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalShowPosition = !!selectBinPositionOptions.length
+    ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const params = {
     bin_type: 'Waste_Bin_Lift',
@@ -410,7 +415,13 @@ export const filterQueryParams = (authState, filterState) => {
       ? 1
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-    show_only: finalShowAll ? "'" + finalShowAll + "'" : undefined,
+    show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
+    show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
+
+    show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
+
+    show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
+
     group_by: group_by ? group_by?.value : undefined
   };
 
