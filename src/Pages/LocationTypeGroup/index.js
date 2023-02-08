@@ -122,7 +122,7 @@ function LocationTypeGroup() {
       if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
       }
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
@@ -135,7 +135,7 @@ function LocationTypeGroup() {
       successAddLocation.status === 500
     ) {
       toast.error(successAddLocation.data.detail);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
 
@@ -202,7 +202,7 @@ function LocationTypeGroup() {
   const handleDeleteLocationTypeGroup = () => {
     dispatch(getLocationGroupsList(1, PageSize));
     setSelectAllLocationTypeGroup(false);
-    dispatch(setInitialVal());
+    // dispatch(setInitialVal());
     setDeleteLocationTypeGroupModelBase("");
     setLocationTypeGroupDetailsForDelete({});
     setVisibilityDeleteLocationTypeGroup(false);
@@ -212,7 +212,7 @@ function LocationTypeGroup() {
     dispatch(getLocationGroupsList(1, PageSize));
     setSelectAllLocationTypeGroup(false);
     setSelectedLocationTypeGroupCount(0);
-    dispatch(setInitialVal());
+    // dispatch(setInitialVal());
     setVisibilityDeleteAllLocationTypeGroup(false);
   }
 
@@ -274,12 +274,12 @@ function LocationTypeGroup() {
                   onCancel={() => setVisibilityAddLocationTypeGroup(false)}
                   onSave={() => {
                     setVisibilityAddLocationTypeGroup(false);
-                    dispatch(setInitialVal());
+                    // dispatch(setInitialVal());
                     setCurrentPage(1);
                     dispatch(getLocationGroupsList(1, PageSize));
                   }}
                   onSaveAndAdd={() => {
-                    dispatch(setInitialVal());
+                    // dispatch(setInitialVal());
                   }}
                 />
               }
@@ -293,7 +293,7 @@ function LocationTypeGroup() {
                   onCancel={closeEditLocationTypeGroupModal}
                   onSave={() => {
                     dispatch(getLocationGroupsList(1, PageSize));
-                    dispatch(setInitialVal());
+                    // dispatch(setInitialVal());
                     closeEditLocationTypeGroupModal();
                   }}
                   onDelete={showDeleteLocationTypeGroupModel}

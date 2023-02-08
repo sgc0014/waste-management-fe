@@ -253,7 +253,7 @@ function Location() {
       toast.success("Location added to group Successfully.");
       setLocationGroup("");
       setshowGroupModal(false);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocationToGroup]);
 
@@ -316,7 +316,7 @@ function Location() {
       if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
       }
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
@@ -329,7 +329,7 @@ function Location() {
       successAddLocation.status === 500
     ) {
       toast.error(successAddLocation.data.detail || 'Something went wrong!');
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
   // End Add Location function
@@ -391,7 +391,7 @@ function Location() {
   useEffect(() => {
     if (deleteLocationById === 204) {
       dispatch(getLocationDetail(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Location Successfully Deleted");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -459,7 +459,7 @@ function Location() {
       dispatch(getLocationDetail(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successSelectedDeleteLocation]);
 

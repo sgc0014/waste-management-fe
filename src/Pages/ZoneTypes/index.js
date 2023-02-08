@@ -114,7 +114,7 @@ function Zones() {
   useEffect(() => {
     // dispatch(getZoneTypesList());
     return () => {
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -362,7 +362,7 @@ function Zones() {
     if (SuccessDeleteSelectedZoneType === 204) {
       dispatch(getZoneTypesList(1, PageSize));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone Types Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps

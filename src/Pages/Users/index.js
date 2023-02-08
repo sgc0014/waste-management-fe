@@ -233,7 +233,7 @@ const Users = () => {
     if (successAddCustomerUser?.status === 201) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("User Created Successfully.");
     } else {
       if (successAddCustomerUser?.data?.detail) {
@@ -246,7 +246,7 @@ const Users = () => {
     if (successInviteCustomerUser?.status === 201) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("An invitation was successfully sent to this user.");
     } else if (
       successInviteCustomerUser?.status === 400 ||
@@ -255,7 +255,7 @@ const Users = () => {
     ) {
       // if (successInviteCustomerUser?.data?.detail != "") {
       toast.error(successInviteCustomerUser?.data?.detail);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       // }
     }
   }, [successInviteCustomerUser]);
@@ -321,7 +321,7 @@ const Users = () => {
     if (successUpdateUser === 200) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("User updated successfully.");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateUser]);
@@ -334,7 +334,7 @@ const Users = () => {
     if (successDeleteUser === 204) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       deleteModalHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("User deleted successfully.");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -372,7 +372,7 @@ const Users = () => {
     if (successDeleteSelectedUser === 204) {
       toast.success("Selected users Deleted Successfully!");
       dispatch(getAllCustomerUsers(currentPage, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
     } // eslint-disable-next-line react-hooks/exhaustive-deps

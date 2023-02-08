@@ -197,7 +197,7 @@ function Customertypes() {
       toast.success("Customer type deleted successfully");
       dispatch(getAllCustomerTypes(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedCustomerType]);
@@ -217,7 +217,7 @@ function Customertypes() {
       toast.success("Customer type deleted successfully");
       dispatch(getAllCustomerTypes(1, PageSize, "", ""));
       deleteModalHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -227,7 +227,7 @@ function Customertypes() {
     if (successAddCustomerType?.status === 201) {
       toast.success("Customer type create successfully");
       dispatch(getAllCustomerTypes(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerType]);
 
@@ -235,7 +235,7 @@ function Customertypes() {
     if (successUpdatedCustomerType === 200) {
       toast.success("Customer type updated successfully");
       dispatch(getAllCustomerTypes(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -292,7 +292,7 @@ function Customertypes() {
       toast.success("Customer created successfully");
       // dispatch(getAllCustomerUsers());
       dispatch(getAllCustomerTypes(1, PageSize, queryString, searchString));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
         setshowAddCustomer(false);
@@ -308,10 +308,10 @@ function Customertypes() {
       }
     } else if (successAddCustomer?.status === 409) {
       toast.error(successAddCustomer.data);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } else if (successAddCustomer?.status === 403) {
       toast.error(successAddCustomer.data);
-      // dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomer]);
 

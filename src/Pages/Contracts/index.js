@@ -314,7 +314,7 @@ function Contracts() {
     if (successValidateEmail) {
       if (successValidateEmail.status === 400) {
         toast.error(successValidateEmail?.data?.detail);
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
       } else if (successValidateEmail.status === 200) {
         if (CurrentClickRole === "customer") {
           let customerInvitation = {
@@ -418,7 +418,7 @@ function Contracts() {
         city: CityRegion,
       };
       dispatch(AddContractMapCoverage(mapData));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("Contract created successfully");
       printDocument();
       dispatch(getAllContracts());
@@ -506,7 +506,7 @@ function Contracts() {
         city: CityRegion,
       };
       dispatch(UpdateContractMapCoverage(MapCoverageId, mapData));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("Contract updated successfully");
       dispatch(getAllContracts());
       dispatch(AddNewContract(false));
@@ -667,12 +667,12 @@ function Contracts() {
       existContactActionType === "resetPassword"
     ) {
       toast.success(successResetPassword.data.success);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
       setexistContactActionType("");
     } else if (successResetPassword?.status === 400) {
       toast.error(successResetPassword?.data?.detail);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
       setexistContactActionType("");
     }
@@ -686,7 +686,7 @@ function Contracts() {
       existContactActionType === "resend"
     ) {
       toast.success("Invitation resend successfully to contact member");
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
       setexistContactActionType("");
     }
@@ -699,12 +699,12 @@ function Contracts() {
         contractActionType === "edit"
       ) {
         toast.success("Invitation resend successfully to contact member");
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
         setexistContactActionType("");
       } else if (successInvitedContract?.status === 400) {
         toast.error(successInvitedContract?.data?.detail);
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
         setexistContactActionType("");
       }
@@ -718,11 +718,11 @@ function Contracts() {
         contractActionType === "edit"
       ) {
         toast.success("Invitation resend successfully to contact member");
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
       } else if (successInvitedContractAdmin?.status === 400) {
         toast.error(successInvitedContractAdmin?.data?.detail);
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
       }
     }

@@ -145,7 +145,7 @@ const Zones = () => {
     if (SuccessDeleteZone === 204) {
       toast.success("Zone Deleted Successfully.");
       dispatch(getZoneList(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       setshowDeleteModal(false);
     }
   }, [SuccessDeleteZone]);
@@ -225,7 +225,7 @@ const Zones = () => {
       setCurrentPageZone(1);
       handleClose();
       dispatch(getZoneList(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } else if (SuccessAddZone?.data?.detail) {
       toast.error(SuccessAddZone?.data?.detail);
     }
@@ -341,7 +341,7 @@ const Zones = () => {
       setUpdatedZone(true);
       saveModelHandleClose();
       dispatch(getZoneList(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       setMapEditMode(false);
       toast.success("Zone updated successfully.");
     }
@@ -402,7 +402,7 @@ const Zones = () => {
   };
 
   useEffect(() => {
-    dispatch(setInitialVal());
+    // dispatch(setInitialVal());
     dispatch(getZoneList(1, PageSize, queryString, debouncedSearch));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch]);
