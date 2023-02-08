@@ -62,6 +62,7 @@ import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { logout } from "../../Redux/Action/authAction";
 import trashsolid from "../../assets/images/trash-solid.svg";
+import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 function Contracts() {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -299,6 +300,8 @@ function Contracts() {
       vehicles: Number(NumberOfVehicles),
       service_level_agreement: ServiceLever,
       services: Services,
+      owner:ContractCustomerEmail,
+      administrator:ContractAdminEmail
     };
     if (contractActionType === "edit") {
       dispatch(UpdateContract(ContractId, contractData));
@@ -351,26 +354,26 @@ function Contracts() {
 
       /* second step */
       /* invite customer */
-      dispatch(
-        InviteServiceProvider(
-          {
-            ...ContractCustomerInvitation,
-            contract: successAddedContract?.data?.id,
-          },
-          ContractType
-        )
-      );
+      // dispatch(
+      //   InviteServiceProvider(
+      //     {
+      //       ...ContractCustomerInvitation,
+      //       contract: successAddedContract?.data?.id,
+      //     },
+      //     ContractType
+      //   )
+      // );
 
-      /* invite customer admin */
-      dispatch(
-        InvitedServiceProviderAdmin(
-          {
-            ...ContractAdminInvitation,
-            contract: successAddedContract?.data?.id,
-          },
-          ContractType
-        )
-      );
+      // /* invite customer admin */
+      // dispatch(
+      //   InvitedServiceProviderAdmin(
+      //     {
+      //       ...ContractAdminInvitation,
+      //       contract: successAddedContract?.data?.id,
+      //     },
+      //     ContractType
+      //   )
+      // );
 
       var newVal = ContactMembers;
       newVal?.forEach((row, inx) => {
@@ -520,8 +523,8 @@ function Contracts() {
       var newmember = [];
       allInvitedCustomerUser.map((customerData) => {
         newmember.push({
-          email: customerData?.email,
-          oldemail: customerData?.email,
+          email: customerData?.user?.email,
+          oldemail: customerData?.user?.email,
           role: customerData?.role?.id,
           invited: true,
           added: true,
@@ -812,13 +815,13 @@ function Contracts() {
   }, [MapCoverageByContract]);
 
   useEffect(() => {
-    if (singleInvitedServicreProvider.length > 0) {
-      setContractCustomerEmail(singleInvitedServicreProvider[0]?.user?.email);
+    if (singleInvitedServicreProvider) {
+      setContractCustomerEmail(singleInvitedServicreProvider?.user?.email);
       setoldContractCustomerEmail(
-        singleInvitedServicreProvider[0]?.user?.email
+        singleInvitedServicreProvider?.user?.email
       );
       let customerInvitation = {
-        email: singleInvitedServicreProvider[0]?.user?.email,
+        email: singleInvitedServicreProvider?.user?.email,
         contract: ContractId,
         process: "update",
       };
@@ -853,38 +856,6 @@ function Contracts() {
   const handleLogout = () => {
     dispatch(logout());
     navigate("/");
-  };
-
-  const autosuggest = (val) => {
-    const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-    let searchString = val;
-    setAddress(searchString);
-    if (searchString !== "") {
-      fetch(
-        `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
-      )
-        .then((res) => res.json())
-        .then((json) => {
-          var innerHTML = [];
-          if (json.length !== 0) {
-            json?.items?.forEach((item) => {
-              if ((item.position !== undefined) & (item.position !== ""))
-                innerHTML.push({
-                  lat: item.position.lat,
-                  lng: item.position.lng,
-                  title: item.title,
-                });
-              // innerHTMLEdit.push({
-              //   lat: item.position.lat,
-              //   lng: item.position.lng,
-              //   title: item.title,
-              // });
-            });
-          }
-          setAutocompleteList([...innerHTML]);
-          // setAutocompleteListEdit([...innerHTMLEdit]);
-        });
-    }
   };
 
   const addMarkerToMap = (lat, lng, title) => {
@@ -939,6 +910,11 @@ function Contracts() {
           setCitiesAutocompleteList([...filterGeoJsonType]);
         });
     }
+  };
+
+  const handleAddressCoords = (data) => {
+    setAddress(data.address);
+    setcoords({ lat: data.lat, lng: data.lng });
   };
 
   const addCitiesMarkerToMap = (data) => {
@@ -2319,14 +2295,12 @@ function Contracts() {
                                               *
                                             </span>
                                           </Form.Label>
-                                          <Form.Control
-                                            readOnly={ContractReadOnly}
-                                            type="name"
-                                            placeholder="Address 01, Area"
-                                            value={Address}
-                                            onChange={(e) =>
-                                              autosuggest(e.target.value)
+                                          <GoogleSearchBox
+                                            handleAddressCoords={
+                                              handleAddressCoords
                                             }
+                                            address={Address}
+                                            setAddress={setAddress}
                                           />
                                           {AutocompleteList.length > 0 ? (
                                             <div class="dropdowndiv">
