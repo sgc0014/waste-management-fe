@@ -36,7 +36,8 @@ import { filterReport } from '../../Redux/Action/filterAction';
 import { FormControlLabel, FormGroup, IconButton, Popover, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
 import _, { uniq } from 'lodash';
-import LayoutContainer from '../../Containers/NewLayout1';
+import LayoutContainer from '../../Containers/DashboardLayout';
+
 import axios1, { API } from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';

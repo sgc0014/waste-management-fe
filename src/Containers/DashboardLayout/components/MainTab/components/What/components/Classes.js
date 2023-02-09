@@ -140,8 +140,9 @@ const ClassesComponent = ({
       <ResetButton handleReset={handleReset} />
 
       <Box display={'flex'} flexDirection={'column'}>
-        {newOptions.map(option => (
+        {newOptions.map((option, index) => (
           <CollapseList
+            key={index}
             displaySelectedValue
             selectedData={filterState[option?.showOnlyName]}
             handleAddData={(data) => handleAddVechile(data, option?.showOnlyName)}
@@ -155,6 +156,7 @@ const ClassesComponent = ({
             handleAddParentData={() => handleAddParentData(option)}
             handleRemoveParentData={() => handleRemoveParentData(option)}
             parentSelected={checkifAlreadyExists(option?.value)}
+            showSelected={true}
           />
         ))}
 
