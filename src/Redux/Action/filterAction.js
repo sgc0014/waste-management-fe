@@ -228,10 +228,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
 
   dispatch(fetchDefaultStart());
-
   try {
+
+    const endpoint = 'https://ai-api.projaix.com/api/';
+
     const userFilterData = await axios.get(
-      process.env.REACT_APP_BASE_API_URL + `user/user_live_data/`
+      endpoint + `user/user_live_data/`
     );
     let city_list = [],
       zone_list = [],
