@@ -56,7 +56,7 @@ const CustomMarker = (props) => {
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
   const [finalData, setFinalData] = React.useState(null);
 
-  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer } = props;
+  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer, mark } = props;
 
   const [loading, setLoading] = React.useState(false);
 
@@ -141,13 +141,15 @@ const CustomMarker = (props) => {
     >
       {(showInfoWindow === id || selectedMarker === id) && (
         <InfoWindow
-          visible={showInfoWindow === id || selectedMarker === id}
+          visible={mark && (showInfoWindow === id || selectedMarker === id)}
           onCloseClick={() => {
             handleMouseExit();
             setShowInfoWindow(null);
             setSelectedMarker(null);
           }}
           options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+          position={mark ? { lat, lng } : undefined}
+
         >
           {!finalData ? (
             <Box>
@@ -566,6 +568,7 @@ export default function MapBox() {
                           // }
                           selectedMarker={selectedMarker}
                           setSelectedMarker={setSelectedMarker}
+                          mark={mark}
                         />
                       );
                     })
