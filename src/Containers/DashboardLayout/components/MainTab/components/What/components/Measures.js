@@ -39,26 +39,7 @@ const MeasuresComponent = ({
       value: totalBins,
       label: 'Total Bins'
     },
-    {
-      name: 'binPosition',
-      value: binPosition,
-      label: 'Bin Position'
-    },
-    {
-      name: 'binSize',
-      value: binSize,
-      label: 'Bin Size'
-    },
-    {
-      name: 'binColor',
-      value: binColor,
-      label: 'Bin Color'
-    },
-    {
-      name: 'binCapacity',
-      value: binCapacity,
-      label: 'Bin Capacity'
-    }
+
   ]
 
   const handleAddFilterType = value => {

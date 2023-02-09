@@ -60,7 +60,7 @@ const SourceComponent = ({
         activeTab={'vehicle'}
 
       />
-      <CollapseList
+      {/* <CollapseList
         selectedData={selectedVechile}
         handleAddData={handleAddVechile}
         handleRemoveData={handleRemoveVechile}
@@ -91,7 +91,7 @@ const SourceComponent = ({
         activeTab={'cleaners'}
 
 
-      />
+      /> */}
 
       <ResetButton handleReset={handleReset} />
     </Box>
