@@ -4,10 +4,14 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import ResetButton from '../../ResetButton'
 import { AltListItem, ListItem } from './ListItem'
-
+import {
+  setFilter,
+  setFilterControl,
+  setAllFilter
+} from '../../../../../../../Redux/Action/filterAction';
 
 const MeasuresComponent = ({
-  handleReset,
+
   value,
   handleToggle,
   stateGroupBy,
@@ -45,10 +49,20 @@ const MeasuresComponent = ({
   const handleAddFilterType = value => {
     setStateGroupBy(value)
   }
+  const handleReset = () => {
+    setStateGroupBy(
+      { name: 'Vehicle', value: 'plate' }
 
+    )
+    dispatch(
+      setFilterControl({
+        totalLifts: true,
+        totalBins: true
+      })
+    )
+  }
   return (
     <Box maxHeight={'320px'} overflow={'auto'} pr={'12px'}>
-      <ResetButton handleReset={handleReset} />
       <Box>
         {filterBy?.map(filter => (
           <AltListItem
@@ -64,6 +78,8 @@ const MeasuresComponent = ({
           <ListItem {...option} />
         ))}
       </Box>
+      <ResetButton handleReset={handleReset} />
+
     </Box>
   )
 }
