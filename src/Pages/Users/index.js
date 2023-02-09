@@ -35,6 +35,7 @@ import {
   getAllServiceProviderAdmins,
   getAllCustomerAdmins,
   getAllCustomerNamesList,
+  getAllCreatedByUsers,
 } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -58,8 +59,8 @@ const Users = () => {
     successDeleteSelectedUser,
     allCustomerNamesList,
     total,
+    getAllCreatedByUser,
   } = useSelector((state) => state.userReducer);
-
   // const [InviteUserShow, setShow] = useState(false);
   const [addUserShow, setAddShow] = useState(false);
   // const [userView, userSetShow] = useState(false);
@@ -68,6 +69,8 @@ const Users = () => {
   const [selectAllUsers, setselectAllUsers] = useState(false);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [RoleByFilter, setRoleByFilter] = useState("");
   // const [editUserShow, editUserSetShow] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [FirstName, setFirstName] = useState("");
@@ -84,6 +87,7 @@ const Users = () => {
   const [SelectedUsers, setSelectedUsers] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [RoleVal, setRoleVal] = useState("");
+  const [queryString, setQueryString] = useState("");
 
   // const editUserHandleClose = () => editUserSetShow(false);
   // const editUserHandleShow = () => editUserSetShow(true);
@@ -101,9 +105,13 @@ const Users = () => {
     setActionType(type);
     setAddShow(true);
     dispatch(getAllRoles());
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   };
-  
+
+  useEffect(()=>{
+    dispatch(getAllCreatedByUsers());
+    dispatch(getAllRoles());
+  },[])
   useEffect(() => {
     dispatch(getAllCustomerUsers(currentPage, PageSize));
     dispatch(getAllCustomerAdmins());
@@ -225,7 +233,7 @@ const Users = () => {
     if (successAddCustomerUser?.status === 201) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("User Created Successfully.");
     } else {
       if (successAddCustomerUser?.data?.detail) {
@@ -238,7 +246,7 @@ const Users = () => {
     if (successInviteCustomerUser?.status === 201) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("An invitation was successfully sent to this user.");
     } else if (
       successInviteCustomerUser?.status === 400 ||
@@ -247,7 +255,7 @@ const Users = () => {
     ) {
       // if (successInviteCustomerUser?.data?.detail != "") {
       toast.error(successInviteCustomerUser?.data?.detail);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       // }
     }
   }, [successInviteCustomerUser]);
@@ -313,7 +321,7 @@ const Users = () => {
     if (successUpdateUser === 200) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("User updated successfully.");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateUser]);
@@ -326,7 +334,7 @@ const Users = () => {
     if (successDeleteUser === 204) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       deleteModalHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("User deleted successfully.");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -343,11 +351,28 @@ const Users = () => {
     dispatch(deleteSelectedUsers(Ids));
   };
 
+    const applyFilter = (searchString="") => {
+     let queryString = "";
+      if (CreatedByFilter !== "") {
+        queryString += "&created_by=" + CreatedByFilter;
+      }
+      if (RoleByFilter !== "") {
+        queryString += "&role=" + RoleByFilter;
+      }
+      if (searchString !== "")
+      {
+        queryString += "&q=" + searchString;
+      }
+      setQueryString(queryString);
+      dispatch(getAllCustomerUsers(1, PageSize,queryString));
+      setShowFilterModal(false);
+    };
+
   useEffect(() => {
     if (successDeleteSelectedUser === 204) {
       toast.success("Selected users Deleted Successfully!");
       dispatch(getAllCustomerUsers(currentPage, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -372,7 +397,9 @@ const Users = () => {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder="Search" onChange={(e)=>{
+                        applyFilter(e.target.value)
+                      }} />
                     </Form.Group>
                     <div className="filter-box">
                       <Button
@@ -392,25 +419,42 @@ const Users = () => {
                           </div>
                           <div className="filter-body">
                             <Row>
+                              <Col lg={12} className="">
+                                <Form.Label>Created By</Form.Label>
+                                <Form.Select
+                                  aria-label="Default select example"
+                                  defaultValue={CreatedByFilter}
+                                  onChange={(e) =>
+                                    setCreatedByFilter(e.target.value)
+                                  }
+                                >
+                                  <option value="">Select Created By</option>
+                                  {getAllCreatedByUser?.map((data) => (
+                                    <option value={data?.id}>
+                                      {data?.username}
+                                    </option>
+                                  ))}
+                                </Form.Select>
+                              </Col>
                               <Col lg={12}>
                                 <Form.Group className=" " controlId="">
                                   <Form.Label>
                                     Role
                                     <span className="require-star">*</span>{" "}
                                   </Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Attribute </option>
-                                  </Form.Select>
-                                </Form.Group>
-                              </Col>
-                              <Col lg={12}>
-                                <Form.Group className=" " controlId="">
-                                  <Form.Label>
-                                    Status
-                                    <span className="require-star">*</span>{" "}
-                                  </Form.Label>
-                                  <Form.Select aria-label="Default select example">
-                                    <option>Select Attribute </option>
+                                  <Form.Select
+                                    aria-label="Default select example"
+                                    defaultValue={RoleByFilter}
+                                    onChange={(e) =>
+                                      setRoleByFilter(e.target.value)
+                                    }
+                                  >
+                                    <option>Select Role </option>
+                                    {allRoles?.results?.map((data) => (
+                                      <option value={data?.id}>
+                                        {data?.name}
+                                      </option>
+                                    ))}
                                   </Form.Select>
                                 </Form.Group>
                               </Col>
@@ -426,7 +470,11 @@ const Users = () => {
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn">
+                              <button
+                                type="button"
+                                class="btn-fill btn"
+                                onClick={applyFilter}
+                              >
                                 Save Place
                               </button>
                             </div>
@@ -441,7 +489,7 @@ const Users = () => {
                         <button>
                           <span>{CheckboxListCount}</span> Selected
                         </button>
-                        {CheckIsItAccessible("delete", "user") && (
+                        {CheckIsItAccessible("delete", "user_data") && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -461,7 +509,8 @@ const Users = () => {
                       </Button>
                     )}
 
-                    {!buttonVisible && CheckIsItAccessible("add", "user") ? (
+                    {!buttonVisible &&
+                    CheckIsItAccessible("add", "user_data") ? (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -490,7 +539,7 @@ const Users = () => {
                         <th>ROLE</th>
                         <th>Service Provider</th>
                         <th>Customer</th>
-                        <th>status</th>
+                        <th>Created By</th>
                         <th>lAST LOGIN</th>
                         <th>Joined date</th>
                         <th>Actions</th>
@@ -512,12 +561,14 @@ const Users = () => {
                             {data.email}
                           </td>
                           <td>{data?.role?.name}</td>
-                          <td>{data?.service_provider?.name}</td>
-                          <td>{data?.customer?.name}</td>
+                          <td>{data?.contract?.contract_name}</td>
+                          <td>{data?.customer?.customer_name}</td>
+                          <td>{data?.created_by?.email}</td>
                           <td>
-                            <span className="active-status">{data.status}</span>
+                            {moment(data.updated_at).format(
+                              "DD-MM-YYYY hh:mm:ss"
+                            )}
                           </td>
-                          <td>{data.lastlogin}</td>
                           <td>
                             {moment(data.created_at).format(
                               "DD-MM-YYYY hh:mm:ss"
@@ -532,7 +583,7 @@ const Users = () => {
                                 Action
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "user") && (
+                                {CheckIsItAccessible("view", "user_data") && (
                                   <Dropdown.Item
                                     href={"/userdetails/" + data.id}
                                     // onClick={userViewHandleShow}
@@ -540,7 +591,7 @@ const Users = () => {
                                     View
                                   </Dropdown.Item>
                                 )}
-                                {CheckIsItAccessible("edit", "user") && (
+                                {CheckIsItAccessible("edit", "user_data") && (
                                   <Dropdown.Item
                                     href=""
                                     onClick={() => handleUserUpdate(data.id)}
@@ -548,7 +599,7 @@ const Users = () => {
                                     Edit
                                   </Dropdown.Item>
                                 )}
-                                {CheckIsItAccessible("delete", "user") && (
+                                {CheckIsItAccessible("delete", "user_data") && (
                                   <Dropdown.Item
                                     href=""
                                     onClick={() =>
@@ -712,17 +763,19 @@ const Users = () => {
                   ) : (
                     ""
                   )}
-                  <Col lg={12} className="my-3">
-                    <Form.Label>Customer</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={allCustomerNamesList}
-                      displayValue="customer_name"
-                      selectedValues={Customer}
-                      onSelect={(data) => setCustomer(data)}
-                      onRemove={(data) => setCustomer(data)}
-                    />
-                  </Col>
+                  {CheckIsItAccessible("assignCustomer", "customer") && (
+                    <Col lg={12} className="my-3">
+                      <Form.Label>Customer</Form.Label>
+                      <CustomMultiSelect
+                        singleSelect
+                        options={allCustomerNamesList}
+                        displayValue="customer_name"
+                        selectedValues={Customer}
+                        onSelect={(data) => setCustomer(data)}
+                        onRemove={(data) => setCustomer(data)}
+                      />
+                    </Col>
+                  )}
                   {CheckIsItAccessible("view", "role") && (
                     <>
                       <Col lg={12}>

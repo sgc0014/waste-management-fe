@@ -102,6 +102,7 @@ function Cities() {
   const [selectedOption, setselectedOption] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [ActionId, setActionId] = useState("");
+  const [cityId, setCityId] = useState();
   const [ActionType, setActionType] = useState("");
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showVehicleModal, setshowVehicleModal] = useState(false);
@@ -135,7 +136,7 @@ function Cities() {
   const [queryString, setQueryString] = useState("");
   const [selectedCustomers, setSelectedCustomers] = useState([]);
   const [selectedVehicles, setSelectedVehicles] = useState([]);
-  const [cityCustomerID, setCityCustomerID] = useState(null);
+  const [cityCustomerID, setCityCustomerID] = useState([]);
   const [cityVehicleID, setCityVehicleID] = useState(null);
   const [FilteredCities, setFilteredCities] = useState([]);
   const [selectedCityContacts, setSelectedCityContacts] = useState({});
@@ -147,15 +148,19 @@ function Cities() {
     setCurrentContactsPage(cityContacts?.page);
   }, [cityContacts]);
 
+  useEffect(()=>{
+    dispatch(getAllCustomers());
+  },[]);
+
   const addCityHandleClose = () => setaddCiteyshow(false);
   const editCityHandleClose = () => seteditCityshow(false);
   const addCityHandleShow = () => {
+    dispatch(getAllCustomerNamesList());
     setCityName("");
     setCityLocation("");
     setAutocompleteList([]);
     setCityCustomer([]);
     setaddCiteyshow(true);
-    dispatch(getAllCustomerNamesList());
   };
   const addCityContactHandleClose = () => setaddCityContactshow(false);
   const deleteModalHandleClose = () => setshowDeleteModal(false);
@@ -223,7 +228,7 @@ function Cities() {
       return false;
     }
     if (
-      CheckIsItAccessible("assignCustomer", "zone_group") &&
+      CheckIsItAccessible("assignCustomer", "customer") &&
       tempCustomers.length === 0
     ) {
       toast.error("Please select customer");
@@ -251,8 +256,9 @@ function Cities() {
   useEffect(() => {
     if (successAddedCities.status === 201) {
       toast.success("City created successfully");
+      setCurrentPage(1);
       dispatch(getAllCities(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       addCityHandleClose();
     } else if (successAddedCities?.data?.detail) {
       toast.error(successAddedCities?.data?.detail);
@@ -280,7 +286,7 @@ function Cities() {
       toast.success("City updated successfully");
       dispatch(getAllCities(1, PageSize, "", ""));
       dispatch(getCityDetails(ActionId));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       editCityHandleClose();
     }
     if (currentAction === "GET_UPDATED_CITY_DETAILS_ERROR") {
@@ -349,6 +355,7 @@ function Cities() {
   };
 
   const handleGetCityChange = (id) => {
+    setCityId(id);
     setActionId(id);
     dispatch(getCityDetails(id));
     dispatch(getCityContacts(id, 1, PageSize));
@@ -365,7 +372,7 @@ function Cities() {
       toast.success("City deleted successfully");
       dispatch(getAllCities(1, PageSize, "", ""));
       deleteModalHandleClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       // clearAllCheckbox();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeletedCity]);
@@ -399,21 +406,19 @@ function Cities() {
       toast.error("Please Enter Mobile");
       return;
     }
-
     let apiPayload = {
       name: cityContactName,
       email: cityContactPosition,
       position: cityContactEmail,
       phone: cityContactPhone,
       mobile: cityContactMobile,
-      city: selectedCityDetails.id,
+      city: cityId,
     };
 
     if (editCityContactshow && cityContactEditID) {
       dispatch(putUpdateCityContact(cityContactEditID, apiPayload));
       return;
     }
-
     dispatch(postAddCityContact(apiPayload));
   };
 
@@ -657,13 +662,13 @@ function Cities() {
   };
 
   useEffect(() => {
-    dispatch(setInitialVal());
+    // dispatch(setInitialVal());
     dispatch(getAllCities(1, PageSize, "", debouncedSearch));
   }, [browserLocation, debouncedSearch]);
 
   useEffect(() => {
     dispatch(handleShowLoader(false));
-    setCurrentPage(page);
+    // setCurrentPage(page);
   }, [allCity]);
 
   const hanldePageChange = (page) => {
@@ -709,7 +714,8 @@ function Cities() {
   const handleCityFilterModal = () => {
     if (!CityFilterModal) {
       setCityFilterModal(true);
-      dispatch(getAllCustomers());
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomers());
       dispatch(getAllCreatedByCity());
     } else setCityFilterModal(false);
   };
@@ -1033,7 +1039,7 @@ function Cities() {
                       </Col>
                     </Row>
                     <Row style={{ marginTop: "15px" }}>
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
                         <>
                           <Col lg={12}>
                             <Form.Group className="mb-3" controlId="">
@@ -1043,7 +1049,7 @@ function Cities() {
                               </Form.Label>
                               <CustomMultiSelect
                                 options={CustomerOptions}
-                                displayValue="customer_name"
+                                displayValue="name"
                                 selectedValues={CityCustomer}
                                 onSelect={(data) => setCityCustomer(data)}
                                 onRemove={(data) => setCityCustomer(data)}
@@ -1166,10 +1172,7 @@ function Cities() {
                         </Col>
                       </Row>
                       <Row style={{ marginTop: "15px" }}>
-                        {CheckIsItAccessible(
-                          "assignCustomer",
-                          "zone_group"
-                        ) && (
+                        {CheckIsItAccessible("assignCustomer", "customer") && (
                           <>
                             <Col lg={12}>
                               <Form.Group className="mb-3" controlId="">
@@ -1237,16 +1240,25 @@ function Cities() {
                           </div>
                           <div className="filter-body">
                             <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <CustomMultiSelect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                              </Col>
+                              {CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && (
+                                <Col lg={12}>
+                                  <Form.Label>Customer(s)</Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={CustomersFilter}
+                                    onSelect={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                    onRemove={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                  />
+                                </Col>
+                              )}
                               <Col lg={12} className="">
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
@@ -1259,7 +1271,7 @@ function Cities() {
                                   <option value="">Select Created By</option>
                                   {createdByOfCityList?.map((data) => (
                                     <option value={data?.id}>
-                                      {data?.username}
+                                      {data?.created_by}
                                     </option>
                                   ))}
                                 </Form.Select>
@@ -1386,7 +1398,10 @@ function Cities() {
                                 variant=""
                                 onClick={() => {
                                   seteditCityshow(true);
-                                  dispatch(getAllCustomers());
+                                  CheckIsItAccessible(
+                                    "assignCustomer",
+                                    "customer"
+                                  ) && dispatch(getAllCustomers());
                                 }}
                                 disabled={ActionType === "view"}
                               >
@@ -1399,8 +1414,10 @@ function Cities() {
                               <h5>{selectedCityContacts?.total ?? 0}</h5>
                               <p>Contacts</p>
                             </div>
-                            {localStorage.getItem("showCustomer") ===
-                              "true" && (
+                            {CheckIsItAccessible(
+                              "assignCustomer",
+                              "customer"
+                            ) && (
                               <div className="data-box">
                                 <h5>
                                   {selectedCityDetails?.customer?.length ?? 0}
@@ -1437,8 +1454,10 @@ function Cities() {
                                     Contacts
                                   </Nav.Link>
                                 </Nav.Item>
-                                {localStorage.getItem("showCustomer") ===
-                                  "true" && (
+                                {CheckIsItAccessible(
+                                  "assignCustomer",
+                                  "customer"
+                                ) && (
                                   <Nav.Item>
                                     <Nav.Link eventKey="customers">
                                       Customers
@@ -1996,7 +2015,10 @@ function Cities() {
                                     </Row>
                                   </Row>
                                 </Tab.Pane>
-                                {localStorage.getItem("showCustomer") && (
+                                {CheckIsItAccessible(
+                                  "assignCustomer",
+                                  "customer"
+                                ) && (
                                   <Tab.Pane eventKey="customers" id="customers">
                                     <Row>
                                       <Col lg={6}>
@@ -2319,7 +2341,9 @@ function Cities() {
                                                           </td>
                                                           <td>
                                                             <p className="name-key">
-                                                              {vehicle?.name}
+                                                              {
+                                                                vehicle?.vehicle_name
+                                                              }
                                                             </p>
                                                           </td>
                                                           <td>
@@ -2327,7 +2351,7 @@ function Cities() {
                                                           </td>
                                                           <td>
                                                             <span className="table-badge">
-                                                              {vehicle?.driver}
+                                                              {vehicle?.driver || "-"}
                                                             </span>
                                                           </td>
                                                           <td>

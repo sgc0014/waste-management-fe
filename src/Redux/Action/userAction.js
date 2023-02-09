@@ -44,14 +44,22 @@ import {
   GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS,
   GET_ALL_CUSTOMER_NAME_LIST_START,
   GET_ALL_CUSTOMER_NAME_LIST_ERROR,
-  GET_ALL_CUSTOMER_NAME_LIST_SUCCESS
+  GET_ALL_CUSTOMER_NAME_LIST_SUCCESS,
+  GET_ALL_CREATED_BY_USER_LIST_SUCCESS
 } from "./types.js";
 
 // Get all customers
-export const getAllCustomers = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
+export const getAllCustomers = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+  const pageNo = (page - 1) * page_size;
   axios
-    .get(`/contract/listCustomers/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
+    .get(
+      `/contract/listCustomers/?` +
+      queryString +
+      (searchString ? `&q=${searchString}` : ``) +
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
     .then((response) => dispatch(getAllCustomersResponse(response.data)));
+}
 
 export const getAllCustomersResponse = (allCustomers) => {
   return { type: GET_ALL_CUSTOMERS, payload: allCustomers };
@@ -87,18 +95,34 @@ export const getAllCustomerNamesList = () => (dispatch) => {
 };
 
 // Get all customer Users
-export const getAllCustomerUsers = (page, pageSize) => (dispatch) => {
+export const getAllCustomerUsers = (page, pageSize, queryString) => (dispatch) => {
+  const pageNo = (page - 1) * pageSize;
   axios
     .get(
-      (page && pageSize)
-        ? `/contract/listCustomerUsers/?page=${page}&page_size=${pageSize}`
-        : `/contract/listCustomerUsers/`
+      (page || pageSize) && queryString
+        ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}${queryString}`
+        : page || pageSize ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}`
+        : `/contract/listContractUsers/`
     )
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
-  }
+}
 
 export const getAllCustomerUsersResponse = (allCustomerUsers) => {
   return { type: GET_ALL_CUSTOMER_USERS, payload: allCustomerUsers };
+};
+
+// Get all created by users
+export const getAllCreatedByUsers = () => (dispatch) => {
+  axios
+    .get(`/contract/allUserofContractuser`)
+    .then((response) => dispatch(getAllCreatedByUserList(response.data)));
+};
+
+export const getAllCreatedByUserList = (allUser) => {
+  return {
+    type: GET_ALL_CREATED_BY_USER_LIST_SUCCESS,
+    payload: allUser,
+  };
 };
 
 // Get all service provider admins
@@ -144,7 +168,7 @@ export const getAllCustomerAdminsResponse = (allServiceProviderAdmins) => {
 // Add customer
 export const AddCustomer = (data) => (dispatch) =>
   axios
-    .post("/contract/addCustomer/", data)
+    .post("/contract/addContractUser/", data)
     .then((response) => dispatch(getAddCustomerResponse(response)))
     .catch((e) => dispatch(getAddCustomerErrorResponse(e.response)));
 
@@ -261,10 +285,17 @@ export const getSelectedUserDeleteResponse = (AddedCustomer) => {
 };
 
 // Get all customer types
-export const getAllCustomerTypes = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
+export const getAllCustomerTypes = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+  const pageNo = (page - 1) * page_size;
   axios
-    .get("/contract/allCustomerType/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
+    .get(
+      "/contract/allCustomerType/?" +
+      queryString +
+      (searchString ? `&q=${searchString}` : ``) +
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
     .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));
+}
 
 export const getAllCustomerTypesResponse = (allCustomerTypes) => {
   return { type: GET_ALL_CUSTOMER_TYPES, payload: allCustomerTypes };
@@ -284,7 +315,7 @@ export const getAddCustomerTypesResponse = (allCustomerTypes) => {
 // Get single customers
 export const getSingleCustomer = (id) => (dispatch) =>
   axios
-    .get(`/contract/operateSingleCustomer/${id}/`)
+    .get(`/contract/operateSingleContractUser/${id}/`)
     .then((response) => dispatch(getSingleCustomersResponse(response.data)));
 
 export const getSingleCustomersResponse = (SingleCustomers) => {
@@ -294,7 +325,7 @@ export const getSingleCustomersResponse = (SingleCustomers) => {
 // Delete single customer
 export const deleteSingleCustomer = (id) => (dispatch) =>
   axios
-    .delete(`/contract/operateSingleCustomer/${id}/`)
+    .delete(`/contract/operateSingleContractUser/${id}/`)
     .then((response) => dispatch(getDeleteCustomerResponse(response.status)));
 
 export const getDeleteCustomerResponse = (SingleCustomer) => {
@@ -304,7 +335,7 @@ export const getDeleteCustomerResponse = (SingleCustomer) => {
 // Delete all customer
 export const deleteSelectedCustomers = (id) => (dispatch) =>
   axios
-    .delete(`/contract/deleteSelectedCustomer/${id}/`)
+    .delete(`/contract/deleteSelectedContractUser/${id}/`)
     .then((response) => dispatch(getDeletedCustomerResponse(response.status)));
 
 export const getDeletedCustomerResponse = (SingleCustomer) => {
@@ -317,7 +348,7 @@ export const getDeletedCustomerResponse = (SingleCustomer) => {
 // Update Single customer
 export const updateSelectedCustomer = (id, data) => (dispatch) =>
   axios
-    .patch(`/contract/operateSingleCustomer/${id}/`, data)
+    .patch(`/contract/operateSingleContractUser/${id}/`, data)
     .then((response) => dispatch(getUpdatedCustomerResponse(response.status)));
 
 export const getUpdatedCustomerResponse = (SingleCustomer) => {
@@ -425,7 +456,7 @@ export const getSingleRoleUpdatedResponse = (singleCustomers) => {
 // Add customer user
 export const AddCustomerUser = (data) => (dispatch) =>
   axios
-    .post("/contract/addCustomerUser/", data)
+    .post("/contract/addContractUser/", data)
     .then((response) => dispatch(getAddCustomerAddedResponse(response)))
     .catch((error) => dispatch(getAddCustomerAddedResponse(error.response)));
 
