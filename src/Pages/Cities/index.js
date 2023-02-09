@@ -17,10 +17,10 @@ import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { CheckIsItAccessible } from "../../Helper.js";
 import locationIcon from "../../assets/images/location-icon.svg";
+import mapicon from "../../assets/images/activity_zone.png";
 import delete_icon from "../../assets/images/delete.svg";
 import settings_icon from "../../assets/images/settings.svg";
 import addicon from "../../assets/images/add-icon.svg";
-import mapicon from "../../assets/images/activity_zone.png";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import addLocation from "../../assets/images/add_location.svg";
@@ -57,6 +57,10 @@ import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { handleShowLoader } from "../../Redux/Action/contractAction.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { AddCityModal } from "./AddCityModal";
+import { FilterCityModal } from "./FilterCityModal";
+import { DeleteCityModal } from "./DeleteCityModal";
+import { EditCityModal } from "./EditCityModal";
 
 let PageSize = 10;
 
@@ -85,7 +89,6 @@ function Cities() {
     addCustomerToCityError,
     createdByOfCityList,
   } = useSelector((state) => state.cityReducer);
-
   const { showLoader } = useSelector((state) => state.contractReducer);
   const { total = 0, page = 1 } = allCity;
   const isLoading = showLoader;
@@ -93,9 +96,18 @@ function Cities() {
     (state) => state.userReducer
   );
   const { allVehicle } = useSelector((state) => state.fleetReducer);
-  const [addCiteyshow, setaddCiteyshow] = useState(false);
+  const [addCityshow, setaddCityshow] = useState(false);
   const [editCityshow, seteditCityshow] = useState(false);
   const [addCityContactshow, setaddCityContactshow] = useState(false);
+  const [cityDetailsForEdit, setCityDetailsForEdit] = useState(
+    {
+    CityName: "",
+    CityLocation: "",
+    AutocompleteList: [],
+    selectedOption: {},
+    CityCustomer: [],
+  }
+  );
   const [CityName, setCityName] = useState("");
   const [AutocompleteList, setAutocompleteList] = useState([]);
   const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
@@ -142,28 +154,36 @@ function Cities() {
   const [selectedCityContacts, setSelectedCityContacts] = useState({});
   const [currentContactsPage, setCurrentContactsPage] = useState(1);
   const debouncedSearch = useDebounce(searchString, 600);
+  const [initial, setInitial]= useState(true);
 
   useEffect(() => {
     setSelectedCityContacts(cityContacts);
     setCurrentContactsPage(cityContacts?.page);
   }, [cityContacts]);
 
-  useEffect(()=>{
-    dispatch(getAllCustomers());
-  },[]);
+  useEffect(() => {
+    // dispatch(setInitialVal());
+    dispatch(getAllCities(1, PageSize, "", debouncedSearch));
+    if(initial)
+    {
+       CheckIsItAccessible("assignCustomer", "customer") &&
+       dispatch(getAllCustomers());
+       dispatch(getAllCustomerNamesList());
+       dispatch(getAllCreatedByCity());
+       setInitial(false)
+    }
+  }, [browserLocation, debouncedSearch]);
 
-  const addCityHandleClose = () => setaddCiteyshow(false);
+
   const editCityHandleClose = () => seteditCityshow(false);
   const addCityHandleShow = () => {
-    dispatch(getAllCustomerNamesList());
     setCityName("");
     setCityLocation("");
     setAutocompleteList([]);
     setCityCustomer([]);
-    setaddCiteyshow(true);
+    setaddCityshow(true);
   };
   const addCityContactHandleClose = () => setaddCityContactshow(false);
-  const deleteModalHandleClose = () => setshowDeleteModal(false);
   const editCityContactHandleClose = () => seteditCityContactshow(false);
   const addCityContactHandleShow = () => {
     resetCityContactFields();
@@ -202,6 +222,13 @@ function Cities() {
             }
           });
         });
+      setCityDetailsForEdit({
+        CityName: selectedCityDetails.name,
+        CityLocation: selectedCityDetails?.city_coordinates?.display_name,
+        AutocompleteList: [],
+        selectedOption: selectedCityDetails?.city_coordinates,
+        CityCustomer: temp,
+      });
       setCityCustomer(temp);
     }
   }, [selectedCityDetails, allCustomer]);
@@ -217,69 +244,17 @@ function Cities() {
     setCustomersOptions(temp);
   }, [allCustomer]);
 
-  const validateCityDetails = (cityProps) => {
-    const { CityName, PolygonCoordinates, tempCustomers } = cityProps;
-    if (CityName === "") {
-      toast.error("Please enter city name");
-      return false;
-    }
-    if (PolygonCoordinates.length === 0) {
-      toast.error("Please enter valid city name");
-      return false;
-    }
-    if (
-      CheckIsItAccessible("assignCustomer", "customer") &&
-      tempCustomers.length === 0
-    ) {
-      toast.error("Please select customer");
-      return false;
-    }
-    return true;
-  };
-
-  const handleSaveCity = () => {
-    let tempCustomers = [];
-    CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
-    const validateStatus = validateCityDetails({
-      CityName,
-      PolygonCoordinates,
-      tempCustomers,
-    });
-    const cityData = {
-      name: CityName,
-      city_coordinates: selectedOption,
-      customer: tempCustomers,
-    };
-    validateStatus && dispatch(addCity(cityData));
-  };
-
   useEffect(() => {
     if (successAddedCities.status === 201) {
       toast.success("City created successfully");
       setCurrentPage(1);
       dispatch(getAllCities(1, PageSize, "", ""));
       // dispatch(setInitialVal());
-      addCityHandleClose();
+      setaddCityshow(false);
     } else if (successAddedCities?.data?.detail) {
       toast.error(successAddedCities?.data?.detail);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddedCities]);
-
-  const handleUpdateCity = () => {
-    let tempCustomers = [];
-    CityCustomer && CityCustomer?.map((data) => tempCustomers.push(data.id));
-    const validateStatus = validateCityDetails({
-      CityName,
-      PolygonCoordinates,
-      tempCustomers,
-    });
-    const cityData = {
-      name: CityName,
-      city_coordinates: selectedOption,
-      customer: tempCustomers,
-    };
-    validateStatus && dispatch(updateCityDetails(ActionId, cityData));
-  };
 
   useEffect(() => {
     if (currentAction === "GET_UPDATED_CITY_DETAILS") {
@@ -363,15 +338,11 @@ function Cities() {
     dispatch(getCityVehicles(id));
   };
 
-  const DeleteCity = () => {
-    dispatch(deleteCity(ActionId));
-  };
-
   useEffect(() => {
     if (successDeletedCity === 204) {
       toast.success("City deleted successfully");
       dispatch(getAllCities(1, PageSize, "", ""));
-      deleteModalHandleClose();
+      setshowDeleteModal(false);
       // dispatch(setInitialVal());
       // clearAllCheckbox();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -662,11 +633,6 @@ function Cities() {
   };
 
   useEffect(() => {
-    // dispatch(setInitialVal());
-    dispatch(getAllCities(1, PageSize, "", debouncedSearch));
-  }, [browserLocation, debouncedSearch]);
-
-  useEffect(() => {
     dispatch(handleShowLoader(false));
     // setCurrentPage(page);
   }, [allCity]);
@@ -694,29 +660,9 @@ function Cities() {
     }
   };
 
-  const applyFilter = () => {
-    setPaginationMode("filter");
-    let tempCustomers = [];
-    CustomersFilter &&
-      CustomersFilter?.map((data) => tempCustomers.push(data.id));
-    let queryString = "";
-    if (CreatedByFilter !== "") {
-      queryString += "&created_by=" + CreatedByFilter;
-    }
-    if (tempCustomers.length > 0) {
-      queryString += "&customer=" + tempCustomers.join(",");
-    }
-    setQueryString(queryString);
-    dispatch(getAllCities(1, PageSize, queryString));
-    setCityFilterModal(false);
-  };
-
   const handleCityFilterModal = () => {
     if (!CityFilterModal) {
       setCityFilterModal(true);
-      CheckIsItAccessible("assignCustomer", "customer") &&
-        dispatch(getAllCustomers());
-      dispatch(getAllCreatedByCity());
     } else setCityFilterModal(false);
   };
 
@@ -967,123 +913,12 @@ function Cities() {
             </Col>
           </Row>
 
-          {
-            <Row>
-              <Col lg={12}>
-                <Modal
-                  className="new-wastemgmt-model"
-                  show={editCityshow}
-                  onHide={editCityHandleClose}
-                >
-                  <Modal.Header closeButton>
-                    <Modal.Title>Edit City</Modal.Title>
-                  </Modal.Header>
-                  <Modal.Body>
-                    <Col lg={6}>
-                      <Form.Group className="mb-3" controlId="">
-                        <Form.Label>
-                          City Name <span className="require-star">*</span>{" "}
-                        </Form.Label>
-                        <Form.Control
-                          type="name"
-                          placeholder="Search City"
-                          onChange={(e) => setCityName(e.target.value)}
-                          value={CityName}
-                        />
-                      </Form.Group>
-                    </Col>
-                    <Col lg={12}>
-                      <Form.Group className="mb-3" controlId="">
-                        <Form.Label>
-                          Location <span className="require-star">*</span>{" "}
-                        </Form.Label>
-                        <Form.Control
-                          type="name"
-                          placeholder="Seach location"
-                          onChange={(e) => handleCityName(e)}
-                          value={CityLocation}
-                        />
-                        {AutocompleteList.length > 0 ? (
-                          <div class="dropdowndiv">
-                            <ul className="dropdowndivul">
-                              {AutocompleteList.map((todo) => {
-                                return (
-                                  <li onClick={() => addMarkerToMap(todo)}>
-                                    {todo.display_name}
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          </div>
-                        ) : (
-                          ""
-                        )}
-                      </Form.Group>
-                    </Col>
-                    <Row>
-                      <Col lg={12}>
-                        <div
-                          className="new-zone-map citie-map"
-                          style={{ height: "500px" }}
-                        >
-                          <GoogleCityPolygonMap
-                            option={selectedOption}
-                            handleCordinateVal={handleCordinateVal}
-                            id="4"
-                          />
-                          <div className="map-icon">
-                            <img src={mapicon} className="" alt="MapIcon" />
-                            <img src={delete_icon} alt="DeleteIcon" />
-                          </div>
-                        </div>
-                      </Col>
-                    </Row>
-                    <Row style={{ marginTop: "15px" }}>
-                      {CheckIsItAccessible("assignCustomer", "customer") && (
-                        <>
-                          <Col lg={12}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Assign to Customer{" "}
-                                <span className="require-star">*</span>{" "}
-                              </Form.Label>
-                              <CustomMultiSelect
-                                options={CustomerOptions}
-                                displayValue="name"
-                                selectedValues={CityCustomer}
-                                onSelect={(data) => setCityCustomer(data)}
-                                onRemove={(data) => setCityCustomer(data)}
-                              />
-                            </Form.Group>
-                          </Col>
-                        </>
-                      )}
-                    </Row>
-                  </Modal.Body>
-                  <Modal.Footer className="modelfooter">
-                    <div className="model-footer-left"></div>
-
-                    <div className="model-footer-right">
-                      <Button
-                        className="btn-null"
-                        variant=""
-                        onClick={editCityHandleClose}
-                      >
-                        Cancel
-                      </Button>
-                      <Button
-                        className="btn-fill"
-                        variant=""
-                        onClick={handleUpdateCity}
-                      >
-                        Update city
-                      </Button>
-                    </div>
-                  </Modal.Footer>
-                </Modal>
-              </Col>
-            </Row>
-          }
+          <EditCityModal
+            visibility={editCityshow}
+            onHide={() => seteditCityshow(false)}
+            ActionId={ActionId}
+            cityDetailsForEdit={cityDetailsForEdit}
+          />
 
           <Row>
             <Col xl={4} lg={12} md={4}>
@@ -1095,125 +930,10 @@ function Cities() {
                     </Button>
                   )}
 
-                  <Modal
-                    className="new-wastemgmt-model"
-                    show={addCiteyshow}
-                    onHide={addCityHandleClose}
-                  >
-                    <Modal.Header closeButton>
-                      <Modal.Title>Add New City</Modal.Title>
-                    </Modal.Header>
-                    <Modal.Body>
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            City Name <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder="Search City"
-                            onChange={(e) => setCityName(e.target.value)}
-                            value={CityName}
-                          />
-                          {/* <img src={mapImage} alt="" className="mt-4" /> */}
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Location <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder="Seach location"
-                            onChange={(e) => handleCityName(e)}
-                            value={CityLocation}
-                          />
-                          {AutocompleteList.length > 0 ? (
-                            <div class="dropdowndiv">
-                              <ul className="dropdowndivul">
-                                {AutocompleteList.map((todo) => {
-                                  return (
-                                    <li onClick={() => addMarkerToMap(todo)}>
-                                      {todo.display_name}
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            </div>
-                          ) : (
-                            ""
-                          )}
-                        </Form.Group>
-                      </Col>
-                      <Row>
-                        <Col lg={12}>
-                          <div
-                            className="new-zone-map citie-map"
-                            style={{ height: "500px" }}
-                          >
-                            {/* <EditPolygonGoogleMap
-                              // onClick={}
-                              // onChange={}
-                              editMode={false}
-                              coordinates={PolygonCoordinates}
-                              edit
-                            /> */}
-                            <GoogleCityPolygonMap
-                              option={selectedOption}
-                              handleCordinateVal={handleCordinateVal}
-                            />
-                            {/* <MapboxMap onChange={handleCoordinates} /> */}
-                            <div className="map-icon">
-                              <img src={mapicon} alt="MapIcon" />
-                              <img src={delete_icon} alt="DeleteIcon" />
-                            </div>
-                          </div>
-                        </Col>
-                      </Row>
-                      <Row style={{ marginTop: "15px" }}>
-                        {CheckIsItAccessible("assignCustomer", "customer") && (
-                          <>
-                            <Col lg={12}>
-                              <Form.Group className="mb-3" controlId="">
-                                <Form.Label>
-                                  Assign to Customer{" "}
-                                  <span className="require-star">*</span>{" "}
-                                </Form.Label>
-                                <CustomMultiSelect
-                                  options={CustomerOptions}
-                                  displayValue="customer_name"
-                                  selectedValues={CityCustomer}
-                                  onSelect={(data) => setCityCustomer(data)}
-                                  onRemove={(data) => setCityCustomer(data)}
-                                />
-                              </Form.Group>
-                            </Col>
-                          </>
-                        )}
-                      </Row>
-                    </Modal.Body>
-                    <Modal.Footer className="modelfooter">
-                      <div className="model-footer-left"></div>
-
-                      <div className="model-footer-right">
-                        <Button
-                          className="btn-null"
-                          variant=""
-                          onClick={addCityHandleClose}
-                        >
-                          Cancel
-                        </Button>
-                        <Button
-                          className="btn-fill"
-                          variant=""
-                          onClick={handleSaveCity}
-                        >
-                          Create new city
-                        </Button>
-                      </div>
-                    </Modal.Footer>
-                  </Modal>
+                  <AddCityModal
+                    visibility={addCityshow}
+                    onHide={() => setaddCityshow(false)}
+                  />
 
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
@@ -1233,73 +953,13 @@ function Cities() {
                       >
                         <HiFilter />
                       </Button>
-                      {CityFilterModal ? (
-                        <div className="filter-model filter-model-detail">
-                          <div className="filter-header">
-                            <h3>Filter Options</h3>
-                          </div>
-                          <div className="filter-body">
-                            <Row>
-                              {CheckIsItAccessible(
-                                "assignCustomer",
-                                "customer"
-                              ) && (
-                                <Col lg={12}>
-                                  <Form.Label>Customer(s)</Form.Label>
-                                  <CustomMultiSelect
-                                    options={CustomersOptions}
-                                    displayValue="name"
-                                    selectedValues={CustomersFilter}
-                                    onSelect={(data) =>
-                                      setCustomersFilter(data)
-                                    }
-                                    onRemove={(data) =>
-                                      setCustomersFilter(data)
-                                    }
-                                  />
-                                </Col>
-                              )}
-                              <Col lg={12} className="">
-                                <Form.Label>Created By</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={CreatedByFilter}
-                                  onChange={(e) =>
-                                    setCreatedByFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Created By</option>
-                                  {createdByOfCityList?.map((data) => (
-                                    <option value={data?.id}>
-                                      {data?.created_by}
-                                    </option>
-                                  ))}
-                                </Form.Select>
-                              </Col>
-                            </Row>
-                          </div>
-                          <div className="filter-footer modal-footer">
-                            <div className="model-footer-left"></div>
-                            <div className="model-footer-right">
-                              <button
-                                type="button"
-                                class="btn-null btn"
-                                onClick={() => setFilterModal(false)}
-                              >
-                                {" "}
-                                Cancel{" "}
-                              </button>
-                              <button
-                                type="button"
-                                class="btn-fill btn"
-                                onClick={applyFilter}
-                              >
-                                Apply
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      ) : null}
+                      {CityFilterModal && (
+                        <FilterCityModal
+                          PageSize={PageSize}
+                          onHide={() => setCityFilterModal(false)}
+                          setPaginationMode={setPaginationMode}
+                        />
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1398,10 +1058,6 @@ function Cities() {
                                 variant=""
                                 onClick={() => {
                                   seteditCityshow(true);
-                                  CheckIsItAccessible(
-                                    "assignCustomer",
-                                    "customer"
-                                  ) && dispatch(getAllCustomers());
                                 }}
                                 disabled={ActionType === "view"}
                               >
@@ -2351,7 +2007,8 @@ function Cities() {
                                                           </td>
                                                           <td>
                                                             <span className="table-badge">
-                                                              {vehicle?.driver || "-"}
+                                                              {vehicle?.driver ||
+                                                                "-"}
                                                             </span>
                                                           </td>
                                                           <td>
@@ -2401,28 +2058,11 @@ function Cities() {
             </Col>
           </Row>
         </Container>
-        <Modal
-          className="delete-location"
-          show={showDeleteModal}
-          onHide={deleteModalHandleClose}
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>Delete City</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>Are you sure you want to delete this City?</Modal.Body>
-          <Modal.Footer>
-            <Button
-              variant=""
-              className="btn-null"
-              onClick={deleteModalHandleClose}
-            >
-              Cancel
-            </Button>
-            <Button variant="" className="delete" onClick={DeleteCity}>
-              Delete
-            </Button>
-          </Modal.Footer>
-        </Modal>
+        <DeleteCityModal
+          visibility={showDeleteModal}
+          onHide={() => setshowDeleteModal(false)}
+          ActionId={ActionId}
+        />
 
         <ToastContainer />
       </div>
