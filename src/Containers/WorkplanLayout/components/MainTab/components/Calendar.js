@@ -231,88 +231,25 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
         <StyledTab whereSection={true} label="Every 2 Days" />
       </StyledTabs>
       {value === 0 ? (
-        <Box>
-          <FlexibleDate
-            selected={date}
-            handleSetSelectedDate={handleSetSelectedDate}
-            stateSelectedDate={stateSelectedDate}
-            stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
-
-          />
+        <Box
+          p={'30px'}
+        >
+          <Box
+            display={'flex'}
+            justifyContent={'center'}
+            flexDirection={'column'}
+            alignItems={'center'}>
+            <Typography>What is the Start Day of the Workplan?</Typography>
+          </Box>
         </Box>
       ) :
         value === 1 ?
           <Box>
-            <FlexibleDate
-              selected={date}
-              handleSetSelectedDate={handleSetSelectedDate}
-              stateSelectedDate={stateSelectedDate}
-              stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
 
-            />
           </Box>
           : (
             <Box>
-              <LocalizationProvider dateAdapter={AdapterMoment}>
-                <Box display={'flex'} justifyContent={'center'} pt={'22px'}>
-                  <StaticDateRangePicker
-                    disableFuture
-                    displayStaticWrapperAs="desktop"
-                    value={date}
-                    renderDay={renderWeekPickerDay}
-                    onChange={(newValue) => {
 
-                      if (newValue[0] && !newValue[1]) {
-                        setDate([newValue[0], newValue[0]]);
-                        setSelectedCalendarChip({ name: 'Exact Dates' })
-
-                        handleSetSelectedDate({
-                          name: 'Exact Dates',
-                          dateFrom: newValue[0].format('YYYY-MM-DD'),
-                          dateTo: newValue[0].format('YYYY-MM-DD')
-                        });
-                      } else {
-                        setDate(newValue);
-                        setSelectedCalendarChip({ name: 'Exact Dates' })
-                        handleSetSelectedDate({
-                          name: 'Exact Dates',
-                          dateFrom: newValue[0].format('YYYY-MM-DD'),
-                          dateTo: newValue[1].format('YYYY-MM-DD')
-                        });
-                      }
-                    }}
-                    renderInput={(startProps, endProps) => (
-                      <React.Fragment>
-                        <TextField {...startProps} />
-                        <Box sx={{ mx: 2 }}> to </Box>
-                        <TextField {...endProps} />
-                      </React.Fragment>
-                    )}
-                  />
-                </Box>
-              </LocalizationProvider>
-              <Box
-                p={'16px 0'}
-                display={'flex'}
-                gap={'27px'}
-                justifyContent={'center'}
-                margin={'0 auto'}
-              >
-                {calendarChip.map((calendarData) => (
-                  <Chip
-                    onClick={() => handleCalendarChipClick(calendarData)}
-                    sx={{
-                      opacity:
-                        calendarData?.name === selectedCalendarChip?.name
-                          ? '1'
-                          : '0.2',
-                      border: '1px solid #181C32'
-                    }}
-                    variant="outlined"
-                    label={<Typography1>{calendarData?.name}</Typography1>}
-                  />
-                ))}
-              </Box>
             </Box>
           )}
     </Box>
