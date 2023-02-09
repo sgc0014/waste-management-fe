@@ -35,6 +35,7 @@ import { DeleteZonesModal } from "./DeleteZonesModal.js";
 import { ZoneList } from "./ZoneList.js";
 import { EditZone } from "./EditZone.js";
 import { AddZoneModal } from "./AddZoneModal.js";
+import { getZoneTypesListByCustomer } from './../../Redux/Action/zoneAction';
 
 const Zones = () => {
   const browserLocation = useLocation();
@@ -150,87 +151,10 @@ const Zones = () => {
     }
   }, [SuccessDeleteZone]);
 
-  const handleAddressChange = (val) => {
-    setAddress(val);
-  };
-
-  const hanldezonetyChange = (val) => {
-    setZoneType(val);
-  };
-
-  const handlePolygonCoordinates = (val) => {
-    setPolygonFeature(val);
-  };
 
   const handleEditPolygonCoordinates = (val) => {
     setEditPolygonFeature(val);
   };
-
-  const validateZoneDetails = (zoneProps) => {
-    const { Address, zoneTypesName, zoneType, PolygonFeature } = zoneProps;
-    if (zoneTypesName === "") {
-      toast.error("Please enter zone name");
-      return false;
-    }
-    if (zoneType === "") {
-      toast.error("Please select zone type");
-      return false;
-    }
-    if (Address === "") {
-      toast.error("Please enter address");
-      return false;
-    }
-    if (PolygonFeature <= 0) {
-      toast.error("Please add polygon on map");
-      return false;
-    }
-    return true;
-  };
-
-  const createZoneTypes = () => {
-    let validateStatus = validateZoneDetails({
-      Address,
-      zoneTypesName,
-      zoneType,
-      PolygonFeature,
-    });
-
-    let cordinates_data = {
-      polygon_latlng: PolygonFeature,
-      marker_latlng: feature,
-    };
-    let tempCustomers = [];
-    Customers && Customers?.forEach((data) => tempCustomers.push(data.id));
-    let tempVehicles = [];
-    SelectedVehicles &&
-      SelectedVehicles?.forEach((data) => tempVehicles.push(data.id));
-    let tempVehicleGroups = [];
-    SelectedVehicleGroups &&
-      SelectedVehicleGroups?.forEach((data) => tempVehicleGroups.push(data.id));
-
-    const usersData = {
-      polygons: cordinates_data,
-      name: zoneTypesName,
-      type: zoneType,
-      vehicles: tempVehicles,
-      customer: tempCustomers,
-      vehiclesGroups: tempVehicleGroups,
-    };
-    validateStatus && dispatch(saveZone(usersData));
-  };
-
-  useEffect(() => {
-    if (SuccessAddZone.status === 201) {
-      toast.success("Zone created sucessfully.");
-      setCurrentPageZone(1);
-      handleClose();
-      dispatch(getZoneList(1, PageSize, "", ""));
-      // dispatch(setInitialVal());
-    } else if (SuccessAddZone?.data?.detail) {
-      toast.error(SuccessAddZone?.data?.detail);
-    }
-
-  }, [SuccessAddZone]);
 
   const handleEditZone = (id) => {
     dispatch(handleShowLoader(true));
@@ -407,13 +331,6 @@ const Zones = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch]);
 
-  const handleAddressCoords = (data) => {
-    setAddress(data.address);
-    const featureData = { lat: data.lat, lng: data.lng };
-    setFeature(featureData);
-    setMarkerIcon(data.icon);
-  };
-
   const hanldePageChange = (page) => {
     dispatch(handleShowLoader(true));
     if (page !== CurrentPageZone) {
@@ -477,7 +394,20 @@ const Zones = () => {
     }
   }, [Customers, EditCustomers]);
 
-  // ===============================End Zone Add================================
+  const [visibilityZoneModal, setVisibilityZoneModal] = useState(false);
+
+  const showZoneModel = () => {
+    setVisibilityZoneModal(true);
+  }
+  const hideZoneModel = () => {
+    setVisibilityZoneModal(false);
+  }
+
+  const saveZoneDetails = () => {
+    dispatch(getZoneList(1, PageSize));
+    hideZoneModel();
+  }
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -497,7 +427,7 @@ const Zones = () => {
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   {CheckIsItAccessible("add", "zone") && (
-                    <Button className="zone-btn" onClick={handleAddZones}>
+                    <Button className="zone-btn" onClick={showZoneModel}>
                       {" "}
                       + Add Zone
                     </Button>
@@ -539,31 +469,15 @@ const Zones = () => {
                       )}
                     </div>
                   </div>
-                  <AddZoneModal
-                    show={show}
-                    handleClose={handleClose}
-                    setZoneTypesName={setZoneTypesName}
-                    hanldezonetyChange={hanldezonetyChange}
-                    zoneType={zoneType}
-                    allZoneType={allZoneType}
-                    handleAddressCoords={handleAddressCoords}
-                    Address={Address}
-                    setAddress={setAddress}
-                    handlePolygonCoordinates={handlePolygonCoordinates}
-                    handleAddressChange={handleAddressChange}
-                    feature={feature}
-                    MarkerIcon={MarkerIcon}
-                    CustomersOptions={CustomersOptions}
-                    Customers={Customers}
-                    setCustomers={setCustomers}
-                    MultipleVehicle={MultipleVehicle}
-                    SelectedVehicles={SelectedVehicles}
-                    setSelectedVehicles={setSelectedVehicles}
-                    VehicleGroupOptions={VehicleGroupOptions}
-                    SelectedVehicleGroups={SelectedVehicleGroups}
-                    setSelectedVehicleGroups={setSelectedVehicleGroups}
-                    createZoneTypes={createZoneTypes}
-                  />
+                  {
+                    visibilityZoneModal &&
+                    <AddZoneModal
+                      visibility={visibilityZoneModal}
+                      onHide={hideZoneModel}
+                      onCancel={hideZoneModel}
+                      onSave={saveZoneDetails}
+                    />
+                  }
                 </div>
                 <ZoneList
                   allZone={allZone}

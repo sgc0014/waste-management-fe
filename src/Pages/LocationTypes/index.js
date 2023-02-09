@@ -116,17 +116,17 @@ function LocationTypes() {
   }, [selectedLocationTypeCount]);
 
 
-  useEffect(() => {
-    if (successAddLocationType.status === 201) {
-      toast.success("Location Type Added Successfully.");
-      dispatch(getLocationTypesList(1, PageSize));
-      // dispatch(setInitialVal());
-    } else if (successAddLocationType.status === 400) {
-      toast.error(successAddLocationType?.data?.detail);
-    } else if (successAddLocationType.status === 500) {
-      toast.error("Something went wrong!!");
-    }
-  }, [successAddLocationType]);
+  // useEffect(() => {
+  //   if (successAddLocationType.status === 201) {
+  //     toast.success("Location Type Added Successfully.");
+  //     dispatch(getLocationTypesList(1, PageSize));
+  //     // dispatch(setInitialVal());
+  //   } else if (successAddLocationType.status === 400) {
+  //     toast.error(successAddLocationType?.data?.detail);
+  //   } else if (successAddLocationType.status === 500) {
+  //     toast.error("Something went wrong!!");
+  //   }
+  // }, [successAddLocationType]);
 
   useEffect(() => {
     dispatch(getLocationTypesList(1, PageSize, queryString, debouncedSearch));
@@ -158,10 +158,10 @@ function LocationTypes() {
 
   function handleCreateNewLocationTypeShow(type) {
     setAddLocationTypeModelBase(type);
-    if (type === "EDIT") {
+    if (type === "EDIT_LOCATION") {
       setVisibilityEditLocationModel(false);
     }
-    if (type === "ADD") {
+    if (type === "ADD_LOCATION") {
       setVisibilityAddLocationModel(false);
     }
     setVisibilityAddLocationTypeModel(true);
@@ -176,10 +176,10 @@ function LocationTypes() {
 
   const handleAddLocationTypeHide = (type) => {
     setVisibilityAddLocationTypeModel(false);
-    if (type === "EDIT") {
+    if (type === "EDIT_LOCATION") {
       setVisibilityEditLocationModel(true);
     }
-    if (type === "ADD") {
+    if (type === "ADD_LOCATION") {
       setVisibilityAddLocationModel(true);
     }
   };
@@ -214,6 +214,7 @@ function LocationTypes() {
                     setVisibilityAddLocationTypeModal(false);
                     setAddLocationTypeModelBase("");
                     setCurrentPage(1);
+                    dispatch(getLocationTypesList(1, PageSize));
                   }}
                 />
               )}
@@ -571,22 +572,37 @@ function LocationTypes() {
               <AddLocation
                 visibility={visibilityAddLocationModel}
                 onHide={() => setVisibilityAddLocationModel(false)}
-                createNewType={() => handleCreateNewLocationTypeShow("ADD")}
+                createNewType={handleCreateNewLocationTypeShow}
                 onCancel={() => setVisibilityAddLocationModel(false)}
                 setAddLocationBtnType={setAddLocationBtnType}
               />
             )}
           </Col>
           <Col lg={12}>
-            {visibilityAddLocationTypeModel && <AddType
-              show={visibilityAddLocationTypeModel}
-              handleClose={() => {
-                !typeModalStatus
-                  ? handleAddLocationTypeHide(addLocationTypeModelBase)
-                  : setVisibilityAddLocationTypeModel(false);
-              }}
-              handleAddLocation={() => setVisibilityAddLocationTypeModel(false)}
-            />
+            {
+              visibilityAddLocationTypeModel &&
+              <AddLocationTypeModal
+                visibility={visibilityAddLocationTypeModel}
+                onHide={() => {
+                  if (addLocationTypeModelBase === "ADD_LOCATION") {
+                    setVisibilityAddLocationModel(true);
+                  }
+                  setVisibilityAddLocationTypeModel(false);
+                  setAddLocationTypeModelBase("");
+                }}
+                onCancel={() => {
+                  if (addLocationTypeModelBase === "ADD_LOCATION") {
+                    setVisibilityAddLocationModel(true);
+                  }
+                  setVisibilityAddLocationTypeModel(false);
+                  setAddLocationTypeModelBase("");
+                }}
+                onSave={() => {
+                  setVisibilityAddLocationTypeModel(false);
+                  setAddLocationTypeModelBase("");
+                }}
+
+              />
             }
           </Col>
           {/* Add Group Model */}
