@@ -189,7 +189,7 @@ function EditLocationModel(props) {
               </Form.Group>
               {CheckIsItAccessible("add", "locationtype") && (
                 <Form.Text className="text-muted my-2 d-block">
-                  <Nav.Link onClick={props.createNewType}>
+                  <Nav.Link onClick={() => { props.createNewType("EDIT_LOCATION") }}>
                     + Create New Type
                   </Nav.Link>
                 </Form.Text>

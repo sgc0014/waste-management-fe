@@ -45,6 +45,7 @@ import EditLocationModal from "./EditLocationModal";
 import FilterLocationModal from "./FilterLocationModal";
 import ViewLocationModal from "./ViewLocationModal";
 import { EDIT_LOCATION_FAILED, EDIT_LOCATION_SUCCESS } from "../../Redux/Action/types.js";
+import AddLocationTypeModal from './../LocationTypes/AddLocationTypeModal';
 
 let PageSize = 10;
 
@@ -435,10 +436,10 @@ function Location() {
 
   function handleCreateNewLocationTypeShow(type) {
     setAddLocationTypeModelBase(type);
-    if (type === "EDIT") {
+    if (type === "EDIT_LOCATION") {
       setVisibilityEditLocationModel(false);
     }
-    if (type === "ADD") {
+    if (type === "ADD_LOCATION") {
       setVisibilityAddLocationModel(false);
     }
     setVisibilityAddLocationTypeModel(true);
@@ -493,7 +494,7 @@ function Location() {
                 <AddLocation
                   visibility={visibilityAddLocationModel}
                   onHide={() => setVisibilityAddLocationModel(false)}
-                  createNewType={() => handleCreateNewLocationTypeShow("ADD")}
+                  createNewType={handleCreateNewLocationTypeShow}
                   onCancel={() => setVisibilityAddLocationModel(false)}
                   setAddLocationBtnType={setAddLocationBtnType}
                 />
@@ -503,7 +504,7 @@ function Location() {
                   visibility={visibilityEditLocationModel}
                   onSave={(locationDetails) => editLocation(locationDetails)}
                   onHide={() => setVisibilityEditLocationModel(false)}
-                  createNewType={() => handleCreateNewLocationTypeShow("EDIT")}
+                  createNewType={handleCreateNewLocationTypeShow}
                   onCancel={() => setVisibilityEditLocationModel(false)}
                   onDelete={(data) => {
                     setLocationDetailsForDelete(data);
@@ -607,7 +608,7 @@ function Location() {
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
-                            name="Add Group"
+                            name="Add Location Group"
                           />
                         )}
                         {CheckIsItAccessible("add", "locationtype") && (
@@ -620,7 +621,7 @@ function Location() {
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
-                            name="Add Type"
+                            name="Add Location Type"
                           // onClick={setshowDeleteModalLT}
                           />
                         )}
@@ -857,18 +858,30 @@ function Location() {
           </Row>
         </Container>
         <Col lg={12}>
-          {visibilityAddLocationTypeModel && <AddType
-            show={visibilityAddLocationTypeModel}
-            handleClose={() => {
-              !typeModalStatus
-                ? handleAddLocationTypeHide(addLocationTypeModelBase)
-                : setVisibilityAddLocationTypeModel(false);
-            }}
-            handleAddLocation={() => setVisibilityAddLocationTypeModel(false)}
-            onSave={() => {
-              setVisibilityAddLocationTypeModel(false);
-            }}
-          />}
+          {
+            visibilityAddLocationTypeModel &&
+            <AddLocationTypeModal
+              visibility={visibilityAddLocationTypeModel}
+              onHide={() => {
+                if (addLocationTypeModelBase === "ADD_LOCATION") {
+                  setVisibilityAddLocationModel(true);
+                }
+                setVisibilityAddLocationTypeModel(false);
+                setAddLocationTypeModelBase("");
+              }}
+              onCancel={() => {
+                if (addLocationTypeModelBase === "ADD_LOCATION") {
+                  setVisibilityAddLocationModel(true);
+                }
+                setVisibilityAddLocationTypeModel(false);
+                setAddLocationTypeModelBase("");
+              }}
+              onSave={() => {
+                setVisibilityAddLocationTypeModel(false);
+                setAddLocationTypeModelBase("");
+              }}
+            />
+          }
         </Col>
         <Col lg={12}>
           {showLocationGroupModalLG && (
