@@ -12,6 +12,7 @@ function Wrapper({ expand, activeTab, anchorRef, activeValue, children, placemen
       placement={placement ?? "bottom-start"}
       disablePortal={false}
       style={{ zIndex: 1200, paddingTop: '17px' }}
+
       modifiers={{
         flip: {
           enabled: true
@@ -21,6 +22,7 @@ function Wrapper({ expand, activeTab, anchorRef, activeValue, children, placemen
           boundariesElement: 'scrollParent'
         }
       }}
+      disableEnforceFocus
     >
       {({ TransitionProps, placement }) => (
         <Grow

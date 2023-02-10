@@ -5,21 +5,24 @@ import {
   Tab,
   Tabs,
   TextField,
-  Typography as MuiTypography
+  Typography as MuiTypography,
+  FormLabel,
+  Select,
+  MenuItem
 } from '@mui/material';
 import { Box } from '@mui/system';
 import React, { Fragment, useEffect, useState } from 'react';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import { ReactComponent as CalendarTodayIcon } from '../../../../../assets/images/calendar.svg';
 import Slider from 'react-slick';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import {
   CalendarPicker,
   LocalizationProvider,
-  StaticDateRangePicker,
-  DateRangePickerDay as PickersDay
+  DateRangePickerDay as PickersDay,
+  DatePicker
 } from '../../../../../Components/DatePickers';
 import { AdapterMoment } from '../../../../../Components/DatePickers/AdapterMoment';
 import CloseIcon from '@mui/icons-material/Close';
@@ -223,6 +226,12 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
       />
     );
   };
+
+  const [age, setAge] = React.useState('');
+
+  const handleChangeSelect = (event) => {
+    setAge(event.target.value);
+  };
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
@@ -238,8 +247,68 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
             display={'flex'}
             justifyContent={'center'}
             flexDirection={'column'}
-            alignItems={'center'}>
+            alignItems={'center'}
+            gap={'30px'}
+          >
+
             <Typography>What is the Start Day of the Workplan?</Typography>
+            <Box
+              display={'flex'}
+              alignItems={'center'}
+              gap={'20px'}
+            >
+              <Box >
+
+                <LocalizationProvider dateAdapter={AdapterMoment}>
+                  <Typography fontWeight={400} >
+                    Date
+                  </Typography>
+                  <DatePicker
+                    onChange={(newValue) => {
+                    }}
+                    renderInput={(params) => <TextField {...params} />}
+                    InputProps={{
+                      style: {
+                        flexDirection: 'row-reverse',
+                      },
+
+                    }}
+                    components={{
+                      OpenPickerIcon: CalendarTodayIcon
+                    }}
+                  />
+                </LocalizationProvider>
+              </Box>
+              <Box>
+                <Typography>Start Time</Typography>
+                <Box display={'flex'} alignItems={'center'} gap={'6px'}>
+                  <Select
+                    value={age}
+                    label="Age"
+                    onChange={handleChangeSelect}
+                    disablePortal
+
+
+                  >
+                    <MenuItem value={10}>10</MenuItem>
+                    <MenuItem value={20}>20</MenuItem>
+                    <MenuItem value={30}>30</MenuItem>
+                  </Select>
+                  <Select
+                    value={age}
+                    label="Age"
+                    onChange={handleChangeSelect}
+                    disablePortal
+
+
+                  >
+                    <MenuItem value={10}>10</MenuItem>
+                    <MenuItem value={20}>20</MenuItem>
+                    <MenuItem value={30}>30</MenuItem>
+                  </Select>
+                </Box>
+              </Box>
+            </Box>
           </Box>
         </Box>
       ) :

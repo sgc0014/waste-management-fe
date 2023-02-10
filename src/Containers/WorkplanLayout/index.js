@@ -113,6 +113,7 @@ const LayoutContainer = ({ children }) => {
 
 
 
+
   const [stateSelectedDate, setStateSelectedDate] = useState(
     {
       name: '2023',
@@ -138,6 +139,10 @@ const LayoutContainer = ({ children }) => {
   };
 
   const handleClickAway = (event) => {
+    if (event.target.localName === 'body') {
+      return;
+    }
+
 
     setActiveTab(null);
     setTimeout(() => {
@@ -154,13 +159,13 @@ const LayoutContainer = ({ children }) => {
         selectedRange: stateSelectedRange,
         selectedCity: stateSelectedCity,
         selectedZone: stateSelectedZone
-        ,selectedVechile: stateSelectedVechile,
-        selectedLocation:stateSelectedLocation,
+        , selectedVechile: stateSelectedVechile,
+        selectedLocation: stateSelectedLocation,
         selectedMeasures: stateSelectedMeasure,
         isFlexible: stateIsFlexible,
         isDynamicDate: stateIsDynamicDate,
         group_by: stateGroupBy,
-        selectedLocation:stateSelectedLocation
+        selectedLocation: stateSelectedLocation
       })
     )
 
