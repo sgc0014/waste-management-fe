@@ -390,7 +390,7 @@ export default function MapBox() {
   const polygons =
     !loading && !!selectedCity.length
       ? cityPolygon?.map((el) => {
-        let coordinates = el?.geojson?.coordinates[0] ?? [];
+        let coordinates = el?.geojson?.type === "MultiPolygon" ? el?.geojson?.coordinates[0][0] : el?.geojson?.coordinates[0] ?? [];
         let coordArr = [];
         if (el?.geojson) {
           if (!!coordinates.length) {
