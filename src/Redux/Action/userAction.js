@@ -235,7 +235,7 @@ export const getForgotPasswordResponse = (ForgotPasswordResponse) => {
 // Get single user
 export const getSingleUser = (id) => (dispatch) =>
   axios
-    .get(`/contract/operateSingleCustomerUser/${id}/`)
+    .get(`/contract/operateSingleContractUser/${id}/`)
     .then((response) => dispatch(getSingleUserResponse(response.data)));
 
 export const getSingleUserResponse = (AddedCustomer) => {
@@ -248,7 +248,7 @@ export const getSingleUserResponse = (AddedCustomer) => {
 // Update single user
 export const updateSingleUser = (id, data) => (dispatch) =>
   axios
-    .put(`/contract/operateSingleCustomerUser/${id}/`, data)
+    .put(`/contract/operateSingleContractUser/${id}/`, data)
     .then((response) => dispatch(getSingleUserUpdateResponse(response.status)));
 
 export const getSingleUserUpdateResponse = (AddedCustomer) => {
@@ -261,7 +261,7 @@ export const getSingleUserUpdateResponse = (AddedCustomer) => {
 // Delete single user
 export const deleteSingleUser = (id) => (dispatch) =>
   axios
-    .delete(`/contract/operateSingleCustomerUser/${id}/`)
+    .delete(`/contract/operateSingleContractUser/${id}/`)
     .then((response) => dispatch(getSingleUserDeleteResponse(response.status)));
 
 export const getSingleUserDeleteResponse = (AddedCustomer) => {
@@ -274,7 +274,7 @@ export const getSingleUserDeleteResponse = (AddedCustomer) => {
 // Delete selected user
 export const deleteSelectedUsers = (ids) => (dispatch) =>
   axios
-    .delete(`/contract/deleteSelectedCustomerUser/${ids}/`)
+    .delete(`/contract/deleteSelectedContractUser/${ids}/`)
     .then((response) => dispatch(getSelectedUserDeleteResponse(response.status)));
 
 export const getSelectedUserDeleteResponse = (AddedCustomer) => {

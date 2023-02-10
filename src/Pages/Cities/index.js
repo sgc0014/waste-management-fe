@@ -164,15 +164,17 @@ function Cities() {
   useEffect(() => {
     // dispatch(setInitialVal());
     dispatch(getAllCities(1, PageSize, "", debouncedSearch));
-    if(initial)
-    {
-       CheckIsItAccessible("assignCustomer", "customer") &&
-       dispatch(getAllCustomers());
-       dispatch(getAllCustomerNamesList());
-       dispatch(getAllCreatedByCity());
-       setInitial(false)
-    }
   }, [browserLocation, debouncedSearch]);
+
+  useEffect(()=>{
+    if (allCity?.results?.length > 0 && initial) {
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomers());
+      dispatch(getAllCustomerNamesList());
+      dispatch(getAllCreatedByCity());
+      setInitial(false);
+    }
+  },[allCity])
 
 
   const editCityHandleClose = () => seteditCityshow(false);
