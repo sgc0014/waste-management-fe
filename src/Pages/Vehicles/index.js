@@ -24,7 +24,6 @@ import {
   getAllVehicles,
   getAllVehicleTypes,
   AddVehicle,
-  setInitialVal,
   updateVehicle,
   deleteSingleVehicle,
   deleteSelectedVehicles,
@@ -56,6 +55,7 @@ import moment from "moment";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
+import { setInitialVal } from './../../Redux/Action/locationAction';
 
 let PageSize = 10;
 
@@ -134,6 +134,7 @@ function Vehicles() {
   const debouncedSearch = useDebounce(searchString, 600);
 
   const [singleVehicle, setSingleVehicle] = useState({});
+  const [initial, setInitial] = useState(true);
 
   const scheValue = {
     Sunday: { split: false, Checked: false, working_hours: [] },
@@ -166,17 +167,27 @@ function Vehicles() {
     setScheduleDataId(id);
   };
 
+
   useEffect(() => {
-    dispatch(getAllCities());
-    dispatch(getLocationTypesList());
-    dispatch(getLocationDetail());
-    dispatch(getAllVehicleTypes());
-    CheckIsItAccessible("assignCustomer", "customer") &&
-      dispatch(getAllCustomerNamesList());
-    dispatch(getZoneGroupList());
-    // dispatch(getAllObjects());
+    dispatch(getAllVehicles(1, PageSize, queryString, debouncedSearch));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [browserLocation, debouncedSearch]);
+
+  useEffect(() => {
+    if (allVehicle?.results?.length > 0 && initial) {
+      dispatch(getAllCreatedByVehicles());
+      dispatch(getAllCustomers());
+      dispatch(getAllCities());
+      dispatch(getLocationTypesList());
+      dispatch(getLocationDetail());
+      dispatch(getAllVehicleTypes());
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomerNamesList());
+      dispatch(getZoneGroupList());
+      dispatch(getZoneList());
+      setInitial(false);
+    }
+  }, [allVehicle])
 
   useEffect(() => {
     if (allZone?.results?.length > 0) {
@@ -244,6 +255,7 @@ function Vehicles() {
     }
     return true;
   };
+
   const handleSaveVehicle = (buttonType) => {
     setButtonType(buttonType);
     const validateStatus = validateVehicleDetails({
@@ -306,33 +318,34 @@ function Vehicles() {
     }
   };
 
+  const resetForm = () => {
+    setVehicleType("");
+    setVehicleZone([]);
+    setVehicleLocation([]);
+    setVehicleLocationType([]);
+    setVehicleObject("");
+    setVehicleStatus("");
+    setVehicleCustomer([]);
+    addAssignCustomerRef?.current?.resetSelectedValues();
+    setVehicleCity([]);
+    setScheduleDataId("");
+    setVehicleIdentiNumber("");
+    setLicensePlate("");
+    setVehicleName("");
+    setScheduleName("");
+    setAddVehicleWorkingHours(DefaultscheValue);
+  }
+
   useEffect(() => {
     if (currentAction === "ADD_NEW_VEHICLE_SUCCESS") {
       toast.success("Vehicle created successfully");
-      dispatch(getAllVehicles(1, PageSize, "", ""));
-      dispatch(setInitialVal());
-      clearAllCheckbox();
       if (ButtonType === "save") {
         handleClose();
-      } else {
-        setVehicleType("");
-        // setVehicleDriver("");
-        setVehicleZone([]);
-        // setVehicleZoneGroup("");
-        setVehicleLocation([]);
-        setVehicleLocationType([]);
-        setVehicleObject("");
-        setVehicleStatus("");
-        setVehicleCustomer([]);
-        addAssignCustomerRef?.current?.resetSelectedValues();
-        setVehicleCity([]);
-        setScheduleDataId("");
-        setVehicleIdentiNumber("");
-        setLicensePlate("");
-        setVehicleName("");
-        setScheduleName("");
-        setAddVehicleWorkingHours(DefaultscheValue);
       }
+      resetForm()
+      dispatch(setInitialVal());
+      dispatch(getAllVehicles(1, PageSize));
+      clearAllCheckbox();
     }
     if (currentAction === "ADD_NEW_VEHICLE_ERROR") {
       if (addNewVehicleError?.data?.hasOwnProperty("detail")) {
@@ -531,7 +544,7 @@ function Vehicles() {
   useEffect(() => {
     if (deletedSingleVehicle?.status === 204) {
       toast.success("Vehicle Deleted successfully!");
-      dispatch(getAllVehicles(1, PageSize, "", ""));
+      dispatch(getAllVehicles(1, PageSize));
       dispatch(setInitialVal());
       clearAllCheckbox();
       deleteModalHandleClose();
@@ -551,7 +564,7 @@ function Vehicles() {
   useEffect(() => {
     if (deletedSelectedVehicles?.status === 204) {
       toast.success("Selected Vehicles Deleted Successfully!");
-      dispatch(getAllVehicles(1, PageSize, "", ""));
+      dispatch(getAllVehicles(1, PageSize));
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
@@ -624,7 +637,7 @@ function Vehicles() {
   useEffect(() => {
     if (currentAction === "GET_SUCCESS_SINGLE_VEHICLE_UPDATE") {
       toast.success("Vehicle updated successfully");
-      dispatch(getAllVehicles(1, PageSize, "", ""));
+      dispatch(getAllVehicles(1, PageSize));
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
@@ -700,16 +713,6 @@ function Vehicles() {
   };
 
   useEffect(() => {
-    dispatch(getAllVehicles(1, PageSize, "", debouncedSearch));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation, debouncedSearch]);
-
-  useEffect(() => {
-    dispatch(getAllCreatedByVehicles());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
     let temp = [];
     allCustomer?.results?.forEach((data) => {
       temp.push({
@@ -749,7 +752,7 @@ function Vehicles() {
       queryString += "&customer=" + tempCustomers.join(",");
     }
     setQueryString(queryString);
-    dispatch(getAllVehicles(1, PageSize, queryString));
+    dispatch(getAllVehicles(1, PageSize, queryString, searchString));
     setShowFilterModal1(false);
   };
 
@@ -758,11 +761,11 @@ function Vehicles() {
     if (page !== CurrentPageVehicles) {
       SetCurrentPageVehicles(page);
       if (paginationMode === "search") {
-        dispatch(getAllVehicles(page, PageSize, "", searchString));
+        dispatch(getAllVehicles(page, PageSize, queryString, searchString));
         return;
       }
       if (paginationMode === "filter") {
-        dispatch(getAllVehicles(page, PageSize, queryString, ""));
+        dispatch(getAllVehicles(page, PageSize, queryString, searchString));
         return;
       }
       dispatch(getAllVehicles(page, PageSize));
@@ -779,8 +782,6 @@ function Vehicles() {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
-    } else {
-      dispatch(getZoneList());
     }
   }, [VehicleCustomer])
 
@@ -1431,9 +1432,7 @@ function Vehicles() {
                         variant=""
                         className="btn btn-filter"
                         onClick={() => {
-                          setShowFilterModal1(!false);
-                          dispatch(getAllCustomers());
-                          dispatch(getAllCities());
+                          setShowFilterModal1(!showFilterModal1);
                         }}
                       >
                         <HiFilter /> Filter
@@ -1506,7 +1505,7 @@ function Vehicles() {
                                   {createdByOfVehiclesList?.map((data) => {
                                     return (
                                       <option value={data?.id}>
-                                        {data?.username}
+                                        {data?.created_by}
                                       </option>
                                     );
                                   })}
