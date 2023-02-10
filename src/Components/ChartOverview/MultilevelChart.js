@@ -69,14 +69,21 @@ export default function MultilevelPieChart({
 
 
   const [anchorEl, setAnchorEl] = React.useState(null);
-  const [personName, setPersonName] = React.useState('');
+  const [personName, setPersonName] = React.useState([]);
+
+  React.useEffect(() => {
+    setPersonName(
+      currentFilterStateData
+    )
+  }, [currentFilterStateData])
 
   const handleChange = (event) => {
     const {
       target: { value }
     } = event;
     setPersonName(
-      value
+      // On autofill we get a stringified value.
+      typeof value === 'string' ? value.split('|') : value
     );
   };
 
@@ -92,15 +99,14 @@ export default function MultilevelPieChart({
   const id = open ? 'simple-popover' : undefined;
 
   const handleResetFilter = () => {
+    setPersonName([]);
     dispatch(setFilter({ name: name, value: [] }));
     dispatch(filterStart());
     handleClose();
-
-
   };
   const handleSave = () => {
 
-    dispatch(setFilter({ name: name, value: [personName] }));
+    dispatch(setFilter({ name: name, value: personName }));
 
     dispatch(filterStart());
     handleClose();
@@ -222,16 +228,23 @@ export default function MultilevelPieChart({
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>
             <Select
-
+              multiple
               displayEmpty
               value={personName}
               onChange={handleChange}
               input={<OutlinedInput />}
+              renderValue={(selected) => {
+                if (selected.length === 0) {
+                  return <em>Placeholder</em>;
+                }
+
+                return selected.join('| ');
+              }}
               MenuProps={MenuProps}
               inputProps={{ 'aria-label': 'Without label' }}
             >
               <MenuItem disabled value="">
-                <em>Select a value</em>
+                <em>Placeholder</em>
               </MenuItem>
               {options &&
                 options.map((item) => (

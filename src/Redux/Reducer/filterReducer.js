@@ -44,6 +44,13 @@ const initialState = {
   zones: [],
 
   vechiles: [],
+  cityPolygon: null,
+  zonePolygon: null,
+  userFilterData: null,
+  locationsData: []
+  ,
+  locations: [],
+  cityData: [],
 
   filterBy: [
     { name: 'City', value: 'city' },
@@ -97,6 +104,7 @@ const initialState = {
   selectedCity: [],
   selectedZone: [],
   selectedVechile: [],
+  selectedLocation: [],
   selectedRange: {
     name: 'Last Year'
   },

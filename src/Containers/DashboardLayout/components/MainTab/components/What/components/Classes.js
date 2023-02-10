@@ -1,0 +1,198 @@
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
+import { IconButton, Typography as MuiTypography, styled } from '@mui/material';
+import { Box } from '@mui/system';
+import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import DoneIcon from '@mui/icons-material/Done';
+import ResetButton from '../../ResetButton';
+import CollapseList from './CollapseList';
+import {
+  setFilter,
+  setFilterControl,
+  setAllFilter
+} from '../../../../../../../Redux/Action/filterAction';
+
+const Typography3 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '16px',
+  fontWeight: 500,
+  lineHeight: '18.72px',
+  color: active ? theme.palette.success.main : 'black'
+}));
+
+const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
+  const filterState = useSelector((state) => state.filterReducer);
+  const {
+    filterControl: {
+      totalLifts,
+      totalBins,
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+      selectedCapacityOptions,
+      selectBinPositionOptions,
+      selectBinColorOptions,
+      selectBinSizeOptions,
+      selectedMeasures
+    },
+    measureOptions,
+    capacityOptions,
+    binColorOptions,
+    binSizeOptions,
+    binPositionOptions
+  } = filterState;
+  const dispatch = useDispatch();
+  const checkifAlreadyExists = (value) => stateSelectedMeasure.includes(value);
+
+  const [enableTab, setEnableTab] = useState(null);
+  console.log('enableTab', enableTab);
+  const handleAddVechile = (option, showOnlyName) => {
+    dispatch(
+      setFilter({
+        name: showOnlyName,
+        value: [...filterState[showOnlyName], option]
+      })
+    );
+  };
+  const handleRemoveVechile = (option, showOnlyName) => {
+    dispatch(
+      setFilter({
+        name: showOnlyName,
+        value: filterState[showOnlyName].filter((el) => el !== option)
+      })
+    );
+  };
+  const handleSetTab = (value) => {
+    console.log('enableTab', value);
+
+    setEnableTab(value);
+  };
+
+  const handleAddParentData = (option) => {
+    console.log(option);
+    dispatch(
+      setFilterControl({
+        [option?.filterName]: true
+      })
+    );
+    setSelectedMeasure([...stateSelectedMeasure, option?.value]);
+  };
+
+  const handleRemoveParentData = (option) => {
+    dispatch(
+      setFilterControl({
+        [option?.filterName]: false
+      })
+    );
+    setSelectedMeasure(
+      stateSelectedMeasure?.filter((value) => value !== option?.value)
+    );
+  };
+
+  const newOptions = measureOptions?.map((el) => {
+    if (el?.name?.toLowerCase().includes('capacity')) {
+      return {
+        ...el,
+        options: capacityOptions,
+        filterName: 'binCapacity',
+        filterValue: binCapacity,
+        showOnlyName: 'selectedCapacityOptions'
+      };
+    }
+    if (el?.name?.toLowerCase().includes('position')) {
+      return {
+        ...el,
+        options: binPositionOptions,
+        filterName: 'binPosition',
+        filterValue: binPosition,
+        showOnlyName: 'selectBinPositionOptions'
+      };
+    }
+    if (el?.name?.toLowerCase().includes('size')) {
+      return {
+        ...el,
+        options: binSizeOptions,
+        filterName: 'binSize',
+        filterValue: binSize,
+        showOnlyName: 'selectBinSizeOptions'
+      };
+    }
+    if (el?.name?.toLowerCase().includes('color')) {
+      return {
+        ...el,
+        options: binColorOptions,
+        filterName: 'binColor',
+        filterValue: binColor,
+        showOnlyName: 'selectBinColorOptions'
+      };
+    }
+    return el;
+  });
+  const handleReset = () => {
+    let finalFilterControl = {};
+    let filterFinalControl = {};
+    newOptions.forEach((option) => {
+      finalFilterControl = {
+        ...finalFilterControl,
+        [option?.filterName]: true
+      };
+      filterFinalControl = {
+        ...filterFinalControl,
+        [option?.showOnlyName]: []
+      };
+    });
+    setSelectedMeasure([
+      'Home_Waste_Bin_Position',
+      'Home_Waste_Bin_Capacity',
+      'Home_Waste_Bin_Color',
+      'Home_Waste_Bin_Size'
+    ]);
+
+    dispatch(
+      setFilterControl({
+        ...finalFilterControl
+      })
+    );
+    dispatch(
+      setAllFilter({
+        ...filterFinalControl
+      })
+    );
+  };
+  console.log('checkifAlreadyExists', checkifAlreadyExists);
+  return (
+    <Box>
+      <Box display={'flex'} flexDirection={'column'}>
+        {newOptions.map((option, index) => (
+          <CollapseList
+            key={index}
+            displaySelectedValue
+            selectedData={filterState[option?.showOnlyName]}
+            handleAddData={(data) =>
+              handleAddVechile(data, option?.showOnlyName)
+            }
+            handleRemoveData={(data) =>
+              handleRemoveVechile(data, option?.showOnlyName)
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={option?.name}
+            handleSetTab={handleSetTab}
+            data={option?.options}
+            activeTab={option?.name}
+            handleAddParentData={() => handleAddParentData(option)}
+            handleRemoveParentData={() => handleRemoveParentData(option)}
+            parentSelected={checkifAlreadyExists(option?.value)}
+            showSelected={true}
+          />
+        ))}
+      </Box>
+      <ResetButton handleReset={handleReset} />
+    </Box>
+  );
+};
+export default ClassesComponent;

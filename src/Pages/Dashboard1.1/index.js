@@ -4,7 +4,7 @@ import _ from 'lodash';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import CardOverview from '../../Components/ChartOverview';
-import LayoutContainer from '../../Containers/NewLayout1';
+import LayoutContainer from '../../Containers/DashboardLayout';
 import { setFilter } from '../../Redux/Action/filterAction';
 import BarChart from './components/BarChart';
 import MapBox from './components/MapBox';
