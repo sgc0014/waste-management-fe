@@ -161,9 +161,9 @@ function What({
           >
             <StyledTab whatSection={true} label='Source' />
 
-            <StyledTab whatSection={true} label='Classes' />
-            <StyledTab whatSection={true} label='Measures' />
-            <StyledTab whatSection={true} label='Power Analytics' />
+            <StyledTab whatSection={true} label='Quantity' />
+            <StyledTab whatSection={true} label='Trigger' />
+            <StyledTab whatSection={true} label='Logic' />
           </StyledTabs>
           <Box pt={'30px'}>
             {value === 0 ? (

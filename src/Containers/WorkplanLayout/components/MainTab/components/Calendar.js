@@ -8,7 +8,8 @@ import {
   Typography as MuiTypography,
   FormLabel,
   Select,
-  MenuItem
+  MenuItem,
+  ClickAwayListener
 } from '@mui/material';
 import { Box } from '@mui/system';
 import React, { Fragment, useEffect, useState } from 'react';
@@ -242,6 +243,98 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   const handleChangeSelect = (event) => {
     setAge(event.target.value);
   };
+
+  const month = () => {
+    const newYear = [moment().year(), moment().subtract('1', 'year').year()]
+
+    let allMonths = []
+    newYear.forEach(year => {
+      moment.months().forEach((newMonth, index) => {
+        const data = {
+          name: newMonth,
+          year: year,
+          dateFrom: moment(`${year}-${index + 1}-01`).startOf('month').format('YYYY-MM-DD'),
+          dateTo: moment(`${year}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD')
+        }
+
+        allMonths.push(data)
+        return data
+      })
+      return year
+    })
+    return allMonths
+  }
+  const weekName = () => {
+
+    var date = moment();
+    let dayNumber = 7;
+    let weekName = []
+    for (let index = 1; index <= 7; index++) {
+      let dayString = date.day(index).format("dddd");
+      const data = {
+        name: dayString,
+        year: moment().year(),
+        dateFrom: moment(`${moment().year()}-${index + 1}-01`).startOf('month').format('YYYY-MM-DD'),
+        dateTo: moment(`${moment().year()}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD')
+      }
+      weekName.push(data)
+    }
+
+    return weekName
+  }
+  function SampleNextArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <ArrowForwardIcon
+        className={className}
+        style={{ ...style, display: 'block', fill: '#000' }}
+        onClick={onClick}
+      />
+    );
+  }
+
+  function SamplePrevArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <ArrowBackIcon
+        className={className}
+        style={{ ...style, display: 'block', fill: '#000' }}
+        onClick={onClick}
+      />
+    );
+  }
+  const settings = {
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    nextArrow: <SampleNextArrow />,
+    prevArrow: <SamplePrevArrow />
+  };
+
+  const checkIfFuture = (dateToCheck) => {
+    return moment().isAfter(moment(dateToCheck))
+  }
+  const [isOpen, setIsOpen] = useState(false);
+
+  const anchorRef = React.useRef < HTMLDivElement > (null);
+
+  const handleClose = (event) => {
+    console.log('a')
+    if (
+      anchorRef.current &&
+      event &&
+      anchorRef.current.contains(event.target)
+    ) {
+      return;
+    }
+
+
+    setIsOpen(false);
+  };
+  console.log('isoPEN', isOpen)
+
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
@@ -273,26 +366,40 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   <Typography fontWeight={400} >
                     Date
                   </Typography>
-                  <DatePicker
-                    onChange={(newValue) => {
-                    }}
-                    renderInput={(params) => <TextField {...params}
-                      placeholder={'Today'}
-                      inputProps={{
-                        style: {
-                          padding: '5.5px 14px'
-                        }
-                      }} />}
-                    InputProps={{
-                      style: {
-                        flexDirection: 'row-reverse',
-                      },
+                  <ClickAwayListener onClickAway={handleClose}>
 
-                    }}
-                    components={{
-                      OpenPickerIcon: CalendarTodayIcon
-                    }}
-                  />
+                    <DatePicker
+                      ref={anchorRef}
+                      onChange={(newValue) => {
+                      }}
+                      InputProps={{
+                        style: {
+                          flexDirection: 'row-reverse',
+                        },
+                        onFocus: () => {
+                          setIsOpen(true);
+                        },
+                      }}
+                      components={{
+                        OpenPickerIcon: CalendarTodayIcon
+                      }}
+                      PopoverProps={{
+                        disableRestoreFocus: true,
+                        onClose: () => {
+                          setIsOpen(false);
+                        }
+                      }}
+                      onClose={() => setIsOpen(false)}
+                      open={isOpen}
+                      renderInput={(params) => <TextField
+
+                        {...params}
+
+                      />}
+
+                    />
+                  </ClickAwayListener>
+
                 </LocalizationProvider>
               </Box>
               <Box>
@@ -392,6 +499,155 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
               </Box>
             </Box>
+            {selectedDay === 'month' ?
+              <Box position={'relative'} width={'100%'} p={'10px 42px 10px'}>
+                <Slider {...settings}>
+                  {month().map((data) => (
+                    <div>
+                      <Box
+                        sx={{ cursor: 'pointer', opacity: checkIfFuture(data?.dateFrom) ? '1' : '0.4' }}
+                        height={'124px'}
+                        borderRadius={'12px'}
+                        border={'1px solid #EBEBEB'}
+                        width={'124px'}
+                        display={'flex'}
+                        justifyContent={'center'}
+                        flexDirection={'column'}
+                        alignItems={'center'}
+                        bgcolor={checkIfFuture(data?.dateFrom) ? 'transparent' : '#f3f3f3'}
+
+
+                        onClick={() => {
+                          if (checkIfFuture(data?.dateFrom)) {
+                            handleSetSelectedDate(data);
+
+                          }
+                        }}
+                      >
+                        <Box
+                          display={'flex'}
+                          justifyContent={'space-between'}
+                          alignItems={'center'}
+                          flexDirection={'row'}
+                          width={'100%'}
+                          padding={'1px 6px'}
+                          height={'22px'}
+                        >
+
+                          {stateSelectedDate?.dateFrom === data?.dateFrom && stateSelectedDate?.dateTo === data?.dateTo &&
+                            (
+                              <Fragment>
+                                <IconButton
+                                  sx={{
+                                    width: '20px',
+                                    height: '20px',
+                                    background: '#E6E6E6'
+                                  }}
+                                >
+                                  <CloseIcon sx={{ width: '16px ', height: '16px' }} />
+                                </IconButton>
+                                <IconButton
+                                  sx={{
+                                    width: '20px',
+                                    height: '20px',
+                                    bgcolor: 'success.main'
+                                  }}
+                                >
+                                  <DoneIcon
+                                    sx={{
+                                      width: '16px ',
+                                      height: '16px',
+                                      color: '#fff'
+                                    }}
+                                  />
+                                </IconButton>
+                              </Fragment>
+                            )}
+                        </Box>
+                        <CalendarTodayIcon />
+                        <MonthTypo>{data?.name}</MonthTypo>
+                        {/* <MonthTypo>{data?.year}</MonthTypo> */}
+                      </Box>
+                    </div>
+                  ))}
+                </Slider>
+              </Box>
+              :
+              selectedDay === 'week' ?
+                <Box position={'relative'} width={'100%'} p={'10px 42px 10px'}>
+                  <Slider {...settings}>
+                    {weekName().map((data) => (
+                      <div>
+                        <Box
+                          sx={{ cursor: 'pointer', opacity: checkIfFuture(data?.dateFrom) ? '1' : '0.4' }}
+                          height={'124px'}
+                          borderRadius={'12px'}
+                          border={'1px solid #EBEBEB'}
+                          width={'124px'}
+                          display={'flex'}
+                          justifyContent={'center'}
+                          flexDirection={'column'}
+                          alignItems={'center'}
+                          bgcolor={checkIfFuture(data?.dateFrom) ? 'transparent' : '#f3f3f3'}
+
+
+                          onClick={() => {
+                            if (checkIfFuture(data?.dateFrom)) {
+                              handleSetSelectedDate(data);
+
+                            }
+                          }}
+                        >
+                          <Box
+                            display={'flex'}
+                            justifyContent={'space-between'}
+                            alignItems={'center'}
+                            flexDirection={'row'}
+                            width={'100%'}
+                            padding={'1px 6px'}
+                            height={'22px'}
+                          >
+
+                            {stateSelectedDate?.dateFrom === data?.dateFrom && stateSelectedDate?.dateTo === data?.dateTo &&
+                              (
+                                <Fragment>
+                                  <IconButton
+                                    sx={{
+                                      width: '20px',
+                                      height: '20px',
+                                      background: '#E6E6E6'
+                                    }}
+                                  >
+                                    <CloseIcon sx={{ width: '16px ', height: '16px' }} />
+                                  </IconButton>
+                                  <IconButton
+                                    sx={{
+                                      width: '20px',
+                                      height: '20px',
+                                      bgcolor: 'success.main'
+                                    }}
+                                  >
+                                    <DoneIcon
+                                      sx={{
+                                        width: '16px ',
+                                        height: '16px',
+                                        color: '#fff'
+                                      }}
+                                    />
+                                  </IconButton>
+                                </Fragment>
+                              )}
+                          </Box>
+                          <CalendarTodayIcon />
+                          <MonthTypo>{data?.name}</MonthTypo>
+                          {/* <MonthTypo>{data?.year}</MonthTypo> */}
+                        </Box>
+                      </div>
+                    ))}
+                  </Slider>
+                </Box>
+                : ''
+            }
           </Box>
         </Box>
       ) :

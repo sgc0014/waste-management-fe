@@ -138,7 +138,7 @@ function MainTab({ toggleExpand, expand,
 
             }>
             <Typography1 isFavorite={favoriteSelected}>
-              {favoriteSelected ? 'Edit Favorite' : 'Add to Favorites'}
+              {favoriteSelected ? 'Edit Favorite' : 'Assign to Vehicle / Driver'}
             </Typography1>
           </FavoriteButton>
 
