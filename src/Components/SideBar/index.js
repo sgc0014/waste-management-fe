@@ -766,7 +766,7 @@ const SideBar = () => {
                                           ) : (
                                             ""
                                           )}
-                                          {CheckIsItAccessible(
+                                          {/* {CheckIsItAccessible(
                                             "menu",
                                             "zone"
                                           ) ? (
@@ -823,7 +823,7 @@ const SideBar = () => {
                                             </Nav.Link>
                                           ) : (
                                             ""
-                                          )}
+                                          )} */}
                                         </Nav>
                                       </Accordion.Body>
                                     </Accordion.Item>
