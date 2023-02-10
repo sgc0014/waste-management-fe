@@ -115,7 +115,7 @@ function Filter({ expand, toggleExpand,
         stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
         selectedCity={stateSelectedCity}
         selectedZone={stateSelectedZone}
-        selectedVechile={stateSelectedVechile}
+        selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
         stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
         stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
 
