@@ -31,12 +31,20 @@ import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setFilter } from '../../../../../Redux/Action/filterAction';
 import moment from 'moment';
 import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs';
-
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
   fontSize: '15px',
   fontWeight: 500,
+  lineHeight: '23.5px'
+}));
+
+const Typography4 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'open'
+})(({ theme, open, expand }) => ({
+  fontSize: '13px',
+  fontWeight: 400,
   lineHeight: '23.5px'
 }));
 
@@ -228,6 +236,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   };
 
   const [age, setAge] = React.useState('');
+  const [selectedDay, setSelectedDay] = React.useState('day');
+
 
   const handleChangeSelect = (event) => {
     setAge(event.target.value);
@@ -266,7 +276,13 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   <DatePicker
                     onChange={(newValue) => {
                     }}
-                    renderInput={(params) => <TextField {...params} />}
+                    renderInput={(params) => <TextField {...params}
+                      placeholder={'Today'}
+                      inputProps={{
+                        style: {
+                          padding: '5.5px 14px'
+                        }
+                      }} />}
                     InputProps={{
                       style: {
                         flexDirection: 'row-reverse',
@@ -287,8 +303,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                     label="Age"
                     onChange={handleChangeSelect}
                     disablePortal
-
-
+                    style={{ height: '35px' }}
+                    IconComponent={KeyboardArrowDownIcon}
                   >
                     <MenuItem value={10}>10</MenuItem>
                     <MenuItem value={20}>20</MenuItem>
@@ -299,14 +315,81 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                     label="Age"
                     onChange={handleChangeSelect}
                     disablePortal
-
-
+                    IconComponent={KeyboardArrowDownIcon}
+                    style={{ height: '35px' }}
                   >
                     <MenuItem value={10}>10</MenuItem>
                     <MenuItem value={20}>20</MenuItem>
                     <MenuItem value={30}>30</MenuItem>
                   </Select>
                 </Box>
+              </Box>
+            </Box>
+            <Typography>Repeat Period Every</Typography>
+            <Box
+              display={'flex'}
+              flexDirection={'column'}
+              alignItems={'center'}
+              gap={'20px'}
+            >
+              <Box
+                display={'flex'}
+
+                gap={'5px'}>
+
+                <Chip
+                  onClick={() => {
+                    setSelectedDay('day')
+
+                  }}
+                  sx={{
+                    opacity: selectedDay === 'day' ? '1' : '0.2',
+                    border: '1px solid #181C32'
+                  }}
+                  variant="outlined"
+                  label={<Typography1>Day</Typography1>}
+                />
+                <Chip
+                  onClick={() => {
+                    setSelectedDay('week')
+
+                  }}
+                  sx={{
+                    opacity: selectedDay === 'week' ? '1' : '0.2',
+                    border: '1px solid #181C32'
+                  }}
+                  variant="outlined"
+                  label={<Typography1>Week</Typography1>}
+                />
+                <Chip
+                  onClick={() => {
+                    setSelectedDay('month')
+
+                  }}
+                  sx={{
+                    opacity: selectedDay === 'month' ? '1' : '0.2',
+                    border: '1px solid #181C32'
+                  }}
+                  variant="outlined"
+                  label={<Typography1>Month</Typography1>}
+                />
+              </Box>
+              <Box display={'flex'} alignItems={'center'} gap={'5px'}>
+                <Typography4>Repeat every</Typography4>
+                <Select
+                  value={age}
+                  label="Age"
+                  onChange={handleChangeSelect}
+                  disablePortal
+                  IconComponent={KeyboardArrowDownIcon}
+                  style={{ height: '35px' }}
+
+                >
+                  <MenuItem value={20}>20</MenuItem>
+                  <MenuItem value={30}>30</MenuItem>
+                </Select>
+                <Typography4 variant={'caption'} >Days</Typography4>
+
               </Box>
             </Box>
           </Box>
