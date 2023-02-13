@@ -119,7 +119,6 @@ function Cities() {
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showVehicleModal, setshowVehicleModal] = useState(false);
   const [editCityContactshow, seteditCityContactshow] = useState(false);
-  const [CustomerOptions, setCustomerOptions] = useState([]);
   const [CityCustomer, setCityCustomer] = useState([]);
   const [CityLocation, setCityLocation] = useState("");
   const [VehiclesCount, setVehilesCount] = useState(0);
@@ -127,7 +126,6 @@ function Cities() {
   const [LocationTypeAndCreatedByFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
   const [CityFilterModal, setCityFilterModal] = useState(false);
-
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
@@ -288,12 +286,6 @@ function Cities() {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
-
-  useEffect(() => {
-    if (allCustomerNamesList?.length > 0) {
-      setCustomerOptions(allCustomerNamesList);
-    }
-  }, [allCustomerNamesList]);
 
   useEffect(() => {
     let vehicles = 0;
@@ -960,6 +952,12 @@ function Cities() {
                           PageSize={PageSize}
                           onHide={() => setCityFilterModal(false)}
                           setPaginationMode={setPaginationMode}
+                          CustomersOptions={CustomersOptions}
+                          setCustomersOptions={setCustomersOptions}
+                          CustomersFilter={CustomersFilter}
+                          setCustomersFilter={setCustomersFilter}
+                          CreatedByFilter={CreatedByFilter}
+                          setCreatedByFilter={setCreatedByFilter}
                         />
                       )}
                     </div>

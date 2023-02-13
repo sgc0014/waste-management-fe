@@ -23,7 +23,7 @@ export const EditCityModal = ({
   const [PolygonCoordinates, setPolygonCoordinates] = useState([]);
   const [CustomerOptions, setCustomerOptions] = useState([]);
   const [CityCustomer, setCityCustomer] = useState([]);
-  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const { allCustomer } = useSelector((state) => state.userReducer);
   useEffect(() => {
     setCityName(cityDetailsForEdit?.CityName);
     setCityLocation(cityDetailsForEdit?.CityLocation);
@@ -33,10 +33,15 @@ export const EditCityModal = ({
   }, [cityDetailsForEdit]);
 
   useEffect(() => {
-    if (allCustomerNamesList?.length > 0) {
-      setCustomerOptions(allCustomerNamesList);
-    }
-  }, [allCustomerNamesList]);
+    let temp = [];
+    allCustomer?.results?.forEach((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name,
+      });
+    });
+    setCustomerOptions(temp);
+  }, [allCustomer]);
 
   const handleUpdateCity = () => {
     let tempCustomers = [];
@@ -163,7 +168,7 @@ export const EditCityModal = ({
                       </Form.Label>
                       <CustomMultiSelect
                         options={CustomerOptions}
-                        displayValue="customer_name"
+                        displayValue="name"
                         selectedValues={CityCustomer}
                         onSelect={(data) => setCityCustomer(data)}
                         onRemove={(data) => setCityCustomer(data)}

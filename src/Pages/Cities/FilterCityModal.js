@@ -6,11 +6,18 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllCities } from "../../Redux/Action/cityAction";
 
-export const FilterCityModal = ({ onHide, PageSize, setPaginationMode }) => {
+export const FilterCityModal = ({
+  onHide,
+  PageSize,
+  setPaginationMode,
+  CustomersOptions,
+  setCustomersOptions,
+  CustomersFilter,
+  setCustomersFilter,
+  CreatedByFilter,
+  setCreatedByFilter,
+}) => {
   const dispatch = useDispatch();
-  const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [CustomersFilter, setCustomersFilter] = useState([]);
-  const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [queryString, setQueryString] = useState("");
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { createdByOfCityList } = useSelector((state) => state.cityReducer);
