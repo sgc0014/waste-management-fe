@@ -26,7 +26,6 @@ export const AddAndEditUserModal = ({
   );
 
   useEffect(() => {
-    console.log("singleUserForEdit---->", singleUserForEdit);
     if (singleUserForEdit) {
       setFirstName(singleUserForEdit.first_name);
       setLastName(singleUserForEdit.last_name);
