@@ -24,7 +24,6 @@ import {
   getAllVehicleGroups,
   getAllVehicles,
   AddVehicleGroup,
-  setInitialVal,
   getSingleVehicleGroup,
   updateSingleVehicleGroup,
   deleteSingleVehicleGroup,
@@ -49,6 +48,10 @@ import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce";
 import CustomPagination from "../../CustomPagination";
+import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
+import { getLocationByCustomer, getLocationTypesListByCustomer } from './../../Redux/Action/locationAction';
+import { setInitialVal } from './../../Redux/Action/userAction';
+import { GET_SUCCESS_SINGLE_VEHICLE_GROUP } from "../../Redux/Action/types";
 
 let PageSize = 10;
 
@@ -69,7 +72,6 @@ function VehicleGroups() {
     allVehicleGroup,
     allVehicle,
     successAddedVehicleGroup,
-    singleVehicleGroup,
     successUpdatedVehicleGroup,
     deletedSingleVehicleGroup,
     deletedSelectedVehicleGroup,
@@ -79,6 +81,7 @@ function VehicleGroups() {
   const { total = 0, page = 1 } = allVehicleGroup
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   // const [viewVehicleShow, setViewShow] = useState(false);
+  const [singleVehicleGroup, setSingleVehicleGroup] = useState({});
   const [showText, setShowText] = useState(false);
   const [Vehicles, setVehicles] = useState([]);
   const [SelectedVehicle, setSelectedVehicle] = useState([]);
@@ -113,7 +116,9 @@ function VehicleGroups() {
   const [currentPage, setCurrentPage] = useState(1);
   const [queryString, setQueryString] = useState("")
   const [searchString, setSearchString] = useState("")
-  const [paginationMode, setPaginationMode] = useState("")
+  const [paginationMode, setPaginationMode] = useState("");
+  const [initial, setInitial] = useState(true);
+
   const debouncedSearch = useDebounce(searchString, 600)
 
   const scheValue = {
@@ -149,15 +154,23 @@ function VehicleGroups() {
   };
 
   useEffect(() => {
-    dispatch(getAllVehicleGroups(1, PageSize, "", debouncedSearch));
+    dispatch(getAllVehicleGroups(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search")
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
-    dispatch(getAllCreatedByVehiclesGroups())
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    if (allVehicleGroup?.results?.length > 0 && initial) {
+      dispatch(getAllCreatedByVehiclesGroups())
+      dispatch(getAllVehicles());
+      dispatch(getAllCities());
+      dispatch(getAllCustomers());
+      dispatch(getAllObjects());
+      dispatch(getLocationTypesList());
+      dispatch(getLocationDetail());
+      dispatch(getZoneList());
+      setInitial(false);
+    }
+  }, [allVehicleGroup])
 
   useEffect(() => {
     let temp = [];
@@ -249,13 +262,6 @@ function VehicleGroups() {
   const handleAddVehicleGroup = () => {
     setActionType("add");
     handleShow();
-    dispatch(getAllVehicles());
-    dispatch(getAllCities());
-    dispatch(getAllCustomers());
-    dispatch(getAllObjects());
-    dispatch(getLocationTypesList());
-    dispatch(getLocationDetail());
-    dispatch(getZoneList());
     setVehicleGroupName("");
     setVehicleZone([]);
     setVehicleLocation([]);
@@ -288,7 +294,7 @@ function VehicleGroups() {
   };
   const handleSaveVehicleGroup = (buttonType) => {
     setButtonType(buttonType);
-  const validateStatus=validateVehicleGroupDetails({
+    const validateStatus = validateVehicleGroupDetails({
       VehicleGroupName,
       SelectedVehicle,
       VehicleCustomer,
@@ -301,6 +307,7 @@ function VehicleGroups() {
     let tempObject = [];
     let tempLinkCity = [];
     // VehicleCity && VehicleCity?.map((data) => tempCities.push(data.id));
+
     VehicleCustomer &&
       VehicleCustomer?.forEach((data) => tempCustomers.push(data.id));
     VehicleZone && VehicleZone?.forEach((data) => tempZones.push(data.id));
@@ -343,11 +350,12 @@ function VehicleGroups() {
   useEffect(() => {
     if (successAddedVehicleGroup?.status === 201) {
       toast.success("Vehicle group created successfully");
+      setCurrentPage(1);
       dispatch(getAllVehicleGroups());
-      dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
         handleClose();
+        dispatch(setInitialVal());
       }
     } else if (successAddedVehicleGroup?.status === 409) {
       toast.error(successAddedVehicleGroup.data);
@@ -372,7 +380,7 @@ function VehicleGroups() {
   }, [successAddedVehicleGroup]);
 
   const handleUpdateVehicleGroup = () => {
-    const validateStatus=validateVehicleGroupDetails({
+    const validateStatus = validateVehicleGroupDetails({
       VehicleGroupName,
       SelectedVehicle,
       VehicleCustomer,
@@ -429,10 +437,11 @@ function VehicleGroups() {
   useEffect(() => {
     if (successUpdatedVehicleGroup === 200) {
       toast.success("Vehicle group updated successfully");
-      dispatch(getAllVehicleGroups());
-      dispatch(setInitialVal());
-      clearAllCheckbox();
       handleClose();
+      dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_GROUP, payload: {} });
+      dispatch(getAllVehicleGroups());
+      clearAllCheckbox();
+      // dispatch(setInitialVal());
     }
     setVehicleGroupName("");
     setVehicleZone([]);
@@ -491,18 +500,12 @@ function VehicleGroups() {
   };
   /* end working hours checkbox */
 
-  const handleEditViewAction = (type, id) => {
+  const handleEditViewAction = (type, id, data) => {
     setActionId(id);
     setActionType(type);
     handleShow();
-    dispatch(getSingleVehicleGroup(id));
-    dispatch(getAllVehicles());
-    dispatch(getAllCities());
-    dispatch(getAllCustomers());
-    dispatch(getAllObjects());
-    dispatch(getLocationTypesList());
-    dispatch(getLocationDetail());
-    dispatch(getZoneList());
+    setSingleVehicleGroup(data);
+    // dispatch(getSingleVehicleGroup(id));
   };
 
   const handleDeleteAction = (id) => {
@@ -633,7 +636,7 @@ function VehicleGroups() {
     if (deletedSingleVehicleGroup?.status === 204) {
       toast.success("Vehicle group Deleted successfully!");
       dispatch(getAllVehicleGroups());
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       deleteModalHandleClose();
       handleClose();
@@ -699,7 +702,7 @@ function VehicleGroups() {
     if (deletedSelectedVehicleGroup === 204) {
       toast.success("Selected Vehicle groups Deleted Successfully!");
       dispatch(getAllVehicleGroups());
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
       handleClose();
@@ -783,6 +786,15 @@ function VehicleGroups() {
 
   useEffect(() => { setCurrentPage(page) }, [page])
 
+  useEffect(() => {
+    if (VehicleCustomer && VehicleCustomer.length) {
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+      dispatch(allZoneByCustomer(customerIds));
+      dispatch(getLocationByCustomer(customerIds.join(',')));
+      dispatch(getLocationTypesListByCustomer(customerIds.join(',')));
+    }
+  }, [VehicleCustomer])
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -829,6 +841,26 @@ function VehicleGroups() {
                       </Col>
                       <div className="">
                         <Row>
+                          {CheckIsItAccessible("assignCustomer", "customer") && (
+                            <>
+                              <Col lg={6}>
+                                <Form.Group className="mb-3" controlId="">
+                                  <Form.Label>
+                                    Assign to Customer
+                                    <span className="require-star">*</span>
+                                  </Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomerOptions}
+                                    displayValue="name"
+                                    selectedValues={VehicleCustomer}
+                                    onSelect={(data) => setVehicleCustomer(data)}
+                                    onRemove={(data) => setVehicleCustomer(data)}
+                                    disable={ActionType === "view"}
+                                  />
+                                </Form.Group>
+                              </Col>
+                            </>
+                          )}
                           <Col lg={6}>
                             <Form.Group
                               className="mb-3 zone-type-created add-location-field"
@@ -862,27 +894,6 @@ function VehicleGroups() {
                           />
                         </Form.Group>
                       </Col>
-                      {CheckIsItAccessible("assignCustomer", "vehicle_group") && (
-                        <>
-                          <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                              <Form.Label>
-                                Assign to Customer
-                                <span className="require-star">*</span>
-                              </Form.Label>
-                              <CustomMultiSelect
-                                options={CustomerOptions}
-                                displayValue="name"
-                                selectedValues={VehicleCustomer}
-                                onSelect={(data) => setVehicleCustomer(data)}
-                                onRemove={(data) => setVehicleCustomer(data)}
-                                // disablePreSelectedValues={ActionType === "view"}
-                                disable={ActionType === "view"}
-                              />
-                            </Form.Group>
-                          </Col>
-                        </>
-                      )}
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Status</Form.Label>
@@ -1289,7 +1300,7 @@ function VehicleGroups() {
                   </div>
                   <div className="model-footer-right">
                     {ActionType !== "add" &&
-                      CheckIsItAccessible("delete", "vehicle_group") ? (
+                      CheckIsItAccessible("delete", "vehiclegroup") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1329,7 +1340,7 @@ function VehicleGroups() {
                       ""
                     )}
                     {ActionType === "view" &&
-                      CheckIsItAccessible("edit", "vehicle_group") && (
+                      CheckIsItAccessible("edit", "vehiclegroup") && (
                         <Button
                           className="btn-fill"
                           variant=""
@@ -1356,7 +1367,12 @@ function VehicleGroups() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" value={searchString} onChange={(e) => handleSearch(e.target.value)} />
+                      <Form.Control
+                        type="search"
+                        placeholder="Search"
+                        value={searchString}
+                        onChange={(e) => handleSearch(e.target.value)}
+                      />
                     </Form.Group>
                     {/* <Button variant="" className="btn btn-filter btn">
                       <HiFilter /> Filter
@@ -1376,30 +1392,38 @@ function VehicleGroups() {
                           </div>
                           <div className="filter-body filterScroll">
                             <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <CustomMultiSelect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                              </Col>
+                              {CheckIsItAccessible("assignCustomer", "customer") && (
+                                <Col lg={12}>
+                                  <Form.Label>Customer(s)</Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={CustomersFilter}
+                                    onSelect={(data) => setCustomersFilter(data)}
+                                    onRemove={(data) => setCustomersFilter(data)}
+                                  />
+                                </Col>
+                              )}
                               <Col lg={12}>
                                 <Form.Label>Cities</Form.Label>
                                 <CustomMultiSelect
                                   options={allCity?.results}
                                   displayValue="name"
                                   selectedValues={FilterVehicleCity}
-                                  onSelect={(data) => setFilterVehicleCity(data)}
-                                  onRemove={(data) => setFilterVehicleCity(data)}
+                                  onSelect={(data) =>
+                                    setFilterVehicleCity(data)
+                                  }
+                                  onRemove={(data) =>
+                                    setFilterVehicleCity(data)
+                                  }
                                 />
                               </Col>
                               <Col lg={12}>
                                 <Form.Label>Status</Form.Label>
                                 <Form.Select
-                                  onChange={(e) => setFilterVehicleStatus(e.target.value)}
+                                  onChange={(e) =>
+                                    setFilterVehicleStatus(e.target.value)
+                                  }
                                   defaultValue={FilterVehicleStatus}
                                   value={FilterVehicleStatus}
                                 >
@@ -1419,11 +1443,13 @@ function VehicleGroups() {
                                   }
                                 >
                                   <option value="">Select Created By</option>
-                                  {createdByOfVehiclesGroupsList?.map((data) => (
-                                    <option value={data?.id}>
-                                      {data?.username}
-                                    </option>
-                                  ))}
+                                  {createdByOfVehiclesGroupsList?.map(
+                                    (data) => (
+                                      <option value={data?.id}>
+                                        {data?.username}
+                                      </option>
+                                    )
+                                  )}
                                 </Form.Select>
                               </Col>
                             </Row>
@@ -1438,7 +1464,11 @@ function VehicleGroups() {
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>
+                              <button
+                                type="button"
+                                class="btn-fill btn"
+                                onClick={() => applyFilter()}
+                              >
                                 Apply
                               </button>
                             </div>
@@ -1453,7 +1483,7 @@ function VehicleGroups() {
                         <div>
                           <span>{CheckboxListCount}</span> Selected
                         </div>
-                        {CheckIsItAccessible("delete", "vehicle_group") && (
+                        {CheckIsItAccessible("delete", "vehiclegroup") && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -1464,7 +1494,7 @@ function VehicleGroups() {
                         )}
                       </div>
                     ) : (
-                      CheckIsItAccessible("add", "vehicle_group") && (
+                      CheckIsItAccessible("add", "vehiclegroup") && (
                         <Button
                           variant=""
                           className="btn btn-fill"
@@ -1490,7 +1520,9 @@ function VehicleGroups() {
                         </th>
                         <th>Group Name</th>
                         <th>Vehicles</th>
-                        {CheckIsItAccessible("assignCustomer", "vehicle_group") && (<th>Customer</th>)}
+                        {CheckIsItAccessible("assignCustomer", "customer") && (
+                          <th>Customer</th>
+                        )}
                         {/* <th>Driver</th> */}
                         <th>CREATED BY</th>
                         <th>CREATED AT</th>
@@ -1549,21 +1581,25 @@ function VehicleGroups() {
                                   ""
                                 )}
                               </td>
-                              {CheckIsItAccessible("assignCustomer", "vehicle_group") && (
-                                <td>
-                                  <div className="customer-detail">
-                                    {data?.customer.map((custData) => {
-                                      return <p>{custData.name}</p>;
-                                    })}
-                                  </div>
-                                </td>)}
+                              {CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && (
+                                  <td>
+                                    <div className="customer-detail">
+                                      {data?.customer.map((custData) => {
+                                        return <p>{custData?.customer_name}</p>;
+                                      })}
+                                    </div>
+                                  </td>
+                                )}
                               {/* <td>
                                 <span className="driver-name">Andrew Thjomaski</span>{" "}
                               </td> */}
                               <td>{data?.created_by?.email}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updatedAt).format(
+                                  {moment(data.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -1579,12 +1615,12 @@ function VehicleGroups() {
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible(
                                       "view",
-                                      "vehicle_group"
+                                      "vehiclegroup"
                                     ) && (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() =>
-                                            handleEditViewAction("view", data.id)
+                                            handleEditViewAction("view", data.id, data)
                                           }
                                         >
                                           View
@@ -1592,12 +1628,12 @@ function VehicleGroups() {
                                       )}
                                     {CheckIsItAccessible(
                                       "edit",
-                                      "vehicle_group"
+                                      "vehiclegroup"
                                     ) && (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() =>
-                                            handleEditViewAction("edit", data.id)
+                                            handleEditViewAction("edit", data.id, data)
                                           }
                                         >
                                           Edit
@@ -1605,7 +1641,7 @@ function VehicleGroups() {
                                       )}
                                     {CheckIsItAccessible(
                                       "delete",
-                                      "vehicle_group"
+                                      "vehiclegroup"
                                     ) && (
                                         <Dropdown.Item
                                           href="#"
@@ -1674,7 +1710,7 @@ function VehicleGroups() {
         >
           <Modal.Header closeButton>
             {" "}
-            <Modal.Title>Delete Vehicles</Modal.Title>
+            <Modal.Title>Delete Vehicle Groups</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             {" "}
@@ -1698,7 +1734,7 @@ function VehicleGroups() {
           </Modal.Footer>
         </Modal>
       </div>
-    </LayoutContainer >
+    </LayoutContainer>
   );
 }
 

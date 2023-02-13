@@ -51,7 +51,7 @@ const MapboxPolygon = (props) => {
     };
 
     useEffect(() => {
-        if (props?.coordinates?.polygon_latlng.length > 0) {
+        if (props?.coordinates?.polygon_latlng?.length > 0) {
             setLayers([]);
             props?.coordinates?.polygon_latlng.map((data) => {
                 if (data?.geometry?.coordinates) {
@@ -62,7 +62,7 @@ const MapboxPolygon = (props) => {
     }, [props?.coordinates?.polygon_latlng]);
 
     useEffect(() => {
-        if (Layers.length > 0) {
+        if (Layers?.length > 0) {
             props.onChange(Layers);
         }
         setlayerdata({
@@ -81,7 +81,7 @@ const MapboxPolygon = (props) => {
     }, [props?.coords]);
 
     const onDrawSelectionChange = ({ features }) => {
-        if (features.length > 0) {
+        if (features?.length > 0) {
             const feature = new GeoJsonModel(features[0]);
             setSelectedFeatureId(feature.getId());
             //   dispatch(selectLayer(feature.getId()));
