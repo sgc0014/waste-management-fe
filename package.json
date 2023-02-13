@@ -19,6 +19,7 @@
     "@testing-library/user-event": "^13.5.0",
     "@urbica/react-map-gl": "^1.16.2",
     "@urbica/react-map-gl-draw": "^0.3.5",
+    "autosuggest-highlight": "^3.3.4",
     "axios": "^0.27.2",
     "bootstrap": "^5.2.0",
     "classnames": "^2.3.1",

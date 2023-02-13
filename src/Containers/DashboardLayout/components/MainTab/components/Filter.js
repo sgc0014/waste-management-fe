@@ -23,7 +23,7 @@ function Filter({ expand, toggleExpand,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
   stateSelectedLocation, setSelectedLocation,
-  
+
   handleFilter
 }) {
 
@@ -117,10 +117,10 @@ function Filter({ expand, toggleExpand,
         selectedZone={stateSelectedZone}
         selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
 
-      stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
-      stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+        stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+        stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
 
-      handleFilter={handleFilter}
+        handleFilter={handleFilter}
 
       />
       <Divider className={styles.divider} />
