@@ -115,19 +115,6 @@ function LocationTypes() {
     setVisibilityDeleteButton(Boolean(selectedLocationTypeCount));
   }, [selectedLocationTypeCount]);
 
-
-  // useEffect(() => {
-  //   if (successAddLocationType.status === 201) {
-  //     toast.success("Location Type Added Successfully.");
-  //     dispatch(getLocationTypesList(1, PageSize));
-  //     // dispatch(setInitialVal());
-  //   } else if (successAddLocationType.status === 400) {
-  //     toast.error(successAddLocationType?.data?.detail);
-  //   } else if (successAddLocationType.status === 500) {
-  //     toast.error("Something went wrong!!");
-  //   }
-  // }, [successAddLocationType]);
-
   useEffect(() => {
     dispatch(getLocationTypesList(1, PageSize, queryString, debouncedSearch));
   }, [debouncedSearch])
@@ -173,16 +160,6 @@ function LocationTypes() {
       dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
     }
   }
-
-  const handleAddLocationTypeHide = (type) => {
-    setVisibilityAddLocationTypeModel(false);
-    if (type === "EDIT_LOCATION") {
-      setVisibilityEditLocationModel(true);
-    }
-    if (type === "ADD_LOCATION") {
-      setVisibilityAddLocationModel(true);
-    }
-  };
 
   return (
     <LayoutContainer>

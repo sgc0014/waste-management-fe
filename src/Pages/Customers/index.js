@@ -435,7 +435,7 @@ function Customers() {
   }, [successUpdatedCustomer]);
 
   useEffect(() => {
-    if (successAddCustomerType === 201) {
+    if (successAddCustomerType.status === 201) {
       toast.success("Customer type created successfully");
       dispatch(getAllCustomerTypes());
       // dispatch(setInitialVal());

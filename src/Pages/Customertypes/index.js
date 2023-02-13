@@ -41,6 +41,7 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { GET_SUCCESS_ADDED_CUSTOMER } from "../../Redux/Action/types.js";
 
 let PageSize = 10;
 function Customertypes() {
@@ -217,7 +218,7 @@ function Customertypes() {
       toast.success("Customer type deleted successfully");
       dispatch(getAllCustomerTypes(1, PageSize, "", ""));
       deleteModalHandleClose();
-      // dispatch(setInitialVal());
+      dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -227,7 +228,7 @@ function Customertypes() {
     if (successAddCustomerType?.status === 201) {
       toast.success("Customer type create successfully");
       dispatch(getAllCustomerTypes(1, PageSize, "", ""));
-      // dispatch(setInitialVal());
+      dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerType]);
 
@@ -235,7 +236,7 @@ function Customertypes() {
     if (successUpdatedCustomerType === 200) {
       toast.success("Customer type updated successfully");
       dispatch(getAllCustomerTypes(1, PageSize, "", ""));
-      // dispatch(setInitialVal());
+      dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
     } // eslint-disable-next-line react-hooks/exhaustive-deps

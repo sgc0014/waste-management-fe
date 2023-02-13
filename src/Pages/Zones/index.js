@@ -243,6 +243,7 @@ const Zones = () => {
     let tempVehicles = [];
     EditSelectedVehicle &&
       EditSelectedVehicle?.forEach((data) => tempVehicles.push(data.id));
+    console.log(editSelectedVehicleGroups)
     let tempVehicleGroups = [];
     editSelectedVehicleGroups &&
       editSelectedVehicleGroups?.forEach((data) =>
@@ -255,7 +256,7 @@ const Zones = () => {
       type: EditZoneType,
       vehicles: tempVehicles,
       customer: tempCustomers,
-      vehiclesGroups: tempVehicleGroups,
+      vehicle_groups: tempVehicleGroups,
     };
     dispatch(updateSingleZone(EditId, usersData));
   };

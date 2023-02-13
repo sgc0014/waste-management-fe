@@ -158,7 +158,6 @@ function Zones() {
         setCurrentPage(1);
         if (type === "save") {
           handleClose();
-        } else {
           setZoneTypesName("");
           setZoneTypesDescription("");
         }
@@ -362,7 +361,7 @@ function Zones() {
     if (SuccessDeleteSelectedZoneType === 204) {
       dispatch(getZoneTypesList(1, PageSize));
       handleMultipleDeleteModalClose();
-      // dispatch(setInitialVal());
+      dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone Types Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps

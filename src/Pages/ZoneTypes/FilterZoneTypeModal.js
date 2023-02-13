@@ -28,7 +28,7 @@ function FilterZoneTypeModal(props) {
                   <Form.Label>Customer(s)</Form.Label>
                   <CustomMultiSelect
                     options={props.CustomersOptions}
-                    displayValue="name"
+                    displayValue="customer_name"
                     selectedValues={props.CustomersFilter}
                     onSelect={(data) => props.setCustomersFilter(data)}
                     onRemove={(data) => props.setCustomersFilter(data)}
