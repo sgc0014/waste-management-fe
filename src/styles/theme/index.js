@@ -11,19 +11,19 @@ export const appTheme = createTheme({
         root: ({ ownerState }) => ({
           ...(ownerState.variant === 'contained' &&
             ownerState.color === 'primary' && {
-              backgroundColor: primary,
-              color: '#fff',
-              borderRadius: '6.17px',
-              boxShadow: 'none'
-            }),
+            backgroundColor: primary,
+            color: '#fff',
+            borderRadius: '6.17px',
+            boxShadow: 'none'
+          }),
           ...(ownerState.variant === 'contained' &&
             ownerState.color === 'secondary' && {
-              backgroundColor: buttonSecondary,
-              color: '#7E8299',
-              borderRadius: '6.17px',
-              fontFamily: 'Poppins',
-              boxShadow: 'none'
-            })
+            backgroundColor: buttonSecondary,
+            color: '#7E8299',
+            borderRadius: '6.17px',
+            fontFamily: 'Poppins',
+            boxShadow: 'none'
+          })
         })
       }
     },
@@ -51,7 +51,8 @@ export const appTheme = createTheme({
       styleOverrides: {
         root: ({ ownerState }) => ({
           borderColor: '#EFF2F5',
-          borderRadius: '6.17px'
+          borderRadius: '6.17px',
+          borderwidth: '1px'
         })
       }
     }
