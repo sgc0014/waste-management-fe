@@ -15,6 +15,7 @@ export const EditCityModal = ({
   ActionId,
   cityDetailsForEdit,
 }) => {
+  console.log({ cityDetailsForEdit })
   const dispatch = useDispatch();
   const [CityName, setCityName] = useState("");
   const [CityLocation, setCityLocation] = useState("");
@@ -51,6 +52,7 @@ export const EditCityModal = ({
       PolygonCoordinates,
       tempCustomers,
     });
+    console.log({ CityCustomer })
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,

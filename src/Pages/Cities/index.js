@@ -207,20 +207,28 @@ function Cities() {
   };
 
   useEffect(() => {
+    console.log({ selectedCityDetails })
     if (selectedCityDetails) {
       setCityName(selectedCityDetails.name);
       addMarkerToMap(selectedCityDetails?.city_coordinates);
       let temp = [];
       selectedCityDetails.customer &&
         selectedCityDetails.customer.forEach((custdata) => {
-          allCustomer?.results?.forEach((data) => {
-            if (data.id === custdata.id) {
-              temp.push({
-                id: data.id,
-                name: data.customer_name,
-              });
-            }
-          });
+          if (CheckIsItAccessible("assignCustomer", "customer")) {
+            allCustomer?.results?.forEach((data) => {
+              if (data.id === custdata.id) {
+                temp.push({
+                  id: data.id,
+                  name: data.customer_name,
+                });
+              }
+            });
+          } else {
+            temp.push({
+              id: custdata?.id,
+              name: custdata?.name,
+            });
+          }
         });
       setCityDetailsForEdit({
         CityName: selectedCityDetails.name,
