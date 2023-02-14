@@ -207,7 +207,6 @@ function Cities() {
   };
 
   useEffect(() => {
-    console.log({ selectedCityDetails })
     if (selectedCityDetails) {
       setCityName(selectedCityDetails.name);
       addMarkerToMap(selectedCityDetails?.city_coordinates);
