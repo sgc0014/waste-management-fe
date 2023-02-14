@@ -126,7 +126,7 @@ export const AddZoneModal = (props) => {
       type: selectedZoneType,
       customer: selectedCustomer?.map((data) => data.id),
       vehicles: selectedVehicles?.map((data) => data.id),
-      vehiclesGroups: selectedVehicleGroups?.map((data) => data.id),
+      vehicle_groups: selectedVehicleGroups?.map((data) => data.id),
     };
     validateStatus && dispatch(saveZone(usersData));
   }

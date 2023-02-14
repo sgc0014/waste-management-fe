@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { deleteLocationType } from '../../Redux/Action/locationAction';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
+import { DELETE_LOCATION_TYPE } from './../../Redux/Action/types';
 
 function DeleteLocationTypeModel(props) {
     const { locationTypeDetails } = props;
@@ -16,6 +17,7 @@ function DeleteLocationTypeModel(props) {
     useEffect(() => {
         if (suceessDeleteLocationType === 204) {
             toast.success("Location Type Deleted Successfully.");
+            dispatch({ type: DELETE_LOCATION_TYPE, payload: false })
             props.onDelete();
         }
     }, [suceessDeleteLocationType]);

@@ -16,6 +16,7 @@ import "../../Css/LocationTable.css";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import { validateLocationDetails } from "../../helpers/Validation.js";
+import { SUCCESS_ADD_LOCATION_DETAIL } from './../../Redux/Action/types';
 
 function AddLocation(props) {
   const dispatch = useDispatch();
@@ -45,6 +46,7 @@ function AddLocation(props) {
   useEffect(() => {
     if (successAddLocation.status === 201) {
       resetForm();
+      dispatch({ type: SUCCESS_ADD_LOCATION_DETAIL, payload: {} })
     }
   }, [successAddLocation]);
 

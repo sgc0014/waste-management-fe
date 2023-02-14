@@ -146,7 +146,7 @@ const Zones = () => {
     if (SuccessDeleteZone === 204) {
       toast.success("Zone Deleted Successfully.");
       dispatch(getZoneList(1, PageSize, "", ""));
-      // dispatch(setInitialVal());
+      dispatch(setInitialVal());
       setshowDeleteModal(false);
     }
   }, [SuccessDeleteZone]);
@@ -243,6 +243,7 @@ const Zones = () => {
     let tempVehicles = [];
     EditSelectedVehicle &&
       EditSelectedVehicle?.forEach((data) => tempVehicles.push(data.id));
+    console.log(editSelectedVehicleGroups)
     let tempVehicleGroups = [];
     editSelectedVehicleGroups &&
       editSelectedVehicleGroups?.forEach((data) =>
@@ -255,7 +256,7 @@ const Zones = () => {
       type: EditZoneType,
       vehicles: tempVehicles,
       customer: tempCustomers,
-      vehiclesGroups: tempVehicleGroups,
+      vehicle_groups: tempVehicleGroups,
     };
     dispatch(updateSingleZone(EditId, usersData));
   };
