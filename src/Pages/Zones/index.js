@@ -146,7 +146,7 @@ const Zones = () => {
     if (SuccessDeleteZone === 204) {
       toast.success("Zone Deleted Successfully.");
       dispatch(getZoneList(1, PageSize, "", ""));
-      // dispatch(setInitialVal());
+      dispatch(setInitialVal());
       setshowDeleteModal(false);
     }
   }, [SuccessDeleteZone]);

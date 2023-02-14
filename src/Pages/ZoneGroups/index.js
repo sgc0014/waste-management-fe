@@ -95,7 +95,6 @@ function ZoneGroup() {
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => {
     dispatch(getZoneList());
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     addZonesetShow(true);
   };
 
@@ -115,10 +114,8 @@ function ZoneGroup() {
   }, [allZone]);
 
   useEffect(() => {
-    return () => {
-      // dispatch(setInitialVal());
-    }; // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+  }, []);
 
   // Start zone Group  Edit
   const handleZoneGroupEdit = (type, editId) => {

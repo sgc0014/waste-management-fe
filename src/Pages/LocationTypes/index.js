@@ -95,9 +95,17 @@ function LocationTypes() {
       selectedItem[locationTypeDetails.id] = selectAllLocationType
     });
     if (selectAllLocationType) {
-      setSelectedLocationTypeCount(PageSize);
+      let count = 0;
+      for (const key in selectedItem) {
+        const element = selectedItem[key];
+        if (element) {
+          count++;
+        }
+      }
+      setSelectedLocationTypeCount(count);
+    } else {
+      setSelectedLocationTypeCount(0);
     }
-    setSelectedLocationTypeCount(0);
     setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
 
