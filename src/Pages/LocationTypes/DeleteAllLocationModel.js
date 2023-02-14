@@ -1,6 +1,6 @@
 import { Modal, Button } from 'react-bootstrap';
 
-import { deleteSelectedLocationTypes } from '../../Redux/Action/locationAction';
+import { deleteSelectedLocationTypes, setInitialVal } from '../../Redux/Action/locationAction';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
@@ -14,6 +14,7 @@ function DeleteAllLocationTypeModel(props) {
 
     useEffect(() => {
         if (successSelectedDeleteLocationType === 204) {
+            dispatch(setInitialVal());
             toast.success("Location Type Deleted Successfully.");
             props.onDelete();
         }
