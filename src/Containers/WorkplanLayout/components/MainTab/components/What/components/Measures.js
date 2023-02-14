@@ -4,8 +4,28 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import ResetButton from '../../ResetButton'
 import { AltListItem, ListItem } from './ListItem'
+import { IconButton, Typography as MuiTypography, styled } from '@mui/material'
+import DoneIcon from '@mui/icons-material/Done'
+import AddIcon from '@mui/icons-material/Add'
+import RemoveIcon from '@mui/icons-material/Remove'
 
 
+const Typography3 = styled(MuiTypography, {
+  shouldForwardProp: prop => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '16px',
+  fontWeight: 500,
+  lineHeight: '18.72px',
+  color: active ? theme.palette.success.main : 'black'
+}))
+const Typography4 = styled(MuiTypography, {
+  shouldForwardProp: prop => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '13px',
+  fontWeight: 400,
+  lineHeight: '18.72px',
+  color: active ? theme.palette.success.main : 'black'
+}))
 const MeasuresComponent = ({
   handleReset,
   value,
@@ -68,20 +88,108 @@ const MeasuresComponent = ({
   return (
     <Box maxHeight={'320px'} overflow={'auto'} pr={'12px'}>
       <ResetButton handleReset={handleReset} />
-      <Box>
-        {filterBy?.map(filter => (
-          <AltListItem
-            selected={stateGroupBy}
-            value={filter}
-            handleAddFilterType={handleAddFilterType}
-          />
-        ))}
-      </Box>
-
       <Box display={'flex'} flexDirection={'column'}>
-        {measureOptions.map(option => (
-          <ListItem {...option} />
-        ))}
+        <Box
+          width={'100%'}
+          display={'flex'}
+          alignItems={'center'}
+          justifyContent={'space-between'}
+          p={'16px 0'}
+          borderBottom={'1px solid #E2E2E2'}
+        >
+          <Typography3>
+            Container Volume(3)
+            <Typography4 variant={'span'}>
+              {` <${'set'}>`}
+            </Typography4>
+
+            <DoneIcon
+              fontSize='small'
+              style={{ color: '#41C76D', marginLeft: '9px' }}
+            />
+          </Typography3>
+          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+            <Typography3 sx={{ padding: '0 5px' }}>0</Typography3>
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <RemoveIcon />
+            </IconButton>
+          </Box>
+        </Box>
+        <Box
+          width={'100%'}
+          display={'flex'}
+          alignItems={'center'}
+          justifyContent={'space-between'}
+          p={'16px 0'}
+          borderBottom={'1px solid #E2E2E2'}
+        >
+          <Typography3>
+            Container 
+            <Typography4 variant={'span'}>
+            </Typography4>
+
+            <DoneIcon
+              fontSize='small'
+              style={{ color: '#41C76D', marginLeft: '9px' }}
+            />
+          </Typography3>
+          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+            <Typography3 sx={{ padding: '0 5px' }}>0</Typography3>
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <RemoveIcon />
+            </IconButton>
+          </Box>
+        </Box>
       </Box>
     </Box>
   )

@@ -33,16 +33,31 @@ const SourceComponent = ({
   const { vechiles } = useSelector(state => state.filterReducer)
 
   const [enableTab, setEnableTab] = useState(null)
+  const [selectedValue, setSelectedValue] = useState(null)
 
   const handleAddVechile = vechile => {
-    setSelectedVechile([...selectedVechile, vechile])
+    setSelectedValue(vechile)
   }
   const handleRemoveVechile = vechile => {
-    setSelectedVechile(selectedVechile.filter(el => el !== vechile))
+    setSelectedValue(vechile)
+
   }
   const handleSetTab = (value) => {
     setEnableTab(value)
   }
+  const test = [
+    {
+      name: 'Lifter',
+      length: 8,
+      data: vechiles
+    },
+    {
+      name: 'Street Cleaner',
+      length: 3,
+      data: vechiles
+
+    },
+  ]
   return (
     <Box>
       <CollapseList
@@ -51,9 +66,9 @@ const SourceComponent = ({
         handleRemoveData={handleRemoveVechile}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Truck Disposals'}
+        title={'Truck'}
         handleSetTab={handleSetTab}
-        data={vechiles}
+        data={test}
         handleAddParentData={() => { }}
         handleRemoveParentData={() => { }}
         parentSelected={false}
@@ -66,7 +81,7 @@ const SourceComponent = ({
         handleRemoveData={handleRemoveVechile}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Street litter containers'}
+        title={'Containers'}
         handleSetTab={handleSetTab}
         data={vechiles}
         handleAddParentData={() => { }}
@@ -76,22 +91,7 @@ const SourceComponent = ({
 
 
       />
-      <CollapseList
-        selectedData={selectedVechile}
-        handleAddData={handleAddVechile}
-        handleRemoveData={handleRemoveVechile}
-        enableTab={enableTab}
-        handleReset={handleReset}
-        title={'Street cleaners'}
-        handleSetTab={handleSetTab}
-        data={vechiles}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
-        parentSelected={false}
-        activeTab={'cleaners'}
 
-
-      />
 
       <ResetButton handleReset={handleReset} />
     </Box>

@@ -23,6 +23,14 @@ const Typography3 = styled(MuiTypography, {
   lineHeight: '18.72px',
   color: active ? theme.palette.success.main : 'black'
 }))
+const Typography4 = styled(MuiTypography, {
+  shouldForwardProp: prop => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '13px',
+  fontWeight: 400,
+  lineHeight: '18.72px',
+  color: active ? theme.palette.success.main : 'black'
+}))
 
 const ClassesComponent = ({
   handleReset,
@@ -85,79 +93,216 @@ const ClassesComponent = ({
 
 
 
-
-  const newOptions = measureOptions?.map(el => {
-    if (el?.name?.toLowerCase().includes('capacity')) {
-      return {
-        ...el,
-        options: capacityOptions,
-        filterName: 'binCapacity',
-        filterValue: binCapacity,
-        showOnlyName: 'selectedCapacityOptions'
-
-      }
-    }
-    if (el?.name?.toLowerCase().includes('position')) {
-      return {
-        ...el,
-        options: binPositionOptions,
-        filterName: 'binPosition',
-        filterValue: binPosition,
-        showOnlyName: 'selectBinPositionOptions'
-
-
-      }
-    }
-    if (el?.name?.toLowerCase().includes('size')) {
-      return {
-        ...el,
-        options: binSizeOptions,
-        filterName: 'binSize',
-        filterValue: binSize,
-        showOnlyName: 'selectBinSizeOptions'
-
-
-      }
-    }
-    if (el?.name?.toLowerCase().includes('color')) {
-      return {
-        ...el,
-        options: binColorOptions,
-        filterName: 'binColor',
-        filterValue: binColor,
-        showOnlyName: 'selectBinColorOptions'
-
-
-      }
-    }
-    return el
-  }
-  )
-
-
   return (
     <Box>
       <ResetButton handleReset={handleReset} />
 
       <Box display={'flex'} flexDirection={'column'}>
-        {newOptions.map(option => (
-          <CollapseList
-            displaySelectedValue
-            selectedData={filterState[option?.showOnlyName]}
-            handleAddData={(data) => handleAddVechile(data, option?.showOnlyName)}
-            handleRemoveData={(data) => handleRemoveVechile(data, option?.showOnlyName)}
-            enableTab={enableTab}
-            handleReset={handleReset}
-            title={option?.name}
-            handleSetTab={handleSetTab}
-            data={option?.options}
-            activeTab={option?.name}
-            handleAddParentData={() => handleAddParentData(option)}
-            handleRemoveParentData={() => handleRemoveParentData(option)}
-            parentSelected={checkifAlreadyExists(option?.value)}
-          />
-        ))}
+        <Box
+          width={'100%'}
+          display={'flex'}
+          alignItems={'center'}
+          justifyContent={'space-between'}
+          p={'16px 0'}
+          borderBottom={'1px solid #E2E2E2'}
+        >
+          <Typography3>
+            Lift(3)
+            <Typography4 variant={'span'}>
+              {` <${'set'}>`}
+            </Typography4>
 
+            <DoneIcon
+              fontSize='small'
+              style={{ color: '#41C76D', marginLeft: '9px' }}
+            />
+          </Typography3>
+          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+            <Typography3 sx={{ padding: '0 5px' }}>0</Typography3>
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <RemoveIcon />
+            </IconButton>
+          </Box>
+        </Box>
+
+        <Box
+          width={'100%'}
+          display={'flex'}
+          alignItems={'center'}
+          justifyContent={'space-between'}
+          p={'16px 0'}
+          borderBottom={'1px solid #E2E2E2'}
+        >
+          <Typography3>
+            Container(3)
+            <Typography4 variant={'span'}>
+
+            </Typography4>
+
+            <DoneIcon
+              fontSize='small'
+              style={{ color: '#41C76D', marginLeft: '9px' }}
+            />
+          </Typography3>
+          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+           
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <RemoveIcon />
+            </IconButton>
+          </Box>
+        </Box>
+        <Box
+          width={'100%'}
+          display={'flex'}
+          alignItems={'center'}
+          justifyContent={'space-between'}
+          p={'16px 0'}
+          borderBottom={'1px solid #E2E2E2'}
+        >
+          <Typography3>
+            Pick Up Point(3)
+            <Typography4 variant={'span'}>
+
+            </Typography4>
+
+            <DoneIcon
+              fontSize='small'
+              style={{ color: '#41C76D', marginLeft: '9px' }}
+            />
+          </Typography3>
+          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+           
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <RemoveIcon />
+            </IconButton>
+          </Box>
+        </Box>
+        <Box
+          width={'100%'}
+          display={'flex'}
+          alignItems={'center'}
+          justifyContent={'space-between'}
+          p={'16px 0'}
+          borderBottom={'1px solid #E2E2E2'}
+        >
+          <Typography3>
+            Location(3)
+            <Typography4 variant={'span'}>
+
+            </Typography4>
+
+            <DoneIcon
+              fontSize='small'
+              style={{ color: '#41C76D', marginLeft: '9px' }}
+            />
+          </Typography3>
+          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+           
+            <IconButton
+              onClick={() => {
+
+              }
+
+              }
+              sx={{
+                border: '1px solid #5E5E5E',
+                width: '32px',
+                height: '32px'
+              }}
+            >
+              <RemoveIcon />
+            </IconButton>
+          </Box>
+        </Box>
 
       </Box>
     </Box>
