@@ -229,16 +229,6 @@ function Location() {
     dispatch(getLocationDetail(1, PageSize, "", ""));
   };
 
-  const handleAddLocationTypeHide = (type) => {
-    setVisibilityAddLocationTypeModel(false);
-    if (type === "EDIT") {
-      setVisibilityEditLocationModel(true);
-    }
-    if (type === "ADD") {
-      setVisibilityAddLocationModel(true);
-    }
-  };
-
   useEffect(() => {
     if (successUpdateLocation) {
       toast.success("Location Updated Sucessfully.");
@@ -261,6 +251,8 @@ function Location() {
   useEffect(() => {
     getLocation();
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+    dispatch(getLocationTypesList());
+    dispatch(getAllCreatedByLocation());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -474,10 +466,9 @@ function Location() {
   const handleFilterModal = () => {
     if (!FilterModal) {
       setFilterModal(true);
-      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
-      dispatch(getLocationTypesList());
-      dispatch(getAllCreatedByLocation());
-    } else setFilterModal(false);
+    } else {
+      setFilterModal(false);
+    }
   };
 
   return (

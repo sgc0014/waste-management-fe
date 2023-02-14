@@ -95,9 +95,17 @@ function LocationTypes() {
       selectedItem[locationTypeDetails.id] = selectAllLocationType
     });
     if (selectAllLocationType) {
-      setSelectedLocationTypeCount(PageSize);
+      let count = 0;
+      for (const key in selectedItem) {
+        const element = selectedItem[key];
+        if (element) {
+          count++;
+        }
+      }
+      setSelectedLocationTypeCount(count);
+    } else {
+      setSelectedLocationTypeCount(0);
     }
-    setSelectedLocationTypeCount(0);
     setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
 
@@ -114,19 +122,6 @@ function LocationTypes() {
   useEffect(() => {
     setVisibilityDeleteButton(Boolean(selectedLocationTypeCount));
   }, [selectedLocationTypeCount]);
-
-
-  // useEffect(() => {
-  //   if (successAddLocationType.status === 201) {
-  //     toast.success("Location Type Added Successfully.");
-  //     dispatch(getLocationTypesList(1, PageSize));
-  //     // dispatch(setInitialVal());
-  //   } else if (successAddLocationType.status === 400) {
-  //     toast.error(successAddLocationType?.data?.detail);
-  //   } else if (successAddLocationType.status === 500) {
-  //     toast.error("Something went wrong!!");
-  //   }
-  // }, [successAddLocationType]);
 
   useEffect(() => {
     dispatch(getLocationTypesList(1, PageSize, queryString, debouncedSearch));
@@ -173,16 +168,6 @@ function LocationTypes() {
       dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
     }
   }
-
-  const handleAddLocationTypeHide = (type) => {
-    setVisibilityAddLocationTypeModel(false);
-    if (type === "EDIT_LOCATION") {
-      setVisibilityEditLocationModel(true);
-    }
-    if (type === "ADD_LOCATION") {
-      setVisibilityAddLocationModel(true);
-    }
-  };
 
   return (
     <LayoutContainer>

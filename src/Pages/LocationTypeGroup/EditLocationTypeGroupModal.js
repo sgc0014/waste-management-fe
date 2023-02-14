@@ -15,6 +15,7 @@ import { useDispatch } from 'react-redux';
 import moment from 'moment';
 import { toast } from 'react-toastify';
 import { deleteLocationGroup } from './../../Redux/Action/locationAction';
+import { UPDATE_SINGLE_LOCATION_GROUP } from '../../Redux/Action/types';
 
 function EditLocationTypeGroupModal(props) {
   const dispatch = useDispatch();
@@ -56,6 +57,7 @@ function EditLocationTypeGroupModal(props) {
   useEffect(() => {
     if (successUpdatedSingleLocationGroup === 200) {
       toast.success("Location Group Updated Sucessfully.");
+      dispatch({ type: UPDATE_SINGLE_LOCATION_GROUP, payload: {} })
       props.onSave();
     } else if (successUpdatedSingleLocationGroup === 405
       || successUpdatedSingleLocationGroup === 500) {

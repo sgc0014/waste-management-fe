@@ -14,6 +14,7 @@ import { validateLocationTypeDetails } from '../../helpers/Validation';
 
 import { updateSingleLocationTypeDetails } from './../../Redux/Action/locationAction';
 import { getAllCustomerNamesList, getAllCustomers } from './../../Redux/Action/userAction';
+import { EDIT_LOCATION_TYPE_REQUEST } from '../../Redux/Action/types';
 
 function EditLocationTypeModal(props) {
   const dispatch = useDispatch();
@@ -53,6 +54,7 @@ function EditLocationTypeModal(props) {
   useEffect(() => {
     if (successUpdateLocationType) {
       toast.success("Location Type Updated Successfully.");
+      dispatch({ type: EDIT_LOCATION_TYPE_REQUEST, payload: false });
       props.onSave()
     }
   }, [successUpdateLocationType]);
