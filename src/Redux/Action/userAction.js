@@ -102,7 +102,7 @@ export const getAllCustomerUsers = (page, pageSize, queryString) => (dispatch) =
       (page || pageSize) && queryString
         ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}${queryString}`
         : page || pageSize ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}`
-        : `/contract/listContractUsers/`
+          : `/contract/listContractUsers/`
     )
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
 }

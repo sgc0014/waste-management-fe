@@ -34,6 +34,7 @@ import {
   deleteMultipleDriver,
   getAllCreatedByOfDriver,
   getAllDriverByCustomer,
+  setInitialVal,
 } from "../../Redux/Action/driverAction";
 import { getAllVehicleByCustomer, getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
@@ -165,7 +166,7 @@ function Drivers() {
     setViewDriverModalShow(false);
     dispatch(updateSingleDriver(id, DriverData));
   };
-  
+
   useEffect(() => {
     if (updatedDriver === 200) {
       toast.success("Driver Updated Successfully");
@@ -173,7 +174,7 @@ function Drivers() {
       setDeleteDriverModalShow(false);
       setViewDriverModalShow(false);
       setDriverID("");
-      // dispatch(setInitialVal());
+      dispatch(setInitialVal());
       dispatch(getDrivers(page, PageSize, ""));
       setDriverData({
         email: "",
@@ -517,7 +518,7 @@ function Drivers() {
     if (Customers && Customers.length) {
       const customerIds = Customers.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds))
-    } 
+    }
   }, [Customers])
 
   useEffect(() => {

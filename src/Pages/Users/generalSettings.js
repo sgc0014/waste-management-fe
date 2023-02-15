@@ -64,6 +64,7 @@ const GeneralSettings = () => {
   const [countryOptions, setCountryOptions] = useState([]);
   const [CompanyTimezone, setCompanyTimezone] = useState("");
   const [timezoneOptions, setTimezoneOptions] = useState([]);
+  const isAdmin = (localStorage.getItem("role") === 'admin');
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
 
@@ -72,7 +73,7 @@ const GeneralSettings = () => {
     dispatch(getAllRoles());
     dispatch(getProfileDetails(user_id));
     dispatch(getCompanyDetail(user_id));
-    dispatch(getMyContractDetails());
+    if (!isAdmin) dispatch(getMyContractDetails());
     dispatch(getCountryInfo());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -91,6 +92,7 @@ const GeneralSettings = () => {
 
   useEffect(() => {
     if (MyContracts && MyContracts?.id) {
+      setCompanyName(MyContracts?.contract_name)
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -210,6 +212,7 @@ const GeneralSettings = () => {
       user: userId,
     };
 
+
     if (companyDetails?.id) {
       dispatch(UpdateCompanyDetails(apiPayload));
       return;
@@ -269,6 +272,7 @@ const GeneralSettings = () => {
                             placeholder=""
                             value={CompanyName}
                             onChange={(e) => setCompanyName(e.target.value)}
+                            readOnly={!isAdmin}
                           />
                         </Col>
                       </Col>
