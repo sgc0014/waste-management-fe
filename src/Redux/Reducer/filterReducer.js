@@ -175,15 +175,15 @@ const initialState = {
   ],
   liftStatusOptions: [
     {
-      name: 'Begin',
+      name: 'BEGIN',
       value: 'BEGIN'
     },
     {
-      name: 'Middle',
+      name: 'MIDDLE',
       value: 'MIDDLE'
     },
     {
-      name: 'End',
+      name: 'END',
       value: 'END'
     }
   ],
