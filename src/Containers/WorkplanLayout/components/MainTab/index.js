@@ -9,7 +9,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import FavoriteModal from '../FavoriteModal';
 import moment from 'moment';
-
+import { ReactComponent as WorkplanBtn } from '../../../../assets/images/workplanBtn.svg'
+import FavoriteButton from './components/FavoriteButton'
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
@@ -24,19 +25,7 @@ const Typography1 = styled(Typography, {
 
   }
 }));
-const FavoriteButton = styled(Button, {
-  shouldForwardProp: (prop) => prop !== 'favoriteSelected'
-})(({ theme, favoriteSelected }) => ({
-  border: '1px solid #EBEBEB',
-  borderRadius: '40px',
-  background: favoriteSelected ? theme.palette.success.main : '#FBFAFA',
-  '&:hover': {
-    borderRadius: '40px',
 
-    background: favoriteSelected ? theme.palette.success.main : '#FBFAFA',
-
-  }
-}));
 function MainTab({ toggleExpand, expand,
   activeTab, setActiveTab,
   stateSelectedCity, setSelectedCity,
@@ -95,11 +84,8 @@ function MainTab({ toggleExpand, expand,
 
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
         <Tabs value={filterTabValue} onChange={handleChange}>
-          <Tab label={'Dashboard'} color='black' />
-          {favoriteList && favoriteList?.map((favoriteItem) => (
-            <Tab label={favoriteItem?.name ?? 'Dashboard'} color='black' />
+          <Tab label={'Workplan'} color='black' />
 
-          ))}
         </Tabs>
       </Box>
       <ToastContainer />
@@ -127,18 +113,24 @@ function MainTab({ toggleExpand, expand,
           />
           <FavoriteButton
             sx={{}}
-            favoriteSelected={favoriteSelected}
+            onClick={handleFavorite}
+            variant={'outlined'} color={'inherit'} startIcon={<WorkplanBtn fontSize="small" />
+            }>
+            <Typography1>
+              {'Assign to Vehicle / Driver'}
+            </Typography1>
+          </FavoriteButton>
+          <FavoriteButton
+            sx={{}}
+            favoriteSelected={true}
             onClick={handleFavorite}
             variant={'outlined'} color={'inherit'} startIcon={
-              favoriteSelected
-                ?
-                <FavoriteOutlined fontSize="small" />
-                :
-                <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />
+              <FavoriteBorder fontSize="small" sx={{ fill: '#fff' }} />
+
 
             }>
-            <Typography1 isFavorite={favoriteSelected}>
-              {favoriteSelected ? 'Edit Favorite' : 'Assign to Vehicle / Driver'}
+            <Typography1 isFavorite={true}>
+              {favoriteSelected ? 'Save to My List' : 'Save to My List'}
             </Typography1>
           </FavoriteButton>
 

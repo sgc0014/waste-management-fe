@@ -1,4 +1,5 @@
 import {
+  Button,
   Typography as MuiTypography,
   styled
 } from '@mui/material'
@@ -8,12 +9,14 @@ import { useSelector } from 'react-redux'
 
 import ResetButton from '../../ResetButton'
 import CollapseList from './CollapseList'
-
+import { ListItem } from './ListItem'
+import { MenuItem } from './MenuItem'
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'active'
 })(({ theme, active }) => ({
-  fontSize: '14px',
-  fontWeight: 500,
+  fontSize: '15px',
+  fontWeight: 400,
   lineHeight: '18px'
 }))
 
@@ -33,6 +36,8 @@ const SourceComponent = ({
   const { vechiles } = useSelector(state => state.filterReducer)
 
   const [enableTab, setEnableTab] = useState(null)
+  const [mainTab, setMainTab] = useState(null)
+
   const [selectedValue, setSelectedValue] = useState(null)
 
   const handleAddVechile = vechile => {
@@ -49,48 +54,63 @@ const SourceComponent = ({
     {
       name: 'Lifter',
       length: 8,
-      data: vechiles
     },
     {
       name: 'Street Cleaner',
       length: 3,
-      data: vechiles
 
     },
   ]
   return (
     <Box>
-      <CollapseList
-        selectedData={selectedVechile}
-        handleAddData={handleAddVechile}
-        handleRemoveData={handleRemoveVechile}
-        enableTab={enableTab}
-        handleReset={handleReset}
-        title={'Truck'}
-        handleSetTab={handleSetTab}
-        data={test}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
-        parentSelected={false}
-        activeTab={'vehicle'}
+      {
+        !mainTab ?
 
-      />
-      <CollapseList
-        selectedData={selectedVechile}
-        handleAddData={handleAddVechile}
-        handleRemoveData={handleRemoveVechile}
-        enableTab={enableTab}
-        handleReset={handleReset}
-        title={'Containers'}
-        handleSetTab={handleSetTab}
-        data={vechiles}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
-        parentSelected={false}
-        activeTab={'container'}
+          <Box>
+            {test.map((item) => (
+              <MenuItem
+                handleAdd={() => { }}
+                handleRemove={() => { }}
+                handleLabelClick={() => { setMainTab('truck') }}
+                label={item?.name}
+                selected={false}
+              />
+            ))}
+          </Box>
+          :
+          <Box>
+            <Button onClick={() => setMainTab(null)}>
+              <Typography1 color={'black'} textTransform={'capitalize'}>
+                <ArrowBackIosNewIcon
+                  sx={{
+                    width: '12px',
+                    height: '12px',
+                    marginLeft: '5px',
+                    color: 'black'
+                  }}
+                />  Back to Truck
+              </Typography1>
+            </Button>
+            <CollapseList
+              selectedData={selectedVechile}
+              handleAddData={handleAddVechile}
+              handleRemoveData={handleRemoveVechile}
+              enableTab={enableTab}
+              handleReset={handleReset}
+              title={'Truck Disposals'}
+              handleSetTab={handleSetTab}
+              data={vechiles}
+              handleAddParentData={() => { }}
+              handleRemoveParentData={() => { }}
+              parentSelected={false}
+              activeTab={'vehicle'}
+
+            />
+          </Box>
+      }
 
 
-      />
+
 
 
       <ResetButton handleReset={handleReset} />

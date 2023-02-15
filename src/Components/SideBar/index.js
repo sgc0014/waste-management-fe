@@ -30,6 +30,7 @@ import listicon9 from "../../../src/assets/images/cities.svg";
 import setting from "../../assets/images/settings.svg";
 import accountcircle from "../../assets/images/account_circle.svg";
 import workplanSvg from "../../assets/images/workplan.svg";
+import inactiveWorkplanSvg from "../../assets/images/inActivemapFilter.svg";
 import basic_setup from "../../assets/images/basic_setup.png";
 import contractsIcon from "../../assets/images/Contracts.svg";
 import tune from "../../assets/images/tune.png";
@@ -222,6 +223,11 @@ const SideBar = () => {
       Account Setting
     </Tooltip>
   );
+  const Workplantip = (props) => (
+    <Tooltip id="button-tooltip" {...props}>
+      Workplan
+    </Tooltip>
+  );
   return (
     <>
       <ConfrimModal
@@ -236,7 +242,7 @@ const SideBar = () => {
         className={showSidebar ? "sidebar_root" : "sidebar_root_mini"}
         style={{
           zIndex:
-            path.includes("dashboard") || path.includes("reports")
+            path.includes("dashboard") || path.includes("reports") || path.includes("workplan")
               ? "1111"
               : "",
         }}
@@ -394,7 +400,7 @@ const SideBar = () => {
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
-                            overlay={RoleTooltip}
+                            overlay={Workplantip}
                           >
                             <Nav.Link
                               onClick={() => navigate("/workplan")}
@@ -408,7 +414,7 @@ const SideBar = () => {
                                 src={
                                   location.pathname.includes("workplan")
                                     ? workplanSvg
-                                    : workplanSvg
+                                    : inactiveWorkplanSvg
                                 }
                                 alt=""
                               />

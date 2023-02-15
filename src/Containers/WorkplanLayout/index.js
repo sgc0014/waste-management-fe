@@ -1,12 +1,7 @@
 import {
-  Box,
+  AppBar as MuiAppBar, Box,
   Button,
-  ClickAwayListener,
-  Grow,
-  IconButton,
-  AppBar as MuiAppBar,
-  Typography as MuiTypography,
-  Toolbar
+  ClickAwayListener, Divider, Toolbar, Typography as MuiTypography
 } from '@mui/material';
 import { styled } from '@mui/system';
 import React, { useState } from 'react';
@@ -14,15 +9,14 @@ import { SideBar } from "../../Components";
 import MainTab from './components/MainTab';
 
 
-import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
-import { useDispatch, useSelector } from 'react-redux';
-import { ToastContainer } from 'react-toastify';
-import Loader from '../LayoutContainer/loader';
-import FavoriteModal from './components/FavoriteModal';
-import styles from './layout.module.css';
 import moment from 'moment';
-import { filterReport, filterStart, setAllFilter } from '../../Redux/Action/filterAction';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import { filterReport, filterStart, setAllFilter } from '../../Redux/Action/filterAction';
+import Loader from '../LayoutContainer/loader';
+import styles from './layout.module.css';
+import EditIcon from '@mui/icons-material/Edit';
 
 const drawerWidth = 100;
 
@@ -30,8 +24,7 @@ const drawerWidth = 100;
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
 })(({ theme, isFavorite }) => ({
-  fontSize: '16px',
-  fontWeight: 400,
+  fontSize: '13px',
   lineHeight: '24px',
   textTransform: 'capitalize',
   color: isFavorite ? 'white' : 'black',
@@ -40,19 +33,7 @@ const Typography1 = styled(MuiTypography, {
 
   }
 }));
-const FavoriteButton = styled(Button, {
-  shouldForwardProp: (prop) => prop !== 'favoriteSelected'
-})(({ theme, favoriteSelected }) => ({
-  border: '1px solid #EBEBEB',
-  borderRadius: '40px',
-  background: favoriteSelected ? theme.palette.success.main : '#FBFAFA',
-  '&:hover': {
-    borderRadius: '40px',
 
-    background: favoriteSelected ? theme.palette.success.main : '#FBFAFA',
-
-  }
-}));
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
@@ -217,13 +198,44 @@ const LayoutContainer = ({ children }) => {
                     position={'absolute'}
                     bottom={'23px'}
                     left={0}
+                    top={10}
                     gap={'11px'}
-                    alignItems={expand ? 'initial' : 'center'}
+                    alignItems={expand ? 'initial' : 'flex-start'}
                   >
-                    <Typography color={'text.primary'}>
-                      {favorite?.name ?? 'Dashboard'}
-                    </Typography>
+                    <Box display={'flex'} flexDirection={'column'} justifyContent={'flex-start'} alignItems={'flex-start'} gap={'10px'}>
 
+                      <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+                        <Typography color={'text.primary'}>
+                          {favorite?.name ?? 'Workplan'}
+                        </Typography>
+                        {expand && <EditIcon fontSize="small" sx={{ fill: '#000' }} />}
+                      </Box>
+                      {expand &&
+                        <Box display={'flex'} flexDirection={'column'}>
+                          <Box display={'flex'} alignItem={'center'} gap={'5px'}>
+                            <Typography1 variant={'span'} fontWeight={'500'}>City{' '}</Typography1>
+                            <Typography1 variant={'span'} fontWeight={'400'}>Tel Aviv</Typography1>
+                            <Box sx={{ width: '2px', height: '18px', background: 'black' }} />
+                            <Typography1 variant={'span'} fontWeight={'500'}>Zone{' '}</Typography1>
+                            <Typography1 variant={'span'} fontWeight={'400'}>Tel Aviv</Typography1>
+
+                          </Box>
+                          <Box >
+                            <Typography1 variant={'span'} fontWeight={'500'}>Start{' '}</Typography1>
+                            <Typography1 variant={'span'} fontWeight={'400'}>Monday 23 January 2023</Typography1>
+
+                          </Box>
+                          <Box textAlign={'start'}>
+                            <Typography1 variant={'span'} fontWeight={'500'}>Source{' '}</Typography1>
+
+                          </Box>
+                          <Box textAlign={'start'}>
+                            <Typography1 variant={'span'} fontWeight={'500'}>Logic{' '}</Typography1>
+
+                          </Box>
+                        </Box>
+                      }
+                    </Box>
                   </Box>
                 )}
                 <MainTab
