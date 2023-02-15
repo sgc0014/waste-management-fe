@@ -80,7 +80,7 @@ const CheckboxLabel = styled((props) => {
 
 export default function EnhancedTable() {
   const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('START_TIME');
+  const [orderBy, setOrderBy] = React.useState('EVENT_START');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
