@@ -1,30 +1,21 @@
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
-import Autocomplete from '@mui/material/Autocomplete';
+import MuiAutocomplete from '@mui/material/Autocomplete';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import { debounce } from '@mui/material/utils';
 import parse from 'autosuggest-highlight/parse';
-// This key was created specifically for the demo in mui.com.
-// You need to create a new one for your application.
-const GOOGLE_MAPS_API_KEY = 'AIzaSyC3aviU6KHXAjoSnxcw6qbOhjnFctbxPkE';
-
-function loadScript(src, position, id) {
-  if (!position) {
-    return;
-  }
-
-  const script = document.createElement('script');
-  script.setAttribute('async', '');
-  script.setAttribute('id', id);
-  script.src = src;
-  position.appendChild(script);
-}
+import { styled } from '@mui/system';
 
 const autocompleteService = { current: null };
 
+
+const Autocomplete = styled(MuiAutocomplete)`
+& .MuiInputBase-root {
+  height: 54px;
+}`
 export default function GoogleMaps({ isLoaded, handleGetCity }) {
   const [value, setValue] = React.useState(null);
   const [inputValue, setInputValue] = React.useState('');
@@ -93,14 +84,27 @@ export default function GoogleMaps({ isLoaded, handleGetCity }) {
       filterSelectedOptions
       value={value}
       noOptionsText="No locations"
+      onClose={(e, reason) => {
+      }}
       onChange={(event, newValue) => {
-        setOptions(newValue ? [newValue, ...options] : options);
-        setValue(newValue);
-        handleGetCity(newValue)
+        if (newValue) {
+
+          setOptions(newValue ? [newValue, ...options] : options);
+          setValue(newValue);
+          handleGetCity(newValue)
+        } else {
+          handleGetCity()
+          setValue(newValue);
+          setOptions(newValue ? [newValue, ...options] : options);
+
+
+        }
+
       }}
       onInputChange={(event, newInputValue) => {
         setInputValue(newInputValue);
       }}
+
       renderInput={(params) => (
         <TextField {...params} label="Search a location" fullWidth />
       )}
@@ -112,7 +116,6 @@ export default function GoogleMaps({ isLoaded, handleGetCity }) {
           option.structured_formatting.main_text,
           matches.map((match) => [match.offset, match.offset + match.length]),
         );
-        console.log('option', option)
         return (
           <li {...props}>
             <Grid container alignItems="center">

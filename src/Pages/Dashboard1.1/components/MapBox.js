@@ -372,7 +372,6 @@ export default function MapBox() {
   const onUnmount = (map) => {
     setMap(null);
   };
-  console.log(zoom)
   function handleZoomChanged(e) {
     setZoom(this.getZoom());
   }
@@ -455,22 +454,30 @@ export default function MapBox() {
     );
   };
   const handleGetCity = (data) => {
-    console.log(data)
-    var geocoder = new window.google.maps.Geocoder();
-    geocoder.geocode({ 'address': data.description }, function (results, status) {
+    if (data) {
 
-      if (status == window.google.maps.GeocoderStatus.OK) {
-        setCenter({
-          lat: results[0]?.geometry?.location.lat(),
-          lng: results[0]?.geometry?.location.lng()
-        })
+      var geocoder = new window.google.maps.Geocoder();
+      geocoder.geocode({ 'address': data.description }, function (results, status) {
 
-        setZoom(13);
-      } else {
-        alert("Can't find address: " + status);
-      }
-    })
+        if (status == window.google.maps.GeocoderStatus.OK) {
+          setCenter({
+            lat: results[0]?.geometry?.location.lat(),
+            lng: results[0]?.geometry?.location.lng()
+          })
 
+          setZoom(13);
+        } else {
+          alert("Can't find address: " + status);
+        }
+      })
+    }
+    else {
+      setCenter({
+        lat: 32.0879994,
+        lng: 34.7622266
+      })
+      setZoom(6)
+    }
 
   }
 
@@ -753,7 +760,6 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                   <Autocomplete
                     multiple
                     fullWidth
-                    id="vechile-select-demo"
                     options={destinations}
                     autoHighlight
                     getOptionLabel={(option) => option}
