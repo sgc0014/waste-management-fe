@@ -12,7 +12,8 @@ import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import {
-  ClickAwayListener, Divider, FormControl, FormLabel, MenuItem, OutlinedInput, Select,
+  Autocomplete,
+  ClickAwayListener, Divider, FormControl, FormLabel, MenuItem, OutlinedInput, Select, TextField,
 } from '@mui/material';
 import {
   GoogleMap,
@@ -24,7 +25,7 @@ import {
 } from '@react-google-maps/api';
 
 import _, { isEmpty } from 'lodash';
-import { fetchCity, fetchMarker } from '../../../Redux/Action/filterAction';
+import { fetchCity, fetchMarker, filterStart, setAllFilter, setFilter } from '../../../Redux/Action/filterAction';
 import mapFilterSvg from '../../../assets/images/mapFilter.svg';
 import axios1 from '../../../axiosConfig1';
 import './custom.css';
@@ -457,7 +458,6 @@ export default function MapBox() {
     console.log(data)
     var geocoder = new window.google.maps.Geocoder();
     geocoder.geocode({ 'address': data.description }, function (results, status) {
-      console.log('results', results)
 
       if (status == window.google.maps.GeocoderStatus.OK) {
         setCenter({
@@ -666,17 +666,15 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   };
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popper' : undefined;
-  const handleChange = (event, city = false) => {
-    const {
-      target: { value }
-    } = event;
+  const handleChange = (value, city = false) => {
+
     if (!city) {
       setSelectedStateVechile(
-        typeof value === 'string' ? value.split(',') : value
+        value
       );
     } else {
       setStateSelectedCity(
-        typeof value === 'string' ? value.split(',') : value
+        value
       )
     }
 
@@ -692,9 +690,11 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   const handleResetFilter = () => {
     setStateSelectedCity([])
     setSelectedStateVechile([])
-    setShowPolygon(false)
-    dispatch(fetchCity([]));
     setAnchorEl(null)
+    dispatch(setAllFilter({
+      selectedCity: []
+    }));
+    dispatch(filterStart())
   };
   const handleSave = () => {
     // filterState?.destinations
@@ -713,12 +713,18 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
       //   ? filteredCity.map((data) => { return { lat: data?.lat, lng: data?.lng } })
       //   : [];
 
-      dispatch(fetchCity(cityPolygon));
-      setShowPolygon(true)
+      dispatch(setAllFilter({
+        selectedCity: selectedStateCity
+      }));
+      dispatch(filterStart())
 
     } else {
       setShowPolygon(false)
-      dispatch(fetchCity(selectedCity));
+      dispatch(setAllFilter({
+        selectedCity: []
+      }));
+      dispatch(filterStart())
+
     }
     setAnchorEl(null)
 
@@ -744,36 +750,30 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                       {'Select Cities Polygons'}
                     </Typography>
                   </FormLabel>
-                  <Select
+                  <Autocomplete
                     multiple
-                    disableScrollLock={true}
-                    displayEmpty
+                    fullWidth
+                    id="vechile-select-demo"
+                    options={destinations}
+                    autoHighlight
+                    getOptionLabel={(option) => option}
                     value={selectedStateCity}
-                    onChange={(e) => handleChange(e, true)}
-                    placeholder='Cities Polygons'
-                    sx={{ background: '#F5F8FA', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 } }}
-                    input={<OutlinedInput />}
-                    renderValue={(selected) => {
-                      if (selected.length === 0) {
-                        return <Typography sx={{ color: '#A1A5B7' }} >Cities Polygons</Typography>;
-                      }
-
-                      return selected.join(',')
+                    onChange={(e, value) => {
+                      handleChange(value, true)
                     }}
-                    MenuProps={MenuProps}
-                    inputProps={{ 'aria-label': 'Without label' }}
-                  >
+                    sx={{ background: '#F5F8FA', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 } }}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        inputProps={{
+                          ...params.inputProps,
+                          placeholder: "Cities Polygons"
 
-                    {destinations &&
-                      destinations.map((item) => (
-                        <MenuItem
-                          key={item}
-                          value={item}
-                        >
-                          {item}
-                        </MenuItem>
-                      ))}
-                  </Select>
+                        }}
+                      />
+                    )}
+                  />
+
                 </FormControl>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
