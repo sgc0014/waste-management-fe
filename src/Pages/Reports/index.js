@@ -35,7 +35,7 @@ import { filterReport } from '../../Redux/Action/filterAction';
 
 import { FormControlLabel, FormGroup, IconButton, Popover, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
-import _, { uniq } from 'lodash';
+import _, { orderBy, uniq } from 'lodash';
 import LayoutContainer from '../../Containers/DashboardLayout';
 
 import axios1, { API } from '../../axiosConfig1';
@@ -92,7 +92,8 @@ export default function EnhancedTable() {
       disablePadding: true,
       sortable: true,
       label: 'Lift ID',
-      visible: true
+      visible: true,
+      sortKey: 'LIFT_ID'
     },
     {
       id: 'PLATE_ID',
@@ -100,8 +101,8 @@ export default function EnhancedTable() {
       disablePadding: false,
       sortable: true,
       label: 'License Plate ID',
-      visible: true
-
+      visible: true,
+      sortKey: 'LICENSE_PLATE_ID'
     },
     {
       id: 'START_TIME',
@@ -109,7 +110,8 @@ export default function EnhancedTable() {
       disablePadding: false,
       sortable: true,
       label: 'Event Start',
-      visible: true
+      visible: true,
+      sortKey: 'EVENT_START'
 
     },
     {
@@ -118,8 +120,8 @@ export default function EnhancedTable() {
       disablePadding: false,
       sortable: true,
       label: 'Event End',
-      visible: true
-
+      visible: true,
+      sortKey: 'EVENT_END'
     },
     {
       id: 'CITY',
@@ -127,7 +129,9 @@ export default function EnhancedTable() {
       disablePadding: true,
       sortable: true,
       label: 'City',
-      visible: true
+      visible: true,
+      sortKey: 'CITY'
+
 
     },
     {
@@ -136,7 +140,9 @@ export default function EnhancedTable() {
       disablePadding: true,
       sortable: true,
       label: 'Zone',
-      visible: true
+      visible: true,
+      sortKey: 'ZONE'
+
 
     },
 
@@ -146,7 +152,9 @@ export default function EnhancedTable() {
       disablePadding: false,
       sortable: false,
       label: 'Total Bins',
-      visible: true
+      visible: true,
+      sortKey: 'TOTAL_BINS'
+
 
     },
     // {
@@ -179,6 +187,10 @@ export default function EnhancedTable() {
     selectBinPositionOptions,
     group_by
   } = useSelector((state) => state.filterReducer);
+
+  const keyValues = Object.keys(reportsData?.data)
+  const rows = keyValues.map(key => reportsData?.data[key][0]) ?? [];
+
   const authState = useSelector((state) => state.authReducer);
 
   const dispatch = useDispatch();
@@ -275,7 +287,7 @@ export default function EnhancedTable() {
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = reportsData.data.map((n) => n['EVENT_ID']);
+      const newSelected = rows.map((n) => n['EVENT_ID']);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -325,7 +337,7 @@ export default function EnhancedTable() {
         <Paper sx={{ width: '100%', mb: 2 }}>
           <EnhancedTableToolbar
             numSelected={selected.length}
-            rows={reportsData.data}
+            rows={rows}
             filterParamsData={filterParamsData}
             headCells={headCells}
             setHeadCells={setHeadCells}
@@ -340,19 +352,19 @@ export default function EnhancedTable() {
               <EnhancedTableHead
                 numSelected={selected.length}
                 selected={selected}
-                reportsData={reportsData.data ? reportsData.data?.map(el => el?.EVENT_ID) : []}
+                reportsData={rows ? rows?.map(el => el?.EVENT_ID) : []}
 
                 order={order}
                 orderBy={orderBy}
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
-                rowCount={reportsData.data.length}
+                rowCount={rows.length}
                 headCells={headCells}
                 setHeadCells={setHeadCells}
                 page={page}
               />
               <TableBody>
-                {reportsData.data.map((row, index) => {
+                {rows.map((row, index) => {
                   return (
                     <TreeTable
                       key={row['EVENT_ID']}
@@ -361,6 +373,8 @@ export default function EnhancedTable() {
                       isItemSelected={isSelected(row['EVENT_ID'])}
                       labelId={`enhanced-table-checkbox-${index}`}
                       headCells={headCells}
+                      reportsData={reportsData?.data}
+
                     />
                   );
                 })}
@@ -429,7 +443,7 @@ function EnhancedTableHead(props) {
               <TableSortLabel
                 active={orderBy === headCell.id}
                 direction={orderBy === headCell.id ? order : 'asc'}
-                onClick={createSortHandler(headCell.id)}
+                onClick={createSortHandler(headCell.sortKey)}
               >
                 {headCell.label}
                 {orderBy === headCell.id ? (
@@ -761,7 +775,7 @@ const ExpandMore = styled((props) => {
 }));
 
 function TreeTable(props) {
-  const { row, onClick, isItemSelected, labelId, headCells } = props;
+  const { row, onClick, isItemSelected, labelId, headCells, reportsData } = props;
 
   const [expanded, setExpanded] = React.useState(false);
 
@@ -829,7 +843,7 @@ function TreeTable(props) {
         {headCells?.filter(el => el?.visible).map(head => (
           head?.id === 'EVENT_ID' ?
             <TableCell component="th" id={labelId} scope="row" padding="none">
-              {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
+              {row['PIC_URL'] && row['PIC_URL'].length > 0 ? (
                 <>
                   <ExpandMore
                     expand={expanded}
@@ -980,14 +994,61 @@ function TreeTable(props) {
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell>Category</TableCell>
-                    <TableCell>Value</TableCell>
+                    <TableCell>Lift Status</TableCell>
+                    <TableCell>Position</TableCell>
+                    <TableCell>Capacity</TableCell>
+                    <TableCell>Color</TableCell>
+                    <TableCell>Size</TableCell>
                     <TableCell>Category Picture Url</TableCell>
                     <TableCell>Category Video Url</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {row['PIC_URLS'].map((row1) => {
+                  {
+                    orderBy(reportsData[row['EVENT_ID']], 'LIFT_STATUS').map(event => (
+                      <TableRow>
+                        <TableCell>
+                          {event['LIFT_STATUS'] ?? '-'}
+                        </TableCell>
+                        <TableCell>
+                          {event['BIN_POSITION'] ?? '-'}
+
+                        </TableCell>
+                        <TableCell>
+                          {event['BIN_CAPACITY'] ?? '-'}
+                        </TableCell>
+                        <TableCell>
+                          {event['BIN_COLOR'] ?? '-'}
+
+                        </TableCell>
+                        <TableCell>
+                          {event['BIN_SIZE'] ?? '-'}
+
+                        </TableCell>
+                        <TableCell>
+                          <a
+                            href={event['PIC_URL']}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <LazyLoadImage
+                              alt={'img'}
+                              src={event['PIC_URL']}
+                              width={'148px'}
+                              height={'148px'}
+                              effect="blur"
+                            />
+
+                          </a>
+                        </TableCell>
+                        <TableCell>
+
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  }
+
+                  {/* {row['PIC_URL'].map((row1) => {
                     if (row1['urls'].length > 0) {
                       return row1['urls'].map((row2) => {
                         return (
@@ -1024,7 +1085,7 @@ function TreeTable(props) {
                         <TableCell>{ }</TableCell>
                       </TableRow>
                     );
-                  })}
+                  })} */}
                 </TableBody>
               </Table>
             </TableCell>

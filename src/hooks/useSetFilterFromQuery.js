@@ -62,7 +62,8 @@ export default function useSetFilterFromQuery() {
           totalBins: getDataFromQuery('totalBins', false, true),
           average: getDataFromQuery('average', false, true),
 
-        }
+        },
+        selectLiftStatusOptions: getDataFromQuery('selectLiftStatusOptions')
       })
       if (queryParams?.isDynamicDate && !queryParams?.isFlexible && queryParams?.selectedDate
         && !queryParams?.selectedDate?.name?.includes('Exact')) {

@@ -48,7 +48,8 @@ const CollapseList = ({
   handleAddParentData,
   handleRemoveParentData,
   parentSelected,
-  showSelected = false
+  showSelected = false,
+  disableMainTab
 }) => {
   const [search, setSearch] = useState('')
 
@@ -227,7 +228,7 @@ const CollapseList = ({
                 onClick={() => {
                   handleAddParentData()
                 }}
-                disabled={parentSelected}
+                disabled={parentSelected || disableMainTab}
                 sx={{
                   border: '1px solid #5E5E5E',
                   width: '32px',
@@ -240,7 +241,7 @@ const CollapseList = ({
                 onClick={() => {
                   handleRemoveParentData()
                 }}
-                disabled={!parentSelected}
+                disabled={!parentSelected || disableMainTab}
                 sx={{
                   border: '1px solid #5E5E5E',
                   width: '32px',

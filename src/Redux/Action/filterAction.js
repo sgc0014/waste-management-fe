@@ -39,6 +39,7 @@ import {
 } from './types';
 
 import axios from '../../axiosConfig1';
+import moment from 'moment';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -279,7 +280,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   }
 };
 
-export const filterQueryParams = (authState, filterState) => {
+export const filterQueryParams = (authState, filterState, prefilldata = null) => {
   const {
     zones,
     destinations,
@@ -295,6 +296,7 @@ export const filterQueryParams = (authState, filterState) => {
     selectedMeasures,
     group_by,
     selectedRange,
+    selectLiftStatusOptions,
     filterControl: {
       totalLifts,
       totalBins,
@@ -336,7 +338,11 @@ export const filterQueryParams = (authState, filterState) => {
     totalVechile,
     vechilePerformance,
     isFlexible: isFlexible,
-    isDynamicDate
+    isDynamicDate,
+    selectLiftStatusOptions:
+      !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
+
+
   })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -381,13 +387,16 @@ export const filterQueryParams = (authState, filterState) => {
   const finalShowPosition = !!selectBinPositionOptions.length
     ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalLiftStatus = !!selectLiftStatusOptions.length
+    ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    : undefined;
   const params = {
     bin_type: 'Waste_Bin_Lift',
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? finalCity : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
-    occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+    occurence_from: prefilldata?.dateFrom ? prefilldata?.dateFrom : selectedDate?.dateFrom ?? '2022-01-01',
+    occurence_to: prefilldata?.dateTo ? prefilldata?.dateTo : selectedDate?.dateTo ?? '2022-01-01',
     blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
     green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
     orange_count: selectBinColorOptions?.includes('color_orange')
@@ -423,7 +432,8 @@ export const filterQueryParams = (authState, filterState) => {
 
     show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
-    group_by: group_by ? group_by?.value : undefined
+    group_by: group_by ? group_by?.value : undefined,
+    lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined
   };
 
   return params;
@@ -437,6 +447,8 @@ export const filterStart = () => async (dispatch, getState) => {
 
   try {
     const queryParams = filterQueryParams(authState, filterState);
+
+    const { selectedRange, isFlexible } = filterState
 
     const [
       liftResponse,
@@ -488,6 +500,56 @@ export const filterStart = () => async (dispatch, getState) => {
 
 
     ]);
+
+    //get past data for analytical purpose
+    // if (isFlexible) {
+    //   const dFrom = selectedRange?.name?.toLowerCase()?.includes('year') ?
+    //     moment(filterState?.selectedDate?.dateFrom).subtract('year', 1).startOf('year').format('YYYY-MM-DD')
+    //     : selectedRange?.name?.toLowerCase()?.includes('month') ?
+    //       moment(filterState?.selectedDate?.dateFrom).subtract('month', 1).startOf('month').format('YYYY-MM-DD') :
+    //       selectedRange?.name?.toLowerCase()?.includes('week') ?
+    //         moment(filterState?.selectedDate?.dateFrom).subtract('weeks', 1).startOf('isoWeek').format('YYYY-MM-DD')
+    //         :
+    //         moment(filterState?.selectedDate?.dateFrom).subtract('quarter', 1).startOf('quarter').format('YYYY-MM-DD')
+    //   const dTo = selectedRange?.name?.toLowerCase()?.includes('year') ?
+    //     moment(filterState?.selectedDate?.dateFrom).subtract('year', 1).endOf('year').format('YYYY-MM-DD')
+    //     : selectedRange?.name?.toLowerCase()?.includes('month') ?
+    //       moment(filterState?.selectedDate?.dateFrom).subtract('month', 1).endOf('month').format('YYYY-MM-DD') :
+    //       selectedRange?.name?.toLowerCase()?.includes('week') ?
+    //         moment(filterState?.selectedDate?.dateFrom).subtract('weeks', 1).endOf('isoWeek').format('YYYY-MM-DD')
+    //         :
+    //         moment(filterState?.selectedDate?.dateFrom).subtract('quarter', 1).endOf('quarter').format('YYYY-MM-DD')
+    //   console.log('dFrom', dFrom, 'dTo', dTo)
+    //   const queryParams1 = filterQueryParams(authState, filterState, { dateFrom: dFrom, dateTo: dTo });
+
+    //   const [
+    //     liftResponse1,
+    //     binResponse1,
+    //     filterResponse1,
+    //   ] = await Promise.all([
+    //     axios.get(`api/lift_count`, {
+    //       params: {
+    //         ...queryParams1,
+    //         cid: authState?.AuthData?.user_id ?? undefined
+    //       }
+    //     }),
+    //     axios.get(`api/bin_count`, {
+    //       params: {
+    //         ...queryParams1,
+    //         cid: authState?.AuthData?.user_id ?? undefined
+    //       }
+    //     }),
+
+    //     axios.get(`api/filter`, {
+    //       params: {
+    //         ...queryParams1,
+    //         cid: authState?.AuthData?.user_id ?? undefined
+    //       }
+    //     }),
+
+    //   ]);
+    // }
+
 
     //vechile performance data sanitize
     let vechileBin = [];
@@ -596,7 +658,7 @@ export const filterStart = () => async (dispatch, getState) => {
 };
 
 export const filterReport =
-  (page = 1, offset = 10, order = 'desc', sort = 'START_TIME') =>
+  (page = 1, offset = 10, order = 'desc', sort = 'EVENT_START') =>
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;

@@ -8,6 +8,7 @@ import Typography from '@mui/material/Typography';
 import { debounce } from '@mui/material/utils';
 import parse from 'autosuggest-highlight/parse';
 import { styled } from '@mui/system';
+import { useSelector } from 'react-redux';
 
 const autocompleteService = { current: null };
 
@@ -23,6 +24,17 @@ export default function GoogleMaps({ isLoaded, handleGetCity }) {
   const loaded = React.useRef(false);
 
   loaded.current = isLoaded;
+
+  const {
+    loading,
+  } = useSelector((state) => state.filterReducer);
+
+  React.useEffect(() => {
+    //reset input value after filter 
+    if (!loading) {
+      setValue(null)
+    }
+  }, [loading])
 
 
   const fetch = React.useMemo(
