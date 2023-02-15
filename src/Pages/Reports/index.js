@@ -527,6 +527,7 @@ function EnhancedTableToolbar(props) {
           columns_headers: [...headers,
             "ADDRESS",
             "BIN_UUID",
+            "LIFT_STATUS",
             "PIC_URL",
             "BIN_POSITION",
             "BIN_POSITION_URL",
