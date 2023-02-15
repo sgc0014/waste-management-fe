@@ -182,7 +182,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       email,
       columns_headers: [...headers,
         "ADDRESS",
-        "UNIQUE_BIN",
+        "BIN_UUID",
         "PIC_URL",
         "BIN_POSITION",
         "BIN_POSITION_URL",

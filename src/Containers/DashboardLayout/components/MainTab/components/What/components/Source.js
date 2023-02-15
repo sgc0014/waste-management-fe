@@ -26,7 +26,6 @@ const Typography3 = styled(MuiTypography, {
   color: active ? theme.palette.success.main : 'black'
 }))
 const SourceComponent = ({
-  handleReset,
   selectedVechile,
   setSelectedVechile
 }) => {
@@ -42,6 +41,10 @@ const SourceComponent = ({
   }
   const handleSetTab = (value) => {
     setEnableTab(value)
+  }
+  const handleReset = () => {
+    setSelectedVechile([])
+
   }
   return (
     <Box>
@@ -60,7 +63,7 @@ const SourceComponent = ({
         activeTab={'vehicle'}
 
       />
-      <CollapseList
+      {/* <CollapseList
         selectedData={selectedVechile}
         handleAddData={handleAddVechile}
         handleRemoveData={handleRemoveVechile}
@@ -91,7 +94,7 @@ const SourceComponent = ({
         activeTab={'cleaners'}
 
 
-      />
+      /> */}
 
       <ResetButton handleReset={handleReset} />
     </Box>

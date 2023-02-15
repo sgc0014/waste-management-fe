@@ -20,6 +20,9 @@ const palette = {
   },
   grey1: {
     main: '#717171'
+  },
+  grey2: {
+    main: '#F5F8FA'
   }
 
 };

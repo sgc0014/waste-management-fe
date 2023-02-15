@@ -47,9 +47,14 @@ const CollapseList = ({
   data,
   handleAddParentData,
   handleRemoveParentData,
-  parentSelected
+  parentSelected,
+  showSelected = false
 }) => {
   const [search, setSearch] = useState('')
+
+  const findSelectedName = (selected) => {
+    return selected.map(el => data.find(value => value?.name === el)?.value?.toLowerCase()).join(', ')
+  }
   return (
     <Box>
       {enableTab === activeTab ? (
@@ -179,13 +184,15 @@ const CollapseList = ({
             p={'16px 0'}
             borderBottom={'1px solid #E2E2E2'}
           >
-            <Button>
+            <Button
+              onClick={() => {
+                handleSetTab(activeTab)
+
+              }}
+            >
               <Typography3
                 active={parentSelected}
-                onClick={() => {
-                  handleSetTab(activeTab)
 
-                }}
                 sx={{ textTransform: 'capitalize' }}
               >
                 {title}{' '}
@@ -195,7 +202,7 @@ const CollapseList = ({
                   color={parentSelected ? 'success.main' : 'grey1.main'}
                 >
                   {selectedData.length > 0
-                    ? `(${selectedData.length})`
+                    ? `(${showSelected ? selectedData && showSelected && findSelectedName(selectedData) : selectedData.length})`
                     : ''}
                 </Typography1>
               </Typography3>

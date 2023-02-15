@@ -1,36 +1,49 @@
+import ImageIcon from '@mui/icons-material/Image';
+import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+import moment from 'moment';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import Typography from '@mui/material/Typography';
-import Grid from '@mui/material/Grid';
-import Avatar from '@mui/material/Avatar';
-import ImageIcon from '@mui/icons-material/Image';
-import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
-import moment from 'moment';
 
 import {
+  ClickAwayListener, Divider, FormControl, FormLabel, MenuItem, OutlinedInput, Select,
+} from '@mui/material';
+import {
   GoogleMap,
-  useJsApiLoader,
-  Marker,
   InfoWindow,
-  Polygon,
-  LoadScript,
+  Marker,
   MarkerClusterer,
-  Data
+  Polygon,
+  useJsApiLoader
 } from '@react-google-maps/api';
 
-import './custom.css';
-import { useMemo } from 'react';
+import _, { isEmpty } from 'lodash';
+import { fetchCity, fetchMarker } from '../../../Redux/Action/filterAction';
+import mapFilterSvg from '../../../assets/images/mapFilter.svg';
 import axios1 from '../../../axiosConfig1';
-import { find, isEmpty, truncate } from 'lodash';
-import { fetchMarker } from '../../../Redux/Action/filterAction';
+import './custom.css';
+
 // import Test from '../../../assets/images/Marker.png';
-import { CircularProgress } from '@mui/material';
+import { CircularProgress, IconButton, Popper } from '@mui/material';
+import PlacesWithStandaloneSearchBox from './searchBox';
 
 
-
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250
+    }
+  }
+};
 const containerStyle = {
   width: '100%',
   height: '400px'
@@ -56,7 +69,7 @@ const CustomMarker = (props) => {
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
   const [finalData, setFinalData] = React.useState(null);
 
-  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer } = props;
+  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer, mark } = props;
 
   const [loading, setLoading] = React.useState(false);
 
@@ -141,13 +154,15 @@ const CustomMarker = (props) => {
     >
       {(showInfoWindow === id || selectedMarker === id) && (
         <InfoWindow
-          visible={showInfoWindow === id || selectedMarker === id}
+          visible={mark && (showInfoWindow === id || selectedMarker === id)}
           onCloseClick={() => {
             handleMouseExit();
             setShowInfoWindow(null);
             setSelectedMarker(null);
           }}
           options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+          position={mark ? { lat, lng } : undefined}
+
         >
           {!finalData ? (
             <Box>
@@ -267,6 +282,8 @@ export default function MapBox() {
   const [expanded, setExpanded] = React.useState(false);
   const [cityMode, setCityMode] = React.useState(true);
   const [firstLoading, setFirstLoading] = React.useState(false);
+  const [showPolygon, setShowPolygon] = React.useState(false);
+
 
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
@@ -386,9 +403,9 @@ export default function MapBox() {
   //   zIndex: 1
   // }
   const polygons =
-    !loading && !!selectedCity.length
+    !loading && (!!selectedCity.length || showPolygon)
       ? cityPolygon?.map((el) => {
-        let coordinates = el?.geojson?.coordinates[0] ?? [];
+        let coordinates = el?.geojson?.type === "MultiPolygon" ? el?.geojson?.coordinates[0][0] : el?.geojson?.coordinates[0] ?? [];
         let coordArr = [];
         if (el?.geojson) {
           if (!!coordinates.length) {
@@ -436,6 +453,26 @@ export default function MapBox() {
       })
     );
   };
+  const handleGetCity = (data) => {
+    console.log(data)
+    var geocoder = new window.google.maps.Geocoder();
+    geocoder.geocode({ 'address': data.description }, function (results, status) {
+      console.log('results', results)
+
+      if (status == window.google.maps.GeocoderStatus.OK) {
+        setCenter({
+          lat: results[0]?.geometry?.location.lat(),
+          lng: results[0]?.geometry?.location.lng()
+        })
+
+        setZoom(13);
+      } else {
+        alert("Can't find address: " + status);
+      }
+    })
+
+
+  }
 
   return (
     <Card>
@@ -477,7 +514,7 @@ export default function MapBox() {
             </Typography>
           )}
         </Grid>
-        <Grid item xs={6} md={2}>
+        <Grid item xs={6} md={1}>
           <Typography variant="body2" color="text.secondary">
             Measure:{' '}
             {selectedMeasures &&
@@ -494,7 +531,15 @@ export default function MapBox() {
                 .join(', ')}
           </Typography>
         </Grid>
+        <Grid item xs={6} md={1}>
+          <MapFilter showPolygon={showPolygon} setShowPolygon={setShowPolygon} map={map} setZoom={setZoom} />
+
+        </Grid>
       </Grid>
+      <Box display={'flex'} justifyContent={'center'} p={'10px'}>
+
+        <PlacesWithStandaloneSearchBox handleGetCity={handleGetCity} isLoaded={isLoaded} />
+      </Box>
       {isLoaded ? (
         <GoogleMap
           mapContainerStyle={containerStyle}
@@ -566,6 +611,7 @@ export default function MapBox() {
                           // }
                           selectedMarker={selectedMarker}
                           setSelectedMarker={setSelectedMarker}
+                          mark={mark}
                         />
                       );
                     })
@@ -592,4 +638,173 @@ export default function MapBox() {
       )}
     </Card>
   );
+}
+
+export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
+  const dispatch = useDispatch()
+  const { vechiles: options, destinations, cityData, selectedCity } = useSelector((state) => state.filterReducer);
+
+
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [selectedStateCity, setStateSelectedCity] = React.useState([]);
+  const [selectedStateVechile, setSelectedStateVechile] = React.useState([]);
+  const [personName, setPersonName] = React.useState([]);
+
+  React.useEffect(() => {
+    if (selectedCity) {
+      setStateSelectedCity(selectedCity)
+    } else {
+      setStateSelectedCity(selectedStateCity)
+
+    }
+  }, [selectedCity])
+
+
+  const handleClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popper' : undefined;
+  const handleChange = (event, city = false) => {
+    const {
+      target: { value }
+    } = event;
+    if (!city) {
+      setSelectedStateVechile(
+        typeof value === 'string' ? value.split(',') : value
+      );
+    } else {
+      setStateSelectedCity(
+        typeof value === 'string' ? value.split(',') : value
+      )
+    }
+
+  }
+
+  const handleCloseFilter = (event,) => {
+    if (event.target.localName === 'body') {
+      return;
+    }
+    setAnchorEl(null)
+  }
+
+  const handleResetFilter = () => {
+    setStateSelectedCity([])
+    setSelectedStateVechile([])
+    setShowPolygon(false)
+    dispatch(fetchCity([]));
+    setAnchorEl(null)
+  };
+  const handleSave = () => {
+    // filterState?.destinations
+    if (!!selectedStateCity.length) {
+      const filteredCity =
+        !!selectedStateCity.length && cityData.length
+          ? _.filter(cityData, (el) =>
+            selectedStateCity.includes(el?.name)
+          )
+          : [];
+      const cityPolygon = !!filteredCity.length
+        ? filteredCity.map((data) => data?.city_coordinates)
+        : [];
+
+      // const cityLatLng = !!filteredCity.length
+      //   ? filteredCity.map((data) => { return { lat: data?.lat, lng: data?.lng } })
+      //   : [];
+
+      dispatch(fetchCity(cityPolygon));
+      setShowPolygon(true)
+
+    } else {
+      setShowPolygon(false)
+      dispatch(fetchCity(selectedCity));
+    }
+    setAnchorEl(null)
+
+  };
+  return (
+    <ClickAwayListener onClickAway={handleCloseFilter}>
+
+      <Box margin={'0 8px 0px auto'} width={'34px'} id={id} height={'34px'} borderRadius={'6.14px'} bgcolor={'grey2.main'}>
+        <IconButton disableRipple onClick={handleClick}>
+          <img src={mapFilterSvg} alt={'map'} />
+        </IconButton>
+        <Popper id={id} open={open} anchorEl={anchorEl}>
+          <Card>
+            <CardContent>
+
+              <Box >
+                <Typography sx={{ p: 2 }}>Filter Options</Typography>
+                <Divider />
+
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>
+                    <Typography paddingBottom={'6px'} fontSize={'14px'}>
+                      {'Select Cities Polygons'}
+                    </Typography>
+                  </FormLabel>
+                  <Select
+                    multiple
+                    disableScrollLock={true}
+                    displayEmpty
+                    value={selectedStateCity}
+                    onChange={(e) => handleChange(e, true)}
+                    placeholder='Cities Polygons'
+                    sx={{ background: '#F5F8FA', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 } }}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <Typography sx={{ color: '#A1A5B7' }} >Cities Polygons</Typography>;
+                      }
+
+                      return selected.join(',')
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ 'aria-label': 'Without label' }}
+                  >
+
+                    {destinations &&
+                      destinations.map((item) => (
+                        <MenuItem
+                          key={item}
+                          value={item}
+                        >
+                          {item}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
+                <Box sx={{ flexGrow: 1 }} />
+                <Button
+                  variant="text"
+                  size="sm"
+                  color="primary"
+                  aria-label="Explore Bahamas Islands"
+                  sx={{ ml: 'auto' }}
+                  onClick={handleResetFilter}
+                >
+                  Reset
+                </Button>
+                <Button
+                  variant="contained"
+                  size="sm"
+                  color="primary"
+                  aria-label="Explore Bahamas Islands"
+                  sx={{ ml: 'auto', fontWeight: 600 }}
+                  onClick={handleSave}
+                >
+                  Apply
+                </Button>
+              </Box>
+            </CardContent>
+
+          </Card>
+
+        </Popper>
+      </Box>
+    </ClickAwayListener>
+  )
 }
