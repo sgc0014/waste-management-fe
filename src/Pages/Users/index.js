@@ -104,7 +104,10 @@ const Users = () => {
   };
 
   useEffect(() => {
-    if (allCustomerUsers?.results?.length > 0 && initial) {
+    if (
+      Object.keys(allCustomerUsers).includes("results") &&
+      initial
+    ) {
       dispatch(getAllCreatedByUsers());
       dispatch(getAllRoles());
       dispatch(getAllCustomerAdmins());
