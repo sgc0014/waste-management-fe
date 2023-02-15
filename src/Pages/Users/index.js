@@ -408,7 +408,7 @@ const Users = () => {
                           </td>
                           <td>
                             {data.first_name} {data.last_name} <br />
-                            {data.email}
+                            {data.username}
                           </td>
                           <td>{data?.role?.name}</td>
                           <td>{data?.contract?.contract_name}</td>
