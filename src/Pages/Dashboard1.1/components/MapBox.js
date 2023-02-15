@@ -482,7 +482,7 @@ export default function MapBox() {
   }
 
   return (
-    <Card>
+    <Card >
       <Grid
         container
         spacing={2}
@@ -543,10 +543,7 @@ export default function MapBox() {
 
         </Grid>
       </Grid>
-      <Box display={'flex'} justifyContent={'center'} p={'10px'}>
 
-        <PlacesWithStandaloneSearchBox handleGetCity={handleGetCity} isLoaded={isLoaded} />
-      </Box>
       {isLoaded ? (
         <GoogleMap
           mapContainerStyle={containerStyle}
@@ -556,6 +553,10 @@ export default function MapBox() {
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
         >
+          <Box bgcolor={'white'} display={'flex'} justifyContent={'start'} p={'10px'}>
+
+            <PlacesWithStandaloneSearchBox handleGetCity={handleGetCity} isLoaded={isLoaded} />
+          </Box>
           {mapLoading && (
             <Box
               sx={{

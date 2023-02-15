@@ -106,7 +106,7 @@ export default function GoogleMaps({ isLoaded, handleGetCity }) {
       }}
 
       renderInput={(params) => (
-        <TextField {...params} label="Search a location" fullWidth />
+        <TextField {...params} label="Search a location" sx={{ background: '#fff' }} fullWidth />
       )}
       renderOption={(props, option) => {
         const matches =
