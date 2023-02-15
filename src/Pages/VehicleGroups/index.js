@@ -159,8 +159,11 @@ function VehicleGroups() {
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
-    if (allVehicleGroup?.results?.length > 0 && initial) {
-      dispatch(getAllCreatedByVehiclesGroups())
+    if (
+      Object.keys(allVehicleGroup).includes("results") &&
+      initial
+    ) {
+      dispatch(getAllCreatedByVehiclesGroups());
       dispatch(getAllVehicles());
       dispatch(getAllCities());
       dispatch(getAllCustomers());
