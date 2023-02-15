@@ -119,7 +119,7 @@ const initialState = {
   selectBinPositionOptions: [],
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
-
+  selectLiftStatusOptions: [],
   capacityOptions: [
     {
       name: 'capacity_0',
@@ -171,6 +171,20 @@ const initialState = {
     {
       name: 'position_close',
       value: 'CLOSE'
+    }
+  ],
+  liftStatusOptions: [
+    {
+      name: 'Begin',
+      value: 'BEGIN'
+    },
+    {
+      name: 'Middle',
+      value: 'MIDDLE'
+    },
+    {
+      name: 'End',
+      value: 'END'
     }
   ],
 
@@ -282,7 +296,8 @@ const filterReducer = (state = initialState, action) => {
         selectBinSizeOptions: initialState.selectBinSizeOptions,
         filterControl: initialState.filterControl,
         favorite: null,
-        filterTabValue: 0
+        filterTabValue: 0,
+        selectLiftStatusOptions: initialState.selectLiftStatusOptions
 
       }
     case REMOVE_FILTER_DATA:

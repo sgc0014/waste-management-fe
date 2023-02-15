@@ -43,7 +43,8 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
     capacityOptions,
     binColorOptions,
     binSizeOptions,
-    binPositionOptions
+    binPositionOptions,
+    liftStatusOptions
   } = filterState;
   const dispatch = useDispatch();
   const checkifAlreadyExists = (value) => stateSelectedMeasure.includes(value);
@@ -190,6 +191,27 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
             showSelected={true}
           />
         ))}
+        <CollapseList
+          displaySelectedValue
+          selectedData={filterState['selectLiftStatusOptions']}
+          handleAddData={(data) =>
+            handleAddVechile(data, 'selectLiftStatusOptions')
+          }
+          handleRemoveData={(data) =>
+            handleRemoveVechile(data, 'selectLiftStatusOptions')
+          }
+          enableTab={enableTab}
+          handleReset={handleReset}
+          title={'Lift Status'}
+          handleSetTab={handleSetTab}
+          data={liftStatusOptions}
+          activeTab={'Lift Status'}
+          handleAddParentData={() => { }}
+          handleRemoveParentData={() => { }}
+          parentSelected={true}
+          showSelected={true}
+          disableMainTab={true}
+        />
       </Box>
       <ResetButton handleReset={handleReset} />
     </Box>
