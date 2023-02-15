@@ -102,7 +102,7 @@ export const getAllCustomerUsers = (page, pageSize, queryString) => (dispatch) =
       (page || pageSize) && queryString
         ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}${queryString}`
         : page || pageSize ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}`
-        : `/contract/listContractUsers/`
+          : `/contract/listContractUsers/`
     )
     .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
 }
@@ -315,7 +315,7 @@ export const getAddCustomerTypesResponse = (allCustomerTypes) => {
 // Get single customers
 export const getSingleCustomer = (id) => (dispatch) =>
   axios
-    .get(`/contract/operateSingleContractUser/${id}/`)
+    .get(`/contract/operateSingleCustomer/${id}/`)
     .then((response) => dispatch(getSingleCustomersResponse(response.data)));
 
 export const getSingleCustomersResponse = (SingleCustomers) => {
@@ -325,7 +325,7 @@ export const getSingleCustomersResponse = (SingleCustomers) => {
 // Delete single customer
 export const deleteSingleCustomer = (id) => (dispatch) =>
   axios
-    .delete(`/contract/operateSingleContractUser/${id}/`)
+    .delete(`/contract/operateSingleCustomer/${id}/`)
     .then((response) => dispatch(getDeleteCustomerResponse(response.status)));
 
 export const getDeleteCustomerResponse = (SingleCustomer) => {
@@ -335,7 +335,7 @@ export const getDeleteCustomerResponse = (SingleCustomer) => {
 // Delete all customer
 export const deleteSelectedCustomers = (id) => (dispatch) =>
   axios
-    .delete(`/contract/deleteSelectedContractUser/${id}/`)
+    .delete(`/contract/deleteSelectedCustomer/${id}/`)
     .then((response) => dispatch(getDeletedCustomerResponse(response.status)));
 
 export const getDeletedCustomerResponse = (SingleCustomer) => {
@@ -348,7 +348,7 @@ export const getDeletedCustomerResponse = (SingleCustomer) => {
 // Update Single customer
 export const updateSelectedCustomer = (id, data) => (dispatch) =>
   axios
-    .patch(`/contract/operateSingleContractUser/${id}/`, data)
+    .patch(`/contract/operateSingleCustomer/${id}/`, data)
     .then((response) => dispatch(getUpdatedCustomerResponse(response.status)));
 
 export const getUpdatedCustomerResponse = (SingleCustomer) => {

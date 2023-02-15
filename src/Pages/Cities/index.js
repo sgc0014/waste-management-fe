@@ -165,7 +165,7 @@ function Cities() {
   }, [browserLocation, debouncedSearch]);
 
   useEffect(() => {
-    if (allCity?.results?.length > 0 && initial) {
+    if (Object.keys(allCity).includes("results") && initial) {
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomers());
       dispatch(getAllCustomerNamesList());

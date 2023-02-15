@@ -174,7 +174,7 @@ function Vehicles() {
   }, [browserLocation, debouncedSearch]);
 
   useEffect(() => {
-    if (allVehicle?.results?.length > 0 && initial) {
+    if (Object.keys(allVehicle).includes("results") && initial) {
       dispatch(getAllCreatedByVehicles());
       dispatch(getAllCustomers());
       dispatch(getAllCities());
