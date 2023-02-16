@@ -1026,20 +1026,20 @@ function TreeTable(props) {
 
                         </TableCell>
                         <TableCell>
-                          <a
-                            href={event['PIC_URL']}
+                          {event['BIN_COLOR_URL'] && event['BIN_POSITION_URL'] && event['BIN_SIZE_URL'] && event['PIC_URL'] && <a
+                            href={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
                             target="_blank"
                             rel="noreferrer"
                           >
                             <LazyLoadImage
                               alt={'img'}
-                              src={event['PIC_URL']}
+                              src={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
                               width={'148px'}
                               height={'148px'}
                               effect="blur"
                             />
 
-                          </a>
+                          </a>}
                         </TableCell>
                         <TableCell>
 
