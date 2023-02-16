@@ -24,6 +24,8 @@ import {
   getCountryInfo,
   GetContractMapCoverage,
   GetContractGeneralSetting,
+  getStateByCountryInfo,
+  getCityByStateInfo,
 } from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -41,6 +43,8 @@ const GeneralSettings = () => {
   const {
     MyContracts,
     countryData,
+    stateData,
+    cityData,
     GeneralSettingByContract,
     MapCoverageByContract,
   } = useSelector((state) => state.contractReducer);
@@ -64,6 +68,8 @@ const GeneralSettings = () => {
   const [countryOptions, setCountryOptions] = useState([]);
   const [CompanyTimezone, setCompanyTimezone] = useState("");
   const [timezoneOptions, setTimezoneOptions] = useState([]);
+  const [stateOptions, setStateOptions] = useState([]);
+  const [cityOptions, setCityOptions] = useState([]);
   const [intial, setInitial] = useState(true);
   const isAdmin = (localStorage.getItem("role") === 'admin');
 
@@ -80,9 +86,35 @@ const GeneralSettings = () => {
   }, []);
 
   useEffect(() => {
+    if (CompanyCountry) {
+      dispatch(getStateByCountryInfo(CompanyCountry));
+    }
+  }, [CompanyCountry])
+
+  useEffect(() => {
     setCountryOptions(countryData);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [countryData]);
+
+  useEffect(() => {
+    if (CompanyState) {
+      dispatch(getCityByStateInfo(CompanyState, CompanyCountry));
+    }
+  }, [CompanyState]);
+
+  useEffect(() => {
+    if (stateData && stateData.length) {
+      console.log({ stateData: stateData }, CompanyState)
+      setStateOptions(stateData)
+    }
+  }, [stateData])
+
+  useEffect(() => {
+    console.log({ cityData: cityData })
+    if (cityData && cityData.length) {
+      setCityOptions(cityData)
+    }
+  }, [cityData])
 
   useEffect(() => {
     let selectedCity = countryData?.find((x) => x.name === CompanyCountry);
@@ -292,16 +324,22 @@ const GeneralSettings = () => {
                           <Form.Select
                             aria-label="Default select example"
                             value={CompanyCountry}
-                            onChange={(e) => setCompanyCountry(e.target.value)}
+                            onChange={(e) => {
+                              setCompanyCountry(e.target.value)
+                              setCompanyState("");
+                              setStateOptions([]);
+                              setCompanyCity("");
+                              setCityOptions([]);
+                            }}
                             disabled={localStorage.getItem("role") !== "admin"}
                           >
                             <option value="">Open this select menu</option>
                             {countryOptions?.map((country, index) => (
                               <option
-                                value={country?.name}
+                                value={country?.country}
                                 selected={index == CompanyCountry}
                               >
-                                {country?.name} ({country?.alpha2Code})
+                                {country?.country} ({country?.code})
                               </option>
                             ))}
                           </Form.Select>
@@ -317,6 +355,7 @@ const GeneralSettings = () => {
                         <Form.Label column sm={4}>
                           State/Province
                         </Form.Label>
+                        {console.log(stateOptions)}
                         <Col xl={9} xs={12}>
                           <Form.Select
                             aria-label="company name"
@@ -325,8 +364,14 @@ const GeneralSettings = () => {
                             disabled={!isAdmin}
                           >
                             <option>Select State/Province</option>
-                            <option value="Gujarat">Gujarat</option>
-                            <option value="Maharashtra">Maharashtra</option>
+                            {stateOptions?.map((state, index) => (
+                              <option
+                                value={state}
+                                selected={index === CompanyState}
+                              >
+                                {state}
+                              </option>
+                            ))}
                           </Form.Select>
                         </Col>
                       </Col>
@@ -341,6 +386,7 @@ const GeneralSettings = () => {
                           City
                         </Form.Label>
                         <Col xl={9} xs={12}>
+                          {console.log({ cityOptions })}
                           <Form.Select
                             aria-label="company name"
                             value={CompanyCity}
@@ -348,8 +394,14 @@ const GeneralSettings = () => {
                             disabled={!isAdmin}
                           >
                             <option>Select City</option>
-                            <option value="3">Surat</option>
-                            <option value="1">Mumbai</option>
+                            {cityOptions?.map((city, index) => (
+                              <option
+                                value={city}
+                                selected={index === CompanyCity}
+                              >
+                                {city}
+                              </option>
+                            ))}
                           </Form.Select>
                         </Col>
                       </Col>
