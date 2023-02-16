@@ -82,6 +82,7 @@ const Profile = (props) => {
   const [ActionType] = useState("edit");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [userId, setuserId] = useState("");
+  const [intial,setInitial]=useState(true);
   // const [TimeZone, setTimeZone] = useState("");
   // const [HourFormat, setHourFormat] = useState("");
   // const [Distance, setDistance] = useState("");
@@ -111,7 +112,8 @@ const Profile = (props) => {
   }, []);
 
   useEffect(() => {
-    if (MyContracts && MyContracts?.id) {
+    
+    if (Object.keys(MyContracts).includes("id") && intial) {
       setMyContractDetail({ ...MyContracts });
       // dispatch(GetInvitedCustomerAdmin(MyContracts.id, MyContracts.contract_type));
       dispatch(GetInvitedCustomerUser(MyContracts.id));
@@ -121,6 +123,7 @@ const Profile = (props) => {
         dispatch(GetInvitedServiceProvider(MyContracts.id, MyContracts.contract_type));
         dispatch(GetInvitedServiceProviderAdmin(MyContracts.id, MyContracts.contract_type));
       }
+      setInitial(false);  
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [MyContracts]);
 
