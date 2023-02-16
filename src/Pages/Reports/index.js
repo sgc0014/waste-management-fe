@@ -1033,7 +1033,7 @@ function TreeTable(props) {
 
                         </TableCell>
                         <TableCell>
-                          {event['BIN_COLOR_URL'] && event['BIN_POSITION_URL'] && event['BIN_SIZE_URL'] && event['PIC_URL'] && <a
+                          {(event['BIN_COLOR_URL'] || event['BIN_POSITION_URL'] || event['BIN_SIZE_URL'] || event['PIC_URL']) && <a
                             href={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
                             target="_blank"
                             rel="noreferrer"
