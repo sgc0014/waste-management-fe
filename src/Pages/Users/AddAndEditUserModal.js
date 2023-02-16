@@ -26,7 +26,6 @@ export const AddAndEditUserModal = ({
   );
 
   useEffect(() => {
-    console.log("singleUserForEdit---->", singleUserForEdit);
     if (singleUserForEdit) {
       setFirstName(singleUserForEdit.first_name);
       setLastName(singleUserForEdit.last_name);
@@ -130,8 +129,8 @@ export const AddAndEditUserModal = ({
           {ActionType === "invite"
             ? "Invite New User"
             : ActionType === "edit"
-            ? "Edit User"
-            : "Add New User"}
+              ? "Edit User"
+              : "Add New User"}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -310,8 +309,8 @@ export const AddAndEditUserModal = ({
             {ActionType === "invite"
               ? "Invite"
               : ActionType === "edit"
-              ? "Update"
-              : "Create"}
+                ? "Update"
+                : "Create"}
           </button>
         </div>
       </Modal.Footer>
