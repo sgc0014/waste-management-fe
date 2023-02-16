@@ -64,6 +64,7 @@ const GeneralSettings = () => {
   const [countryOptions, setCountryOptions] = useState([]);
   const [CompanyTimezone, setCompanyTimezone] = useState("");
   const [timezoneOptions, setTimezoneOptions] = useState([]);
+  const [intial, setInitial] = useState(true);
   const isAdmin = (localStorage.getItem("role") === 'admin');
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
@@ -91,10 +92,11 @@ const GeneralSettings = () => {
   }, [CompanyCountry]);
 
   useEffect(() => {
-    if (MyContracts && MyContracts?.id) {
-      setCompanyName(MyContracts?.contract_name)
+    if (Object.keys(MyContracts).includes("id") && intial) {
+      setCompanyName(MyContracts?.contract_name);
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
+      setInitial(false);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [MyContracts]);
 
@@ -290,14 +292,15 @@ const GeneralSettings = () => {
                           <Form.Select
                             aria-label="Default select example"
                             value={CompanyCountry}
-                            onChange={(e) =>
-                              setCompanyCountry(e.target.value)
-                            }
+                            onChange={(e) => setCompanyCountry(e.target.value)}
+                            disabled={localStorage.getItem("role") !== "admin"}
                           >
                             <option value="">Open this select menu</option>
                             {countryOptions?.map((country, index) => (
-                              < option value={country?.name}
-                                selected={index == CompanyCountry}>
+                              <option
+                                value={country?.name}
+                                selected={index == CompanyCountry}
+                              >
                                 {country?.name} ({country?.alpha2Code})
                               </option>
                             ))}
@@ -319,6 +322,7 @@ const GeneralSettings = () => {
                             aria-label="company name"
                             value={CompanyState}
                             onChange={(e) => setCompanyState(e.target.value)}
+                            disabled={localStorage.getItem("role") !== "admin"}
                           >
                             <option>Select State/Province</option>
                             <option value="Gujarat">Gujarat</option>
@@ -341,6 +345,7 @@ const GeneralSettings = () => {
                             aria-label="company name"
                             value={CompanyCity}
                             onChange={(e) => setCompanyCity(e.target.value)}
+                            disabled={localStorage.getItem("role") !== "admin"}
                           >
                             <option>Select City</option>
                             <option value="3">Surat</option>
@@ -363,9 +368,7 @@ const GeneralSettings = () => {
                           <Form.Control
                             type="name"
                             value={CompanyAddress}
-                            onChange={(e) =>
-                              setCompanyAddress(e.target.value)
-                            }
+                            onChange={(e) => setCompanyAddress(e.target.value)}
                             placeholder=""
                           />
                         </Col>
@@ -384,9 +387,8 @@ const GeneralSettings = () => {
                           <Form.Select
                             aria-label="Default select example"
                             value={CompanyTimezone}
-                            onChange={(e) =>
-                              setCompanyTimezone(e.target.value)
-                            }
+                            onChange={(e) => setCompanyTimezone(e.target.value)}
+                            disabled={localStorage.getItem("role") !== "admin"}
                           >
                             <option value="">Open this select menu</option>
                             {timezoneOptions?.map((timezone) => (
@@ -397,26 +399,28 @@ const GeneralSettings = () => {
                       </Col>
                     </Form.Group>
                   </Form>
-                  <div className="profile_page_button setting-page-btn">
-                    <button
-                      type="button"
-                      class="zone-btn-save btn"
-                      onClick={() => handleUpdateCompanyDetails()}
-                    >
-                      Save
-                    </button>
-                    {/* <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
-                    {/* <Button variant="" className="btn-delete-settings">
+                  {localStorage.getItem("role") === "admin" && (
+                    <div className="profile_page_button setting-page-btn">
+                      <button
+                        type="button"
+                        class="zone-btn-save btn"
+                        onClick={() => handleUpdateCompanyDetails()}
+                      >
+                        Save
+                      </button>
+                      {/* <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
+                      {/* <Button variant="" className="btn-delete-settings">
                       Delete
                     </Button> */}
-                    <Button
-                      variant=""
-                      className="btn-null"
-                      onClick={() => setInVal()}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
+                      <Button
+                        variant=""
+                        className="btn-null"
+                        onClick={() => setInVal()}
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </Col>
             </Row>
@@ -448,7 +452,7 @@ const GeneralSettings = () => {
         </Modal>
         <ToastContainer />
       </div>
-    </LayoutContainer >
+    </LayoutContainer>
   );
 };
 

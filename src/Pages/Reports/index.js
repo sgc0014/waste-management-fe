@@ -818,6 +818,12 @@ function TreeTable(props) {
     }
 
   }
+
+  const liftScores = {
+    BEGIN: 10,
+    MIDDLE: 20,
+    END: 30
+  }
   return (
     <>
       <ToastContainer />
@@ -843,7 +849,7 @@ function TreeTable(props) {
         {headCells?.filter(el => el?.visible).map(head => (
           head?.id === 'EVENT_ID' ?
             <TableCell component="th" id={labelId} scope="row" padding="none">
-              {row['PIC_URL'] && row['PIC_URL'].length > 0 ? (
+              {(
                 <>
                   <ExpandMore
                     expand={expanded}
@@ -856,8 +862,6 @@ function TreeTable(props) {
                     {row[head?.id] ?? '-'}
                   </ExpandMore>
                 </>
-              ) : (
-                row[head?.id] ?? '-'
               )}
 
 
@@ -869,7 +873,7 @@ function TreeTable(props) {
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
-              <TableCell align="right">{row['BIN_UNIQUE'] ?? '-'}</TableCell>
+              <TableCell align="right">{row['TOTAL_BINS'] ?? '-'}</TableCell>
               :
               head?.id === 'actions' ?
                 <TableCell align="right">
@@ -1005,7 +1009,9 @@ function TreeTable(props) {
                 </TableHead>
                 <TableBody>
                   {
-                    orderBy(reportsData[row['EVENT_ID']], 'LIFT_STATUS').map(event => (
+                    reportsData[row['EVENT_ID']] && reportsData[row['EVENT_ID']].sort((a, b) => {
+                      return liftScores[a['LIFT_STATUS']] > liftScores[b['LIFT_STATUS']] ? 1 : -1;
+                    }).map(event => (
                       <TableRow>
                         <TableCell>
                           {event['LIFT_STATUS'] ?? '-'}
@@ -1026,20 +1032,20 @@ function TreeTable(props) {
 
                         </TableCell>
                         <TableCell>
-                          <a
-                            href={event['PIC_URL']}
+                          {event['BIN_COLOR_URL'] && event['BIN_POSITION_URL'] && event['BIN_SIZE_URL'] && event['PIC_URL'] && <a
+                            href={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
                             target="_blank"
                             rel="noreferrer"
                           >
                             <LazyLoadImage
                               alt={'img'}
-                              src={event['PIC_URL']}
+                              src={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
                               width={'148px'}
                               height={'148px'}
                               effect="blur"
                             />
 
-                          </a>
+                          </a>}
                         </TableCell>
                         <TableCell>
 
