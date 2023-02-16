@@ -1,0 +1,78 @@
+import { Button, Row, Col, Form } from "react-bootstrap";
+import { HiFilter } from "react-icons/hi";
+import { CheckIsItAccessible } from "../../Helper";
+import CustomMultiSelect from "./../../Components/CustomMultiSelect/CustomMultiSelect";
+
+function FilterZoneTypeModal(props) {
+  return (
+    <div className="filter-box">
+      <Button
+        variant=""
+        className="btn btn-filter"
+        onClick={() => props.setFilterModal(!props.FilterModal)}
+      >
+        <HiFilter /> Filter
+      </Button>
+      {props.FilterModal ? (
+        <div
+          className="filter-model filter-model-detail"
+          show={props.FilterModal}
+        >
+          <div className="filter-header">
+            <h3>Filter Options</h3>
+          </div>
+          <div className="filter-body">
+            <Row>
+              {CheckIsItAccessible("assignCustomer", "customer") && (
+                <Col lg={12}>
+                  <Form.Label>Customer(s)</Form.Label>
+                  <CustomMultiSelect
+                    options={props.CustomersOptions}
+                    displayValue="customer_name"
+                    selectedValues={props.CustomersFilter}
+                    onSelect={(data) => props.setCustomersFilter(data)}
+                    onRemove={(data) => props.setCustomersFilter(data)}
+                  />
+                </Col>
+              )}
+              <Col lg={12}>
+                <Form.Label>Created By</Form.Label>
+                <Form.Select
+                  aria-label="Default select example"
+                  defaultValue={props.CreatedByFilter}
+                  onChange={(e) => props.setCreatedByFilter(e.target.value)}
+                >
+                  <option value="">Select Created By</option>
+                  {props.createdByOfZoneTypeList?.map((data) => (
+                    <option value={data?.id}>{data?.created_by}</option>
+                  ))}
+                </Form.Select>
+              </Col>
+            </Row>
+          </div>
+          <div className="filter-footer modal-footer">
+            <div className="model-footer-left"></div>
+            <div className="model-footer-right">
+              <button
+                type="button"
+                class="btn-null btn"
+                onClick={() => props.setFilterModal(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                class="btn-fill btn"
+                onClick={() => props.applyFilter()}
+              >
+                Apply
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export default FilterZoneTypeModal;
