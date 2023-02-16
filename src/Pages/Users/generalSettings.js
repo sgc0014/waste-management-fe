@@ -274,7 +274,7 @@ const GeneralSettings = () => {
                             placeholder=""
                             value={CompanyName}
                             onChange={(e) => setCompanyName(e.target.value)}
-                            readOnly={!isAdmin}
+                            disabled={!isAdmin}
                           />
                         </Col>
                       </Col>
@@ -322,7 +322,7 @@ const GeneralSettings = () => {
                             aria-label="company name"
                             value={CompanyState}
                             onChange={(e) => setCompanyState(e.target.value)}
-                            disabled={localStorage.getItem("role") !== "admin"}
+                            disabled={!isAdmin}
                           >
                             <option>Select State/Province</option>
                             <option value="Gujarat">Gujarat</option>
@@ -345,7 +345,7 @@ const GeneralSettings = () => {
                             aria-label="company name"
                             value={CompanyCity}
                             onChange={(e) => setCompanyCity(e.target.value)}
-                            disabled={localStorage.getItem("role") !== "admin"}
+                            disabled={!isAdmin}
                           >
                             <option>Select City</option>
                             <option value="3">Surat</option>
@@ -362,7 +362,7 @@ const GeneralSettings = () => {
                     >
                       <Col lg={6} xs={12}>
                         <Form.Label column sm={4}>
-                          Address
+                          Address111
                         </Form.Label>
                         <Col xl={9} xs={12}>
                           <Form.Control
@@ -370,6 +370,7 @@ const GeneralSettings = () => {
                             value={CompanyAddress}
                             onChange={(e) => setCompanyAddress(e.target.value)}
                             placeholder=""
+                            disabled={!isAdmin}
                           />
                         </Col>
                       </Col>
@@ -388,7 +389,7 @@ const GeneralSettings = () => {
                             aria-label="Default select example"
                             value={CompanyTimezone}
                             onChange={(e) => setCompanyTimezone(e.target.value)}
-                            disabled={localStorage.getItem("role") !== "admin"}
+                            disabled={!isAdmin}
                           >
                             <option value="">Open this select menu</option>
                             {timezoneOptions?.map((timezone) => (
