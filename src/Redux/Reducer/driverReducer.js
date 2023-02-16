@@ -10,6 +10,7 @@ import {
   GET_ALL_CREATEDBY_OF_DRIVER_START,
   GET_ALL_CREATEDBY_OF_DRIVER_ERROR,
   GET_ALL_CREATEDBY_OF_DRIVER_SUCCESS,
+  GET_ALL_DRIVER_REQUEST_FAIL,
 } from "../Action/types.js";
 
 const initialState = {
@@ -19,6 +20,7 @@ const initialState = {
   deletedDriver: {},
   updatedDriver: {},
   SuccessDeleteDriver: {},
+  getDriversListRequestFail: false
 };
 
 const driverReducer = (state = initialState, action) => {
@@ -54,6 +56,13 @@ const driverReducer = (state = initialState, action) => {
       return {
         ...state,
         allDrivers: action.payload,
+        currentAction: action.type,
+      };
+
+    case GET_ALL_DRIVER_REQUEST_FAIL:
+      return {
+        ...state,
+        getDriversListRequestFail: action.payload,
         currentAction: action.type,
       };
 

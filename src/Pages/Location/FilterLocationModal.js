@@ -1,5 +1,6 @@
 import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { CheckIsItAccessible } from './../../Helper';
 
 export default function FilterLocationModel(props) {
   return (
@@ -9,16 +10,19 @@ export default function FilterLocationModel(props) {
       </div>
       <div className="filter-body">
         <Row>
-          <Col lg={12}>
-            <Form.Label>Customer(s)</Form.Label>
-            <CustomMultiSelect
-              options={props?.allCustomerNamesList}
-              displayValue="customer_name"
-              selectedValues={props?.CustomersFilter}
-              onSelect={(data) => props?.setCustomersFilter(data)}
-              onRemove={(data) => props?.setCustomersFilter(data)}
-            />
-          </Col>
+          {
+            CheckIsItAccessible("assignCustomer", "customer") &&
+            <Col lg={12}>
+              <Form.Label>Customer(s)</Form.Label>
+              <CustomMultiSelect
+                options={props?.allCustomerNamesList}
+                displayValue="customer_name"
+                selectedValues={props?.CustomersFilter}
+                onSelect={(data) => props?.setCustomersFilter(data)}
+                onRemove={(data) => props?.setCustomersFilter(data)}
+              />
+            </Col>
+          }
           <Col lg={12}>
             <Form.Label>Location Type</Form.Label>
             <Form.Select
