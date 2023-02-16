@@ -819,6 +819,12 @@ function TreeTable(props) {
     }
 
   }
+
+  const liftScores = {
+    BEGIN: 10,
+    MIDDLE: 20,
+    END: 30
+  }
   return (
     <>
       <ToastContainer />
@@ -1006,7 +1012,10 @@ function TreeTable(props) {
                 </TableHead>
                 <TableBody>
                   {
-                    orderBy(reportsData[row['EVENT_ID']], 'LIFT_STATUS').map(event => (
+                    reportsData[row['EVENT_ID']] && reportsData[row['EVENT_ID']].sort((a, b) => {
+                      return liftScores[a['LIFT_STATUS']] > liftScores[b['LIFT_STATUS']] ? 1 : -1;
+                      return
+                    }).map(event => (
                       <TableRow>
                         <TableCell>
                           {event['LIFT_STATUS'] ?? '-'}
