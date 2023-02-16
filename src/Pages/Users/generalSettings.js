@@ -104,13 +104,11 @@ const GeneralSettings = () => {
 
   useEffect(() => {
     if (stateData && stateData.length) {
-      console.log({ stateData: stateData }, CompanyState)
       setStateOptions(stateData)
     }
   }, [stateData])
 
   useEffect(() => {
-    console.log({ cityData: cityData })
     if (cityData && cityData.length) {
       setCityOptions(cityData)
     }
@@ -355,7 +353,6 @@ const GeneralSettings = () => {
                         <Form.Label column sm={4}>
                           State/Province
                         </Form.Label>
-                        {console.log(stateOptions)}
                         <Col xl={9} xs={12}>
                           <Form.Select
                             aria-label="company name"
@@ -386,7 +383,6 @@ const GeneralSettings = () => {
                           City
                         </Form.Label>
                         <Col xl={9} xs={12}>
-                          {console.log({ cityOptions })}
                           <Form.Select
                             aria-label="company name"
                             value={CompanyCity}

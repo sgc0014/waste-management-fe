@@ -243,7 +243,6 @@ const Zones = () => {
     let tempVehicles = [];
     EditSelectedVehicle &&
       EditSelectedVehicle?.forEach((data) => tempVehicles.push(data.id));
-    console.log(editSelectedVehicleGroups)
     let tempVehicleGroups = [];
     editSelectedVehicleGroups &&
       editSelectedVehicleGroups?.forEach((data) =>
