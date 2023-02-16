@@ -850,7 +850,7 @@ function TreeTable(props) {
         {headCells?.filter(el => el?.visible).map(head => (
           head?.id === 'EVENT_ID' ?
             <TableCell component="th" id={labelId} scope="row" padding="none">
-              {row['PIC_URL'] && row['PIC_URL'].length > 0 ? (
+              {(
                 <>
                   <ExpandMore
                     expand={expanded}
@@ -863,8 +863,6 @@ function TreeTable(props) {
                     {row[head?.id] ?? '-'}
                   </ExpandMore>
                 </>
-              ) : (
-                row[head?.id] ?? '-'
               )}
 
 
@@ -1014,7 +1012,6 @@ function TreeTable(props) {
                   {
                     reportsData[row['EVENT_ID']] && reportsData[row['EVENT_ID']].sort((a, b) => {
                       return liftScores[a['LIFT_STATUS']] > liftScores[b['LIFT_STATUS']] ? 1 : -1;
-                      return
                     }).map(event => (
                       <TableRow>
                         <TableCell>
