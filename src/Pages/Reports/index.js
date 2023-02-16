@@ -875,7 +875,7 @@ function TreeTable(props) {
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
-              <TableCell align="right">{row['BIN_UNIQUE'] ?? '-'}</TableCell>
+              <TableCell align="right">{row['TOTAL_BINS'] ?? '-'}</TableCell>
               :
               head?.id === 'actions' ?
                 <TableCell align="right">
