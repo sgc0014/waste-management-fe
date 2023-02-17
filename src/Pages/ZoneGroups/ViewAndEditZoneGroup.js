@@ -94,7 +94,7 @@ export const ViewAndEditZoneGroup = ({
                 <Form.Label>Assign Customer(s)</Form.Label>
                 <CustomMultiSelect
                   options={CustomersOptions}
-                  displayValue="name"
+                  displayValue="customer_name"
                   selectedValues={EditCustomers}
                   onSelect={(data) => setEditCustomers(data)}
                   onRemove={(data) => setEditCustomers(data)}

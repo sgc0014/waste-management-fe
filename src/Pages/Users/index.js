@@ -23,19 +23,19 @@ import "../../Css/UserList.css";
 import {
   getAllCustomerUsers,
   setInitialVal,
-  // getAllRoles,
+  getAllRoles,
   AddCustomerUser,
   InviteCustomerUser,
   getSingleUser,
   updateSingleUser,
   deleteSingleUser,
   deleteSelectedUsers,
-  // getAllCustomerOwners,
-  // getAllServiceProviderOwners,
-  // getAllServiceProviderAdmins,
-  // getAllCustomerAdmins,
+  getAllCustomerOwners,
+  getAllServiceProviderOwners,
+  getAllServiceProviderAdmins,
+  getAllCustomerAdmins,
   getAllCustomerNamesList,
-  // getAllCreatedByUsers,
+  getAllCreatedByUsers,
 } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -108,12 +108,12 @@ const Users = () => {
       Object.keys(allCustomerUsers).includes("results") &&
       initial
     ) {
-      // dispatch(getAllCreatedByUsers());
-      // dispatch(getAllRoles());
-      // dispatch(getAllCustomerAdmins());
-      // dispatch(getAllServiceProviderAdmins());
-      // dispatch(getAllServiceProviderOwners());
-      // dispatch(getAllCustomerOwners());
+      dispatch(getAllCreatedByUsers());
+      dispatch(getAllRoles());
+      dispatch(getAllCustomerAdmins());
+      dispatch(getAllServiceProviderAdmins());
+      dispatch(getAllServiceProviderOwners());
+      dispatch(getAllCustomerOwners());
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomerNamesList());
       setInitial(false);
@@ -360,7 +360,7 @@ const Users = () => {
                     )}
 
                     {!buttonVisible &&
-                    CheckIsItAccessible("add", "user_data") ? (
+                      CheckIsItAccessible("add", "user_data") ? (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -436,7 +436,7 @@ const Users = () => {
                                 {CheckIsItAccessible("view", "user_data") && (
                                   <Dropdown.Item
                                     href={"/userdetails/" + data.id}
-                                    // onClick={userViewHandleShow}
+                                  // onClick={userViewHandleShow}
                                   >
                                     View
                                   </Dropdown.Item>
