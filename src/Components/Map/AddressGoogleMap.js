@@ -8,7 +8,7 @@ import Marker from "./Marker";
 
 import "../../Css/LocationTable.css";
 
-class AddressGoogleMap extends Component {
+className AddressGoogleMap extends Component {
   state = {
     mapApiLoaded: false,
     mapInstance: null,

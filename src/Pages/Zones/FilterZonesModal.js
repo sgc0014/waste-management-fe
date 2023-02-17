@@ -64,13 +64,13 @@ export const Filter = ({
         <div className="model-footer-right">
           <button
             type="button"
-            class="btn-null btn"
+            className="btn-null btn"
             onClick={() => setZoneFilterModal(false)}
           >
             {" "}
             Cancel{" "}
           </button>
-          <button type="button" class="btn-fill btn" onClick={applyFilter}>
+          <button type="button" className="btn-fill btn" onClick={applyFilter}>
             Apply
           </button>
         </div>

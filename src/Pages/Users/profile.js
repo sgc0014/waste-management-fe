@@ -563,7 +563,7 @@ const Profile = (props) => {
                                                   <div className="profile_page_button mt-5 ">
                                                     <button
                                                       type="button"
-                                                      class="zone-btn-save btn"
+                                                      className="zone-btn-save btn"
                                                       onClick={() =>
                                                         handleUpdateUser()
                                                       }
@@ -572,7 +572,7 @@ const Profile = (props) => {
                                                     </button>
                                                     {/* <button
                                                       type="button"
-                                                      class="delete_profile_button btn"
+                                                      className="delete_profile_button btn"
                                                       onClick={() =>
                                                         deleteModaSetShow(true)
                                                       }
@@ -685,7 +685,7 @@ const Profile = (props) => {
                                     <div className="profile_page_button">
                                       <button
                                         type="button"
-                                        class="zone-btn-save btn"
+                                        className="zone-btn-save btn"
                                         onClick={handleChangePassword}
                                       >
                                         Update
@@ -1625,8 +1625,8 @@ const Profile = (props) => {
                                   <div className="dashboard-table-box mt-0">
                                     <Row>
                                       <Col lg={12}>
-                                        <div class="security-options-heading">
-                                          <label class="form-label" for="">
+                                        <div className="security-options-heading">
+                                          <label className="form-label" for="">
                                             Login Sessions
                                           </label>
                                         </div>
@@ -1671,8 +1671,8 @@ const Profile = (props) => {
                                       <Col lg={12}>
                                         <div className="events">
                                           <div className="e_heading">
-                                            <div class="security-options-heading">
-                                              <label class="form-label" for="">
+                                            <div className="security-options-heading">
+                                              <label className="form-label" for="">
                                                 Events
                                               </label>
                                             </div>

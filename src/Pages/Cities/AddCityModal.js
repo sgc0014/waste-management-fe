@@ -101,7 +101,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
               value={CityLocation}
             />
             {AutocompleteList.length > 0 ? (
-              <div class="dropdowndiv">
+              <div className="dropdowndiv">
                 <ul className="dropdowndivul">
                   {AutocompleteList.map((todo) => {
                     return (
