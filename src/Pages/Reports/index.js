@@ -711,21 +711,21 @@ function EnhancedTableToolbar(props) {
         rowsPerPage={rowsPerPage}
       />
 
-      <Button variant="outlined" sx={{ ml: 2 }}
+      {/* <Button variant="outlined" sx={{ ml: 2 }}
         onClick={() => generateDoc('pdf')}
         disabled={loading}
       >
         Save as PDF
-      </Button>
+      </Button> */}
 
-      <Button
+      {/* <Button
         variant="outlined"
         sx={{ ml: 2, textDecoration: 'none' }}
         onClick={() => generateDoc()}
         disabled={loading}
       >
         Save as CSV
-      </Button>
+      </Button> */}
     </Toolbar >
   );
 }
