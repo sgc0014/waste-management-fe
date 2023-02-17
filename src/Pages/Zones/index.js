@@ -185,7 +185,7 @@ const Zones = () => {
             }
           });
         });
-      setEditCustomers(tempCustomers);
+      setEditCustomers(singleZone?.customer);
       let tempVehicles = [];
       singleZone?.vehicles &&
         singleZone?.vehicles.forEach((customerdata) => {
@@ -254,7 +254,7 @@ const Zones = () => {
       name: EditZoneName,
       type: EditZoneType,
       vehicles: tempVehicles,
-      customer: tempCustomers,
+      ...((tempCustomers && tempCustomers.length) && { customer: tempCustomers }),
       vehicle_groups: tempVehicleGroups,
     };
     dispatch(updateSingleZone(EditId, usersData));
