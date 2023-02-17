@@ -2306,7 +2306,7 @@ function Contracts() {
                                             setAddress={setAddress}
                                           />
                                           {AutocompleteList.length > 0 ? (
-                                            <div class="dropdowndiv">
+                                            <div className="dropdowndiv">
                                               <ul
                                                 className="dropdowndivul"
                                                 style={{ width: "100%" }}
@@ -2336,7 +2336,7 @@ function Contracts() {
                                         </Form.Group>
                                       </Col>
                                       <Col xl={4} lg={4}>
-                                        <p class="form-sub-text">
+                                        <p className="form-sub-text">
                                           Please enter the point of interest
                                         </p>
                                       </Col>
@@ -2361,7 +2361,7 @@ function Contracts() {
                                             value={CityRegion}
                                           />
                                           {CitiesAutocompleteList.length > 0 ? (
-                                            <div class="dropdowndiv">
+                                            <div className="dropdowndiv">
                                               <ul
                                                 className="dropdowndivul"
                                                 style={{ width: "100%" }}
@@ -2389,7 +2389,7 @@ function Contracts() {
                                         </Form.Group>
                                       </Col>
                                       <Col lg={4}>
-                                        <p class="form-sub-text">
+                                        <p className="form-sub-text">
                                           Please enter the area you would like
                                           to cover under this contract
                                         </p>

@@ -449,7 +449,7 @@ const Roles = () => {
             <Form>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  Role Name <span class="require-star">*</span>
+                  Role Name <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="text"

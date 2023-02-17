@@ -964,7 +964,7 @@ function VehicleGroups() {
                         </Form.Group>
                       </Col>
 
-                      {/* <p class="model-fields-title mt-4">Driver Information</p>
+                      {/* <p className="model-fields-title mt-4">Driver Information</p>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -1462,14 +1462,14 @@ function VehicleGroups() {
                             <div className="model-footer-right">
                               <button
                                 type="button"
-                                class="btn-null btn"
+                                className="btn-null btn"
                                 onClick={() => setShowFilterModal1(false)}
                               >
                                 Cancel
                               </button>
                               <button
                                 type="button"
-                                class="btn-fill btn"
+                                className="btn-fill btn"
                                 onClick={() => applyFilter()}
                               >
                                 Apply

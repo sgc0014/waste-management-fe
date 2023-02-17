@@ -302,7 +302,7 @@ export const AddAndEditUserModal = ({
         <div className="model-footer-right">
           <button
             type="button"
-            class="zone-btn-save btn"
+            className="zone-btn-save btn"
             onClick={() => {
               if (
                 ActionType === "add" ||

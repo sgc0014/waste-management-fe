@@ -1,4 +1,4 @@
-export default class GeoJsonModel {
+export default className GeoJsonModel {
   constructor(feature) {
     this.type = "FeatureCollection";
     this.features = [feature];

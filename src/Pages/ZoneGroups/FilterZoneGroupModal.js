@@ -64,14 +64,14 @@ export const FilterZoneGroupModal = ({
         <div className="model-footer-right">
           <button
             type="button"
-            class="btn-null btn"
+            className="btn-null btn"
             onClick={() => setFilterModal(false)}
           >
             Cancel
           </button>
           <button
             type="button"
-            class="btn-fill btn"
+            className="btn-fill btn"
             onClick={() => applyFilter()}
           >
             Apply

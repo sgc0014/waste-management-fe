@@ -129,8 +129,8 @@ const AddGroup = (props) => {
           <Form>
             <Row>
               {/* <div className="multiple-select-block">
-                <span class="badge rounded-pill bg-light">Light</span>
-                <span class="badge rounded-pill bg-light">Light</span>
+                <span className="badge rounded-pill bg-light">Light</span>
+                <span className="badge rounded-pill bg-light">Light</span>
               </div> */}
               <Col lg={6}>
                 <Form.Group className="zone-type-name" controlId="">

@@ -767,7 +767,7 @@ function Cities() {
                                 </td>
                                 <td>
                                   {customer?.zones?.map((item, index) => (
-                                    <span class="table-badge" key={index}>
+                                    <span className="table-badge" key={index}>
                                       {item?.name}
                                     </span>
                                   ))}
@@ -875,7 +875,7 @@ function Cities() {
                                   ))}
                                 </td>
                                 <td>
-                                  <span class="table-badge city-badge">
+                                  <span className="table-badge city-badge">
                                     See Schedule{" "}
                                   </span>
                                 </td>
@@ -1935,7 +1935,7 @@ function Cities() {
                                                     <div className="model-footer-right">
                                                       <button
                                                         type="button"
-                                                        class="btn-null btn"
+                                                        className="btn-null btn"
                                                         onClick={() =>
                                                           setFilterModal(false)
                                                         }
@@ -1945,7 +1945,7 @@ function Cities() {
                                                       </button>
                                                       <button
                                                         type="button"
-                                                        class="btn-fill btn"
+                                                        className="btn-fill btn"
                                                         onClick={() =>
                                                           setFilterModal(false)
                                                         }
