@@ -83,9 +83,9 @@ function SimpleDialog(props) {
               label="Age"
               onChange={handleChange}
             >
-              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
-              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
               <MenuItem value={'xls'}>Share as .XLS</MenuItem>
+              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
+              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
             </Select>
             <Button
               sx={{
@@ -114,7 +114,12 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function Share({ filterParamsData, selected, rows, headCells, allEvents }) {
+export default function Share({ filterParamsData, selected, rows, headCells, allEvents,
+  page,
+  order,
+  sort,
+  rowsPerPage
+}) {
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState('');
   const [type, setType] = React.useState('csv');
@@ -176,10 +181,12 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
       export: allEvents ? 'queue' : undefined,
       offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
-
       type: 'email',
       file_format: type,
       email,
+      page,
+      order,
+      sort,
       columns_headers: [...headers,
         "ADDRESS",
         "BIN_UUID",

@@ -342,6 +342,10 @@ export default function EnhancedTable() {
             headCells={headCells}
             setHeadCells={setHeadCells}
             selected={selected}
+            page={page}
+            order={order}
+            orderBy={orderBy}
+            rowsPerPage={rowsPerPage}
           />
           <TableContainer>
             <Table
@@ -478,7 +482,11 @@ function EnhancedTableToolbar(props) {
     headCells,
     setHeadCells,
     selected,
-    rows
+    rows,
+    page,
+    order,
+    orderBy,
+    rowsPerPage
   } = props;
   const [allEvents, setAllEvents] = React.useState(false);
 
@@ -538,6 +546,9 @@ function EnhancedTableToolbar(props) {
           offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
           export: allEvents ? 'queue' : undefined,
           file_format: type,
+          page: page,
+          order: order,
+          sort: orderBy,
           columns_headers: [...headers,
             "ADDRESS",
             "BIN_UUID",
@@ -550,7 +561,7 @@ function EnhancedTableToolbar(props) {
             "BIN_SIZE",
             "BIN_SIZE_URL",
             "BIN_CAPACITY",
-            "BIN_CAPACITY_URL"
+            "BIN_CAPACITY_URL",
           ]
 
         },
@@ -690,9 +701,14 @@ function EnhancedTableToolbar(props) {
 
 
         </Stack>
-
       </FormGroup>
-      <Share allEvents={allEvents} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells} rows={rows} />
+      <Share allEvents={allEvents} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells}
+        rows={rows}
+        page={page}
+        order={order}
+        sort={orderBy}
+        rowsPerPage={rowsPerPage}
+      />
 
       <Button variant="outlined" sx={{ ml: 2 }}
         onClick={() => generateDoc('pdf')}
