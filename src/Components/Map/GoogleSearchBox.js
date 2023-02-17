@@ -72,7 +72,7 @@ import React, { useEffect } from "react";
 //     </>)
 // });
 
-className GoogleSearchBox extends React.Component {
+class GoogleSearchBox extends React.Component {
   constructor(props) {
     super(props);
     this.autocompleteInput = React.createRef();
