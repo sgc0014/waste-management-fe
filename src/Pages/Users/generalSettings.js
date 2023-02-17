@@ -68,6 +68,7 @@ const GeneralSettings = () => {
   const [countryOptions, setCountryOptions] = useState([]);
   const [CompanyTimezone, setCompanyTimezone] = useState("");
   const [timezoneOptions, setTimezoneOptions] = useState([]);
+  const [companyData, setCompanyData]= useState({});
   const [stateOptions, setStateOptions] = useState([]);
   const [cityOptions, setCityOptions] = useState([]);
   const [intial, setInitial] = useState(true);
@@ -122,8 +123,9 @@ const GeneralSettings = () => {
   }, [CompanyCountry]);
 
   useEffect(() => {
+    console.log({ role: localStorage.getItem("role"), MyContracts });
     if (Object.keys(MyContracts).includes("id") && intial) {
-      setCompanyName(MyContracts?.contract_name);
+      !isAdmin && setCompanyName(MyContracts?.contract_name);
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
       setInitial(false);
@@ -149,10 +151,11 @@ const GeneralSettings = () => {
         companyDetails || {};
       setCompanyAddress(address);
       setCompanyCity(city);
-      setCompanyName(company_name);
+      isAdmin && setCompanyName(company_name);
       setCompanyCountry(country);
       setCompanyState(state);
       setCompanyTimezone(time_zone);
+      setCompanyData(companyDetails);
     }
   }, [companyDetails]);
 
@@ -272,7 +275,15 @@ const GeneralSettings = () => {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
   const setInVal = () => {
-    dispatch(getCompanyDetail(user_id));
+    let { address, city, company_name, country, state, time_zone } =
+      companyData;
+    setCompanyAddress(address);
+    setCompanyCity(city);
+    isAdmin && setCompanyName(company_name);
+    setCompanyCountry(country);
+    setCompanyState(state);
+    setCompanyTimezone(time_zone);
+    setCompanyData(companyDetails);
   }
   return (
     <LayoutContainer>

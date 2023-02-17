@@ -67,6 +67,7 @@ const Profile = (props) => {
     singleInvitedServiceProviderAdmin
   } = useSelector((state) => state.contractReducer);
   const { AuthData, userProfile, successUpdateProfile } = useSelector((state) => state.authReducer);
+  const [userData, setUserData]=useState({});
   const { user_id } = AuthData || {};
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -145,6 +146,7 @@ const Profile = (props) => {
       setEmail(email);
       setPhone(phone);
       // setRole(role);
+      setUserData(userProfile);
       setUserProfileImage(profile_image);
     }     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userProfile]);
@@ -153,7 +155,13 @@ const Profile = (props) => {
     dispatch(deleteSingleUser(userId));
   };
   const setInVal=()=>{
-    dispatch(getProfileDetails(user_id));    
+    let { first_name, last_name, email, phone, profile_image } =
+        userData || {};
+    setFirstName(first_name);
+    setLastName(last_name);
+    setEmail(email);
+    setPhone(phone);
+    setUserProfileImage(profile_image); 
   }
   useEffect(() => {
     if (successDeleteUser === 204) {
