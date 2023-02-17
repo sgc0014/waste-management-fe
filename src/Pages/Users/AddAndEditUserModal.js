@@ -21,6 +21,7 @@ export const AddAndEditUserModal = ({
   const [ChangePassword, setChangePassword] = useState(false);
   const [PasswordComplexity, setPasswordComplexity] = useState(false);
   const [Customer, setCustomer] = useState([]);
+  const [customerID, setCustomerID]= useState();
   const { allRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
@@ -34,10 +35,11 @@ export const AddAndEditUserModal = ({
       setPasswordComplexity(singleUserForEdit.password_complexity);
       setChangePassword(singleUserForEdit.change_password);
       let customerData=[];
-      customerData.push(
+      customerData.push(singleUserForEdit?.customer);
+      setCustomer(customerData);
+      setCustomerID(
         singleUserForEdit?.customer?.id && singleUserForEdit?.customer?.id
       );
-      setCustomer(customerData);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleUserForEdit]);
 
@@ -120,9 +122,8 @@ export const AddAndEditUserModal = ({
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
     };
-    if(Customer.length>0)
-    {
-      createData["customer"]= Customer[0];
+    if (customerID) {
+      createData["customer"] = customerID;
     }
     dispatch(updateSingleUser(ActionId, createData));
   };
@@ -138,8 +139,8 @@ export const AddAndEditUserModal = ({
           {ActionType === "invite"
             ? "Invite New User"
             : ActionType === "edit"
-              ? "Edit User"
-              : "Add New User"}
+            ? "Edit User"
+            : "Add New User"}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -318,8 +319,8 @@ export const AddAndEditUserModal = ({
             {ActionType === "invite"
               ? "Invite"
               : ActionType === "edit"
-                ? "Update"
-                : "Create"}
+              ? "Update"
+              : "Create"}
           </button>
         </div>
       </Modal.Footer>
