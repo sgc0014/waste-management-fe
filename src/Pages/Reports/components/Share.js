@@ -83,9 +83,9 @@ function SimpleDialog(props) {
               label="Age"
               onChange={handleChange}
             >
-              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
-              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
               <MenuItem value={'xls'}>Share as .XLS</MenuItem>
+              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
+              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
             </Select>
             <Button
               sx={{
@@ -114,7 +114,13 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function Share({ filterParamsData, selected, rows, headCells, allEvents }) {
+export default function Share({ filterParamsData, selected, rows, headCells, allEvents,
+  page,
+  order,
+  sort,
+  rowsPerPage,
+  detailedReports
+}) {
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState('');
   const [type, setType] = React.useState('csv');
@@ -143,44 +149,38 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         :
         undefined;
 
-    const headers = headCells.map(el => {
-      if (el?.id.includes('EVENT_ID')) {
-        return {
-          ...el,
-          id: 'LIFT_ID'
-        }
-      }
-      if (el?.id.includes('PLATE_ID')) {
-        return {
-          ...el,
-          id: 'LICENSE_PLATE_ID'
-        }
-      }
-      if (el?.id.includes('START_TIME')) {
-        return {
-          ...el,
-          id: 'EVENT_START'
-        }
-      }
-      if (el?.id.includes('END_TIME')) {
-        return {
-          ...el,
-          id: 'EVENT_END'
-        }
-      }
-      return el
-    })
-      .filter(el => el?.visible).map(elem => elem?.id)
-    const finalQuery = {
-      ...filterQueryParams,
-      event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-      export: allEvents ? 'queue' : undefined,
-      offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
+    // const headers = headCells.map(el => {
+    //   if (el?.id.includes('EVENT_ID')) {
+    //     return {
+    //       ...el,
+    //       id: 'LIFT_ID'
+    //     }
+    //   }
+    //   if (el?.id.includes('PLATE_ID')) {
+    //     return {
+    //       ...el,
+    //       id: 'LICENSE_PLATE_ID'
+    //     }
+    //   }
+    //   if (el?.id.includes('START_TIME')) {
+    //     return {
+    //       ...el,
+    //       id: 'EVENT_START'
+    //     }
+    //   }
+    //   if (el?.id.includes('END_TIME')) {
+    //     return {
+    //       ...el,
+    //       id: 'EVENT_END'
+    //     }
+    //   }
+    //   return el
+    // })
+    //   .filter(el => el?.visible).map(elem => elem?.id)
+    let headers = []
 
-      type: 'email',
-      file_format: type,
-      email,
-      columns_headers: [...headers,
+    if (!detailedReports) {
+      headers = ['LIFT_ID', 'LICENSE_PLATE_ID', 'EVENT_START', 'EVENT_END', 'CITY', 'ZONE', 'TOTAL_BINS',
         "ADDRESS",
         "BIN_UUID",
         "LIFT_STATUS",
@@ -194,6 +194,21 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "BIN_CAPACITY",
         "BIN_CAPACITY_URL"
       ]
+    } else {
+      headers = ['LIFT_ID', 'CITY', 'ZONE', 'LICENSE_PLATE_ID', 'EVENT_START']
+    }
+    const finalQuery = {
+      ...filterQueryParams,
+      event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
+      export: allEvents ? 'queue' : undefined,
+      offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
+      type: 'email',
+      file_format: type,
+      email,
+      page,
+      order,
+      sort,
+      columns_headers: headers
 
     }
 
@@ -215,7 +230,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         variant="contained"
         onClick={handleClickOpen}
         endIcon={<ShareIcon />}
-        sx={{ ml: 2 }}
+        sx={{ ml: '8px' }}
       >
         Share
       </Button>

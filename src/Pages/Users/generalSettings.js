@@ -24,6 +24,8 @@ import {
   getCountryInfo,
   GetContractMapCoverage,
   GetContractGeneralSetting,
+  getStateByCountryInfo,
+  getCityByStateInfo,
 } from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -41,6 +43,8 @@ const GeneralSettings = () => {
   const {
     MyContracts,
     countryData,
+    stateData,
+    cityData,
     GeneralSettingByContract,
     MapCoverageByContract,
   } = useSelector((state) => state.contractReducer);
@@ -64,6 +68,9 @@ const GeneralSettings = () => {
   const [countryOptions, setCountryOptions] = useState([]);
   const [CompanyTimezone, setCompanyTimezone] = useState("");
   const [timezoneOptions, setTimezoneOptions] = useState([]);
+  const [companyData, setCompanyData]= useState({});
+  const [stateOptions, setStateOptions] = useState([]);
+  const [cityOptions, setCityOptions] = useState([]);
   const [intial, setInitial] = useState(true);
   const isAdmin = (localStorage.getItem("role") === 'admin');
 
@@ -80,9 +87,33 @@ const GeneralSettings = () => {
   }, []);
 
   useEffect(() => {
+    if (CompanyCountry) {
+      dispatch(getStateByCountryInfo(CompanyCountry));
+    }
+  }, [CompanyCountry])
+
+  useEffect(() => {
     setCountryOptions(countryData);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [countryData]);
+
+  useEffect(() => {
+    if (CompanyState) {
+      dispatch(getCityByStateInfo(CompanyState, CompanyCountry));
+    }
+  }, [CompanyState]);
+
+  useEffect(() => {
+    if (stateData && stateData.length) {
+      setStateOptions(stateData)
+    }
+  }, [stateData])
+
+  useEffect(() => {
+    if (cityData && cityData.length) {
+      setCityOptions(cityData)
+    }
+  }, [cityData])
 
   useEffect(() => {
     let selectedCity = countryData?.find((x) => x.name === CompanyCountry);
@@ -92,8 +123,9 @@ const GeneralSettings = () => {
   }, [CompanyCountry]);
 
   useEffect(() => {
+    console.log({ role: localStorage.getItem("role"), MyContracts });
     if (Object.keys(MyContracts).includes("id") && intial) {
-      setCompanyName(MyContracts?.contract_name);
+      !isAdmin && setCompanyName(MyContracts?.contract_name);
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
       setInitial(false);
@@ -119,10 +151,11 @@ const GeneralSettings = () => {
         companyDetails || {};
       setCompanyAddress(address);
       setCompanyCity(city);
-      setCompanyName(company_name);
+      isAdmin && setCompanyName(company_name);
       setCompanyCountry(country);
       setCompanyState(state);
       setCompanyTimezone(time_zone);
+      setCompanyData(companyDetails);
     }
   }, [companyDetails]);
 
@@ -242,7 +275,15 @@ const GeneralSettings = () => {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
   const setInVal = () => {
-    dispatch(getCompanyDetail(user_id));
+    let { address, city, company_name, country, state, time_zone } =
+      companyData;
+    setCompanyAddress(address);
+    setCompanyCity(city);
+    isAdmin && setCompanyName(company_name);
+    setCompanyCountry(country);
+    setCompanyState(state);
+    setCompanyTimezone(time_zone);
+    setCompanyData(companyDetails);
   }
   return (
     <LayoutContainer>
@@ -292,16 +333,22 @@ const GeneralSettings = () => {
                           <Form.Select
                             aria-label="Default select example"
                             value={CompanyCountry}
-                            onChange={(e) => setCompanyCountry(e.target.value)}
+                            onChange={(e) => {
+                              setCompanyCountry(e.target.value)
+                              setCompanyState("");
+                              setStateOptions([]);
+                              setCompanyCity("");
+                              setCityOptions([]);
+                            }}
                             disabled={localStorage.getItem("role") !== "admin"}
                           >
                             <option value="">Open this select menu</option>
                             {countryOptions?.map((country, index) => (
                               <option
-                                value={country?.name}
+                                value={country?.country}
                                 selected={index == CompanyCountry}
                               >
-                                {country?.name} ({country?.alpha2Code})
+                                {country?.country} ({country?.code})
                               </option>
                             ))}
                           </Form.Select>
@@ -325,8 +372,14 @@ const GeneralSettings = () => {
                             disabled={!isAdmin}
                           >
                             <option>Select State/Province</option>
-                            <option value="Gujarat">Gujarat</option>
-                            <option value="Maharashtra">Maharashtra</option>
+                            {stateOptions?.map((state, index) => (
+                              <option
+                                value={state}
+                                selected={index === CompanyState}
+                              >
+                                {state}
+                              </option>
+                            ))}
                           </Form.Select>
                         </Col>
                       </Col>
@@ -348,8 +401,14 @@ const GeneralSettings = () => {
                             disabled={!isAdmin}
                           >
                             <option>Select City</option>
-                            <option value="3">Surat</option>
-                            <option value="1">Mumbai</option>
+                            {cityOptions?.map((city, index) => (
+                              <option
+                                value={city}
+                                selected={index === CompanyCity}
+                              >
+                                {city}
+                              </option>
+                            ))}
                           </Form.Select>
                         </Col>
                       </Col>

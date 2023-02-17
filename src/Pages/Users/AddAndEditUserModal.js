@@ -33,6 +33,11 @@ export const AddAndEditUserModal = ({
       setRole(singleUserForEdit?.role?.id);
       setPasswordComplexity(singleUserForEdit.password_complexity);
       setChangePassword(singleUserForEdit.change_password);
+      let customerData=[];
+      customerData.push(
+        singleUserForEdit?.customer?.id && singleUserForEdit?.customer?.id
+      );
+      setCustomer(customerData);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleUserForEdit]);
 
@@ -105,16 +110,20 @@ export const AddAndEditUserModal = ({
     if (requiredCheck) {
       return false;
     }
+    
     const createData = {
       first_name: FirstName,
       last_name: LastName,
       email: Email,
-      customer: Customer.length > 0 ? Customer.at(0).id : null,
       // password: Password,
       role: Role,
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
     };
+    if(Customer.length>0)
+    {
+      createData["customer"]= Customer[0];
+    }
     dispatch(updateSingleUser(ActionId, createData));
   };
 
@@ -129,8 +138,8 @@ export const AddAndEditUserModal = ({
           {ActionType === "invite"
             ? "Invite New User"
             : ActionType === "edit"
-            ? "Edit User"
-            : "Add New User"}
+              ? "Edit User"
+              : "Add New User"}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -309,8 +318,8 @@ export const AddAndEditUserModal = ({
             {ActionType === "invite"
               ? "Invite"
               : ActionType === "edit"
-              ? "Update"
-              : "Create"}
+                ? "Update"
+                : "Create"}
           </button>
         </div>
       </Modal.Footer>

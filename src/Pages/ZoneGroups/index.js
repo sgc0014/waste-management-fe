@@ -142,7 +142,7 @@ function ZoneGroup() {
             }
           });
         });
-      setEditCustomers(temp);
+      setEditCustomers(SingleZoneGroup.customer);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SingleZoneGroup]);
   //End Location Type Group Edit
@@ -170,7 +170,7 @@ function ZoneGroup() {
       name: EditZoneGroupName,
       description: EditZoneGroupDesc,
       zones: tempZoneGroup,
-      customer: tempCustomers,
+      ...(tempCustomers && tempCustomers.length && { customer: tempCustomers }),
     };
     dispatch(updateZoneGroup(insertData, locationTypeGroupEditId));
   };
