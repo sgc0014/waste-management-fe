@@ -123,7 +123,7 @@ const CustomMarker = (props) => {
               : '',
         binCount: data?.BIN_UNIQUE,
 
-        img_url: data?.PIC_URL
+        img_url: data?.PREVIEW_PIC_URL
       };
     }
     return null;

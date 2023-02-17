@@ -83,9 +83,9 @@ function SimpleDialog(props) {
               label="Age"
               onChange={handleChange}
             >
-              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
-              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
               <MenuItem value={'xls'}>Share as .XLS</MenuItem>
+              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
+              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
             </Select>
             <Button
               sx={{
