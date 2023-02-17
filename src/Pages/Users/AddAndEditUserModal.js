@@ -21,6 +21,7 @@ export const AddAndEditUserModal = ({
   const [ChangePassword, setChangePassword] = useState(false);
   const [PasswordComplexity, setPasswordComplexity] = useState(false);
   const [Customer, setCustomer] = useState([]);
+  const [customerID, setCustomerID]= useState();
   const { allRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
@@ -33,6 +34,12 @@ export const AddAndEditUserModal = ({
       setRole(singleUserForEdit?.role?.id);
       setPasswordComplexity(singleUserForEdit.password_complexity);
       setChangePassword(singleUserForEdit.change_password);
+      let customerData=[];
+      customerData.push(singleUserForEdit?.customer);
+      setCustomer(customerData);
+      setCustomerID(
+        singleUserForEdit?.customer?.id && singleUserForEdit?.customer?.id
+      );
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleUserForEdit]);
 
@@ -105,16 +112,19 @@ export const AddAndEditUserModal = ({
     if (requiredCheck) {
       return false;
     }
+    
     const createData = {
       first_name: FirstName,
       last_name: LastName,
       email: Email,
-      customer: Customer.length > 0 ? Customer.at(0).id : null,
       // password: Password,
       role: Role,
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
     };
+    if (customerID) {
+      createData["customer"] = customerID;
+    }
     dispatch(updateSingleUser(ActionId, createData));
   };
 
@@ -293,7 +303,7 @@ export const AddAndEditUserModal = ({
         <div className="model-footer-right">
           <button
             type="button"
-            class="zone-btn-save btn"
+            className="zone-btn-save btn"
             onClick={() => {
               if (
                 ActionType === "add" ||

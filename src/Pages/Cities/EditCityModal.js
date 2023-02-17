@@ -56,8 +56,13 @@ export const EditCityModal = ({
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
-      customer: tempCustomers,
     };
+
+    if(tempCustomers.length>0)
+    {
+      cityData["customer"] = tempCustomers;
+    }
+    
     validateStatus && dispatch(updateCityDetails(ActionId, cityData));
   };
   const handleCityName = (event) => {
@@ -123,7 +128,7 @@ export const EditCityModal = ({
                   value={CityLocation}
                 />
                 {AutocompleteList.length > 0 ? (
-                  <div class="dropdowndiv">
+                  <div className="dropdowndiv">
                     <ul className="dropdowndivul">
                       {AutocompleteList.map((todo) => {
                         return (

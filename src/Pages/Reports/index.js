@@ -489,6 +489,8 @@ function EnhancedTableToolbar(props) {
     rowsPerPage
   } = props;
   const [allEvents, setAllEvents] = React.useState(false);
+  const [detailedReports, setDetailedReports] = React.useState(true);
+
 
   const generateDoc = async (type) => {
     setLoading(true)
@@ -509,35 +511,56 @@ function EnhancedTableToolbar(props) {
         )
         :
         undefined;
-    const headers = headCells.map(el => {
-      if (el?.id.includes('EVENT_ID')) {
-        return {
-          ...el,
-          id: 'LIFT_ID'
-        }
-      }
-      if (el?.id.includes('PLATE_ID')) {
-        return {
-          ...el,
-          id: 'LICENSE_PLATE_ID'
-        }
-      }
-      if (el?.id.includes('START_TIME')) {
-        return {
-          ...el,
-          id: 'EVENT_START'
-        }
-      }
-      if (el?.id.includes('END_TIME')) {
-        return {
-          ...el,
-          id: 'EVENT_END'
-        }
-      }
-      return el
-    })
-      .filter(el => el?.visible).map(elem => elem?.id)
-    console.log('filterQueryParams', filterQueryParams)
+    // const headers = headCells.map(el => {
+    //   if (el?.id.includes('EVENT_ID')) {
+    //     return {
+    //       ...el,
+    //       id: 'LIFT_ID'
+    //     }
+    //   }
+    //   if (el?.id.includes('PLATE_ID')) {
+    //     return {
+    //       ...el,
+    //       id: 'LICENSE_PLATE_ID'
+    //     }
+    //   }
+    //   if (el?.id.includes('START_TIME')) {
+    //     return {
+    //       ...el,
+    //       id: 'EVENT_START'
+    //     }
+    //   }
+    //   if (el?.id.includes('END_TIME')) {
+    //     return {
+    //       ...el,
+    //       id: 'EVENT_END'
+    //     }
+    //   }
+    //   return el
+    // })
+    //   .filter(el => el?.visible).map(elem => elem?.id)
+    // console.log('filterQueryParams', filterQueryParams)
+
+    let headers = []
+
+    if (!detailedReports) {
+      headers = ['LIFT_ID', 'LICENSE_PLATE_ID', 'EVENT_START', 'EVENT_END', 'CITY', 'ZONE', 'TOTAL_BINS',
+        "ADDRESS",
+        "BIN_UUID",
+        "LIFT_STATUS",
+        "PIC_URL",
+        "BIN_POSITION",
+        "BIN_POSITION_URL",
+        "BIN_COLOR",
+        "BIN_COLOR_URL",
+        "BIN_SIZE",
+        "BIN_SIZE_URL",
+        "BIN_CAPACITY",
+        "BIN_CAPACITY_URL"
+      ]
+    } else {
+      headers = ['LIFT_ID', 'CITY', 'ZONE', 'LICENSE_PLATE_ID', 'EVENT_START']
+    }
     axios1
       .post('/api/get_doc_v2',
         {
@@ -549,20 +572,7 @@ function EnhancedTableToolbar(props) {
           page: page,
           order: order,
           sort: orderBy,
-          columns_headers: [...headers,
-            "ADDRESS",
-            "BIN_UUID",
-            "LIFT_STATUS",
-            "PIC_URL",
-            "BIN_POSITION",
-            "BIN_POSITION_URL",
-            "BIN_COLOR",
-            "BIN_COLOR_URL",
-            "BIN_SIZE",
-            "BIN_SIZE_URL",
-            "BIN_CAPACITY",
-            "BIN_CAPACITY_URL",
-          ]
+          columns_headers: headers
 
         },
         { responseType: allEvents ? 'json' : 'blob' }
@@ -692,6 +702,24 @@ function EnhancedTableToolbar(props) {
         </Box>
       </Popover>
       <div style={{ flexGrow: 1 }} />
+      {/* <FormGroup>
+        <Stack direction="row" spacing={1} alignItems="center">
+          <Typography fontSize={'small'}> Summary Reports</Typography>
+
+          <CustomSwitch checked={detailedReports} onChange={() => {
+            console.log('detailedReports', detailedReports)
+            setDetailedReports(!detailedReports)
+          }} inputProps={{ 'aria-label': 'ant design' }} />
+          <Typography fontSize={'small'}> Detailed Reports</Typography>
+
+        </Stack>
+      </FormGroup>
+      <Box
+        width={'1px'}
+        height={'20px'}
+        bgcolor={'black'}
+        m={'0 8px'}>
+      </Box> */}
       <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
           <Typography fontSize={'small'}> Page events</Typography>
@@ -702,12 +730,14 @@ function EnhancedTableToolbar(props) {
 
         </Stack>
       </FormGroup>
+
       <Share allEvents={allEvents} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells}
         rows={rows}
         page={page}
         order={order}
         sort={orderBy}
         rowsPerPage={rowsPerPage}
+        detailedReports={detailedReports}
       />
 
       {/* <Button variant="outlined" sx={{ ml: 2 }}

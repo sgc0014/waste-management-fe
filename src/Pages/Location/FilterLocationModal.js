@@ -62,14 +62,14 @@ export default function FilterLocationModel(props) {
         <div className="model-footer-right">
           <button
             type="button"
-            class="btn-null btn"
+            className="btn-null btn"
             onClick={() => props?.resetFilter()}
           >
             Cancel
           </button>
           <button
             type="button"
-            class="btn-fill btn"
+            className="btn-fill btn"
             onClick={() => props?.applyFilter()}
           >
             Apply
