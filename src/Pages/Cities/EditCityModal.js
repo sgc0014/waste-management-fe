@@ -54,8 +54,13 @@ export const EditCityModal = ({
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
-      customer: tempCustomers,
     };
+
+    if(tempCustomers.length>0)
+    {
+      cityData["customer"] = tempCustomers;
+    }
+    
     validateStatus && dispatch(updateCityDetails(ActionId, cityData));
   };
   const handleCityName = (event) => {
