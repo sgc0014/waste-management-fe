@@ -126,7 +126,7 @@ const Zones = () => {
       allCustomer?.results?.forEach((data) => {
         temp.push({
           id: data.id,
-          name: data.customer_name,
+          customer_name: data.customer_name,
         });
       });
       setCustomersOptions(temp);
@@ -200,21 +200,20 @@ const Zones = () => {
         });
       setEditSelectedVehicle(tempVehicles);
       let tempVehicleGroups = [];
-      singleZone?.vehiclesGroups &&
-        singleZone?.vehiclesGroups.forEach((customerdata) => {
-          allVehicleGroup?.results?.forEach((data) => {
-            if (data.id === customerdata) {
-              tempVehicleGroups.push({
-                id: data.id,
-                name: data.vehicle_group_name,
-              });
-            }
-          });
+      singleZone?.vehicle_groups?.forEach((id) => {
+        allVehicleGroup?.results?.forEach((data) => {
+          if (data.id === id) {
+            tempVehicleGroups.push({
+              id: data.id,
+              name: data.vehicle_group_name,
+            });
+          }
         });
+      });
       seteditSelectedVehicleGroups(tempVehicleGroups);
       dispatch(handleShowLoader(false));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [singleZone]);
+  }, [singleZone, allVehicle, allVehicleGroup]);
 
   const handleEditZoneClose = () => {
     setZoneEdit(false);
@@ -279,7 +278,7 @@ const Zones = () => {
             if (data.id === customerdata.id) {
               tempCustomers.push({
                 id: data.id,
-                name: data.customer_name,
+                customer_name: data.customer_name,
               });
             }
           });

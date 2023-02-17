@@ -379,7 +379,7 @@ function ZoneGroup() {
     allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
-        name: data.customer_name,
+        customer_name: data.customer_name,
       });
     });
     setCustomersOptions(temp);
