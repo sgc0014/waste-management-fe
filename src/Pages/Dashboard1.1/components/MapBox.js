@@ -67,6 +67,7 @@ const Content = styled((props) => {
 }));
 
 const CustomMarker = (props) => {
+  const { selectLiftStatusOptions } = useSelector(state => state?.filterReducer)
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
   const [finalData, setFinalData] = React.useState(null);
 
@@ -128,9 +129,15 @@ const CustomMarker = (props) => {
     }
     return null;
   };
+
   const fetchMarkerData = async (id, hover) => {
     try {
-      const { data } = await axios1.get(`/api/preview_bin/${id}`);
+      const liftStatus = !!selectLiftStatusOptions.length
+        ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
+        : 'BEGIN';
+      const { data } = await axios1.get(`/api/preview_bin/${id}`, {
+        params: { preview_bin_lift_status: liftStatus }
+      });
       setLoading(false);
       if (!isEmpty(data)) {
         setFinalData(formatPopupData(data[0]));
