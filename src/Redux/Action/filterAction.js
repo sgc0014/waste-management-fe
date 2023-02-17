@@ -612,7 +612,6 @@ export const filterStart = () => async (dispatch, getState) => {
 
         return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
       })
-    console.log('finalData', finalData)
 
     dispatch(fetchMapCluster(finalData));
 

@@ -839,7 +839,7 @@ function Customers() {
                             <div className="model-footer-right">
                               <button
                                 type="button"
-                                class="btn-null btn"
+                                className="btn-null btn"
                                 onClick={() => setFilterModal(false)}
                               >
                                 {" "}
@@ -847,7 +847,7 @@ function Customers() {
                               </button>
                               <button
                                 type="button"
-                                class="btn-fill btn"
+                                className="btn-fill btn"
                                 onClick={() => applyFilter()}
                               >
                                 Apply
@@ -946,7 +946,7 @@ function Customers() {
                               <td>{data?.customer_type?.name}</td>
                               <td>
                                 {data.city.length > 0 ? (
-                                  <span class="table-badge">
+                                  <span className="table-badge">
                                     {data?.city?.map((singleZone) => (
                                       <>
                                         {singleZone.name}

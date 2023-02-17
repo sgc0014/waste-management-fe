@@ -85,11 +85,11 @@ export const FilterCityModal = ({
       <div className="filter-footer modal-footer">
         <div className="model-footer-left"></div>
         <div className="model-footer-right">
-          <button type="button" class="btn-null btn" onClick={onHide}>
+          <button type="button" className="btn-null btn" onClick={onHide}>
             {" "}
             Cancel{" "}
           </button>
-          <button type="button" class="btn-fill btn" onClick={applyFilter}>
+          <button type="button" className="btn-fill btn" onClick={applyFilter}>
             Apply
           </button>
         </div>

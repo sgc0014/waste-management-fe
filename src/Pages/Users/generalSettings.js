@@ -463,12 +463,12 @@ const GeneralSettings = () => {
                     <div className="profile_page_button setting-page-btn">
                       <button
                         type="button"
-                        class="zone-btn-save btn"
+                        className="zone-btn-save btn"
                         onClick={() => handleUpdateCompanyDetails()}
                       >
                         Save
                       </button>
-                      {/* <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
+                      {/* <button type="button" className="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
                       {/* <Button variant="" className="btn-delete-settings">
                       Delete
                     </Button> */}
