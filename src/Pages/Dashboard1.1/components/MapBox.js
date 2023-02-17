@@ -123,7 +123,7 @@ const CustomMarker = (props) => {
               : '',
         binCount: data?.BIN_UNIQUE,
 
-        img_url: data?.PIC_URL
+        img_url: data?.PREVIEW_PIC_URL
       };
     }
     return null;
@@ -539,7 +539,7 @@ export default function MapBox() {
           </Typography>
         </Grid>
         <Grid item xs={6} md={1}>
-          {/* <MapFilter showPolygon={showPolygon} setShowPolygon={setShowPolygon} map={map} setZoom={setZoom} /> */}
+          <MapFilter showPolygon={showPolygon} setShowPolygon={setShowPolygon} map={map} setZoom={setZoom} />
 
         </Grid>
       </Grid>
@@ -555,7 +555,7 @@ export default function MapBox() {
         >
           <Box bgcolor={'white'} display={'flex'} justifyContent={'start'} p={'10px'}>
 
-            {/* <PlacesWithStandaloneSearchBox handleGetCity={handleGetCity} isLoaded={isLoaded} /> */}
+            <PlacesWithStandaloneSearchBox handleGetCity={handleGetCity} isLoaded={isLoaded} />
           </Box>
           {mapLoading && (
             <Box
