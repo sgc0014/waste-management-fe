@@ -345,10 +345,10 @@ const GeneralSettings = () => {
                             <option value="">Open this select menu</option>
                             {countryOptions?.map((country, index) => (
                               <option
-                                value={country?.country}
+                                value={country?.name}
                                 selected={index == CompanyCountry}
                               >
-                                {country?.country} ({country?.code})
+                                {country?.name} ({country?.alpha2Code})
                               </option>
                             ))}
                           </Form.Select>

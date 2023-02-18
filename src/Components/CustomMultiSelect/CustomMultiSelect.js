@@ -76,8 +76,8 @@ const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () =>
                                 options && options?.length > 0 &&
                                 options?.map((option, index) => {
                                     if (option?.hasOwnProperty(displayValue) &&
-                                        option[displayValue]?.toLowerCase().includes(searchString?.toLocaleLowerCase())
-                                        && Array?.isArray(selectedValues) && !selectedValues?.some((x) => x.id === option?.id)) {
+                                        option?.[displayValue]?.toLowerCase().includes(searchString?.toLocaleLowerCase())
+                                        && Array?.isArray(selectedValues) && !selectedValues?.some((x) => x?.id === option?.id)) {
                                         return (
                                             <span key={index} onClick={() => hanldeSelect(option)}> {option[displayValue]}</span>
                                         )

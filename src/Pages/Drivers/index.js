@@ -114,6 +114,11 @@ function Drivers() {
   const { total = 0, page = 1 } = allDrivers
 
   useEffect(() => {
+    dispatch(getAllVehicles());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+  },[])
+
+  useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
     setPaginationMode("search")
     // dispatch(getAllVehicles());
@@ -159,9 +164,14 @@ function Drivers() {
     DriverData.vehicle = tempVehicle;
 
     let tempCusomer = [];
-    EditDriverCustomer &&
-      EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
+    if(!CheckIsItAccessible("assignCustomer", "customer")) {
+      singleDriver?.customer?.map((data) => tempCusomer.push(data.id));
+    } else {
+    EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
+    }
+    if(tempCusomer.length) {
     DriverData.customer = tempCusomer;
+    }
     setEditDriverModalShow(false);
     setViewDriverModalShow(false);
     dispatch(updateSingleDriver(id, DriverData));
@@ -241,7 +251,7 @@ function Drivers() {
 
     setDriverID(driver_id);
     dispatch(getSingleDriver(driver_id));
-    dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
   };
 
   useEffect(() => {
@@ -508,7 +518,7 @@ function Drivers() {
   const handleShowFilter = () => {
     if (!showFilterModal1) {
       setShowFilterModal1(true);
-      dispatch(getAllCustomers());
+      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
       dispatch(getAllVehicles())
       dispatch(getAllCreatedByOfDriver())
     } else setShowFilterModal1(false);
@@ -740,8 +750,6 @@ function Drivers() {
                               work_status: "Off Work",
                               vehicle: [],
                             });
-                            dispatch(getAllVehicles());
-                            dispatch(getAllCustomers());
                           }}
                         >
                           <MdOutlineAdd /> Add Driver
