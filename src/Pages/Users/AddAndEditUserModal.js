@@ -73,7 +73,7 @@ export const AddAndEditUserModal = ({
       first_name: FirstName,
       last_name: LastName,
       email: Email,
-      customer: Customer.length > 0 ? Customer.at(0).id : null,
+      customer: Customer.length > 0 ? Customer?.[0]?.id : null,
       password: Password,
       role: Role,
       change_password: ChangePassword ? true : false,
@@ -101,10 +101,6 @@ export const AddAndEditUserModal = ({
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
-    // if (!Password) {
-    //   toast.error("Please Enter Password");
-    //   requiredCheck = true;
-    // }
     if (!Role) {
       toast.error("Please select role");
       requiredCheck = true;
@@ -122,10 +118,11 @@ export const AddAndEditUserModal = ({
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
     };
-    if (customerID) {
-      createData["customer"] = customerID;
+    if (Customer.length > 0) {
+      createData["customer"] = Customer?.[0]?.id 
     }
     dispatch(updateSingleUser(ActionId, createData));
+    onHide();
   };
 
   return (
