@@ -181,14 +181,13 @@ export const EditZone = ({
                 options={CustomersOptions}
                 displayValue="customer_name"
                 selectedValues={EditCustomers}
-                onSelect={(data) => setEditCustomers(data)}
-                onRemove={(data) => setEditCustomers(data)}
+                onSelect={setEditCustomers}
+                onRemove={setEditCustomers}
                 disable={!MapEditMode}
               />
             </Form.Group>
           ))
         }
-        {console.log({ MultipleVehicle, EditSelectedVehicle })}
         <Col lg={12}>
           <Form.Group
             className="my-3 zone-type-created add-location-field vehicle-label"
