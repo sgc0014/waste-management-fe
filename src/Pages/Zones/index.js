@@ -35,7 +35,7 @@ import { DeleteZonesModal } from "./DeleteZonesModal.js";
 import { ZoneList } from "./ZoneList.js";
 import { EditZone } from "./EditZone.js";
 import { AddZoneModal } from "./AddZoneModal.js";
-import { getZoneTypesListByCustomer } from './../../Redux/Action/zoneAction';
+import { getZoneTypesListByCustomer } from "./../../Redux/Action/zoneAction";
 
 const Zones = () => {
   const browserLocation = useLocation();
@@ -112,10 +112,13 @@ const Zones = () => {
     setZoneTypesName("");
     setZoneType("");
     setPolygonFeature([]);
-    if (SelectedVehicles && SelectedVehicles.length); setSelectedVehicles([]);
-    if (SelectedVehicleGroups && SelectedVehicleGroups.length) setSelectedVehicleGroups([]);
+    if (SelectedVehicles && SelectedVehicles.length);
+    setSelectedVehicles([]);
+    if (SelectedVehicleGroups && SelectedVehicleGroups.length)
+      setSelectedVehicleGroups([]);
     if (Customers && Customers.length) setCustomers([]);
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomers());
     dispatch(getZoneTypesList());
     handleShow();
   };
@@ -151,7 +154,6 @@ const Zones = () => {
     }
   }, [SuccessDeleteZone]);
 
-
   const handleEditPolygonCoordinates = (val) => {
     setEditPolygonFeature(val);
   };
@@ -163,7 +165,8 @@ const Zones = () => {
     setEditId(id);
     dispatch(getZoneTypesList());
     dispatch(getSingleZone(id));
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomers());
   };
 
   useEffect(() => {
@@ -213,7 +216,35 @@ const Zones = () => {
       seteditSelectedVehicleGroups(tempVehicleGroups);
       dispatch(handleShowLoader(false));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [singleZone, allVehicle, allVehicleGroup]);
+  }, [singleZone]);
+
+  useEffect(() => {
+    let tempVehicles = [];
+    singleZone?.vehicles &&
+      singleZone?.vehicles.forEach((customerdata) => {
+        allVehicle?.results?.forEach((data) => {
+          if (data.id === customerdata) {
+            tempVehicles.push({
+              id: data.id,
+              name: data.vehicle_name,
+            });
+          }
+        });
+      });
+    setEditSelectedVehicle(tempVehicles);
+    let tempVehicleGroups = [];
+    singleZone?.vehicle_groups?.forEach((id) => {
+      allVehicleGroup?.results?.forEach((data) => {
+        if (data.id === id) {
+          tempVehicleGroups.push({
+            id: data.id,
+            name: data.vehicle_group_name,
+          });
+        }
+      });
+    });
+    seteditSelectedVehicleGroups(tempVehicleGroups);
+  }, [allVehicle, allVehicleGroup, singleZone]);
 
   const handleEditZoneClose = () => {
     setZoneEdit(false);
@@ -253,7 +284,7 @@ const Zones = () => {
       name: EditZoneName,
       type: EditZoneType,
       vehicles: tempVehicles,
-      ...((tempCustomers && tempCustomers.length) && { customer: tempCustomers }),
+      ...(tempCustomers && tempCustomers.length && { customer: tempCustomers }),
       vehicle_groups: tempVehicleGroups,
     };
     dispatch(updateSingleZone(EditId, usersData));
@@ -364,7 +395,8 @@ const Zones = () => {
   const handleZoneFilterModal = () => {
     if (!ZoneFilterModal) {
       setZoneFilterModal(true);
-      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomers());
       dispatch(getAllCreatedByZone());
       dispatch(getZoneTypesList());
     } else setZoneFilterModal(false);
@@ -376,7 +408,7 @@ const Zones = () => {
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
     }
-  }, [Customers])
+  }, [Customers]);
 
   useEffect(() => {
     if (EditCustomers && EditCustomers.length) {
@@ -384,7 +416,7 @@ const Zones = () => {
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
     }
-  }, [EditCustomers])
+  }, [EditCustomers]);
 
   useLayoutEffect(() => {
     if (!(Customers.length || EditCustomers.length)) {
@@ -397,15 +429,15 @@ const Zones = () => {
 
   const showZoneModel = () => {
     setVisibilityZoneModal(true);
-  }
+  };
   const hideZoneModel = () => {
     setVisibilityZoneModal(false);
-  }
+  };
 
   const saveZoneDetails = () => {
     dispatch(getZoneList(1, PageSize));
     hideZoneModel();
-  }
+  };
 
   return (
     <LayoutContainer>
@@ -468,15 +500,14 @@ const Zones = () => {
                       )}
                     </div>
                   </div>
-                  {
-                    visibilityZoneModal &&
+                  {visibilityZoneModal && (
                     <AddZoneModal
                       visibility={visibilityZoneModal}
                       onHide={hideZoneModel}
                       onCancel={hideZoneModel}
                       onSave={saveZoneDetails}
                     />
-                  }
+                  )}
                 </div>
                 <ZoneList
                   allZone={allZone}
