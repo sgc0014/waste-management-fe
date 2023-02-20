@@ -136,6 +136,8 @@ function Vehicles() {
   const [singleVehicle, setSingleVehicle] = useState({});
   const [initial, setInitial] = useState(true);
 
+  const isCustomerAssign = CheckIsItAccessible("assignCustomer", "customer");
+
   const scheValue = {
     Sunday: { split: false, Checked: false, working_hours: [] },
     Monday: { split: false, Checked: false, working_hours: [] },
@@ -176,15 +178,16 @@ function Vehicles() {
   useEffect(() => {
     if (Object.keys(allVehicle).includes("results") && initial) {
       dispatch(getAllCreatedByVehicles());
-      dispatch(getAllCustomers());
-      dispatch(getAllCities());
       dispatch(getLocationTypesList());
-      dispatch(getLocationDetail());
-      dispatch(getAllVehicleTypes());
-      CheckIsItAccessible("assignCustomer", "customer") &&
+      if (CheckIsItAccessible("assignCustomer", "customer")) {
+        dispatch(getAllCustomers());
         dispatch(getAllCustomerNamesList());
-      dispatch(getZoneGroupList());
+      }
+      dispatch(getAllCities());
+      dispatch(getLocationDetail());
       dispatch(getZoneList());
+      dispatch(getAllVehicleTypes());
+      dispatch(getZoneGroupList());
       setInitial(false);
     }
   }, [allVehicle])
@@ -774,7 +777,9 @@ function Vehicles() {
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     const customerIds = selectedCustomerList.map((customer) => customer.id);
-    dispatch(getLocationByCustomer(customerIds.join(",")));
+    if (customerIds.length) {
+      dispatch(getLocationByCustomer(customerIds.join(",")));
+    }
     setVehicleCustomer(selectedCustomerList);
   };
 
@@ -784,6 +789,15 @@ function Vehicles() {
       dispatch(allZoneByCustomer(customerIds));
     }
   }, [VehicleCustomer])
+
+  const checkCustomerLinkedDisableField = () => {
+    if (ActionType === 'view') {
+      return true;
+    } else if (isCustomerAssign && !VehicleCustomer.length) {
+      return true;
+    }
+    return false;
+  }
 
   return (
     <LayoutContainer>
@@ -947,7 +961,7 @@ function Vehicles() {
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
                             // disablePreSelectedValues={ActionType === "view"}
-                            disable={ActionType === "view"}
+                            disabled={checkCustomerLinkedDisableField()}
                           />
                         </Form.Group>
                       </Col>
@@ -961,7 +975,7 @@ function Vehicles() {
                             onSelect={(data) => setVehicleZone(data)}
                             onRemove={(data) => setVehicleZone(data)}
                             // disablePreSelectedValues={ActionType === "view"}
-                            disable={ActionType === "view"}
+                            disabled={checkCustomerLinkedDisableField()}
                           />
                         </Form.Group>
                       </Col>
@@ -975,7 +989,7 @@ function Vehicles() {
                             onSelect={(data) => setVehicleLocation(data)}
                             onRemove={(data) => setVehicleLocation(data)}
                             // disablePreSelectedValues={ActionType === "view"}
-                            disable={ActionType === "view"}
+                            disabled={checkCustomerLinkedDisableField()}
                           />
                         </Form.Group>
                       </Col>
@@ -988,7 +1002,7 @@ function Vehicles() {
                             selectedValues={VehicleObject}
                             onSelect={(data) => setVehicleObject(data)}
                             onRemove={(data) => setVehicleObject(data)}
-                            disable={ActionType === "view"}
+                            disabled={checkCustomerLinkedDisableField()}
                           />
                         </Form.Group>
                       </Col>
