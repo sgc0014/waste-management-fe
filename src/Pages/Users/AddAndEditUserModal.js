@@ -134,7 +134,6 @@ export const AddAndEditUserModal = ({
   };
 
   useEffect(() => {
-    console.log("Customer--->", Customer);
     if (Customer.length > 0) {
       dispatch(getAllRoles(true));
     }
