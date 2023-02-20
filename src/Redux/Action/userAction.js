@@ -424,9 +424,13 @@ export const getPowerAPITokenResponse = (PowerBIData) => {
 };
 
 // Get all roles
-export const getAllRoles = () => (dispatch) =>
+export const getAllRoles = (customerSelected) => (dispatch) =>
   axios
-    .get("/contract/allRoles/")
+    .get(
+      customerSelected
+        ? `/contract/permittedRolestoAdd/?customer=true`
+        : `/contract/permittedRolestoAdd/`
+    )
     .then((response) => dispatch(getAllRolesResponse(response.data)));
 
 export const getAllRolesResponse = (allCustomers) => {
