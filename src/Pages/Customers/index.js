@@ -962,10 +962,10 @@ function Customers() {
                                 {/* Jhone | 23, street London +30 5678 445 454 */}
                                 {data.name} | {data.address} {data.mobile}
                               </td>
-                              <td>{data.created_by.email}</td>
+                              <td>{data?.created_by?.email}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updated_at).format(
+                                  {moment(data?.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
