@@ -4,7 +4,7 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
-
+import RoomIcon from '@mui/icons-material/Room';
 import {
   Autocomplete,
   ClickAwayListener, Divider, FormControl, FormLabel, TextField
@@ -20,8 +20,9 @@ import '../custom.css';
 import { IconButton, Popper } from '@mui/material';
 import { useState } from 'react';
 import { useEffect } from 'react';
-import { Check, Close, Search, Settings } from '@mui/icons-material';
+import { Check, Close, KeyboardArrowRight, Search, Settings } from '@mui/icons-material';
 import { styled } from '@mui/system';
+import VehicleList from './VehicleList';
 
 
 function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures }) {
@@ -217,6 +218,12 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   const id = openSetting ? 'simple-popper' : undefined;
 
   const searchSetting = [{ name: 'All', selected: true }, { name: 'City', selected: false }, { name: 'Address', selected: false }, { name: 'Zone', selected: false }, { name: 'Location', selected: false }, { name: 'Vehicle', selected: false }, { name: 'Container', selected: false }]
+
+  const [checked, setChecked] = useState(false);
+
+  const handleChangeCollapse = () => {
+    setChecked((prev) => !prev);
+  }
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box width={'34px'} height={'34px'} borderRadius={'6.14px'} bgcolor={'grey2.main'}>
@@ -253,7 +260,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
           }}
 
         >
-          <Box p={2}>
+          <Box width={'464px'} p={2}>
             <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
 
               <Typography >Filter map</Typography>
@@ -261,7 +268,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                 <Close fontSize='small' sx={{ fill: '#000' }} />
               </IconButton>
             </Box>
-            <Divider style={{ borderWidth: '1px' }} />
+            <Divider />
             <Box>
 
               {<Collapse in={value !== 0}>
@@ -285,7 +292,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                 </Tabs>
               </Collapse>
               }
-              <Divider style={{ borderWidth: '1px' }} />
+              <Divider />
               {value === 0 &&
                 <Box>
                   <Box display={'flex'} alignItems={'center'}>
@@ -331,17 +338,35 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                     </IconButton>
 
                   </Box>
-                  <Divider style={{ borderWidth: '1px' }} />
+                  <Divider />
+                  <Box display={'flex'} gap={'5px'} alignItems={'center'}>
+                    <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
+                      3  Results
+                    </Typography>
+                    <Box width={'4px'} borderRadius={'50%'} height={'4px'} bgcolor={'grey5.main'}></Box>
+                    <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
+                      City &gt; 1 item
+                    </Typography>
+                  </Box>
+                  <Box>
+                    <Box p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
+                      <Box display={'flex'} gap={'14px'} alignItems={'center'}>
+                        <RoomIcon sx={{ color: 'grey1.main' }} />
+                        <Typography>Haifa</Typography>
+                      </Box>
+                      <KeyboardArrowRight />
+                    </Box>
+                  </Box>
                 </Box>
               }
 
               <TabPanel value={value} index={1}>
-                Item Two
+                <VehicleList />
               </TabPanel>
               <TabPanel value={value} index={2}>
                 Item Three
               </TabPanel>
-              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+              {/* <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
                 <FormLabel>
                   <Typography paddingBottom={'6px'} fontSize={'14px'}>
                     {'Select Cities Polygons'}
@@ -370,7 +395,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                   )}
                 />
 
-              </FormControl>
+              </FormControl> */}
             </Box>
 
 
@@ -417,7 +442,7 @@ function TabPanel(props) {
       {...other}
     >
       {value === index && (
-        <Box sx={{ p: 3 }}>
+        <Box sx={{ p: '4px' }}>
           {children}
         </Box>
       )}
