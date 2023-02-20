@@ -1,0 +1,426 @@
+import { Box, Collapse, Drawer, Fade, Grid, InputAdornment, SwipeableDrawer, Tab, Tabs, Typography } from '@mui/material';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import moment from 'moment';
+import { useDispatch, useSelector } from 'react-redux';
+
+import {
+  Autocomplete,
+  ClickAwayListener, Divider, FormControl, FormLabel, TextField
+} from '@mui/material';
+
+import _ from 'lodash';
+import mapFilterSvg from '../../../../assets/images/mapFilter.svg';
+import { filterStart, setAllFilter } from '../../../../Redux/Action/filterAction';
+
+import '../custom.css';
+
+// import Test from '../../../../assets/images/Marker.png';
+import { IconButton, Popper } from '@mui/material';
+import { useState } from 'react';
+import { useEffect } from 'react';
+import { Check, Close, Search, Settings } from '@mui/icons-material';
+import { styled } from '@mui/system';
+
+
+function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures }) {
+  return (
+    <Grid
+      container
+      spacing={2}
+      sx={{
+        padding: '1rem 0'
+      }}
+    >
+      <Grid item xs={3}>
+        <Box display={'flex'} ml={'30px'} flexDirection={'column'} justifyContent={'start'} alignItems={'start'}>
+          <Typography level="h2" fontSize="lg" sx={{ mb: 0.5, }}>
+            Map
+          </Typography>
+          <MapFilter />
+        </Box>
+      </Grid>
+      <Grid container spacing={3} item xs={9}>
+        {/* Average */}
+        <Grid container spacing={2} item xs={4}>
+          <Grid item xs={3}>
+
+            <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+              Showing:
+            </Typography>
+          </Grid>
+          <Grid item xs={3}>
+
+            <Typography variant="body2" color="grey.main">
+              City:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedCity?.join(', ')}{' '}{'|'}</Typography>
+            </Typography>
+          </Grid>
+          <Grid item xs={3}>
+
+            <Typography variant="body2" color="grey.main">
+              Zones:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedZone?.join(', ')}{' '}{'|'}</Typography>
+            </Typography>
+          </Grid>
+          <Grid item xs={3}>
+
+            <Typography variant="body2" color="grey.main">
+              Vehicles:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedVechile?.join(', ')}{' '}{'|'}</Typography>
+            </Typography>
+          </Grid>
+        </Grid>
+        <Grid item xs={4}>
+          {selectedDate?.dateFrom && selectedDate?.dateTo && (
+            <Typography variant="body2" color="text.secondary">
+              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
+              {moment(selectedDate?.dateTo).format('D MMM YYYY')}
+            </Typography>
+          )}
+        </Grid>
+        <Grid item xs={4}>
+          <Typography variant="body2" color="text.secondary">
+            Measure:{' '}
+            {selectedMeasures &&
+              selectedMeasures
+                .map((el) =>
+                  el.includes('Position')
+                    ? 'Position'
+                    : el.includes('Capacity')
+                      ? 'Capacity'
+                      : el.includes('Color')
+                        ? 'Color'
+                        : 'Size'
+                )
+                .join(', ')}
+          </Typography>
+        </Grid>
+
+
+      </Grid>
+
+
+
+    </Grid>
+  )
+}
+
+export default Header
+const StyledTab = styled(Tab, {
+  shouldForwardProp: (prop) => prop !== 'isFavorite'
+})(({ theme, }) => ({
+  color: '#181c3270',
+  "&.Mui-selected": {
+    color: theme.palette.text.primary
+  }
+}));
+
+export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
+  const dispatch = useDispatch()
+  const { vechiles: options, destinations, cityData, selectedCity } = useSelector((state) => state.filterReducer);
+
+
+
+  const [open, setOpen] = useState(null);
+  const [selectedStateCity, setStateSelectedCity] = useState([]);
+  const [selectedStateVechile, setSelectedStateVechile] = useState([]);
+  const [personName, setPersonName] = useState([]);
+
+  useEffect(() => {
+    if (selectedCity) {
+      setStateSelectedCity(selectedCity)
+    } else {
+      setStateSelectedCity(selectedStateCity)
+
+    }
+  }, [selectedCity])
+
+
+  const handleClick = (event) => {
+    setOpen(true);
+  };
+
+  const handleChange = (value, city = false) => {
+
+    if (!city) {
+      setSelectedStateVechile(
+        value
+      );
+    } else {
+      setStateSelectedCity(
+        value
+      )
+    }
+
+  }
+
+  const handleCloseFilter = () => {
+
+    setOpen(null)
+  }
+
+  const handleResetFilter = () => {
+    setStateSelectedCity([])
+    setSelectedStateVechile([])
+    setOpen(null)
+    dispatch(setAllFilter({
+      selectedCity: []
+    }));
+    dispatch(filterStart())
+  };
+  const handleSave = () => {
+    // filterState?.destinations
+    if (!!selectedStateCity.length) {
+      const filteredCity =
+        !!selectedStateCity.length && cityData.length
+          ? _.filter(cityData, (el) =>
+            selectedStateCity.includes(el?.name)
+          )
+          : [];
+      const cityPolygon = !!filteredCity.length
+        ? filteredCity.map((data) => data?.city_coordinates)
+        : [];
+
+      // const cityLatLng = !!filteredCity.length
+      //   ? filteredCity.map((data) => { return { lat: data?.lat, lng: data?.lng } })
+      //   : [];
+
+      dispatch(setAllFilter({
+        selectedCity: selectedStateCity
+      }));
+      dispatch(filterStart())
+
+    } else {
+      setShowPolygon(false)
+      dispatch(setAllFilter({
+        selectedCity: []
+      }));
+      dispatch(filterStart())
+
+    }
+    setOpen(null)
+
+  };
+
+  const [value, setValue] = useState(1);
+
+  const handleChangeTab = (event, newValue) => {
+    setValue(newValue);
+  };
+
+  const [anchorEl, setAnchorEl] = useState(null);
+
+  const handleClickSetting = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
+
+  const openSetting = Boolean(anchorEl);
+  const id = openSetting ? 'simple-popper' : undefined;
+
+  const searchSetting = [{ name: 'All', selected: true }, { name: 'City', selected: false }, { name: 'Address', selected: false }, { name: 'Zone', selected: false }, { name: 'Location', selected: false }, { name: 'Vehicle', selected: false }, { name: 'Container', selected: false }]
+  return (
+    <ClickAwayListener onClickAway={handleCloseFilter}>
+      <Box width={'34px'} height={'34px'} borderRadius={'6.14px'} bgcolor={'grey2.main'}>
+        <Box display={'flex'} gap={'5px'} alignItems={'center'}>
+          <IconButton disableRipple onClick={handleClick}>
+            <img src={mapFilterSvg} alt={'map'} />
+
+          </IconButton>
+
+          <Typography onClick={handleClick} whiteSpace={'pre'} variant="body2" color="grey.main">
+            Filter Map
+          </Typography>
+
+        </Box>
+        <Drawer
+          anchor={'right'}
+          open={open}
+          onClose={() => handleCloseFilter()}
+          onOpen={() => handleClick()}
+
+          ModalProps={{
+            slots: { backdrop: "div" },
+            slotProps: {
+              root: { //override the fixed position + the size of backdrop
+                style: {
+                  position: "absolute",
+                  top: "unset",
+                  bottom: "unset",
+                  left: "unset",
+                  right: "unset",
+                },
+              },
+            },
+          }}
+
+        >
+          <Box p={2}>
+            <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
+
+              <Typography >Filter map</Typography>
+              <IconButton onClick={handleCloseFilter}>
+                <Close fontSize='small' sx={{ fill: '#000' }} />
+              </IconButton>
+            </Box>
+            <Divider style={{ borderWidth: '1px' }} />
+            <Box>
+
+              {<Collapse in={value !== 0}>
+
+                <Tabs
+                  indicatorColor='white'
+                  value={value} onChange={handleChangeTab} aria-label="basic tabs example">
+                  <StyledTab disableRipple label={<Box display={'flex'} gap={'10px'} alignItem={'center'}>
+                    <Search fontSize='small' sx={{ fill: '#000' }} />
+
+                    <Typography textTransform={'capitalize'} fontSize={'14px'}>Search Map</Typography>
+                  </Box>} />
+                  <StyledTab label={
+                    <Typography textTransform={'capitalize'} fontSize={'14px'}>Vehicle / Lift Show</Typography>
+
+                  } />
+                  <StyledTab label={
+                    <Typography textTransform={'capitalize'} fontSize={'14px'}>Vehicle Route </Typography>
+
+                  } />
+                </Tabs>
+              </Collapse>
+              }
+              <Divider style={{ borderWidth: '1px' }} />
+              {value === 0 &&
+                <Box>
+                  <Box display={'flex'} alignItems={'center'}>
+                    <TextField
+                      id="input-with-icon-textfield"
+                      label=""
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Search fontSize='small' sx={{ fill: '#000' }} />
+                          </InputAdornment>
+                        ),
+                        disableUnderline: true
+                      }}
+                      fullWidth
+                      variant="standard"
+                    />
+                    <ClickAwayListener onClickAway={() => setAnchorEl(null)}>
+
+                      <IconButton onClick={handleClickSetting}>
+                        <Settings fontSize='small' sx={{ fill: '#000' }} />
+                        <Popper style={{ zIndex: 9999 }} id={id} open={openSetting} anchorEl={anchorEl}>
+                          <Card >
+                            <CardContent>
+                              <Box display={'flex'} gap={'20px'} flexDirection={'column'} >
+                                {searchSetting?.map(option => (
+                                  <Box display={'flex'} gap={'30px'} justifyContent={'space-between'}>
+                                    <Typography color={option?.selected ? 'success.main' : 'grey4.main'}>{option?.name}</Typography>
+                                    {option?.selected && <Check color={'success'} />}
+                                  </Box>
+                                ))}
+
+
+                              </Box>
+                            </CardContent>
+                          </Card>
+                        </Popper>
+                      </IconButton>
+                    </ClickAwayListener>
+
+                    <IconButton onClick={() => handleChangeTab(null, 1)}>
+                      <Close fontSize='small' sx={{ fill: '#000' }} />
+                    </IconButton>
+
+                  </Box>
+                  <Divider style={{ borderWidth: '1px' }} />
+                </Box>
+              }
+
+              <TabPanel value={value} index={1}>
+                Item Two
+              </TabPanel>
+              <TabPanel value={value} index={2}>
+                Item Three
+              </TabPanel>
+              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                <FormLabel>
+                  <Typography paddingBottom={'6px'} fontSize={'14px'}>
+                    {'Select Cities Polygons'}
+                  </Typography>
+                </FormLabel>
+                <Autocomplete
+                  multiple
+                  fullWidth
+                  options={destinations}
+                  autoHighlight
+                  getOptionLabel={(option) => option}
+                  value={selectedStateCity}
+                  onChange={(e, value) => {
+                    handleChange(value, true)
+                  }}
+                  sx={{ background: '#F5F8FA', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 } }}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      inputProps={{
+                        ...params.inputProps,
+                        placeholder: "Cities Polygons"
+
+                      }}
+                    />
+                  )}
+                />
+
+              </FormControl>
+            </Box>
+
+
+          </Box>
+          {/* <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
+            <Box sx={{ flexGrow: 1 }} />
+            <Button
+              variant="text"
+              size="sm"
+              color="primary"
+              aria-label="Explore Bahamas Islands"
+              sx={{ ml: 'auto' }}
+              onClick={handleResetFilter}
+            >
+              Reset
+            </Button>
+            <Button
+              variant="contained"
+              size="sm"
+              color="primary"
+              aria-label="Explore Bahamas Islands"
+              sx={{ ml: 'auto', fontWeight: 600 }}
+              onClick={handleSave}
+            >
+              Apply
+            </Button>
+          </Box> */}
+
+        </Drawer>
+      </Box >
+    </ClickAwayListener >
+  )
+}
+
+function TabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          {children}
+        </Box>
+      )}
+    </div>
+  );
+}
