@@ -10,7 +10,7 @@ import {
   ClickAwayListener, Divider, FormControl, FormLabel, TextField
 } from '@mui/material';
 
-import _ from 'lodash';
+import _, { groupBy } from 'lodash';
 import mapFilterSvg from '../../../../assets/images/mapFilter.svg';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/filterAction';
 
@@ -117,7 +117,7 @@ const StyledTab = styled(Tab, {
 
 export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   const dispatch = useDispatch()
-  const { vechiles: options, destinations, cityData, selectedCity } = useSelector((state) => state.filterReducer);
+  const { vechiles, destinations, cityData, selectedCity, zones, locations } = useSelector((state) => state.filterReducer);
 
 
 
@@ -125,6 +125,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   const [selectedStateCity, setStateSelectedCity] = useState([]);
   const [selectedStateVechile, setSelectedStateVechile] = useState([]);
   const [personName, setPersonName] = useState([]);
+  const [mapSearch, setMapSearch] = useState('')
 
   useEffect(() => {
     if (selectedCity) {
@@ -209,6 +210,8 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   };
 
   const [anchorEl, setAnchorEl] = useState(null);
+  const [mapSearchType, setMapSearchType] = useState('All');
+
 
   const handleClickSetting = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -224,6 +227,11 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   const handleChangeCollapse = () => {
     setChecked((prev) => !prev);
   }
+  const allList = [...destinations?.map(el => { return { name: el, type: 'city' } }), ...vechiles?.map(el => { return { name: el, type: 'vehicle' } }), ...zones?.map(el => { return { name: el, type: 'zones' } }), ...locations?.map(el => { return { name: el, type: 'location' } })]
+
+
+  const filteredList = mapSearch && allList && allList?.filter(el => el?.name?.toLowerCase().includes(mapSearch?.toLowerCase()))
+  const groubByData = filteredList && groupBy(filteredList, 'type')
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box width={'34px'} height={'34px'} borderRadius={'6.14px'} bgcolor={'grey2.main'}>
@@ -232,7 +240,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
             <img src={mapFilterSvg} alt={'map'} />
 
           </IconButton>
-
+          {console.log("filteredList", filteredList, allList, groupBy(filteredList, 'type'))}
           <Typography onClick={handleClick} whiteSpace={'pre'} variant="body2" color="grey.main">
             Filter Map
           </Typography>
@@ -299,6 +307,8 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                     <TextField
                       id="input-with-icon-textfield"
                       label=""
+                      value={mapSearch}
+                      onChange={(e) => setMapSearch(e.target.value)}
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
@@ -319,9 +329,13 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                             <CardContent>
                               <Box display={'flex'} gap={'20px'} flexDirection={'column'} >
                                 {searchSetting?.map(option => (
-                                  <Box display={'flex'} gap={'30px'} justifyContent={'space-between'}>
-                                    <Typography color={option?.selected ? 'success.main' : 'grey4.main'}>{option?.name}</Typography>
-                                    {option?.selected && <Check color={'success'} />}
+                                  <Box display={'flex'} gap={'30px'} sx={{ cursor: 'pointer' }} justifyContent={'space-between'}
+                                    onClick={() => {
+                                      setMapSearchType(option?.name)
+                                    }}
+                                  >
+                                    <Typography color={mapSearchType?.toLowerCase() === option?.name?.toLowerCase() ? 'success.main' : 'grey4.main'}>{option?.name}</Typography>
+                                    {mapSearchType?.toLowerCase() === option?.name?.toLowerCase() && <Check color={'success'} />}
                                   </Box>
                                 ))}
 
@@ -341,21 +355,36 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                   <Divider />
                   <Box display={'flex'} gap={'5px'} alignItems={'center'}>
                     <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-                      3  Results
+                      {filteredList?.length}  Results
                     </Typography>
+                    {console.log('mapSearchType', mapSearchType)}
                     <Box width={'4px'} borderRadius={'50%'} height={'4px'} bgcolor={'grey5.main'}></Box>
-                    <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-                      City &gt; 1 item
-                    </Typography>
+
+                    {groubByData && Object.keys(groubByData)?.filter(el => {
+                      if (mapSearchType?.toLowerCase() === 'all') {
+                        return el
+                      }
+                      return mapSearchType?.toLowerCase() === el.toLowerCase()
+                    })?.map(key => (
+                      <Typography sx={{ fontSize: '13px' }} textTransform="capitalize" color={'grey5.main'}>
+                        {key} &gt; {groubByData[key]?.length} item .
+                      </Typography>
+                    ))}
+
                   </Box>
                   <Box>
-                    <Box p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
-                      <Box display={'flex'} gap={'14px'} alignItems={'center'}>
-                        <RoomIcon sx={{ color: 'grey1.main' }} />
-                        <Typography>Haifa</Typography>
+                    {filteredList && filteredList.map(data => (
+                      <Box p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
+
+                        <Box display={'flex'} gap={'14px'} alignItems={'center'}>
+                          <RoomIcon sx={{ color: 'grey1.main' }} />
+                          <Typography>{data?.name}</Typography>
+                        </Box>
+                        <KeyboardArrowRight />
                       </Box>
-                      <KeyboardArrowRight />
-                    </Box>
+                    ))}
+
+
                   </Box>
                 </Box>
               }
