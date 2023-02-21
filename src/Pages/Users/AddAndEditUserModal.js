@@ -256,14 +256,14 @@ export const AddAndEditUserModal = ({
                               inline
                               type="checkbox"
                               id="accountAdmin"
-                              checked={Role === data?.id}
-                              onChange={() => setRole(data?.id)}
+                              checked={Role === data?.roles__id}
+                              onChange={() => setRole(data?.roles__id)}
                             />
                           </div>
                           <div className="new-user-role-title">
                             <Form.Group>
                               <Form.Label htmlFor="accountAdmin">
-                                {data?.name}
+                                {data?.roles__name}
                               </Form.Label>
                               <p>
                                 Best for business owners and company
