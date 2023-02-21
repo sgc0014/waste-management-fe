@@ -234,7 +234,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "SIZE_770_1100",
         "TOTAL_BINS",
         "TOTAL_LIFTS",
-        "OCCURENCE_TIME",
+        "EVENT_START",
         "CITY",
         "PLATE_ID"]
     }
