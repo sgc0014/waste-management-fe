@@ -79,12 +79,40 @@ export default function VehicleList() {
         <AccordionDetails>
           <Box maxWidth={'100%'}>
             <AccordionDetails>
-              <Typography>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse
-                malesuada lacus ex, sit amet blandit leo lobortis eget. Lorem ipsum dolor
-                sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus ex,
-                sit amet blandit leo lobortis eget.
-              </Typography>
+              <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
+
+                <DirectionsCar />
+                <Typography fontSize={'small'} >Vehicle List {'(4)'}</Typography>
+                <FormGroup>
+                  <FormControlLabel control={<Checkbox color={'success'} defaultChecked />} label={
+                    <Typography fontSize={'small'} >Show All</Typography>
+
+                  } />
+                </FormGroup>
+                <FormGroup>
+                  <FormControlLabel control={<Checkbox color={'success'} defaultChecked />} label={
+                    <Typography fontSize={'small'} >Hide All</Typography>
+
+                  } />
+                </FormGroup>
+              </Box>
+              <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
+
+                <Typography fontSize={'small'} >Vehicle 1</Typography>
+                <Typography fontSize={'small'} >ON ROUTE</Typography>
+                <FormGroup>
+                  <FormControlLabel control={<Checkbox color={'success'} defaultChecked />} label={
+                    <Typography fontSize={'small'} >Show</Typography>
+
+                  } />
+                </FormGroup>
+                <FormGroup>
+                  <FormControlLabel control={<Checkbox color={'success'} defaultChecked />} label={
+                    <Typography fontSize={'small'} >Hide</Typography>
+
+                  } />
+                </FormGroup>
+              </Box>
             </AccordionDetails>
           </Box>
         </AccordionDetails>
