@@ -58,6 +58,7 @@
 
 .csv_model .modal-body {
   padding: 36px 40px;
+  overflow-x: hidden;
 }
 
 .csv_model .model_body_title {

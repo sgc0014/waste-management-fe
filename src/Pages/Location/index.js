@@ -53,6 +53,8 @@ import UploadCSV from "../../Components/CSV/UploadCSV.js";
 import { ImportCSV } from "../../Components/CSV/ImportCSV.js";
 import axios from "axios";
 import axios1 from "../../axiosConfig.js";
+import { SuccessCSV } from "../../Components/CSV/SuccessCSV.js";
+import { ErrorCSV } from "../../Components/CSV/ErrorCSV.js";
 
 let PageSize = 10;
 
@@ -130,10 +132,12 @@ function Location() {
   const [paginationMode, setPaginationMode] = useState("");
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const [importCsvVisible, setImportCsvVisible] = useState(false);
-  const [CSVName,setCSVName]=useState("");
-  const [CSVSize,setCSVSize]=useState("");
-  const [progress,setProgress]=useState(0);
-  const [csvFile,setcsvFile]=useState();
+  const [CSVName, setCSVName] = useState("");
+  const [CSVSize, setCSVSize] = useState("");
+  const [progress, setProgress] = useState(0);
+  const [csvFile, setcsvFile] = useState();
+  const [successCsvVisible, setSuccessCsvVisible] = useState(false);
+  const [errorCsvVisible, setErrorCsvVisible] = useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
 
   const handleSaveLocationGroup = () => {
@@ -485,23 +489,29 @@ function Location() {
     }
   };
 
-  const onHandleImport=()=>{
-    setProgress(50);
-    convertFileToBase64(csvFile,(base64)=>{
+  const onHandleImport = () => {
+    convertFileToBase64(csvFile, (base64) => {
+      const formData = new FormData();
+      formData.append("csv_file", csvFile);
       axios1
-        .post("/location/uploadLocationCSV/", {
-          body: { csv_file: base64 },
+        .post("/location/uploadLocationCSV/", formData, {
+          onUploadProgress: (data) => {
+            //Set the progress value to show the progress bar
+            setProgress(Math.round((100 * data.loaded) / data.total));
+          },
         })
-        .then((response) => response.json())
         .then((data) => {
-          console.log(data);
+          setImportCsvVisible(false);
+          setSuccessCsvVisible(true);
+          dispatch(getLocationDetail(1, PageSize));
+          setProgress(0);
         })
         .catch((error) => {
-          console.error(error);
+          setImportCsvVisible(false);
+          setErrorCsvVisible(true);
         });
     });
-    
-  }
+  };
 
   return (
     <LayoutContainer>
@@ -911,6 +921,26 @@ function Location() {
           progress={progress}
           onHide={() => setImportCsvVisible(false)}
           onHandleImport={onHandleImport}
+        />
+        <SuccessCSV
+          visibility={successCsvVisible}
+          onHide={() => {
+            setSuccessCsvVisible(false);
+          }}
+          openUploadmodal={() => {
+            setSuccessCsvVisible(false);
+            setUploadCsvVisible(true);
+          }}
+        />
+        <ErrorCSV
+          visibility={errorCsvVisible}
+          onHide={() => {
+            setErrorCsvVisible(false);
+          }}
+          openUploadmodal={() => {
+            setErrorCsvVisible(false);
+            setUploadCsvVisible(true);
+          }}
         />
         <Col lg={12}>
           {visibilityAddLocationTypeModel && (
