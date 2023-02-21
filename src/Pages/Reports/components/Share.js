@@ -220,8 +220,15 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       ]
     } else {
       headers = [
+        "PLATE_ID",
+        "CITY",
+        "OCCURENCE_TIME",
+        "TOTAL_LIFTS",
+        "TOTAL_BINS",
         "POSITION_OPEN",
         "POSITION_CLOSE",
+        "SIZE_240_360",
+        "SIZE_770_1100",
         "COLOR_GREEN",
         "COLOR_BLUE",
         "COLOR_ORANGE",
@@ -229,13 +236,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "CAPACITY_0",
         "CAPACITY_50",
         "CAPACITY_100",
-        "SIZE_240_360",
-        "SIZE_770_1100",
-        "TOTAL_BINS",
-        "TOTAL_LIFTS",
-        "EVENT_START",
-        "CITY",
-        "PLATE_ID"]
+      ]
     }
     const finalQuery = {
       ...filterQueryParams,
