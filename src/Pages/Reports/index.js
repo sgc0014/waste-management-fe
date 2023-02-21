@@ -486,12 +486,13 @@ function EnhancedTableToolbar(props) {
     page,
     order,
     orderBy,
-    rowsPerPage
+    rowsPerPage,
+
   } = props;
   const [allEvents, setAllEvents] = React.useState(false);
   const [detailedReports, setDetailedReports] = React.useState(true);
 
-
+  const { group_by } = useSelector(state => state.filterReducer)
   const generateDoc = async (type) => {
     setLoading(true)
     const filterQueryParams = props.filterParamsData();
@@ -580,12 +581,17 @@ function EnhancedTableToolbar(props) {
         "BIN_SIZE_2",
         "BIN_SIZE_3",
         "BIN_SIZE_4",
-        "BIN_SIZE_5"
+        "BIN_SIZE_5",
       ]
     } else {
       headers = [
+        "EVENT_START",
+        "TOTAL_LIFTS",
+        "TOTAL_BINS",
         "POSITION_OPEN",
         "POSITION_CLOSE",
+        "SIZE_240_360",
+        "SIZE_770_1100",
         "COLOR_GREEN",
         "COLOR_BLUE",
         "COLOR_ORANGE",
@@ -593,13 +599,14 @@ function EnhancedTableToolbar(props) {
         "CAPACITY_0",
         "CAPACITY_50",
         "CAPACITY_100",
-        "SIZE_240_360",
-        "SIZE_770_1100",
-        "TOTAL_BINS",
-        "TOTAL_LIFTS",
-        "OCCURENCE_TIME",
-        "CITY",
-        "PLATE_ID"]
+      ]
+      if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
+
+        headers = ["PLATE_ID", "CITY", ...headers]
+      } else {
+        headers = ["CITY", "PLATE_ID", ...headers]
+
+      }
     }
     axios1
       .post(detailedReports ? '/api/details_report' : '/api/summary_report',
