@@ -10,7 +10,7 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import moment from "moment";
-import { CheckIsItAccessible } from "../../Helper.js";
+import { CheckIsItAccessible, convertFileToBase64 } from "../../Helper.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { AddLocation, CustomizedButton } from "../../Components";
 import { AddGroup, AddType } from "../../Components";
@@ -44,8 +44,15 @@ import DeleteLocationModal from "./DeleteLocationModal";
 import EditLocationModal from "./EditLocationModal";
 import FilterLocationModal from "./FilterLocationModal";
 import ViewLocationModal from "./ViewLocationModal";
-import { EDIT_LOCATION_FAILED, EDIT_LOCATION_SUCCESS } from "../../Redux/Action/types.js";
-import AddLocationTypeModal from './../LocationTypes/AddLocationTypeModal';
+import {
+  EDIT_LOCATION_FAILED,
+  EDIT_LOCATION_SUCCESS,
+} from "../../Redux/Action/types.js";
+import AddLocationTypeModal from "./../LocationTypes/AddLocationTypeModal";
+import UploadCSV from "../../Components/CSV/UploadCSV.js";
+import { ImportCSV } from "../../Components/CSV/ImportCSV.js";
+import axios from "axios";
+import axios1 from "../../axiosConfig.js";
 
 let PageSize = 10;
 
@@ -121,6 +128,12 @@ function Location() {
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
+  const [importCsvVisible, setImportCsvVisible] = useState(false);
+  const [CSVName,setCSVName]=useState("");
+  const [CSVSize,setCSVSize]=useState("");
+  const [progress,setProgress]=useState(0);
+  const [csvFile,setcsvFile]=useState();
   const debouncedSearch = useDebounce(searchString, 600);
 
   const handleSaveLocationGroup = () => {
@@ -160,8 +173,7 @@ function Location() {
 
     for (const key in queryObject) {
       const value = queryObject[key];
-      if (value)
-        queryString += `&${key}=${value}`;
+      if (value) queryString += `&${key}=${value}`;
     }
     return queryString;
   };
@@ -250,7 +262,8 @@ function Location() {
 
   useEffect(() => {
     getLocation();
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomerNamesList());
     dispatch(getLocationTypesList());
     dispatch(getAllCreatedByLocation());
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -299,7 +312,7 @@ function Location() {
       geofence_radius: geofenceRadius,
       type: locationType,
       customer: customerIds,
-    }
+    };
   };
 
   useEffect(() => {
@@ -313,7 +326,8 @@ function Location() {
       if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
-      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomerNamesList());
       dispatch(getLocationDetail(1, PageSize, "", ""));
     } else if (
       successAddLocation.status === 409 ||
@@ -321,7 +335,7 @@ function Location() {
       successAddLocation.status === 400 ||
       successAddLocation.status === 500
     ) {
-      toast.error(successAddLocation.data.detail || 'Something went wrong!');
+      toast.error(successAddLocation.data.detail || "Something went wrong!");
       // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
@@ -471,6 +485,24 @@ function Location() {
     }
   };
 
+  const onHandleImport=()=>{
+    setProgress(50);
+    convertFileToBase64(csvFile,(base64)=>{
+      axios1
+        .post("/location/uploadLocationCSV/", {
+          body: { csv_file: base64 },
+        })
+        .then((response) => response.json())
+        .then((data) => {
+          console.log(data);
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+    });
+    
+  }
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -480,8 +512,7 @@ function Location() {
               <Header />
             </Col>
             <Col lg={12}>
-              {
-                visibilityAddLocationModel &&
+              {visibilityAddLocationModel && (
                 <AddLocation
                   visibility={visibilityAddLocationModel}
                   onHide={() => setVisibilityAddLocationModel(false)}
@@ -489,7 +520,7 @@ function Location() {
                   onCancel={() => setVisibilityAddLocationModel(false)}
                   setAddLocationBtnType={setAddLocationBtnType}
                 />
-              }
+              )}
               {visibilityEditLocationModel && (
                 <EditLocationModal
                   visibility={visibilityEditLocationModel}
@@ -613,31 +644,45 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name="Add Location Type"
-                          // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
-                          <CustomizedButton
-                            variant=""
-                            className="btn btn-fill"
-                            onClick={() => {
-                              setVisibilityAddLocationModel(true);
-                              if (
-                                !CheckIsItAccessible(
+                          <>
+                            <CustomizedButton
+                              variant=""
+                              className="btn btn-fill"
+                              onClick={() => {
+                                setVisibilityAddLocationModel(true);
+                                if (
+                                  !CheckIsItAccessible(
+                                    "assignCustomer",
+                                    "customer"
+                                  )
+                                ) {
+                                  dispatch(getLocationTypesList());
+                                }
+                                dispatch(getLocationGroupsList());
+                                CheckIsItAccessible(
                                   "assignCustomer",
                                   "customer"
-                                )
-                              ) {
-                                dispatch(getLocationTypesList());
-                              }
-                              dispatch(getLocationGroupsList());
-                              CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
-                              setFilterModal(false);
-                              setTypeModalStatus(false);
-                            }}
-                            icon={addIconColor}
-                            name="Add Location"
-                          />
+                                ) && dispatch(getAllCustomerNamesList());
+                                setFilterModal(false);
+                                setTypeModalStatus(false);
+                              }}
+                              icon={addIconColor}
+                              name="Add Location"
+                            />
+                            <CustomizedButton
+                              variant=""
+                              className="btn btn-fill"
+                              onClick={() => {
+                                setUploadCsvVisible(true);
+                              }}
+                              icon={addIconColor}
+                              name="Import from CSV"
+                            />
+                          </>
                         )}
                       </>
                     )}
@@ -848,9 +893,27 @@ function Location() {
             </Col>
           </Row>
         </Container>
+        <UploadCSV
+          visibility={uploadCsvVisible}
+          onHide={() => setUploadCsvVisible(false)}
+          setNext={(name, size, file) => {
+            setCSVName(name);
+            setCSVSize(size);
+            setUploadCsvVisible(false);
+            setImportCsvVisible(true);
+            setcsvFile(file);
+          }}
+        />
+        <ImportCSV
+          visibility={importCsvVisible}
+          name={CSVName}
+          size={CSVSize}
+          progress={progress}
+          onHide={() => setImportCsvVisible(false)}
+          onHandleImport={onHandleImport}
+        />
         <Col lg={12}>
-          {
-            visibilityAddLocationTypeModel &&
+          {visibilityAddLocationTypeModel && (
             <AddLocationTypeModal
               visibility={visibilityAddLocationTypeModel}
               onHide={() => {
@@ -872,7 +935,7 @@ function Location() {
                 setAddLocationTypeModelBase("");
               }}
             />
-          }
+          )}
         </Col>
         <Col lg={12}>
           {showLocationGroupModalLG && (

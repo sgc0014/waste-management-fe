@@ -1,6 +1,7 @@
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
-import spreadsheetIcon from "./images/spreadsheet-icon.png";
+import spreadsheetIcon from "../../assets/images/spreadsheet-icon.png";
+import "../../Css/csv.css";
 
 export const ErrorCSV = () => {
   return (
