@@ -86,6 +86,7 @@ const Users = () => {
   const [queryString, setQueryString] = useState("");
   const [singleUserForEdit, setSingleUserForEdit] = useState({});
   const [initial, setInitial] = useState(true);
+  const [CustomersFilter, setCustomersFilter] = useState([]);
 
   // const editUserHandleClose = () => editUserSetShow(false);
   // const editUserHandleShow = () => editUserSetShow(true);
@@ -329,6 +330,8 @@ const Users = () => {
                           RoleByFilter={RoleByFilter}
                           setCreatedByFilter={setCreatedByFilter}
                           setRoleByFilter={setRoleByFilter}
+                          CustomersFilter={CustomersFilter}
+                          setCustomersFilter={setCustomersFilter}
                         />
                       ) : null}
                     </div>

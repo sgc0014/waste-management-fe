@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import {
   AddCustomerUser,
   InviteCustomerUser,
-  getAllRoles,
+  getPermittedRolestoAdd,
   updateSingleUser,
 } from "../../Redux/Action/userAction";
 import { toast } from "react-toastify";
@@ -27,7 +27,7 @@ export const AddAndEditUserModal = ({
   const [PasswordComplexity, setPasswordComplexity] = useState(false);
   const [Customer, setCustomer] = useState([]);
   const [customerID, setCustomerID] = useState();
-  const { allRoles, allCustomerNamesList } = useSelector(
+  const { permittedRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
 
@@ -135,10 +135,10 @@ export const AddAndEditUserModal = ({
 
   useEffect(() => {
     if (Customer.length > 0) {
-      dispatch(getAllRoles(true));
+      dispatch(getPermittedRolestoAdd(true));
     }
     if (Customer.length === 0) {
-      dispatch(getAllRoles(false));
+      dispatch(getPermittedRolestoAdd(false));
     }
   }, [Customer]);
 
@@ -248,7 +248,7 @@ export const AddAndEditUserModal = ({
                 </Col>
                 <Col lg={12}>
                   <div className="new-user-role-list-box">
-                    {allRoles?.allowedRoles?.map((data) => {
+                    {permittedRoles?.allowedRoles?.map((data) => {
                       return (
                         <div className="new-user-role-list">
                           <div className="new-user-role-check">
@@ -256,14 +256,14 @@ export const AddAndEditUserModal = ({
                               inline
                               type="checkbox"
                               id="accountAdmin"
-                              checked={Role === data?.id}
-                              onChange={() => setRole(data?.id)}
+                              checked={Role === data?.roles__id}
+                              onChange={() => setRole(data?.roles__id)}
                             />
                           </div>
                           <div className="new-user-role-title">
                             <Form.Group>
                               <Form.Label htmlFor="accountAdmin">
-                                {data?.name}
+                                {data?.roles__name}
                               </Form.Label>
                               <p>
                                 Best for business owners and company
