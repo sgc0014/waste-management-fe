@@ -246,7 +246,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       type: 'email',
       file_format: type,
       email,
-      page,
+      page: 1,
       order,
       sort,
       columns_headers: headers
