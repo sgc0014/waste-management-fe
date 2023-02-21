@@ -179,23 +179,64 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     //   .filter(el => el?.visible).map(elem => elem?.id)
     let headers = []
 
-    if (!detailedReports) {
-      headers = ['LIFT_ID', 'LICENSE_PLATE_ID', 'EVENT_START', 'EVENT_END', 'CITY', 'ZONE', 'TOTAL_BINS',
+    if (detailedReports) {
+      headers = [
+        "LIFT_ID",
+        "CITY",
+        "ZONE",
         "ADDRESS",
-        "BIN_UUID",
-        "LIFT_STATUS",
-        "PIC_URL",
-        "BIN_POSITION",
-        "BIN_POSITION_URL",
-        "BIN_COLOR",
-        "BIN_COLOR_URL",
-        "BIN_SIZE",
-        "BIN_SIZE_URL",
-        "BIN_CAPACITY",
-        "BIN_CAPACITY_URL"
+        "LICENSE_PLATE_ID",
+        "EVENT_START",
+        "EVENT_END",
+        "GPSLAT",
+        "GPSLNG",
+        "BEGIN_URL",
+        "MIDDLE_URL",
+        "END_URL",
+        "OCCURENCE_TIME",
+        "BIN_POSITION_0",
+        "BIN_POSITION_1",
+        "BIN_POSITION_2",
+        "BIN_POSITION_3",
+        "BIN_POSITION_4",
+        "BIN_POSITION_5",
+        "BIN_COLOR_0",
+        "BIN_COLOR_1",
+        "BIN_COLOR_2",
+        "BIN_COLOR_3",
+        "BIN_COLOR_4",
+        "BIN_COLOR_5",
+        "BIN_CAPACITY_0",
+        "BIN_CAPACITY_1",
+        "BIN_CAPACITY_2",
+        "BIN_CAPACITY_3",
+        "BIN_CAPACITY_4",
+        "BIN_CAPACITY_5",
+        "BIN_SIZE_0",
+        "BIN_SIZE_1",
+        "BIN_SIZE_2",
+        "BIN_SIZE_3",
+        "BIN_SIZE_4",
+        "BIN_SIZE_5"
       ]
     } else {
-      headers = ['LIFT_ID', 'CITY', 'ZONE', 'LICENSE_PLATE_ID', 'EVENT_START']
+      headers = [
+        "POSITION_OPEN",
+        "POSITION_CLOSE",
+        "COLOR_GREEN",
+        "COLOR_BLUE",
+        "COLOR_ORANGE",
+        "COLOR_UNKNOWN",
+        "CAPACITY_0",
+        "CAPACITY_50",
+        "CAPACITY_100",
+        "SIZE_240_360",
+        "SIZE_770_1100",
+        "TOTAL_BINS",
+        "TOTAL_LIFTS",
+        "OCCURENCE_TIME",
+        "CITY",
+        "PLATE_ID"]
     }
     const finalQuery = {
       ...filterQueryParams,
@@ -213,7 +254,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     }
 
     axios1
-      .post('api/get_doc_v2',
+      .post(detailedReports ? '/api/details_report' : '/api/summary_report',
         {
           ...finalQuery
         }
