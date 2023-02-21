@@ -16,6 +16,7 @@ import PropTypes from 'prop-types';
 import * as React from 'react';
 import axios1 from '../../../axiosConfig1';
 import { ToastContainer, toast } from 'react-toastify';
+import { useSelector } from 'react-redux';
 
 
 
@@ -121,6 +122,8 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   rowsPerPage,
   detailedReports
 }) {
+  const { group_by } = useSelector(state => state.filterReducer)
+
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState('');
   const [type, setType] = React.useState('xls');
@@ -216,13 +219,12 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "BIN_SIZE_2",
         "BIN_SIZE_3",
         "BIN_SIZE_4",
-        "BIN_SIZE_5"
+        "BIN_SIZE_5",
       ]
     } else {
+
       headers = [
-        "PLATE_ID",
-        "CITY",
-        "OCCURENCE_TIME",
+        "EVENT_START",
         "TOTAL_LIFTS",
         "TOTAL_BINS",
         "POSITION_OPEN",
@@ -237,6 +239,13 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "CAPACITY_50",
         "CAPACITY_100",
       ]
+      if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
+
+        headers = ["PLATE_ID", "CITY", ...headers]
+      } else {
+        headers = ["CITY", "PLATE_ID", ...headers]
+
+      }
     }
     const finalQuery = {
       ...filterQueryParams,
