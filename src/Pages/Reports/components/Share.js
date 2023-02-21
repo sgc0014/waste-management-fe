@@ -192,6 +192,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "EVENT_START",
         "EVENT_END",
         "GPS_LOCATION",
+        "TOTAL_BINS",
         "BEGIN_URL",
         "MIDDLE_URL",
         "END_URL",
