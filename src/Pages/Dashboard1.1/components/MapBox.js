@@ -95,7 +95,7 @@ const CustomMarker = (props) => {
         lat: data?.lat,
         lng: data?.lng,
         plate_id: data?.PLATE_ID,
-        datetime: data?.OCCURENCE_TIME,
+        datetime: data?.EVENT_START,
         position: data?.POSITION_OPEN
           ? 'Open'
           : data?.POSITION_CLOSE

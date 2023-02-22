@@ -196,7 +196,6 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "BEGIN_URL",
         "MIDDLE_URL",
         "END_URL",
-        "OCCURENCE_TIME",
         "BIN_POSITION_0",
         "BIN_POSITION_1",
         "BIN_POSITION_2",
