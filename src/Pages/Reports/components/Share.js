@@ -187,10 +187,10 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "LIFT_ID",
         "CITY",
         "ZONE",
-        "ADDRESS",
         "LICENSE_PLATE_ID",
         "EVENT_START",
         "EVENT_END",
+        "ADDRESS",
         "GPS_LOCATION",
         "TOTAL_BINS",
         "BEGIN_URL",
@@ -227,6 +227,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "CAPACITY_50",
         "CAPACITY_100",
       ]
+
       if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
 
         headers = ["PLATE_ID", "CITY", ...headers]
