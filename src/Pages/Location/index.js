@@ -56,6 +56,8 @@ import axios from "axios";
 import axios1 from "../../axiosConfig.js";
 import { SuccessCSV } from "../../Components/CSV/SuccessCSV.js";
 import { ErrorCSV } from "../../Components/CSV/ErrorCSV.js";
+import { CSVModule } from "../../Components/CSV/CSVModule.js";
+import { translate } from "../../helpers/common.js";
 
 let PageSize = 10;
 
@@ -132,13 +134,6 @@ function Location() {
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
-  const [importCsvVisible, setImportCsvVisible] = useState(false);
-  const [CSVName, setCSVName] = useState("");
-  const [CSVSize, setCSVSize] = useState("");
-  const [progress, setProgress] = useState(0);
-  const [csvFile, setcsvFile] = useState();
-  const [successCsvVisible, setSuccessCsvVisible] = useState(false);
-  const [errorCsvVisible, setErrorCsvVisible] = useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
 
   const handleSaveLocationGroup = () => {
@@ -490,30 +485,6 @@ function Location() {
     }
   };
 
-  const onHandleImport = () => {
-    convertFileToBase64(csvFile, (base64) => {
-      const formData = new FormData();
-      formData.append("csv_file", csvFile);
-      axios1
-        .post("/location/uploadLocationCSV/", formData, {
-          onUploadProgress: (data) => {
-            //Set the progress value to show the progress bar
-            setProgress(Math.round((100 * data.loaded) / data.total));
-          },
-        })
-        .then((data) => {
-          setImportCsvVisible(false);
-          setSuccessCsvVisible(true);
-          dispatch(getLocationDetail(1, PageSize));
-          setProgress(0);
-        })
-        .catch((error) => {
-          setImportCsvVisible(false);
-          setErrorCsvVisible(true);
-        });
-    });
-  };
-
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -522,6 +493,7 @@ function Location() {
             <Col lg={12}>
               <Header />
             </Col>
+            {/* {translate("hello")} */}
             <Col lg={12}>
               {visibilityAddLocationModel && (
                 <AddLocation
@@ -532,6 +504,7 @@ function Location() {
                   setAddLocationBtnType={setAddLocationBtnType}
                 />
               )}
+
               {visibilityEditLocationModel && (
                 <EditLocationModal
                   visibility={visibilityEditLocationModel}
@@ -576,7 +549,13 @@ function Location() {
               )}
             </Col>
           </Row>
-
+          <CSVModule
+            visibility={uploadCsvVisible}
+            setVisibility={setUploadCsvVisible}
+            onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
+            uploadURL={"/location/uploadLocationCSV/"}
+            downloadURL={"/location/getSampleCSVFileForLocation/"}
+          />
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -904,45 +883,7 @@ function Location() {
             </Col>
           </Row>
         </Container>
-        <UploadCSV
-          visibility={uploadCsvVisible}
-          onHide={() => setUploadCsvVisible(false)}
-          setNext={(name, size, file) => {
-            setCSVName(name);
-            setCSVSize(size);
-            setUploadCsvVisible(false);
-            setImportCsvVisible(true);
-            setcsvFile(file);
-          }}
-        />
-        <ImportCSV
-          visibility={importCsvVisible}
-          name={CSVName}
-          size={CSVSize}
-          progress={progress}
-          onHide={() => setImportCsvVisible(false)}
-          onHandleImport={onHandleImport}
-        />
-        <SuccessCSV
-          visibility={successCsvVisible}
-          onHide={() => {
-            setSuccessCsvVisible(false);
-          }}
-          openUploadmodal={() => {
-            setSuccessCsvVisible(false);
-            setUploadCsvVisible(true);
-          }}
-        />
-        <ErrorCSV
-          visibility={errorCsvVisible}
-          onHide={() => {
-            setErrorCsvVisible(false);
-          }}
-          openUploadmodal={() => {
-            setErrorCsvVisible(false);
-            setUploadCsvVisible(true);
-          }}
-        />
+
         <Col lg={12}>
           {visibilityAddLocationTypeModel && (
             <AddLocationTypeModal

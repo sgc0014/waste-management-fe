@@ -22,14 +22,16 @@ export const ErrorCSV = (props) => {
         </div>
         <p
           className="spreadsheet_text"
-          onClick={() =>
-            downloadFileFrom("/location/getSampleCSVFileForLocation/")
-          }
+          onClick={() => downloadFileFrom(props?.downloadURL)}
         >
           First download sample spreadsheet template{" "}
           <img src={spreadsheetIcon} alt="" />
         </p>
-        <Button variant="" className="return_list" onClick={props?.openUploadmodal}>
+        <Button
+          variant=""
+          className="return_list"
+          onClick={props?.openUploadmodal}
+        >
           Import Again
         </Button>
       </Modal.Body>

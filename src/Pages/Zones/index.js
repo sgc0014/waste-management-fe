@@ -8,6 +8,7 @@ import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
 import { CheckIsItAccessible } from "../../Helper.js";
+import csvUpload from "../../assets/images/csv-upload.svg";
 import {
   getZoneTypesList,
   getZoneList,
@@ -36,6 +37,8 @@ import { ZoneList } from "./ZoneList.js";
 import { EditZone } from "./EditZone.js";
 import { AddZoneModal } from "./AddZoneModal.js";
 import { getZoneTypesListByCustomer } from "./../../Redux/Action/zoneAction";
+import { CSVModule } from "../../Components/CSV/CSVModule.js";
+import { CustomizedButton } from "../../Components/index.js";
 
 const Zones = () => {
   const browserLocation = useLocation();
@@ -426,6 +429,7 @@ const Zones = () => {
   }, [Customers, EditCustomers]);
 
   const [visibilityZoneModal, setVisibilityZoneModal] = useState(false);
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
 
   const showZoneModel = () => {
     setVisibilityZoneModal(true);
@@ -458,12 +462,29 @@ const Zones = () => {
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   {CheckIsItAccessible("add", "zone") && (
-                    <Button className="zone-btn" onClick={showZoneModel}>
-                      {" "}
-                      + Add Zone
-                    </Button>
+                    <>
+                      <Button className="zone-btn" onClick={showZoneModel}>
+                        {" "}
+                        + Add Zone
+                      </Button>
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setUploadCsvVisible(true);
+                        }}
+                        icon={csvUpload}
+                        name="Import from CSV"
+                      />
+                    </>
                   )}
-
+                  <CSVModule
+                    visibility={uploadCsvVisible}
+                    setVisibility={setUploadCsvVisible}
+                    onSuccess={() => dispatch(getZoneList(1, PageSize, "", ""))}
+                    uploadURL={"/zone/uploadZoneCSV/"}
+                    downloadURL={"/zone/getSampleCSVFileForZone/"}
+                  />
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
