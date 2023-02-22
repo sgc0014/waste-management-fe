@@ -185,7 +185,7 @@ export default function VehicleList() {
             </FormGroup>
             <FormGroup>
               <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >PARKED</Typography>
+                <Typography fontSize={'small'} >Hide</Typography>
 
               } />
             </FormGroup>
@@ -212,7 +212,7 @@ export default function VehicleList() {
       </Accordion>
       <Accordion expanded={expanded === 'panel3'} onChange={handleChange('panel3')}>
         <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
-        
+
           <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
 
             <Delete />
