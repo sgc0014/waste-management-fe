@@ -685,7 +685,14 @@ export const fetchAverageFilterData =
         }))
 
       } catch (error) {
-        console.log(error)
+        dispatch(fetchAverageFilterDataSuccess({
+          binAverageFilter: null,
+          liftAverageFilter: null,
+          positionAverageFilter: null,
+          sizeAverageFilter: null,
+          colorAverageFilter: null,
+          capacityAverageFilter: null
+        }))
       }
     };
 
