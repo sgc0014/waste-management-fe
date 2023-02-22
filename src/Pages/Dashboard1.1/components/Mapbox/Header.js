@@ -23,6 +23,7 @@ import { useEffect } from 'react';
 import { Check, Close, KeyboardArrowRight, Search, Settings } from '@mui/icons-material';
 import { styled } from '@mui/system';
 import VehicleList from './VehicleList';
+import VehicleRoute from './VehicleRoute';
 
 
 function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures }) {
@@ -393,7 +394,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                 <VehicleList />
               </TabPanel>
               <TabPanel value={value} index={2}>
-                Item Three
+                <VehicleRoute />
               </TabPanel>
               {/* <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
                 <FormLabel>
