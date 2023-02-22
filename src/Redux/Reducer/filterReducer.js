@@ -6,6 +6,7 @@ import {
   FAVORITE_DASHBOARD_FAIL,
   FAVORITE_DASHBOARD_START,
   FAVORITE_DASHBOARD_SUCCESS,
+  FETCH_AVERAGE_FILTER_DATA,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -227,7 +228,13 @@ const initialState = {
   favorite: null,
   filterTabValue: 0,
   favoriteLoading: false,
-  mapLoading: false
+  mapLoading: false,
+  binAverageFilter: null,
+  liftAverageFilter: null,
+  positionAverageFilter: null,
+  sizeAverageFilter: null,
+  colorAverageFilter: null,
+  capacityAverageFilter: null
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -252,7 +259,12 @@ const filterReducer = (state = initialState, action) => {
         ...action.payload,
       }
 
-
+    case FETCH_AVERAGE_FILTER_DATA:
+      return {
+        ...state,
+        ...action.payload,
+      }
+      
     case FETCH_BIN_DATA_COUNT:
       return {
         ...state,
