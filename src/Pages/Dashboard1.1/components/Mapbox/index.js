@@ -463,21 +463,12 @@ export default function Index() {
     );
   };
   const handleGetCity = (data) => {
+    console.log('data', data)
     if (data) {
 
-      var geocoder = new window.google.maps.Geocoder();
-      geocoder.geocode({ 'address': data.description }, function (results, status) {
-
-        if (status == window.google.maps.GeocoderStatus.OK) {
-          setCenter({
-            lat: results[0]?.geometry?.location.lat(),
-            lng: results[0]?.geometry?.location.lng()
-          })
-
-          setZoom(13);
-        } else {
-          alert("Can't find address: " + status);
-        }
+      setCenter({
+        lat: Number(data?.lat),
+        lng: Number(data?.lng)
       })
     }
     else {
@@ -498,6 +489,7 @@ export default function Index() {
         selectedMeasures={selectedMeasures}
         selectedVechile={selectedVechile}
         selectedZone={selectedZone}
+        handleGetCity={handleGetCity}
       />
 
       {isLoaded ? (

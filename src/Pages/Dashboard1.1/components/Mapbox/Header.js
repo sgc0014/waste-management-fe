@@ -26,7 +26,7 @@ import VehicleList from './VehicleList';
 import VehicleRoute from './VehicleRoute';
 
 
-function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures }) {
+function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity }) {
   return (
     <Grid
       container
@@ -40,7 +40,7 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
           <Typography level="h2" fontSize="lg" sx={{ mb: 0.5, }}>
             Map
           </Typography>
-          <MapFilter />
+          <MapFilter handleGetCity={handleGetCity} />
         </Box>
       </Grid>
       <Grid container spacing={3} item xs={9}>
@@ -116,9 +116,9 @@ const StyledTab = styled(Tab, {
   }
 }));
 
-export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
+export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity }) => {
   const dispatch = useDispatch()
-  const { vechiles, destinations, cityData, selectedCity, zones, locations } = useSelector((state) => state.filterReducer);
+  const { vechiles, destinations, cityData, selectedCity, zones, locations, locationsData } = useSelector((state) => state.filterReducer);
 
 
 
@@ -157,52 +157,10 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   }
 
   const handleCloseFilter = () => {
-
     setOpen(null)
   }
 
-  const handleResetFilter = () => {
-    setStateSelectedCity([])
-    setSelectedStateVechile([])
-    setOpen(null)
-    dispatch(setAllFilter({
-      selectedCity: []
-    }));
-    dispatch(filterStart())
-  };
-  const handleSave = () => {
-    // filterState?.destinations
-    if (!!selectedStateCity.length) {
-      const filteredCity =
-        !!selectedStateCity.length && cityData.length
-          ? _.filter(cityData, (el) =>
-            selectedStateCity.includes(el?.name)
-          )
-          : [];
-      const cityPolygon = !!filteredCity.length
-        ? filteredCity.map((data) => data?.city_coordinates)
-        : [];
 
-      // const cityLatLng = !!filteredCity.length
-      //   ? filteredCity.map((data) => { return { lat: data?.lat, lng: data?.lng } })
-      //   : [];
-
-      dispatch(setAllFilter({
-        selectedCity: selectedStateCity
-      }));
-      dispatch(filterStart())
-
-    } else {
-      setShowPolygon(false)
-      dispatch(setAllFilter({
-        selectedCity: []
-      }));
-      dispatch(filterStart())
-
-    }
-    setOpen(null)
-
-  };
 
   const [value, setValue] = useState(1);
 
@@ -228,11 +186,33 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   const handleChangeCollapse = () => {
     setChecked((prev) => !prev);
   }
-  const allList = [...destinations?.map(el => { return { name: el, type: 'city' } }), ...vechiles?.map(el => { return { name: el, type: 'vehicle' } }), ...zones?.map(el => { return { name: el, type: 'zones' } }), ...locations?.map(el => { return { name: el, type: 'location' } })]
+  const allList = [...cityData?.map(el => {
+    return {
+      name: el?.name, type: 'city',
+      lat: el?.city_coordinates?.lat,
+      lng: el?.city_coordinates?.lon
+    }
+  }), ...vechiles?.map(el => { return { name: el, type: 'vehicle' } }), ...zones?.map(el => { return { name: el, type: 'zones' } }), ...locationsData?.map(el => {
+    return {
+      name: el?.name, type: 'location',
+      lat: el?.latitude,
+      lng: el?.longitude
+    }
+  })]
 
 
-  const filteredList = mapSearch && allList && allList?.filter(el => el?.name?.toLowerCase().includes(mapSearch?.toLowerCase()))
+  const filteredList = mapSearch && allList && allList?.filter(el =>
+    mapSearchType === 'All' ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+      : mapSearchType.toLowerCase() === el?.type?.toLowerCase() && el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+  )
+
   const groubByData = filteredList && groupBy(filteredList, 'type')
+
+  const handlelistClick = (data) => {
+    if (data?.type === 'city' || data?.type === 'location') {
+      handleGetCity(data)
+    }
+  }
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box width={'34px'} height={'34px'} borderRadius={'6.14px'} bgcolor={'grey2.main'}>
@@ -241,7 +221,6 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
             <img src={mapFilterSvg} alt={'map'} />
 
           </IconButton>
-          {console.log("filteredList", filteredList, allList, groupBy(filteredList, 'type'))}
           <Typography onClick={handleClick} whiteSpace={'pre'} variant="body2" color="grey.main">
             Filter Map
           </Typography>
@@ -322,7 +301,6 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                       variant="standard"
                     />
                     <ClickAwayListener onClickAway={() => setAnchorEl(null)}>
-
                       <IconButton onClick={handleClickSetting}>
                         <Settings fontSize='small' sx={{ fill: '#000' }} />
                         <Popper style={{ zIndex: 9999 }} id={id} open={openSetting} anchorEl={anchorEl}>
@@ -358,7 +336,6 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                     <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
                       {filteredList?.length}  Results
                     </Typography>
-                    {console.log('mapSearchType', mapSearchType)}
                     <Box width={'4px'} borderRadius={'50%'} height={'4px'} bgcolor={'grey5.main'}></Box>
 
                     {groubByData && Object.keys(groubByData)?.filter(el => {
@@ -375,7 +352,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
                   </Box>
                   <Box>
                     {filteredList && filteredList.map(data => (
-                      <Box p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
+                      <Box onClick={() => handlelistClick(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
 
                         <Box display={'flex'} gap={'14px'} alignItems={'center'}>
                           <RoomIcon sx={{ color: 'grey1.main' }} />
