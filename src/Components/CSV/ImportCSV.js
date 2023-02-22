@@ -34,16 +34,14 @@ export const ImportCSV = (props) => {
         </div>
         <p
           className="spreadsheet_text"
-          onClick={() =>
-            downloadFileFrom("/location/getSampleCSVFileForLocation/")
-          }
+          onClick={() => downloadFileFrom(props?.downloadURL)}
         >
           First download sample spreadsheet template{" "}
           <img src={spreadsheetIcon} alt="" />
         </p>
       </Modal.Body>
       <Modal.Footer>
-        <Button className="cancel_button" onClick={props?.hide}>
+        <Button className="cancel_button" onClick={props?.onHide}>
           Close
         </Button>
         <Button
