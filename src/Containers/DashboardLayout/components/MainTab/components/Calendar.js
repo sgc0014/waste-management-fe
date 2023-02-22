@@ -248,7 +248,6 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 value={date}
                 renderDay={renderWeekPickerDay}
                 onChange={(newValue) => {
-
                   if (newValue[0] && !newValue[1]) {
                     setDate([newValue[0], newValue[0]]);
                     setSelectedCalendarChip({ name: 'Exact Dates' })

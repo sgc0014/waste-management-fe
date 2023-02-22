@@ -77,7 +77,6 @@ function initAutocomplete() {
           position: place.geometry.location,
         })
       );
-      console.log("Location : ", place.geometry.location);
       if (place.geometry.viewport) {
         // Only geocodes have viewport.
         bounds.union(place.geometry.viewport);

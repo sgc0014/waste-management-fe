@@ -25,6 +25,7 @@ import {
   osVersion,
   deviceType,
 } from "react-device-detect";
+import { LOGIN_FAIL } from "../../Redux/Action/types";
 
 function Login() {
   const navigate = useNavigate();
@@ -98,18 +99,16 @@ function Login() {
   useEffect(() => {
     if (successForgotPassword.status === 200) {
       toast.success(successForgotPassword.data.success);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
-      console.log("success");
       setEmail("");
     }
     else if (successForgotPassword?.status === 400) {
       toast.error(successForgotPassword?.data?.detail);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
     }
   }, [successForgotPassword])
-
   useEffect(() => {
     if (isLoggedIn) {
       const token = localStorage.getItem("token");
@@ -117,16 +116,20 @@ function Login() {
         navigate("/dashboard");
       }
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoggedIn]);
+    else if (!isLoggedIn && LoginError?.detail) {
+      toast.error(LoginError?.detail);
+      dispatch({ type: LOGIN_FAIL , payload: {}});
+    }
+  }, [isLoggedIn, LoginError]);
 
-  useEffect(() => {
-    if (LoginError?.errors) {
-      LoginError?.errors.non_field_errors.forEach((data) => {
-        toast.error(data);
-      });
-      dispatch(setInitialVal());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [LoginError]);
+  // useEffect(() => {
+  //   if (LoginError?.errors) {
+  //     LoginError?.errors.non_field_errors.forEach((data) => {
+  //       toast.error(data);
+  //     });
+  //     // dispatch(setInitialVal());
+  //   } // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [LoginError]);
 
   const getIPData = async () => {
     const res = await axios.get("https://geolocation-db.com/json/");

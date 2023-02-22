@@ -221,10 +221,7 @@ const initialState = {
     totalVechile: true,
     vechilePerformance: true
   },
-  cityPolygon: null,
-  zonePolygon: null,
-  userFilterData: null,
-  cityData: [],
+
   favorite: null,
   filterTabValue: 0,
   favoriteLoading: false,
@@ -264,7 +261,8 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         ...action.payload,
       }
-      
+
+
     case FETCH_BIN_DATA_COUNT:
       return {
         ...state,
