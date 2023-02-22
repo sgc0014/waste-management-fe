@@ -18,6 +18,7 @@ import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import csvUpload from "../../assets/images/csv-upload.svg";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../../Css/LocationTable.css";
@@ -633,6 +634,15 @@ function Location() {
                       </div>
                     ) : (
                       <>
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setUploadCsvVisible(true);
+                          }}
+                          icon={csvUpload}
+                          name="Import from CSV"
+                        />
                         {CheckIsItAccessible("add", "locationgroup") && (
                           <CustomizedButton
                             onClick={() => {
@@ -682,15 +692,6 @@ function Location() {
                               }}
                               icon={addIconColor}
                               name="Add Location"
-                            />
-                            <CustomizedButton
-                              variant=""
-                              className="btn btn-fill"
-                              onClick={() => {
-                                setUploadCsvVisible(true);
-                              }}
-                              icon={addIconColor}
-                              name="Import from CSV"
                             />
                           </>
                         )}
