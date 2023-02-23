@@ -68,6 +68,8 @@ export default function CardOverview({
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [averageOption, setAverageOption] = React.useState('Average Bin');
   const [personName, setPersonName] = React.useState([]);
+  const [selectedSort, setSelectedSort] = React.useState(null);
+
 
   React.useEffect(() => {
     if (currentValue) {
@@ -104,9 +106,9 @@ export default function CardOverview({
     let label = dataObj?.categoryLabel;
     dispatch(onClickChart(label, filterName));
   };
-
+  const finalData = selectedSort && data.length ? data.map(el => { return { ...el, color: '#49ccff' } }).slice(0, Number(selectedSort)) : data.map(el => { return { ...el, color: '#49ccff' } })
   return (
-    <Card sx={{ position: 'relative' }} key={data && data[0] && `${data[0].value} ${name}`}>
+    <Card sx={{ position: 'relative' }} key={data && data[0] && `${data[0].value} ${name} ${selectedSort}`}>
       <CardContent>
         <Box sx={{ display: 'flex' }}>
           <div>
@@ -166,7 +168,7 @@ export default function CardOverview({
         dataFormat="JSON"
         dataSource={{
           chart: chartConfig,
-          data
+          data: finalData
         }}
         fcEvent-dataplotClick={(e, d) => chartClickEvent(e, d, name)}
 
@@ -192,6 +194,7 @@ export default function CardOverview({
           handleClose={handleClose}
           open={open}
           filterByType={filterByType}
+          selectedSort={selectedSort} setSelectedSort={setSelectedSort}
         />
       </Popover>
     </Card>

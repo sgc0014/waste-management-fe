@@ -11,11 +11,16 @@ import { CheckIsItAccessible } from '../../Helper';
 import { saveLocationType } from "../../Redux/Action/locationAction";
 import { getAllCustomers } from "../../Redux/Action/userAction";
 import { validateLocationTypeDetails } from '../../helpers/Validation';
+import { toast } from 'react-toastify';
+import { setInitialVal } from './../../Redux/Action/locationAction';
+
+let actionSaveButtonType = "";
 
 function AddLocationTypeModal(props) {
     const dispatch = useDispatch();
 
     const { allCustomer } = useSelector((state) => state.userReducer);
+    const { successAddLocationType } = useSelector((state) => state.locationReducer);
 
     const [locationTypeName, setLocationTypeName] = useState("");
     const [locationDescription, setLocationDescription] = useState("");
@@ -54,9 +59,25 @@ function AddLocationTypeModal(props) {
             };
 
             dispatch(saveLocationType(locationTypesDetailsJson));
-            resetForm();
         }
     }
+
+    useEffect(() => {
+        if (successAddLocationType.status === 201) {
+            toast.success("Location Type Added Successfully.");
+            (actionSaveButtonType == "SAVE") && props.onSave();
+            resetForm();
+            dispatch(setInitialVal());
+
+        } else if (successAddLocationType.status === 400) {
+            toast.error(successAddLocationType?.data?.detail);
+            dispatch(setInitialVal());
+        } else if (successAddLocationType.status === 500) {
+            toast.error("Something went wrong!!");
+            dispatch(setInitialVal());
+        }
+        actionSaveButtonType = "";
+    }, [successAddLocationType]);
 
     return (
         <Modal
@@ -151,6 +172,7 @@ function AddLocationTypeModal(props) {
                         className="btn-outline"
                         variant=""
                         onClick={() => {
+                            actionSaveButtonType = "SAVE&ADD"
                             createLocationTypes();
                         }}
                     >
@@ -160,8 +182,8 @@ function AddLocationTypeModal(props) {
                         className="btn-fill"
                         variant=""
                         onClick={() => {
+                            actionSaveButtonType = "SAVE"
                             createLocationTypes()
-                            props.onSave();
                         }}
                     >
                         Save

@@ -16,6 +16,7 @@ import "../../Css/LocationTable.css";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import { validateLocationDetails } from "../../helpers/Validation.js";
+import { SUCCESS_ADD_LOCATION_DETAIL } from './../../Redux/Action/types';
 
 function AddLocation(props) {
   const dispatch = useDispatch();
@@ -45,6 +46,7 @@ function AddLocation(props) {
   useEffect(() => {
     if (successAddLocation.status === 201) {
       resetForm();
+      dispatch({ type: SUCCESS_ADD_LOCATION_DETAIL, payload: {} })
     }
   }, [successAddLocation]);
 
@@ -191,7 +193,7 @@ function AddLocation(props) {
               </Form.Group>
               {CheckIsItAccessible("add", "locationtype") && (
                 <Form.Text className="text-muted my-2 d-block">
-                  <Nav.Link onClick={props.createNewType}>
+                  <Nav.Link onClick={() => props.createNewType("ADD_LOCATION")}>
                     + Create New Type
                   </Nav.Link>
                 </Form.Text>

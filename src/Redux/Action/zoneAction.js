@@ -105,7 +105,7 @@ export const getZonedeletedSuccess = (AddedZone) => {
 // get single zone details
 export const getSingleZone = (id) => (dispatch) =>
   axios
-    .get(`zone/accessSingleZone/${id} /`)
+    .get(`zone/accessSingleZone/${id}/`)
     .then((response) => dispatch(getSingleZoneResponse(response.data)));
 
 export const getSingleZoneResponse = (singleZone) => {

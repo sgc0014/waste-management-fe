@@ -13,9 +13,10 @@ import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { inWords } from '../../../../Helper';
-import styles from '../../layout.module.css';
+import styles from '../../../../layout.module.css';
+import { inWords } from '../../../../../../Helper';
 import DestinationFilter from './components/DestinationFilter';
+import Wrapper from '../Wrapper';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -75,7 +76,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   selectedVechile,
   setSelectedCity,
   setSelectedZone,
-  setSelectedVechile
+  setSelectedVechile,
+  selectedLocation, setSelectedLocation,
+
 }) {
   const anchorRef = React.useRef(null);
 
@@ -111,125 +114,50 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               <Typography2 color="black">
                 {inWords(selectedCity.length)} ({selectedCity.length}) City,{' '}
                 {inWords(selectedZone.length)} ({selectedZone.length}) Zone,{' '}
-                {inWords(selectedVechile.length)} ({selectedVechile.length})
-                Vehicle
+                {inWords(selectedLocation.length)} ({selectedLocation.length})
+                Location
               </Typography2>
             ) : (
               <Typography1 color="black">{'Search Destination'}</Typography1>
             )}
           </Box>
         )}
-        <Popper
-          open={expand && activeTab === 'where' && anchorRef.current}
-          anchorEl={anchorRef.current}
-          role={undefined}
-          transition
+
+        <Wrapper
           placement="bottom-start"
-          disablePortal={false}
-          style={{ zIndex: 99999, paddingTop: '17px' }}
-          modifiers={{
-            flip: {
-              enabled: true
-            },
-            preventOverflow: {
-              enabled: true,
-              boundariesElement: 'scrollParent'
-            }
-          }}
+          transformOrigin='left bottom'
+          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'where'}
         >
-          {({ TransitionProps, placement }) => (
-            <Grow
-              {...TransitionProps}
-              style={{
-                transformOrigin: 'left bottom'
-              }}
-            >
-              <Box
-                component={Paper}
-                p={'22px 24px'}
-                sx={{ borderRadius: '30px' }}
-                boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-                width={'1107px'}
-              >
-                <DestinationFilter
-                  selectedCity={selectedCity}
-                  selectedZone={selectedZone}
-                  selectedVechile={selectedVechile}
-                  setSelectedCity={setSelectedCity}
-                  setSelectedZone={setSelectedZone}
-                  setSelectedVechile={setSelectedVechile}
-                />
-                {/* <Box textAlign={'end'}>
+          <Box
+            component={Paper}
+            p={'22px 24px'}
+            sx={{ borderRadius: '30px' }}
+            boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
+            width={'1107px'}
+          >
+            <DestinationFilter
+              selectedCity={selectedCity}
+              selectedZone={selectedZone}
+              selectedVechile={selectedVechile}
+              setSelectedCity={setSelectedCity}
+              setSelectedZone={setSelectedZone}
+              setSelectedVechile={setSelectedVechile}
+              selectedLocation={selectedLocation}
+              setSelectedLocation={setSelectedLocation}
+            />
+            {/* <Box textAlign={'end'}>
                   <Button endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}>
                     <Typography5 sx={{ color: '#717171', fontSize: '14px' }} textTransform={'none'}  >Select City, Zone, Vehicle</Typography5>
                   </Button>
                 </Box> */}
-                {/* <ResetButton handleReset={handleReset} /> */}
-              </Box>
-            </Grow>
-          )}
-        </Popper>
-      </Box>
-    </div>
+            {/* <ResetButton handleReset={handleReset} /> */}
+          </Box>
+        </Wrapper>
+
+      </Box >
+    </div >
   );
 }
-const DestinationHeader = ({
-  buttonText,
-  header,
-  flexDirection,
-  value,
-  setValue,
-  handleSelectAll,
-  selected,
-  options
-}) => {
-  return (
-    <Box
-      display={'flex'}
-      alignItems="center"
-      width={'100%'}
-      justifyContent={'space-between'}
-      pb={'20px'}
-    >
-      <Box
-        display={'flex'}
-        alignItems={'center'}
-        flexWrap={'wrap'}
-        flexDirection={flexDirection ?? 'row'}
-        gap={'2px'}
-      >
-        <Typography3>{header}</Typography3>
-        <Button
-          sx={{ padding: 0, marginTop: flexDirection ? '-10px' : '0' }}
-          variant="text"
-          onClick={() => handleSelectAll(header, selected.length === options.length ? [] : options)}
-        >
-          <Typography5 sx={{ padding: 0 }}>
-            {selected.length === options.length ? 'Deselect All' : 'Select All'}
-          </Typography5>
-        </Button>
-      </Box>
 
-      <TextField
-        sx={{ maxWidth: '160px' }}
-        value={value}
-        onChange={(e) => {
-          setValue(e.target.value);
-        }}
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <SearchIcon />
-            </InputAdornment>
-          ),
-          style: {
-            height: '33px'
-          }
-        }}
-        placeholder={header ?? 'Search'}
-      />
-    </Box>
-  );
-};
 
 export default Where;

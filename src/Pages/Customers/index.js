@@ -275,9 +275,11 @@ function Customers() {
       toast.success("Customer deleted successfully");
       dispatch(getAllCustomers(1, PageSize));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    } else if (successDeleteSelectedCustomer === 500) {
+      toast.error("Something went wrong!!");
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedCustomer]);
 
   useEffect(() => {
@@ -285,14 +287,16 @@ function Customers() {
       toast.success("Customer deleted successfully");
       deleteModalHandleClose();
       dispatch(getAllCustomers(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
+    } else if (successDeleteCustomer === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteCustomer]);
 
   useEffect(() => {
-    dispatch(getAllCustomers(1, PageSize, "", debouncedSearch));
+    dispatch(getAllCustomers(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -353,8 +357,7 @@ function Customers() {
       zones: tempZones,
       zone_group: tempZoneGroups,
     };
-    if(validateStatus)
-    {
+    if (validateStatus) {
       dispatch(AddCustomer(customerData));
       setCurrentPage(1);
     }
@@ -364,7 +367,7 @@ function Customers() {
     if (successAddCustomer?.status === 201) {
       toast.success("Customer create successfully");
       dispatch(getAllCustomers(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
         handleClose();
@@ -381,10 +384,13 @@ function Customers() {
       }
     } else if (successAddCustomer?.status === 409) {
       toast.error(successAddCustomer.data);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } else if (successAddCustomer?.status === 403) {
       toast.error(successAddCustomer.data);
-      // dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
+    }
+    else if (successAddCustomer?.status === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomer]);
 
@@ -420,17 +426,22 @@ function Customers() {
     if (successUpdatedCustomer === 200) {
       toast.success("Customer updated successfully");
       dispatch(getAllCustomers(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
+    } else if (successUpdatedCustomer === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdatedCustomer]);
 
   useEffect(() => {
-    if (successAddCustomerType === 201) {
+    if (successAddCustomerType.status === 201) {
       toast.success("Customer type created successfully");
       dispatch(getAllCustomerTypes());
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
+    }
+    else if (successDeleteSelectedCustomer === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerType]);
 
@@ -476,22 +487,14 @@ function Customers() {
       queryString += "&customer_type=" + LocationTypeFilter;
     }
     setQueryString(queryString);
-    dispatch(getAllCustomers(1, PageSize, queryString));
+    dispatch(getAllCustomers(1, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      if (paginationMode === "search") {
-        dispatch(getAllCustomers(page, PageSize, "", searchString));
-        return;
-      }
-      if (paginationMode === "filter") {
-        dispatch(getAllCustomers(page, PageSize, queryString, ""));
-        return;
-      }
-      dispatch(getAllCustomers(page, PageSize));
+      dispatch(getAllCustomers(page, PageSize, queryString, searchString));
     }
   };
 
@@ -521,8 +524,8 @@ function Customers() {
                     {ActionType === "add"
                       ? "Add New"
                       : ActionType === "edit"
-                      ? "Edit"
-                      : "View"}{" "}
+                        ? "Edit"
+                        : "View"}{" "}
                     Customer
                   </Modal.Title>
                 </Modal.Header>
@@ -706,7 +709,7 @@ function Customers() {
                       ""
                     )}
                     {(ActionType === "edit" || ActionType === "view") &&
-                    CheckIsItAccessible("delete", "customer") ? (
+                      CheckIsItAccessible("delete", "customer") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -788,30 +791,30 @@ function Customers() {
                                 "assignCustomer",
                                 "customer"
                               ) && (
-                                <Col lg={12}>
-                                  <Form.Label>Customer Type</Form.Label>
-                                  <Form.Select
-                                    aria-label="Default select example"
-                                    defaultValue={LocationTypeFilter}
-                                    onChange={(e) =>
-                                      setLocationTypeFilter(e.target.value)
-                                    }
-                                  >
-                                    <option value="">Select Type</option>
-                                    {allCustomerType?.results?.map(
-                                      (cusData) => {
-                                        return (
-                                          <>
-                                            <option value={cusData.id}>
-                                              {cusData.name}
-                                            </option>
-                                          </>
-                                        );
+                                  <Col lg={12}>
+                                    <Form.Label>Customer Type</Form.Label>
+                                    <Form.Select
+                                      aria-label="Default select example"
+                                      defaultValue={LocationTypeFilter}
+                                      onChange={(e) =>
+                                        setLocationTypeFilter(e.target.value)
                                       }
-                                    )}
-                                  </Form.Select>
-                                </Col>
-                              )}
+                                    >
+                                      <option value="">Select Type</option>
+                                      {allCustomerType?.results?.map(
+                                        (cusData) => {
+                                          return (
+                                            <>
+                                              <option value={cusData.id}>
+                                                {cusData.name}
+                                              </option>
+                                            </>
+                                          );
+                                        }
+                                      )}
+                                    </Form.Select>
+                                  </Col>
+                                )}
                               <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
@@ -836,7 +839,7 @@ function Customers() {
                             <div className="model-footer-right">
                               <button
                                 type="button"
-                                class="btn-null btn"
+                                className="btn-null btn"
                                 onClick={() => setFilterModal(false)}
                               >
                                 {" "}
@@ -844,7 +847,7 @@ function Customers() {
                               </button>
                               <button
                                 type="button"
-                                class="btn-fill btn"
+                                className="btn-fill btn"
                                 onClick={() => applyFilter()}
                               >
                                 Apply
@@ -886,7 +889,7 @@ function Customers() {
                             <img src={addIconColor} alt="" /> Add Customer Type
                           </Button>
                         )}
-                        {CheckIsItAccessible("add", "customer") && (
+                        {/* {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
                             className="btn btn-fill"
@@ -897,7 +900,7 @@ function Customers() {
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>
-                        )}
+                        )} */}
                       </>
                     )}
                   </div>
@@ -943,7 +946,7 @@ function Customers() {
                               <td>{data?.customer_type?.name}</td>
                               <td>
                                 {data.city.length > 0 ? (
-                                  <span class="table-badge">
+                                  <span className="table-badge">
                                     {data?.city?.map((singleZone) => (
                                       <>
                                         {singleZone.name}
@@ -959,10 +962,10 @@ function Customers() {
                                 {/* Jhone | 23, street London +30 5678 445 454 */}
                                 {data.name} | {data.address} {data.mobile}
                               </td>
-                              <td>{data.created_by.email}</td>
+                              <td>{data?.created_by?.email}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updated_at).format(
+                                  {moment(data?.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -980,41 +983,41 @@ function Customers() {
                                       "view",
                                       "customer"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          editCustomerOpen("view", data.id)
-                                        }
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            editCustomerOpen("view", data.id)
+                                          }
+                                        >
+                                          View
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "change",
                                       "customer"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          editCustomerOpen("edit", data.id)
-                                        }
-                                      >
-                                        Edit
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            editCustomerOpen("edit", data.id)
+                                          }
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "customer"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleDeleteCustomer(data.id)
-                                        }
-                                      >
-                                        Delete
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleDeleteCustomer(data.id)
+                                          }
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

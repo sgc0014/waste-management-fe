@@ -67,6 +67,7 @@ const Profile = (props) => {
     singleInvitedServiceProviderAdmin
   } = useSelector((state) => state.contractReducer);
   const { AuthData, userProfile, successUpdateProfile } = useSelector((state) => state.authReducer);
+  const [userData, setUserData]=useState({});
   const { user_id } = AuthData || {};
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -82,6 +83,7 @@ const Profile = (props) => {
   const [ActionType] = useState("edit");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [userId, setuserId] = useState("");
+  const [intial,setInitial]=useState(true);
   // const [TimeZone, setTimeZone] = useState("");
   // const [HourFormat, setHourFormat] = useState("");
   // const [Distance, setDistance] = useState("");
@@ -111,7 +113,8 @@ const Profile = (props) => {
   }, []);
 
   useEffect(() => {
-    if (MyContracts && MyContracts?.id) {
+    
+    if (Object.keys(MyContracts).includes("id") && intial) {
       setMyContractDetail({ ...MyContracts });
       // dispatch(GetInvitedCustomerAdmin(MyContracts.id, MyContracts.contract_type));
       dispatch(GetInvitedCustomerUser(MyContracts.id));
@@ -121,6 +124,7 @@ const Profile = (props) => {
         dispatch(GetInvitedServiceProvider(MyContracts.id, MyContracts.contract_type));
         dispatch(GetInvitedServiceProviderAdmin(MyContracts.id, MyContracts.contract_type));
       }
+      setInitial(false);  
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [MyContracts]);
 
@@ -142,6 +146,7 @@ const Profile = (props) => {
       setEmail(email);
       setPhone(phone);
       // setRole(role);
+      setUserData(userProfile);
       setUserProfileImage(profile_image);
     }     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userProfile]);
@@ -150,7 +155,13 @@ const Profile = (props) => {
     dispatch(deleteSingleUser(userId));
   };
   const setInVal=()=>{
-    dispatch(getProfileDetails(user_id));    
+    let { first_name, last_name, email, phone, profile_image } =
+        userData || {};
+    setFirstName(first_name);
+    setLastName(last_name);
+    setEmail(email);
+    setPhone(phone);
+    setUserProfileImage(profile_image); 
   }
   useEffect(() => {
     if (successDeleteUser === 204) {
@@ -552,7 +563,7 @@ const Profile = (props) => {
                                                   <div className="profile_page_button mt-5 ">
                                                     <button
                                                       type="button"
-                                                      class="zone-btn-save btn"
+                                                      className="zone-btn-save btn"
                                                       onClick={() =>
                                                         handleUpdateUser()
                                                       }
@@ -561,7 +572,7 @@ const Profile = (props) => {
                                                     </button>
                                                     {/* <button
                                                       type="button"
-                                                      class="delete_profile_button btn"
+                                                      className="delete_profile_button btn"
                                                       onClick={() =>
                                                         deleteModaSetShow(true)
                                                       }
@@ -674,7 +685,7 @@ const Profile = (props) => {
                                     <div className="profile_page_button">
                                       <button
                                         type="button"
-                                        class="zone-btn-save btn"
+                                        className="zone-btn-save btn"
                                         onClick={handleChangePassword}
                                       >
                                         Update
@@ -1614,8 +1625,8 @@ const Profile = (props) => {
                                   <div className="dashboard-table-box mt-0">
                                     <Row>
                                       <Col lg={12}>
-                                        <div class="security-options-heading">
-                                          <label class="form-label" for="">
+                                        <div className="security-options-heading">
+                                          <label className="form-label" for="">
                                             Login Sessions
                                           </label>
                                         </div>
@@ -1660,8 +1671,8 @@ const Profile = (props) => {
                                       <Col lg={12}>
                                         <div className="events">
                                           <div className="e_heading">
-                                            <div class="security-options-heading">
-                                              <label class="form-label" for="">
+                                            <div className="security-options-heading">
+                                              <label className="form-label" for="">
                                                 Events
                                               </label>
                                             </div>

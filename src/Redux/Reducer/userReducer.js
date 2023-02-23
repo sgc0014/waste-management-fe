@@ -14,6 +14,7 @@ import {
   GET_UPDATED_SINGLE_CUSTOMER_TYPE,
   GET_POWERBI_DATA,
   GET_ALL_ROLES,
+  GET_PERMITEED_ROLE_TO_ADD,
   GET_SUCCESS_ADD_CUSTOMER_USER,
   GET_SUCCESS_INVITED_CUSTOMER_USER,
   GET_SINGLE_ROLE,
@@ -44,7 +45,8 @@ import {
   GET_ALL_CUSTOMER_NAME_LIST_SUCCESS,
   GET_ALL_CREATED_BY_USER_LIST_START,
   GET_ALL_CREATED_BY_USER_LIST_ERROR,
-  GET_ALL_CREATED_BY_USER_LIST_SUCCESS
+  GET_ALL_CREATED_BY_USER_LIST_SUCCESS,
+  GET_CUSTOMER_BY_CONTRACT_SUCCESS
 } from "../Action/types.js";
 
 const initialState = {
@@ -66,6 +68,7 @@ const initialState = {
   successUpdatedCustomerType: {},
   PowerBIToken: {},
   allRoles: [],
+  permittedRoles : [],
   successAddCustomerUser: {},
   successInviteCustomerUser: {},
   singleRole: {},
@@ -247,6 +250,12 @@ const userReducer = (state = initialState, action) => {
         allRoles: action.payload,
         currentAction: action.type,
       };
+      case GET_PERMITEED_ROLE_TO_ADD:
+        return {
+          ...state,
+          permittedRoles: action.payload,
+          currentAction: action.type,
+        };
 
     case GET_SUCCESS_ADD_CUSTOMER_USER:
       return {
@@ -416,6 +425,12 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         getAllCreatedByUser: action.payload
+      };
+    
+    case GET_CUSTOMER_BY_CONTRACT_SUCCESS:
+      return {
+        ...state,
+        allCustomerNamesList: action?.payload?.customers
       };
 
     default:

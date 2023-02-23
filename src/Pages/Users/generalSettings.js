@@ -24,6 +24,8 @@ import {
   getCountryInfo,
   GetContractMapCoverage,
   GetContractGeneralSetting,
+  getStateByCountryInfo,
+  getCityByStateInfo,
 } from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -41,6 +43,8 @@ const GeneralSettings = () => {
   const {
     MyContracts,
     countryData,
+    stateData,
+    cityData,
     GeneralSettingByContract,
     MapCoverageByContract,
   } = useSelector((state) => state.contractReducer);
@@ -64,6 +68,11 @@ const GeneralSettings = () => {
   const [countryOptions, setCountryOptions] = useState([]);
   const [CompanyTimezone, setCompanyTimezone] = useState("");
   const [timezoneOptions, setTimezoneOptions] = useState([]);
+  const [companyData, setCompanyData]= useState({});
+  const [stateOptions, setStateOptions] = useState([]);
+  const [cityOptions, setCityOptions] = useState([]);
+  const [intial, setInitial] = useState(true);
+  const isAdmin = (localStorage.getItem("role") === 'admin');
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
 
@@ -72,15 +81,39 @@ const GeneralSettings = () => {
     dispatch(getAllRoles());
     dispatch(getProfileDetails(user_id));
     dispatch(getCompanyDetail(user_id));
-    dispatch(getMyContractDetails());
+    if (!isAdmin) dispatch(getMyContractDetails());
     dispatch(getCountryInfo());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
+    if (CompanyCountry) {
+      dispatch(getStateByCountryInfo(CompanyCountry));
+    }
+  }, [CompanyCountry])
+
+  useEffect(() => {
     setCountryOptions(countryData);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [countryData]);
+
+  useEffect(() => {
+    if (CompanyState) {
+      dispatch(getCityByStateInfo(CompanyState, CompanyCountry));
+    }
+  }, [CompanyState]);
+
+  useEffect(() => {
+    if (stateData && stateData.length) {
+      setStateOptions(stateData)
+    }
+  }, [stateData])
+
+  useEffect(() => {
+    if (cityData && cityData.length) {
+      setCityOptions(cityData)
+    }
+  }, [cityData])
 
   useEffect(() => {
     let selectedCity = countryData?.find((x) => x.name === CompanyCountry);
@@ -90,9 +123,12 @@ const GeneralSettings = () => {
   }, [CompanyCountry]);
 
   useEffect(() => {
-    if (MyContracts && MyContracts?.id) {
+    console.log({ role: localStorage.getItem("role"), MyContracts });
+    if (Object.keys(MyContracts).includes("id") && intial) {
+      !isAdmin && setCompanyName(MyContracts?.contract_name);
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
+      setInitial(false);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [MyContracts]);
 
@@ -115,10 +151,11 @@ const GeneralSettings = () => {
         companyDetails || {};
       setCompanyAddress(address);
       setCompanyCity(city);
-      setCompanyName(company_name);
+      isAdmin && setCompanyName(company_name);
       setCompanyCountry(country);
       setCompanyState(state);
       setCompanyTimezone(time_zone);
+      setCompanyData(companyDetails);
     }
   }, [companyDetails]);
 
@@ -180,23 +217,23 @@ const GeneralSettings = () => {
       return;
     }
     if (CompanyCountry === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter Country");
       return;
     }
     if (CompanyState === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter State");
       return;
     }
     if (CompanyCity === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter City");
       return;
     }
     if (CompanyAddress === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter Address ");
       return;
     }
     if (CompanyTimezone === "") {
-      toast.error("Please Enter Company Name");
+      toast.error("Please Enter Timezone");
       return;
     }
 
@@ -209,6 +246,7 @@ const GeneralSettings = () => {
       time_zone: CompanyTimezone,
       user: userId,
     };
+
 
     if (companyDetails?.id) {
       dispatch(UpdateCompanyDetails(apiPayload));
@@ -237,7 +275,15 @@ const GeneralSettings = () => {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
   const setInVal = () => {
-    dispatch(getCompanyDetail(user_id));
+    let { address, city, company_name, country, state, time_zone } =
+      companyData;
+    setCompanyAddress(address);
+    setCompanyCity(city);
+    isAdmin && setCompanyName(company_name);
+    setCompanyCountry(country);
+    setCompanyState(state);
+    setCompanyTimezone(time_zone);
+    setCompanyData(companyDetails);
   }
   return (
     <LayoutContainer>
@@ -269,6 +315,7 @@ const GeneralSettings = () => {
                             placeholder=""
                             value={CompanyName}
                             onChange={(e) => setCompanyName(e.target.value)}
+                            disabled={!isAdmin}
                           />
                         </Col>
                       </Col>
@@ -286,14 +333,21 @@ const GeneralSettings = () => {
                           <Form.Select
                             aria-label="Default select example"
                             value={CompanyCountry}
-                            onChange={(e) =>
+                            onChange={(e) => {
                               setCompanyCountry(e.target.value)
-                            }
+                              setCompanyState("");
+                              setStateOptions([]);
+                              setCompanyCity("");
+                              setCityOptions([]);
+                            }}
+                            disabled={localStorage.getItem("role") !== "admin"}
                           >
                             <option value="">Open this select menu</option>
                             {countryOptions?.map((country, index) => (
-                              < option value={country?.name}
-                                selected={index == CompanyCountry}>
+                              <option
+                                value={country?.name}
+                                selected={index == CompanyCountry}
+                              >
                                 {country?.name} ({country?.alpha2Code})
                               </option>
                             ))}
@@ -315,10 +369,17 @@ const GeneralSettings = () => {
                             aria-label="company name"
                             value={CompanyState}
                             onChange={(e) => setCompanyState(e.target.value)}
+                            disabled={!isAdmin}
                           >
                             <option>Select State/Province</option>
-                            <option value="Gujarat">Gujarat</option>
-                            <option value="Maharashtra">Maharashtra</option>
+                            {stateOptions?.map((state, index) => (
+                              <option
+                                value={state}
+                                selected={index === CompanyState}
+                              >
+                                {state}
+                              </option>
+                            ))}
                           </Form.Select>
                         </Col>
                       </Col>
@@ -337,10 +398,17 @@ const GeneralSettings = () => {
                             aria-label="company name"
                             value={CompanyCity}
                             onChange={(e) => setCompanyCity(e.target.value)}
+                            disabled={!isAdmin}
                           >
                             <option>Select City</option>
-                            <option value="3">Surat</option>
-                            <option value="1">Mumbai</option>
+                            {cityOptions?.map((city, index) => (
+                              <option
+                                value={city}
+                                selected={index === CompanyCity}
+                              >
+                                {city}
+                              </option>
+                            ))}
                           </Form.Select>
                         </Col>
                       </Col>
@@ -353,16 +421,15 @@ const GeneralSettings = () => {
                     >
                       <Col lg={6} xs={12}>
                         <Form.Label column sm={4}>
-                          Address
+                          Address111
                         </Form.Label>
                         <Col xl={9} xs={12}>
                           <Form.Control
                             type="name"
                             value={CompanyAddress}
-                            onChange={(e) =>
-                              setCompanyAddress(e.target.value)
-                            }
+                            onChange={(e) => setCompanyAddress(e.target.value)}
                             placeholder=""
+                            disabled={!isAdmin}
                           />
                         </Col>
                       </Col>
@@ -380,9 +447,8 @@ const GeneralSettings = () => {
                           <Form.Select
                             aria-label="Default select example"
                             value={CompanyTimezone}
-                            onChange={(e) =>
-                              setCompanyTimezone(e.target.value)
-                            }
+                            onChange={(e) => setCompanyTimezone(e.target.value)}
+                            disabled={!isAdmin}
                           >
                             <option value="">Open this select menu</option>
                             {timezoneOptions?.map((timezone) => (
@@ -393,26 +459,28 @@ const GeneralSettings = () => {
                       </Col>
                     </Form.Group>
                   </Form>
-                  <div className="profile_page_button setting-page-btn">
-                    <button
-                      type="button"
-                      class="zone-btn-save btn"
-                      onClick={() => handleUpdateCompanyDetails()}
-                    >
-                      Save
-                    </button>
-                    {/* <button type="button" class="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
-                    {/* <Button variant="" className="btn-delete-settings">
+                  {localStorage.getItem("role") === "admin" && (
+                    <div className="profile_page_button setting-page-btn">
+                      <button
+                        type="button"
+                        className="zone-btn-save btn"
+                        onClick={() => handleUpdateCompanyDetails()}
+                      >
+                        Save
+                      </button>
+                      {/* <button type="button" className="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
+                      {/* <Button variant="" className="btn-delete-settings">
                       Delete
                     </Button> */}
-                    <Button
-                      variant=""
-                      className="btn-null"
-                      onClick={() => setInVal()}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
+                      <Button
+                        variant=""
+                        className="btn-null"
+                        onClick={() => setInVal()}
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </Col>
             </Row>
@@ -444,7 +512,7 @@ const GeneralSettings = () => {
         </Modal>
         <ToastContainer />
       </div>
-    </LayoutContainer >
+    </LayoutContainer>
   );
 };
 

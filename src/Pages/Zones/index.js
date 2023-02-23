@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import { Col, Row, Form, Container, Button, Modal } from "react-bootstrap";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import { BiSearch } from "react-icons/bi";
@@ -8,6 +8,7 @@ import "../../Css/create.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
 import { CheckIsItAccessible } from "../../Helper.js";
+import csvUpload from "../../assets/images/csv-upload.svg";
 import {
   getZoneTypesList,
   getZoneList,
@@ -35,6 +36,9 @@ import { DeleteZonesModal } from "./DeleteZonesModal.js";
 import { ZoneList } from "./ZoneList.js";
 import { EditZone } from "./EditZone.js";
 import { AddZoneModal } from "./AddZoneModal.js";
+import { getZoneTypesListByCustomer } from "./../../Redux/Action/zoneAction";
+import { CSVModule } from "../../Components/CSV/CSVModule.js";
+import { CustomizedButton } from "../../Components/index.js";
 
 const Zones = () => {
   const browserLocation = useLocation();
@@ -111,12 +115,14 @@ const Zones = () => {
     setZoneTypesName("");
     setZoneType("");
     setPolygonFeature([]);
+    if (SelectedVehicles && SelectedVehicles.length);
     setSelectedVehicles([]);
-    setSelectedVehicleGroups([]);
-    setCustomers([]);
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+    if (SelectedVehicleGroups && SelectedVehicleGroups.length)
+      setSelectedVehicleGroups([]);
+    if (Customers && Customers.length) setCustomers([]);
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomers());
     dispatch(getZoneTypesList());
-    dispatch(getAllVehicleGroups());
     handleShow();
   };
 
@@ -126,7 +132,7 @@ const Zones = () => {
       allCustomer?.results?.forEach((data) => {
         temp.push({
           id: data.id,
-          name: data.customer_name,
+          customer_name: data.customer_name,
         });
       });
       setCustomersOptions(temp);
@@ -151,87 +157,9 @@ const Zones = () => {
     }
   }, [SuccessDeleteZone]);
 
-  const handleAddressChange = (val) => {
-    setAddress(val);
-  };
-
-  const hanldezonetyChange = (val) => {
-    setZoneType(val);
-  };
-
-  const handlePolygonCoordinates = (val) => {
-    setPolygonFeature(val);
-  };
-
   const handleEditPolygonCoordinates = (val) => {
     setEditPolygonFeature(val);
   };
-
-  const validateZoneDetails = (zoneProps) => {
-    const { Address, zoneTypesName, zoneType, PolygonFeature } = zoneProps;
-    if (zoneTypesName === "") {
-      toast.error("Please enter zone name");
-      return false;
-    }
-    if (zoneType === "") {
-      toast.error("Please select zone type");
-      return false;
-    }
-    if (Address === "") {
-      toast.error("Please enter address");
-      return false;
-    }
-    if (PolygonFeature <= 0) {
-      toast.error("Please add polygon on map");
-      return false;
-    }
-    return true;
-  };
-
-  const createZoneTypes = () => {
-    let validateStatus = validateZoneDetails({
-      Address,
-      zoneTypesName,
-      zoneType,
-      PolygonFeature,
-    });
-
-    let cordinates_data = {
-      polygon_latlng: PolygonFeature,
-      marker_latlng: feature,
-    };
-    let tempCustomers = [];
-    Customers && Customers?.forEach((data) => tempCustomers.push(data.id));
-    let tempVehicles = [];
-    SelectedVehicles &&
-      SelectedVehicles?.forEach((data) => tempVehicles.push(data.id));
-    let tempVehicleGroups = [];
-    SelectedVehicleGroups &&
-      SelectedVehicleGroups?.forEach((data) => tempVehicleGroups.push(data.id));
-
-    const usersData = {
-      polygons: cordinates_data,
-      name: zoneTypesName,
-      type: zoneType,
-      vehicles: tempVehicles,
-      customer: tempCustomers,
-      vehiclesGroups: tempVehicleGroups,
-    };
-    validateStatus && dispatch(saveZone(usersData));
-  };
-
-  useEffect(() => {
-    if (SuccessAddZone.status === 201) {
-      toast.success("Zone created sucessfully.");
-      setCurrentPageZone(1);
-      handleClose();
-      dispatch(getZoneList(1, PageSize, "", ""));
-      dispatch(setInitialVal());
-    } else if (SuccessAddZone?.data?.detail) {
-      toast.error(SuccessAddZone?.data?.detail);
-    }
-
-  }, [SuccessAddZone]);
 
   const handleEditZone = (id) => {
     dispatch(handleShowLoader(true));
@@ -240,13 +168,12 @@ const Zones = () => {
     setEditId(id);
     dispatch(getZoneTypesList());
     dispatch(getSingleZone(id));
-    dispatch(getAllVehicles());
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
-    dispatch(getAllVehicleGroups());
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomers());
   };
 
   useEffect(() => {
-    if (singleZone) {
+    if (Object.keys(singleZone).length) {
       setEditZoneName(singleZone.name);
       setEditZoneType(singleZone?.type?.id);
       setEditZonePolygons(singleZone?.polygons);
@@ -256,7 +183,7 @@ const Zones = () => {
       singleZone?.customer &&
         singleZone?.customer.forEach((customerdata) => {
           allCustomer?.results?.forEach((data) => {
-            if (data.id === customerdata) {
+            if (data.id === customerdata.id) {
               tempCustomers.push({
                 id: data.id,
                 name: data.customer_name,
@@ -264,7 +191,7 @@ const Zones = () => {
             }
           });
         });
-      setEditCustomers(tempCustomers);
+      setEditCustomers(singleZone?.customer);
       let tempVehicles = [];
       singleZone?.vehicles &&
         singleZone?.vehicles.forEach((customerdata) => {
@@ -279,21 +206,48 @@ const Zones = () => {
         });
       setEditSelectedVehicle(tempVehicles);
       let tempVehicleGroups = [];
-      singleZone?.vehiclesGroups &&
-        singleZone?.vehiclesGroups.forEach((customerdata) => {
-          allVehicleGroup?.results?.forEach((data) => {
-            if (data.id === customerdata) {
-              tempVehicleGroups.push({
-                id: data.id,
-                name: data.vehicle_group_name,
-              });
-            }
-          });
+      singleZone?.vehicle_groups?.forEach((id) => {
+        allVehicleGroup?.results?.forEach((data) => {
+          if (data.id === id) {
+            tempVehicleGroups.push({
+              id: data.id,
+              name: data.vehicle_group_name,
+            });
+          }
         });
+      });
       seteditSelectedVehicleGroups(tempVehicleGroups);
       dispatch(handleShowLoader(false));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleZone]);
+
+  useEffect(() => {
+    let tempVehicles = [];
+    singleZone?.vehicles &&
+      singleZone?.vehicles.forEach((customerdata) => {
+        allVehicle?.results?.forEach((data) => {
+          if (data.id === customerdata) {
+            tempVehicles.push({
+              id: data.id,
+              name: data.vehicle_name,
+            });
+          }
+        });
+      });
+    setEditSelectedVehicle(tempVehicles);
+    let tempVehicleGroups = [];
+    singleZone?.vehicle_groups?.forEach((id) => {
+      allVehicleGroup?.results?.forEach((data) => {
+        if (data.id === id) {
+          tempVehicleGroups.push({
+            id: data.id,
+            name: data.vehicle_group_name,
+          });
+        }
+      });
+    });
+    seteditSelectedVehicleGroups(tempVehicleGroups);
+  }, [allVehicle, allVehicleGroup, singleZone]);
 
   const handleEditZoneClose = () => {
     setZoneEdit(false);
@@ -333,8 +287,8 @@ const Zones = () => {
       name: EditZoneName,
       type: EditZoneType,
       vehicles: tempVehicles,
-      customer: tempCustomers,
-      vehiclesGroups: tempVehicleGroups,
+      ...(tempCustomers && tempCustomers.length && { customer: tempCustomers }),
+      vehicle_groups: tempVehicleGroups,
     };
     dispatch(updateSingleZone(EditId, usersData));
   };
@@ -344,7 +298,7 @@ const Zones = () => {
       setUpdatedZone(true);
       saveModelHandleClose();
       dispatch(getZoneList(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       setMapEditMode(false);
       toast.success("Zone updated successfully.");
     }
@@ -355,10 +309,10 @@ const Zones = () => {
       singleZone?.customer &&
         singleZone?.customer.forEach((customerdata) => {
           allCustomer?.results?.forEach((data) => {
-            if (data.id === customerdata) {
+            if (data.id === customerdata.id) {
               tempCustomers.push({
                 id: data.id,
-                name: data.customer_name,
+                customer_name: data.customer_name,
               });
             }
           });
@@ -405,31 +359,16 @@ const Zones = () => {
   };
 
   useEffect(() => {
-    dispatch(setInitialVal());
-    dispatch(getZoneList(1, PageSize, "", debouncedSearch));
+    // dispatch(setInitialVal());
+    dispatch(getZoneList(1, PageSize, queryString, debouncedSearch));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch]);
-
-  const handleAddressCoords = (data) => {
-    setAddress(data.address);
-    const featureData = { lat: data.lat, lng: data.lng };
-    setFeature(featureData);
-    setMarkerIcon(data.icon);
-  };
 
   const hanldePageChange = (page) => {
     dispatch(handleShowLoader(true));
     if (page !== CurrentPageZone) {
       setCurrentPageZone(page);
-      if (paginationMode === "search") {
-        dispatch(getZoneList(page, PageSize, "", searchString));
-        return;
-      }
-      if (paginationMode === "filter") {
-        dispatch(getZoneList(page, PageSize, queryString, ""));
-        return;
-      }
-      dispatch(getZoneList(page, PageSize));
+      dispatch(getZoneList(page, PageSize, queryString, searchString));
     }
   };
 
@@ -452,14 +391,15 @@ const Zones = () => {
       queryString += "&customer=" + tempCustomers.join(",");
     }
     setQueryString(queryString);
-    dispatch(getZoneList(1, PageSize, queryString));
+    dispatch(getZoneList(1, PageSize, queryString, searchString));
     setZoneFilterModal(false);
   };
 
   const handleZoneFilterModal = () => {
     if (!ZoneFilterModal) {
       setZoneFilterModal(true);
-      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomers());
       dispatch(getAllCreatedByZone());
       dispatch(getZoneTypesList());
     } else setZoneFilterModal(false);
@@ -470,24 +410,39 @@ const Zones = () => {
       const customerIds = Customers.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
-    } else {
-      dispatch(getAllVehicles());
-      dispatch(getAllVehicleGroups());
     }
-  }, [Customers])
+  }, [Customers]);
 
   useEffect(() => {
     if (EditCustomers && EditCustomers.length) {
       const customerIds = EditCustomers.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
-    } else {
+    }
+  }, [EditCustomers]);
+
+  useLayoutEffect(() => {
+    if (!(Customers.length || EditCustomers.length)) {
       dispatch(getAllVehicles());
       dispatch(getAllVehicleGroups());
     }
-  }, [EditCustomers])
+  }, [Customers, EditCustomers]);
 
-  // ===============================End Zone Add================================
+  const [visibilityZoneModal, setVisibilityZoneModal] = useState(false);
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
+
+  const showZoneModel = () => {
+    setVisibilityZoneModal(true);
+  };
+  const hideZoneModel = () => {
+    setVisibilityZoneModal(false);
+  };
+
+  const saveZoneDetails = () => {
+    dispatch(getZoneList(1, PageSize));
+    hideZoneModel();
+  };
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -507,12 +462,29 @@ const Zones = () => {
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   {CheckIsItAccessible("add", "zone") && (
-                    <Button className="zone-btn" onClick={handleAddZones}>
-                      {" "}
-                      + Add Zone
-                    </Button>
+                    <>
+                      <Button className="zone-btn" onClick={showZoneModel}>
+                        {" "}
+                        + Add Zone
+                      </Button>
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setUploadCsvVisible(true);
+                        }}
+                        icon={csvUpload}
+                        name="Import from CSV"
+                      />
+                    </>
                   )}
-
+                  <CSVModule
+                    visibility={uploadCsvVisible}
+                    setVisibility={setUploadCsvVisible}
+                    onSuccess={() => dispatch(getZoneList(1, PageSize, "", ""))}
+                    uploadURL={"/zone/uploadZoneCSV/"}
+                    downloadURL={"/zone/getSampleCSVFileForZone/"}
+                  />
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
@@ -549,31 +521,14 @@ const Zones = () => {
                       )}
                     </div>
                   </div>
-                  <AddZoneModal
-                    show={show}
-                    handleClose={handleClose}
-                    setZoneTypesName={setZoneTypesName}
-                    hanldezonetyChange={hanldezonetyChange}
-                    zoneType={zoneType}
-                    allZoneType={allZoneType}
-                    handleAddressCoords={handleAddressCoords}
-                    Address={Address}
-                    setAddress={setAddress}
-                    handlePolygonCoordinates={handlePolygonCoordinates}
-                    handleAddressChange={handleAddressChange}
-                    feature={feature}
-                    MarkerIcon={MarkerIcon}
-                    CustomersOptions={CustomersOptions}
-                    Customers={Customers}
-                    setCustomers={setCustomers}
-                    MultipleVehicle={MultipleVehicle}
-                    SelectedVehicles={SelectedVehicles}
-                    setSelectedVehicles={setSelectedVehicles}
-                    VehicleGroupOptions={VehicleGroupOptions}
-                    SelectedVehicleGroups={SelectedVehicleGroups}
-                    setSelectedVehicleGroups={setSelectedVehicleGroups}
-                    createZoneTypes={createZoneTypes}
-                  />
+                  {visibilityZoneModal && (
+                    <AddZoneModal
+                      visibility={visibilityZoneModal}
+                      onHide={hideZoneModel}
+                      onCancel={hideZoneModel}
+                      onSave={saveZoneDetails}
+                    />
+                  )}
                 </div>
                 <ZoneList
                   allZone={allZone}
@@ -622,20 +577,20 @@ const Zones = () => {
           </Row>
           <Row>
             <Col lg={12}>
-              <div class="footer">
-                <div class="footer-left">
+              <div className="footer">
+                <div className="footer-left">
                   <p>
                     Created by <button>Projaix</button>{" "}
                   </p>
                 </div>
-                <div class="footer-right">
-                  <button class="nav-link" tabindex="0" href="#">
+                <div className="footer-right">
+                  <button className="nav-link" tabIndex="0" href="#">
                     About
                   </button>
-                  <button class="nav-link" tabindex="0" href="#">
+                  <button className="nav-link" tabIndex="0" href="#">
                     Support
                   </button>
-                  <button class="nav-link" tabindex="0" href="#">
+                  <button className="nav-link" tabIndex="0" href="#">
                     Purchase
                   </button>
                 </div>

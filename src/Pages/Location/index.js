@@ -10,7 +10,7 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import moment from "moment";
-import { CheckIsItAccessible } from "../../Helper.js";
+import { CheckIsItAccessible, convertFileToBase64 } from "../../Helper.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { AddLocation, CustomizedButton } from "../../Components";
 import { AddGroup, AddType } from "../../Components";
@@ -18,6 +18,7 @@ import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import csvUpload from "../../assets/images/csv-upload.svg";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../../Css/LocationTable.css";
@@ -44,7 +45,19 @@ import DeleteLocationModal from "./DeleteLocationModal";
 import EditLocationModal from "./EditLocationModal";
 import FilterLocationModal from "./FilterLocationModal";
 import ViewLocationModal from "./ViewLocationModal";
-import { EDIT_LOCATION_FAILED, EDIT_LOCATION_SUCCESS } from "../../Redux/Action/types.js";
+import {
+  EDIT_LOCATION_FAILED,
+  EDIT_LOCATION_SUCCESS,
+} from "../../Redux/Action/types.js";
+import AddLocationTypeModal from "./../LocationTypes/AddLocationTypeModal";
+import UploadCSV from "../../Components/CSV/UploadCSV.js";
+import { ImportCSV } from "../../Components/CSV/ImportCSV.js";
+import axios from "axios";
+import axios1 from "../../axiosConfig.js";
+import { SuccessCSV } from "../../Components/CSV/SuccessCSV.js";
+import { ErrorCSV } from "../../Components/CSV/ErrorCSV.js";
+import { CSVModule } from "../../Components/CSV/CSVModule.js";
+import { translate } from "../../helpers/common.js";
 
 let PageSize = 10;
 
@@ -120,6 +133,7 @@ function Location() {
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
 
   const handleSaveLocationGroup = () => {
@@ -159,8 +173,7 @@ function Location() {
 
     for (const key in queryObject) {
       const value = queryObject[key];
-      if (value)
-        queryString += `&${key}=${value}`;
+      if (value) queryString += `&${key}=${value}`;
     }
     return queryString;
   };
@@ -177,7 +190,7 @@ function Location() {
     let queryString = generateQueryString(queryObject);
 
     setQueryString(queryString);
-    dispatch(getLocationDetail(1, PageSize, queryString));
+    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
     setFilterModal(false);
   };
 
@@ -187,7 +200,7 @@ function Location() {
   };
 
   useEffect(() => {
-    dispatch(getLocationDetail(1, PageSize, "", debouncedSearch));
+    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
@@ -228,16 +241,6 @@ function Location() {
     dispatch(getLocationDetail(1, PageSize, "", ""));
   };
 
-  const handleAddLocationTypeHide = (type) => {
-    setVisibilityAddLocationTypeModel(false);
-    if (type === "EDIT") {
-      setVisibilityEditLocationModel(true);
-    }
-    if (type === "ADD") {
-      setVisibilityAddLocationModel(true);
-    }
-  };
-
   useEffect(() => {
     if (successUpdateLocation) {
       toast.success("Location Updated Sucessfully.");
@@ -253,13 +256,16 @@ function Location() {
       toast.success("Location added to group Successfully.");
       setLocationGroup("");
       setshowGroupModal(false);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocationToGroup]);
 
   useEffect(() => {
     getLocation();
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomerNamesList());
+    dispatch(getLocationTypesList());
+    dispatch(getAllCreatedByLocation());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -306,7 +312,7 @@ function Location() {
       geofence_radius: geofenceRadius,
       type: locationType,
       customer: customerIds,
-    }
+    };
   };
 
   useEffect(() => {
@@ -316,11 +322,12 @@ function Location() {
       if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
       }
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
-      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomerNamesList());
       dispatch(getLocationDetail(1, PageSize, "", ""));
     } else if (
       successAddLocation.status === 409 ||
@@ -328,8 +335,8 @@ function Location() {
       successAddLocation.status === 400 ||
       successAddLocation.status === 500
     ) {
-      toast.error(successAddLocation.data.detail || 'Something went wrong!');
-      dispatch(setInitialVal());
+      toast.error(successAddLocation.data.detail || "Something went wrong!");
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
   // End Add Location function
@@ -391,7 +398,7 @@ function Location() {
   useEffect(() => {
     if (deleteLocationById === 204) {
       dispatch(getLocationDetail(1, PageSize, "", ""));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Location Successfully Deleted");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -435,10 +442,10 @@ function Location() {
 
   function handleCreateNewLocationTypeShow(type) {
     setAddLocationTypeModelBase(type);
-    if (type === "EDIT") {
+    if (type === "EDIT_LOCATION") {
       setVisibilityEditLocationModel(false);
     }
-    if (type === "ADD") {
+    if (type === "ADD_LOCATION") {
       setVisibilityAddLocationModel(false);
     }
     setVisibilityAddLocationTypeModel(true);
@@ -459,34 +466,23 @@ function Location() {
       dispatch(getLocationDetail(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successSelectedDeleteLocation]);
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      switch (paginationMode) {
-        case "search":
-          dispatch(getLocationDetail(page, PageSize, "", searchString));
-          break;
-        case "filter":
-          dispatch(getLocationDetail(page, PageSize, queryString, ""));
-          break;
-        default:
-          dispatch(getLocationDetail(page, PageSize));
-          break;
-      }
+      dispatch(getLocationDetail(page, PageSize, queryString, searchString));
     }
   };
 
   const handleFilterModal = () => {
     if (!FilterModal) {
       setFilterModal(true);
-      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
-      dispatch(getLocationTypesList());
-      dispatch(getAllCreatedByLocation());
-    } else setFilterModal(false);
+    } else {
+      setFilterModal(false);
+    }
   };
 
   return (
@@ -497,23 +493,24 @@ function Location() {
             <Col lg={12}>
               <Header />
             </Col>
+            {/* {translate("hello")} */}
             <Col lg={12}>
-              {
-                visibilityAddLocationModel &&
+              {visibilityAddLocationModel && (
                 <AddLocation
                   visibility={visibilityAddLocationModel}
                   onHide={() => setVisibilityAddLocationModel(false)}
-                  createNewType={() => handleCreateNewLocationTypeShow("ADD")}
+                  createNewType={handleCreateNewLocationTypeShow}
                   onCancel={() => setVisibilityAddLocationModel(false)}
                   setAddLocationBtnType={setAddLocationBtnType}
                 />
-              }
+              )}
+
               {visibilityEditLocationModel && (
                 <EditLocationModal
                   visibility={visibilityEditLocationModel}
                   onSave={(locationDetails) => editLocation(locationDetails)}
                   onHide={() => setVisibilityEditLocationModel(false)}
-                  createNewType={() => handleCreateNewLocationTypeShow("EDIT")}
+                  createNewType={handleCreateNewLocationTypeShow}
                   onCancel={() => setVisibilityEditLocationModel(false)}
                   onDelete={(data) => {
                     setLocationDetailsForDelete(data);
@@ -552,7 +549,13 @@ function Location() {
               )}
             </Col>
           </Row>
-
+          <CSVModule
+            visibility={uploadCsvVisible}
+            setVisibility={setUploadCsvVisible}
+            onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
+            uploadURL={"/location/uploadLocationCSV/"}
+            downloadURL={"/location/getSampleCSVFileForLocation/"}
+          />
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -610,6 +613,15 @@ function Location() {
                       </div>
                     ) : (
                       <>
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setUploadCsvVisible(true);
+                          }}
+                          icon={csvUpload}
+                          name="Import from CSV"
+                        />
                         {CheckIsItAccessible("add", "locationgroup") && (
                           <CustomizedButton
                             onClick={() => {
@@ -617,7 +629,7 @@ function Location() {
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
-                            name="Add Group"
+                            name="Add Location Group"
                           />
                         )}
                         {CheckIsItAccessible("add", "locationtype") && (
@@ -630,32 +642,37 @@ function Location() {
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
-                            name="Add Type"
-                          // onClick={setshowDeleteModalLT}
+                            name="Add Location Type"
+                            // onClick={setshowDeleteModalLT}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
-                          <CustomizedButton
-                            variant=""
-                            className="btn btn-fill"
-                            onClick={() => {
-                              setVisibilityAddLocationModel(true);
-                              if (
-                                !CheckIsItAccessible(
+                          <>
+                            <CustomizedButton
+                              variant=""
+                              className="btn btn-fill"
+                              onClick={() => {
+                                setVisibilityAddLocationModel(true);
+                                if (
+                                  !CheckIsItAccessible(
+                                    "assignCustomer",
+                                    "customer"
+                                  )
+                                ) {
+                                  dispatch(getLocationTypesList());
+                                }
+                                dispatch(getLocationGroupsList());
+                                CheckIsItAccessible(
                                   "assignCustomer",
                                   "customer"
-                                )
-                              ) {
-                                dispatch(getLocationTypesList());
-                              }
-                              dispatch(getLocationGroupsList());
-                              CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
-                              setFilterModal(false);
-                              setTypeModalStatus(false);
-                            }}
-                            icon={addIconColor}
-                            name="Add Location"
-                          />
+                                ) && dispatch(getAllCustomerNamesList());
+                                setFilterModal(false);
+                                setTypeModalStatus(false);
+                              }}
+                              icon={addIconColor}
+                              name="Add Location"
+                            />
+                          </>
                         )}
                       </>
                     )}
@@ -866,19 +883,31 @@ function Location() {
             </Col>
           </Row>
         </Container>
+
         <Col lg={12}>
-          {visibilityAddLocationTypeModel && <AddType
-            show={visibilityAddLocationTypeModel}
-            handleClose={() => {
-              !typeModalStatus
-                ? handleAddLocationTypeHide(addLocationTypeModelBase)
-                : setVisibilityAddLocationTypeModel(false);
-            }}
-            handleAddLocation={() => setVisibilityAddLocationTypeModel(false)}
-            onSave={() => {
-              setVisibilityAddLocationTypeModel(false);
-            }}
-          />}
+          {visibilityAddLocationTypeModel && (
+            <AddLocationTypeModal
+              visibility={visibilityAddLocationTypeModel}
+              onHide={() => {
+                if (addLocationTypeModelBase === "ADD_LOCATION") {
+                  setVisibilityAddLocationModel(true);
+                }
+                setVisibilityAddLocationTypeModel(false);
+                setAddLocationTypeModelBase("");
+              }}
+              onCancel={() => {
+                if (addLocationTypeModelBase === "ADD_LOCATION") {
+                  setVisibilityAddLocationModel(true);
+                }
+                setVisibilityAddLocationTypeModel(false);
+                setAddLocationTypeModelBase("");
+              }}
+              onSave={() => {
+                setVisibilityAddLocationTypeModel(false);
+                setAddLocationTypeModelBase("");
+              }}
+            />
+          )}
         </Col>
         <Col lg={12}>
           {showLocationGroupModalLG && (

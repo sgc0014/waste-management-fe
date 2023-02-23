@@ -27,13 +27,14 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   saveDriver,
   getDrivers,
-  setInitialVal,
+  // setInitialVal,
   getSingleDriver,
   deleteSingleDriver,
   updateSingleDriver,
   deleteMultipleDriver,
   getAllCreatedByOfDriver,
   getAllDriverByCustomer,
+  setInitialVal,
 } from "../../Redux/Action/driverAction";
 import { getAllVehicleByCustomer, getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
@@ -113,6 +114,11 @@ function Drivers() {
   const { total = 0, page = 1 } = allDrivers
 
   useEffect(() => {
+    dispatch(getAllVehicles());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+  },[])
+
+  useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
     setPaginationMode("search")
     // dispatch(getAllVehicles());
@@ -158,9 +164,14 @@ function Drivers() {
     DriverData.vehicle = tempVehicle;
 
     let tempCusomer = [];
-    EditDriverCustomer &&
-      EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
+    if(!CheckIsItAccessible("assignCustomer", "customer")) {
+      singleDriver?.customer?.map((data) => tempCusomer.push(data.id));
+    } else {
+    EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
+    }
+    if(tempCusomer.length) {
     DriverData.customer = tempCusomer;
+    }
     setEditDriverModalShow(false);
     setViewDriverModalShow(false);
     dispatch(updateSingleDriver(id, DriverData));
@@ -174,6 +185,7 @@ function Drivers() {
       setViewDriverModalShow(false);
       setDriverID("");
       dispatch(setInitialVal());
+      dispatch(getDrivers(page, PageSize, ""));
       setDriverData({
         email: "",
         first_name: "",
@@ -182,7 +194,6 @@ function Drivers() {
         work_status: "Off Work",
         vehicle: [],
       });
-      dispatch(getDrivers());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [updatedDriver]);
   // end update driver
@@ -195,13 +206,13 @@ function Drivers() {
   useEffect(() => {
     if (deletedDriver === 204) {
       toast.success("Driver Deleted Successfully");
-      dispatch(getDrivers());
+      dispatch(getDrivers(page, PageSize, ""));
       setEditDriverModalShow(false);
       setDeleteDriverModalShow(false);
       setViewDriverModalShow(false);
       setEditDriverModalShow(false);
       setDriverID("");
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       setDriverData({
         email: "",
         first_name: "",
@@ -240,7 +251,7 @@ function Drivers() {
 
     setDriverID(driver_id);
     dispatch(getSingleDriver(driver_id));
-    dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
   };
 
   useEffect(() => {
@@ -378,8 +389,8 @@ function Drivers() {
       } else {
         addDriverHandleClose();
       }
-      dispatch(getDrivers());
-      dispatch(setInitialVal());
+      dispatch(getDrivers(page, PageSize, ""));
+      // dispatch(setInitialVal());
     }
     if (currentAction === "ADD_DRIVER_ERROR") {
       if (addNewDriverError?.data?.hasOwnProperty("detail")) {
@@ -450,7 +461,7 @@ function Drivers() {
 
   /* end checkbox */
 
-  useEffect(() => { setCurrentPage(page) }, [allDrivers])
+  // useEffect(() => { setCurrentPage(page) }, [allDrivers])
 
   const handleMultipleDriverDelete = () => {
     const Ids = SelectedLocationGroup.join(",");
@@ -459,9 +470,9 @@ function Drivers() {
 
   useEffect(() => {
     if (SuccessDeleteDriver === 204) {
-      dispatch(getDrivers());
+      dispatch(getDrivers(page, PageSize, ""));
       setShowMultipleDeleteModal(false);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Drivers Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -507,7 +518,7 @@ function Drivers() {
   const handleShowFilter = () => {
     if (!showFilterModal1) {
       setShowFilterModal1(true);
-      dispatch(getAllCustomers());
+      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
       dispatch(getAllVehicles())
       dispatch(getAllCreatedByOfDriver())
     } else setShowFilterModal1(false);
@@ -517,8 +528,6 @@ function Drivers() {
     if (Customers && Customers.length) {
       const customerIds = Customers.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds))
-    } else {
-      dispatch(getAllVehicles())
     }
   }, [Customers])
 
@@ -526,8 +535,6 @@ function Drivers() {
     if (EditDriverCustomer && EditDriverCustomer.length) {
       const customerIds = EditDriverCustomer.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds))
-    } else {
-      dispatch(getAllVehicles())
     }
   }, [EditDriverCustomer])
 
@@ -643,14 +650,14 @@ function Drivers() {
                             <div className="model-footer-right">
                               <button
                                 type="button"
-                                class="btn-null btn"
+                                className="btn-null btn"
                                 onClick={() => setShowFilterModal1(false)}
                               >
                                 Cancel
                               </button>
                               <button
                                 type="button"
-                                class="btn-fill btn"
+                                className="btn-fill btn"
                                 onClick={() => applyFilter()}
                               >
                                 Apply
@@ -743,8 +750,6 @@ function Drivers() {
                               work_status: "Off Work",
                               vehicle: [],
                             });
-                            dispatch(getAllVehicles());
-                            dispatch(getAllCustomers());
                           }}
                         >
                           <MdOutlineAdd /> Add Driver

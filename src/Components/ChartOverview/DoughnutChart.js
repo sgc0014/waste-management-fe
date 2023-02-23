@@ -3,7 +3,7 @@ import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
+import { Typography as MuiTypography } from '@mui/material/';
 import { red } from '@mui/material/colors';
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import Popover from '@mui/material/Popover';
@@ -37,7 +37,14 @@ const MenuProps = {
     }
   }
 };
-
+const Typography1 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'average'
+})(({ theme, average }) => ({
+  fontSize: '13px',
+  fontWeight: 700,
+  color: average >= 0 ? theme.palette.success.main : theme.palette.error.main,
+  margin: '10px'
+}));
 function getStyles(name, personName, theme) {
   return {
     fontWeight:
@@ -58,11 +65,12 @@ export default function CardOverview({
   chartConfig,
   name,
   filterTitle,
-  currentFilterStateData
+  currentFilterStateData,
+  average = null
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const filterState = useSelector((state) => state.filterReducer);
+  const { group_by } = useSelector((state) => state.filterReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -92,6 +100,9 @@ export default function CardOverview({
   const handleResetFilter = () => {
     setPersonName([]);
     handleFilter([], name);
+    dispatch(filterStart());
+    handleClose();
+
 
     if (handleReset) {
       handleReset();
@@ -104,19 +115,21 @@ export default function CardOverview({
   const chartClickEvent = (eventObj, dataObj) => {
     let label = dataObj?.categoryLabel;
 
-    dispatch(onClickChart(label, name));
+    dispatch(onClickChart(label, name, false, true));
   };
 
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }} key={total}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name}`}>
       <CardContent>
-        <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
-        </Typography>
-        <Typography variant="h5">{total}</Typography>
-        <Typography variant="body2" color="text.secondary">
+        </MuiTypography>
+        <MuiTypography variant="h5">{total}</MuiTypography>
+        {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
+
+        <MuiTypography variant="body2" color="text.secondary">
           {filter && !!filter.length ? `From ${filter}` : ''}
-        </Typography>
+        </MuiTypography>
 
         <IconButton
           aria-label="bookmark"
@@ -138,7 +151,9 @@ export default function CardOverview({
         dataSource={{
           chart: {
             ...chartConfig,
-            "showPlotBorder": "2",
+            "showPlotBorder": "1",
+            "plotBorderThickness": '2',
+            "plotBorderColor": '#fff',
             showLabels: '0',
             showValues: '0',
             plotToolText: '$label, $dataValue <br> $percentValue of total'
@@ -162,10 +177,10 @@ export default function CardOverview({
           horizontal: 'right'
         }}
         disableScrollLock={true}
-        
+
       >
         <Box sx={{ p: 1 }}>
-          <Typography sx={{ p: 2 }}>Filter Option</Typography>
+          <MuiTypography sx={{ p: 2 }}>Filter Option</MuiTypography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>

@@ -24,7 +24,6 @@ import {
   getAllVehicleGroups,
   getAllVehicles,
   AddVehicleGroup,
-  setInitialVal,
   getSingleVehicleGroup,
   updateSingleVehicleGroup,
   deleteSingleVehicleGroup,
@@ -51,6 +50,8 @@ import useDebounce from "../../Components/useDebounce/useDebounce";
 import CustomPagination from "../../CustomPagination";
 import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
 import { getLocationByCustomer, getLocationTypesListByCustomer } from './../../Redux/Action/locationAction';
+import { setInitialVal } from './../../Redux/Action/userAction';
+import { GET_SUCCESS_SINGLE_VEHICLE_GROUP } from "../../Redux/Action/types";
 
 let PageSize = 10;
 
@@ -71,7 +72,6 @@ function VehicleGroups() {
     allVehicleGroup,
     allVehicle,
     successAddedVehicleGroup,
-    singleVehicleGroup,
     successUpdatedVehicleGroup,
     deletedSingleVehicleGroup,
     deletedSelectedVehicleGroup,
@@ -81,6 +81,7 @@ function VehicleGroups() {
   const { total = 0, page = 1 } = allVehicleGroup
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   // const [viewVehicleShow, setViewShow] = useState(false);
+  const [singleVehicleGroup, setSingleVehicleGroup] = useState({});
   const [showText, setShowText] = useState(false);
   const [Vehicles, setVehicles] = useState([]);
   const [SelectedVehicle, setSelectedVehicle] = useState([]);
@@ -115,7 +116,9 @@ function VehicleGroups() {
   const [currentPage, setCurrentPage] = useState(1);
   const [queryString, setQueryString] = useState("")
   const [searchString, setSearchString] = useState("")
-  const [paginationMode, setPaginationMode] = useState("")
+  const [paginationMode, setPaginationMode] = useState("");
+  const [initial, setInitial] = useState(true);
+
   const debouncedSearch = useDebounce(searchString, 600)
 
   const scheValue = {
@@ -151,15 +154,26 @@ function VehicleGroups() {
   };
 
   useEffect(() => {
-    dispatch(getAllVehicleGroups(1, PageSize, "", debouncedSearch));
+    dispatch(getAllVehicleGroups(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search")
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
-    dispatch(getAllCreatedByVehiclesGroups())
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    if (
+      Object.keys(allVehicleGroup).includes("results") &&
+      initial
+    ) {
+      dispatch(getAllCreatedByVehiclesGroups());
+      dispatch(getAllVehicles());
+      dispatch(getAllCities());
+      dispatch(getAllCustomers());
+      dispatch(getAllObjects());
+      dispatch(getLocationTypesList());
+      dispatch(getLocationDetail());
+      dispatch(getZoneList());
+      setInitial(false);
+    }
+  }, [allVehicleGroup])
 
   useEffect(() => {
     let temp = [];
@@ -251,11 +265,6 @@ function VehicleGroups() {
   const handleAddVehicleGroup = () => {
     setActionType("add");
     handleShow();
-    dispatch(getAllVehicles());
-    dispatch(getAllCities());
-    dispatch(getAllCustomers());
-    dispatch(getAllObjects());
-    dispatch(getLocationTypesList());
     setVehicleGroupName("");
     setVehicleZone([]);
     setVehicleLocation([]);
@@ -301,6 +310,7 @@ function VehicleGroups() {
     let tempObject = [];
     let tempLinkCity = [];
     // VehicleCity && VehicleCity?.map((data) => tempCities.push(data.id));
+
     VehicleCustomer &&
       VehicleCustomer?.forEach((data) => tempCustomers.push(data.id));
     VehicleZone && VehicleZone?.forEach((data) => tempZones.push(data.id));
@@ -345,10 +355,10 @@ function VehicleGroups() {
       toast.success("Vehicle group created successfully");
       setCurrentPage(1);
       dispatch(getAllVehicleGroups());
-      dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
         handleClose();
+        dispatch(setInitialVal());
       }
     } else if (successAddedVehicleGroup?.status === 409) {
       toast.error(successAddedVehicleGroup.data);
@@ -430,10 +440,11 @@ function VehicleGroups() {
   useEffect(() => {
     if (successUpdatedVehicleGroup === 200) {
       toast.success("Vehicle group updated successfully");
-      dispatch(getAllVehicleGroups());
-      dispatch(setInitialVal());
-      clearAllCheckbox();
       handleClose();
+      dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_GROUP, payload: {} });
+      dispatch(getAllVehicleGroups());
+      clearAllCheckbox();
+      // dispatch(setInitialVal());
     }
     setVehicleGroupName("");
     setVehicleZone([]);
@@ -492,16 +503,12 @@ function VehicleGroups() {
   };
   /* end working hours checkbox */
 
-  const handleEditViewAction = (type, id) => {
+  const handleEditViewAction = (type, id, data) => {
     setActionId(id);
     setActionType(type);
     handleShow();
-    dispatch(getSingleVehicleGroup(id));
-    dispatch(getAllVehicles());
-    dispatch(getAllCities());
-    dispatch(getAllCustomers());
-    dispatch(getAllObjects());
-    dispatch(getLocationTypesList());
+    setSingleVehicleGroup(data);
+    // dispatch(getSingleVehicleGroup(id));
   };
 
   const handleDeleteAction = (id) => {
@@ -632,7 +639,7 @@ function VehicleGroups() {
     if (deletedSingleVehicleGroup?.status === 204) {
       toast.success("Vehicle group Deleted successfully!");
       dispatch(getAllVehicleGroups());
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       deleteModalHandleClose();
       handleClose();
@@ -698,7 +705,7 @@ function VehicleGroups() {
     if (deletedSelectedVehicleGroup === 204) {
       toast.success("Selected Vehicle groups Deleted Successfully!");
       dispatch(getAllVehicleGroups());
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
       handleClose();
@@ -788,10 +795,6 @@ function VehicleGroups() {
       dispatch(allZoneByCustomer(customerIds));
       dispatch(getLocationByCustomer(customerIds.join(',')));
       dispatch(getLocationTypesListByCustomer(customerIds.join(',')));
-    } else {
-      dispatch(getZoneList());
-      dispatch(getLocationDetail());
-      dispatch(getLocationTypesList());
     }
   }, [VehicleCustomer])
 
@@ -961,7 +964,7 @@ function VehicleGroups() {
                         </Form.Group>
                       </Col>
 
-                      {/* <p class="model-fields-title mt-4">Driver Information</p>
+                      {/* <p className="model-fields-title mt-4">Driver Information</p>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -1459,14 +1462,14 @@ function VehicleGroups() {
                             <div className="model-footer-right">
                               <button
                                 type="button"
-                                class="btn-null btn"
+                                className="btn-null btn"
                                 onClick={() => setShowFilterModal1(false)}
                               >
                                 Cancel
                               </button>
                               <button
                                 type="button"
-                                class="btn-fill btn"
+                                className="btn-fill btn"
                                 onClick={() => applyFilter()}
                               >
                                 Apply
@@ -1588,7 +1591,7 @@ function VehicleGroups() {
                                   <td>
                                     <div className="customer-detail">
                                       {data?.customer.map((custData) => {
-                                        return <p>{custData.name}</p>;
+                                        return <p>{custData?.customer_name}</p>;
                                       })}
                                     </div>
                                   </td>
@@ -1620,7 +1623,7 @@ function VehicleGroups() {
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() =>
-                                            handleEditViewAction("view", data.id)
+                                            handleEditViewAction("view", data.id, data)
                                           }
                                         >
                                           View
@@ -1633,7 +1636,7 @@ function VehicleGroups() {
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() =>
-                                            handleEditViewAction("edit", data.id)
+                                            handleEditViewAction("edit", data.id, data)
                                           }
                                         >
                                           Edit

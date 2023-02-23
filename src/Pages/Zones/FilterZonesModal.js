@@ -27,7 +27,7 @@ export const Filter = ({
               <Form.Label>Customer(s)</Form.Label>
               <CustomMultiSelect
                 options={CustomersOptions}
-                displayValue="name"
+                displayValue="customer_name"
                 selectedValues={CustomersFilter}
                 onSelect={(data) => setCustomersFilter(data)}
                 onRemove={(data) => setCustomersFilter(data)}
@@ -64,13 +64,13 @@ export const Filter = ({
         <div className="model-footer-right">
           <button
             type="button"
-            class="btn-null btn"
+            className="btn-null btn"
             onClick={() => setZoneFilterModal(false)}
           >
             {" "}
             Cancel{" "}
           </button>
-          <button type="button" class="btn-fill btn" onClick={applyFilter}>
+          <button type="button" className="btn-fill btn" onClick={applyFilter}>
             Apply
           </button>
         </div>

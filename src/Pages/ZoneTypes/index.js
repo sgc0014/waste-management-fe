@@ -114,7 +114,7 @@ function Zones() {
   useEffect(() => {
     // dispatch(getZoneTypesList());
     return () => {
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation]);
 
@@ -158,7 +158,6 @@ function Zones() {
         setCurrentPage(1);
         if (type === "save") {
           handleClose();
-        } else {
           setZoneTypesName("");
           setZoneTypesDescription("");
         }
@@ -324,7 +323,7 @@ function Zones() {
   }
 
   useEffect(() => {
-    dispatch(getZoneTypesList(1, PageSize, "", debouncedSearch));
+    dispatch(getZoneTypesList(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search")
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -332,15 +331,7 @@ function Zones() {
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page)
-      if (paginationMode === "search") {
-        dispatch(getZoneTypesList(page, PageSize, "", searchString));
-        return
-      }
-      if (paginationMode === "filter") {
-        dispatch(getZoneTypesList(page, PageSize, queryString, ""));
-        return
-      }
-      dispatch(getZoneTypesList(page, PageSize));
+      dispatch(getZoneTypesList(page, PageSize, queryString, searchString));
     }
   }
 
@@ -362,7 +353,7 @@ function Zones() {
       queryString += '&customer=' + tempCustomers.join(",");
     }
     setQueryString(queryString)
-    dispatch(getZoneTypesList(1, PageSize, queryString));
+    dispatch(getZoneTypesList(1, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 

@@ -7,8 +7,8 @@ import addLocation from "../../assets/images/add_location.svg";
 import {
   getLocationDetail,
   saveLocationGroup,
-  setInitialVal,
   getLocationGroupsList,
+  setInitialVal,
 } from "../../Redux/Action/locationAction.js";
 
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -54,10 +54,10 @@ const AddGroup = (props) => {
   }, [allCustomer]);
 
   useEffect(() => {
-    if (successAddLocationGroup?.id) {
+    if (successAddLocationGroup.status === 201) {
       toast.success("Location Group Added Sucessfully.");
       if (buttonType === "save") {
-        handleClose();
+        handleClose(false);
         setLocationTypeGroupName("");
         setLocationTypeGroupLocation([]);
         setLocationTypeGroupDescription("");
@@ -68,7 +68,13 @@ const AddGroup = (props) => {
       }
       dispatch(getLocationGroupsList());
       dispatch(setInitialVal());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    } else if (
+      successAddLocationGroup.status === 400 ||
+      successAddLocationGroup.status === 500
+    ) {
+      toast.error(successAddLocationGroup?.data?.detail || "Server Error");
+      dispatch(setInitialVal());
+    }
   }, [successAddLocationGroup]);
 
   useEffect(() => {
@@ -123,8 +129,8 @@ const AddGroup = (props) => {
           <Form>
             <Row>
               {/* <div className="multiple-select-block">
-                <span class="badge rounded-pill bg-light">Light</span>
-                <span class="badge rounded-pill bg-light">Light</span>
+                <span className="badge rounded-pill bg-light">Light</span>
+                <span className="badge rounded-pill bg-light">Light</span>
               </div> */}
               <Col lg={6}>
                 <Form.Group className="zone-type-name" controlId="">
@@ -173,7 +179,7 @@ const AddGroup = (props) => {
                   />
                 </Form.Group>
               </Col>
-              {CheckIsItAccessible("assignCustomer", "customer") && (
+              {CheckIsItAccessible("assignCustomer", "location_group") && (
                 <Col lg={12} className="my-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
                   <CustomMultiSelect

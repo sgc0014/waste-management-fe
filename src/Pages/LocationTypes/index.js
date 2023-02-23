@@ -95,9 +95,17 @@ function LocationTypes() {
       selectedItem[locationTypeDetails.id] = selectAllLocationType
     });
     if (selectAllLocationType) {
-      setSelectedLocationTypeCount(PageSize);
+      let count = 0;
+      for (const key in selectedItem) {
+        const element = selectedItem[key];
+        if (element) {
+          count++;
+        }
+      }
+      setSelectedLocationTypeCount(count);
+    } else {
+      setSelectedLocationTypeCount(0);
     }
-    setSelectedLocationTypeCount(0);
     setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
 
@@ -107,7 +115,7 @@ function LocationTypes() {
       if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
       }
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
 
@@ -115,19 +123,8 @@ function LocationTypes() {
     setVisibilityDeleteButton(Boolean(selectedLocationTypeCount));
   }, [selectedLocationTypeCount]);
 
-
   useEffect(() => {
-    if (successAddLocationType.status === 201) {
-      toast.success("Location Type Added Successfully.");
-      dispatch(getLocationTypesList(1, PageSize));
-      dispatch(setInitialVal());
-    } else if (successAddLocationType.status === 400) {
-      toast.error(successAddLocationType?.data?.detail);
-    }
-  }, [successAddLocationType]);
-
-  useEffect(() => {
-    dispatch(getLocationTypesList(1, PageSize, "", debouncedSearch));
+    dispatch(getLocationTypesList(1, PageSize, queryString, debouncedSearch));
   }, [debouncedSearch])
 
   const handleSearch = (search) => {
@@ -150,16 +147,16 @@ function LocationTypes() {
     }
 
     setQueryString(queryString)
-    dispatch(getLocationTypesList(1, PageSize, queryString, ""));
+    dispatch(getLocationTypesList(1, PageSize, queryString, searchString));
     setVisibilityFilterModel(false);
   };
 
   function handleCreateNewLocationTypeShow(type) {
     setAddLocationTypeModelBase(type);
-    if (type === "EDIT") {
+    if (type === "EDIT_LOCATION") {
       setVisibilityEditLocationModel(false);
     }
-    if (type === "ADD") {
+    if (type === "ADD_LOCATION") {
       setVisibilityAddLocationModel(false);
     }
     setVisibilityAddLocationTypeModel(true);
@@ -171,16 +168,6 @@ function LocationTypes() {
       dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
     }
   }
-
-  const handleAddLocationTypeHide = (type) => {
-    setVisibilityAddLocationTypeModel(false);
-    if (type === "EDIT") {
-      setVisibilityEditLocationModel(true);
-    }
-    if (type === "ADD") {
-      setVisibilityAddLocationModel(true);
-    }
-  };
 
   return (
     <LayoutContainer>
@@ -212,6 +199,7 @@ function LocationTypes() {
                     setVisibilityAddLocationTypeModal(false);
                     setAddLocationTypeModelBase("");
                     setCurrentPage(1);
+                    dispatch(getLocationTypesList(1, PageSize));
                   }}
                 />
               )}
@@ -239,7 +227,7 @@ function LocationTypes() {
                   onSave={() => {
                     dispatch(getLocationTypesList(1, PageSize));
                     setVisibilityEditLocationTypeModal(false);
-                    dispatch(setInitialVal());
+                    // dispatch(setInitialVal());
                     setEditLocationTypeModelBase("");
                   }}
                   onDelete={() => {
@@ -569,22 +557,37 @@ function LocationTypes() {
               <AddLocation
                 visibility={visibilityAddLocationModel}
                 onHide={() => setVisibilityAddLocationModel(false)}
-                createNewType={() => handleCreateNewLocationTypeShow("ADD")}
+                createNewType={handleCreateNewLocationTypeShow}
                 onCancel={() => setVisibilityAddLocationModel(false)}
                 setAddLocationBtnType={setAddLocationBtnType}
               />
             )}
           </Col>
           <Col lg={12}>
-            {visibilityAddLocationTypeModel && <AddType
-              show={visibilityAddLocationTypeModel}
-              handleClose={() => {
-                !typeModalStatus
-                  ? handleAddLocationTypeHide(addLocationTypeModelBase)
-                  : setVisibilityAddLocationTypeModel(false);
-              }}
-              handleAddLocation={() => setVisibilityAddLocationTypeModel(false)}
-            />
+            {
+              visibilityAddLocationTypeModel &&
+              <AddLocationTypeModal
+                visibility={visibilityAddLocationTypeModel}
+                onHide={() => {
+                  if (addLocationTypeModelBase === "ADD_LOCATION") {
+                    setVisibilityAddLocationModel(true);
+                  }
+                  setVisibilityAddLocationTypeModel(false);
+                  setAddLocationTypeModelBase("");
+                }}
+                onCancel={() => {
+                  if (addLocationTypeModelBase === "ADD_LOCATION") {
+                    setVisibilityAddLocationModel(true);
+                  }
+                  setVisibilityAddLocationTypeModel(false);
+                  setAddLocationTypeModelBase("");
+                }}
+                onSave={() => {
+                  setVisibilityAddLocationTypeModel(false);
+                  setAddLocationTypeModelBase("");
+                }}
+
+              />
             }
           </Col>
           {/* Add Group Model */}
@@ -621,7 +624,7 @@ function LocationTypes() {
             onDelete={() => {
               setVisibilityDeleteLocationTypeModal(false);
               dispatch(getLocationTypesList(1, PageSize));
-              dispatch(setInitialVal());
+              // dispatch(setInitialVal());
               setSelectAllLocationType(false);
             }}
             locationTypeDetails={locationTypeDetailsForDelete}
@@ -636,7 +639,7 @@ function LocationTypes() {
             onDelete={() => {
               setVisibilityDeleteAllLocationTypeModal(false);
               dispatch(getLocationTypesList(1, PageSize));
-              dispatch(setInitialVal());
+              // dispatch(setInitialVal());
               setSelectAllLocationType(false);
               setVisibilityDeleteButton(false);
             }}

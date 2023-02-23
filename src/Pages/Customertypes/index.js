@@ -41,6 +41,7 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { GET_SUCCESS_ADDED_CUSTOMER } from "../../Redux/Action/types.js";
 
 let PageSize = 10;
 function Customertypes() {
@@ -59,7 +60,6 @@ function Customertypes() {
     createdByCustomerTypeList
   } = useSelector((state) => state.userReducer);
   const { total, page = 1 } = allCustomerType
-  console.log("total--->",total);
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allZone } = useSelector((state) => state.zoneReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -120,7 +120,7 @@ function Customertypes() {
   };
 
   useEffect(() => {
-    dispatch(getAllCustomerTypes(1, PageSize, "", debouncedSearch));
+    dispatch(getAllCustomerTypes(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -132,26 +132,14 @@ function Customertypes() {
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page)
-      if (paginationMode === "search") {
-        dispatch(getAllCustomerTypes(1, PageSize, "", searchString));
-        return
-      }
-      if (paginationMode === "filter") {
-        dispatch(getAllCustomerTypes(1, PageSize, queryString, ""));
-        return
-      }
-      if (paginationMode === "search" && paginationMode === "filter") {
-        dispatch(getAllCustomerTypes(1, PageSize, queryString, searchString));
-        return;
-      }
-      dispatch(getAllCustomerTypes(page, PageSize, "", ""));
+      dispatch(getAllCustomerTypes(page, PageSize, queryString, searchString));
     }
   }
 
   /* start checkbox */
-  useEffect(() => {
-    setCurrentPage(page)
-  }, [allCustomerType]);
+  // useEffect(() => {
+  //   setCurrentPage(page)
+  // }, [allCustomerType]);
 
   const handleAllChange = (e) => {
     let newDatas = [];
@@ -208,9 +196,9 @@ function Customertypes() {
   useEffect(() => {
     if (successDeleteSelectedCustomerType === 204) {
       toast.success("Customer type deleted successfully");
-      dispatch(getAllCustomerTypes(1,PageSize,"",""));
+      dispatch(getAllCustomerTypes(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedCustomerType]);
@@ -304,8 +292,8 @@ function Customertypes() {
     if (successAddCustomer?.status === 201) {
       toast.success("Customer created successfully");
       // dispatch(getAllCustomerUsers());
-      dispatch(getAllCustomerTypes(1, PageSize, "", searchString));
-      dispatch(setInitialVal());
+      dispatch(getAllCustomerTypes(1, PageSize, queryString, searchString));
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
         setshowAddCustomer(false);
@@ -321,10 +309,10 @@ function Customertypes() {
       }
     } else if (successAddCustomer?.status === 409) {
       toast.error(successAddCustomer.data);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } else if (successAddCustomer?.status === 403) {
       toast.error(successAddCustomer.data);
-      // dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomer]);
 
@@ -381,7 +369,7 @@ function Customertypes() {
       queryString += '&created_by=' + CreatedByFilter;
     }
     setQueryString(queryString)
-    dispatch(getAllCustomerTypes(1, PageSize, queryString,""));
+    dispatch(getAllCustomerTypes(1, PageSize, queryString, searchString));
     setShowFilterModal1(false);
   };
 
@@ -468,12 +456,12 @@ function Customertypes() {
                             <div className="model-footer-right">
                               <button
                                 type="button"
-                                class="btn-null btn"
+                                className="btn-null btn"
                                 onClick={() => setShowFilterModal1(false)}
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>
+                              <button type="button" className="btn-fill btn" onClick={() => applyFilter()}>
                                 Apply
                               </button>
                             </div>

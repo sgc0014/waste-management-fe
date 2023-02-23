@@ -177,10 +177,6 @@ const Roles = () => {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateRole]);
 
-  const getObjectEntryArray = (data) => {
-     return data? Object?.entries(data): []
-  }
-
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -193,7 +189,7 @@ const Roles = () => {
               <Row>
                 {allRoles?.results?.map((data) => {
                   var roleCount = 0;
-                  getObjectEntryArray(data?.role_permissions).forEach(([key, val]) => {
+                  Object.entries(data?.role_permissions).forEach(([key, val]) => {
                     if (
                       isEmpty(data?.role_permissions?.[key]) &&
                       data?.role_permissions?.[key]
@@ -453,7 +449,7 @@ const Roles = () => {
             <Form>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  Role Name <span class="require-star">*</span>
+                  Role Name <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="text"

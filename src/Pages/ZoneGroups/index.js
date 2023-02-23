@@ -95,7 +95,6 @@ function ZoneGroup() {
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => {
     dispatch(getZoneList());
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     addZonesetShow(true);
   };
 
@@ -115,10 +114,8 @@ function ZoneGroup() {
   }, [allZone]);
 
   useEffect(() => {
-    return () => {
-      dispatch(setInitialVal());
-    }; // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+  }, []);
 
   // Start zone Group  Edit
   const handleZoneGroupEdit = (type, editId) => {
@@ -145,7 +142,7 @@ function ZoneGroup() {
             }
           });
         });
-      setEditCustomers(temp);
+      setEditCustomers(SingleZoneGroup.customer);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SingleZoneGroup]);
   //End Location Type Group Edit
@@ -173,7 +170,7 @@ function ZoneGroup() {
       name: EditZoneGroupName,
       description: EditZoneGroupDesc,
       zones: tempZoneGroup,
-      customer: tempCustomers,
+      ...(tempCustomers && tempCustomers.length && { customer: tempCustomers }),
     };
     dispatch(updateZoneGroup(insertData, locationTypeGroupEditId));
   };
@@ -258,13 +255,13 @@ function ZoneGroup() {
   }, [CheckboxList]);
 
   useEffect(() => {
-    dispatch(getZoneGroupList(1, PageSize, "", debouncedSearch));
+    dispatch(getZoneGroupList(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search")
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
-    setCurrentPage(page)
+    // setCurrentPage(page)
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
     allZoneGroups?.results?.forEach((data) => {
@@ -294,7 +291,7 @@ function ZoneGroup() {
     if (SuccessDeleteSelectedZoneGroup === 204) {
       dispatch(getZoneGroupList(1, PageSize));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone Group Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -349,14 +346,14 @@ function ZoneGroup() {
       queryString += '&customer=' + tempCustomers.join(",");
     }
     setQueryString(queryString)
-    dispatch(getZoneGroupList(1, PageSize, queryString, ""));
+    dispatch(getZoneGroupList(1, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 
   useEffect(() => {
     if (SuccessAddZoneGroup?.status === 201) {
       dispatch(getZoneGroupList(1, PageSize));
-      dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone group created successfully");
       if (ZoneGroupBtnType === "Add another") {
@@ -371,6 +368,9 @@ function ZoneGroup() {
       }
     } else if (SuccessAddZoneGroup?.data?.detail) {
       toast.error(SuccessAddZoneGroup?.data?.detail);
+    }
+    else if (SuccessAddZoneGroup?.status === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessAddZoneGroup]);
 
@@ -379,7 +379,7 @@ function ZoneGroup() {
     allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
-        name: data.customer_name,
+        customer_name: data.customer_name,
       });
     });
     setCustomersOptions(temp);
@@ -403,15 +403,7 @@ function ZoneGroup() {
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page)
-      if (paginationMode === "search") {
-        dispatch(getZoneGroupList(page, PageSize, "", searchString));
-        return
-      }
-      if (paginationMode === "filter") {
-        dispatch(getZoneGroupList(page, PageSize, queryString, ""));
-        return
-      }
-      dispatch(getZoneGroupList(page, PageSize));
+      dispatch(getZoneGroupList(page, PageSize, queryString, searchString));
     }
   }
 
@@ -420,8 +412,6 @@ function ZoneGroup() {
     if (Customers && Customers.length) {
       const customerIds = Customers.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
-    } else {
-      dispatch(getZoneList());
     }
   }, [Customers, EditCustomers])
 
@@ -429,8 +419,6 @@ function ZoneGroup() {
     if (EditCustomers && EditCustomers.length) {
       const customerIds = EditCustomers.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
-    } else {
-      dispatch(getZoneList());
     }
   }, [EditCustomers])
 

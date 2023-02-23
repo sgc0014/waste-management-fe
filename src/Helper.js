@@ -103,3 +103,11 @@ export function inWords(num) {
       : "";
   return str;
 }
+
+export function convertFileToBase64(file, callback) {
+  var reader = new FileReader();
+  reader.onload = function (event) {
+    callback(event.target.result);
+  };
+  reader.readAsDataURL(file);
+}

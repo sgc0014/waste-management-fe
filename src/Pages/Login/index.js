@@ -6,6 +6,8 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "../../Css/Login.css";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import {
   setInitialVal,
   handleForgotPassword
@@ -97,13 +99,13 @@ function Login() {
   useEffect(() => {
     if (successForgotPassword.status === 200) {
       toast.success(successForgotPassword.data.success);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
       setEmail("");
     }
     else if (successForgotPassword?.status === 400) {
       toast.error(successForgotPassword?.data?.detail);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
     }
   }, [successForgotPassword])
@@ -125,7 +127,7 @@ function Login() {
   //     LoginError?.errors.non_field_errors.forEach((data) => {
   //       toast.error(data);
   //     });
-  //     dispatch(setInitialVal());
+  //     // dispatch(setInitialVal());
   //   } // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [LoginError]);
 

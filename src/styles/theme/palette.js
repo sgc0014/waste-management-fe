@@ -15,7 +15,14 @@ const palette = {
   },
   purple: primary,
   grey: {
-    main: '#D6D6D6'
+    main: '#D6D6D6',
+
+  },
+  grey1: {
+    main: '#717171'
+  },
+  grey2: {
+    main: '#F5F8FA'
   }
 
 };

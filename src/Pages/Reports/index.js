@@ -29,17 +29,23 @@ import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
-import { FormControlLabel, FormGroup, Popover, Typography } from '@mui/material';
+import { FormControlLabel, FormGroup, IconButton, Popover, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
-import _, { uniq } from 'lodash';
-import LayoutContainer from '../../Containers/NewLayout1';
-import axios1 from '../../axiosConfig1';
+import _, { orderBy, uniq } from 'lodash';
+import LayoutContainer from '../../Containers/DashboardLayout';
+
+import axios1, { API } from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
+import { ContentCopy } from '@mui/icons-material';
+import { ToastContainer, toast } from 'react-toastify';
 
+import { CopyToClipboard } from 'react-copy-to-clipboard';
+import moment from 'moment';
 
 
 
@@ -73,8 +79,8 @@ const CheckboxLabel = styled((props) => {
 }));
 
 export default function EnhancedTable() {
-  const [order, setOrder] = React.useState(null);
-  const [orderBy, setOrderBy] = React.useState(null);
+  const [order, setOrder] = React.useState('desc');
+  const [orderBy, setOrderBy] = React.useState('EVENT_START');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -86,25 +92,8 @@ export default function EnhancedTable() {
       disablePadding: true,
       sortable: true,
       label: 'Lift ID',
-      visible: true
-    },
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'City',
-      visible: true
-
-    },
-    {
-      id: 'ZONE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: 'Zone',
-      visible: true
-
+      visible: true,
+      sortKey: 'LIFT_ID'
     },
     {
       id: 'PLATE_ID',
@@ -112,8 +101,8 @@ export default function EnhancedTable() {
       disablePadding: false,
       sortable: true,
       label: 'License Plate ID',
-      visible: true
-
+      visible: true,
+      sortKey: 'LICENSE_PLATE_ID'
     },
     {
       id: 'START_TIME',
@@ -121,7 +110,8 @@ export default function EnhancedTable() {
       disablePadding: false,
       sortable: true,
       label: 'Event Start',
-      visible: true
+      visible: true,
+      sortKey: 'EVENT_START'
 
     },
     {
@@ -130,16 +120,41 @@ export default function EnhancedTable() {
       disablePadding: false,
       sortable: true,
       label: 'Event End',
-      visible: true
+      visible: true,
+      sortKey: 'EVENT_END'
+    },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'City',
+      visible: true,
+      sortKey: 'CITY'
+
 
     },
+    {
+      id: 'ZONE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: 'Zone',
+      visible: true,
+      sortKey: 'ZONE'
+
+
+    },
+
     {
       id: 'TOTAL_BINS',
       numeric: true,
       disablePadding: false,
       sortable: false,
       label: 'Total Bins',
-      visible: true
+      visible: true,
+      sortKey: 'TOTAL_BINS'
+
 
     },
     // {
@@ -167,8 +182,15 @@ export default function EnhancedTable() {
     selectBinColorOptions,
     selectBinSizeOptions,
     selectedCapacityOptions,
-    reportsData
+    reportsData,
+    selectedMeasures,
+    selectBinPositionOptions,
+    group_by
   } = useSelector((state) => state.filterReducer);
+
+  const keyValues = Object.keys(reportsData?.data)
+  const rows = keyValues.map(key => reportsData?.data[key][0]) ?? [];
+
   const authState = useSelector((state) => state.authReducer);
 
   const dispatch = useDispatch();
@@ -177,44 +199,53 @@ export default function EnhancedTable() {
 
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
-      ? selectedZone.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-
     const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      ? selectedCity.reduce((f, s) => `${f}|${s}`)
       : undefined;
 
     const finalVechile = !!selectedVechile.length
-      ? selectedVechile.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
-      )
+      ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+        ? vechiles.reduce((f, s) => `${f}','${s}`)
         : undefined;
+    const finalMeasure = !!selectedMeasures.length
+      ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
 
-
-
-    const filterQueryParams = {
+    const finalShowColor = !!selectBinColorOptions.length
+      ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalShowSize = !!selectBinSizeOptions.length
+      ? selectBinSizeOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalShowCapacity = !!selectedCapacityOptions.length
+      ? selectedCapacityOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalShowPosition = !!selectBinPositionOptions.length
+      ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const params = {
       bin_type: 'Waste_Bin_Lift',
       zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      city_list: finalCity ? finalCity : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      green_count: selectBinColorOptions?.includes('green_count')
+      blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
+      green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
+      orange_count: selectBinColorOptions?.includes('color_orange')
         ? 1
         : undefined,
-      orange_count: selectBinColorOptions?.includes('orange_count')
+      unknown_count: selectBinColorOptions?.includes('color_unknown')
         ? 1
         : undefined,
-      unknown_count: selectBinColorOptions?.includes('unknown_count')
+      position_open: selectBinPositionOptions?.includes('position_open')
         ? 1
         : undefined,
-      position_open: selectBinPosition?.includes('position_open')
-        ? 1
-        : undefined,
-      position_close: selectBinPosition?.includes('position_close')
+      position_close: selectBinPositionOptions?.includes('position_close')
         ? 1
         : undefined,
       size_240_360: selectBinSizeOptions?.includes('size_240_360')
@@ -223,20 +254,26 @@ export default function EnhancedTable() {
       size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
         ? 1
         : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0')
-        ? 1
-        : undefined,
+      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
       capacity_50: selectedCapacityOptions?.includes('capacity_50')
         ? 1
         : undefined,
       capacity_100: selectedCapacityOptions?.includes('capacity_100')
         ? 1
         : undefined,
-      cid: authState?.AuthData?.user_id ?? undefined
+      measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
+      show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
+      show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
 
+      show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
+
+      show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
+
+      group_by: group_by ? group_by?.value : undefined
     };
 
-    return filterQueryParams;
+    return params;
+
   };
 
   const handleRequestSort = async (event, property) => {
@@ -250,7 +287,7 @@ export default function EnhancedTable() {
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = reportsData.data.map((n) => n['EVENT_ID']);
+      const newSelected = rows.map((n) => n['EVENT_ID']);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -300,11 +337,15 @@ export default function EnhancedTable() {
         <Paper sx={{ width: '100%', mb: 2 }}>
           <EnhancedTableToolbar
             numSelected={selected.length}
-            rows={reportsData.data}
+            rows={rows}
             filterParamsData={filterParamsData}
             headCells={headCells}
             setHeadCells={setHeadCells}
             selected={selected}
+            page={page}
+            order={order}
+            orderBy={orderBy}
+            rowsPerPage={rowsPerPage}
           />
           <TableContainer>
             <Table
@@ -315,19 +356,19 @@ export default function EnhancedTable() {
               <EnhancedTableHead
                 numSelected={selected.length}
                 selected={selected}
-                reportsData={reportsData.data ? reportsData.data?.map(el => el?.EVENT_ID) : []}
+                reportsData={rows ? rows?.map(el => el?.EVENT_ID) : []}
 
                 order={order}
                 orderBy={orderBy}
                 onSelectAllClick={handleSelectAllClick}
                 onRequestSort={handleRequestSort}
-                rowCount={reportsData.data.length}
+                rowCount={rows.length}
                 headCells={headCells}
                 setHeadCells={setHeadCells}
                 page={page}
               />
               <TableBody>
-                {reportsData.data.map((row, index) => {
+                {rows.map((row, index) => {
                   return (
                     <TreeTable
                       key={row['EVENT_ID']}
@@ -336,6 +377,8 @@ export default function EnhancedTable() {
                       isItemSelected={isSelected(row['EVENT_ID'])}
                       labelId={`enhanced-table-checkbox-${index}`}
                       headCells={headCells}
+                      reportsData={reportsData?.data}
+
                     />
                   );
                 })}
@@ -404,7 +447,7 @@ function EnhancedTableHead(props) {
               <TableSortLabel
                 active={orderBy === headCell.id}
                 direction={orderBy === headCell.id ? order : 'asc'}
-                onClick={createSortHandler(headCell.id)}
+                onClick={createSortHandler(headCell.sortKey)}
               >
                 {headCell.label}
                 {orderBy === headCell.id ? (
@@ -438,42 +481,159 @@ function EnhancedTableToolbar(props) {
   const { numSelected,
     headCells,
     setHeadCells,
-    selected
+    selected,
+    rows,
+    page,
+    order,
+    orderBy,
+    rowsPerPage,
+
   } = props;
-
   const [allEvents, setAllEvents] = React.useState(false);
+  const [detailedReports, setDetailedReports] = React.useState(true);
 
+  const { group_by } = useSelector(state => state.filterReducer)
   const generateDoc = async (type) => {
-
+    setLoading(true)
     const filterQueryParams = props.filterParamsData();
 
     const link = document.createElement('a');
     link.target = '_blank';
     link.download = 'report_' + new Date().getTime();
+    const rowsId = !selected.length && !!rows.length && rows.map(el => el?.EVENT_ID)
+
     const finalEventId = !!selected.length
       ? selected.reduce(
-        (f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`
+        (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
       )
-      : undefined;
+      : rowsId && !!rowsId.length ?
+        rowsId.reduce(
+          (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
+        )
+        :
+        undefined;
+    // const headers = headCells.map(el => {
+    //   if (el?.id.includes('EVENT_ID')) {
+    //     return {
+    //       ...el,
+    //       id: 'LIFT_ID'
+    //     }
+    //   }
+    //   if (el?.id.includes('PLATE_ID')) {
+    //     return {
+    //       ...el,
+    //       id: 'LICENSE_PLATE_ID'
+    //     }
+    //   }
+    //   if (el?.id.includes('START_TIME')) {
+    //     return {
+    //       ...el,
+    //       id: 'EVENT_START'
+    //     }
+    //   }
+    //   if (el?.id.includes('END_TIME')) {
+    //     return {
+    //       ...el,
+    //       id: 'EVENT_END'
+    //     }
+    //   }
+    //   return el
+    // })
+    //   .filter(el => el?.visible).map(elem => elem?.id)
+    // console.log('filterQueryParams', filterQueryParams)
+
+    let headers = []
+
+    if (detailedReports) {
+      headers = [
+        "LIFT_ID",
+        "CITY",
+        "ZONE",
+        "LICENSE_PLATE_ID",
+        "EVENT_START",
+        "EVENT_END",
+        "ADDRESS",
+        "GPS_LOCATION",
+        "TOTAL_BINS",
+        "BEGIN_URL",
+        "MIDDLE_URL",
+        "END_URL",
+        "BIN_POSITION_0",
+        "BIN_POSITION_1",
+        "BIN_POSITION_2",
+        "BIN_COLOR_0",
+        "BIN_COLOR_1",
+        "BIN_COLOR_2",
+        "BIN_CAPACITY_0",
+        "BIN_CAPACITY_1",
+        "BIN_CAPACITY_2",
+        "BIN_SIZE_0",
+        "BIN_SIZE_1",
+        "BIN_SIZE_2",
+      ]
+    } else {
+      headers = [
+        "EVENT_START",
+        "TOTAL_LIFTS",
+        "TOTAL_BINS",
+        "POSITION_OPEN",
+        "POSITION_CLOSE",
+        "SIZE_240_360",
+        "SIZE_770_1100",
+        "COLOR_GREEN",
+        "COLOR_BLUE",
+        "COLOR_ORANGE",
+        "COLOR_UNKNOWN",
+        "CAPACITY_0",
+        "CAPACITY_50",
+        "CAPACITY_100",
+      ]
+      if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
+
+        headers = ["PLATE_ID", "CITY", ...headers]
+      } else {
+        headers = ["CITY", "PLATE_ID", ...headers]
+
+      }
+    }
     axios1
-      .post('/api/get_doc',
+      .post(detailedReports ? '/api/details_report' : '/api/summary_report',
         {
           ...filterQueryParams,
           event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 999999999 : 1000,
-          file_format: type
+          offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
+          export: allEvents ? 'queue' : undefined,
+          file_format: type,
+          page: page,
+          order: order,
+          sort: orderBy,
+          columns_headers: headers
 
         },
-        { responseType: 'blob' }
+        { responseType: allEvents ? 'json' : 'blob' }
       )
       .then((res) => {
-        link.href = URL.createObjectURL(
-          new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
-        );
-        link.click();
-      });
+        if (allEvents) {
+          //remove / from api url and push to it
+          window.open(API.slice(0, -1) + res?.data, '_blank');
+        } else {
+          link.href = URL.createObjectURL(
+            new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
+          );
+          link.click();
+        }
+        setLoading(false)
+
+      }).catch((err) => {
+        console.log(err)
+        setLoading(false)
+
+      })
+      ;
   };
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [loading, setLoading] = React.useState(false);
+
 
 
 
@@ -505,7 +665,6 @@ function EnhancedTableToolbar(props) {
     }))
   }
   const isAllSelected = headCells?.find(el => !el?.visible)
-  console.log('isAllSelected', isAllSelected)
   return (
     <Toolbar
       sx={{
@@ -580,6 +739,23 @@ function EnhancedTableToolbar(props) {
       <div style={{ flexGrow: 1 }} />
       <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
+          <Typography fontSize={'small'}> Summary Reports</Typography>
+
+          <CustomSwitch checked={detailedReports} onChange={() => {
+            setDetailedReports(!detailedReports)
+          }} inputProps={{ 'aria-label': 'ant design' }} />
+          <Typography fontSize={'small'}> Detailed Reports</Typography>
+
+        </Stack>
+      </FormGroup>
+      <Box
+        width={'1px'}
+        height={'20px'}
+        bgcolor={'black'}
+        m={'0 8px'}>
+      </Box>
+      <FormGroup>
+        <Stack direction="row" spacing={1} alignItems="center">
           <Typography fontSize={'small'}> Page events</Typography>
 
           <CustomSwitch checked={allEvents} onChange={() => setAllEvents(!allEvents)} inputProps={{ 'aria-label': 'ant design' }} />
@@ -587,23 +763,32 @@ function EnhancedTableToolbar(props) {
 
 
         </Stack>
-
       </FormGroup>
-      <Share filterParamsData={props.filterParamsData} selected={selected} />
 
-      <Button variant="outlined" sx={{ ml: 2 }}
+      <Share allEvents={allEvents} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells}
+        rows={rows}
+        page={page}
+        order={order}
+        sort={orderBy}
+        rowsPerPage={rowsPerPage}
+        detailedReports={detailedReports}
+      />
+
+      {/* <Button variant="outlined" sx={{ ml: 2 }}
         onClick={() => generateDoc('pdf')}
+        disabled={loading}
       >
         Save as PDF
-      </Button>
+      </Button> */}
 
-      <Button
+      {/* <Button
         variant="outlined"
         sx={{ ml: 2, textDecoration: 'none' }}
         onClick={() => generateDoc()}
+        disabled={loading}
       >
         Save as CSV
-      </Button>
+      </Button> */}
     </Toolbar >
   );
 }
@@ -670,7 +855,7 @@ const ExpandMore = styled((props) => {
 }));
 
 function TreeTable(props) {
-  const { row, onClick, isItemSelected, labelId, headCells } = props;
+  const { row, onClick, isItemSelected, labelId, headCells, reportsData } = props;
 
   const [expanded, setExpanded] = React.useState(false);
 
@@ -687,9 +872,42 @@ function TreeTable(props) {
   const handleExpandClick = () => {
     setExpanded(!expanded);
   };
+  const handleCopy = (row) => {
+    console.log('row', row, row?.EVENT_ID, row['EVENT_ID'])
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(row?.EVENT_ID)
 
+    } else {
+      var textArea = document.createElement("textarea");
+      textArea.value = row['EVENT_ID'];
+      textArea.style.position = "fixed";  //avoid scrolling to bottom
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        var successful = document.execCommand('copy');
+        toast.success('Event Id copied.')
+
+      } catch (err) {
+        console.log(err)
+      }
+
+      document.body.removeChild(textArea)
+      return;
+    }
+
+  }
+
+  const liftScores = {
+    BEGIN: 10,
+    MIDDLE: 20,
+    END: 30
+  }
   return (
     <>
+      <ToastContainer />
+
       <TableRow
         hover
         role="checkbox"
@@ -711,7 +929,7 @@ function TreeTable(props) {
         {headCells?.filter(el => el?.visible).map(head => (
           head?.id === 'EVENT_ID' ?
             <TableCell component="th" id={labelId} scope="row" padding="none">
-              {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
+              {(
                 <>
                   <ExpandMore
                     expand={expanded}
@@ -721,16 +939,21 @@ function TreeTable(props) {
                     aria-label="show more"
                     disableRipple
                   >
-                    {row[head?.id]}
+                    {row[head?.id] ?? '-'}
                   </ExpandMore>
                 </>
-              ) : (
-                row[head?.id]
               )}
+
+
+
+              <IconButton onClick={() => handleCopy(row)} >
+                <ContentCopy sx={{ width: '14px', height: '14px' }} />
+              </IconButton>
+
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
-              <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
+              <TableCell align="right">{row['TOTAL_BINS'] ?? '-'}</TableCell>
               :
               head?.id === 'actions' ?
                 <TableCell align="right">
@@ -775,7 +998,11 @@ function TreeTable(props) {
                   </StyledMenu>
                 </TableCell>
                 :
-                <TableCell align="right">{row[head?.id]}</TableCell>
+                head?.id.includes('START') || head?.id.includes('END') ?
+                  <TableCell align="right">{moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}</TableCell>
+
+                  :
+                  <TableCell align="right">{row[head?.id]}</TableCell>
         ))}
 
         {/* <TableCell component="th" id={labelId} scope="row" padding="none">
@@ -844,62 +1071,113 @@ function TreeTable(props) {
           </StyledMenu>
         </TableCell> */}
       </TableRow>
-      {expanded ? (
-        <TableRow>
-          <TableCell colSpan="8">
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell>Category</TableCell>
-                  <TableCell>Value</TableCell>
-                  <TableCell>Category Picture Url</TableCell>
-                  <TableCell>Category Video Url</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {row['PIC_URLS'].map((row1) => {
-                  if (row1['urls'].length > 0) {
-                    return row1['urls'].map((row2) => {
-                      return (
-                        <TableRow>
-                          <TableCell>{row1['class_name']}</TableCell>
-                          <TableCell>{row2['value']}</TableCell>
-                          <TableCell>
-                            <a
-                              href={row2['url']}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              <Avatar
-                                alt={row2['value']}
-                                src={row2['url']}
-                                sx={{ width: 148, height: 148 }}
-                                variant="rounded"
-                              >
-                                <ImageIcon />
-                              </Avatar>
-                            </a>
-                          </TableCell>
-                          <TableCell>{ }</TableCell>
-                        </TableRow>
-                      );
-                    });
+      {
+        expanded ? (
+          <TableRow>
+            <TableCell colSpan="8">
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Lift Status</TableCell>
+                    <TableCell>Position</TableCell>
+                    <TableCell>Capacity</TableCell>
+                    <TableCell>Color</TableCell>
+                    <TableCell>Size</TableCell>
+                    <TableCell>Category Picture Url</TableCell>
+                    <TableCell>Category Video Url</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {
+                    reportsData[row['EVENT_ID']] && reportsData[row['EVENT_ID']].sort((a, b) => {
+                      return liftScores[a['LIFT_STATUS']] > liftScores[b['LIFT_STATUS']] ? 1 : -1;
+                    }).map(event => (
+                      <TableRow>
+                        <TableCell>
+                          {event['LIFT_STATUS'] ?? '-'}
+                        </TableCell>
+                        <TableCell>
+                          {event['BIN_POSITION'] ?? '-'}
+
+                        </TableCell>
+                        <TableCell>
+                          {event['BIN_CAPACITY'] ?? '-'}
+                        </TableCell>
+                        <TableCell>
+                          {event['BIN_COLOR'] ?? '-'}
+
+                        </TableCell>
+                        <TableCell>
+                          {event['BIN_SIZE'] ?? '-'}
+
+                        </TableCell>
+                        <TableCell>
+                          {(event['BIN_COLOR_URL'] || event['BIN_POSITION_URL'] || event['BIN_SIZE_URL'] || event['PIC_URL']) && <a
+                            href={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <LazyLoadImage
+                              alt={'img'}
+                              src={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
+                              width={'148px'}
+                              height={'148px'}
+                              effect="blur"
+                            />
+
+                          </a>}
+                        </TableCell>
+                        <TableCell>
+
+                        </TableCell>
+                      </TableRow>
+                    ))
                   }
 
-                  return (
-                    <TableRow>
-                      <TableCell>{row1['class_name']}</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
-                      <TableCell>{ }</TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableCell>
-        </TableRow>
-      ) : null}
+                  {/* {row['PIC_URL'].map((row1) => {
+                    if (row1['urls'].length > 0) {
+                      return row1['urls'].map((row2) => {
+                        return (
+                          <TableRow>
+                            <TableCell>{row1['class_name']}</TableCell>
+                            <TableCell>{row2['value']}</TableCell>
+                            <TableCell>
+                              <a
+                                href={row2['url']}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                <LazyLoadImage
+                                  alt={row2['value']}
+                                  src={row2['url']}
+                                  width={'148px'}
+                                  height={'148px'}
+                                  effect="blur"
+                                />
+
+                              </a>
+                            </TableCell>
+                            <TableCell>{ }</TableCell>
+                          </TableRow>
+                        );
+                      });
+                    }
+
+                    return (
+                      <TableRow>
+                        <TableCell>{row1['class_name']}</TableCell>
+                        <TableCell>{ }</TableCell>
+                        <TableCell>{ }</TableCell>
+                        <TableCell>{ }</TableCell>
+                      </TableRow>
+                    );
+                  })} */}
+                </TableBody>
+              </Table>
+            </TableCell>
+          </TableRow>
+        ) : null
+      }
     </>
   );
 }
