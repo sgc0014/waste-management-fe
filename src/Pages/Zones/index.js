@@ -461,22 +461,27 @@ const Zones = () => {
             <Col xl={4} lg={12} md={4}>
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
+                  <div className="d-flex col-12">
                   {CheckIsItAccessible("add", "zone") && (
-                    <>
-                      <Button className="zone-btn" onClick={showZoneModel}>
+                    <div className="d-flex col-12 justify-content-around">
+                  <div className="col-5">
+                      <Button className="zone-btn pe-2" onClick={showZoneModel}>
                         {" "}
                         + Add Zone
                       </Button>
+                      </div>
+                      <div className="col-5">
                       <CustomizedButton
                         variant=""
-                        className="btn btn-opacity"
+                        className="btn btn-opacity col-12"
                         onClick={() => {
                           setUploadCsvVisible(true);
                         }}
                         icon={csvUpload}
                         name="Import from CSV"
                       />
-                    </>
+                      </div>
+                    </div>
                   )}
                   <CSVModule
                     visibility={uploadCsvVisible}
@@ -485,6 +490,7 @@ const Zones = () => {
                     uploadURL={"/zone/uploadZoneCSV/"}
                     downloadURL={"/zone/getSampleCSVFileForZone/"}
                   />
+                  </div>
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
