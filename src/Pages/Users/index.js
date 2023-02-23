@@ -41,11 +41,12 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { handleShowLoader } from "../../Redux/Action/contractAction.js";
+import { getAllContracts, handleShowLoader } from "../../Redux/Action/contractAction.js";
 import { AddAndEditUserModal } from "./AddAndEditUserModal";
 import { FilterUserModal } from "./FilterUserModal";
 import { DeleteSingleUserModal } from "./DeleteSingleUserModal";
 import { DeleteMultipleUserModal } from "./DeleteMultipleUserModal";
+import { GET_SUCCESS_ADD_CUSTOMER_USER, GET_SUCCESS_UPDATE_SINGLE_USER } from "../../Redux/Action/types";
 
 let PageSize = 10;
 
@@ -117,6 +118,7 @@ const Users = () => {
       dispatch(getAllCustomerOwners());
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomerNamesList());
+      localStorage.getItem("is_admin")==="true" && dispatch(getAllContracts());
       setInitial(false);
     }
   }, [allCustomerUsers]);
@@ -202,6 +204,11 @@ const Users = () => {
         toast.error(successAddCustomerUser?.data?.detail);
       }
     } // eslint-disable-next-line react-hooks/exhaustive-deps
+    if(successAddCustomerUser?.status === 500)
+    {
+     toast.error("Something went wrong!!");
+     dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} }); 
+    }
   }, [successAddCustomerUser]);
 
   useEffect(() => {
@@ -237,15 +244,16 @@ const Users = () => {
 
   useEffect(() => {
     if (successUpdateUser === 200) {
+      toast.success("User updated successfully.");
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       addUserHandleClose();
+      dispatch({ type: GET_SUCCESS_UPDATE_SINGLE_USER, payload: {} });
       // dispatch(setInitialVal());
-      toast.success("User updated successfully.");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateUser]);
 
   useEffect(() => {
-    if (successDeleteUser === 204) {
+    if (successDeleteUser === 200) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       // dispatch(setInitialVal());
       setShowDeleteModal(false);

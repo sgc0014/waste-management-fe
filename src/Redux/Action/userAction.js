@@ -47,6 +47,7 @@ import {
   GET_ALL_CUSTOMER_NAME_LIST_SUCCESS,
   GET_ALL_CREATED_BY_USER_LIST_SUCCESS,
   GET_PERMITEED_ROLE_TO_ADD,
+  GET_CUSTOMER_BY_CONTRACT_SUCCESS,
 } from "./types.js";
 
 // Get all customers
@@ -261,6 +262,18 @@ export const getSingleUserResponse = (AddedCustomer) => {
   return {
     type: GET_SINGLE_USER,
     payload: AddedCustomer,
+  };
+};
+
+export const getCustomerByContract = (id) => (dispatch) =>
+  axios
+    .get(`/contract/getCustomersByContract/${id}/`)
+    .then((response) => dispatch(getCustomerByContractResponse(response.data)));
+
+export const getCustomerByContractResponse = (GerCustomer) => {
+  return {
+    type: GET_CUSTOMER_BY_CONTRACT_SUCCESS,
+    payload: GerCustomer,
   };
 };
 
