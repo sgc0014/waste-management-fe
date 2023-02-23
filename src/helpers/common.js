@@ -1,4 +1,4 @@
-// import { Localization } from '../Components/Localization';
+import { Localization } from '../Components/Localization';
 import axios from './../axiosConfig';
 
 export const downloadFileFrom = (baseUrl) => {
@@ -19,6 +19,6 @@ export const downloadFileFrom = (baseUrl) => {
         });
 }
 
-// export const translate= (text)=>{
-//     return <Localization text={text} />;
-// }
+export const translate= (text)=>{
+    return <Localization text={text} />;
+}
