@@ -45,7 +45,8 @@ import {
   GET_ALL_CUSTOMER_NAME_LIST_SUCCESS,
   GET_ALL_CREATED_BY_USER_LIST_START,
   GET_ALL_CREATED_BY_USER_LIST_ERROR,
-  GET_ALL_CREATED_BY_USER_LIST_SUCCESS
+  GET_ALL_CREATED_BY_USER_LIST_SUCCESS,
+  GET_CUSTOMER_BY_CONTRACT_SUCCESS
 } from "../Action/types.js";
 
 const initialState = {
@@ -424,6 +425,12 @@ const userReducer = (state = initialState, action) => {
       return {
         ...state,
         getAllCreatedByUser: action.payload
+      };
+    
+    case GET_CUSTOMER_BY_CONTRACT_SUCCESS:
+      return {
+        ...state,
+        allCustomerNamesList: action?.payload?.customers
       };
 
     default:

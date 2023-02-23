@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   AddCustomerUser,
   InviteCustomerUser,
+  getCustomerByContract,
   getPermittedRolestoAdd,
   updateSingleUser,
 } from "../../Redux/Action/userAction";
@@ -26,10 +27,12 @@ export const AddAndEditUserModal = ({
   const [ChangePassword, setChangePassword] = useState(false);
   const [PasswordComplexity, setPasswordComplexity] = useState(false);
   const [Customer, setCustomer] = useState([]);
+  const [contract, setContract] = useState();
   const [customerID, setCustomerID] = useState();
   const { permittedRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
+  const { allContracts } = useSelector((state) => state.contractReducer);
 
   useEffect(() => {
     if (singleUserForEdit) {
@@ -41,10 +44,18 @@ export const AddAndEditUserModal = ({
       setChangePassword(singleUserForEdit.change_password);
       let customerData = [];
       customerData.push(singleUserForEdit?.customer);
-      customerData=customerData.filter((element) => {
+      customerData = customerData.filter((element) => {
         return element !== undefined && element !== null;
       });
       setCustomer(customerData);
+      if (localStorage.getItem("is_admin") === "true") {
+        let contractData = [];
+        contractData.push(singleUserForEdit?.contract);
+        contractData = contractData.filter((element) => {
+          return element !== undefined && element !== null;
+        });
+        setContract(contractData);
+      }
       setCustomerID(
         singleUserForEdit?.customer?.id && singleUserForEdit?.customer?.id
       );
@@ -87,6 +98,11 @@ export const AddAndEditUserModal = ({
       change_password: ChangePassword ? true : false,
       password_complexity: PasswordComplexity ? true : false,
     };
+    if (localStorage.getItem("is_admin") === "true") {
+      if (contract.length > 0) {
+        createData["contract"] = contract?.[0]?.id;
+      }
+    }
 
     if (ActionType === "invite") {
       dispatch(InviteCustomerUser(createData));
@@ -128,6 +144,11 @@ export const AddAndEditUserModal = ({
     };
     if (Customer.length > 0) {
       createData["customer"] = Customer?.[0]?.id;
+    }
+    if (localStorage.getItem("is_admin") === "true") {
+      if (contract.length > 0) {
+        createData["contract"] = contract?.[0]?.id;
+      }
     }
     dispatch(updateSingleUser(ActionId, createData));
     onHide();
@@ -220,6 +241,26 @@ export const AddAndEditUserModal = ({
             ) : (
               ""
             )}
+
+            {localStorage.getItem("is_admin") === "true" && (
+              <Col lg={12} className="my-3">
+                <Form.Label>Contract</Form.Label>
+                <CustomMultiSelect
+                  singleSelect
+                  options={allContracts?.results}
+                  displayValue="contract_name"
+                  selectedValues={contract}
+                  onSelect={(data) => {
+                    setContract(data);
+                    dispatch(getCustomerByContract(data[0].id));
+                  }}
+                  onRemove={(data) => {
+                    setContract(data);
+                  }}
+                />
+              </Col>
+            )}
+
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
                 <Form.Label>Customer</Form.Label>
