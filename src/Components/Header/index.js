@@ -245,7 +245,7 @@ const Header = () => {
             ""
           )}
         </div>
-        {/* <Form.Select
+        <Form.Select
           onChange={(e) => {
             localStorage.setItem("language", e?.target?.value);
             window.location.reload();
@@ -262,12 +262,12 @@ const Header = () => {
             English
           </option>
           <option
-            value="gu"
-            selected={localStorage.getItem("language") === "gu"}
+            value="he"
+            selected={localStorage.getItem("language") === "he"}
           >
-            Gujarati
+            Hebrew
           </option>
-        </Form.Select> */}
+        </Form.Select>
         <div className="header-right-items d-flex align-items-end">
           {/* {window.location.pathname === "/dashboard" ? (
             <div className="dashboard-header-right me-2">
