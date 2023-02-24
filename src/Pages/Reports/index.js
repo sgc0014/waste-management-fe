@@ -558,18 +558,6 @@ function EnhancedTableToolbar(props) {
         "BEGIN_URL",
         "MIDDLE_URL",
         "END_URL",
-        "BIN_POSITION_0",
-        "BIN_POSITION_1",
-        "BIN_POSITION_2",
-        "BIN_COLOR_0",
-        "BIN_COLOR_1",
-        "BIN_COLOR_2",
-        "BIN_CAPACITY_0",
-        "BIN_CAPACITY_1",
-        "BIN_CAPACITY_2",
-        "BIN_SIZE_0",
-        "BIN_SIZE_1",
-        "BIN_SIZE_2",
       ]
     } else {
       headers = [
