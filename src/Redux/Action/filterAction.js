@@ -666,7 +666,7 @@ export const fetchAverageFilterData =
 
         ]);
         const getPercentage = (curr, prev) => {
-          const finalValue = (Math.round((((prev - curr) / curr) * 100) * 100) / 100).toFixed(2)
+          const finalValue = (Math.round((((curr - prev) / prev) * 100) * 100) / 100).toFixed(2)
           return isNaN(finalValue) ? 0 : (finalValue);
         }
 
