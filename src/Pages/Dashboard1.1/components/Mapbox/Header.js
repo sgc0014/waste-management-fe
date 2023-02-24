@@ -118,7 +118,7 @@ const StyledTab = styled(Tab, {
 
 export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity }) => {
   const dispatch = useDispatch()
-  const { vechiles, destinations, cityData, selectedCity, zones, locations, locationsData } = useSelector((state) => state.filterReducer);
+  const { vechiles, cityData, selectedCity, zones, locations, locationsData, zonesData } = useSelector((state) => state.filterReducer);
 
 
 
@@ -186,19 +186,30 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   const handleChangeCollapse = () => {
     setChecked((prev) => !prev);
   }
-  const allList = [...cityData?.map(el => {
-    return {
-      name: el?.name, type: 'city',
-      lat: el?.city_coordinates?.lat,
-      lng: el?.city_coordinates?.lon
-    }
-  }), ...vechiles?.map(el => { return { name: el, type: 'vehicle' } }), ...zones?.map(el => { return { name: el, type: 'zones' } }), ...locationsData?.map(el => {
-    return {
-      name: el?.name, type: 'location',
-      lat: el?.latitude,
-      lng: el?.longitude
-    }
-  })]
+  console.log('vechiles', vechiles)
+  const allList = [
+    ...cityData?.map(el => {
+      return {
+        name: el?.name, type: 'city',
+        lat: el?.city_coordinates?.lat,
+        lng: el?.city_coordinates?.lon
+      }
+    }),
+    ...vechiles?.map(el => { return { name: el, type: 'vehicle' } })
+    ,
+    ...zonesData?.map(el => {
+      return {
+        name: el?.name, type: 'zones',
+        lat: el?.city_coordinates?.lat,
+        lng: el?.city_coordinates?.lon
+      }
+    }), ...locationsData?.map(el => {
+      return {
+        name: el?.address, type: 'location',
+        lat: el?.latitude,
+        lng: el?.longitude
+      }
+    })]
 
 
   const filteredList = mapSearch && allList && allList?.filter(el =>
@@ -208,6 +219,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
 
   const groubByData = filteredList && groupBy(filteredList, 'type')
 
+  
   const handlelistClick = (data) => {
     if (data?.type === 'city' || data?.type === 'location') {
       handleGetCity(data)
@@ -350,7 +362,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                     ))}
 
                   </Box>
-                  <Box>
+                  <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
                     {filteredList && filteredList.map(data => (
                       <Box onClick={() => handlelistClick(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
 

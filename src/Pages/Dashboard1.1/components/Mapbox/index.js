@@ -465,13 +465,15 @@ export default function Index() {
   const handleGetCity = (data) => {
     console.log('data', data)
     if (data) {
+      const bounds = new window.google.maps.LatLngBounds();
 
-      setCenter({
-        lat: Number(data?.lat),
-        lng: Number(data?.lng)
-      })
+      bounds.extend(new window.google.maps.LatLng(data.lat, data.lng));
+      map.fitBounds(bounds);
+      setZoom(10);
+
     }
     else {
+      console.log('else')
       setCenter({
         lat: 32.0879994,
         lng: 34.7622266
