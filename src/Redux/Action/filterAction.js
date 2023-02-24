@@ -8,6 +8,7 @@ import {
   FAVORITE_DASHBOARD_START,
   FAVORITE_DASHBOARD_SUCCESS,
   FETCH_AVERAGE_FILTER_DATA,
+  FETCH_AVERAGE_FILTER_DATA_START,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -624,6 +625,7 @@ export const fetchAverageFilterData =
   () =>
     async (dispatch, getState) => {
       try {
+        dispatch(fetchAverageFilterDataStart())
         const filterState = getState().filterReducer;
         const authState = getState().authReducer;
         const { selectedRange, isFlexible } = filterState
@@ -662,7 +664,7 @@ export const fetchAverageFilterData =
 
         ]);
         const getPercentage = (curr, prev) => {
-          const finalValue = (Math.round((((curr - prev) / prev) * 100) * 100) / 100).toFixed(2)
+          const finalValue = (Math.round((((prev - curr) / curr) * 100) * 100) / 100).toFixed(2)
           return isNaN(finalValue) ? 0 : (finalValue);
         }
 
@@ -693,6 +695,11 @@ export const fetchAverageFilterData =
         }))
       }
     };
+
+export const fetchAverageFilterDataStart = (updatedDriver) => {
+  return { type: FETCH_AVERAGE_FILTER_DATA_START, payload: updatedDriver };
+};
+
 
 export const fetchAverageFilterDataSuccess = (updatedDriver) => {
   return { type: FETCH_AVERAGE_FILTER_DATA, payload: updatedDriver };
