@@ -112,6 +112,7 @@ const StyledTab = styled(Tab, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
 })(({ theme, }) => ({
   color: '#181c3270',
+  padding: '12px 8px',
   "&.Mui-selected": {
     color: theme.palette.text.primary
   }
@@ -283,21 +284,21 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                 <Tabs
                   indicatorColor='white'
                   value={value} onChange={handleChangeTab} aria-label="basic tabs example">
-                  <StyledTab disableRipple label={<Box display={'flex'} gap={'10px'} alignItem={'center'}>
+                  <StyledTab disableRipple label={<Box display={'flex'} gap={'2px'} alignItem={'center'}>
                     <Search fontSize='small' sx={{ fill: '#000' }} />
 
-                    <Typography textTransform={'capitalize'} fontSize={'14px'}>Search Map</Typography>
+                    <Typography textTransform={'capitalize'} fontSize={'13px'}>Search Map</Typography>
                   </Box>} />
                   <StyledTab label={
-                    <Typography textTransform={'capitalize'} fontSize={'14px'}>Vehicle / Lift Show</Typography>
+                    <Typography textTransform={'capitalize'} fontSize={'13px'}>Map Elements</Typography>
 
                   } />
                   <StyledTab label={
-                    <Typography textTransform={'capitalize'} fontSize={'14px'}>Vehicle Route </Typography>
+                    <Typography textTransform={'capitalize'} fontSize={'13px'}>Vehicle Route </Typography>
 
                   } />
                   <StyledTab label={
-                    <Typography textTransform={'capitalize'} fontSize={'14px'}>Container Route </Typography>
+                    <Typography textTransform={'capitalize'} fontSize={'13px'}>Container Route </Typography>
 
                   } />
                 </Tabs>
