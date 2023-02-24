@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { Row, Col, Form, Button } from 'react-bootstrap';
 import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
 import { CheckIsItAccessible } from './../../Helper';
+import { translate } from '../../helpers/common';
 
 function FilterLocationTypeGroupModel(props) {
     const dispatch = useDispatch();
@@ -30,82 +31,68 @@ function FilterLocationTypeGroupModel(props) {
     }, [allCustomer]);
 
     return (
-        <div
-            className="filter-model filter-model-detail"
-            show={props.visibility.toString()}
-        >
-            <div className="filter-header">
-                <h3>Filter Options</h3>
-            </div>
-            <div className="filter-body">
-                <Row>
-                    {
-                        CheckIsItAccessible("assignCustomer", "customer") &&
-                        <Col lg={12}>
-                            <Form.Label>Customer(s)</Form.Label>
-                            <CustomMultiSelect
-                                options={customerList}
-                                displayValue="name"
-                                selectedValues={props.selectedCustomers}
-                                onSelect={(data) => props.onSelectCustomers(data)}
-                                onRemove={(data) => props.onSelectCustomers(data)}
-                            />
-                        </Col>
-                    }
-                    <Col lg={12}>
-                        <Form.Group
-                            className="location-label"
-                            controlId=""
-                        >
-                            <Form.Label>Location</Form.Label>
-                            <CustomMultiSelect
-                                options={locationList}
-                                displayValue="name"
-                                selectedValues={props.selectedLocations}
-                                onSelect={(data) => props.onSelectLocations(data)}
-                                onRemove={(data) => props.onSelectLocations(data)}
-                            />
-                        </Form.Group>
-                    </Col>
-                    <Col lg={12}>
-                        <Form.Label>Created By</Form.Label>
-                        <Form.Select
-                            aria-label="Default select example"
-                            defaultValue={props.selectedCreatedBy}
-                            onChange={(e) => props.onSelectCreatedBy(e.target.value)}
-                        >
-                            <option value="">Select Created By</option>
-                            {createdByLocationGroupList?.map(
-                                (data, key) => (
-                                    <option key={key} value={data?.id}>
-                                        {data?.username}
-                                    </option>
-                                )
-                            )}
-                        </Form.Select>
-                    </Col>
-                </Row>
-            </div>
-            <div className="filter-footer modal-footer">
-                <div className="model-footer-left"></div>
-                <div className="model-footer-right d-flex">
-                    <Button
-                        className="btn-null"
-                        variant=""
-                        onClick={props.onCancel}
-                    >
-                        Cancel
-                    </Button>
-                    <Button
-                        className="btn-fill"
-                        variant=""
-                        onClick={props.onApply}
-                    >
-                        Apply
-                    </Button>
-                </div>
-            </div>
+      <div
+        className="filter-model filter-model-detail"
+        show={props.visibility.toString()}
+      >
+        <div className="filter-header">
+          <h3>{translate("Filter Options")}</h3>
         </div>
+        <div className="filter-body">
+          <Row>
+            {CheckIsItAccessible("assignCustomer", "customer") && (
+              <Col lg={12}>
+                <Form.Label>{translate("Customer(s)")}</Form.Label>
+                <CustomMultiSelect
+                  options={customerList}
+                  displayValue="name"
+                  selectedValues={props.selectedCustomers}
+                  onSelect={(data) => props.onSelectCustomers(data)}
+                  onRemove={(data) => props.onSelectCustomers(data)}
+                />
+              </Col>
+            )}
+            <Col lg={12}>
+              <Form.Group className="location-label" controlId="">
+                <Form.Label>{translate("Location")}</Form.Label>
+                <CustomMultiSelect
+                  options={locationList}
+                  displayValue="name"
+                  selectedValues={props.selectedLocations}
+                  onSelect={(data) => props.onSelectLocations(data)}
+                  onRemove={(data) => props.onSelectLocations(data)}
+                />
+              </Form.Group>
+            </Col>
+            <Col lg={12}>
+              <Form.Label>{translate("Created By")}</Form.Label>
+              <Form.Select
+                aria-label="Default select example"
+                defaultValue={props.selectedCreatedBy}
+                onChange={(e) => props.onSelectCreatedBy(e.target.value)}
+              >
+                <option value="">{translate("Select Created By")}</option>
+                {createdByLocationGroupList?.map((data, key) => (
+                  <option key={key} value={data?.id}>
+                    {data?.username}
+                  </option>
+                ))}
+              </Form.Select>
+            </Col>
+          </Row>
+        </div>
+        <div className="filter-footer modal-footer">
+          <div className="model-footer-left"></div>
+          <div className="model-footer-right d-flex">
+            <Button className="btn-null" variant="" onClick={props.onCancel}>
+              {translate("Cancel")}
+            </Button>
+            <Button className="btn-fill" variant="" onClick={props.onApply}>
+              {translate("Apply")}
+            </Button>
+          </div>
+        </div>
+      </div>
     );
 }
 

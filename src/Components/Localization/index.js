@@ -6,7 +6,7 @@ import He from './Languages/He.json';
 
 export const Localization = (props) => {
   return (
-    <IntlProvider messages={localStorage.getItem("language") ? localStorage.getItem("language")==="en" ? En : He : En} locale="fr" defaultLocale="en">
+    <IntlProvider messages={localStorage.getItem("language") ? localStorage.getItem("language")==="en" ? En : He : En} defaultLocale="en">
       <p>
         <FormattedMessage id={props?.text} values={{ ts: Date.now() }} />
       </p>

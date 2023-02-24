@@ -91,5 +91,16 @@
     "Add New Location Group": "Add New Location Group",
     "Location Group Name": "Location Group Name",
     "Add Location(s)": "Add Location(s)",
-    "Location Group Updated Sucessfully.": "Location Group Updated Sucessfully."
+    "Location Group Updated Sucessfully.": "Location Group Updated Sucessfully.",
+    "+ Add to Group": "+ Add to Group",
+    "location Type Group Name": "location Type Group Name",
+    "grouped LOCATION TYPES": "grouped LOCATION TYPES",
+    "Delete Location Group": "Delete Location Group",
+    "Are you sure you want to delete all selected Location groups?": "Are you sure you want to delete all selected Location groups?",
+    "Location": "Location",
+    "Edit New Location Group":"Edit New Location Group",
+    "View New Location Group":"View New Location Group",
+    "Grouped Locations":"Grouped Locations",
+    "Are you sure you want to delete this location group?": "Are you sure you want to delete this location group?",
+    "Location Type Group Name": "Location Type Group Name"
 }
