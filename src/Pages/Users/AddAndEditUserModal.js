@@ -27,12 +27,23 @@ export const AddAndEditUserModal = ({
   const [ChangePassword, setChangePassword] = useState(false);
   const [PasswordComplexity, setPasswordComplexity] = useState(false);
   const [Customer, setCustomer] = useState([]);
-  const [contract, setContract] = useState();
+  const [contract, setContract] = useState('');
   const [customerID, setCustomerID] = useState();
   const { permittedRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
+  const [customerOptionList, setCustomerOptionList] = useState([]);
   const { allContracts } = useSelector((state) => state.contractReducer);
+
+  useEffect(() => {
+    if (localStorage.getItem("is_admin")==="true") {
+      if(contract)
+       setCustomerOptionList(allCustomerNamesList);
+    }
+    else {
+      setCustomerOptionList(allCustomerNamesList);
+    }
+  }, [allCustomerNamesList]);
 
   useEffect(() => {
     if (singleUserForEdit) {
@@ -241,13 +252,12 @@ export const AddAndEditUserModal = ({
             ) : (
               ""
             )}
-
             {localStorage.getItem("is_admin") === "true" && (
               <Col lg={12} className="my-3">
                 <Form.Label>Contract</Form.Label>
                 <CustomMultiSelect
                   singleSelect
-                  options={allContracts?.results}
+                  options={allContracts?.contracts}
                   displayValue="contract_name"
                   selectedValues={contract}
                   onSelect={(data) => {
@@ -256,6 +266,8 @@ export const AddAndEditUserModal = ({
                   }}
                   onRemove={(data) => {
                     setContract(data);
+                    setCustomerOptionList([]);
+                    setCustomer([]);
                   }}
                 />
               </Col>
@@ -266,7 +278,7 @@ export const AddAndEditUserModal = ({
                 <Form.Label>Customer</Form.Label>
                 <CustomMultiSelect
                   singleSelect
-                  options={allCustomerNamesList}
+                  options={customerOptionList}
                   displayValue="customer_name"
                   selectedValues={Customer}
                   onSelect={(data) => {
