@@ -24,6 +24,7 @@ import { Check, Close, KeyboardArrowRight, Search, Settings } from '@mui/icons-m
 import { styled } from '@mui/system';
 import VehicleList from './VehicleList';
 import VehicleRoute from './VehicleRoute';
+import ContainerRoute from './ContainerRoute';
 
 
 function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity }) {
@@ -295,6 +296,10 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                     <Typography textTransform={'capitalize'} fontSize={'14px'}>Vehicle Route </Typography>
 
                   } />
+                  <StyledTab label={
+                    <Typography textTransform={'capitalize'} fontSize={'14px'}>Container Route </Typography>
+
+                  } />
                 </Tabs>
               </Collapse>
               }
@@ -390,6 +395,9 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
               </TabPanel>
               <TabPanel value={value} index={2}>
                 <VehicleRoute />
+              </TabPanel>
+              <TabPanel value={value} index={3}>
+                <ContainerRoute />
               </TabPanel>
               {/* <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
                 <FormLabel>
