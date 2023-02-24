@@ -90,7 +90,7 @@ function Objects() {
                           </Form.Select>
                         </Form.Group>
                       </Col>
-                      <p class="model-fields-title">
+                      <p className="model-fields-title">
                         select object type first to show property type selection
                         accoridinly
                       </p>
@@ -124,7 +124,7 @@ function Objects() {
                           </div>
                         </Form.Group>
                       </Col>
-                      <p class="model-fields-title">CUSTODY</p>
+                      <p className="model-fields-title">CUSTODY</p>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
@@ -252,7 +252,7 @@ function Objects() {
                               <td>Bin</td>
                               <td>000.000.000</td>
                               <td>
-                                <span class="table-badge">Vehicle 1</span>
+                                <span className="table-badge">Vehicle 1</span>
                               </td>
                               <td>
                                 <span className="work-status-badge work-off">
@@ -319,7 +319,7 @@ function Objects() {
                                                 </Form.Select>
                                               </Form.Group>
                                             </Col>
-                                            <p class="model-fields-title">
+                                            <p className="model-fields-title">
                                               select object type first to show
                                               property type selection
                                               accoridinly
@@ -366,7 +366,7 @@ function Objects() {
                                                 </div>
                                               </Form.Group>
                                             </Col>
-                                            <p class="model-fields-title">
+                                            <p className="model-fields-title">
                                               CUSTODY
                                             </p>
                                             <Col lg={6}>
@@ -532,7 +532,7 @@ function Objects() {
                                                 </Form.Select>
                                               </Form.Group>
                                             </Col>
-                                            <p class="model-fields-title">
+                                            <p className="model-fields-title">
                                               select object type first to show
                                               property type selection
                                               accoridinly
@@ -579,7 +579,7 @@ function Objects() {
                                                 </div>
                                               </Form.Group>
                                             </Col>
-                                            <p class="model-fields-title">
+                                            <p className="model-fields-title">
                                               CUSTODY
                                             </p>
                                             <Col lg={6}>

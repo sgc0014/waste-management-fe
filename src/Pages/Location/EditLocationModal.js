@@ -21,7 +21,6 @@ import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
-
   const dispatch = useDispatch();
   const { allLocationType } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
@@ -36,14 +35,15 @@ function EditLocationModel(props) {
   const [customerIds, setCustomerIds] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
   useEffect(() => {
-    dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
+    if (customerIds?.length)
+      dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
   }, [customerIds]);
 
   useEffect(() => {
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   }, []);
   useEffect(() => {
-    const customer_ids = locationDetails?.customers?.map((data) => data.id);
+    const customer_ids = locationDetails?.customer?.map((data) => data.id);
     setCustomerIds(customer_ids);
     setLocationName(locationDetails?.name);
     setLocationType(locationDetails?.type || "");
@@ -51,8 +51,8 @@ function EditLocationModel(props) {
     setAddress(locationDetails?.address);
     setCreatedBy(
       locationDetails?.created_by?.username +
-        " " +
-        moment(locationDetails?.createdAt).format("DD-MM-YYYY")
+      " " +
+      moment(locationDetails?.createdAt).format("DD-MM-YYYY")
     );
     setGeofenceRadius(500);
     setCoords({
@@ -79,10 +79,10 @@ function EditLocationModel(props) {
     );
     setCustomerIds(customerIds)
     if (
-      customerIds.length > 0 &&
-      CheckIsItAccessible("assignCustomer", "location")
+      customerIds?.length > 0 &&
+      CheckIsItAccessible("assignCustomer", "customer")
     ) {
-      dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
+      dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
     }
   };
 
@@ -105,14 +105,14 @@ function EditLocationModel(props) {
   }
 
   const saveLocation = () => {
-    const locationId = locationType?.id || locationType ;
+    const locationId = locationType?.id || locationType;
     props.onSave({
       locationName,
       description,
       address,
       coords,
       geofenceRadius,
-      locationType:locationId,
+      locationType: locationId,
       customerIds,
     });
   };
@@ -145,7 +145,7 @@ function EditLocationModel(props) {
               </Form.Group>
             </Col>
 
-            {CheckIsItAccessible("assignCustomer", "location") && (
+            {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Group className="mb-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
@@ -187,9 +187,9 @@ function EditLocationModel(props) {
                   )}
                 </Form.Select>
               </Form.Group>
-              {CheckIsItAccessible("add", "location_type") && (
+              {CheckIsItAccessible("add", "locationtype") && (
                 <Form.Text className="text-muted my-2 d-block">
-                  <Nav.Link onClick={props.createNewType}>
+                  <Nav.Link onClick={() => { props.createNewType("EDIT_LOCATION") }}>
                     + Create New Type
                   </Nav.Link>
                 </Form.Text>

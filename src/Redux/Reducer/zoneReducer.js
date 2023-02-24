@@ -23,6 +23,7 @@ import {
   GET_ALL_CREATEDBY_OF_ZONE_START,
   GET_ALL_CREATEDBY_OF_ZONE_ERROR,
   GET_ALL_CREATEDBY_OF_ZONE_SUCCESS,
+  GET_ALL_ZONE_TYPE_BY_CUSTOMER
 } from "../Action/types.js";
 
 const initialState = {
@@ -39,6 +40,8 @@ const initialState = {
   SingleZoneGroup: {},
   SuccessUpdateZoneGroup: {},
   SuccessDeleteZoneGroup: {},
+
+  allZoneTypesByCustomerResponse: {},
 };
 
 const zoneReducer = (state = initialState, action) => {
@@ -47,6 +50,12 @@ const zoneReducer = (state = initialState, action) => {
       return {
         ...state,
         allZoneType: action.payload,
+        currentAction: action.type,
+      };
+    case GET_ALL_ZONE_TYPE_BY_CUSTOMER:
+      return {
+        ...state,
+        getAllZoneTypeResponse: action.payload,
         currentAction: action.type,
       };
 

@@ -18,6 +18,8 @@ import {
   GET_SUCCESS_UPDATE_MAP_COVERAGE,
   GET_MY_CONTRACT_DETAILS,
   GET_COUNTRY_DATA,
+  GET_STATE_DATA,
+  GET_CITY_DATA,
   DELETE_SINGLE_CONTRACT,
   GET_REQUEST_GET_CONTRACT,
   DELETE_SINGLE_CONTRACT_REQUEST,
@@ -218,6 +220,20 @@ const contractReducer = (state = initialState, action) => {
       return {
         ...state,
         countryData: action.payload,
+        currentAction: action.type
+      };
+
+    case GET_STATE_DATA:
+      return {
+        ...state,
+        stateData: action.payload,
+        currentAction: action.type
+      };
+
+    case GET_CITY_DATA:
+      return {
+        ...state,
+        cityData: action.payload,
         currentAction: action.type
       };
 

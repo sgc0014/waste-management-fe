@@ -665,7 +665,6 @@ function EnhancedTableToolbar(props) {
     }))
   }
   const isAllSelected = headCells?.find(el => !el?.visible)
-  console.log('isAllSelected', isAllSelected)
   return (
     <Toolbar
       sx={{

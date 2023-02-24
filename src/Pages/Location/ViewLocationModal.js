@@ -17,7 +17,6 @@ import ViewGroupModal from "./ViewGroupModal";
 
 function ViewLocationModel(props) {
   const { locationDetails } = props;
-
   const dispatch = useDispatch();
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
@@ -33,12 +32,14 @@ function ViewLocationModel(props) {
   const [customerGroups, setCustomerGroups] = useState([]);
 
   useEffect(() => {
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   }, []);
 
   useEffect(() => {
+    const customer_ids = locationDetails?.customer?.map((data) => data.id);
+    setCustomerIds(customer_ids);
     setLocationName(locationDetails?.name);
-    setLocationType(locationDetails?.locationType || "");
+    setLocationType(locationDetails?.type?.name || "");
     setDescription(locationDetails?.description);
     setAddress(locationDetails?.address);
     setCreatedBy(
@@ -51,15 +52,14 @@ function ViewLocationModel(props) {
       lat: locationDetails?.latitude,
       lng: locationDetails?.longitude,
     });
-    setCustomerIds(locationDetails?.customers);
     setCustomerGroups(
-      customerIds?.map((customerId) => {
-        let result = allCustomerNamesList.results.find(
+      customer_ids?.map((customerId) => {
+        let result = allCustomerNamesList?.find(
           (data) => data.id === customerId
         );
         return {
-          id: result.id,
-          name: result.customer_name,
+          id: result?.id,
+          name: result?.customer_name,
         };
       })
     );
@@ -110,7 +110,7 @@ function ViewLocationModel(props) {
               </Form.Group>
             </Col>
 
-            {CheckIsItAccessible("assignCustomer", "location") && (
+            {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Group className="mb-3">
                   <Form.Label>Assign Customer(s)</Form.Label>
@@ -119,7 +119,7 @@ function ViewLocationModel(props) {
                       {customerIds?.length > 0 &&
                         customerGroups?.map((row, key) => (
                           <li key={key}>
-                            <span class="customer-list mb-1">{row.name}</span>
+                            <span className="customer-list mb-1">{row.name}</span>
                           </li>
                         ))}
                     </ul>

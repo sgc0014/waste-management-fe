@@ -204,7 +204,7 @@ function Dashboard() {
                           </Col>
                         </Row>
                       </div>
-                      <p class="model-fields-title">Driver Information</p>
+                      <p className="model-fields-title">Driver Information</p>
                       <Col lg={6}>
                         <Form.Group className="my-4" controlId="">
                           <Form.Label>
