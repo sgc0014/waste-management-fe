@@ -176,7 +176,7 @@ export default function VehicleList() {
         <AccordionDetails>
           <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
             <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Vehicle 1</Typography>
+              <Typography fontSize={'small'} >Container 1</Typography>
               <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
             </Box>
             <FormGroup>
@@ -194,7 +194,7 @@ export default function VehicleList() {
           </Box>
           <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
             <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Vehicle 2</Typography>
+              <Typography fontSize={'small'} >Container 2</Typography>
               <Typography color={'grey.main'} fontSize={'small'} >OFFLINE</Typography>
             </Box>
             <FormGroup>
@@ -212,7 +212,7 @@ export default function VehicleList() {
           </Box>
           <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
             <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Vehicle 3</Typography>
+              <Typography fontSize={'small'} >Container 3</Typography>
               <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
             </Box>
             <FormGroup>
