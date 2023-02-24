@@ -219,10 +219,16 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
 
   const groubByData = filteredList && groupBy(filteredList, 'type')
 
-  
+
   const handlelistClick = (data) => {
     if (data?.type === 'city' || data?.type === 'location') {
       handleGetCity(data)
+    }
+    if (data?.type === 'vehicle') {
+      dispatch(setAllFilter({
+        selectedVechile: [data?.name]
+      }))
+      dispatch(filterStart())
     }
   }
   return (
@@ -364,7 +370,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                   </Box>
                   <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
                     {filteredList && filteredList.map(data => (
-                      <Box onClick={() => handlelistClick(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
+                      <Box sx={{ cursor: 'pointer' }} onClick={() => handlelistClick(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
 
                         <Box display={'flex'} gap={'14px'} alignItems={'center'}>
                           <RoomIcon sx={{ color: 'grey1.main' }} />

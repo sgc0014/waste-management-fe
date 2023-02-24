@@ -463,7 +463,6 @@ export default function Index() {
     );
   };
   const handleGetCity = (data) => {
-    console.log('data', data)
     if (data) {
       const bounds = new window.google.maps.LatLngBounds();
 
