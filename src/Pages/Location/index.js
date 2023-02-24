@@ -742,18 +742,20 @@ function Location() {
                                       })}
                                     </span>
                                     {showPopup === index &&
-                                      data.customers.length > 4 && (
+                                      data?.customer?.length > 4 && (
                                         <div>
                                           <ul className="customer-list-box">
-                                            {data.customers.map((cust, key) => {
-                                              return (
-                                                <li key={key}>
-                                                  <span className="customer-list mb-1">
-                                                    {cust.name}
-                                                  </span>
-                                                </li>
-                                              );
-                                            })}
+                                            {data?.customer?.map(
+                                              (cust, key) => {
+                                                return (
+                                                  <li key={key}>
+                                                    <span className="customer-list mb-1">
+                                                      {cust.customer_name}
+                                                    </span>
+                                                  </li>
+                                                );
+                                              }
+                                            )}
                                           </ul>
                                         </div>
                                       )}

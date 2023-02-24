@@ -116,9 +116,11 @@ const Users = () => {
       dispatch(getAllServiceProviderAdmins());
       dispatch(getAllServiceProviderOwners());
       dispatch(getAllCustomerOwners());
-      CheckIsItAccessible("assignCustomer", "customer") &&
+      console.log('lol test',localStorage.getItem("is_admin"))
+      if(CheckIsItAccessible("assignCustomer", "customer") &&  localStorage.getItem("is_admin") === 'false'){
         dispatch(getAllCustomerNamesList());
-      localStorage.getItem("is_admin")==="true" && dispatch(getAllContracts());
+      }
+      localStorage.getItem("is_admin")==="true" && dispatch(getAllContracts('',true));
       setInitial(false);
     }
   }, [allCustomerUsers]);

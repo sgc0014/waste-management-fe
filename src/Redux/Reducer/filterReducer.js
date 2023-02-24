@@ -7,6 +7,7 @@ import {
   FAVORITE_DASHBOARD_START,
   FAVORITE_DASHBOARD_SUCCESS,
   FETCH_AVERAGE_FILTER_DATA,
+  FETCH_AVERAGE_FILTER_DATA_START,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -260,6 +261,7 @@ const filterReducer = (state = initialState, action) => {
       return {
         ...state,
         ...action.payload,
+        loading: false
       }
 
 
@@ -350,7 +352,7 @@ const filterReducer = (state = initialState, action) => {
         stateMarkers: [...state.stateMarkers, ...action.payload],
         loading: false
       };
-
+    case FETCH_AVERAGE_FILTER_DATA_START:
     case FETCH_DEFAULT_DATA_START:
     case FETCH_BIN_DATA_COUNT_START:
     case FILTER_START:
