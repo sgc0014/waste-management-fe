@@ -102,5 +102,22 @@
   "View New Location Group": "הצג קבוצת מיקום חדשה",
   "Grouped Locations": "מיקומים מקובצים",
   "Are you sure you want to delete this location group?": "האם אתה בטוח שברצונך למחוק את קבוצת המיקומים הזו?",
-  "Location Type Group Name": "סוג מיקום שם קבוצה"
+  "Location Type Group Name": "סוג מיקום שם קבוצה",
+  "Add Zone": "הוסף אזור",
+  "Zone Name": "שם אזור",
+  "Vehicles": "כלי רכב",
+  "Zones": "אזורים",
+  "Edit Mode": "מצב עריכה",
+  "Saved": "שמור",
+  "Save Zone?": "לשמור אזור?",
+  "Save zone before leaving?": "לשמור אזור לפני היציאה?",
+  "Assign Customer(s) to Zone(s)": "הקצאת לקוחות לאזורים",
+  "Add Vehicles to Zone": "הוסף רכבים לאזור",
+  "Add Vehicle Group(s) to Zone": "הוסף קבוצות רכב לאזור",
+  "Delete Zone": "מחק אזור",
+  "Are you sure you want to delete this zone?": "האם אתה בטוח שברצונך למחוק את האזור הזה?",
+  "Add New Zone": "הוסף אזור חדש",
+  "Zone Type": "סוג אזור",
+  "Select Zone Type": "בחר סוג אזור",
+  "Zone Type(s)": "סוגי אזורים"
 }
