@@ -363,7 +363,9 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           name: newMonth,
           year: year,
           dateFrom: moment(`${year}-${index + 1}-01`).startOf('month').format('YYYY-MM-DD'),
-          dateTo: moment(`${year}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD')
+          dateTo: moment(`${year}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD'),
+          type: 'Month'
+
         }
 
         allMonths.push(data)
@@ -384,6 +386,8 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           year: year,
           dateFrom: moment().year(year).week(index + 1).startOf('isoWeek').format('YYYY-MM-DD'),
           dateTo: moment().year(year).week(index + 1).endOf('isoWeek').format('YYYY-MM-DD'),
+          type: 'Week'
+
         }
         allWeeks.push(data)
 
@@ -405,6 +409,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           year: year,
           dateFrom: moment().year(year).quarters(index + 1).startOf('quarters').format('YYYY-MM-DD'),
           dateTo: moment().year(year).quarters(index + 1).endOf('quarters').format('YYYY-MM-DD'),
+          type: 'Quarter'
         }
 
         allQuarters.push(data)
@@ -423,7 +428,9 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
       const data = {
         name: year,
         dateFrom: moment(`${year}-01-01`).startOf('year').format('YYYY-MM-DD'),
-        dateTo: moment(`${year}-01-01`).endOf('year').format('YYYY-MM-DD')
+        dateTo: moment(`${year}-01-01`).endOf('year').format('YYYY-MM-DD'),
+        type: 'Year'
+
       }
       allYears.push(data)
 
@@ -468,15 +475,24 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
     prevArrow: <SamplePrevArrow />
   };
 
-  const selectedType = stateSelectedRange?.name?.includes('Week')
-    ? weeks()
-    : stateSelectedRange?.name?.includes('Month')
-      ? month()
-      : stateSelectedRange?.name?.includes('Quarter')
-        ? Quarters()
-        : Years();
 
-  const orderedType = selectedType && selectedType
+  const [orderedType, setOrderedType] = useState(Years())
+
+  useEffect(() => {
+
+    if (orderedType && orderedType[0] && !orderedType[0]?.type.includes(stateSelectedRange?.name)) {
+      setOrderedType(
+        stateSelectedRange?.name?.includes('Week')
+          ? weeks()
+          : stateSelectedRange?.name?.includes('Month')
+            ? month()
+            : stateSelectedRange?.name?.includes('Quarter')
+              ? Quarters()
+              : Years())
+    }
+
+  }, [stateSelectedRange])
+
 
   return (
     <Box
@@ -485,6 +501,8 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
       flexDirection={'column'}
       alignItems={'center'}
     >
+      {
+      }
       <Box p={'21px 0'}>
         <Typography>Choose dates to compare with</Typography>
       </Box>
@@ -507,7 +525,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           />
         ))}
       </Box>
-      <Box width={'100%'} p={'55px 42px 10px'} key={stateSelectedDate?.name}>
+      <Box width={'100%'} p={'55px 42px 10px'} >
         <Slider {...settings}>
           {orderedType && orderedType.map((data) => (
             <div>
