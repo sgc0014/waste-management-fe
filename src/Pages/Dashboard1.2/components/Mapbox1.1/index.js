@@ -1,39 +1,20 @@
-import ImageIcon from '@mui/icons-material/Image';
-import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
-import moment from 'moment';
+import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import axios from '../../../../axiosConfig';
 
 import {
-  Autocomplete,
-  ClickAwayListener, Divider, FormControl, FormLabel, MenuItem, OutlinedInput, Select, TextField,
-} from '@mui/material';
-import {
-  GoogleMap,
-  InfoWindow,
-  Marker,
-  MarkerClusterer,
-  Polygon,
-  useJsApiLoader
+  GoogleMap, Marker, useJsApiLoader
 } from '@react-google-maps/api';
 
-import _, { isEmpty } from 'lodash';
-import { fetchCity, fetchMarker, filterStart, setAllFilter, setFilter } from '../../../../Redux/Action/filterAction';
-import mapFilterSvg from '../../../../assets/images/mapFilter.svg';
+import { fetchMarker } from '../../../../Redux/Action/filterAction';
 
-import axios1 from '../../../../axiosConfig1';
 import '../custom.css';
 
 // import Test from '../../../../assets/images/Marker.png';
-import { CircularProgress, IconButton, Popper } from '@mui/material';
-import PlacesWithStandaloneSearchBox from './searchBox';
 import Header from './Header';
 
 
@@ -69,196 +50,16 @@ const Content = styled((props) => {
 }));
 
 const CustomMarker = (props) => {
-  const { selectLiftStatusOptions } = useSelector(state => state?.filterReducer)
-  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-  const [finalData, setFinalData] = React.useState(null);
 
-  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer, mark } = props;
+  const { lat, lng, } = props;
 
-  const [loading, setLoading] = React.useState(false);
 
-  const handleMouseOver = (e) => {
-    setShowInfoWindow(id);
-  };
-  const handleMouseExit = (e) => {
-    setShowInfoWindow(null);
-  };
-
-  React.useEffect(() => {
-    if (!finalData && (showInfoWindow || selectedMarker === id)) {
-      setLoading(true);
-      fetchMarkerData(id);
-    }
-  }, [showInfoWindow, selectedMarker]);
-
-  const formatPopupData = (data) => {
-    if (data) {
-      return {
-        lat: data?.lat,
-        lng: data?.lng,
-        plate_id: data?.PLATE_ID,
-        datetime: data?.EVENT_START,
-        position: data?.POSITION_OPEN
-          ? 'Open'
-          : data?.POSITION_CLOSE
-            ? 'Close'
-            : '',
-        size: data?.SIZE_240_360
-          ? '240/360'
-          : data?.SIZE_770_1100
-            ? '770/1100'
-            : '',
-        color: data?.COLOR_BLUE
-          ? 'BLUE'
-          : data?.COLOR_GREEN
-            ? 'GREEN'
-            : data?.COLOR_ORANGE
-              ? 'ORANGE'
-              : data?.COLOR_UNKNOWN
-                ? 'UNKNOWN'
-                : '',
-        capacity: data?.CAPACITY_0
-          ? '0%'
-          : data?.CAPACITY_50
-            ? '50%'
-            : data?.CAPACITY_100
-              ? '100%'
-              : '',
-        binCount: data?.BIN_UNIQUE,
-
-        img_url: data?.PREVIEW_PIC_URL
-      };
-    }
-    return null;
-  };
-
-  const fetchMarkerData = async (id, hover) => {
-    try {
-      const liftStatus = !!selectLiftStatusOptions.length
-        ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
-        : 'BEGIN';
-      const { data } = await axios1.get(`/api/preview_bin/${id}`, {
-        params: { preview_bin_lift_status: liftStatus }
-      });
-      setLoading(false);
-      if (!isEmpty(data)) {
-        setFinalData(formatPopupData(data[0]));
-      }
-    } catch (error) {
-      setLoading(false);
-
-      console.log(error);
-    }
-  };
 
   return (
     <Marker
       position={{ lat, lng }}
-      onMouseOver={handleMouseOver}
-      onMouseOut={handleMouseExit}
-      onClick={() => {
-        setShowInfoWindow(null);
-        setSelectedMarker(id);
-      }}
-      clusterer={clusterer}
-    >
-      {(showInfoWindow === id || selectedMarker === id) && (
-        <InfoWindow
-          visible={mark && (showInfoWindow === id || selectedMarker === id)}
-          onCloseClick={() => {
-            handleMouseExit();
-            setShowInfoWindow(null);
-            setSelectedMarker(null);
-          }}
-          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-          position={mark ? { lat, lng } : undefined}
 
-        >
-          {!finalData ? (
-            <Box>
-              <StyledTypo>Loading</StyledTypo>
-            </Box>
-          ) : (
-            <Box>
-              <Avatar
-                alt={finalData?.plate_id}
-                src={finalData?.img_url}
-                sx={{
-                  width: '100%',
-                  height: 90,
-                  marginTop: '10px',
-                  marginBottom: '10px'
-                }}
-                variant="rounded"
-              >
-                <ImageIcon />
-              </Avatar>
-              <table>
-                <tr>
-                  <th>
-                    <StyledTypo>Truck No</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.plate_id}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Date</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>
-                      {moment(finalData?.datetime).format('YYYY-MM-DD')}
-                    </Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Time</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>
-                      {moment(finalData?.datetime).format('hh:mm:ss')}
-                    </Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Color</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.color}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Size</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.size}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Capacity</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.capcity ?? '-'}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Bin Count</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.binCount}</Content>
-                  </td>
-                </tr>
-              </table>
-            </Box>
-          )}
-        </InfoWindow>
-      )}
+    >
     </Marker>
   );
 };
@@ -317,21 +118,48 @@ export default function Index() {
     selectedDate,
     selectedMeasures,
     stateCluster,
-    mapLoading
+    mapLoading,
+    vechiles
   } = useSelector((state) => state.filterReducer);
-
+  const [newVechiles, setNewVechiles] = React.useState([])
   React.useEffect(() => {
-    if (zoom < 10) {
-      setAllMarkers(stateCluster);
-      setCityMode(true);
-      setSelectedMarker(null);
+    let interval;
+    if (!!vechiles.length) {
+      // interval = setInterval(() => {
+        // Promise.all(
+
+        // )
+        // let newList = vechiles.map(async (v) => {
+        //   console.log('running')
+        //   const { data } = await axios.get(`/fleet/getLiveDeviceData/${v}/`)
+        //   console.log("data", data)
+
+        //   if (data?.device_gps_data && data?.device_gps_data[0]) {
+        //     return {
+        //       name: v,
+        //       lat: data?.device_gps_data[0]?.latitude ?? null,
+        //       lng: data?.device_gps_data[0]?.longitude ?? null,
+
+        //     }
+        //   }
+        //   return {
+        //     name: v,
+        //     lat: null,
+        //     lng: null,
+
+        //   }
+        // }
+        // )
+        // setNewVechiles(newList)
+
+
+
+      // }, 100000);
     }
-  }, [zoom]);
-  React.useEffect(() => {
-    setAllMarkers(stateCluster);
-    setCityMode(true);
 
-  }, [stateCluster]);
+    return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
+  }, [vechiles])
+  console.log('newVechiles', newVechiles)
 
 
   const [map, setMap] = React.useState(null);
@@ -385,11 +213,7 @@ export default function Index() {
     setZoom(this.getZoom());
   }
 
-  const handleExpandClick = () => {
-    setExpanded(!expanded);
-  };
-  const onClickMarker = (e) => {
-  };
+
 
   /* polygon */
   // const paths = [
@@ -411,23 +235,7 @@ export default function Index() {
   //   geodesic: false,
   //   zIndex: 1
   // }
-  const polygons =
-    !loading && (!!selectedCity.length || showPolygon)
-      ? cityPolygon?.map((el) => {
-        let coordinates = el?.geojson?.type === "MultiPolygon" ? el?.geojson?.coordinates[0][0] : el?.geojson?.coordinates[0] ?? [];
-        let coordArr = [];
-        if (el?.geojson) {
-          if (!!coordinates.length) {
-            coordinates.map((coordinate) =>
-              coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
-            );
-          }
-        } else {
-          coordArr = el?.CITY_POLYGON;
-        }
-        return coordArr;
-      })
-      : [];
+
 
   const handleCityClick = (city) => {
     // setCenter({
@@ -462,24 +270,24 @@ export default function Index() {
       })
     );
   };
-  const handleGetCity = (data) => {
-    if (data) {
+  const handleGetCity = (cityList) => {
+    if (cityList) {
       const bounds = new window.google.maps.LatLngBounds();
+      cityList.map(city => (
+        bounds.extend(new window.google.maps.LatLng(city.lat, city.lng))
+      ))
 
-      bounds.extend(new window.google.maps.LatLng(data.lat, data.lng));
       map.fitBounds(bounds);
+      setAllMarkers(cityList)
+    } else {
       setZoom(6);
-
-    }
-    else {
-      console.log('else')
       setCenter({
         lat: 32.0879994,
         lng: 34.7622266
       })
-      setZoom(6)
-    }
+      setAllMarkers([])
 
+    }
   }
 
   return (
@@ -491,6 +299,7 @@ export default function Index() {
         selectedVechile={selectedVechile}
         selectedZone={selectedZone}
         handleGetCity={handleGetCity}
+        newVechiles={newVechiles}
       />
 
       {isLoaded ? (
@@ -502,93 +311,18 @@ export default function Index() {
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
         >
-          <Box bgcolor={'white'} display={'flex'} justifyContent={'start'} p={'10px'}>
-
-            {/* <PlacesWithStandaloneSearchBox handleGetCity={handleGetCity} isLoaded={isLoaded} /> */}
-          </Box>
-          {mapLoading && (
-            <Box
-              sx={{
-                position: 'absolute',
-                inset: 0,
-                background: '#fff',
-                zIndex: 999,
-                background: 'rgba(0, 0, 0, 0.5)',
-                display: 'flex'
-                , justifyContent: 'center',
-                alignItems: 'center'
-              }}
-            >
-              <CircularProgress />
-            </Box>
-          )}
           {
-            cityMode ?
-              allMarkers &&
-              allMarkers?.map((mark) => {
-                return (
-                  <CityMarker
-                    key={mark['EVENT_ID']}
-                    lat={mark?.lat}
-                    lng={mark?.lng}
-                    data={mark}
-                    handleClick={handleCityClick}
-                  />
-                );
-              })
-
-              :
-              <MarkerClusterer
-                minimumClusterSize={50}
-                gridSize={80}
-                maxZoom={30}
-                zoomOnClick={true}
-
-              >
-
-                {/* Child components, such as markers, info windows, etc. */}
-                {
-                  (clusterer) =>
-
-                    allMarkers &&
-                    allMarkers?.map((mark) => {
-                      return (
-
-                        <CustomMarker
-                          clusterer={clusterer}
-                          key={mark['EVENT_ID']}
-                          lat={mark?.lat}
-                          lng={mark?.lng}
-                          onClick={onClickMarker}
-                          id={mark['EVENT_ID']}
-                          // data={
-                          //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
-                          //   )
-
-                          // }
-                          selectedMarker={selectedMarker}
-                          setSelectedMarker={setSelectedMarker}
-                          mark={mark}
-                        />
-                      );
-                    })
-                }
-              </MarkerClusterer>
-
+            allMarkers &&
+            allMarkers?.map((mark) => {
+              return (
+                <CustomMarker
+                  lat={mark?.lat}
+                  lng={mark?.lng}
+                  data={mark}
+                />
+              );
+            })
           }
-
-
-
-          {polygons?.map((path) => (
-            <Polygon
-              paths={path}
-              options={{
-                fillColor: '#E4E3E1',
-                strokeColor: '#228B22',
-                strokeWeight: 1
-              }}
-            />
-          ))}
         </GoogleMap>
       ) : (
         <Box sx={{ height: 400 }}></Box>
