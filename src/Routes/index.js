@@ -52,6 +52,7 @@ const Contracts = loadable(() => import('../Pages/Contracts'));
 const Customers = loadable(() => import('../Pages/Customers'));
 const Customertypes = loadable(() => import('../Pages/Customertypes'));
 const Dashboard = loadable(() => import('../Pages/Dashboard1.1'));
+const MapDashboard = loadable(() => import('../Pages/Dashboard1.2'));
 const Drivers = loadable(() => import('../Pages/Drivers'));
 const Location = loadable(() => import('../Pages/Location'));
 const LocationTypeGroup = loadable(() => import('../Pages/LocationTypeGroup'));
@@ -123,6 +124,7 @@ export default function RoutesWrapper() {
           <Route path="/object/properties" element={<ObjectsProperties />} />
           <Route path="/object/types" element={<ObjectsTypes />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/workplan" element={<MapDashboard />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/drivers" element={<Drivers />} />
           <Route path="/userdetails/:id" element={<UserDetails />} />

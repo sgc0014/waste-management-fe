@@ -264,7 +264,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
       : [];
-
     dispatch(fetchCity(cityPolygon));
     dispatch(
       fetchDefaultSuccess({
@@ -274,6 +273,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         cityData: userFilterData?.data?.city_output,
         locations,
         locationsData: userFilterData?.data?.location_output,
+        zonesData: userFilterData?.data?.zone_output
       })
     );
   } catch (error) {
@@ -311,8 +311,11 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     },
     favorite,
     isFlexible,
-    isDynamicDate
+    isDynamicDate,
+    defaultDateTo,
+    defaultDateFrom
   } = filterState;
+
   let queryParams = ({
     id: favorite ? favorite?._id : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
@@ -343,7 +346,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     selectLiftStatusOptions:
       !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
 
-
+    defaultDateTo,
+    defaultDateFrom
   })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -628,24 +632,24 @@ export const fetchAverageFilterData =
         dispatch(fetchAverageFilterDataStart())
         const filterState = getState().filterReducer;
         const authState = getState().authReducer;
-        const { selectedRange, isFlexible } = filterState
+        const { selectedRange, isFlexible, defaultDateFrom, defaultDateTo } = filterState
 
         const dFrom = selectedRange?.name?.toLowerCase()?.includes('year') ?
-          moment(filterState?.selectedDate?.dateFrom).subtract('year', 1).startOf('year').format('YYYY-MM-DD')
+          moment(filterState?.selectedDate?.dateFrom).startOf('year').format('YYYY-MM-DD')
           : selectedRange?.name?.toLowerCase()?.includes('month') ?
-            moment(filterState?.selectedDate?.dateFrom).subtract('month', 1).startOf('month').format('YYYY-MM-DD') :
+            moment(filterState?.selectedDate?.dateFrom).startOf('month').format('YYYY-MM-DD') :
             selectedRange?.name?.toLowerCase()?.includes('week') ?
-              moment(filterState?.selectedDate?.dateFrom).subtract('weeks', 1).startOf('isoWeek').format('YYYY-MM-DD')
+              moment(filterState?.selectedDate?.dateFrom).startOf('isoWeek').format('YYYY-MM-DD')
               :
-              moment(filterState?.selectedDate?.dateFrom).subtract('quarter', 1).startOf('quarter').format('YYYY-MM-DD')
+              moment(filterState?.selectedDate?.dateFrom).startOf('quarter').format('YYYY-MM-DD')
         const dTo = selectedRange?.name?.toLowerCase()?.includes('year') ?
-          moment(filterState?.selectedDate?.dateFrom).subtract('year', 1).endOf('year').format('YYYY-MM-DD')
+          moment(filterState?.selectedDate?.dateFrom).endOf('year').format('YYYY-MM-DD')
           : selectedRange?.name?.toLowerCase()?.includes('month') ?
-            moment(filterState?.selectedDate?.dateFrom).subtract('month', 1).endOf('month').format('YYYY-MM-DD') :
+            moment(filterState?.selectedDate?.dateFrom).endOf('month').format('YYYY-MM-DD') :
             selectedRange?.name?.toLowerCase()?.includes('week') ?
-              moment(filterState?.selectedDate?.dateFrom).subtract('weeks', 1).endOf('isoWeek').format('YYYY-MM-DD')
+              moment(filterState?.selectedDate?.dateFrom).endOf('isoWeek').format('YYYY-MM-DD')
               :
-              moment(filterState?.selectedDate?.dateFrom).subtract('quarter', 1).endOf('quarter').format('YYYY-MM-DD')
+              moment(filterState?.selectedDate?.dateFrom).endOf('quarter').format('YYYY-MM-DD')
         const queryParams1 = filterQueryParams(authState, filterState, true);
 
         const [
@@ -657,8 +661,8 @@ export const fetchAverageFilterData =
               cid: authState?.AuthData?.user_id ?? undefined,
               occurence_to_prev: dTo,
               occurence_from_prev: dFrom,
-              occurence_to_curr: filterState?.selectedDate?.dateTo,
-              occurence_from_curr: filterState?.selectedDate?.dateFrom,
+              occurence_to_curr: defaultDateTo,
+              occurence_from_curr: defaultDateFrom,
             }
           })
 
