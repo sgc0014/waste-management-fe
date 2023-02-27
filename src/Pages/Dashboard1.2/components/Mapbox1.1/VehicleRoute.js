@@ -5,11 +5,11 @@ import pin from '../../../../assets/images/pin.svg'
 import route from '../../../../assets/images/route.svg'
 
 
-function VehicleRoute() {
+function VehicleRoute({ }) {
   const [checked1, setchecked1] = useState(false)
   const [checked2, setchecked2] = useState(true)
 
-  const { vechiles, selectedVechile } = useSelector((state) => state.filterReducer);
+  const { selectedVechile, vechiles } = useSelector((state) => state.filterReducer);
 
 
   return (
@@ -73,7 +73,7 @@ function VehicleRoute() {
                     <Box display={'flex'} flexDirection={'column'}>
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                         <Typography fontSize={'small'} >{data}</Typography>
-                        <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
+                        <Typography color={'grey.main'} fontSize={'small'} >{data?.lng ? 'ON ROUTE' : 'OFFLINE'}</Typography>
                       </Box>
                     </Box>
                   </Grid>

@@ -49,9 +49,8 @@ const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
   boxShadow: 'none'
 }));
 
-export default function VehicleList() {
-
-  const { vechiles, selectedVechile } = useSelector((state) => state.filterReducer);
+export default function VehicleList({ }) {
+  const { selectedVechile, vechiles } = useSelector((state) => state.filterReducer);
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState('panel1');
@@ -183,9 +182,9 @@ export default function VehicleList() {
         <AccordionDetails>
           <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
 
-            {vechiles && vechiles?.map(data => (
+            {vechilesList && vechilesList?.map(data => (
 
-              <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} name={data} showAll={showAll} hideAll={hideAll} />
+              <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} data={data} showAll={showAll} hideAll={hideAll} />
             ))}
           </Box>
         </AccordionDetails>

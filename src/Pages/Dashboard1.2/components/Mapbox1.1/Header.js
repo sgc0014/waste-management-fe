@@ -27,7 +27,7 @@ import VehicleRoute from './VehicleRoute';
 import ContainerRoute from './ContainerRoute';
 
 
-function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity }) {
+function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles }) {
   return (
     <Grid
       container
@@ -41,7 +41,7 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
           <Typography level="h2" fontSize="lg" sx={{ mb: 0.5, }}>
             Map
           </Typography>
-          <MapFilter handleGetCity={handleGetCity} />
+          <MapFilter handleGetCity={handleGetCity} newVechiles={newVechiles} />
         </Box>
       </Grid>
       <Grid container spacing={3} item xs={9}>
@@ -118,9 +118,9 @@ const StyledTab = styled(Tab, {
   }
 }));
 
-export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity }) => {
+export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity, newVechiles: vechiles }) => {
   const dispatch = useDispatch()
-  const { vechiles, cityData, selectedCity, zones, locations, locationsData, zonesData } = useSelector((state) => state.filterReducer);
+  const { cityData, selectedCity, zones, locations, locationsData, zonesData } = useSelector((state) => state.filterReducer);
 
 
 
@@ -196,7 +196,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
         lng: el?.city_coordinates?.lon
       }
     }),
-    ...vechiles?.map(el => { return { name: el, type: 'vehicle' } })
+    ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
     ,
     ...zonesData?.map(el => {
       return {
@@ -232,6 +232,19 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
       dispatch(filterStart())
     }
   }
+
+  useEffect(() => {
+    console.log("filteredList", filteredList)
+    if (!!filteredList.length) {
+      const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
+      console.log("latLngValue", latLngValue)
+
+      handleGetCity(latLngValue)
+    } else {
+      handleGetCity()
+    }
+  }, [filteredList])
+
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box width={'34px'} height={'34px'} borderRadius={'6.14px'} bgcolor={'grey2.main'}>
@@ -391,10 +404,10 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
               }
 
               <TabPanel value={value} index={1}>
-                <VehicleList />
+                <VehicleList vechiles={vechiles} />
               </TabPanel>
               <TabPanel value={value} index={2}>
-                <VehicleRoute />
+                <VehicleRoute vechiles={vechiles} />
               </TabPanel>
               <TabPanel value={value} index={3}>
                 <ContainerRoute />
