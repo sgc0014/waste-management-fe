@@ -9,6 +9,9 @@ import {
 
 const initialState = {
   isLoggedIn: false,
+  loading: true,
+  userFilterData: null,
+  LoginError: {},
 };
 
 const authReducer = (state = initialState, action) => {

@@ -74,7 +74,7 @@ const VehicleGroups = loadable(() => import('../Pages/VehicleGroups'));
 const Vehicles = loadable(() => import('../Pages/Vehicles'));
 const ZoneGroups = loadable(() => import('../Pages/ZoneGroups'));
 const ZoneTypes = loadable(() => import('../Pages/ZoneTypes'));
-const AddZone = loadable(() => import('../Pages/Zones/create'));
+const Zones = loadable(() => import('../Pages/Zones'));
 
 
 
@@ -110,8 +110,8 @@ export default function RoutesWrapper() {
           <Route path="/locationtypegroup" element={<LocationTypeGroup />} />
           <Route path="/zonetypes" element={<ZoneTypes />} />
           <Route path="/zonegroups" element={<ZoneGroups />} />
-          <Route path="/zones" element={<AddZone />} />
-          <Route path="/zones/add" element={<AddZone />} />
+          <Route path="/zones" element={<Zones />} />
+          <Route path="/zones/add" element={<Zones />} />
           <Route path="/places" element={<Places />} />
           <Route path="/customers" element={<Customers />} />
           <Route path="/customertypes" element={<Customertypes />} />
