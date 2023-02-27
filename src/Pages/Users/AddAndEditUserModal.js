@@ -2,7 +2,13 @@ import { Button, Col, Form, Modal, Row } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useEffect, useState } from "react";
-import { AddCustomerUser, InviteCustomerUser, updateSingleUser } from "../../Redux/Action/userAction";
+import {
+  AddCustomerUser,
+  InviteCustomerUser,
+  getCustomerByContract,
+  getPermittedRolestoAdd,
+  updateSingleUser,
+} from "../../Redux/Action/userAction";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -21,10 +27,23 @@ export const AddAndEditUserModal = ({
   const [ChangePassword, setChangePassword] = useState(false);
   const [PasswordComplexity, setPasswordComplexity] = useState(false);
   const [Customer, setCustomer] = useState([]);
-  const [customerID, setCustomerID]= useState();
-  const { allRoles, allCustomerNamesList } = useSelector(
+  const [contract, setContract] = useState('');
+  const [customerID, setCustomerID] = useState();
+  const { permittedRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
+  const [customerOptionList, setCustomerOptionList] = useState([]);
+  const { allContracts } = useSelector((state) => state.contractReducer);
+
+  useEffect(() => {
+    if (localStorage.getItem("is_admin")==="true") {
+      if(contract)
+       setCustomerOptionList(allCustomerNamesList);
+    }
+    else {
+      setCustomerOptionList(allCustomerNamesList);
+    }
+  }, [allCustomerNamesList]);
 
   useEffect(() => {
     if (singleUserForEdit) {
@@ -34,9 +53,20 @@ export const AddAndEditUserModal = ({
       setRole(singleUserForEdit?.role?.id);
       setPasswordComplexity(singleUserForEdit.password_complexity);
       setChangePassword(singleUserForEdit.change_password);
-      let customerData=[];
+      let customerData = [];
       customerData.push(singleUserForEdit?.customer);
+      customerData = customerData.filter((element) => {
+        return element !== undefined && element !== null;
+      });
       setCustomer(customerData);
+      if (localStorage.getItem("is_admin") === "true") {
+        let contractData = [];
+        contractData.push(singleUserForEdit?.contract);
+        contractData = contractData.filter((element) => {
+          return element !== undefined && element !== null;
+        });
+        setContract(contractData);
+      }
       setCustomerID(
         singleUserForEdit?.customer?.id && singleUserForEdit?.customer?.id
       );
@@ -79,6 +109,11 @@ export const AddAndEditUserModal = ({
       change_password: ChangePassword ? true : false,
       password_complexity: PasswordComplexity ? true : false,
     };
+    if (localStorage.getItem("is_admin") === "true") {
+      if (contract.length > 0) {
+        createData["contract"] = contract?.[0]?.id;
+      }
+    }
 
     if (ActionType === "invite") {
       dispatch(InviteCustomerUser(createData));
@@ -108,7 +143,7 @@ export const AddAndEditUserModal = ({
     if (requiredCheck) {
       return false;
     }
-    
+
     const createData = {
       first_name: FirstName,
       last_name: LastName,
@@ -119,11 +154,25 @@ export const AddAndEditUserModal = ({
       password_complexity: PasswordComplexity,
     };
     if (Customer.length > 0) {
-      createData["customer"] = Customer?.[0]?.id 
+      createData["customer"] = Customer?.[0]?.id;
+    }
+    if (localStorage.getItem("is_admin") === "true") {
+      if (contract.length > 0) {
+        createData["contract"] = contract?.[0]?.id;
+      }
     }
     dispatch(updateSingleUser(ActionId, createData));
     onHide();
   };
+
+  useEffect(() => {
+    if (Customer.length > 0) {
+      dispatch(getPermittedRolestoAdd(true));
+    }
+    if (Customer.length === 0) {
+      dispatch(getPermittedRolestoAdd(false));
+    }
+  }, [Customer]);
 
   return (
     <Modal
@@ -203,16 +252,41 @@ export const AddAndEditUserModal = ({
             ) : (
               ""
             )}
+            {localStorage.getItem("is_admin") === "true" && (
+              <Col lg={12} className="my-3">
+                <Form.Label>Contract</Form.Label>
+                <CustomMultiSelect
+                  singleSelect
+                  options={allContracts?.contracts}
+                  displayValue="contract_name"
+                  selectedValues={contract}
+                  onSelect={(data) => {
+                    setContract(data);
+                    dispatch(getCustomerByContract(data[0].id));
+                  }}
+                  onRemove={(data) => {
+                    setContract(data);
+                    setCustomerOptionList([]);
+                    setCustomer([]);
+                  }}
+                />
+              </Col>
+            )}
+
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
                 <Form.Label>Customer</Form.Label>
                 <CustomMultiSelect
                   singleSelect
-                  options={allCustomerNamesList}
+                  options={customerOptionList}
                   displayValue="customer_name"
                   selectedValues={Customer}
-                  onSelect={(data) => setCustomer(data)}
-                  onRemove={(data) => setCustomer(data)}
+                  onSelect={(data) => {
+                    setCustomer(data);
+                  }}
+                  onRemove={(data) => {
+                    setCustomer(data);
+                  }}
                 />
               </Col>
             )}
@@ -227,7 +301,7 @@ export const AddAndEditUserModal = ({
                 </Col>
                 <Col lg={12}>
                   <div className="new-user-role-list-box">
-                    {allRoles?.results?.map((data) => {
+                    {permittedRoles?.allowedRoles?.map((data) => {
                       return (
                         <div className="new-user-role-list">
                           <div className="new-user-role-check">
@@ -235,14 +309,14 @@ export const AddAndEditUserModal = ({
                               inline
                               type="checkbox"
                               id="accountAdmin"
-                              checked={Role === data.id}
-                              onChange={() => setRole(data.id)}
+                              checked={Role === data?.roles__id}
+                              onChange={() => setRole(data?.roles__id)}
                             />
                           </div>
                           <div className="new-user-role-title">
                             <Form.Group>
                               <Form.Label htmlFor="accountAdmin">
-                                {data.name}
+                                {data?.roles__name}
                               </Form.Label>
                               <p>
                                 Best for business owners and company

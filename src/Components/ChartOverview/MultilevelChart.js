@@ -6,14 +6,15 @@ import CardContent from '@mui/material/CardContent';
 import FormLabel from '@mui/material/FormLabel';
 import IconButton from '@mui/material/IconButton';
 import Popover from '@mui/material/Popover';
-import Typography from '@mui/material/Typography';
+import { Typography as MuiTypography } from '@mui/material/';
+
 import * as React from 'react';
 
 import FormControl from '@mui/material/FormControl';
 import MenuItem from '@mui/material/MenuItem';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import Select from '@mui/material/Select';
-import { useTheme } from '@mui/material/styles';
+import { styled, useTheme } from '@mui/material/styles';
 
 import FusionCharts from 'fusioncharts/core';
 import Multilevelpie from 'fusioncharts/viz/multilevelpie';
@@ -38,7 +39,14 @@ const MenuProps = {
   }
 };
 
-
+const Typography1 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'average'
+})(({ theme, average }) => ({
+  fontSize: '13px',
+  fontWeight: 700,
+  color: average >= 0 ? theme.palette.success.main : theme.palette.error.main,
+  margin: '10px'
+}));
 
 function getStyles(name, personName, theme) {
   return {
@@ -60,7 +68,8 @@ export default function MultilevelPieChart({
   chartConfig,
   name,
   filterTitle,
-  currentFilterStateData
+  currentFilterStateData,
+  average = null
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -159,13 +168,15 @@ export default function MultilevelPieChart({
     <Card sx={{ maxWidth: 345, position: 'relative' }
     } key={data && data[0] && data[0]?.category && `${allCategory[0].length} ${allValue.length} ${data[0]?.category[0]?.value}${data[0]?.category[0]?.label} ${data.length} ${filterState[name]} ${group_by?.name}`}>
       <CardContent>
-        <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
-        </Typography>
-        <Typography variant="h5">{total}</Typography>
-        <Typography variant="body2" color="text.secondary">
+        </MuiTypography>
+        <MuiTypography variant="h5">{total}</MuiTypography>
+        {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
+
+        <MuiTypography variant="body2" color="text.secondary">
           {filter && !!filter.length ? `From ${filter}` : ''}
-        </Typography>
+        </MuiTypography>
 
         <IconButton
           aria-label="bookmark"
@@ -223,7 +234,7 @@ export default function MultilevelPieChart({
 
       >
         <Box sx={{ p: 1 }}>
-          <Typography sx={{ p: 2 }}>Filter Option</Typography>
+          <MuiTypography sx={{ p: 2 }}>Filter Option</MuiTypography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>

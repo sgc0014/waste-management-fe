@@ -7,6 +7,8 @@ import {
   FAVORITE_DASHBOARD_FAIL,
   FAVORITE_DASHBOARD_START,
   FAVORITE_DASHBOARD_SUCCESS,
+  FETCH_AVERAGE_FILTER_DATA,
+  FETCH_AVERAGE_FILTER_DATA_START,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -262,7 +264,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
       : [];
-
     dispatch(fetchCity(cityPolygon));
     dispatch(
       fetchDefaultSuccess({
@@ -272,6 +273,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         cityData: userFilterData?.data?.city_output,
         locations,
         locationsData: userFilterData?.data?.location_output,
+        zonesData: userFilterData?.data?.zone_output
       })
     );
   } catch (error) {
@@ -279,7 +281,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   }
 };
 
-export const filterQueryParams = (authState, filterState, prefilldata = null) => {
+export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const {
     zones,
     destinations,
@@ -309,8 +311,11 @@ export const filterQueryParams = (authState, filterState, prefilldata = null) =>
     },
     favorite,
     isFlexible,
-    isDynamicDate
+    isDynamicDate,
+    defaultDateTo,
+    defaultDateFrom
   } = filterState;
+
   let queryParams = ({
     id: favorite ? favorite?._id : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
@@ -341,7 +346,8 @@ export const filterQueryParams = (authState, filterState, prefilldata = null) =>
     selectLiftStatusOptions:
       !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
 
-
+    defaultDateTo,
+    defaultDateFrom
   })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -354,8 +360,10 @@ export const filterQueryParams = (authState, filterState, prefilldata = null) =>
     window.location.host +
     window.location.pathname +
     `?${queryString}`;
-  //update query
-  window.history.pushState({ path: currentURL }, '', currentURL);
+  if (!noQuery) {
+    //update query
+    window.history.pushState({ path: currentURL }, '', currentURL);
+  }
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
@@ -390,12 +398,12 @@ export const filterQueryParams = (authState, filterState, prefilldata = null) =>
     ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
     : undefined;
   const params = {
-    bin_type: 'Waste_Bin_Lift',
+    bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? finalCity : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    occurence_from: prefilldata?.dateFrom ? prefilldata?.dateFrom : selectedDate?.dateFrom ?? '2022-01-01',
-    occurence_to: prefilldata?.dateTo ? prefilldata?.dateTo : selectedDate?.dateTo ?? '2022-01-01',
+    occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+    occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
     green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
     orange_count: selectBinColorOptions?.includes('color_orange')
@@ -499,56 +507,18 @@ export const filterStart = () => async (dispatch, getState) => {
 
 
     ]);
-
-    //get past data for analytical purpose
-    // if (isFlexible) {
-    //   const dFrom = selectedRange?.name?.toLowerCase()?.includes('year') ?
-    //     moment(filterState?.selectedDate?.dateFrom).subtract('year', 1).startOf('year').format('YYYY-MM-DD')
-    //     : selectedRange?.name?.toLowerCase()?.includes('month') ?
-    //       moment(filterState?.selectedDate?.dateFrom).subtract('month', 1).startOf('month').format('YYYY-MM-DD') :
-    //       selectedRange?.name?.toLowerCase()?.includes('week') ?
-    //         moment(filterState?.selectedDate?.dateFrom).subtract('weeks', 1).startOf('isoWeek').format('YYYY-MM-DD')
-    //         :
-    //         moment(filterState?.selectedDate?.dateFrom).subtract('quarter', 1).startOf('quarter').format('YYYY-MM-DD')
-    //   const dTo = selectedRange?.name?.toLowerCase()?.includes('year') ?
-    //     moment(filterState?.selectedDate?.dateFrom).subtract('year', 1).endOf('year').format('YYYY-MM-DD')
-    //     : selectedRange?.name?.toLowerCase()?.includes('month') ?
-    //       moment(filterState?.selectedDate?.dateFrom).subtract('month', 1).endOf('month').format('YYYY-MM-DD') :
-    //       selectedRange?.name?.toLowerCase()?.includes('week') ?
-    //         moment(filterState?.selectedDate?.dateFrom).subtract('weeks', 1).endOf('isoWeek').format('YYYY-MM-DD')
-    //         :
-    //         moment(filterState?.selectedDate?.dateFrom).subtract('quarter', 1).endOf('quarter').format('YYYY-MM-DD')
-    //   console.log('dFrom', dFrom, 'dTo', dTo)
-    //   const queryParams1 = filterQueryParams(authState, filterState, { dateFrom: dFrom, dateTo: dTo });
-
-    //   const [
-    //     liftResponse1,
-    //     binResponse1,
-    //     filterResponse1,
-    //   ] = await Promise.all([
-    //     axios.get(`api/lift_count`, {
-    //       params: {
-    //         ...queryParams1,
-    //         cid: authState?.AuthData?.user_id ?? undefined
-    //       }
-    //     }),
-    //     axios.get(`api/bin_count`, {
-    //       params: {
-    //         ...queryParams1,
-    //         cid: authState?.AuthData?.user_id ?? undefined
-    //       }
-    //     }),
-
-    //     axios.get(`api/filter`, {
-    //       params: {
-    //         ...queryParams1,
-    //         cid: authState?.AuthData?.user_id ?? undefined
-    //       }
-    //     }),
-
-    //   ]);
-    // }
-
+    if (isFlexible) {
+      dispatch(fetchAverageFilterData())
+    } else {
+      dispatch(fetchAverageFilterDataSuccess({
+        binAverageFilter: null,
+        liftAverageFilter: null,
+        positionAverageFilter: null,
+        sizeAverageFilter: null,
+        colorAverageFilter: null,
+        capacityAverageFilter: null
+      }))
+    }
 
     //vechile performance data sanitize
     let vechileBin = [];
@@ -653,6 +623,90 @@ export const filterStart = () => async (dispatch, getState) => {
     console.log('error', error);
     dispatch(filterFail());
   }
+};
+
+export const fetchAverageFilterData =
+  () =>
+    async (dispatch, getState) => {
+      try {
+        dispatch(fetchAverageFilterDataStart())
+        const filterState = getState().filterReducer;
+        const authState = getState().authReducer;
+        const { selectedRange, isFlexible, defaultDateFrom, defaultDateTo } = filterState
+
+        const dFrom = selectedRange?.name?.toLowerCase()?.includes('year') ?
+          moment(filterState?.selectedDate?.dateFrom).startOf('year').format('YYYY-MM-DD')
+          : selectedRange?.name?.toLowerCase()?.includes('month') ?
+            moment(filterState?.selectedDate?.dateFrom).startOf('month').format('YYYY-MM-DD') :
+            selectedRange?.name?.toLowerCase()?.includes('week') ?
+              moment(filterState?.selectedDate?.dateFrom).startOf('isoWeek').format('YYYY-MM-DD')
+              :
+              moment(filterState?.selectedDate?.dateFrom).startOf('quarter').format('YYYY-MM-DD')
+        const dTo = selectedRange?.name?.toLowerCase()?.includes('year') ?
+          moment(filterState?.selectedDate?.dateFrom).endOf('year').format('YYYY-MM-DD')
+          : selectedRange?.name?.toLowerCase()?.includes('month') ?
+            moment(filterState?.selectedDate?.dateFrom).endOf('month').format('YYYY-MM-DD') :
+            selectedRange?.name?.toLowerCase()?.includes('week') ?
+              moment(filterState?.selectedDate?.dateFrom).endOf('isoWeek').format('YYYY-MM-DD')
+              :
+              moment(filterState?.selectedDate?.dateFrom).endOf('quarter').format('YYYY-MM-DD')
+        const queryParams1 = filterQueryParams(authState, filterState, true);
+
+        const [
+          averageResponse
+        ] = await Promise.all([
+          axios.get(`api/get_average`, {
+            params: {
+              ...queryParams1,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              occurence_to_prev: dTo,
+              occurence_from_prev: dFrom,
+              occurence_to_curr: defaultDateTo,
+              occurence_from_curr: defaultDateFrom,
+            }
+          })
+
+        ]);
+        const getPercentage = (curr, prev) => {
+          const finalValue = (Math.round((((curr - prev) / prev) * 100) * 100) / 100).toFixed(2)
+          return isNaN(finalValue) ? 0 : (finalValue);
+        }
+
+        const binAverageFilter = getPercentage(averageResponse?.data?.bin?.curr, averageResponse?.data?.bin?.prev)
+        const liftAverageFilter = getPercentage(averageResponse?.data?.lift?.curr, averageResponse?.data?.lift?.prev)
+        const positionAverageFilter = getPercentage(averageResponse?.data?.position?.curr, averageResponse?.data?.position?.prev)
+        const sizeAverageFilter = getPercentage(averageResponse?.data?.size?.curr, averageResponse?.data?.size?.prev)
+        const colorAverageFilter = getPercentage(averageResponse?.data?.color?.curr, averageResponse?.data?.color?.prev)
+        const capacityAverageFilter = getPercentage(averageResponse?.data?.capacity?.curr, averageResponse?.data?.capacity?.prev)
+
+        dispatch(fetchAverageFilterDataSuccess({
+          binAverageFilter,
+          liftAverageFilter,
+          positionAverageFilter,
+          sizeAverageFilter,
+          colorAverageFilter,
+          capacityAverageFilter
+        }))
+
+      } catch (error) {
+        dispatch(fetchAverageFilterDataSuccess({
+          binAverageFilter: null,
+          liftAverageFilter: null,
+          positionAverageFilter: null,
+          sizeAverageFilter: null,
+          colorAverageFilter: null,
+          capacityAverageFilter: null
+        }))
+      }
+    };
+
+export const fetchAverageFilterDataStart = (updatedDriver) => {
+  return { type: FETCH_AVERAGE_FILTER_DATA_START, payload: updatedDriver };
+};
+
+
+export const fetchAverageFilterDataSuccess = (updatedDriver) => {
+  return { type: FETCH_AVERAGE_FILTER_DATA, payload: updatedDriver };
 };
 
 export const filterReport =
