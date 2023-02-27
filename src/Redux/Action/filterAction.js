@@ -264,7 +264,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
       : [];
-
     dispatch(fetchCity(cityPolygon));
     dispatch(
       fetchDefaultSuccess({
@@ -274,6 +273,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         cityData: userFilterData?.data?.city_output,
         locations,
         locationsData: userFilterData?.data?.location_output,
+        zonesData: userFilterData?.data?.zone_output
       })
     );
   } catch (error) {
