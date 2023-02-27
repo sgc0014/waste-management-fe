@@ -53,7 +53,7 @@ const initialState = {
   ,
   locations: [],
   cityData: [],
-
+  zonesData:[],
   filterBy: [
     { name: 'City', value: 'city' },
     { name: 'Vehicle', value: 'plate' },
