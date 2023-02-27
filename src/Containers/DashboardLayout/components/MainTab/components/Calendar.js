@@ -525,7 +525,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           />
         ))}
       </Box>
-      <Box width={'100%'} p={'55px 42px 10px'} >
+      <Box width={'100%'} p={'55px 42px 10px'} key={stateSelectedRange?.name} >
         <Slider {...settings}>
           {orderedType && orderedType.map((data) => (
             <div>
