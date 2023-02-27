@@ -188,7 +188,6 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   const handleChangeCollapse = () => {
     setChecked((prev) => !prev);
   }
-  console.log('vechiles', vechiles)
   const allList = [
     ...cityData?.map(el => {
       return {

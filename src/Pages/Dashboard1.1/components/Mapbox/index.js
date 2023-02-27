@@ -468,7 +468,7 @@ export default function Index() {
 
       bounds.extend(new window.google.maps.LatLng(data.lat, data.lng));
       map.fitBounds(bounds);
-      setZoom(10);
+      setZoom(6);
 
     }
     else {

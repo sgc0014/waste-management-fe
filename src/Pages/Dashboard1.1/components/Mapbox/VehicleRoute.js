@@ -1,5 +1,6 @@
 import { Box, Checkbox, Divider, FormControlLabel, FormGroup, Grid, Typography } from '@mui/material'
 import React, { useState } from 'react'
+import { useSelector } from 'react-redux'
 import pin from '../../../../assets/images/pin.svg'
 import route from '../../../../assets/images/route.svg'
 
@@ -7,6 +8,9 @@ import route from '../../../../assets/images/route.svg'
 function VehicleRoute() {
   const [checked1, setchecked1] = useState(false)
   const [checked2, setchecked2] = useState(true)
+
+  const { vechiles, selectedVechile } = useSelector((state) => state.filterReducer);
+
 
   return (
     <Box p={'20px'}>
@@ -61,39 +65,42 @@ function VehicleRoute() {
               worked</Typography>
 
           </Grid>
-          <Box pt={'10px'}>
+          <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
             <Grid container spacing={2}>
+              {vechiles && vechiles?.map(data => (
+                <>
+                  <Grid item xs={6}>
+                    <Box display={'flex'} flexDirection={'column'}>
+                      <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+                        <Typography fontSize={'small'} >{data}</Typography>
+                        <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
+                      </Box>
+                    </Box>
+                  </Grid>
+                  <Grid item xs={3}>
+                    <Typography fontSize={'small'} >08:56</Typography>
+                  </Grid>
+                  <Grid item xs={3}>
+                    <Typography fontSize={'small'} >09:56</Typography>
 
-              <Grid item xs={6}>
-                <Box display={'flex'} flexDirection={'column'}>
-                  <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <Typography fontSize={'small'} >Vehicle 1</Typography>
-                    <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
-                  </Box>
-                </Box>
-              </Grid>
-              <Grid item xs={3}>
-                <Typography fontSize={'small'} >08:56</Typography>
-              </Grid>
-              <Grid item xs={3}>
-                <Typography fontSize={'small'} >09:56</Typography>
+                  </Grid>
+                  <Grid container item xs={6}>
+                    <Box display={'flex'} flexDirection={'column'}>
+                      <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+                        <Typography fontSize={'small'} >Vehicle 2</Typography>
+                        <Typography color={'grey.main'} fontSize={'small'} >PARKED</Typography>
+                      </Box>
+                    </Box>
+                  </Grid>
+                  <Grid item xs={3}>
+                    <Typography fontSize={'small'} >-</Typography>
+                  </Grid>
+                  <Grid item xs={3}>
+                    <Typography fontSize={'small'} >-</Typography>
 
-              </Grid>
-              <Grid container item xs={6}>
-                <Box display={'flex'} flexDirection={'column'}>
-                  <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <Typography fontSize={'small'} >Vehicle 2</Typography>
-                    <Typography color={'grey.main'} fontSize={'small'} >PARKED</Typography>
-                  </Box>
-                </Box>
-              </Grid>
-              <Grid item xs={3}>
-                <Typography fontSize={'small'} >-</Typography>
-              </Grid>
-              <Grid item xs={3}>
-                <Typography fontSize={'small'} >-</Typography>
+                  </Grid></>
+              ))}
 
-              </Grid>
             </Grid>
           </Box>
 

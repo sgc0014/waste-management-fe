@@ -57,6 +57,19 @@ export default function VehicleList() {
   const [expanded, setExpanded] = React.useState('panel1');
   const [showAll, setShowAll] = React.useState(true);
   const [hideAll, setHideAll] = React.useState(false);
+  const [vechilesList, setVechilesList] = React.useState([]);
+
+  React.useEffect(() => {
+    if (vechiles) {
+      setVechilesList(vechiles?.map(el => {
+        return {
+          name: el,
+          show: selectedVechile.length === 0 || selectedVechile.find(data => data === el) ? true : false,
+        }
+      }))
+    }
+  }, [vechiles, selectedVechile])
+
 
 
 
@@ -74,6 +87,11 @@ export default function VehicleList() {
         selectedVechile: []
       }))
       dispatch(filterStart())
+    } else {
+      dispatch(setAllFilter({
+        selectedVechile: vechiles
+      }))
+      dispatch(filterStart())
     }
 
   }
@@ -81,12 +99,32 @@ export default function VehicleList() {
     setHideAll(!hideAll)
     setShowAll(false)
   }
-  const handleShowHide = (show, hide) => {
-    setShowAll(show)
-    setHideAll(hide)
+  const handleShowHide = (show, name) => {
+    setShowAll(false)
+    setHideAll(false)
+    const updatedList = vechilesList.map(vechile => {
+      if (vechile?.name === name) {
+        return { ...vechile, show: !vechile?.show }
+      }
+      return vechile
+    })
+    console.log('updatedList', updatedList)
+    if (show) {
 
+      // setVechilesList(updatedList)
+      dispatch(setAllFilter({
+        selectedVechile: updatedList.filter(el => el?.show === true).map(data => data?.name)
+      }))
+    } else {
+      dispatch(setAllFilter({
+        selectedVechile: updatedList.filter(el => el?.show === false).map(data => data?.name)
+      }))
+
+    }
+    dispatch(filterStart())
 
   }
+  console.log('vechilesList', vechilesList)
 
   return (
     <div>
@@ -113,9 +151,9 @@ export default function VehicleList() {
         <AccordionDetails>
           <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
 
-            {vechiles && vechiles?.map(data => (
+            {vechilesList && vechilesList?.map(data => (
 
-              <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} name={data} showAll={showAll} hideAll={hideAll} />
+              <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} data={data} showAll={showAll} hideAll={hideAll} />
             ))}
           </Box>
 
@@ -235,44 +273,27 @@ export default function VehicleList() {
   );
 }
 
-export const VehicleShow = ({ dispatch, selectedVechile, name, status, handleShowHide: handleShowHideAll, showAll, hideAll }) => {
-
+export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleShowHide: handleShowHideAll, }) => {
+  const name = data?.name ?? ''
   const [show, setShow] = React.useState(true)
 
   React.useEffect(() => {
-    if (showAll) {
-      setShow(true)
-    }
-    if (hideAll) {
-      setShow(false)
-    }
-  }, [showAll, hideAll])
+    setShow(data?.show)
+  }, [data])
 
 
 
 
   const handleShowHide = () => {
     setShow(!show)
-    handleShowHideAll(false, false)
+    handleShowHideAll(show, name)
 
-    if (show) {
-      dispatch(setAllFilter({
-        selectedVechile: [...selectedVechile, name]
-      }))
-
-    } else {
-
-      dispatch(setAllFilter({
-        selectedVechile: selectedVechile.filter(el => el !== name)
-      }))
-    }
-    dispatch(filterStart())
 
   }
   return (
     <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-        <Typography fontSize={'small'} >{name}</Typography>
+        <Typography fontSize={'small'} >{name ?? ''}</Typography>
         <Typography color={'grey.main'} fontSize={'small'} >{status ?? 'ON ROUTE'}</Typography>
       </Box>
       <FormGroup>
