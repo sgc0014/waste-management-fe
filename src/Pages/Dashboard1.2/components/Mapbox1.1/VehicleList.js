@@ -62,7 +62,7 @@ export default function VehicleList({ }) {
     if (vechiles) {
       setVechilesList(vechiles?.map(el => {
         return {
-          ...el,
+          name: el,
           show: selectedVechile.length === 0 || selectedVechile.find(data => data === el) ? true : false,
         }
       }))
@@ -182,9 +182,9 @@ export default function VehicleList({ }) {
         <AccordionDetails>
           <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
 
-            {vechiles && vechiles?.map(data => (
+            {vechilesList && vechilesList?.map(data => (
 
-              <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} name={data} showAll={showAll} hideAll={hideAll} />
+              <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} data={data} showAll={showAll} hideAll={hideAll} />
             ))}
           </Box>
         </AccordionDetails>
