@@ -40,6 +40,9 @@ import backArrow from "../../../src/assets/images/back-arrow.svg";
 import { useNavigate, useLocation } from "react-router-dom";
 import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
 
+import workplanSvg from "../../assets/images/workplan.svg";
+import inactiveWorkplanSvg from "../../assets/images/inActivemapFilter.svg";
+
 // sidebar-view
 import { Accordion } from "react-bootstrap";
 import { BiSearch } from "react-icons/bi";
@@ -410,9 +413,9 @@ const SideBar = () => {
                             >
                               <img
                                 src={
-                                  location.pathname.includes("users")
-                                    ? listicon4
-                                    : listicon4_inactive
+                                  location.pathname.includes("workplan")
+                                    ? workplanSvg
+                                    : inactiveWorkplanSvg
                                 }
                                 alt=""
                               />
