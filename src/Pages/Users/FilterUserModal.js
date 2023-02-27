@@ -1,15 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllCustomerUsers } from "../../Redux/Action/userAction";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { CheckIsItAccessible } from "../../Helper";
+import { getAllCustomerNamesList, getAllCustomerUsers } from "../../Redux/Action/userAction";
 
-export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilter, setCreatedByFilter, setRoleByFilter }) => {
+export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilter, setCreatedByFilter, setRoleByFilter, CustomersFilter ,setCustomersFilter }) => {
 
-  const { getAllCreatedByUser, allRoles } = useSelector(
+  const { getAllCreatedByUser, allRoles,allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
   const dispatch = useDispatch();
   const [queryString, setQueryString] = useState("");
+  useEffect(()=> {
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+  },[])
   const applyFilter = () => {
     let queryString = "";
     if (CreatedByFilter !== "") {
@@ -17,6 +22,16 @@ export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilte
     }
     if (RoleByFilter !== "") {
       queryString += "&role=" + RoleByFilter;
+    }
+    let customerIds = '';
+    if(CustomersFilter?.length){
+      CustomersFilter?.forEach((item,index) => {
+        const temp = customerIds + item?.id
+        customerIds = temp + ((CustomersFilter.length - 1 !== index) ? ',' : '' );
+      })
+    }
+    if (customerIds !== "") {
+      queryString += "&customer=" + customerIds;
     }
     setQueryString(queryString);
     dispatch(getAllCustomerUsers(1, PageSize, queryString));
@@ -29,6 +44,19 @@ export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilte
       </div>
       <div className="filter-body">
         <Row>
+        {
+            CheckIsItAccessible("assignCustomer", "customer") &&
+            <Col lg={12}>
+              <Form.Label>Customer(s)</Form.Label>
+              <CustomMultiSelect
+                options={allCustomerNamesList}
+                displayValue="customer_name"
+                selectedValues={CustomersFilter}
+                onSelect={(data) => setCustomersFilter(data)}
+                onRemove={(data) => setCustomersFilter(data)}
+              />
+            </Col>
+          }
           <Col lg={12} className="">
             <Form.Label>Created By</Form.Label>
             <Form.Select

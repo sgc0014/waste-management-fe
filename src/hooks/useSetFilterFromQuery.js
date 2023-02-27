@@ -63,6 +63,8 @@ export default function useSetFilterFromQuery() {
           average: getDataFromQuery('average', false, true),
 
         },
+        defaultDateTo: getDataFromQuery('defaultDateTo', false),
+        defaultDateFrom: getDataFromQuery('defaultDateFrom', false),
         selectLiftStatusOptions: getDataFromQuery('selectLiftStatusOptions')
       })
       if (queryParams?.isDynamicDate && !queryParams?.isFlexible && queryParams?.selectedDate

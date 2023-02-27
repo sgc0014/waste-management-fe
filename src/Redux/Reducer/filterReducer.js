@@ -6,6 +6,8 @@ import {
   FAVORITE_DASHBOARD_FAIL,
   FAVORITE_DASHBOARD_START,
   FAVORITE_DASHBOARD_SUCCESS,
+  FETCH_AVERAGE_FILTER_DATA,
+  FETCH_AVERAGE_FILTER_DATA_START,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -51,7 +53,7 @@ const initialState = {
   ,
   locations: [],
   cityData: [],
-
+  zonesData: [],
   filterBy: [
     { name: 'City', value: 'city' },
     { name: 'Vehicle', value: 'plate' },
@@ -105,6 +107,10 @@ const initialState = {
   selectedZone: [],
   selectedVechile: [],
   selectedLocation: [],
+  selectedMapCity: [],
+  selectedMapZone: [],
+  selectedMapVechile: [],
+  selectedMapLocation: [],
   selectedRange: {
     name: 'Last Year'
   },
@@ -225,6 +231,12 @@ const initialState = {
   filterTabValue: 0,
   favoriteLoading: false,
   mapLoading: false,
+  binAverageFilter: null,
+  liftAverageFilter: null,
+  positionAverageFilter: null,
+  sizeAverageFilter: null,
+  colorAverageFilter: null,
+  capacityAverageFilter: null
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -247,6 +259,13 @@ const filterReducer = (state = initialState, action) => {
       return {
         ...state,
         ...action.payload,
+      }
+
+    case FETCH_AVERAGE_FILTER_DATA:
+      return {
+        ...state,
+        ...action.payload,
+        loading: false
       }
 
 
@@ -337,7 +356,7 @@ const filterReducer = (state = initialState, action) => {
         stateMarkers: [...state.stateMarkers, ...action.payload],
         loading: false
       };
-
+    case FETCH_AVERAGE_FILTER_DATA_START:
     case FETCH_DEFAULT_DATA_START:
     case FETCH_BIN_DATA_COUNT_START:
     case FILTER_START:
