@@ -53,7 +53,7 @@ const initialState = {
   ,
   locations: [],
   cityData: [],
-  zonesData:[],
+  zonesData: [],
   filterBy: [
     { name: 'City', value: 'city' },
     { name: 'Vehicle', value: 'plate' },
@@ -107,6 +107,10 @@ const initialState = {
   selectedZone: [],
   selectedVechile: [],
   selectedLocation: [],
+  selectedMapCity: [],
+  selectedMapZone: [],
+  selectedMapVechile: [],
+  selectedMapLocation: [],
   selectedRange: {
     name: 'Last Year'
   },
