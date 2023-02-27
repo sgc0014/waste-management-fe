@@ -41,12 +41,18 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { getAllContracts, handleShowLoader } from "../../Redux/Action/contractAction.js";
+import {
+  getAllContracts,
+  handleShowLoader,
+} from "../../Redux/Action/contractAction.js";
 import { AddAndEditUserModal } from "./AddAndEditUserModal";
 import { FilterUserModal } from "./FilterUserModal";
 import { DeleteSingleUserModal } from "./DeleteSingleUserModal";
 import { DeleteMultipleUserModal } from "./DeleteMultipleUserModal";
-import { GET_SUCCESS_ADD_CUSTOMER_USER, GET_SUCCESS_UPDATE_SINGLE_USER } from "../../Redux/Action/types";
+import {
+  GET_SUCCESS_ADD_CUSTOMER_USER,
+  GET_SUCCESS_UPDATE_SINGLE_USER,
+} from "../../Redux/Action/types";
 
 let PageSize = 10;
 
@@ -106,21 +112,22 @@ const Users = () => {
   };
 
   useEffect(() => {
-    if (
-      Object.keys(allCustomerUsers).includes("results") &&
-      initial
-    ) {
+    if (Object.keys(allCustomerUsers).includes("results") && initial) {
       dispatch(getAllCreatedByUsers());
       dispatch(getAllRoles());
       dispatch(getAllCustomerAdmins());
       dispatch(getAllServiceProviderAdmins());
       dispatch(getAllServiceProviderOwners());
       dispatch(getAllCustomerOwners());
-      console.log('lol test',localStorage.getItem("is_admin"))
-      if(CheckIsItAccessible("assignCustomer", "customer") &&  localStorage.getItem("is_admin") === 'false'){
+      console.log("lol test", localStorage.getItem("is_admin"));
+      if (
+        CheckIsItAccessible("assignCustomer", "customer") &&
+        localStorage.getItem("is_admin") === "false"
+      ) {
         dispatch(getAllCustomerNamesList());
       }
-      localStorage.getItem("is_admin")==="true" && dispatch(getAllContracts('',true));
+      localStorage.getItem("is_admin") === "true" &&
+        dispatch(getAllContracts("", true));
       setInitial(false);
     }
   }, [allCustomerUsers]);
@@ -145,12 +152,14 @@ const Users = () => {
     setselectAllUsers(e.target.checked);
     let newDatas = [];
     currentTableData?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
       }
     });
     setCheckboxList(newDatas);
@@ -206,10 +215,9 @@ const Users = () => {
         toast.error(successAddCustomerUser?.data?.detail);
       }
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-    if(successAddCustomerUser?.status === 500)
-    {
-     toast.error("Something went wrong!!");
-     dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} }); 
+    if (successAddCustomerUser?.status === 500) {
+      toast.error("Something went wrong!!");
+      dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} });
     }
   }, [successAddCustomerUser]);
 
@@ -373,7 +381,7 @@ const Users = () => {
                     )}
 
                     {!buttonVisible &&
-                      CheckIsItAccessible("add", "user_data") ? (
+                    CheckIsItAccessible("add", "user_data") ? (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -409,15 +417,19 @@ const Users = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {allCustomerUsers?.results?.map((data) => (
+                      {allCustomerUsers?.results?.map((data, index) => (
                         <tr>
                           <td>
-                            <Form.Check
-                              className="table-check-box"
-                              aria-label="option 1"
-                              onChange={(e) => handleSingleChecked(e, data.id)}
-                              checked={CheckboxList[data.id]}
-                            />
+                            {data.disable_action === false && (
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                                onChange={(e) =>
+                                  handleSingleChecked(e, data.id)
+                                }
+                                checked={CheckboxList[data.id]}
+                              />
+                            )}
                           </td>
                           <td>
                             {data.first_name} {data.last_name} <br />
@@ -449,29 +461,34 @@ const Users = () => {
                                 {CheckIsItAccessible("view", "user_data") && (
                                   <Dropdown.Item
                                     href={"/userdetails/" + data.id}
-                                  // onClick={userViewHandleShow}
+                                    // onClick={userViewHandleShow}
                                   >
                                     View
                                   </Dropdown.Item>
                                 )}
-                                {CheckIsItAccessible("edit", "user_data") && (
-                                  <Dropdown.Item
-                                    href=""
-                                    onClick={() => handleUserUpdate(data.id)}
-                                  >
-                                    Edit
-                                  </Dropdown.Item>
-                                )}
-                                {CheckIsItAccessible("delete", "user_data") && (
-                                  <Dropdown.Item
-                                    href=""
-                                    onClick={() =>
-                                      handleDeleteUserModal(data.id)
-                                    }
-                                  >
-                                    Delete
-                                  </Dropdown.Item>
-                                )}
+                                {data.disable_action === false &&
+                                  CheckIsItAccessible("edit", "user_data") && (
+                                    <Dropdown.Item
+                                      href=""
+                                      onClick={() => handleUserUpdate(data.id)}
+                                    >
+                                      Edit
+                                    </Dropdown.Item>
+                                  )}
+                                {data.disable_action === false &&
+                                  CheckIsItAccessible(
+                                    "delete",
+                                    "user_data"
+                                  ) && (
+                                    <Dropdown.Item
+                                      href=""
+                                      onClick={() =>
+                                        handleDeleteUserModal(data.id)
+                                      }
+                                    >
+                                      Delete
+                                    </Dropdown.Item>
+                                  )}
                               </Dropdown.Menu>
                             </Dropdown>
                           </td>
