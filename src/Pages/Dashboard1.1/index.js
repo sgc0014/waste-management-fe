@@ -7,7 +7,7 @@ import CardOverview from '../../Components/ChartOverview';
 import LayoutContainer from '../../Containers/DashboardLayout';
 import { setFilter } from '../../Redux/Action/filterAction';
 import BarChart from './components/BarChart';
-import MapBox from './components/Mapbox/index';
+import MapBox from './components/Mapbox';
 
 function AverageChart(props) {
   const [currentValue, setCurrentValue] = useState('Average Bin');
