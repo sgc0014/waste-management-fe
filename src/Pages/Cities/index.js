@@ -152,6 +152,7 @@ function Cities() {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
   const [selectedVehicles, setSelectedVehicles] = useState([]);
   const [cityCustomerID, setCityCustomerID] = useState([]);
+  const [cityOperatorId, setCityOperatorId] = useState([]);
   const [cityVehicleID, setCityVehicleID] = useState(null);
   const [FilteredCities, setFilteredCities] = useState([]);
   const [selectedCityContacts, setSelectedCityContacts] = useState({});
@@ -421,6 +422,16 @@ function Cities() {
     setCityContactEditID(id);
   };
 
+  const handleDeleteCityOperator = (id) => {
+    if (ActionType === "view") {
+      return;
+    }
+    setConfirmModalTitle("Delete City Operator");
+    setConfirmModalMsg("Are you sure you want to delete this city operator?");
+    setShowConfirmModal(true);
+    setCityCustomerID(id);
+  };
+
   const handleDeleteCityCustomer = (id) => {
     if (ActionType === "view") {
       return;
@@ -428,7 +439,7 @@ function Cities() {
     setConfirmModalTitle("Delete City Customer");
     setConfirmModalMsg("Are you sure you want to delete this Customer?");
     setShowConfirmModal(true);
-    setCityCustomerID(id);
+    setCityOperatorId(id);
   };
 
   const handleDeleteCityVehicle = (id) => {
@@ -567,14 +578,14 @@ function Cities() {
 
   useEffect(() => {
     let currentOperatorIDs = [];
-    selectedCityOperatorList?.city_operators?.forEach((operator) => {
+    selectedCityDetails?.city_operators?.forEach((operator) => {
       if (!currentOperatorIDs.includes(operator.id)) {
         currentOperatorIDs.push(operator.id);
       }
-      setSelectedCustomers(currentOperatorIDs);
+      setSelectedCityOperatorList(currentOperatorIDs);
     });
 
-  }, [selectedCityOperatorList?.city_operators]);
+  }, [selectedCityDetails?.city_operators]);
 
   useEffect(() => {
     let currentVehicleIDs = [];
@@ -605,6 +616,18 @@ function Cities() {
           customer: allCurrentCustomer,
         };
         dispatch(postAddCustomerToCity(payload));
+      }
+    }
+    if (confrimModalTitle === "Delete City Operator") {
+      let allCurrentCityOperator = [...selectedCityOperatorList];
+      let index = allCurrentCityOperator.findIndex((x) => x === cityOperatorId);
+      if (index > -1) {
+        allCurrentCityOperator.splice(index, 1);
+        let payload = {
+          city: selectedCityDetails.id,
+          city_operators: allCurrentCityOperator,
+        };
+        dispatch(postAddOperatorToCity(payload));
       }
     }
 
@@ -886,6 +909,8 @@ function Cities() {
                           {allCityOperators?.results?.map((cityOperator, index) => {
                             return (
                               <tr key={index}>
+                                {console.log("lol", cityOperator.id, selectedCityOperatorList)}
+                                {selectedCityOperatorList.includes(cityOperator.id)}
                                 <td>
                                   <Form.Check
                                     className="table-check-box"
@@ -1269,7 +1294,8 @@ function Cities() {
                                   </Nav.Link>
                                 </Nav.Item>
                                 {
-                                  localStorage.getItem("can_assgin_city_to_operator") &&
+                                  localStorage.getItem("can_assgin_city_to_operator")
+                                  &&
                                   <Nav.Item>
                                     <Nav.Link eventKey="cityOperator">
                                       City Operator
@@ -2283,7 +2309,7 @@ function Cities() {
                                                       </td>
                                                       <td>
                                                         <div className="deleteAction">
-                                                          <a onClick={() => handleDeleteCityCustomer(cityOperator.id)}>
+                                                          <a onClick={() => handleDeleteCityOperator(cityOperator.id)}>
                                                             <img
                                                               src={deleteicon}
                                                               alt="deleteIcon"
