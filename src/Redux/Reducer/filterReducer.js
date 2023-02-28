@@ -315,7 +315,10 @@ const filterReducer = (state = initialState, action) => {
         filterControl: initialState.filterControl,
         favorite: null,
         filterTabValue: 0,
-        selectLiftStatusOptions: initialState.selectLiftStatusOptions
+        selectLiftStatusOptions: initialState.selectLiftStatusOptions,
+        defaultDateFrom: initialState.defaultDateFrom,
+        defaultDateTo: initialState.defaultDateTo,
+
 
       }
     case REMOVE_FILTER_DATA:
