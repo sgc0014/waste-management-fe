@@ -665,8 +665,8 @@ export const fetchAverageFilterData =
               occurence_from_prev: defaultDateFrom,
               occurence_to_curr: dTo,
               occurence_from_curr: dFrom,
-              prev_days: moment(defaultDateTo).diff(moment(defaultDateFrom), 'days'),
-              curr_days: moment(dTo).diff(moment(dFrom), 'days'),
+              prev_days: moment(defaultDateTo).diff(moment(defaultDateFrom), 'days') + 1,
+              curr_days: moment(dTo).diff(moment(dFrom), 'days') + 1,
             }
           })
 
