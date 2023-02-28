@@ -17,6 +17,7 @@ import styles from '../../../../layout.module.css';
 import { inWords } from '../../../../../../Helper';
 import DestinationFilter from './components/DestinationFilter';
 import Wrapper from '../Wrapper';
+import { translate } from '../../../../../../helpers/common';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -97,7 +98,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             sx={{}}
             className={styles.box}
           >
-            <Typography color="black">Where</Typography>
+            <Typography color="black">{translate("Where")}</Typography>
           </Box>
         ) : (
           <Box

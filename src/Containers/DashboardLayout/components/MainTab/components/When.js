@@ -8,6 +8,7 @@ import {
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
+import { translate } from '../../../../../helpers/common';
 import styles from '../../../layout.module.css';
 import Calendar from './Calendar';
 import ResetButton from './ResetButton';
@@ -66,7 +67,7 @@ function When({
             sx={{}}
             className={styles.box}
           >
-            <Typography color="black">When</Typography>
+            <Typography color="black">{translate("When")}</Typography>
           </Box>
         ) : (
           <Box

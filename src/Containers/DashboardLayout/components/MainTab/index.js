@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import FavoriteModal from '../FavoriteModal';
 import moment from 'moment';
+import { translate } from '../../../../helpers/common';
 
 
 const Typography1 = styled(Typography, {
@@ -138,7 +139,7 @@ function MainTab({ toggleExpand, expand,
 
             }>
             <Typography1 isFavorite={favoriteSelected}>
-              {favoriteSelected ? 'Edit Favorite' : 'Add to Favorites'}
+              {favoriteSelected ? translate('Edit Favorite') : translate('Add to Favorites')}
             </Typography1>
           </FavoriteButton>
 
