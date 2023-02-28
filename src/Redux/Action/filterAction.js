@@ -212,7 +212,7 @@ export const fetchMarkerFail = (data) => ({
 });
 export const fetchMarkerSuccess = (data) => ({
   type: FETCH_MARKER,
-  payload: uniqBy(data, 'EVENT_ID')
+  payload: data
 });
 export const fetchMapCluster = (data) => ({
   type: FETCH_MARKER_CLUSTER,
@@ -233,7 +233,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
-    const endpoint = 'https://ai-api.projaix.com/api/';
+    const endpoint = 'http://150.136.100.81:8000/api/';
 
     const userFilterData = await axios.get(
       endpoint + `user/user_live_data/`
@@ -507,18 +507,18 @@ export const filterStart = () => async (dispatch, getState) => {
 
 
     ]);
-    // if (isFlexible) {
-    //   dispatch(fetchAverageFilterData())
-    // } else {
-    //   dispatch(fetchAverageFilterDataSuccess({
-    //     binAverageFilter: null,
-    //     liftAverageFilter: null,
-    //     positionAverageFilter: null,
-    //     sizeAverageFilter: null,
-    //     colorAverageFilter: null,
-    //     capacityAverageFilter: null
-    //   }))
-    // }
+    if (isFlexible) {
+      dispatch(fetchAverageFilterData())
+    } else {
+      dispatch(fetchAverageFilterDataSuccess({
+        binAverageFilter: null,
+        liftAverageFilter: null,
+        positionAverageFilter: null,
+        sizeAverageFilter: null,
+        colorAverageFilter: null,
+        capacityAverageFilter: null
+      }))
+    }
 
     //vechile performance data sanitize
     let vechileBin = [];

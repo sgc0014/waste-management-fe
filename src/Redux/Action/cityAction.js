@@ -29,10 +29,31 @@ import {
   PUT_UPDATE_CITY_CONTACT_REQUEST,
 
   GET_ALL_CITY_REQUEST_FAIL,
+  GET_ALL_CITY_OPERATORS,
+  ADD_OPERATOR_TO_CITY_REQUEST,
+  ADD_OPERATOR_TO_CITY_ERROR,
+  ADD_OPERATOR_TO_CITY_SUCCESS,
 } from "./types.js";
 
-// Get one city details
 
+export const getAllCityOperators = () => dispatch => {
+  axios
+    .get(`city/getCityOperators/`)
+    .then(response => {
+      dispatch({
+        type: GET_ALL_CITY_OPERATORS,
+        payload: response.data
+      });
+    })
+    .catch((error) => {
+      dispatch({
+        type: GET_ALL_CITY_OPERATORS,
+        allCityOperators: error,
+      });
+    });
+}
+
+// Get one city details
 const getCityDetailsRequest = () => ({ type: GET_CITY_DETAILS_REQUEST });
 
 const getCityDetailsError = (error) => ({
@@ -85,15 +106,15 @@ export const getUpdatedCityDetailsResponse = (city) => {
 };
 
 // Get one city contacts
-export const getCityContacts = (id, page, page_size) => (dispatch) =>
-  {
-    const pageNo = (page - 1) * page_size;
-    axios
-      .get(
-        `city/allContacts/${id}/?` +
-          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
-      )
-      .then((response) => dispatch(getCityContactsResponse(response.data)));}
+export const getCityContacts = (id, page, page_size) => (dispatch) => {
+  const pageNo = (page - 1) * page_size;
+  axios
+    .get(
+      `city/allContacts/${id}/?` +
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
+    .then((response) => dispatch(getCityContactsResponse(response.data)));
+}
 
 export const getCityContactsResponse = (contacts) => {
   return { type: GET_CITY_CONTACTS, payload: contacts };
@@ -217,6 +238,21 @@ const addCustomerToCitySuccess = (response) => ({
   addCustomerToCityResponse: response,
 });
 
+// ADD Customer to city
+const addOperatorToCityRequest = () => ({
+  type: ADD_OPERATOR_TO_CITY_REQUEST,
+});
+
+const addOperatorToCityError = (error) => ({
+  type: ADD_OPERATOR_TO_CITY_ERROR,
+  addOperatorToCityError: error,
+});
+
+const addOperatorToCitySuccess = (response) => ({
+  type: ADD_OPERATOR_TO_CITY_SUCCESS,
+  addOperatorToCityResponse: response,
+});
+
 export const postAddCustomerToCity = (data) => (dispatch) => {
   dispatch(addCustomerToCityRequest());
   axios
@@ -228,6 +264,20 @@ export const postAddCustomerToCity = (data) => (dispatch) => {
     })
     .catch((error) => {
       dispatch(addCustomerToCityError(error.response));
+    });
+};
+
+export const postAddOperatorToCity = (data) => (dispatch) => {
+  dispatch(addCustomerToCityRequest());
+  axios
+    .post(`/city/AddCityOperatorToCity/`, data)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(addOperatorToCitySuccess(response?.data));
+      } else dispatch(addOperatorToCityError(response));
+    })
+    .catch((error) => {
+      dispatch(addOperatorToCityError(error.response));
     });
 };
 

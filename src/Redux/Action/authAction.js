@@ -24,6 +24,7 @@ const getLoginResponse = (res) => {
     localStorage.setItem("city_output", JSON.stringify(res.data.city_output));
     localStorage.setItem("zone_output", JSON.stringify(res.data.zone_output));
     localStorage.setItem("is_admin", res.data.is_admin);
+    localStorage.setItem("can_assgin_city_to_operator", res.data.can_assgin_city_to_operator);
 
     let base64Url = res.data.token.access.split(".")[1]; // token you get
     let base64 = base64Url.replace("-", "+").replace("_", "/");
