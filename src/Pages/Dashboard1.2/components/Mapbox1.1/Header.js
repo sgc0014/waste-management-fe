@@ -27,7 +27,7 @@ import VehicleRoute from './VehicleRoute';
 import ContainerRoute from './ContainerRoute';
 
 
-function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles }) {
+function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles }) {
   return (
     <Grid
       container
@@ -41,7 +41,7 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
           <Typography level="h2" fontSize="lg" sx={{ mb: 0.5, }}>
             Map
           </Typography>
-          <MapFilter handleGetCity={handleGetCity} newVechiles={newVechiles} />
+          <MapFilter handleGetCity={handleGetCity} newVechiles={newVechiles} setNewVechiles={setNewVechiles} />
         </Box>
       </Grid>
       <Grid container spacing={3} item xs={9}>
@@ -56,19 +56,19 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
           <Grid item xs={3}>
 
             <Typography variant="body2" color="grey.main">
-              City:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedCity?.join(', ')}{' '}{'|'}</Typography>
+              City:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedCity?.length}{' '}{'|'}</Typography>
             </Typography>
           </Grid>
           <Grid item xs={3}>
 
             <Typography variant="body2" color="grey.main">
-              Zones:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedZone?.join(', ')}{' '}{'|'}</Typography>
+              Zones:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedZone?.length}{' '}{'|'}</Typography>
             </Typography>
           </Grid>
           <Grid item xs={3}>
 
             <Typography variant="body2" color="grey.main">
-              Vehicles:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedVechile?.join(', ')}{' '}{'|'}</Typography>
+              Vehicles:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedVechile?.length}{' '}{'|'}</Typography>
             </Typography>
           </Grid>
         </Grid>
@@ -118,9 +118,9 @@ const StyledTab = styled(Tab, {
   }
 }));
 
-export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity, newVechiles: vechiles }) => {
+export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity, newVechiles, setNewVechiles }) => {
   const dispatch = useDispatch()
-  const { cityData, selectedCity, zones, locations, locationsData, zonesData } = useSelector((state) => state.filterReducer);
+  const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.filterReducer);
 
 
 
@@ -188,37 +188,52 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   const handleChangeCollapse = () => {
     setChecked((prev) => !prev);
   }
-  const allList = [
-    ...cityData?.map(el => {
-      return {
-        name: el?.name, type: 'city',
-        lat: el?.city_coordinates?.lat,
-        lng: el?.city_coordinates?.lon
-      }
-    }),
-    ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
-    ,
-    ...zonesData?.map(el => {
-      return {
-        name: el?.name, type: 'zones',
-        lat: el?.city_coordinates?.lat,
-        lng: el?.city_coordinates?.lon
-      }
-    }), ...locationsData?.map(el => {
-      return {
-        name: el?.address, type: 'location',
-        lat: el?.latitude,
-        lng: el?.longitude
-      }
-    })]
+
+  const [allList, setAllList] = useState([])
+
+  useEffect(() => {
+    setAllList([
+      ...cityData?.map(el => {
+        return {
+          name: el?.name, type: 'city',
+          lat: el?.city_coordinates?.lat,
+          lng: el?.city_coordinates?.lon
+        }
+      }),
+      ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
+      ,
+      ...zonesData?.map(el => {
+        return {
+          name: el?.name, type: 'zones',
+          lat: el?.city_coordinates?.lat,
+          lng: el?.city_coordinates?.lon
+        }
+      }), ...locationsData?.map(el => {
+        return {
+          name: el?.address, type: 'location',
+          lat: el?.latitude,
+          lng: el?.longitude
+        }
+      })])
+  }, [cityData, vechiles, zonesData, locationsData])
 
 
-  const filteredList = mapSearch && allList && allList?.filter(el =>
-    mapSearchType === 'All' ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-      : mapSearchType.toLowerCase() === el?.type?.toLowerCase() && el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-  )
 
-  const groubByData = filteredList && groupBy(filteredList, 'type')
+  const [filteredList, setFilteredList] = useState([])
+  const [groubByData, setGroubByData] = useState([])
+
+
+  useEffect(() => {
+    if (mapSearch && allList) {
+      const data = allList?.filter(el =>
+        mapSearchType === 'All' ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+          : mapSearchType.toLowerCase() === el?.type?.toLowerCase() && el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+      )
+      setFilteredList(data)
+      setGroubByData(groupBy(filteredList, 'type'))
+
+    }
+  }, [mapSearch, allList])
 
 
   const handlelistClick = (data) => {
@@ -404,10 +419,10 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
               }
 
               <TabPanel value={value} index={1}>
-                <VehicleList vechiles={vechiles} />
+                <VehicleList newVechiles={newVechiles} setNewVechiles={setNewVechiles} />
               </TabPanel>
               <TabPanel value={value} index={2}>
-                <VehicleRoute vechiles={vechiles} />
+                <VehicleRoute newVechiles={newVechiles} />
               </TabPanel>
               <TabPanel value={value} index={3}>
                 <ContainerRoute />

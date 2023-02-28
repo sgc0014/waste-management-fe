@@ -273,7 +273,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         cityData: userFilterData?.data?.city_output,
         locations,
         locationsData: userFilterData?.data?.location_output,
-        zonesData: userFilterData?.data?.zone_output
+        zonesData: userFilterData?.data?.zone_output,
+        vss_plates: userFilterData?.data?.vss_plates
       })
     );
   } catch (error) {

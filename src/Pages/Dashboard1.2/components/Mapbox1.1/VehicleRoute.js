@@ -5,7 +5,7 @@ import pin from '../../../../assets/images/pin.svg'
 import route from '../../../../assets/images/route.svg'
 
 
-function VehicleRoute({ }) {
+function VehicleRoute({ newVechiles }) {
   const [checked1, setchecked1] = useState(false)
   const [checked2, setchecked2] = useState(true)
 
@@ -67,13 +67,13 @@ function VehicleRoute({ }) {
           </Grid>
           <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
             <Grid container spacing={2}>
-              {vechiles && vechiles?.map(data => (
+              {newVechiles && newVechiles?.map(data => (
                 <>
                   <Grid item xs={6}>
                     <Box display={'flex'} flexDirection={'column'}>
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                        <Typography fontSize={'small'} >{data}</Typography>
-                        <Typography color={'grey.main'} fontSize={'small'} >{data?.lng ? 'ON ROUTE' : 'OFFLINE'}</Typography>
+                        <Typography fontSize={'small'} >{data?.name}</Typography>
+                        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
                       </Box>
                     </Box>
                   </Grid>
@@ -82,23 +82,8 @@ function VehicleRoute({ }) {
                   </Grid>
                   <Grid item xs={3}>
                     <Typography fontSize={'small'} >09:56</Typography>
-
                   </Grid>
-                  <Grid container item xs={6}>
-                    <Box display={'flex'} flexDirection={'column'}>
-                      <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                        <Typography fontSize={'small'} >Vehicle 2</Typography>
-                        <Typography color={'grey.main'} fontSize={'small'} >PARKED</Typography>
-                      </Box>
-                    </Box>
-                  </Grid>
-                  <Grid item xs={3}>
-                    <Typography fontSize={'small'} >-</Typography>
-                  </Grid>
-                  <Grid item xs={3}>
-                    <Typography fontSize={'small'} >-</Typography>
-
-                  </Grid></>
+                </>
               ))}
 
             </Grid>

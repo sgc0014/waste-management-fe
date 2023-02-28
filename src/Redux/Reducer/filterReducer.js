@@ -54,6 +54,8 @@ const initialState = {
   locations: [],
   cityData: [],
   zonesData: [],
+  vss_plates: [],
+
   filterBy: [
     { name: 'City', value: 'city' },
     { name: 'Vehicle', value: 'plate' },
