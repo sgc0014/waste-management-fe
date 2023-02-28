@@ -420,7 +420,6 @@ const SideBar = () => {
                                 }
                                 alt=""
                               />
-                              {/* <RiBarChartLine />{" "} */}
                             </Nav.Link>
                           </OverlayTrigger>
                         </Nav>

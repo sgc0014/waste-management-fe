@@ -11,6 +11,7 @@ import {
 } from "../../Redux/Action/userAction";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
+import { getAllCities } from "../../Redux/Action/cityAction";
 
 export const AddAndEditUserModal = ({
   visibility,
@@ -27,23 +28,27 @@ export const AddAndEditUserModal = ({
   const [ChangePassword, setChangePassword] = useState(false);
   const [PasswordComplexity, setPasswordComplexity] = useState(false);
   const [Customer, setCustomer] = useState([]);
-  const [contract, setContract] = useState('');
+  const [city, setCity] = useState([]);
+  const [contract, setContract] = useState("");
   const [customerID, setCustomerID] = useState();
   const { permittedRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
   const [customerOptionList, setCustomerOptionList] = useState([]);
   const { allContracts } = useSelector((state) => state.contractReducer);
+  const { allCity } = useSelector((state) => state.cityReducer);
 
   useEffect(() => {
-    if (localStorage.getItem("is_admin")==="true") {
-      if(contract)
-       setCustomerOptionList(allCustomerNamesList);
-    }
-    else {
+    if (localStorage.getItem("is_admin") === "true") {
+      if (contract) setCustomerOptionList(allCustomerNamesList);
+    } else {
       setCustomerOptionList(allCustomerNamesList);
     }
   }, [allCustomerNamesList]);
+
+  useEffect(() => {
+    Role === 3 && dispatch(getAllCities());
+  }, [Role]);
 
   useEffect(() => {
     if (singleUserForEdit) {
@@ -58,6 +63,7 @@ export const AddAndEditUserModal = ({
       customerData = customerData.filter((element) => {
         return element !== undefined && element !== null;
       });
+      setCity(singleUserForEdit.cities);
       setCustomer(customerData);
       if (localStorage.getItem("is_admin") === "true") {
         let contractData = [];
@@ -114,6 +120,13 @@ export const AddAndEditUserModal = ({
         createData["contract"] = contract?.[0]?.id;
       }
     }
+    if (city.length > 0) {
+      let cityData = [];
+      city?.map((item) => {
+        cityData.push(item?.id);
+      });
+      createData["cities"] = cityData.length > 0 && cityData;
+    }
 
     if (ActionType === "invite") {
       dispatch(InviteCustomerUser(createData));
@@ -155,6 +168,19 @@ export const AddAndEditUserModal = ({
     };
     if (Customer.length > 0) {
       createData["customer"] = Customer?.[0]?.id;
+    }
+    if (city.length > 0) {
+      let cityData = [];
+      city?.map((item) => {
+        cityData.push(item?.id);
+      });
+      if (Role === 3) {
+        createData["cities"] = cityData.length > 0 && cityData;
+      }
+      else
+      {
+        createData["cities"] = [];
+      }
     }
     if (localStorage.getItem("is_admin") === "true") {
       if (contract.length > 0) {
@@ -303,34 +329,56 @@ export const AddAndEditUserModal = ({
                   <div className="new-user-role-list-box">
                     {permittedRoles?.allowedRoles?.map((data) => {
                       return (
-                        <div className="new-user-role-list">
-                          <div className="new-user-role-check">
-                            <Form.Check
-                              inline
-                              type="checkbox"
-                              id="accountAdmin"
-                              checked={Role === data?.roles__id}
-                              onChange={() => setRole(data?.roles__id)}
-                            />
+                        <>
+                          <div className="new-user-role-list">
+                            <div className="new-user-role-check">
+                              <Form.Check
+                                inline
+                                type="checkbox"
+                                id="accountAdmin"
+                                checked={Role === data?.roles__id}
+                                onChange={() => setRole(data?.roles__id)}
+                              />
+                            </div>
+                            <div className="new-user-role-title">
+                              <Form.Group>
+                                <Form.Label htmlFor="accountAdmin">
+                                  {data?.roles__name}
+                                </Form.Label>
+                                <p>
+                                  Best for business owners and company
+                                  administrators
+                                </p>
+                              </Form.Group>
+                            </div>
                           </div>
-                          <div className="new-user-role-title">
-                            <Form.Group>
-                              <Form.Label htmlFor="accountAdmin">
-                                {data?.roles__name}
-                              </Form.Label>
-                              <p>
-                                Best for business owners and company
-                                administrators
-                              </p>
-                            </Form.Group>
-                          </div>
-                        </div>
+                          {Role === 3 && data.roles__id === 3 && (
+                            <Row>
+                              <Col sm={1} className="my-3"></Col>
+                              <Col sm={11} className="my-3">
+                                <Form.Label>Link City</Form.Label>
+                                <CustomMultiSelect
+                                  options={allCity?.results}
+                                  displayValue="name"
+                                  selectedValues={city}
+                                  onSelect={(data) => {
+                                    setCity(data);
+                                  }}
+                                  onRemove={(data) => {
+                                    setCity(data);
+                                  }}
+                                />
+                              </Col>
+                            </Row>
+                          )}
+                        </>
                       );
                     })}
                   </div>
                 </Col>
               </>
             )}
+
             <Col lg={12}>
               <Form.Group className="security-options-heading" controlId="">
                 <Form.Label>Security Options </Form.Label>

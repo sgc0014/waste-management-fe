@@ -78,7 +78,7 @@ function FilterLocationTypeGroupModel(props) {
                             {createdByLocationGroupList?.map(
                                 (data, key) => (
                                     <option key={key} value={data?.id}>
-                                        {data?.username}
+                                        {data?.created_by}
                                     </option>
                                 )
                             )}
