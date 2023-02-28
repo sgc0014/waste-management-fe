@@ -26,6 +26,7 @@ import darkBar from '../../../../../../../assets/images/darkBar.svg';
 import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
 import successCharger from '../../../../../../../assets/images/successCharger.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
+import { translate } from '../../../../../../../helpers/common';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -389,7 +390,7 @@ const FavoriteHeader = ({ favoriteList }) => {
       pb={'20px'}
       gap={'21px'}
     >
-      <Typography3>Your Favorites {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
+      <Typography3>{translate("Your Favorites")} {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
 
     </Box>
   );
@@ -409,8 +410,8 @@ const CitySection = ({
         options={destinations}
         value={searchCity}
         setValue={setSearchCity}
-        header={'Select city'}
-        buttonText={'Select All'}
+        header={translate('Select city')}
+        buttonText={translate('Select All')}
         handleSelectAll={handleSelectAll}
       />
       <Grid
@@ -499,7 +500,7 @@ const CitySection = ({
       </Grid>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedCity.length} City selected : {selectedCity?.join(',')}
+          {selectedCity.length} {translate("City selected")} : {selectedCity?.join(',')}
         </Typography5>
       </Box>
     </Fragment>
