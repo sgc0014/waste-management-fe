@@ -41,6 +41,7 @@ import {
   postAddVehicleToCity,
   updateCityDetails,
   getAllCreatedByCity,
+  getAllCityOperators,
 } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
@@ -61,6 +62,7 @@ import { AddCityModal } from "./AddCityModal";
 import { FilterCityModal } from "./FilterCityModal";
 import { DeleteCityModal } from "./DeleteCityModal";
 import { EditCityModal } from "./EditCityModal";
+import { postAddOperatorToCity } from './../../Redux/Action/cityAction';
 
 let PageSize = 10;
 
@@ -81,13 +83,16 @@ function Cities() {
     updatedContactResponse,
     deletedContactResponse,
     addCustomerToCityResponse,
+    addOperatorToCityResponse,
     //addVehicleToCityResponse,
     currentAction,
     // successUpdatedCity,
     singleCityLoading,
     updateCityDetailsError,
     addCustomerToCityError,
+    addOperatorToCityError,
     createdByOfCityList,
+    allCityOperators
   } = useSelector((state) => state.cityReducer);
   const { showLoader } = useSelector((state) => state.contractReducer);
   const { total = 0, page = 1 } = allCity;
@@ -147,12 +152,16 @@ function Cities() {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
   const [selectedVehicles, setSelectedVehicles] = useState([]);
   const [cityCustomerID, setCityCustomerID] = useState([]);
+  const [cityOperatorId, setCityOperatorId] = useState([]);
   const [cityVehicleID, setCityVehicleID] = useState(null);
   const [FilteredCities, setFilteredCities] = useState([]);
   const [selectedCityContacts, setSelectedCityContacts] = useState({});
   const [currentContactsPage, setCurrentContactsPage] = useState(1);
   const debouncedSearch = useDebounce(searchString, 600);
   const [initial, setInitial] = useState(true);
+  const [visibilityAddCityOperatorModal, setVisibilityAddCityOperatorModal] = useState(false);
+  const [selectedCityOperatorList, setSelectedCityOperatorList] = useState([]);
+  const [isAllCityOperatorSelected, setAllCityOperatorSelected] = useState(false);
 
   useEffect(() => {
     setSelectedCityContacts(cityContacts);
@@ -170,6 +179,7 @@ function Cities() {
         dispatch(getAllCustomers());
       dispatch(getAllCustomerNamesList());
       dispatch(getAllCreatedByCity());
+      dispatch(getAllCityOperators());
       setInitial(false);
     }
   }, [allCity])
@@ -207,7 +217,6 @@ function Cities() {
   };
 
   useEffect(() => {
-    console.log({ selectedCityDetails })
     if (selectedCityDetails) {
       setCityName(selectedCityDetails.name);
       addMarkerToMap(selectedCityDetails?.city_coordinates);
@@ -413,6 +422,16 @@ function Cities() {
     setCityContactEditID(id);
   };
 
+  const handleDeleteCityOperator = (id) => {
+    if (ActionType === "view") {
+      return;
+    }
+    setConfirmModalTitle("Delete City Operator");
+    setConfirmModalMsg("Are you sure you want to delete this city operator?");
+    setShowConfirmModal(true);
+    setCityCustomerID(id);
+  };
+
   const handleDeleteCityCustomer = (id) => {
     if (ActionType === "view") {
       return;
@@ -420,7 +439,7 @@ function Cities() {
     setConfirmModalTitle("Delete City Customer");
     setConfirmModalMsg("Are you sure you want to delete this Customer?");
     setShowConfirmModal(true);
-    setCityCustomerID(id);
+    setCityOperatorId(id);
   };
 
   const handleDeleteCityVehicle = (id) => {
@@ -517,6 +536,13 @@ function Cities() {
       selectedCityDetails["customer"] = addCustomerToCityResponse["customer"];
       onConfrimModalCancel();
     }
+    if (currentAction === "ADD_OPERATOR_TO_CITY_SUCCESS") {
+      setSelectedCityOperatorList([]);
+      setVisibilityAddCityOperatorModal(false);
+      toast.success("Operator list updated successfully");
+      selectedCityDetails["city_operators"] = addOperatorToCityResponse["city_operators"];
+      onConfrimModalCancel();
+    }
     if (currentAction === "ADD_VEHICLE_TO_CITY_SUCCESS") {
       setSelectedVehicles([]);
       handleClose();
@@ -525,12 +551,17 @@ function Cities() {
       dispatch(getCityVehicles(selectedCityDetails.id));
       onConfrimModalCancel();
     }
-
     if (currentAction === "ADD_CUSTOMER_TO_CITY_ERROR") {
       if (typeof addCustomerToCityError.data.detail === "string") {
         toast.error(addCustomerToCityError.data.detail);
       } else toast.error("Something went wrong while updating customer list.");
     }
+    if (currentAction === "ADD_OPERATOR_TO_CITY_ERROR") {
+      if (typeof addOperatorToCityError.data.detail === "string") {
+        toast.error(addOperatorToCityError.data.detail);
+      } else toast.error("Something went wrong while updating operator list.");
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
 
@@ -542,7 +573,19 @@ function Cities() {
       }
       setSelectedCustomers(currentCustomerIDs);
     });
+
   }, [selectedCityDetails?.customer]);
+
+  useEffect(() => {
+    let currentOperatorIDs = [];
+    selectedCityDetails?.city_operators?.forEach((operator) => {
+      if (!currentOperatorIDs.includes(operator.id)) {
+        currentOperatorIDs.push(operator.id);
+      }
+      setSelectedCityOperatorList(currentOperatorIDs);
+    });
+
+  }, [selectedCityDetails?.city_operators]);
 
   useEffect(() => {
     let currentVehicleIDs = [];
@@ -573,6 +616,18 @@ function Cities() {
           customer: allCurrentCustomer,
         };
         dispatch(postAddCustomerToCity(payload));
+      }
+    }
+    if (confrimModalTitle === "Delete City Operator") {
+      let allCurrentCityOperator = [...selectedCityOperatorList];
+      let index = allCurrentCityOperator.findIndex((x) => x === cityOperatorId);
+      if (index > -1) {
+        allCurrentCityOperator.splice(index, 1);
+        let payload = {
+          city: selectedCityDetails.id,
+          city_operators: allCurrentCityOperator,
+        };
+        dispatch(postAddOperatorToCity(payload));
       }
     }
 
@@ -618,6 +673,14 @@ function Cities() {
       customer: selectedCustomers,
     };
     dispatch(postAddCustomerToCity(payload));
+  };
+
+  const handleAddOperatorToCity = () => {
+    let payload = {
+      city: selectedCityDetails.id,
+      city_operators: selectedCityOperatorList,
+    };
+    dispatch(postAddOperatorToCity(payload));
   };
 
   const handleAddVehicleToCity = () => {
@@ -667,6 +730,7 @@ function Cities() {
       setCityFilterModal(true);
     } else setCityFilterModal(false);
   };
+
 
   return (
     <LayoutContainer>
@@ -793,6 +857,100 @@ function Cities() {
                     >
                       <img src={addicon} alt="" />
                       Add Selected ({selectedCustomers?.length})
+                    </Button>
+                  </div>
+                </Modal.Footer>
+              </Modal>
+            </Col>
+            <Col lg={12}>
+              <Modal
+                className="new-wastemgmt-model add-customer-model"
+                show={visibilityAddCityOperatorModal}
+                onHide={() => setVisibilityAddCityOperatorModal(false)}
+              >
+                <Modal.Header closeButton>
+                  <Modal.Title>
+                    Add City Operator(s) to <span>{selectedCityDetails?.name}</span>
+                  </Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                  <div className="dashboard-table-box">
+                    <div className="dashboard-table customers-list-table">
+                      <Table responsive>
+                        <thead>
+                          <tr>
+                            <th>
+                              <Form.Check
+                                className="table-check-box"
+                                aria-label="option 1"
+                                value="all"
+                                checked={
+                                  allCityOperators?.results?.length ===
+                                  selectedCityOperatorList.length &&
+                                  selectedCityOperatorList.length > 0
+                                }
+                                onChange={(e) =>
+                                  handleChecked(
+                                    e,
+                                    selectedCityOperatorList,
+                                    allCityOperators?.results,
+                                    setSelectedCityOperatorList
+                                  )
+                                }
+                              />
+                            </th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Created By</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {allCityOperators?.results?.map((cityOperator, index) => {
+                            return (
+                              <tr key={index}>
+                                {console.log("lol", cityOperator.id, selectedCityOperatorList)}
+                                {selectedCityOperatorList.includes(cityOperator.id)}
+                                <td>
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    value={cityOperator.id}
+                                    checked={selectedCityOperatorList.includes(
+                                      cityOperator.id
+                                    )}
+                                    onChange={(e) => {
+                                      handleChecked(
+                                        e,
+                                        selectedCityOperatorList,
+                                        allCityOperators?.results,
+                                        setSelectedCityOperatorList
+                                      )
+                                    }}
+                                  />
+                                </td>
+                                <td>{cityOperator?.first_name}</td>
+                                <td>{cityOperator?.last_name}</td>
+                                <td>{cityOperator?.email}</td>
+                                <td>{cityOperator?.created_by?.email}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </Table>
+                    </div>
+                  </div>
+                </Modal.Body>
+                <Modal.Footer>
+                  <div className="model-footer-left">
+                    <Button
+                      className="london-btn btn-null me-3"
+                      variant="#fff"
+                      onClick={() => handleAddOperatorToCity()}
+                      disabled={selectedCityOperatorList?.length === 0}
+                    >
+                      <img src={addicon} alt="" />
+                      Add Selected ({selectedCityOperatorList?.length})
                     </Button>
                   </div>
                 </Modal.Footer>
@@ -1135,6 +1293,15 @@ function Cities() {
                                     Vehicles
                                   </Nav.Link>
                                 </Nav.Item>
+                                {
+                                  localStorage.getItem("can_assgin_city_to_operator")
+                                  &&
+                                  <Nav.Item>
+                                    <Nav.Link eventKey="cityOperator">
+                                      City Operator
+                                    </Nav.Link>
+                                  </Nav.Item>
+                                }
                               </Nav>
                             </Col>
                           </Row>
@@ -2056,6 +2223,110 @@ function Cities() {
                                     </Col>
                                   </Row>
                                 </Tab.Pane>
+                                <Tab.Pane eventKey="cityOperator" id="cityOperator">
+                                  <Row>
+                                    <Col lg={6}>
+                                      <p className="tab-title">City Operator</p>
+                                    </Col>
+                                  </Row>
+                                  <Row>
+                                    <Col lg={12}>
+                                      <div className="dashboard-table-box">
+                                        <div className="table-top">
+                                          <div className="table-top-left">
+                                            <Form.Group
+                                              className="search-box"
+                                              controlId="formBasicEmail"
+                                            >
+                                              <BiSearch />
+                                              <Form.Control
+                                                type="search"
+                                                placeholder="Search"
+                                              />
+                                            </Form.Group>
+                                            <Button
+                                              variant=""
+                                              className="btn btn-filter"
+                                            >
+                                              <HiFilter /> Filter
+                                            </Button>
+                                          </div>
+                                          <div className="table-top-right">
+                                            <Button
+                                              variant=""
+                                              className="btn btn-fill"
+                                              onClick={() => setVisibilityAddCityOperatorModal(true)}
+                                              disabled={ActionType === "view"}
+                                            >
+                                              <img
+                                                src={addIconColor}
+                                                alt=""
+                                              />
+                                              Add City Operator
+                                            </Button>
+                                          </div>
+                                        </div>
+                                        <div className="dashboard-table location-type">
+                                          <Table responsive>
+                                            <thead>
+                                              <tr>
+                                                <th>
+                                                  {" "}
+                                                  <Form.Check
+                                                    className="table-check-box"
+                                                    aria-label="option 1"
+                                                  />
+                                                </th>
+                                                <th>First Name</th>
+                                                <th>Last Name</th>
+                                                <th>Email</th>
+                                                <th>Created by</th>
+                                                <th>Actions</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              {
+                                                selectedCityDetails?.city_operators?.map(
+                                                  (cityOperator, index) => (
+                                                    <tr key={index}>
+                                                      <td>
+                                                        <Form.Check
+                                                          className="table-check-box"
+                                                          aria-label="option 1"
+                                                        />
+                                                      </td>
+                                                      <td>
+                                                        {cityOperator?.first_name}
+                                                      </td>
+                                                      <td>
+                                                        {cityOperator?.last_name}
+                                                      </td>
+                                                      <td>
+                                                        {cityOperator?.email}
+                                                      </td>
+                                                      <td>
+                                                        {cityOperator?.created_by?.email}
+                                                      </td>
+                                                      <td>
+                                                        <div className="deleteAction">
+                                                          <a onClick={() => handleDeleteCityOperator(cityOperator.id)}>
+                                                            <img
+                                                              src={deleteicon}
+                                                              alt="deleteIcon"
+                                                            />
+                                                          </a>
+                                                        </div>
+                                                      </td>
+                                                    </tr>
+                                                  )
+                                                )}
+                                            </tbody>
+                                          </Table>
+                                        </div>
+                                      </div>
+                                    </Col>
+                                  </Row>
+                                </Tab.Pane>
                               </Tab.Content>
                             </Col>
                           </Row>
@@ -2075,8 +2346,8 @@ function Cities() {
         />
 
         <ToastContainer />
-      </div>
-    </LayoutContainer>
+      </div >
+    </LayoutContainer >
   );
 }
 
