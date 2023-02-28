@@ -1,7 +1,9 @@
 FROM node:14.18.0
 
 COPY package.json .
-	@@ -7,8 +8,9 @@ RUN yarn install
+#COPY yarn.lock .
+RUN yarn install
+
 COPY public/ ./public/
 COPY src/ ./src/
 ENV RUN_TIME=123
