@@ -17,6 +17,7 @@ import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos'
 import DoneIcon from '@mui/icons-material/Done'
 import SearchIcon from '@mui/icons-material/Search'
 import ResetButton from '../../../ResetButton'
+import { translate } from '../../../../../../../../helpers/common'
 
 
 const Typography1 = styled(MuiTypography, {
@@ -78,7 +79,7 @@ const CollapseList = ({
               <Typography3
                 sx={{ fontWeight: 400, textTransform: 'capitalize' }}
               >
-                {title ?? 'Truck Disposals'}
+                {title ?? translate('Truck Disposals')}
               </Typography3>
             </Button>
             <Typography1 sx={{ fontWeight: 400 }} color={'grey1.main'}>
