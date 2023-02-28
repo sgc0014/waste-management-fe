@@ -507,18 +507,18 @@ export const filterStart = () => async (dispatch, getState) => {
 
 
     ]);
-    if (isFlexible) {
-      dispatch(fetchAverageFilterData())
-    } else {
-      dispatch(fetchAverageFilterDataSuccess({
-        binAverageFilter: null,
-        liftAverageFilter: null,
-        positionAverageFilter: null,
-        sizeAverageFilter: null,
-        colorAverageFilter: null,
-        capacityAverageFilter: null
-      }))
-    }
+    // if (isFlexible) {
+    //   dispatch(fetchAverageFilterData())
+    // } else {
+    //   dispatch(fetchAverageFilterDataSuccess({
+    //     binAverageFilter: null,
+    //     liftAverageFilter: null,
+    //     positionAverageFilter: null,
+    //     sizeAverageFilter: null,
+    //     colorAverageFilter: null,
+    //     capacityAverageFilter: null
+    //   }))
+    // }
 
     //vechile performance data sanitize
     let vechileBin = [];
