@@ -266,7 +266,7 @@ const Header = () => {
             value="he"
             selected={localStorage.getItem("language") === "he"}
           >
-            Hebrew
+            עברית
           </option>
         </Form.Select>
         <div className="header-right-items d-flex align-items-end">

@@ -26,7 +26,7 @@ import darkBar from '../../../../../../../assets/images/darkBar.svg';
 import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
 import successCharger from '../../../../../../../assets/images/successCharger.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
-import { translate } from '../../../../../../../helpers/common';
+import { translate} from '../../../../../../../helpers/common';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -520,7 +520,7 @@ const ZoneSection = ({
         value={searchZone}
         setValue={setSearchZone}
         flexDirection={'column'}
-        header={'Select Zone'}
+        header={translate('Select Zone')}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedZone}
@@ -600,7 +600,7 @@ const ZoneSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedZone.length} Zone selected : {selectedZone?.join(',')}
+          {selectedZone.length} {translate("Zone selected")} : {selectedZone?.join(',')}
         </Typography5>
       </Box>
     </Fragment>
@@ -621,7 +621,7 @@ const VehicleSection = ({
         value={searchVechile}
         setValue={setSearchVechile}
         flexDirection={'column'}
-        header={'Select Location'}
+        header={translate('Select Location')}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedVechile}
@@ -708,7 +708,7 @@ const VehicleSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedVechile.length} Location selected :{' '}
+          {selectedVechile.length} {translate("Location selected")} :{' '}
           {selectedVechile?.join(',')}
         </Typography5>
       </Box>
@@ -775,7 +775,8 @@ const DestinationHeader = ({
             height: "33px",
           },
         }}
-        placeholder={header ?? "Search"}
+        // placeholder={header && translate("Search")}
+        placeholder={translate("Search")}
       />
     </Box>
   );

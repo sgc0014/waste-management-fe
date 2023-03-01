@@ -10,6 +10,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import FavoriteModal from '../FavoriteModal';
 import moment from 'moment';
 import { translate } from '../../../../helpers/common';
+import { Form } from 'react-bootstrap';
 
 
 const Typography1 = styled(Typography, {
@@ -86,69 +87,105 @@ function MainTab({ toggleExpand, expand,
 
   const favoriteSelected = favorite && favorite.type === 'filter'
   return (
-    <Box
-      display={'flex'}
-      flexDirection={'column'}
-      gridGap={'26px'}
-
-    >
-      <Box
-
-        display={'flex'} justifyContent={'center'} gridGap={'32px'}>
+    <Box display={"flex"} flexDirection={"column"} gridGap={"26px"}>
+      <Box display={"flex"} justifyContent={"center"} gridGap={"32px"}>
         <Tabs value={filterTabValue} onChange={handleChange}>
-          <Tab label={'Dashboard'} color='black' />
-          {favoriteList && favoriteList?.map((favoriteItem) => (
-            <Tab label={favoriteItem?.name ?? 'Dashboard'} color='black' />
-
-          ))}
+          <Tab label={"Dashboard"} color="black" />
+          {favoriteList &&
+            favoriteList?.map((favoriteItem) => (
+              <Tab label={favoriteItem?.name ?? "Dashboard"} color="black" />
+            ))}
         </Tabs>
       </Box>
       <ToastContainer />
-      <FavoriteModal handleFilter={handleFilter} open={openFavModal} setOpen={setOpenFavModal} />
+      <FavoriteModal
+        handleFilter={handleFilter}
+        open={openFavModal}
+        setOpen={setOpenFavModal}
+      />
 
-      <div role="tabpanel" >
-        <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
-
+      <div role="tabpanel">
+        <Box
+          display={"flex"}
+          justifyContent={"center"}
+          alignItems={"center"}
+          mt={"33px"}
+          gap={"25px"}
+        >
           <Filter
-            activeTab={activeTab} setActiveTab={setActiveTab}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
             handleFilter={handleFilter}
-            expand={expand} toggleExpand={toggleExpand}
-            stateSelectedCity={stateSelectedCity} setSelectedCity={setSelectedCity}
-            stateSelectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
-            stateSelectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
-            stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
-            stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
-            stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
-            stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
-            setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
-            stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
-            stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
-
-
+            expand={expand}
+            toggleExpand={toggleExpand}
+            stateSelectedCity={stateSelectedCity}
+            setSelectedCity={setSelectedCity}
+            stateSelectedZone={stateSelectedZone}
+            setSelectedZone={setSelectedZone}
+            stateSelectedVechile={stateSelectedVechile}
+            setSelectedVechile={setSelectedVechile}
+            stateSelectedMeasure={stateSelectedMeasure}
+            setSelectedMeasure={setSelectedMeasure}
+            stateSelectedDate={stateSelectedDate}
+            setStateSelectedDate={setStateSelectedDate}
+            stateSelectedRange={stateSelectedRange}
+            setStateSelectedRange={setStateSelectedRange}
+            stateIsFlexible={stateIsFlexible}
+            setStateIsFlexible={setStateIsFlexible}
+            setStateIsDynamicDate={setStateIsDynamicDate}
+            stateIsDynamicDate={stateIsDynamicDate}
+            stateGroupBy={stateGroupBy}
+            setStateGroupBy={setStateGroupBy}
+            stateSelectedLocation={stateSelectedLocation}
+            setSelectedLocation={setSelectedLocation}
           />
           <FavoriteButton
             sx={{}}
             favoriteSelected={favoriteSelected}
             onClick={handleFavorite}
-            variant={'outlined'} color={'inherit'} startIcon={
-              favoriteSelected
-                ?
+            variant={"outlined"}
+            color={"inherit"}
+            startIcon={
+              favoriteSelected ? (
                 <FavoriteOutlined fontSize="small" />
-                :
-                <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />
-
-            }>
+              ) : (
+                <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
+              )
+            }
+          >
             <Typography1 isFavorite={favoriteSelected}>
-              {favoriteSelected ? translate('Edit Favorite') : translate('Add to Favorites')}
+              {favoriteSelected
+                ? translate("Edit Favorite")
+                : translate("Add to Favorites")}
             </Typography1>
           </FavoriteButton>
-
+          <Form.Select
+            onChange={(e) => {
+              localStorage.setItem("language", e?.target?.value);
+              window.location.reload();
+            }}
+            style={{ width: "100px" }}
+          >
+            <option
+              value="en"
+              selected={
+                localStorage.getItem("language") === "en" ||
+                !localStorage.getItem("language")
+              }
+            >
+              English
+            </option>
+            <option
+              value="he"
+              selected={localStorage.getItem("language") === "he"}
+            >
+              עברית
+            </option>
+          </Form.Select>
         </Box>
       </div>
-
-
     </Box>
-  )
+  );
 }
 
 export default MainTab

@@ -20,12 +20,12 @@ export const downloadFileFrom = (baseUrl) => {
         });
 }
 
-export const translate= (text)=>{
-    return <Localization text={text} />;
-}
+export const getTranslate = (text) => {
+  return <Localization text={text} />;
+};
 
-export const getTransalte=(val)=>{
-    let stringData=ReactDOMServer?.renderToString(translate(val))
+export const translate=(val)=>{
+    let stringData = ReactDOMServer?.renderToString(getTranslate(val));
     let output=""
     if(stringData){
       output=stringData?.split("<p>")?.[1]?.split("</p>")?.[0]
