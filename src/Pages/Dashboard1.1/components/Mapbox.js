@@ -501,37 +501,42 @@ export default function MapBox() {
         {/* Average */}
         <Grid item xs={6} md={2}>
           <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
-            {translate("Showing")}:
+            <span><label>{translate("Showing")}</label> :</span>
           </Typography>
         </Grid>
         {/* Total Vehicle */}
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            {translate("City")}: {selectedCity?.join(', ')}
+            <span><label>{translate("City")}</label> :</span>
+            {selectedCity?.join(', ')}
           </Typography>
         </Grid>
         {/* Vehicle Performance */}
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            {translate("Zones")}: {selectedZone?.join(', ')}
+            <span><label>{translate("Zones")}</label> :</span>
+            {selectedZone?.join(', ')}
           </Typography>
         </Grid>
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            {translate("Vehicles")}: {selectedVechile?.join(', ')}
+            <span><label>{translate("Vehicles")}</label> :</span>
+            {selectedVechile?.join(', ')}
           </Typography>
         </Grid>
         <Grid item xs={6} md={2}>
           {selectedDate?.dateFrom && selectedDate?.dateTo && (
             <Typography variant="body2" color="text.secondary">
-              {translate("Date")}: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
+              <span><label>{translate("Date")}</label> :</span>
+              {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
               {moment(selectedDate?.dateTo).format('D MMM YYYY')}
             </Typography>
           )}
         </Grid>
+        {console.log(translate("Measure"))}
         <Grid item xs={6} md={1}>
           <Typography variant="body2" color="text.secondary">
-            {translate("Measure")}:{' '}
+            <span><label>{translate("Measure")}</label>:</span>
             {selectedMeasures &&
               selectedMeasures
                 .map((el) =>
