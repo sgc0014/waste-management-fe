@@ -233,7 +233,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
-    const endpoint = 'https://ai-api.projaix.com/';
+    const endpoint = 'https://ai-api.projaix.com/api/';
 
     const userFilterData = await axios.get(
       endpoint + `user/user_live_data/`
