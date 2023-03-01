@@ -17,7 +17,7 @@ import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import { validateLocationDetails } from "../../helpers/Validation.js";
 import { SUCCESS_ADD_LOCATION_DETAIL } from './../../Redux/Action/types';
-import { translate } from "../../helpers/common.js";
+import { getTransalte, translate } from "../../helpers/common.js";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
@@ -152,7 +152,8 @@ function AddLocation(props) {
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name Here"
+                  placeholder={getTransalte("Name Here")}
+                  // placeholder="Name Here"
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}
                 />
