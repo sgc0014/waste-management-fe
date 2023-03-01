@@ -727,22 +727,22 @@ const DestinationHeader = ({
 }) => {
   return (
     <Box
-      display={'flex'}
+      display={"flex"}
       alignItems="center"
-      width={'100%'}
-      justifyContent={'space-between'}
-      pb={'20px'}
+      width={"100%"}
+      justifyContent={"space-between"}
+      pb={"20px"}
     >
       <Box
-        display={'flex'}
-        alignItems={'center'}
-        flexWrap={'wrap'}
-        flexDirection={flexDirection ?? 'row'}
-        gap={'2px'}
+        display={"flex"}
+        alignItems={"center"}
+        flexWrap={"wrap"}
+        flexDirection={flexDirection ?? "row"}
+        gap={"2px"}
       >
         <Typography3>{header}</Typography3>
         <Button
-          sx={{ padding: 0, marginTop: flexDirection ? '-10px' : '0' }}
+          sx={{ padding: 0, marginTop: flexDirection ? "-10px" : "0" }}
           variant="text"
           onClick={() =>
             handleSelectAll(
@@ -752,13 +752,15 @@ const DestinationHeader = ({
           }
         >
           <Typography5 sx={{ padding: 0 }}>
-            {selected.length === options.length ? 'Deselect All' : 'Select All'}
+            {selected.length === options.length
+              ? translate("Deselect All")
+              : translate("Select All")}
           </Typography5>
         </Button>
       </Box>
 
       <TextField
-        sx={{ maxWidth: '160px' }}
+        sx={{ maxWidth: "160px" }}
         value={value}
         onChange={(e) => {
           setValue(e.target.value);
@@ -770,10 +772,10 @@ const DestinationHeader = ({
             </InputAdornment>
           ),
           style: {
-            height: '33px'
-          }
+            height: "33px",
+          },
         }}
-        placeholder={header ?? 'Search'}
+        placeholder={header ?? "Search"}
       />
     </Box>
   );
