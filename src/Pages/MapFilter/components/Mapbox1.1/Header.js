@@ -12,7 +12,6 @@ import {
 
 import _, { groupBy } from 'lodash';
 import mapFilterSvg from '../../../../assets/images/mapFilter.svg';
-import { filterStart, setAllFilter } from '../../../../Redux/Action/filterAction';
 
 import '../custom.css';
 
@@ -25,6 +24,7 @@ import { styled } from '@mui/system';
 import VehicleList from './VehicleList';
 import VehicleRoute from './VehicleRoute';
 import ContainerRoute from './ContainerRoute';
+import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 
 
 function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles }) {
@@ -126,7 +126,7 @@ const StyledTab = styled(Tab, {
 
 export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity, newVechiles, setNewVechiles }) => {
   const dispatch = useDispatch()
-  const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.filterReducer);
+  const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.mapReducer);
 
 
 
@@ -255,10 +255,8 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   }
 
   useEffect(() => {
-    console.log("filteredList", filteredList)
     if (!!filteredList.length) {
       const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
-      console.log("latLngValue", latLngValue)
 
       handleGetCity(latLngValue)
     } else {
@@ -433,63 +431,11 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
               <TabPanel value={value} index={3}>
                 <ContainerRoute />
               </TabPanel>
-              {/* <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>
-                  <Typography paddingBottom={'6px'} fontSize={'14px'}>
-                    {'Select Cities Polygons'}
-                  </Typography>
-                </FormLabel>
-                <Autocomplete
-                  multiple
-                  fullWidth
-                  options={destinations}
-                  autoHighlight
-                  getOptionLabel={(option) => option}
-                  value={selectedStateCity}
-                  onChange={(e, value) => {
-                    handleChange(value, true)
-                  }}
-                  sx={{ background: '#F5F8FA', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 } }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      inputProps={{
-                        ...params.inputProps,
-                        placeholder: "Cities Polygons"
-
-                      }}
-                    />
-                  )}
-                />
-
-              </FormControl> */}
             </Box>
 
 
           </Box>
-          {/* <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
-            <Box sx={{ flexGrow: 1 }} />
-            <Button
-              variant="text"
-              size="sm"
-              color="primary"
-              aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto' }}
-              onClick={handleResetFilter}
-            >
-              Reset
-            </Button>
-            <Button
-              variant="contained"
-              size="sm"
-              color="primary"
-              aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto', fontWeight: 600 }}
-              onClick={handleSave}
-            >
-              Apply
-            </Button>
-          </Box> */}
+         
 
         </Drawer>
       </Box >

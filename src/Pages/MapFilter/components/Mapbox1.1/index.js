@@ -6,12 +6,13 @@ import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import axios from '../../../../axiosConfig';
 
+import { polyData } from './data'
+
 import {
   DirectionsService,
-  GoogleMap, InfoWindow, Marker, MarkerClusterer, Polygon, useJsApiLoader
+  GoogleMap, InfoWindow, Marker, MarkerClusterer, Polygon, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
 
-import { fetchMarker, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/filterAction';
 
 import '../custom.css';
 import axios1 from '../../../../axiosConfig1';
@@ -23,6 +24,7 @@ import { isEmpty } from 'lodash';
 import { Avatar } from '@mui/material';
 import moment from 'moment';
 import { Image } from '@mui/icons-material';
+import { fetchMarker, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 
 
 const ITEM_HEIGHT = 48;
@@ -343,10 +345,11 @@ export default function Index() {
     selectedMeasures,
     stateCluster,
     mapLoading,
-    vechiles,
     vss_plates
-  } = useSelector((state) => state.filterReducer);
+  } = useSelector((state) => state.mapReducer);
+
   const [newVechiles, setNewVechiles] = React.useState([])
+
   React.useEffect(() => {
     let interval;
     if (!!vss_plates.length) {
@@ -396,8 +399,54 @@ export default function Index() {
     setCityMode(true);
 
   }, [stateCluster]);
+  const [lineCoord, setLineCoord] = React.useState([]);
+
+  React.useEffect(() => {
+    if (!cityMode) {
+
+      for (var i = 0, parts = [], max = 6 - 1; i < polyData.length; i = i + max)
+        parts.push(polyData.slice(i, i + max + 1));
+
+      const directionsService = new window.google.maps.DirectionsService();
+
+      for (var i = 0; i < parts.length; i++) {
+
+        // Waypoints does not include first station (origin) and last station (destination)
+        var waypoints = [];
+        for (var j = 1; j < parts[i].length - 1; j++)
+
+          waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng }, stopover: false });
+        // Service options
+        console.log("points>>>", parts[i][0], parts[i][parts[i].length - 1])
+
+        // Send request
+        directionsService.route({
+          origin: parts[i][0],
+          destination: parts[i][parts[i].length - 1],
+          waypoints: waypoints,
+          optimizeWaypoints: true,
+          travelMode: window.google.maps.TravelMode.DRIVING,
+        },
+          (result, status) => {
+            if (status === window.google.maps.DirectionsStatus.OK) {
+              const overViewCoords = result.routes[0].overview_path;
+              setLineCoord(prev => {
+                return [...prev, ...overViewCoords]
+              })
+            } else {
+              console.warn(`error fetching directions ${status}`);
+            }
+          });
+      }
 
 
+    }
+
+  }, [cityMode])
+
+
+  // console.log('lineCoord', lineCoord.length)
+  // console.log('lineCoord', lineCoord)
 
   const [map, setMap] = React.useState(null);
 
@@ -453,26 +502,6 @@ export default function Index() {
 
 
 
-  /* polygon */
-  // const paths = [
-  //   { lat: 25.774, lng: -80.19 },
-  //   { lat: 18.466, lng: -66.118 },
-  //   { lat: 32.321, lng: -64.757 },
-  //   { lat: 25.774, lng: -80.19 }
-  // ]
-
-  // const options = {
-  //   fillColor: "lightblue",
-  //   fillOpacity: 1,
-  //   strokeColor: "red",
-  //   strokeOpacity: 1,
-  //   strokeWeight: 2,
-  //   clickable: false,
-  //   draggable: false,
-  //   editable: false,
-  //   geodesic: false,
-  //   zIndex: 1
-  // }
 
 
   const handleCityClick = (city) => {
@@ -575,7 +604,15 @@ export default function Index() {
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
         >
-
+          {lineCoord.length && <Polyline
+            path={lineCoord}
+            geodesic={false}
+            options={{
+              strokeColor: '#38B44F',
+              strokeOpacity: 1,
+              strokeWeight: 7,
+            }}
+          />}
           {
             cityMode ?
               allMarkers &&

@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import { Delete, DirectionsCar, LocationOn } from '@mui/icons-material';
 import { Box, Checkbox, FormControlLabel, FormGroup } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setAllFilter } from '../../../../Redux/Action/filterAction';
+import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 
 const Accordion = styled((props) => (
   <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -50,7 +50,7 @@ const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
 }));
 
 export default function VehicleList({ newVechiles, setNewVechiles }) {
-  const { selectedVechile, vechiles } = useSelector((state) => state.filterReducer);
+  const { selectedVechile, vechiles } = useSelector((state) => state.mapReducer);
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState('panel1');

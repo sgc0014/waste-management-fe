@@ -9,7 +9,7 @@ function VehicleRoute({ newVechiles }) {
   const [checked1, setchecked1] = useState(false)
   const [checked2, setchecked2] = useState(true)
 
-  const { selectedVechile, vechiles } = useSelector((state) => state.filterReducer);
+  const { selectedVechile, vechiles } = useSelector((state) => state.mapReducer);
 
 
   return (
