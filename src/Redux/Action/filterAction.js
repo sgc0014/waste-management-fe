@@ -226,7 +226,7 @@ export const fetchCity = (data) => ({
   type: FETCH_CITY_POLYGON,
   payload: data
 });
-
+console.log("testing for qa deploy")
 export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
 
