@@ -501,33 +501,33 @@ export default function MapBox() {
         {/* Average */}
         <Grid item xs={6} md={2}>
           <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
-            <span><label>{translate("Showing")}</label> :</span>
+            {translate("Showing")} :
           </Typography>
         </Grid>
         {/* Total Vehicle */}
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            <span><label>{translate("City")}</label> :</span>
+            {translate("City")} :
             {selectedCity?.join(', ')}
           </Typography>
         </Grid>
         {/* Vehicle Performance */}
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            <span><label>{translate("Zones")}</label> :</span>
+            {translate("Zones")} :
             {selectedZone?.join(', ')}
           </Typography>
         </Grid>
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            <span><label>{translate("Vehicles")}</label> :</span>
+            {translate("Vehicles")} :
             {selectedVechile?.join(', ')}
           </Typography>
         </Grid>
         <Grid item xs={6} md={2}>
           {selectedDate?.dateFrom && selectedDate?.dateTo && (
             <Typography variant="body2" color="text.secondary">
-              <span><label>{translate("Date")}</label> :</span>
+              {translate("Date")} :
               {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
               {moment(selectedDate?.dateTo).format('D MMM YYYY')}
             </Typography>
@@ -536,7 +536,7 @@ export default function MapBox() {
         {console.log(translate("Measure"))}
         <Grid item xs={6} md={1}>
           <Typography variant="body2" color="text.secondary">
-            <span><label>{translate("Measure")}</label>:</span>
+            {translate("Measure")}:
             {selectedMeasures &&
               selectedMeasures
                 .map((el) =>

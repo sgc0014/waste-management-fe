@@ -173,5 +173,9 @@
   "Choose dates to compare with": "Choose dates to compare with",
   "Total Bins": "Total Bins",
   "Bins": "Bins",
-  "Vehicle": "Vehicle"
+  "Vehicle": "Vehicle",
+  "Select Zone": "Select Zone",
+  "Select Location": "Select Location",
+  "Zone selected": "Zone selected",
+  "Location selected": "Location selected"
 }
