@@ -60,100 +60,100 @@ const CollapseList = ({
   return (
     <Box>
       {enableTab === activeTab ? (
-        <Box display={'flex'} flexDirection={'column'}>
+        <Box display={"flex"} flexDirection={"column"}>
           <Box
-            width={'100%'}
-            display={'flex'}
-            alignItems={'center'}
-            p={'16px 0'}
-            gap={'10px'}
-
+            width={"100%"}
+            display={"flex"}
+            alignItems={"center"}
+            p={"16px 0"}
+            gap={"10px"}
           >
             <Button
-              color='inherit'
+              color="inherit"
               onClick={() => {
-                handleSetTab(null)
+                handleSetTab(null);
               }}
             >
-              <ArrowBackIosNewIcon sx={{ width: '10px', height: '10px' }} />
+              <ArrowBackIosNewIcon sx={{ width: "10px", height: "10px" }} />
               <Typography3
-                sx={{ fontWeight: 400, textTransform: 'capitalize' }}
+                sx={{ fontWeight: 400, textTransform: "capitalize" }}
               >
-                {title ?? translate('Truck Disposals')}
+                {title ?? "Truck Disposals"}
               </Typography3>
             </Button>
-            <Typography1 sx={{ fontWeight: 400 }} color={'grey1.main'}>
-              ({selectedData.length} Selected)
+            <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
+              ({selectedData.length}){translate("Selected")}
             </Typography1>
             {/* <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
               Apply
             </Button> */}
           </Box>
-          <Box width={'100%'} pb={'10px'}>
+          <Box width={"100%"} pb={"10px"}>
             <TextField
-              sx={{ maxWidth: '160px' }}
+              sx={{ maxWidth: "160px" }}
               value={search}
-              onChange={e => setSearch(e.target.value)}
+              onChange={(e) => setSearch(e.target.value)}
               InputProps={{
                 startAdornment: (
-                  <InputAdornment position='start'>
+                  <InputAdornment position="start">
                     <SearchIcon />
                   </InputAdornment>
                 ),
                 style: {
-                  height: '33px',
-                  borderRadius: '40px'
-                }
+                  height: "33px",
+                  borderRadius: "40px",
+                },
               }}
-              placeholder={'Search'}
+              placeholder={"Search"}
             />
           </Box>
           <Box
-            display={'flex'}
-            flexDirection={'column'}
-            maxHeight={'250px'}
-            overflow={'auto'}
+            display={"flex"}
+            flexDirection={"column"}
+            maxHeight={"250px"}
+            overflow={"auto"}
           >
             {data &&
               data
-                .filter(el => el?.name ?
-                  el?.name.toLowerCase().includes(search.toLowerCase())
-                  :
-                  el.toLowerCase().includes(search.toLowerCase()
-                  )
+                .filter((el) =>
+                  el?.name
+                    ? el?.name.toLowerCase().includes(search.toLowerCase())
+                    : el.toLowerCase().includes(search.toLowerCase())
                 )
-                .map(vechile => {
-                  const selected = selectedData.includes(vechile?.name ?? vechile)
+                .map((vechile) => {
+                  const selected = selectedData.includes(
+                    vechile?.name ?? vechile
+                  );
                   const label = vechile?.name ?? vechile;
                   return (
                     <Box
                       key={label}
-                      width={'100%'}
-                      display={'flex'}
-                      alignItems={'center'}
-                      justifyContent={'space-between'}
-                      p={'16px 0'}
-                      borderBottom={'1px solid #E2E2E2'}
+                      width={"100%"}
+                      display={"flex"}
+                      alignItems={"center"}
+                      justifyContent={"space-between"}
+                      p={"16px 0"}
+                      borderBottom={"1px solid #E2E2E2"}
                     >
                       <Typography3 active={selected}>
                         {vechile?.value ?? vechile}
                         {selected && (
                           <DoneIcon
-                            fontSize='small'
-                            style={{ color: '#41C76D', marginLeft: '9px' }}
+                            fontSize="small"
+                            style={{ color: "#41C76D", marginLeft: "9px" }}
                           />
                         )}
                       </Typography3>
-                      <Box display={'flex'} gap={'4px'}>
+                      <Box display={"flex"} gap={"4px"}>
                         <IconButton
                           disabled={selected}
                           onClick={() => {
-                            handleAddData(label)
+                            handleAddData(label);
                           }}
                           sx={{
-                            border: '1px solid #5E5E5E',
-                            width: '32px',
-                            height: '32px'
+                            border: "1px solid #5E5E5E",
+                            width: "32px",
+                            height: "32px",
                           }}
                         >
                           <AddIcon />
@@ -161,92 +161,100 @@ const CollapseList = ({
                         <IconButton
                           disabled={!selected}
                           onClick={() => {
-                            handleRemoveData(label)
+                            handleRemoveData(label);
                           }}
                           sx={{
-                            border: '1px solid #5E5E5E',
-                            width: '32px',
-                            height: '32px'
+                            border: "1px solid #5E5E5E",
+                            width: "32px",
+                            height: "32px",
                           }}
                         >
                           <RemoveIcon />
                         </IconButton>
                       </Box>
                     </Box>
-                  )
+                  );
                 })}
           </Box>
         </Box>
       ) : enableTab === null ? (
-        <Box display={'flex'} flexDirection={'column'}>
+        <Box display={"flex"} flexDirection={"column"}>
           <Box
-            width={'100%'}
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            p={'16px 0'}
-            borderBottom={'1px solid #E2E2E2'}
+            width={"100%"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
+            p={"16px 0"}
+            borderBottom={"1px solid #E2E2E2"}
           >
             <Button
               onClick={() => {
-                handleSetTab(activeTab)
-
+                handleSetTab(activeTab);
               }}
             >
               <Typography3
                 active={parentSelected}
-
-                sx={{ textTransform: 'capitalize' }}
+                sx={{ textTransform: "capitalize" }}
               >
-                {title}{' '}
+                {title}{" "}
                 <Typography1
-                  component={'span'}
+                  component={"span"}
                   sx={{ fontWeight: 400 }}
-                  color={parentSelected ? 'success.main' : 'grey1.main'}
+                  color={parentSelected ? "success.main" : "grey1.main"}
                 >
                   {selectedData.length > 0
-                    ? `(${showSelected ? selectedData && showSelected && findSelectedName(selectedData) : selectedData.length})`
-                    : ''}
+                    ? `(${
+                        showSelected
+                          ? selectedData &&
+                            showSelected &&
+                            findSelectedName(selectedData)
+                          : selectedData.length
+                      })`
+                    : ""}
                 </Typography1>
               </Typography3>
-              {<ArrowForwardIos
-                sx={{
-                  width: '12px',
-                  height: '12px',
-                  marginLeft: '5px',
-                  color: 'black'
-                }}
-              />}
+              {
+                <ArrowForwardIos
+                  sx={{
+                    width: "12px",
+                    height: "12px",
+                    marginLeft: "5px",
+                    color: "black",
+                  }}
+                />
+              }
 
-              {parentSelected && <DoneIcon
-                fontSize='small'
-                style={{ color: '#41C76D', marginLeft: '9px' }}
-              />}
+              {parentSelected && (
+                <DoneIcon
+                  fontSize="small"
+                  style={{ color: "#41C76D", marginLeft: "9px" }}
+                />
+              )}
             </Button>
 
-            <Box display={'flex'} gap={'4px'}>
+            <Box display={"flex"} gap={"4px"}>
               <IconButton
                 onClick={() => {
-                  handleAddParentData()
+                  handleAddParentData();
                 }}
                 disabled={parentSelected || disableMainTab}
                 sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
                 }}
               >
                 <AddIcon />
               </IconButton>
               <IconButton
                 onClick={() => {
-                  handleRemoveParentData()
+                  handleRemoveParentData();
                 }}
                 disabled={!parentSelected || disableMainTab}
                 sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
                 }}
               >
                 <RemoveIcon />
@@ -254,13 +262,12 @@ const CollapseList = ({
             </Box>
           </Box>
         </Box>
-      )
-        :
+      ) : (
         <></>
-      }
+      )}
       {/* <ResetButton handleReset={handleReset} /> */}
     </Box>
-  )
+  );
 }
 
 export default CollapseList

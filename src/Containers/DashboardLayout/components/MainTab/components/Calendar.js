@@ -28,6 +28,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setAllFilter, setFilter } from '../../../../../Redux/Action/filterAction';
 import moment from 'moment';
 import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs';
+import { translate } from '../../../../../helpers/common';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -233,8 +234,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
-        <StyledTab label="Compare" />
-        <StyledTab label="Choose Start & End Date" />
+        <StyledTab label={translate("Compare")} />
+        <StyledTab label={translate("Choose Start & End Date")} />
       </StyledTabs>
       {value === 0 ? (
         <Box>
@@ -303,7 +304,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   border: '1px solid #181C32'
                 }}
                 variant="outlined"
-                label={<Typography1>{calendarData?.name}</Typography1>}
+                label={<Typography1>{translate(calendarData?.name)}</Typography1>}
               />
             ))}
           </Box>
@@ -532,7 +533,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
       {
       }
       <Box p={'21px 0'}>
-        <Typography>Choose dates to compare with</Typography>
+        <Typography>{translate("Choose dates to compare with")}</Typography>
       </Box>
       <Box p={'10px 0'} display={'flex'} gap={'27px'}>
         {dates.map((date) => (
@@ -549,7 +550,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
               border: '1px solid #181C32'
             }}
             variant="outlined"
-            label={<Typography1>{date?.name}</Typography1>}
+            label={<Typography1>{translate(date?.name)}</Typography1>}
           />
         ))}
       </Box>

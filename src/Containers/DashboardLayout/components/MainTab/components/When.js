@@ -79,12 +79,12 @@ function When({
               [styles.active]: activeTab === 'when'
             })}
           >
-            <Typography1 color="black">Compare</Typography1>
+            <Typography1 color="black">{translate("Compare")}</Typography1>
 
             {activeTab === 'when' ? (
-              <Typography1 color="black">Week, Month</Typography1>
+              <Typography1 color="black">{translate("Week, Month")}</Typography1>
             ) : (
-              <Typography2 color="black">Week, Month</Typography2>
+              <Typography2 color="black">{translate("Week, Month")}</Typography2>
             )}
           </Box>
         )}

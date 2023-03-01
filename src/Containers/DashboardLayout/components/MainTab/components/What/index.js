@@ -19,7 +19,7 @@ import MeasuresComponent from './components/Measures'
 import PowerComponent from './components/Power'
 import SourceComponent from './components/Source'
 import Wrapper from '../Wrapper'
-import { translate } from '../../../../../../helpers/common'
+import { translate } from "../../../../../../helpers/common";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
@@ -160,11 +160,11 @@ function What({
             onChange={handleChange}
             whatSection={true}
           >
-            <StyledTab whatSection={true} label='Source' />
+            <StyledTab whatSection={true} label={translate('Source')} />
 
-            <StyledTab whatSection={true} label='Classes' />
-            <StyledTab whatSection={true} label='Measures' />
-            <StyledTab whatSection={true} label='Power Analytics' />
+            <StyledTab whatSection={true} label={translate('Classes')} />
+            <StyledTab whatSection={true} label={translate('Measures')} />
+            <StyledTab whatSection={true} label={translate('Power Analytics')} />
           </StyledTabs>
           <Box pt={'30px'}>
             {value === 0 ? (
