@@ -1294,7 +1294,7 @@ function Cities() {
                                   </Nav.Link>
                                 </Nav.Item>
                                 {
-                                  localStorage.getItem("can_assgin_city_to_operator")
+                                  (localStorage.getItem("can_assgin_city_to_operator") === 'true')
                                   &&
                                   <Nav.Item>
                                     <Nav.Link eventKey="cityOperator">
