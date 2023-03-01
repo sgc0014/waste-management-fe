@@ -24,6 +24,8 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
+  FETCH_VSS_DATA_START,
+  FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -1104,4 +1106,19 @@ export const fetchWasteBinMore =
         dispatch(fetchFavoriteDashboardFail(error));
       }
     };
+
+
+export const fetchVssPlateDataStart = (value) => {
+  return {
+    type: FETCH_VSS_DATA_START,
+  };
+};
+
+
+export const fetchVssPlateDataSuccess = (value) => {
+  return {
+    type: FETCH_VSS_DATA_SUCCESS,
+
+  }
+}
 

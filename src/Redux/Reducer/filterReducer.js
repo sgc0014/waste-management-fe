@@ -23,6 +23,8 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
+  FETCH_VSS_DATA_START,
+  FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -365,6 +367,7 @@ const filterReducer = (state = initialState, action) => {
         stateMarkers: [...state.stateMarkers, ...action.payload],
         loading: false
       };
+    case FETCH_VSS_DATA_START:
     case FETCH_AVERAGE_FILTER_DATA_START:
     case FETCH_DEFAULT_DATA_START:
     case FETCH_BIN_DATA_COUNT_START:
@@ -374,6 +377,7 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: true
       };
+    case FETCH_VSS_DATA_SUCCESS:
     case FETCH_DEFAULT_DATA_FAIL:
     case FETCH_BIN_DATA_COUNT_FAIL:
     case FILTER_FAIL:

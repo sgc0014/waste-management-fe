@@ -1,4 +1,4 @@
-import { Box, Collapse, Drawer, Fade, Grid, InputAdornment, SwipeableDrawer, Tab, Tabs, Typography } from '@mui/material';
+import { Box, Collapse, Drawer, Fade, Grid, InputAdornment, SwipeableDrawer, Tab, Tabs, Tooltip, Typography } from '@mui/material';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -54,22 +54,28 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
             </Typography>
           </Grid>
           <Grid item xs={3}>
+            <Tooltip title={selectedCity.join(',')}>
+              <Typography variant="body2" color="grey.main">
+                City:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedCity?.length}{' '}{'|'}</Typography>
+              </Typography>
+            </Tooltip>
 
-            <Typography variant="body2" color="grey.main">
-              City:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedCity?.length}{' '}{'|'}</Typography>
-            </Typography>
           </Grid>
           <Grid item xs={3}>
+            <Tooltip title={selectedZone.join(',')}>
 
-            <Typography variant="body2" color="grey.main">
-              Zones:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedZone?.length}{' '}{'|'}</Typography>
-            </Typography>
+              <Typography variant="body2" color="grey.main">
+                Zones:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedZone?.length}{' '}{'|'}</Typography>
+              </Typography>
+            </Tooltip>
           </Grid>
           <Grid item xs={3}>
+            <Tooltip title={selectedVechile.join(',')}>
 
-            <Typography variant="body2" color="grey.main">
-              Vehicles:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedVechile?.length}{' '}{'|'}</Typography>
-            </Typography>
+              <Typography variant="body2" color="grey.main">
+                Vehicles:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedVechile?.length}{' '}{'|'}</Typography>
+              </Typography>
+            </Tooltip>
           </Grid>
         </Grid>
         <Grid item xs={4}>

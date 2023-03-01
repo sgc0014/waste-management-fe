@@ -54,10 +54,6 @@ export default function VehicleList({ newVechiles, setNewVechiles }) {
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState('panel1');
-  const [showAll, setShowAll] = React.useState(true);
-  const [hideAll, setHideAll] = React.useState(false);
-  const [showAll1, setShowAll1] = React.useState(true);
-  const [hideAll1, setHideAll1] = React.useState(false);
   const [vechilesList, setVechilesList] = React.useState([]);
 
 
@@ -81,10 +77,9 @@ export default function VehicleList({ newVechiles, setNewVechiles }) {
       setExpanded(newExpanded ? panel : false);
     }
   };
-  const handleShowAll = (e) => {
-    setShowAll(!showAll)
-    setHideAll(false)
-    if (!showAll) {
+  const handleShowAll = (showAll) => {
+
+    if (showAll) {
       dispatch(setAllFilter({
         selectedVechile: []
       }))
@@ -98,19 +93,16 @@ export default function VehicleList({ newVechiles, setNewVechiles }) {
 
   }
   const handleHideAll = (e) => {
-    setHideAll(!hideAll)
-    setShowAll(false)
+
   }
   const handleShowHide = (show, name) => {
-    setShowAll(false)
-    setHideAll(false)
+
     const updatedList = vechilesList.map(vechile => {
       if (vechile?.name === name) {
         return { ...vechile, show: !vechile?.show }
       }
       return vechile
     })
-    console.log('updatedList', updatedList)
     if (show) {
 
       // setVechilesList(updatedList)
@@ -126,18 +118,15 @@ export default function VehicleList({ newVechiles, setNewVechiles }) {
     dispatch(filterStart())
 
   }
-  console.log('vechilesList', vechilesList)
 
   const handleShowHideList = (show, name) => {
-    setShowAll1(false)
-    setHideAll1(false)
+
     const updatedList = newVechiles.map(vechile => {
       if (vechile?.name === name) {
         return { ...vechile, show: !vechile?.show }
       }
       return vechile
     })
-    console.log('updatedList', updatedList)
     if (show) {
 
       setNewVechiles(updatedList)
@@ -149,72 +138,30 @@ export default function VehicleList({ newVechiles, setNewVechiles }) {
     }
     // dispatch(filterStart())
   }
+  const handleShowAllList = (showAllList) => {
+    const updatedList = newVechiles.map(vechile => {
+      return { ...vechile, show: true }
+
+    })
+    setNewVechiles(updatedList)
+
+
+
+  }
+  const handleHideAllList = (hideAllList) => {
+    const updatedList = newVechiles.map(vechile => {
+      return { ...vechile, show: false }
+
+    })
+    setNewVechiles(updatedList)
+  }
 
   return (
     <div>
-      <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
-        <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
-          <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
+      <VehicleCollapse name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={DirectionsCar} />
 
-            <DirectionsCar />
-            <Typography fontSize={'small'} >Vehicle List {`(${newVechiles.length})`}</Typography>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={showAll} onChange={handleShowAll} />} label={
-                <Typography fontSize={'small'} >Show All</Typography>
+      <VehicleCollapse name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={LocationOn} />
 
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={hideAll} onChange={handleHideAll} />} label={
-                <Typography fontSize={'small'} >Hide All</Typography>
-
-              } />
-            </FormGroup>
-          </Box>
-        </AccordionSummary>
-        <AccordionDetails>
-          <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
-
-            {newVechiles && newVechiles?.map(data => (
-
-              <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHideList} data={data} showAll={showAll} hideAll={hideAll} />
-            ))}
-          </Box>
-
-
-        </AccordionDetails>
-      </Accordion>
-      <Accordion expanded={expanded === 'panel2'} onChange={handleChange('panel2')}>
-        <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
-          <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-
-            <LocationOn />
-            <Typography fontSize={'small'} >Vehicle Lift {`(${vechilesList.length})`}</Typography>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={showAll} onChange={handleShowAll} />} label={
-                <Typography fontSize={'small'} >Show All</Typography>
-
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={hideAll} onChange={handleHideAll} />} label={
-                <Typography fontSize={'small'} >Hide All</Typography>
-
-              } />
-            </FormGroup>
-
-          </Box>
-        </AccordionSummary>
-        <AccordionDetails>
-          <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
-
-            {vechilesList && vechilesList?.map(data => (
-
-              <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} data={data} showAll={showAll} hideAll={hideAll} />
-            ))}
-          </Box>
-        </AccordionDetails>
-      </Accordion>
       <Accordion expanded={expanded === 'panel3'} onChange={handleChange('panel3')}>
         <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
 
@@ -298,6 +245,65 @@ export default function VehicleList({ newVechiles, setNewVechiles }) {
   );
 }
 
+export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon }) => {
+  const dispatch = useDispatch()
+  const [showAll, setShowAll] = React.useState(true);
+  const [hideAll, setHideAll] = React.useState(false);
+  const handleShowAll = (e) => {
+    if (!showAll) {
+      setShowAll(true)
+      setHideAll(false)
+      onShowAll && onShowAll(!showAll)
+    } else {
+      handleHideAll()
+    }
+
+
+  }
+  const handleHideAll = (e) => {
+    if (!hideAll) {
+      setHideAll(true)
+      setShowAll(false)
+      onHideAll && onHideAll(!hideAll)
+    } else {
+      handleShowAll()
+    }
+
+  }
+  return (
+    <Accordion expanded={expanded === expandedValue} onChange={handleChange(expandedValue)}>
+      <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
+        <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
+
+          <Icon />
+          <Typography fontSize={'small'} >{name ?? 'Vehicle'} {`(${data.length})`}</Typography>
+          <FormGroup>
+            <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={showAll} onChange={handleShowAll} />} label={
+              <Typography fontSize={'small'} >Show All</Typography>
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={hideAll} onChange={handleHideAll} />} label={
+              <Typography fontSize={'small'} >Hide All</Typography>
+
+            } />
+          </FormGroup>
+
+        </Box>
+      </AccordionSummary>
+      <AccordionDetails>
+        <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
+
+          {data && data?.map(data => (
+
+            <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} data={data} showAll={showAll} hideAll={hideAll} />
+          ))}
+        </Box>
+      </AccordionDetails>
+    </Accordion>
+  )
+}
 export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleShowHide: handleShowHideAll, }) => {
   const name = data?.name ?? ''
   const [show, setShow] = React.useState(true)

@@ -11,7 +11,7 @@ import {
   GoogleMap, InfoWindow, Marker, MarkerClusterer, Polygon, useJsApiLoader
 } from '@react-google-maps/api';
 
-import { fetchMarker } from '../../../../Redux/Action/filterAction';
+import { fetchMarker, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/filterAction';
 
 import '../custom.css';
 import axios1 from '../../../../axiosConfig1';
@@ -350,10 +350,13 @@ export default function Index() {
   React.useEffect(() => {
     let interval;
     if (!!vss_plates.length) {
+      if (newVechiles.length === 0) {
+        dispatch(fetchVssPlateDataStart())
+      }
       interval = setInterval(async () => {
         let responses = []
+
         vss_plates.map((v) => {
-          console.log('running')
           const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
           responses.push(response)
 
@@ -361,9 +364,12 @@ export default function Index() {
 
         let final = await Promise.all(responses);
         const finalVechile = final.map(el => el?.data)
+        if (newVechiles.length === 0) {
+          dispatch(fetchVssPlateDataSuccess())
+
+        }
         setNewVechiles(vss_plates.map((el, i) => {
           const data = finalVechile[i];
-          console.log(' newVechiles?.find(d => d?.name === el)?.show ', newVechiles)
           return {
             name: el,
             ...data,
@@ -377,7 +383,7 @@ export default function Index() {
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
   }, [vss_plates, newVechiles])
-  
+
   React.useEffect(() => {
     if (zoom < 10) {
       setAllMarkers(stateCluster);
@@ -503,7 +509,7 @@ export default function Index() {
     );
   };
 
-   const polygons =
+  const polygons =
     !loading && (!!selectedCity.length || showPolygon)
       ? cityPolygon?.map((el) => {
         let coordinates = el?.geojson?.type === "MultiPolygon" ? el?.geojson?.coordinates[0][0] : el?.geojson?.coordinates[0] ?? [];
@@ -521,7 +527,7 @@ export default function Index() {
       })
       : [];
 
- 
+
   const handleGetCity = (cityList) => {
     if (cityList) {
       const bounds = new window.google.maps.LatLngBounds();

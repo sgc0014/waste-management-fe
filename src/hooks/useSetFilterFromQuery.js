@@ -100,7 +100,7 @@ export default function useSetFilterFromQuery() {
       dispatch(setAllFilter(filteredNullValues))
       if (getDataFromQuery('id', false)) { dispatch(onSelectFavorite(getDataFromQuery('id', false),)) }
 
-      if (router.pathname.includes('dashboard')) {
+      if (router.pathname.includes('dashboard') || router.pathname.includes('workplan')) {
         if (vechiles.length) {
           dispatch(filterStart());
           // dispatch(fetchWasteBinMore())
