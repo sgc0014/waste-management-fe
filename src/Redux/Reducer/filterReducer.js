@@ -323,8 +323,7 @@ const filterReducer = (state = initialState, action) => {
         selectLiftStatusOptions: initialState.selectLiftStatusOptions,
         defaultDateFrom: initialState.defaultDateFrom,
         defaultDateTo: initialState.defaultDateTo,
-
-
+        isFlexible: true
       }
     case REMOVE_FILTER_DATA:
       return {
