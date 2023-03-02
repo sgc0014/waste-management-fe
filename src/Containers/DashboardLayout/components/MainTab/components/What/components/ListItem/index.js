@@ -35,7 +35,7 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
       borderBottom={'1px solid #E2E2E2'}
     >
       <Typography3>
-        {value?.name}
+        {translate(value?.name)}
         {selected?.name === value?.name && (
           <DoneIcon
             fontSize='small'
