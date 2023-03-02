@@ -405,7 +405,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
     newYear.forEach(year => {
       Array.apply(null, Array(moment().isoWeeksInYear())).forEach((el, index) => {
         const data = {
-          name: `Week ${index + 1}`,
+          name: translate(`Week ${index + 1}`),
           year: year,
           dateFrom: moment().year(year).week(index + 1).startOf('isoWeek').format('YYYY-MM-DD'),
           dateTo: moment().year(year).week(index + 1).endOf('isoWeek').format('YYYY-MM-DD'),
@@ -430,7 +430,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
     newYear.forEach(year => {
       Array.apply(null, Array(4)).forEach((el, index) => {
         const data = {
-          name: `Quarter ${index + 1}`,
+          name: translate(`Quarter ${index + 1}`),
           year: year,
           dateFrom: moment().year(year).quarters(index + 1).startOf('quarters').format('YYYY-MM-DD'),
           dateTo: moment().year(year).quarters(index + 1).endOf('quarters').format('YYYY-MM-DD'),
@@ -619,7 +619,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                     )}
                 </Box>
                 <CalendarTodayIcon />
-                <MonthTypo>{data?.name}</MonthTypo>
+                <MonthTypo>{translate(data?.name)}</MonthTypo>
                 <MonthTypo>{data?.year}</MonthTypo>
               </Box>
             </div>

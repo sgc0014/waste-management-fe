@@ -78,7 +78,7 @@ const CollapseList = ({
               <Typography3
                 sx={{ fontWeight: 400, textTransform: "capitalize" }}
               >
-                {title ?? "Truck Disposals"}
+                {translate(title) ?? "Truck Disposals"}
               </Typography3>
             </Button>
             <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
@@ -104,7 +104,7 @@ const CollapseList = ({
                   borderRadius: "40px",
                 },
               }}
-              placeholder={"Search"}
+              placeholder={translate("Search")}
             />
           </Box>
           <Box
@@ -196,7 +196,7 @@ const CollapseList = ({
                 active={parentSelected}
                 sx={{ textTransform: "capitalize" }}
               >
-                {title}{" "}
+                {translate(title)}{" "}
                 <Typography1
                   component={"span"}
                   sx={{ fontWeight: 400 }}
