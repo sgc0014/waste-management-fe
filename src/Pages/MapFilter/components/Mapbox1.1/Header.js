@@ -88,8 +88,7 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
         <Grid item xs={4}>
           {selectedDate?.dateFrom && selectedDate?.dateTo && (
             <Typography variant="body2" color="text.secondary">
-              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
-              {moment(selectedDate?.dateTo).format('D MMM YYYY')}
+              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')}
             </Typography>
           )}
         </Grid>
@@ -443,7 +442,10 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
               </TabPanel>
               <TabPanel value={value} index={2}>
                 <VehicleRoute newVechiles={newVechiles} setPickDate={setPickDate}
-                  pickDate={pickDate} />
+                  pickDate={pickDate}
+                  setVechilesList={setVechilesList}
+                  vechilesList={vechilesList}
+                />
               </TabPanel>
               <TabPanel value={value} index={3}>
                 <ContainerRoute />

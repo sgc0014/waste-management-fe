@@ -6,12 +6,15 @@ import { useDispatch, useSelector } from 'react-redux'
 import pin from '../../../../assets/images/pin.svg'
 import route from '../../../../assets/images/route.svg'
 import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment';
-import { setAllFilter } from '../../../../Redux/Action/filterAction'
+import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
 
 
 
 function VehicleRoute({ newVechiles, setPickDate,
-  pickDate, }) {
+  pickDate,
+  setVechilesList,
+  vechilesList,
+}) {
   const dispatch = useDispatch()
   const [checked1, setchecked1] = useState(false)
   const [checked2, setchecked2] = useState(true)
@@ -36,10 +39,14 @@ function VehicleRoute({ newVechiles, setPickDate,
                 dispatch(
                   setAllFilter({
                     selectedDate: {
+                      name: '2023',
                       dateFrom: moment(newValue).format('YYYY-MM-DD'),
                       dateTo: moment(newValue).format('YYYY-MM-DD')
                     }
                   })
+                )
+                dispatch(
+                  filterStart()
                 )
               }}
               renderInput={(params) => <TextField {...params} />}
@@ -82,7 +89,7 @@ function VehicleRoute({ newVechiles, setPickDate,
           </Grid>
           <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
             <Grid container spacing={2}>
-              {newVechiles && newVechiles?.map(data => (
+              {vechilesList && vechilesList?.map(data => (
                 <>
                   <Grid item xs={6}>
                     <Box display={'flex'} flexDirection={'column'}>
