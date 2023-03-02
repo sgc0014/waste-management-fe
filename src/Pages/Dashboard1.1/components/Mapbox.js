@@ -21,7 +21,6 @@ import {
   Marker,
   MarkerClusterer,
   Polygon,
-  Polyline,
   useJsApiLoader
 } from '@react-google-maps/api';
 
@@ -301,8 +300,6 @@ export default function MapBox() {
   });
   const [allMarkers, setAllMarkers] = React.useState([]);
   const [selectedMarker, setSelectedMarker] = React.useState(null);
-  const [lineCoord, setLineCoord] = React.useState([]);
-
 
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
@@ -353,13 +350,10 @@ export default function MapBox() {
 
     setMap(map);
   };
-  let waypts = []
-  let waypts1 = []
 
   React.useEffect(() => {
     if (isLoaded && map !== null && !loading) {
       const bounds = new window.google.maps.LatLngBounds();
-      const directionsService = new window.google.maps.DirectionsService();
 
       if (stateCluster.length) {
         //only use bound for first time loading to avoid too much zoom in one marker
@@ -371,56 +365,11 @@ export default function MapBox() {
           })
 
         } else {
-          for (var i = 0, parts = [], max = 6 - 1; i < stateCluster.length; i = i + max)
-            parts.push(stateCluster.slice(i, i + max + 1));
-
           stateCluster.forEach((pos) => {
-            // if (waypts.length !== 6) {
-            //   waypts.push({
-            //     location: { lat: pos.lat, lng: pos.lng },
-            //     stopover: true,
-            //   });
-            // }
-            // if (waypts.length >= 6) {
-            //   waypts.push({
-            //     location: { lat: pos.lat, lng: pos.lng },
-            //     stopover: true,
-            //   });
-            // }
-
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
           });
-          for (var i = 0; i < parts.length; i++) {
-
-            // Waypoints does not include first station (origin) and last station (destination)
-            var waypoints = [];
-            for (var j = 1; j < parts[i].length - 1; j++)
-
-              waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng }, stopover: false });
-            // Service options
-            console.log("waypoints", waypoints)
-
-            // Send request
-            directionsService.route({
-              origin: parts[i][0],
-              destination: parts[i][parts[i].length - 1],
-              waypoints: waypoints,
-              optimizeWaypoints: true,
-              travelMode: window.google.maps.TravelMode.DRIVING,
-            },
-              (result, status) => {
-                if (status === window.google.maps.DirectionsStatus.OK) {
-                  const overViewCoords = result.routes[0].overview_path;
-                  setLineCoord([...lineCoord, overViewCoords])
-                } else {
-                  console.warn(`error fetching directions ${status}`);
-                }
-              });
-          }
-
           map.fitBounds(bounds);
           setFirstLoading(true)
-
         }
 
       }
@@ -611,15 +560,6 @@ export default function MapBox() {
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
         >
-          {lineCoord.length && <Polyline
-            path={lineCoord[0]}
-            geodesic={false}
-            options={{
-              strokeColor: '#38B44F',
-              strokeOpacity: 1,
-              strokeWeight: 7,
-            }}
-          />}
           <Box bgcolor={'white'} display={'flex'} justifyContent={'start'} p={'10px'}>
 
             {/* <PlacesWithStandaloneSearchBox handleGetCity={handleGetCity} isLoaded={isLoaded} /> */}

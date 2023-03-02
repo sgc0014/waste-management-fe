@@ -49,24 +49,15 @@ const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
   boxShadow: 'none'
 }));
 
-export default function VehicleList({ newVechiles, setNewVechiles }) {
-  const { selectedVechile, vechiles } = useSelector((state) => state.mapReducer);
+export default function VehicleList({ newVechiles, setNewVechiles,
+  setVechilesList,
+  vechilesList,
+}) {
+  const { selectedVechile, vechiles, plate_event } = useSelector((state) => state.mapReducer);
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState('panel1');
-  const [vechilesList, setVechilesList] = React.useState([]);
 
-
-  React.useEffect(() => {
-    if (vechiles) {
-      setVechilesList(vechiles?.map(el => {
-        return {
-          name: el,
-          show: selectedVechile.length === 0 || selectedVechile.find(data => data === el) ? true : false,
-        }
-      }))
-    }
-  }, [vechiles, selectedVechile])
 
 
 

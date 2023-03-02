@@ -27,7 +27,10 @@ import ContainerRoute from './ContainerRoute';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 
 
-function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles }) {
+function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles, setPickDate,
+  setVechilesList,
+  vechilesList,
+  pickDate, }) {
   return (
     <Grid
       container
@@ -41,7 +44,11 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
           <Typography level="h2" fontSize="lg" sx={{ mb: 0.5, }}>
             Map
           </Typography>
-          <MapFilter handleGetCity={handleGetCity} newVechiles={newVechiles} setNewVechiles={setNewVechiles} />
+          <MapFilter setPickDate={setPickDate}
+            pickDate={pickDate} handleGetCity={handleGetCity} newVechiles={newVechiles} setNewVechiles={setNewVechiles}
+            setVechilesList={setVechilesList}
+            vechilesList={vechilesList}
+          />
         </Box>
       </Grid>
       <Grid container spacing={3} item xs={9}>
@@ -124,7 +131,12 @@ const StyledTab = styled(Tab, {
   }
 }));
 
-export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity, newVechiles, setNewVechiles }) => {
+export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity, newVechiles, setNewVechiles,
+  setPickDate,
+  pickDate,
+  setVechilesList,
+  vechilesList,
+}) => {
   const dispatch = useDispatch()
   const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.mapReducer);
 
@@ -135,6 +147,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   const [selectedStateVechile, setSelectedStateVechile] = useState([]);
   const [personName, setPersonName] = useState([]);
   const [mapSearch, setMapSearch] = useState('')
+
 
   useEffect(() => {
     if (selectedCity) {
@@ -423,10 +436,14 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
               }
 
               <TabPanel value={value} index={1}>
-                <VehicleList newVechiles={newVechiles} setNewVechiles={setNewVechiles} />
+                <VehicleList newVechiles={newVechiles} setNewVechiles={setNewVechiles}
+                  setVechilesList={setVechilesList}
+                  vechilesList={vechilesList}
+                />
               </TabPanel>
               <TabPanel value={value} index={2}>
-                <VehicleRoute newVechiles={newVechiles} />
+                <VehicleRoute newVechiles={newVechiles} setPickDate={setPickDate}
+                  pickDate={pickDate} />
               </TabPanel>
               <TabPanel value={value} index={3}>
                 <ContainerRoute />
@@ -435,7 +452,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
 
 
           </Box>
-         
+
 
         </Drawer>
       </Box >

@@ -49,7 +49,7 @@ export const setFilter = (data) => {
     const authState = getState().authReducer;
     const filterState = getState().mapReducer;
     //add filter data to url
-    filterQueryParams(authState, filterState);
+    filterQueryParams(authState, filterState, false, getState);
 
 
   };
@@ -64,7 +64,7 @@ export const setAllFilter = (data) => {
     const authState = getState().authReducer;
     const filterState = getState().mapReducer;
     //add filter data to url
-    filterQueryParams(authState, filterState);
+    filterQueryParams(authState, filterState, false, getState);
 
 
   };
@@ -88,7 +88,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
 
   try {
     dispatch(fetchMarkerStart())
-    const queryParams = filterQueryParams(authState, filterState);
+    const queryParams = filterQueryParams(authState, filterState, false, getState);
 
     const { data } = await axios.get(`api/map_list`, {
       params: {
@@ -150,19 +150,36 @@ export const fetchCity = (data) => ({
 });
 export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
+  const filterState = getState().mapReducer;
+
 
   dispatch(fetchDefaultStart());
   try {
 
     const endpoint = 'http://150.136.100.81:8000/api/';
+    const queryParams = filterQueryParams(authState, filterState, false, getState);
 
-    const userFilterData = await axios.get(
-      endpoint + `user/user_live_data/`
-    );
+    const [userFilterData,] = await Promise.all([
+      axios.get(
+        endpoint + `user/user_live_data/`
+      ),
+
+    ])
+
     let city_list = [],
       zone_list = [],
       vechiles = [],
-      locations = [];
+      locations = [],
+      plate_event = [];
+    // if (vechileList?.data) {
+    //   const formattedValue = vechileList?.data.map(el => ({
+    //     ...el,
+    //     lat: el?.GPSLAT,
+    //     lng: el?.GPSLNG,
+
+    //   }))
+    //   plate_event = formattedValue
+    // }
 
     if (userFilterData?.data?.city_output) {
       city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
@@ -195,7 +212,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         locations,
         locationsData: userFilterData?.data?.location_output,
         zonesData: userFilterData?.data?.zone_output,
-        vss_plates: userFilterData?.data?.vss_plates
+        vss_plates: userFilterData?.data?.vss_plates,
+        plate_event
       })
     );
   } catch (error) {
@@ -204,26 +222,24 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   }
 };
 
-export const filterQueryParams = (authState, filterState, noQuery = false) => {
+export const filterQueryParams = (authState, filterState, noQuery = false, getState) => {
+ 
   const {
     zones,
     destinations,
     vechiles,
-    selectedDate,
     selectedCity,
     selectedZone,
     selectedVechile,
-
     selectedRange,
     selectLiftStatusOptions,
-
-    isFlexible,
+    group_by,
+    selectedDate, isFlexible,
     isDynamicDate,
     defaultDateTo,
     defaultDateFrom,
-    group_by,
-
   } = filterState;
+
 
   let queryParams = ({
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
@@ -286,43 +302,50 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
 export const filterStart = () => async (dispatch, getState) => {
   const filterState = getState().mapReducer;
+
   const authState = getState().authReducer;
 
   dispatch(filterBegin());
 
   try {
-    const queryParams = filterQueryParams(authState, filterState);
+    const queryParams = filterQueryParams(authState, filterState, false, getState);
 
+    const [vechileList] = await Promise.all([
 
-    const mapResponse = await axios.get(`api/bin_count_with_city`, {
-      params: {
-        ...queryParams,
-        page: 1,
-        offset: 100,
-        cid: authState?.AuthData?.user_id ?? undefined,
-        bin_type: undefined
-      }
-    })
+      axios.get(`api/plate_id_list_by_event_date`, {
+        params: {
+          occurence_from: queryParams?.occurence_from,
+          occurence_to: queryParams?.occurence_to,
+          cid: authState?.AuthData?.user_id ?? undefined,
+        }
+      })
+    ])
+    let plate_event = [];
+    if (vechileList?.data) {
+      const formattedValue = vechileList?.data.map(el => ({
+        ...el,
+        lat: Number(el?.LAT),
+        lng: Number(el?.LNG),
 
-
+      }))
+      plate_event = formattedValue
+    }
 
     const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
     const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
-    const finalData = mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
-      .map((el) => {
-        if (el?.GPSLAT_POLYGON !== null) {
-          return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
-        }
+    // const finalData = mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
+    //   .map((el) => {
+    //     if (el?.GPSLAT_POLYGON !== null) {
+    //       return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
+    //     }
 
-        const latLngData = array[randomNumber]
-        console.log('latLngData', latLngData, Number(latLngData?.lat), randomNumber)
+    //     const latLngData = array[randomNumber]
+    //     console.log('latLngData', latLngData, Number(latLngData?.lat), randomNumber)
 
-        return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
-      })
-    console.log('finalData', finalData)
+    //     return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
+    //   })
 
-    dispatch(fetchMapCluster(finalData));
-    console.log('fetchMapCluster', finalData)
+    // dispatch(fetchMapCluster(finalData));
 
 
     // filterState?.destinations
@@ -337,7 +360,7 @@ export const filterStart = () => async (dispatch, getState) => {
       : [];
 
     dispatch(fetchCity(cityPolygon));
-
+    dispatch(setAllFilter({ plate_event }))
 
   } catch (error) {
     console.log('error', error);

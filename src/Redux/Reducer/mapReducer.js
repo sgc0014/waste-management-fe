@@ -48,14 +48,23 @@ const initialState = {
   selectedMapLocation: [],
   stateMarkers: [],
   stateCluster: [],
+  plate_event: [],
   loading: false,
 
   cityPolygon: null,
   zonePolygon: null,
   cityData: [],
   mapLoading: false,
-  vssLoading:false,
-  group_by: { name: 'Vehicle', value: 'plate' }
+  vssLoading: false,
+  group_by: { name: 'Vehicle', value: 'plate' },
+  selectedRange: {
+    name: 'Last Year'
+  },
+  selectedDate: {
+    name: '2023',
+    dateFrom: '2023-02-14',
+    dateTo: '2023-02-14'
+  },
 
 };
 
