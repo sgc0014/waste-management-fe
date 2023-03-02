@@ -23,10 +23,10 @@ function Filter({ expand, toggleExpand,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
   stateSelectedLocation, setSelectedLocation,
-  
+
   handleFilter
 }) {
-  
+
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
     isFlexible, isDynamicDate,

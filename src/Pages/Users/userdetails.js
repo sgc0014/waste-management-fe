@@ -439,7 +439,7 @@ const UserDetails = () => {
                                                   <div className="profile_page_button">
                                                     <button
                                                       type="button"
-                                                      class="zone-btn-save btn"
+                                                      className="zone-btn-save btn"
                                                       onClick={() =>
                                                         handleUpdateUser()
                                                       }
@@ -448,7 +448,7 @@ const UserDetails = () => {
                                                     </button>
                                                     <button
                                                       type="button"
-                                                      class="delete_profile_button btn"
+                                                      className="delete_profile_button btn"
                                                       onClick={() =>
                                                         deleteModaSetShow(true)
                                                       }
@@ -581,7 +581,7 @@ const UserDetails = () => {
                                     <div className="profile_page_button">
                                       <button
                                         type="button"
-                                        class="zone-btn-save btn"
+                                        className="zone-btn-save btn"
                                         onClick={handleChangePassword}
                                       >
                                         Update
@@ -596,7 +596,7 @@ const UserDetails = () => {
                                       {(localStorage.getItem("role") === "admin" || localStorage.getItem("role") === "serviceProvider" || localStorage.getItem("role") === "serviceProviderAdminUser") &&
                                         (<button
                                           type="button"
-                                          class="zone-btn-save btn"
+                                          className="zone-btn-save btn"
                                           onClick={ResetPassword}
                                         >
                                           Reset Password
@@ -619,8 +619,8 @@ const UserDetails = () => {
                                   <div className="dashboard-table-box mt-0">
                                     <Row>
                                       <Col lg={12}>
-                                        <div class="security-options-heading">
-                                          <label class="form-label" for="">
+                                        <div className="security-options-heading">
+                                          <label className="form-label" for="">
                                             Login Sessions
                                           </label>
                                         </div>
@@ -662,8 +662,8 @@ const UserDetails = () => {
                                       <Col lg={12}>
                                         <div className="events">
                                           <div className="e_heading">
-                                            <div class="security-options-heading">
-                                              <label class="form-label" for="">
+                                            <div className="security-options-heading">
+                                              <label className="form-label" for="">
                                                 Events
                                               </label>
                                             </div>
