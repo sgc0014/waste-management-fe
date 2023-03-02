@@ -637,7 +637,7 @@ export default function MapBox() {
 
 
 
-          {polygons?.map((path) => (
+          {polygons && polygons?.map((path) => (
             <Polygon
               paths={path}
               options={{

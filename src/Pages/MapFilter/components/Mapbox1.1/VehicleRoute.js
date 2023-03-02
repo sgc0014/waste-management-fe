@@ -1,15 +1,24 @@
-import { Box, Checkbox, Divider, FormControlLabel, FormGroup, Grid, Typography } from '@mui/material'
+import { Box, Checkbox, Divider, FormControlLabel, FormGroup, Grid, TextField, Typography } from '@mui/material'
+import { DatePicker, LocalizationProvider, } from '@mui/x-date-pickers'
+import moment from 'moment'
 import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import pin from '../../../../assets/images/pin.svg'
 import route from '../../../../assets/images/route.svg'
+import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment';
+import { setAllFilter } from '../../../../Redux/Action/filterAction'
 
 
-function VehicleRoute({ newVechiles }) {
+
+function VehicleRoute({ newVechiles, setPickDate,
+  pickDate, }) {
+  const dispatch = useDispatch()
   const [checked1, setchecked1] = useState(false)
   const [checked2, setchecked2] = useState(true)
 
-  const { selectedVechile, vechiles } = useSelector((state) => state.filterReducer);
+  const { selectedVechile, vechiles, selectedDate: {
+    dateFrom
+  } } = useSelector((state) => state.mapReducer);
 
 
   return (
@@ -17,21 +26,27 @@ function VehicleRoute({ newVechiles }) {
       <Box>
 
         <Typography>Vehicle Route Visualization</Typography>
-        <Box p={'10px 15px'} display={'flex'} alignItems={'center'}>
+        <Box p={'18px 15px'} display={'flex'} alignItems={'center'}>
 
-          <FormGroup>
-            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'}
-              onChange={() => setchecked1(!checked1)}
-              checked={checked1} />} label={
-                <Box display={'flex'} alignItems={'center'} gap={'7px'}>
-                  <img src={pin} alt={'pin'} />
-                  <Typography sx={{ color: 'grey4.main', opacity: !checked1 ? 0.4 : 1 }} fontSize={'13px'}>Pins</Typography>
-
-                </Box>
-
-              } />
-          </FormGroup>
-          <FormGroup>
+          <LocalizationProvider dateAdapter={AdapterMoment}>
+            <DatePicker
+              label="Select date"
+              value={dateFrom}
+              onChange={(newValue) => {
+                dispatch(
+                  setAllFilter({
+                    selectedDate: {
+                      dateFrom: moment(newValue).format('YYYY-MM-DD'),
+                      dateTo: moment(newValue).format('YYYY-MM-DD')
+                    }
+                  })
+                )
+              }}
+              renderInput={(params) => <TextField {...params} />}
+              disableFuture
+            />
+          </LocalizationProvider>
+          {/* <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={checked2}
               onChange={() => setchecked2(!checked2)}
 
@@ -43,7 +58,7 @@ function VehicleRoute({ newVechiles }) {
               </Box>
 
             } />
-          </FormGroup>
+          </FormGroup> */}
         </Box>
 
         <Divider />
