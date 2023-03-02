@@ -87,26 +87,16 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
   }
   const handleShowHide = (show, name) => {
-
     const updatedList = vechilesList.map(vechile => {
       if (vechile?.name === name) {
         return { ...vechile, show: !vechile?.show }
       }
       return vechile
     })
-    if (show) {
+    console.log('updatedList', updatedList)
+    setVechilesList(updatedList)
 
-      // setVechilesList(updatedList)
-      dispatch(setAllFilter({
-        selectedVechile: updatedList.filter(el => el?.show === true).map(data => data?.name)
-      }))
-    } else {
-      dispatch(setAllFilter({
-        selectedVechile: updatedList.filter(el => el?.show === false).map(data => data?.name)
-      }))
 
-    }
-    dispatch(filterStart())
 
   }
 
