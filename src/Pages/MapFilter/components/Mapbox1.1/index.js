@@ -270,6 +270,18 @@ const CustomMarker1 = (props) => {
 
 const CityMarker = (props) => {
   const { lat, lng, data, handleClick } = props;
+  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
+
+
+
+  const handleMouseOver = (e) => {
+    setShowInfoWindow(data?.PLATE_ID);
+  };
+  const handleMouseExit = (e) => {
+    setShowInfoWindow(null);
+  };
+
+
   console.log("data", data)
   const svg = `
   <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -280,6 +292,8 @@ const CityMarker = (props) => {
   return (
     <Marker
       position={{ lat, lng }}
+      onMouseOver={handleMouseOver}
+      onMouseOut={handleMouseExit}
       onClick={() => {
         handleClick(data)
       }}
@@ -290,17 +304,35 @@ const CityMarker = (props) => {
       }
       }
     >
+      {(showInfoWindow === data?.PLATE_ID) && (
+        <InfoWindow
+          visible={(showInfoWindow === data?.PLATE_ID)}
+
+          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+
+        >
+          <table>
+            <tr>
+              <th>
+                <StyledTypo>Truck No</StyledTypo>
+              </th>
+              <td>
+                <Content>{data?.PLATE_ID}</Content>
+              </td>
+            </tr>
+          </table>
+        </InfoWindow>
+      )}
+
     </Marker>
   );
 };
 
 const VechileMarker = (props) => {
-  const { lat, lng, data: { name }, setSingleVehicleMode, singleVehicleMode, handleClick } = props;
+  const { lat, lng, data: { name }, handleClick } = props;
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-  const [finalData, setFinalData] = React.useState(null);
 
 
-  const [loading, setLoading] = React.useState(false);
 
   const handleMouseOver = (e) => {
     setShowInfoWindow(name);
@@ -339,7 +371,16 @@ const VechileMarker = (props) => {
           options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
 
         >
-          <StyledTypo>{name}</StyledTypo>
+          <table>
+            <tr>
+              <th>
+                <StyledTypo>Truck No</StyledTypo>
+              </th>
+              <td>
+                <Content>{name}</Content>
+              </td>
+            </tr>
+          </table>
 
         </InfoWindow>
       )}
@@ -407,12 +448,12 @@ export default function Index() {
         return {
           ...el,
           name: el?.PLATE_ID,
-          show: selectedVechile.length === 0 || selectedVechile.find(data => data === el) ? true : false,
+          show: plate_event.length === 0 || plate_event.find(data => data === el) ? true : false,
 
         }
       }))
     }
-  }, [plate_event, selectedVechile])
+  }, [plate_event])
 
   React.useEffect(() => {
     let interval;
@@ -741,6 +782,8 @@ export default function Index() {
               </>
               :
               <>
+                {console.log("vechilesList", vechilesList, vechilesList?.filter(el => el?.show))}
+
                 {
                   vechilesList && vechilesList?.filter(el => el?.show).map(mark => (
                     <CityMarker
