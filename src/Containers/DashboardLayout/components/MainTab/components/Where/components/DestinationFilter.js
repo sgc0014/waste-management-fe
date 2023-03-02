@@ -26,6 +26,7 @@ import darkBar from '../../../../../../../assets/images/darkBar.svg';
 import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
 import successCharger from '../../../../../../../assets/images/successCharger.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
+import { translate} from '../../../../../../../helpers/common';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -389,7 +390,7 @@ const FavoriteHeader = ({ favoriteList }) => {
       pb={'20px'}
       gap={'21px'}
     >
-      <Typography3>Your Favorites {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
+      <Typography3>{translate("Your Favorites")} {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
 
     </Box>
   );
@@ -409,8 +410,8 @@ const CitySection = ({
         options={destinations}
         value={searchCity}
         setValue={setSearchCity}
-        header={'Select city'}
-        buttonText={'Select All'}
+        header={translate('Select city')}
+        buttonText={translate('Select All')}
         handleSelectAll={handleSelectAll}
       />
       <Grid
@@ -499,7 +500,7 @@ const CitySection = ({
       </Grid>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedCity.length} City selected : {selectedCity?.join(',')}
+          {selectedCity.length} {translate("City selected")} : {selectedCity?.join(',')}
         </Typography5>
       </Box>
     </Fragment>
@@ -519,7 +520,7 @@ const ZoneSection = ({
         value={searchZone}
         setValue={setSearchZone}
         flexDirection={'column'}
-        header={'Select Zone'}
+        header={translate('Select Zone')}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedZone}
@@ -599,7 +600,7 @@ const ZoneSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedZone.length} Zone selected : {selectedZone?.join(',')}
+          {selectedZone.length} {translate("Zone selected")} : {selectedZone?.join(',')}
         </Typography5>
       </Box>
     </Fragment>
@@ -620,7 +621,7 @@ const VehicleSection = ({
         value={searchVechile}
         setValue={setSearchVechile}
         flexDirection={'column'}
-        header={'Select Location'}
+        header={translate('Select Location')}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedVechile}
@@ -707,7 +708,7 @@ const VehicleSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedVechile.length} Location selected :{' '}
+          {selectedVechile.length} {translate("Location selected")} :{' '}
           {selectedVechile?.join(',')}
         </Typography5>
       </Box>
@@ -726,22 +727,22 @@ const DestinationHeader = ({
 }) => {
   return (
     <Box
-      display={'flex'}
+      display={"flex"}
       alignItems="center"
-      width={'100%'}
-      justifyContent={'space-between'}
-      pb={'20px'}
+      width={"100%"}
+      justifyContent={"space-between"}
+      pb={"20px"}
     >
       <Box
-        display={'flex'}
-        alignItems={'center'}
-        flexWrap={'wrap'}
-        flexDirection={flexDirection ?? 'row'}
-        gap={'2px'}
+        display={"flex"}
+        alignItems={"center"}
+        flexWrap={"wrap"}
+        flexDirection={flexDirection ?? "row"}
+        gap={"2px"}
       >
         <Typography3>{header}</Typography3>
         <Button
-          sx={{ padding: 0, marginTop: flexDirection ? '-10px' : '0' }}
+          sx={{ padding: 0, marginTop: flexDirection ? "-10px" : "0" }}
           variant="text"
           onClick={() =>
             handleSelectAll(
@@ -751,13 +752,15 @@ const DestinationHeader = ({
           }
         >
           <Typography5 sx={{ padding: 0 }}>
-            {selected.length === options.length ? 'Deselect All' : 'Select All'}
+            {selected.length === options.length
+              ? translate("Deselect All")
+              : translate("Select All")}
           </Typography5>
         </Button>
       </Box>
 
       <TextField
-        sx={{ maxWidth: '160px' }}
+        sx={{ maxWidth: "160px" }}
         value={value}
         onChange={(e) => {
           setValue(e.target.value);
@@ -769,10 +772,11 @@ const DestinationHeader = ({
             </InputAdornment>
           ),
           style: {
-            height: '33px'
-          }
+            height: "33px",
+          },
         }}
-        placeholder={header ?? 'Search'}
+        // placeholder={header && translate("Search")}
+        placeholder={translate("Search")}
       />
     </Box>
   );

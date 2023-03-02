@@ -20,6 +20,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 import { useDispatch, useSelector } from 'react-redux';
 import { favoriteDashboard, filterStart } from '../../../Redux/Action/filterAction';
+import { translate } from '../../../helpers/common';
 
 
 
@@ -48,7 +49,7 @@ function SimpleDialog(props) {
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'31px 29px 19px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>{type === 'filter' ? 'Save to favorite Power Filter' : 'Save to Favorite Dashboard'}</Typography>
+          <Typography>{type === 'filter' ? translate('Save to favorite Power Filter') : translate('Save to Favorite Dashboard')}</Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>
@@ -60,10 +61,10 @@ function SimpleDialog(props) {
           flexDirection={'column'}
           gap={'10px'}
         >
-          <Typography>{type === 'filter' ? 'Filter' : 'Dashboard'} Name</Typography>
+          <Typography>{type === 'filter' ? translate('Filter') : translate('Dashboard')} {translate("Name")}</Typography>
           <Box display={'flex'} gap={'10px'}>
             <StyledTextField
-              placeholder="Favorite"
+              placeholder={translate("Favorite")}
               value={favoriteName}
               onChange={(e) => {
                 setFavoriteName(e.target.value)
@@ -83,7 +84,7 @@ function SimpleDialog(props) {
               }}
               disabled={loading}
             >
-              Save
+              {translate("Save")}
             </Button>
           </Box>
 

@@ -23,6 +23,7 @@ import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import ReactFC from 'react-fusioncharts';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, onClickChart, onClickChart1, setAllFilter, setFilter } from '../../Redux/Action/filterAction';
+import { translate } from '../../helpers/common';
 
 
 // Resolves charts dependancy
@@ -234,10 +235,10 @@ export default function MultilevelPieChart({
 
       >
         <Box sx={{ p: 1 }}>
-          <MuiTypography sx={{ p: 2 }}>Filter Option</MuiTypography>
+          <MuiTypography sx={{ p: 2 }}>{translate("Filter Option")}</MuiTypography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>
+            <FormLabel>{filterTitle ?? translate('Select Graph')}</FormLabel>
             <Select
               multiple
               displayEmpty
@@ -280,7 +281,7 @@ export default function MultilevelPieChart({
               sx={{ ml: 'auto' }}
               onClick={handleResetFilter}
             >
-              Reset
+              {translate("Reset")}
             </Button>
             <Button
               variant="contained"
@@ -291,7 +292,7 @@ export default function MultilevelPieChart({
               onClick={handleSave}
               disabled={!!personName.length ? false : true}
             >
-              Apply
+              {translate("Apply")}
             </Button>
           </Box>
         </Box>

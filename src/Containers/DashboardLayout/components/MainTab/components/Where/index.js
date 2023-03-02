@@ -17,6 +17,7 @@ import styles from '../../../../layout.module.css';
 import { inWords } from '../../../../../../Helper';
 import DestinationFilter from './components/DestinationFilter';
 import Wrapper from '../Wrapper';
+import { translate } from '../../../../../../helpers/common';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -90,50 +91,53 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             onClick={() => {
               toggleExpand();
               setTimeout(() => {
-                setActiveTab('where');
+                setActiveTab("where");
               }, 200);
             }}
-            position={'relative'}
+            position={"relative"}
             sx={{}}
             className={styles.box}
           >
-            <Typography color="black">Where</Typography>
+            <Typography color="black">{translate("Where")}</Typography>
           </Box>
         ) : (
           <Box
             onClick={() => {
-              setActiveTab('where');
+              setActiveTab("where");
             }}
-            position={'relative'}
+            position={"relative"}
             className={clsx(styles.normalBox, {
-              [styles.active]: activeTab === 'where'
+              [styles.active]: activeTab === "where",
             })}
           >
-            <Typography1 color="black">Destination</Typography1>
-            {activeTab === 'where' ? (
+            <Typography1 color="black">{translate("Destination")}</Typography1>
+            {activeTab === "where" ? (
               <Typography2 color="black">
-                {inWords(selectedCity.length)} ({selectedCity.length}) City,{' '}
-                {inWords(selectedZone.length)} ({selectedZone.length}) Zone,{' '}
+                {inWords(selectedCity.length)} ({selectedCity.length}) {translate("City")},{" "}
+                {inWords(selectedZone.length)} ({selectedZone.length}) {translate("Zone")},{" "}
                 {inWords(selectedLocation.length)} ({selectedLocation.length})
-                Location
+                {translate("Location")}
               </Typography2>
             ) : (
-              <Typography1 color="black">{'Search Destination'}</Typography1>
+              <Typography1 color="black">{translate("Search Destination")}</Typography1>
             )}
           </Box>
         )}
 
         <Wrapper
           placement="bottom-start"
-          transformOrigin='left bottom'
-          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'where'}
+          transformOrigin="left bottom"
+          expand={expand}
+          activeTab={activeTab}
+          anchorRef={anchorRef}
+          activeValue={"where"}
         >
           <Box
             component={Paper}
-            p={'22px 24px'}
-            sx={{ borderRadius: '30px' }}
-            boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-            width={'1107px'}
+            p={"22px 24px"}
+            sx={{ borderRadius: "30px" }}
+            boxShadow={"0px 4px 6px rgba(0, 0, 0, 0.08)"}
+            width={"1107px"}
           >
             <DestinationFilter
               selectedCity={selectedCity}
@@ -153,9 +157,8 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             {/* <ResetButton handleReset={handleReset} /> */}
           </Box>
         </Wrapper>
-
-      </Box >
-    </div >
+      </Box>
+    </div>
   );
 }
 

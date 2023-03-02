@@ -37,6 +37,7 @@ import DeleteLocationTypeModel from './DeleteLocationModel';
 import FilterLocationTypeModel from "./FilterLocationTypeModel";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import { isEmpty } from 'lodash';
+import { translate } from "../../helpers/common";
 
 let PageSize = 10;
 function LocationTypes() {
@@ -296,7 +297,7 @@ function LocationTypes() {
                           setVisibilityFilterModel(!visibilityFilterModel)
                         }
                       >
-                        <HiFilter /> Filter
+                        <HiFilter /> {translate("Filter")}
                       </Button>
                       {visibilityFilterModel && (
                         <FilterLocationTypeModel
@@ -319,7 +320,8 @@ function LocationTypes() {
                     {visibilityDeleteButton ? (
                       <div className="delete-items">
                         <div>
-                          <span>{selectedLocationTypeCount}</span> Selected
+                          <span>{selectedLocationTypeCount}</span>{" "}
+                          {translate("Selected")}
                         </div>
                         <Button
                           className="btn-delete"
@@ -328,7 +330,7 @@ function LocationTypes() {
                             setVisibilityDeleteAllLocationTypeModal(true);
                           }}
                         >
-                          Delete Selected
+                          {translate("Delete Selected")}
                         </Button>
                       </div>
                     ) : (
@@ -340,26 +342,29 @@ function LocationTypes() {
                               setVisibilityLocationGroupModal(true);
                             }}
                             icon={addIconColor}
-                            name="Add Group Type"
+                            name={translate("Add Group Type")}
                           />
                         )}
 
                         {CheckIsItAccessible("add", "location") && (
                           <CustomizedButton
                             icon={addIconColor}
-                            name="Add Location"
+                            name={translate("Add Location")}
                             onClick={() => {
                               setVisibilityFilterModel(false);
                               setVisibilityAddLocationModel(true);
                               setTypeModalStatus(false);
-                              CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+                              CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && dispatch(getAllCustomerNamesList());
                             }}
                           />
                         )}
                         {CheckIsItAccessible("add", "locationtype") ? (
                           <CustomizedButton
                             icon={addIconColor}
-                            name="Add Location Type"
+                            name={translate("Add Location Type")}
                             className="btn btn-fill"
                             onClick={() =>
                               setVisibilityAddLocationTypeModal(true)
@@ -385,12 +390,12 @@ function LocationTypes() {
                             }
                           />
                         </th>
-                        <th>Location Type Name</th>
-                        <th>Attribute(opt.)</th>
-                        <th>DESCRIPTION</th>
-                        <th>CREATED BY</th>
-                        <th>CREATED AT</th>
-                        <th>Actions</th>
+                        <th>{translate("Location Type Name")}</th>
+                        <th>{translate("Attribute(opt.)")}</th>
+                        <th>{translate("DESCRIPTION")}</th>
+                        <th>{translate("CREATED BY")}</th>
+                        <th>{translate("CREATED AT")}</th>
+                        <th>{translate("Actions")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -442,59 +447,59 @@ function LocationTypes() {
                                       variant=""
                                       id="dropdown-basic"
                                     >
-                                      Action
+                                      {translate("Action")}
                                     </Dropdown.Toggle>
                                     <Dropdown.Menu>
                                       {CheckIsItAccessible(
                                         "view",
                                         "locationtype"
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              setVisibilityViewLocationTypeModal(
-                                                true
-                                              );
-                                              setLocationTypeDetailsForView(data);
-                                            }}
-                                          >
-                                            View
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            setVisibilityViewLocationTypeModal(
+                                              true
+                                            );
+                                            setLocationTypeDetailsForView(data);
+                                          }}
+                                        >
+                                          {translate("View")}
+                                        </Dropdown.Item>
+                                      )}
                                       {CheckIsItAccessible(
                                         "change",
                                         "locationtype"
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              setLocationTypeDetailsForEdit(data);
-                                              setVisibilityEditLocationTypeModal(
-                                                true
-                                              );
-                                            }}
-                                          >
-                                            Edit
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            setLocationTypeDetailsForEdit(data);
+                                            setVisibilityEditLocationTypeModal(
+                                              true
+                                            );
+                                          }}
+                                        >
+                                          {translate("Edit")}
+                                        </Dropdown.Item>
+                                      )}
                                       {CheckIsItAccessible(
                                         "delete",
                                         "locationtype"
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              setVisibilityDeleteLocationTypeModal(
-                                                true
-                                              );
-                                              setLocationTypeDetailsForDelete(
-                                                data
-                                              );
-                                            }}
-                                          >
-                                            Delete
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            setVisibilityDeleteLocationTypeModal(
+                                              true
+                                            );
+                                            setLocationTypeDetailsForDelete(
+                                              data
+                                            );
+                                          }}
+                                        >
+                                          {translate("Delete")}
+                                        </Dropdown.Item>
+                                      )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>
@@ -506,7 +511,7 @@ function LocationTypes() {
                         <tr>
                           <td colSpan="7">
                             <div className="no-record-found">
-                              <p>no record found</p>
+                              <p>{translate("no record found")}</p>
                             </div>
                           </td>
                         </tr>
@@ -564,8 +569,7 @@ function LocationTypes() {
             )}
           </Col>
           <Col lg={12}>
-            {
-              visibilityAddLocationTypeModel &&
+            {visibilityAddLocationTypeModel && (
               <AddLocationTypeModal
                 visibility={visibilityAddLocationTypeModel}
                 onHide={() => {
@@ -586,9 +590,8 @@ function LocationTypes() {
                   setVisibilityAddLocationTypeModel(false);
                   setAddLocationTypeModelBase("");
                 }}
-
               />
-            }
+            )}
           </Col>
           {/* Add Group Model */}
         </Container>

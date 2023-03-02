@@ -8,6 +8,7 @@ import { useSelector } from 'react-redux'
 
 import ResetButton from '../../ResetButton'
 import CollapseList from './CollapseList'
+import { translate } from '../../../../../../../helpers/common'
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'active'
@@ -54,7 +55,7 @@ const SourceComponent = ({
         handleRemoveData={handleRemoveVechile}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Truck Disposals'}
+        title={translate('Truck Disposals')}
         handleSetTab={handleSetTab}
         data={vechiles}
         handleAddParentData={() => { }}
