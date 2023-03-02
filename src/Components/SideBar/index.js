@@ -28,6 +28,8 @@ import listicon7 from "../../../src/assets/images/car.svg";
 import listicon8 from "../../../src/assets/images/objects.svg";
 import listicon9 from "../../../src/assets/images/cities.svg";
 import setting from "../../assets/images/settings.svg";
+import rightSideCaret from "../../assets/images/right-side-caret.svg";
+
 import accountcircle from "../../assets/images/account_circle.svg";
 import basic_setup from "../../assets/images/basic_setup.png";
 import contractsIcon from "../../assets/images/Contracts.svg";
@@ -61,6 +63,7 @@ import avatar from "../../assets/images/Frame.svg";
 import ConfrimModal from "../ConfirmModal/ConfirmModal";
 import { toast } from "react-toastify";
 import { handleChangeSidebar } from "../../Redux/Action/uiAction";
+import { margin } from "@mui/system";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -103,6 +106,7 @@ const SideBar = () => {
   const [confrimModalTitle, setConfirmModalTitle] = useState("");
   const [confrimModalMsg, setConfirmModalMsg] = useState("");
   const [FilteredContracts, setFilteredContracts] = useState([]);
+  const [showLanguagePopup, setLanguagesPopup] = useState(false);
 
   var profileImage = userProfile?.profile_image
     ? process.env.REACT_APP_FILE_URL + userProfile?.profile_image
@@ -499,10 +503,10 @@ const SideBar = () => {
                                       <div
                                         key={index}
                                         className={`${showAddNewContract &&
-                                            currentlySelectedContract?.id ===
-                                            data?.id
-                                            ? "active"
-                                            : ""
+                                          currentlySelectedContract?.id ===
+                                          data?.id
+                                          ? "active"
+                                          : ""
                                           } contract-main d-flex align-items-center`}
                                       >
                                         <div
@@ -661,6 +665,53 @@ const SideBar = () => {
                                   >
                                     General Settings
                                   </div>
+                                </li>
+                                <li style={{ position: "relative" }}>
+                                  <div style={{
+                                    display: "flex",
+                                    justifyContent: "space-between",
+                                    cursor: "pointer"
+                                  }}
+                                    onClick={() => {
+                                      setLanguagesPopup(!showLanguagePopup);
+                                    }}>
+                                    Language Selection
+                                    <img src={rightSideCaret} alt="settingIcon" />
+                                  </div>
+                                  {
+                                    (showLanguagePopup)
+                                    &&
+                                    <div style={{
+                                      backgroundColor: "white",
+                                      position: "absolute",
+                                      left: "100%",
+                                      top: 0,
+                                      display: "block",
+                                      width: "136px",
+                                      padding: "0px",
+                                      margin: "0px"
+                                    }}>
+                                      <ul style={{ listStyle: "none", }}>
+                                        <li style={{ cursor: "pointer" }}>
+                                          <div onClick={() => {
+                                            localStorage.setItem("language", "he");
+                                            window.location.reload();
+                                          }}>
+                                            Hebrew
+                                          </div>
+                                        </li>
+                                        <li style={{ cursor: "pointer" }}>
+                                          <div onClick={() => {
+                                            localStorage.setItem("language", "en");
+                                            window.location.reload();
+                                          }}>
+                                            English
+                                          </div>
+                                        </li>
+                                        {/* <li><div>Espanol</div></li> */}
+                                      </ul>
+                                    </div>
+                                  }
                                 </li>
                               </ul>
                             </div>
