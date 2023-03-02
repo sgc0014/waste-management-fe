@@ -21,7 +21,7 @@ import axios1 from '../../../../axiosConfig1';
 // import Test from '../../../../assets/images/Marker.png';
 import Header from './Header';
 import { isEmpty } from 'lodash';
-import { Avatar, Tooltip } from '@mui/material';
+import { Avatar, CircularProgress, Tooltip } from '@mui/material';
 import moment from 'moment';
 import { Image } from '@mui/icons-material';
 import { fetchMarker, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
@@ -320,6 +320,14 @@ const CityMarker = (props) => {
                 <Content>{data?.PLATE_ID}</Content>
               </td>
             </tr>
+            <tr>
+              <th>
+                <StyledTypo>Lift Count</StyledTypo>
+              </th>
+              <td>
+                <Content>{data?.LIFT_COUNT}</Content>
+              </td>
+            </tr>
           </table>
         </InfoWindow>
       )}
@@ -431,7 +439,6 @@ export default function Index() {
     selectedDate,
     selectedMeasures,
     stateCluster,
-    mapLoading,
     vss_plates,
     plate_event,
     selectedDate: {
@@ -507,6 +514,7 @@ export default function Index() {
   }, [zoom]);
 
   const [lineCoord, setLineCoord] = React.useState([]);
+  const [mapLoading, setMapLoading] = React.useState(false);
 
 
 
@@ -648,73 +656,81 @@ export default function Index() {
   };
   const authState = useSelector(state => state.authReducer)
   const handleVehicleClick = async (vehicle) => {
-    setSingleVehicleMode(vehicle)
-    const { data: mapRoute } = await axios1.get(`/api/event_route`, {
-      params: {
+    setMapLoading(true)
+    try {
+      setSingleVehicleMode(vehicle)
+      const { data: mapRoute } = await axios1.get(`/api/event_route`, {
+        params: {
 
-        cid: authState?.AuthData?.user_id ?? undefined,
-        occurence_from: dateFrom,
-        occurence_to: dateFrom,
-        plate_id_list: `'${vehicle}'`
+          cid: authState?.AuthData?.user_id ?? undefined,
+          occurence_from: dateFrom,
+          occurence_to: dateFrom,
+          plate_id_list: `'${vehicle}'`
 
-      }
-    })
-    // const { data: eventStart } = await axios1.get(`/api/event_start_point`, {
-    //   params: {
+        }
+      })
+      // const { data: eventStart } = await axios1.get(`/api/event_start_point`, {
+      //   params: {
 
-    //     cid: authState?.AuthData?.user_id ?? undefined,
-    //     occurence_from: pickDate,
-    //     occurence_to: pickDate,
-    //     plate_id_list: `'${vehicle}'`
+      //     cid: authState?.AuthData?.user_id ?? undefined,
+      //     occurence_from: pickDate,
+      //     occurence_to: pickDate,
+      //     plate_id_list: `'${vehicle}'`
 
-    //   }
-    // })
+      //   }
+      // })
 
-    const formattedMapRoute = mapRoute.map(el => ({
-      lat: Number(el?.LAT),
-      lng: Number(el?.LNG)
-    }))
+      const formattedMapRoute = mapRoute.map(el => ({
+        lat: Number(el?.LAT),
+        lng: Number(el?.LNG)
+      }))
 
-    setAllMarkers(formattedMapRoute)
+      setAllMarkers(formattedMapRoute)
 
-    for (var i = 0, parts = [], max = 6 - 1; i < formattedMapRoute.length; i = i + max)
-      parts.push(formattedMapRoute.slice(i, i + max + 1));
+      for (var i = 0, parts = [], max = 6 - 1; i < formattedMapRoute.length; i = i + max)
+        parts.push(formattedMapRoute.slice(i, i + max + 1));
 
-    const directionsService = new window.google.maps.DirectionsService();
+      const directionsService = new window.google.maps.DirectionsService();
 
-    for (var i = 0; i < parts.length; i++) {
+      for (var i = 0; i < parts.length; i++) {
 
-      // Waypoints does not include first station (origin) and last station (destination)
-      var waypoints = [];
-      for (var j = 1; j < parts[i].length - 1; j++)
+        // Waypoints does not include first station (origin) and last station (destination)
+        var waypoints = [];
+        for (var j = 1; j < parts[i].length - 1; j++)
 
-        waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng }, stopover: false });
-      // Service options
+          waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng }, stopover: false });
+        // Service options
 
-      // Send request
-      directionsService.route({
-        origin: parts[i][0],
-        destination: parts[i][parts[i].length - 1],
-        waypoints: waypoints,
-        optimizeWaypoints: true,
-        travelMode: window.google.maps.TravelMode.DRIVING,
-      },
-        (result, status) => {
-          setZoom(15);
-          setCenter({
-            lat: formattedMapRoute[0]?.lat,
-            lng: formattedMapRoute[0]?.lng
-          })
-
-          if (status === window.google.maps.DirectionsStatus.OK) {
-            const overViewCoords = result.routes[0].overview_path;
-            setLineCoord(prev => {
-              return [...prev, ...overViewCoords]
+        // Send request
+        directionsService.route({
+          origin: parts[i][0],
+          destination: parts[i][parts[i].length - 1],
+          waypoints: waypoints,
+          optimizeWaypoints: true,
+          travelMode: window.google.maps.TravelMode.DRIVING,
+        },
+          (result, status) => {
+            setZoom(15);
+            setCenter({
+              lat: formattedMapRoute[0]?.lat,
+              lng: formattedMapRoute[0]?.lng
             })
-          } else {
-            console.warn(`error fetching directions ${status}`);
-          }
-        });
+
+            if (status === window.google.maps.DirectionsStatus.OK) {
+              const overViewCoords = result.routes[0].overview_path;
+              setLineCoord(prev => {
+                return [...prev, ...overViewCoords]
+              })
+            } else {
+              console.warn(`error fetching directions ${status}`);
+            }
+          });
+      }
+      setMapLoading(false)
+
+    } catch {
+      setMapLoading(false)
+
     }
 
 
@@ -746,6 +762,22 @@ export default function Index() {
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
         >
+          {mapLoading && (
+            <Box
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                background: '#fff',
+                zIndex: 999,
+                background: 'rgba(0, 0, 0, 0.5)',
+                display: 'flex'
+                , justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
+              <CircularProgress />
+            </Box>
+          )}
 
           {
             singleVehicleMode ?
@@ -782,7 +814,6 @@ export default function Index() {
               </>
               :
               <>
-                {console.log("vechilesList", vechilesList, vechilesList?.filter(el => el?.show))}
 
                 {
                   vechilesList && vechilesList?.filter(el => el?.show).map(mark => (
