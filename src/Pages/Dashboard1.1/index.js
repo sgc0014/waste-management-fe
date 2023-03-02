@@ -27,14 +27,14 @@ function AverageChart(props) {
     currentValue === 'Average Bin' ? averageBin : averageLift;
   return (
     <BarChart
-      title="Avg"
+      title={translate("Avg")}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
       data={_.chain(final).orderBy('value', 'desc').value()}
-      currentValue={currentValue}
+      currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={['Average Bin', 'Average Lift']}
+      options={[translate('Average Bin'), translate('Average Lift')]}
       filterByType={true}
       name={name}
 
@@ -69,9 +69,9 @@ function VechileChart(props) {
       filter="Last Week"
       chartConfig={chartSource.chart}
       data={_.chain(final).orderBy('value', 'desc').value()}
-      currentValue={currentValue}
+      currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={['Bins Collected', 'Lift Completed', 'Working Days', 'Working Hours']}
+      options={[translate('Bins Collected'), translate('Lift Completed'), translate('Working Days'), translate('Working Hours')]}
       dateFilter
       name={name}
 
@@ -103,12 +103,11 @@ function TotalChart(props) {
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy('VALUE', 'desc').value()}
-      currentValue={currentValue}
+      data={_.chain(final).orderBy("VALUE", "desc").value()}
+      currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={['Active', 'InActive']}
+      options={[translate("Active"), translate("InActive")]}
       name={name}
-
     />
   );
 }

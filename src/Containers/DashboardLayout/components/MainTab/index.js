@@ -159,7 +159,7 @@ function MainTab({ toggleExpand, expand,
                 : translate("Add to Favorites")}
             </Typography1>
           </FavoriteButton>
-          <Form.Select
+          {/* <Form.Select
             onChange={(e) => {
               localStorage.setItem("language", e?.target?.value);
               window.location.reload();
@@ -181,7 +181,7 @@ function MainTab({ toggleExpand, expand,
             >
               עברית
             </option>
-          </Form.Select>
+          </Form.Select> */}
         </Box>
       </div>
     </Box>
