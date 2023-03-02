@@ -68,7 +68,7 @@ const GeneralSettings = () => {
   const [countryOptions, setCountryOptions] = useState([]);
   const [CompanyTimezone, setCompanyTimezone] = useState("");
   const [timezoneOptions, setTimezoneOptions] = useState([]);
-  const [companyData, setCompanyData]= useState({});
+  const [companyData, setCompanyData] = useState({});
   const [stateOptions, setStateOptions] = useState([]);
   const [cityOptions, setCityOptions] = useState([]);
   const [intial, setInitial] = useState(true);
@@ -123,7 +123,6 @@ const GeneralSettings = () => {
   }, [CompanyCountry]);
 
   useEffect(() => {
-    console.log({ role: localStorage.getItem("role"), MyContracts });
     if (Object.keys(MyContracts).includes("id") && intial) {
       !isAdmin && setCompanyName(MyContracts?.contract_name);
       dispatch(GetContractGeneralSetting(MyContracts.id));

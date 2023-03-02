@@ -50,7 +50,7 @@ export default function FilterLocationModel(props) {
               <option value="">Select Created By</option>
               {props?.createdByLocationList?.map((data, key) => (
                 <option key={key} value={data?.id}>
-                  {data?.username}
+                  {data?.created_by}
                 </option>
               ))}
             </Form.Select>

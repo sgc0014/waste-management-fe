@@ -949,7 +949,7 @@ function VehicleGroups() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Zone</Form.Label>
                           <CustomMultiSelect
@@ -962,7 +962,7 @@ function VehicleGroups() {
                             disable={ActionType === "view"}
                           />
                         </Form.Group>
-                      </Col>
+                      </Col> */}
 
                       {/* <p className="model-fields-title mt-4">Driver Information</p>
                       <Col lg={6}>

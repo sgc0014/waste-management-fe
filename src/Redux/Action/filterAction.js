@@ -24,6 +24,8 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
+  FETCH_VSS_DATA_START,
+  FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -226,7 +228,6 @@ export const fetchCity = (data) => ({
   type: FETCH_CITY_POLYGON,
   payload: data
 });
-
 export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
 
@@ -273,7 +274,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         cityData: userFilterData?.data?.city_output,
         locations,
         locationsData: userFilterData?.data?.location_output,
-        zonesData: userFilterData?.data?.zone_output
+        zonesData: userFilterData?.data?.zone_output,
+        vss_plates: userFilterData?.data?.vss_plates
       })
     );
   } catch (error) {
@@ -639,7 +641,7 @@ export const fetchAverageFilterData =
           : selectedRange?.name?.toLowerCase()?.includes('month') ?
             moment(filterState?.selectedDate?.dateFrom).startOf('month').format('YYYY-MM-DD') :
             selectedRange?.name?.toLowerCase()?.includes('week') ?
-              moment(filterState?.selectedDate?.dateFrom).startOf('isoWeek').format('YYYY-MM-DD')
+              moment(filterState?.selectedDate?.dateFrom).startOf('week').format('YYYY-MM-DD')
               :
               moment(filterState?.selectedDate?.dateFrom).startOf('quarter').format('YYYY-MM-DD')
         const dTo = selectedRange?.name?.toLowerCase()?.includes('year') ?
@@ -647,7 +649,7 @@ export const fetchAverageFilterData =
           : selectedRange?.name?.toLowerCase()?.includes('month') ?
             moment(filterState?.selectedDate?.dateFrom).endOf('month').format('YYYY-MM-DD') :
             selectedRange?.name?.toLowerCase()?.includes('week') ?
-              moment(filterState?.selectedDate?.dateFrom).endOf('isoWeek').format('YYYY-MM-DD')
+              moment(filterState?.selectedDate?.dateFrom).endOf('week').format('YYYY-MM-DD')
               :
               moment(filterState?.selectedDate?.dateFrom).endOf('quarter').format('YYYY-MM-DD')
         const queryParams1 = filterQueryParams(authState, filterState, true);
@@ -659,10 +661,12 @@ export const fetchAverageFilterData =
             params: {
               ...queryParams1,
               cid: authState?.AuthData?.user_id ?? undefined,
-              occurence_to_prev: dTo,
-              occurence_from_prev: dFrom,
-              occurence_to_curr: defaultDateTo,
-              occurence_from_curr: defaultDateFrom,
+              occurence_to_prev: defaultDateTo,
+              occurence_from_prev: defaultDateFrom,
+              occurence_to_curr: dTo,
+              occurence_from_curr: dFrom,
+              prev_days: moment(defaultDateTo).diff(moment(defaultDateFrom), 'days') + 1,
+              curr_days: moment(dTo).diff(moment(dFrom), 'days') + 1,
             }
           })
 
@@ -1099,4 +1103,7 @@ export const fetchWasteBinMore =
         dispatch(fetchFavoriteDashboardFail(error));
       }
     };
+
+
+
 
