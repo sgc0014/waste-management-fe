@@ -84,7 +84,10 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
   }
   const handleHideAll = (e) => {
-
+    const updatedList = vechilesList.map(vechile => {
+      return { ...vechile, show: false }
+    })
+    setVechilesList(updatedList)
   }
   const handleShowHide = (show, name) => {
     const updatedList = vechilesList.map(vechile => {
