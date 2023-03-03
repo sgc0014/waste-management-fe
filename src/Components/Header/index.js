@@ -14,6 +14,7 @@ import navigationBar from "../../../src/assets/images/global-navigation-bar.svg"
 import { logout } from "../../Redux/Action/authAction";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { translate } from "../../helpers/common";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -62,7 +63,7 @@ const Header = () => {
     placesType = "Location";
     FirstheaderButton = { title: "Location Types", url: "/locationtypes" };
     SecondheaderButton = {
-      title: "Location Groups",
+      title: ("Location Groups"),
       url: "/locationtypegroup",
     };
   }
@@ -228,13 +229,13 @@ const Header = () => {
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">
-                  View {FirstheaderButton?.title}
+                  {translate("View")} {translate(FirstheaderButton?.title)}
                 </Button>
               </Nav.Link>
               {SecondheaderButton?.title ? (
                 <Nav.Link onClick={() => navigate(SecondheaderButton?.url)}>
                   <Button className="btn view-header-btn">
-                    View {SecondheaderButton?.title}
+                    {translate("View")} {SecondheaderButton?.title}
                   </Button>
                 </Nav.Link>
               ) : (
@@ -250,7 +251,7 @@ const Header = () => {
             localStorage.setItem("language", e?.target?.value);
             window.location.reload();
           }}
-          style={{width: "100px"}}
+          style={{ width: "100px" }}
         >
           <option
             value="en"
@@ -262,10 +263,10 @@ const Header = () => {
             English
           </option>
           <option
-            value="gu"
-            selected={localStorage.getItem("language") === "gu"}
+            value="he"
+            selected={localStorage.getItem("language") === "he"}
           >
-            Gujarati
+            עברית
           </option>
         </Form.Select> */}
         <div className="header-right-items d-flex align-items-end">

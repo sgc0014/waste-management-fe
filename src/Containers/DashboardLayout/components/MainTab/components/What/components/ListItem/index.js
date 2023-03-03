@@ -13,6 +13,7 @@ import DoneIcon from '@mui/icons-material/Done'
 import {
   setFilterControl
 } from '../../../../../../../../Redux/Action/filterAction'
+import { translate } from '../../../../../../../../helpers/common'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -34,7 +35,7 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
       borderBottom={'1px solid #E2E2E2'}
     >
       <Typography3>
-        {value?.name}
+        {translate(value?.name)}
         {selected?.name === value?.name && (
           <DoneIcon
             fontSize='small'
@@ -69,7 +70,7 @@ export const ListItem = ({ name, value, handleToggle, label }) => {
       borderBottom={'1px solid #E2E2E2'}
     >
       <Typography3>
-        {label}
+        {translate(label)}
         {value && (
           <DoneIcon
             fontSize='small'

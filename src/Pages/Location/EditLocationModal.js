@@ -18,6 +18,7 @@ import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import { CheckIsItAccessible } from "../../Helper";
 import { getLocationTypesListByCustomer } from "../../Redux/Action/locationAction";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
+import { translate } from "../../helpers/common";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
@@ -124,7 +125,9 @@ function EditLocationModel(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>Edit {locationDetails.name}</Modal.Title>
+        <Modal.Title>
+          {translate("Edit")} {locationDetails.name}
+        </Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -133,7 +136,7 @@ function EditLocationModel(props) {
               <Form.Group className="mb-3">
                 <Form.Label>
                   {" "}
-                  Name <span className="require-star">*</span>{" "}
+                  {translate("Name")} <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
@@ -148,7 +151,7 @@ function EditLocationModel(props) {
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Group className="mb-3">
-                  <Form.Label>Assign Customer(s)</Form.Label>
+                  <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
                   <CustomMultiSelect
                     options={allCustomerNamesList}
                     displayValue="customer_name"
@@ -163,7 +166,8 @@ function EditLocationModel(props) {
             <Col lg={12}>
               <Form.Group className=" ">
                 <Form.Label>
-                  Location Type <span className="require-star">*</span>
+                  {translate("Location Type")}{" "}
+                  <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Select
                   aria-label="Default select example"
@@ -171,7 +175,7 @@ function EditLocationModel(props) {
                   value={locationType?.id}
                   onChange={(e) => setLocationType(e.target.value)}
                 >
-                  <option>Select Type</option>
+                  <option>{translate("Select Type")}</option>
                   {allLocationType?.results?.map(
                     (locationTypeDetails, index) => {
                       return (
@@ -189,15 +193,19 @@ function EditLocationModel(props) {
               </Form.Group>
               {CheckIsItAccessible("add", "locationtype") && (
                 <Form.Text className="text-muted my-2 d-block">
-                  <Nav.Link onClick={() => { props.createNewType("EDIT_LOCATION") }}>
-                    + Create New Type
+                  <Nav.Link
+                    onClick={() => {
+                      props.createNewType("EDIT_LOCATION");
+                    }}
+                  >
+                    {translate("+ Create New Type")}
                   </Nav.Link>
                 </Form.Text>
               )}
             </Col>
             <Col lg={12}>
               <Form.Group className="mb-3">
-                <Form.Label>Description </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
@@ -213,7 +221,7 @@ function EditLocationModel(props) {
             <Col lg={12}>
               <div className="add-location mb-4">
                 <Form.Label>
-                  Address <span className="require-star">*</span>
+                  {translate("Address")} <span className="require-star">*</span>
                 </Form.Label>
                 <GoogleSearchBox
                   handleAddressCoords={handleAddressCoords}
@@ -241,26 +249,27 @@ function EditLocationModel(props) {
               </div>
             </Col>
             <Col lg={6} className="my-3">
-              <Form.Label>Geofence radius </Form.Label>
+              <Form.Label>{translate("Geofence radius")} </Form.Label>
               <Form.Select
                 defaultValue={geofenceRadius}
                 value={geofenceRadius}
                 onChange={(e) => setGeofenceRadius(parseInt(e.target.value))}
               >
-                <option value={500}>500 meters</option>
-                <option value={1000}>1000 meters</option>
-                <option value={1500}>1500 meters</option>
+                <option value={500}>{translate("500 meters")}</option>
+                <option value={1000}>{translate("1000 meters")}</option>
+                <option value={1500}>{translate("1500 meters")}</option>
               </Form.Select>
             </Col>
             <Col lg={6} className="my-3">
               <p className="model-text-details">
-                The geofence radius is used to determine the location entries
-                that are associated to this place.
+                {translate(
+                  "The geofence radius is used to determine the location entries that are associated to this place."
+                )}
               </p>
             </Col>
             <Col lg={6}>
               <Form.Group className="mb-3">
-                <Form.Label>Created by asd</Form.Label>
+                <Form.Label>{translate("Created by")}</Form.Label>
                 <Form.Control
                   type="text"
                   placeholder=""
@@ -275,7 +284,7 @@ function EditLocationModel(props) {
       <Modal.Footer>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
@@ -285,11 +294,11 @@ function EditLocationModel(props) {
               variant=""
               onClick={() => props.onDelete(locationDetails)}
             >
-              Delete
+              {translate("Delete")}
             </Button>
           )}
           <Button className="btn-fill" variant="" onClick={saveLocation}>
-            Save
+            {translate("Save")}
           </Button>
         </div>
       </Modal.Footer>

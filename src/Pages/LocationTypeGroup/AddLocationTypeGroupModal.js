@@ -14,6 +14,7 @@ import {
   setInitialVal,
 } from "../../Redux/Action/locationAction";
 import { getAllCustomers } from "./../../Redux/Action/userAction";
+import { translate } from "../../helpers/common";
 
 let saveButtonType = "";
 
@@ -121,7 +122,7 @@ function AddLocationTypeGroupModal(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>Add New Location Group</Modal.Title>
+        <Modal.Title>{translate("Add New Location Group")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -129,19 +130,20 @@ function AddLocationTypeGroupModal(props) {
             <Col lg={6}>
               <Form.Group className="zone-type-name" controlId="">
                 <Form.Label>
-                  Location Group Name <span className="require-star">*</span>{" "}
+                  {translate("Location Group Name")}{" "}
+                  <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
                   value={locationTypeGroupName}
-                  placeholder="Name Here"
+                  placeholder={translate("Name Here")}
                   onChange={(e) => setLocationTypeGroupName(e.target.value)}
                 />
               </Form.Group>
             </Col>
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>Description </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
@@ -157,7 +159,7 @@ function AddLocationTypeGroupModal(props) {
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
-                <Form.Label>Assign Customer(s)</Form.Label>
+                <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
                 <CustomMultiSelect
                   options={customerList}
                   displayValue="name"
@@ -173,7 +175,7 @@ function AddLocationTypeGroupModal(props) {
                 controlId=""
               >
                 <Form.Label>
-                  Add Location(s)
+                  {translate("Add Location(s)")}
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <CustomMultiSelect
@@ -195,7 +197,7 @@ function AddLocationTypeGroupModal(props) {
       <Modal.Footer>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
@@ -205,7 +207,7 @@ function AddLocationTypeGroupModal(props) {
             variant=""
             onClick={() => addLocationTypeGroupDetails("SAVE_AND_ADD")}
           >
-            Save & Add Another
+            {translate("Save & Add Another")}
           </Button>
           <Button
             name="save"
@@ -213,7 +215,7 @@ function AddLocationTypeGroupModal(props) {
             variant=""
             onClick={() => addLocationTypeGroupDetails("SAVE")}
           >
-            Save
+            {translate("Save")}
           </Button>
         </div>
       </Modal.Footer>

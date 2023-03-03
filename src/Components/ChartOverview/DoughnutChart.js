@@ -23,6 +23,8 @@ import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, onClickChart, onClickChart1 } from '../../Redux/Action/filterAction';
+import { translate } from '../../helpers/common';
+import { HiTranslate } from 'react-icons/hi';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -128,7 +130,7 @@ export default function CardOverview({
         {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
 
         <MuiTypography variant="body2" color="text.secondary">
-          {filter && !!filter.length ? `From ${filter}` : ''}
+          {filter && !!filter.length ? translate(`From ${filter}`) : ''}
         </MuiTypography>
 
         <IconButton
@@ -180,10 +182,10 @@ export default function CardOverview({
 
       >
         <Box sx={{ p: 1 }}>
-          <MuiTypography sx={{ p: 2 }}>Filter Option</MuiTypography>
+          <MuiTypography sx={{ p: 2 }}>{translate("Filter Option")}</MuiTypography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>
+            <FormLabel>{filterTitle ?? translate('Select Graph')}</FormLabel>
             <Select
               multiple
               displayEmpty
@@ -226,7 +228,7 @@ export default function CardOverview({
               sx={{ ml: 'auto' }}
               onClick={handleResetFilter}
             >
-              Reset
+              {translate("Reset")}
             </Button>
             <Button
               variant="contained"
@@ -236,7 +238,7 @@ export default function CardOverview({
               sx={{ ml: 'auto', fontWeight: 600 }}
               onClick={handleSave}
             >
-              Apply
+              {translate("Apply")}
             </Button>
           </Box>
         </Box>

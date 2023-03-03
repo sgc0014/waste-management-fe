@@ -16,6 +16,7 @@ import moment from 'moment';
 import { toast } from 'react-toastify';
 import { deleteLocationGroup } from './../../Redux/Action/locationAction';
 import { UPDATE_SINGLE_LOCATION_GROUP } from '../../Redux/Action/types';
+import { translate } from '../../helpers/common';
 
 function EditLocationTypeGroupModal(props) {
   const dispatch = useDispatch();
@@ -108,7 +109,7 @@ function EditLocationTypeGroupModal(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>Edit New Location Group</Modal.Title>
+        <Modal.Title>{translate("Edit New Location Group")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -116,7 +117,8 @@ function EditLocationTypeGroupModal(props) {
             <Col lg={6}>
               <Form.Group className="zone-type-name" controlId="">
                 <Form.Label>
-                  Location Group Name <span className="require-star">*</span>{" "}
+                  {translate("Location Group Name")}{" "}
+                  <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
@@ -129,7 +131,7 @@ function EditLocationTypeGroupModal(props) {
 
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>Description </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
@@ -145,7 +147,7 @@ function EditLocationTypeGroupModal(props) {
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
-                <Form.Label>Assign Customer(s)</Form.Label>
+                <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
                 <CustomMultiSelect
                   options={allCustomerNamesList}
                   displayValue="customer_name"
@@ -162,7 +164,7 @@ function EditLocationTypeGroupModal(props) {
                 controlId=""
               >
                 <Form.Label>
-                  Add Location(s)
+                  {translate("Add Location(s)")}
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <CustomMultiSelect
@@ -177,7 +179,7 @@ function EditLocationTypeGroupModal(props) {
 
             <Col lg={6} style={{ marginTop: "15px" }}>
               <Form.Group className="mb-3 zone-type-created" controlId="">
-                <Form.Label>Created by</Form.Label>
+                <Form.Label>{translate("Created by")}</Form.Label>
                 <Form.Control
                   type="text"
                   placeholder="Admin 24-08-2022"
@@ -192,7 +194,7 @@ function EditLocationTypeGroupModal(props) {
       <Modal.Footer>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
@@ -202,7 +204,7 @@ function EditLocationTypeGroupModal(props) {
               variant=""
               onClick={() => props.onDelete(locationTypeGroupDetails, "EDIT")}
             >
-              Delete
+              {translate("Delete")}
             </Button>
           )}
           <Button
@@ -210,7 +212,7 @@ function EditLocationTypeGroupModal(props) {
             variant=""
             onClick={editLocationTypeGroupDetails}
           >
-            Save
+            {translate("Save")}
           </Button>
         </div>
       </Modal.Footer>

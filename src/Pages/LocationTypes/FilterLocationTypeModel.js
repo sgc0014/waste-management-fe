@@ -7,6 +7,7 @@ import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiS
 import { getAllCustomers } from '../../Redux/Action/userAction';
 import { getAllCreatedByLocationTypes } from '../../Redux/Action/locationAction';
 import { CheckIsItAccessible } from './../../Helper';
+import { translate } from '../../helpers/common';
 
 export default function FilterLocationTypeModel(props) {
   const dispatch = useDispatch();
@@ -35,14 +36,13 @@ export default function FilterLocationTypeModel(props) {
   return (
     <div className="filter-model filter-model-detail" show={props.visibility}>
       <div className="filter-header">
-        <h3>Filter Options</h3>
+        <h3>{translate("Filter Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
-          {
-            CheckIsItAccessible("assignCustomer", "customer") &&
+          {CheckIsItAccessible("assignCustomer", "customer") && (
             <Col lg={12}>
-              <Form.Label>Customer(s)</Form.Label>
+              <Form.Label>{translate("Customer(s)")}</Form.Label>
               <CustomMultiSelect
                 options={customersOptions}
                 displayValue="name"
@@ -51,10 +51,10 @@ export default function FilterLocationTypeModel(props) {
                 onRemove={(data) => props.onCustomerSelect(data)}
               />
             </Col>
-          }
+          )}
 
           <Col lg={12}>
-            <Form.Label>Created By</Form.Label>
+            <Form.Label>{translate("Created By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               value={props.selectedCreatedBy}
@@ -70,15 +70,19 @@ export default function FilterLocationTypeModel(props) {
           </Col>
 
           <Col lg={12}>
-            <Form.Label>Attribute</Form.Label>
+            <Form.Label>{translate("Attribute")}</Form.Label>
             <Form.Select
               value={props.selectedAttribute}
               onChange={(e) => props.onAttributeSelect(e.target.value)}
             >
-              <option value="">Select Attribute</option>
-              <option value="STARTING POINT">Starting Point</option>
-              <option value="ENDING POINT">Ending Point</option>
-              <option value="DUMPING STATION">Dumping Station</option>
+              <option value="">{translate("Select Attribute")}</option>
+              <option value="STARTING POINT">
+                {translate("Starting Point")}
+              </option>
+              <option value="ENDING POINT">{translate("Ending Point")}</option>
+              <option value="DUMPING STATION">
+                {translate("Dumping Station")}
+              </option>
             </Form.Select>
           </Col>
         </Row>
@@ -91,17 +95,17 @@ export default function FilterLocationTypeModel(props) {
             className="btn-null btn"
             onClick={props.onCancel}
           >
-            Cancel
+            {translate("Cancel")}
           </button>
           <button
             type="button"
             className="btn-fill btn"
             onClick={props.onApply}
           >
-            Apply
+            {translate("Apply")}
           </button>
         </div>
       </div>
-    </div >
+    </div>
   );
 }
