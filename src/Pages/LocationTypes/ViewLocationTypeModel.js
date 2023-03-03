@@ -5,6 +5,7 @@ import { Col, Form, Modal, Row, Button } from 'react-bootstrap';
 import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import { CheckIsItAccessible } from './../../Helper';
+import { translate } from '../../helpers/common';
 
 function ViewLocationTypeModel(props) {
     const { locationTypeDetails } = props;
@@ -30,120 +31,122 @@ function ViewLocationTypeModel(props) {
     function handleEditLocationTypeDetails() { props.onEdit() }
 
     return (
-        <Modal
-            show={props.visibility}
-            className="new-wastemgmt-model"
-            onHide={handleHideViewLocationDetailsModel}
-        >
-            <Modal.Header closeButton>
-                <Modal.Title>View Location Type </Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-                <Form>
-                    <Row>
-                        <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                                <Form.Label>
-                                    Location Type Name
-                                    <span className="require-star">*</span>
-                                </Form.Label>
-                                <Form.Control
-                                    type="text"
-                                    name="nameLocationType"
-                                    placeholder="Name Here"
-                                    value={locationTypeName}
-                                    readOnly
-                                />
-                            </Form.Group>
-                        </Col>
-                        <Col lg={6}>
-                            <Form.Group className=" " controlId="">
-                                <Form.Label>
-                                    Location Type Attribute
-                                    <span className="require-star">*</span>
-                                </Form.Label>
-                                <Form.Select
-                                    aria-label="Default select example"
-                                    value={locationTypeAttribute}
-                                    disabled
-                                >
-                                    <option>Select Attribute </option>
-                                    <option value="STARTING POINT"> Starting Point </option>
-                                    <option value="ENDING POINT"> Ending Point </option>
-                                    <option value="DUMPING STATION"> Dumping Station </option>
-                                </Form.Select>
-                            </Form.Group>
-                        </Col>
-                        <Col lg={12}>
-                            <Form.Group className="mb-3" controlId="">
-                                <Form.Label>Description </Form.Label>
-                                <FloatingLabel controlId="floatingTextarea2">
-                                    <Form.Control
-                                        as="textarea"
-                                        placeholder="Short Description Here (50 words)"
-                                        style={{ height: "150px" }}
-                                        value={locationDescription}
-                                        readOnly
-                                    />
-                                </FloatingLabel>
-                            </Form.Group>
-                        </Col>
-                        {CheckIsItAccessible(
-                            "assignCustomer",
-                            "customer"
-                        ) && (
-                                <Col lg={12} className="my-3">
-                                    <Form.Label>Assign Customer(s)</Form.Label>
-                                    <CustomMultiSelect
-                                        displayValue="customer_name"
-                                        selectedValues={customerGroups}
-                                        disabled
-                                    />
-                                </Col>
-                            )}
-                        <Col lg={6}>
-                            <Form.Group className="mb-3" controlId="">
-                                <Form.Label>Created by</Form.Label>
-                                <Form.Control
-                                    type="text"
-                                    value={createdBy}
-                                    disabled
-                                />
-                            </Form.Group>
-                        </Col>
-                    </Row>
-                </Form>
-            </Modal.Body>
-            <Modal.Footer>
-                <div className="model-footer-left">
-                    <Button
-                        className="btn-null"
-                        variant=""
-                        onClick={handleCancelLocationTypeDetailsView}
-                    >
-                        Cancel
-                    </Button>
-                </div>
-                <div className="model-footer-right">
-                    {CheckIsItAccessible("delete", "locationtype") && (
-                        <Button
-                            className="btn-outline"
-                            variant=""
-                            onClick={handleDeleteLocationTypeDetails}
-                        >
-                            Delete
-                        </Button>
-                    )}
-                    <Button
-                        className="btn-fill"
-                        variant=""
-                        onClick={handleEditLocationTypeDetails}
-                    >
-                        Edit
-                    </Button>
-                </div>
-            </Modal.Footer>
-        </Modal >
+      <Modal
+        show={props.visibility}
+        className="new-wastemgmt-model"
+        onHide={handleHideViewLocationDetailsModel}
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>{translate("View Location Type")} </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form>
+            <Row>
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>
+                    {translate("Location Type Name")}
+                    <span className="require-star">*</span>
+                  </Form.Label>
+                  <Form.Control
+                    type="text"
+                    name="nameLocationType"
+                    placeholder="Name Here"
+                    value={locationTypeName}
+                    readOnly
+                  />
+                </Form.Group>
+              </Col>
+              <Col lg={6}>
+                <Form.Group className=" " controlId="">
+                  <Form.Label>
+                    {translate("Location Type Attribute")}
+                    <span className="require-star">*</span>
+                  </Form.Label>
+                  <Form.Select
+                    aria-label="Default select example"
+                    value={locationTypeAttribute}
+                    disabled
+                  >
+                    <option>{translate("Select Attribute")} </option>
+                    <option value="STARTING POINT">
+                      {" "}
+                      {translate("Starting Point")}{" "}
+                    </option>
+                    <option value="ENDING POINT">
+                      {" "}
+                      {translate("Ending Point")}{" "}
+                    </option>
+                    <option value="DUMPING STATION">
+                      {" "}
+                      {translate("Dumping Station")}{" "}
+                    </option>
+                  </Form.Select>
+                </Form.Group>
+              </Col>
+              <Col lg={12}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>{translate("Description")} </Form.Label>
+                  <FloatingLabel controlId="floatingTextarea2">
+                    <Form.Control
+                      as="textarea"
+                      placeholder="Short Description Here (50 words)"
+                      style={{ height: "150px" }}
+                      value={locationDescription}
+                      readOnly
+                    />
+                  </FloatingLabel>
+                </Form.Group>
+              </Col>
+              {CheckIsItAccessible("assignCustomer", "customer") && (
+                <Col lg={12} className="my-3">
+                  <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
+                  <CustomMultiSelect
+                    displayValue="customer_name"
+                    selectedValues={customerGroups}
+                    disabled
+                  />
+                </Col>
+              )}
+              <Col lg={6}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>{translate("Created by")}</Form.Label>
+                  <Form.Control type="text" value={createdBy} disabled />
+                </Form.Group>
+              </Col>
+            </Row>
+          </Form>
+        </Modal.Body>
+        <Modal.Footer>
+          <div className="model-footer-left">
+            <Button
+              className="btn-null"
+              variant=""
+              onClick={handleCancelLocationTypeDetailsView}
+            >
+              {translate("Cancel")}
+            </Button>
+          </div>
+          <div className="model-footer-right">
+            {CheckIsItAccessible("delete", "locationtype") && (
+              <Button
+                className="btn-outline"
+                variant=""
+                onClick={handleDeleteLocationTypeDetails}
+              >
+                {translate("Delete")}
+              </Button>
+            )}
+            <Button
+              className="btn-fill"
+              variant=""
+              onClick={handleEditLocationTypeDetails}
+            >
+              {translate("Edit")}
+            </Button>
+          </div>
+        </Modal.Footer>
+      </Modal>
     );
 }
 

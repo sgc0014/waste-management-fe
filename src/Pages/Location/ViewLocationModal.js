@@ -14,6 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import { CheckIsItAccessible } from "../../Helper";
 import ViewGroupModal from "./ViewGroupModal";
+import { translate } from "../../helpers/common";
 
 function ViewLocationModel(props) {
   const { locationDetails } = props;
@@ -72,7 +73,9 @@ function ViewLocationModel(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>View {locationDetails.name}</Modal.Title>
+        <Modal.Title>
+          {translate("View")} {locationDetails.name}
+        </Modal.Title>
         <Button
           variant=""
           className="btn-add-group"
@@ -80,7 +83,7 @@ function ViewLocationModel(props) {
             props?.setshowGroupModal(true);
           }}
         >
-          + Add to Group
+          {translate("+ Add to Group")}
         </Button>
       </Modal.Header>
       <Modal.Body>
@@ -97,7 +100,7 @@ function ViewLocationModel(props) {
             <Col lg={12}>
               <Form.Group className="mb-3">
                 <Form.Label>
-                  Name <span className="require-star">*</span>{" "}
+                  {translate("Name")} <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
@@ -113,13 +116,15 @@ function ViewLocationModel(props) {
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Group className="mb-3">
-                  <Form.Label>Assign Customer(s)</Form.Label>
+                  <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
                   <div className="model-customer-box">
                     <ul>
                       {customerIds?.length > 0 &&
                         customerGroups?.map((row, key) => (
                           <li key={key}>
-                            <span className="customer-list mb-1">{row.name}</span>
+                            <span className="customer-list mb-1">
+                              {row.name}
+                            </span>
                           </li>
                         ))}
                     </ul>
@@ -131,7 +136,8 @@ function ViewLocationModel(props) {
             <Col lg={12}>
               <Form.Group className=" ">
                 <Form.Label>
-                  Location Type <span className="require-star">*</span>
+                  {translate("Location Type")}{" "}
+                  <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="name"
@@ -143,7 +149,7 @@ function ViewLocationModel(props) {
             </Col>
             <Col lg={12}>
               <Form.Group className="mb-3">
-                <Form.Label>Description </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
@@ -160,7 +166,7 @@ function ViewLocationModel(props) {
             <Col lg={12}>
               <div className="add-location mb-4">
                 <Form.Label>
-                  Address <span className="require-star">*</span>
+                  {translate("Address")} <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="name"
@@ -184,27 +190,28 @@ function ViewLocationModel(props) {
               </div>
             </Col>
             <Col lg={6} className="my-3">
-              <Form.Label>Geofence radius </Form.Label>
+              <Form.Label>{translate("Geofence radius")} </Form.Label>
               <Form.Select
                 defaultValue={geofenceRadius}
                 value={geofenceRadius}
                 onChange={(e) => setGeofenceRadius(parseInt(e.target.value))}
                 disabled={true}
               >
-                <option value={500}>500 meters</option>
-                <option value={1000}>1000 meters</option>
-                <option value={1500}>1500 meters</option>
+                <option value={500}>{translate("500 meters")}</option>
+                <option value={1000}>{translate("1000 meters")}</option>
+                <option value={1500}>{translate("1500 meters")}</option>
               </Form.Select>
             </Col>
             <Col lg={6} className="my-3">
               <p className="model-text-details">
-                The geofence radius is used to determine the location entries
-                that are associated to this place.
+                {translate(
+                  "The geofence radius is used to determine the location entries that are associated to this place."
+                )}
               </p>
             </Col>
             <Col lg={6}>
               <Form.Group className="mb-3">
-                <Form.Label>Created by asd</Form.Label>
+                <Form.Label>{translate("Created by")}</Form.Label>
                 <Form.Control
                   type="text"
                   placeholder=""
@@ -219,17 +226,23 @@ function ViewLocationModel(props) {
       <Modal.Footer>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
           {CheckIsItAccessible("delete", "location") && (
-            <Button className="btn-outline" variant="" onClick={() => { props.onDelete(locationDetails) }}>
-              Delete
+            <Button
+              className="btn-outline"
+              variant=""
+              onClick={() => {
+                props.onDelete(locationDetails);
+              }}
+            >
+              {translate("Delete")}
             </Button>
           )}
           <Button className="btn-fill" variant="" onClick={props.onEdit}>
-            Edit
+            {translate("Edit")}
           </Button>
         </div>
       </Modal.Footer>

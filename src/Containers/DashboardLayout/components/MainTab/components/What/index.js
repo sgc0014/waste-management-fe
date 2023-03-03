@@ -19,6 +19,7 @@ import MeasuresComponent from './components/Measures'
 import PowerComponent from './components/Power'
 import SourceComponent from './components/Source'
 import Wrapper from '../Wrapper'
+import { translate } from "../../../../../../helpers/common";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
@@ -86,7 +87,7 @@ function What({
               flexDirection={'row'}
               gap={'5px'}
             >
-              <Typography color='black'>What</Typography>
+              <Typography color='black'>{translate("What")}</Typography>
               <IconButton
                 onClick={handleReset}
                 sx={{
@@ -115,11 +116,11 @@ function What({
               alignItems={'center'}
             >
               <Box>
-                <Typography1 color='black'>Select</Typography1>
+                <Typography1 color='black'>{translate("Select")}</Typography1>
                 {activeTab !== 'what' ? (
-                  <Typography1 color='black'>Measure</Typography1>
+                  <Typography1 color='black'>{translate("Measure")}</Typography1>
                 ) : (
-                  <Typography2 color='black'>Bins</Typography2>
+                  <Typography2 color='black'>{translate("Bins")}</Typography2>
                 )}
               </Box>
               <Box>
@@ -134,7 +135,7 @@ function What({
                 >
                   <img src={charger} alt='charger' />
                   <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>
-                    Show
+                    {translate("Show")}
                   </Typography>
                 </Button>
               </Box>
@@ -159,11 +160,11 @@ function What({
             onChange={handleChange}
             whatSection={true}
           >
-            <StyledTab whatSection={true} label='Source' />
+            <StyledTab whatSection={true} label={translate('Source')} />
 
-            <StyledTab whatSection={true} label='Classes' />
-            <StyledTab whatSection={true} label='Measures' />
-            <StyledTab whatSection={true} label='Power Analytics' />
+            <StyledTab whatSection={true} label={translate('Classes')} />
+            <StyledTab whatSection={true} label={translate('Measures')} />
+            <StyledTab whatSection={true} label={translate('Power Analytics')} />
           </StyledTabs>
           <Box pt={'30px'}>
             {value === 0 ? (
