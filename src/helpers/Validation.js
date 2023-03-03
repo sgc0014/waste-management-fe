@@ -1,4 +1,5 @@
 import { toast } from "react-toastify";
+import { CheckIsItAccessible } from "../Helper";
 export const accountInfoValidation = (accountInfoProps) => {
   const {
     ContractName,
@@ -119,3 +120,38 @@ export const validateLocationDetails = (locationDetailsProps = {}) => {
   }
   return true;
 };
+
+export const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
+  const { locationTypeName, locationTypeAttribute } = locationTypeDetailsProps;
+
+  if (locationTypeName === "") {
+    toast.error("Please Enter Name.");
+    return false;
+  }
+
+  if (!locationTypeAttribute.length) {
+    toast.error("Please Enter Attribute.");
+    return false;
+  }
+  return true;
+};
+
+export const  validateCityDetails = (cityProps) => {
+    const { CityName, PolygonCoordinates, tempCustomers } = cityProps;
+    if (CityName === "") {
+      toast.error("Please enter city name");
+      return false;
+    }
+    if (PolygonCoordinates.length === 0) {
+      toast.error("Please enter valid city name");
+      return false;
+    }
+    if (
+      CheckIsItAccessible("assignCustomer", "customer") &&
+      tempCustomers.length === 0
+    ) {
+      toast.error("Please select customer");
+      return false;
+    }
+    return true;
+  };

@@ -1,4 +1,7 @@
 import {
+  ADD_OPERATOR_TO_CITY_ERROR,
+  ADD_OPERATOR_TO_CITY_REQUEST,
+  ADD_OPERATOR_TO_CITY_SUCCESS,
   GET_ALL_CITIES,
   GET_ADDED_CITIES_RESPONSE,
   GET_DELETED_CITY_RESPONSE,
@@ -26,6 +29,7 @@ import {
   POST_ADD_CITY_CONTACT_REQUEST,
   DELETE_CITY_CONTACT_REQUEST,
   PUT_UPDATE_CITY_CONTACT_REQUEST,
+  GET_ALL_CITY_OPERATORS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -33,10 +37,17 @@ const initialState = {
   successAddedCities: {},
   successDeletedCity: {},
   successUpdatedCity: {},
+  allCityOperators: []
 };
 
 const cityReducer = (state = initialState, action) => {
   switch (action.type) {
+    case GET_ALL_CITY_OPERATORS:
+      return {
+        ...state,
+        allCityOperators: action.payload,
+        currentAction: action.type,
+      };
     case GET_ALL_CITIES_REQUEST:
       return {
         ...state,
@@ -177,6 +188,30 @@ const cityReducer = (state = initialState, action) => {
         addCustomerToCityLoading: false,
         addCustomerToCityError: null,
         addCustomerToCityResponse: action.addCustomerToCityResponse,
+        currentAction: action.type,
+      };
+
+    case ADD_OPERATOR_TO_CITY_REQUEST:
+      return {
+        ...state,
+        addOperatorToCityLoading: true,
+        currentAction: action.type,
+      };
+
+    case ADD_OPERATOR_TO_CITY_ERROR:
+      return {
+        ...state,
+        addOperatorToCityLoading: false,
+        addOperatorToCityError: action.addOperatorToCityError,
+        currentAction: action.type,
+      };
+
+    case ADD_OPERATOR_TO_CITY_SUCCESS:
+      return {
+        ...state,
+        addOperatorToCityLoading: false,
+        addOperatorToCityError: null,
+        addOperatorToCityResponse: action.addOperatorToCityResponse,
         currentAction: action.type,
       };
 

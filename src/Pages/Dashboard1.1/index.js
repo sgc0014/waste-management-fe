@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import CardOverview from '../../Components/ChartOverview';
 import LayoutContainer from '../../Containers/DashboardLayout';
+import { translate } from '../../helpers/common';
 import { setFilter } from '../../Redux/Action/filterAction';
 import BarChart from './components/BarChart';
 import MapBox from './components/Mapbox';
@@ -26,14 +27,14 @@ function AverageChart(props) {
     currentValue === 'Average Bin' ? averageBin : averageLift;
   return (
     <BarChart
-      title="Average"
+      title={translate("Avg")}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
       data={_.chain(final).orderBy('value', 'desc').value()}
-      currentValue={currentValue}
+      currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={['Average Bin', 'Average Lift']}
+      options={[translate('Average Bin'), translate('Average Lift')]}
       filterByType={true}
       name={name}
 
@@ -63,14 +64,14 @@ function VechileChart(props) {
     currentValue?.includes('Bins') ? vechileBin : currentValue?.includes('Lift') ? vechileLift : currentValue.includes('Hours') ? vechileWorkingHours : vechileWorkingDays
   return (
     <BarChart
-      title="Vehicle Performance"
+      title={translate("Vehicle Performance")}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
       data={_.chain(final).orderBy('value', 'desc').value()}
-      currentValue={currentValue}
+      currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={['Bins Collected', 'Lift Completed', 'Working Days', 'Working Hours']}
+      options={[translate('Bins Collected'), translate('Lift Completed'), translate('Working Days'), translate('Working Hours')]}
       dateFilter
       name={name}
 
@@ -98,16 +99,15 @@ function TotalChart(props) {
     liftData
   return (
     <BarChart
-      title="Total"
+      title={translate("Total Vehicle")}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy('VALUE', 'desc').value()}
-      currentValue={currentValue}
+      data={_.chain(final).orderBy("VALUE", "desc").value()}
+      currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={['Active', 'InActive']}
+      options={[translate("Active"), translate("InActive")]}
       name={name}
-
     />
   );
 }
@@ -326,7 +326,7 @@ function Dashboard() {
             {/* Total Lifts */}
             {totalLifts && <Grid item xs={6} md={2}>
               <CardOverview
-                title="Total Lifts"
+                title={translate("Total Lifts")}
                 total={
                   _.chain(liftData)
                     .filter((item) => !_.isNil(item['VALUE']))
@@ -342,7 +342,7 @@ function Dashboard() {
                 }))}
                 name={name}
                 handleFilter={handleFilter}
-                filterTitle={'Select Vechile'}
+                filterTitle={translate('Select Vechile')}
                 currentFilterStateData={selectedVechile}
                 average={liftSource?.average}
               />
@@ -350,7 +350,7 @@ function Dashboard() {
             {/* Total Bins */}
             {totalBins && <Grid item xs={6} md={2}>
               <CardOverview
-                title="Total Bin"
+                title={translate("Total Bin")}
                 total={
                   _.chain(binData)
                     .filter((item) => !_.isNil(item['VALUE']))
@@ -375,7 +375,7 @@ function Dashboard() {
             {/* Bin Position */}
             {binPosition && <Grid item xs={6} md={2}>
               <CardOverview
-                title="Bin Position"
+                title={translate("Bin Position")}
                 filter={selectedFilterRange}
                 data={positionSource?.data}
                 chartConfig={positionSource.chart}
@@ -399,7 +399,7 @@ function Dashboard() {
             {/* Bin Size */}
             {binSize && <Grid item xs={6} md={2}>
               <CardOverview
-                title="Bin Size"
+                title={translate("Bin Size")}
                 total={
                   _.chain(sizeData)
                     .filter((item) => !_.isNil(item['value']))
@@ -423,7 +423,7 @@ function Dashboard() {
             {/* Bin Color */}
             {binColor && <Grid item xs={6} md={2}>
               <CardOverview
-                title="Bin Color"
+                title={translate("Bin Color")}
                 total={
                   _.chain(colorData)
                     .filter((item) => !_.isNil(item['value']))
@@ -447,7 +447,7 @@ function Dashboard() {
             {/* Bin Capacity */}
             {binCapacity && <Grid item xs={6} md={2}>
               <CardOverview
-                title="Bin Capacity"
+                title={translate("Bin Capacity")}
                 filter={selectedFilterRange}
                 data={capacitySource?.data}
                 options={capacityOptions}

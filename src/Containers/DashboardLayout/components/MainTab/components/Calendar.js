@@ -28,6 +28,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setAllFilter, setFilter } from '../../../../../Redux/Action/filterAction';
 import moment from 'moment';
 import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs';
+import { translate } from '../../../../../helpers/common';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -233,8 +234,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
-        <StyledTab label="Compare" />
-        <StyledTab label="Choose Start & End Date" />
+        <StyledTab label={translate("Compare")} />
+        <StyledTab label={translate("Choose Start & End Date")} />
       </StyledTabs>
       {value === 0 ? (
         <Box>
@@ -257,7 +258,6 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 value={date}
                 renderDay={renderWeekPickerDay}
                 onChange={(newValue) => {
-
                   if (newValue[0] && !newValue[1]) {
                     setDate([newValue[0], newValue[0]]);
                     setSelectedCalendarChip({ name: 'Exact Dates' })
@@ -305,7 +305,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   border: '1px solid #181C32'
                 }}
                 variant="outlined"
-                label={<Typography1>{calendarData?.name}</Typography1>}
+                label={<Typography1>{translate(calendarData?.name)}</Typography1>}
               />
             ))}
           </Box>
@@ -408,7 +408,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
     newYear.forEach(year => {
       Array.apply(null, Array(moment().weeksInYear())).forEach((el, index) => {
         const data = {
-          name: `Week ${index + 1}`,
+          name: translate(`Week ${index + 1}`),
           year: year,
           defaultDateFrom: moment().year(year).week(index + 1).startOf('week').format('YYYY-MM-DD'),
           defaultDateTo: moment().year(year).week(index + 1).endOf('week').format('YYYY-MM-DD'),
@@ -433,7 +433,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
     newYear.forEach(year => {
       Array.apply(null, Array(4)).forEach((el, index) => {
         const data = {
-          name: `Quarter ${index + 1}`,
+          name: translate(`Quarter ${index + 1}`),
           year: year,
           dateFrom: moment().startOf('quarters').format('YYYY-MM-DD'),
           dateTo: moment().endOf('quarters').format('YYYY-MM-DD'),
@@ -536,7 +536,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
       {
       }
       <Box p={'21px 0'}>
-        <Typography>Choose dates to compare with</Typography>
+        <Typography>{translate("Choose dates to compare with")}</Typography>
       </Box>
       <Box p={'10px 0'} display={'flex'} gap={'27px'}>
         {dates.map((date) => (
@@ -553,7 +553,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
               border: '1px solid #181C32'
             }}
             variant="outlined"
-            label={<Typography1>{date?.name}</Typography1>}
+            label={<Typography1>{translate(date?.name)}</Typography1>}
           />
         ))}
       </Box>
@@ -627,7 +627,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                     )}
                 </Box>
                 <CalendarTodayIcon />
-                <MonthTypo>{data?.name}</MonthTypo>
+                <MonthTypo>{translate(data?.name)}</MonthTypo>
                 <MonthTypo>{data?.year}</MonthTypo>
               </Box>
             </div>

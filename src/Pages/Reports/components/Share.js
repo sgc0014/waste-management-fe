@@ -17,6 +17,7 @@ import * as React from 'react';
 import axios1 from '../../../axiosConfig1';
 import { ToastContainer, toast } from 'react-toastify';
 import { useSelector } from 'react-redux';
+import { translate } from './../../../helpers/common';
 
 
 
@@ -55,7 +56,7 @@ function SimpleDialog(props) {
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'34px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>Share {!!selected.length ? `(${selected.length})` : ''} Reports</Typography>
+          <Typography>{translate("Share")} {!!selected.length ? `(${selected.length})` : ''} {translate("Reports")}</Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>
@@ -67,7 +68,7 @@ function SimpleDialog(props) {
           flexDirection={'column'}
           gap={'10px'}
         >
-          <Typography>Share via email</Typography>
+          <Typography>{translate("Share via email")}</Typography>
           <Box display={'flex'} gap={'10px'}>
             <StyledTextField
               placeholder="Email"
@@ -84,9 +85,9 @@ function SimpleDialog(props) {
               label="Age"
               onChange={handleChange}
             >
-              <MenuItem value={'xls'}>Share as .XLS</MenuItem>
-              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
-              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
+              <MenuItem value={'xls'}>{translate("Share as .XLS")}</MenuItem>
+              <MenuItem value={'csv'}>{translate("Share as .CSV")}</MenuItem>
+              <MenuItem value={'pdf'}>{translate("Share as .Pdf")}</MenuItem>
             </Select>
             <Button
               sx={{
@@ -97,11 +98,11 @@ function SimpleDialog(props) {
               variant={'contained'}
               onClick={sendData}
             >
-              Share
+              {translate("Share")}
             </Button>
           </Box>
           <Typography fontSize={'small'} color="black">
-            Add the email you want to share with <br /> comma bteween each mail
+            {translate("Add the email you want to share with")} <br /> {translate("comma between each mail")}
           </Typography>
         </Box>
       </Box>
@@ -259,7 +260,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         endIcon={<ShareIcon />}
         sx={{ ml: '8px' }}
       >
-        Share
+        {translate("Share")}
       </Button>
       <ToastContainer />
       <SimpleDialog

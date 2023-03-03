@@ -16,7 +16,7 @@
 
 .sidebar_root {
   width: 100% !important;
-  max-width: 425px !important;
+  max-width: 405px !important;
   padding: 0 !important;
   transition: all 0.5s;
 }
@@ -513,8 +513,8 @@ nav.sidebar-nav {
   border-right: 1px solid #f4f4f4;
   height: 100%;
   min-height: 100vh;
-  padding: 30px;
-  width: 100px;
+  padding: 20px;
+  width: 80px;
 }
 
 .sidebar {
@@ -584,6 +584,10 @@ a.nav-link.active img {
 }
 
 .modal {
+  z-index: 9998 !important;
+}
+
+.tool-tip-z-index {
   z-index: 9999 !important;
 }
 
@@ -595,7 +599,7 @@ a.nav-link.active img {
   /* box-shadow: 5px 0px 20px 0px #0000000d; */
   position: relative;
   height: 100%;
-  width: 325px;
+  width: 300px;
   overflow-y: scroll;
   /* padding-bottom: 0; */
 }
@@ -1300,7 +1304,7 @@ p.description-data {
   gap: 15px;
   justify-content: space-around;
   padding: 10px 7px;
-  width: 70%;
+  width: 80%;
 }
 
 
@@ -1331,9 +1335,9 @@ img.open-arrow {
   align-items: center;
   position: absolute;
   z-index: 1;
-  left: 24px;
+  left: 20px;
   bottom: 20px;
-  right: 24px;
+  right: 20px;
   justify-content: flex-end;
   margin-bottom: 18px;
 }

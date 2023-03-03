@@ -22,6 +22,8 @@ import {
   GET_SUCCESS_UPDATE_MAP_COVERAGE,
   GET_MY_CONTRACT_DETAILS,
   GET_COUNTRY_DATA,
+  GET_STATE_DATA,
+  GET_CITY_DATA,
   DELETE_SINGLE_CONTRACT,
   GET_REQUEST_GET_CONTRACT,
   DELETE_SINGLE_CONTRACT_REQUEST,
@@ -38,9 +40,9 @@ const getContractRequest = () => ({
 });
 
 // Get zone types
-export const getAllContracts = (queryString = "") => (dispatch) =>
+export const getAllContracts = (queryString = "",isSpUser = false) => (dispatch) =>
   axios
-    .get("/contract/allContracts/" + queryString)
+    .get(!isSpUser ? "/contract/allContracts/" : '/contract/getSPContracts' + queryString)
     .then((response) => dispatch(getAllContractsResponse(response.data)));
 
 export const getAllContractsResponse = (allZoneTypes) => {
@@ -220,7 +222,7 @@ export const setContractActionType = (type) => (dispatch) =>
 // Get single contract invite customer user
 export const GetInvitedCustomerUser = (id) => (dispatch) =>
   axios
-    .get(`/contract/getInvitedCustomerUserByContract/${id}/`)
+    .get(`/contract/getInvitedContractUserByContract/${id}/`)
     .then((response) => dispatch(getInvitedCustomerUserResponse(response.data)))
     .catch(() => dispatch(getInvitedCustomerUserResponse([])));
 
@@ -358,11 +360,28 @@ export const ShowCurrentContract = (show) => (dispatch) =>
 // Get City Info
 export const getCountryInfo = () => (dispatch) =>
   axios
-    .get(`https://restcountries.com/v2/all`)
-    .then((response) => dispatch(getCountryInfoResponse(response.data)));
+    .get(`/contract/getCountries/`)
+    .then((response) => dispatch(getCountryInfoResponse(response.data?.counties)));
+
+export const getStateByCountryInfo = (countryName) => (dispatch) =>
+  axios
+    .get(`/contract/getStatesByCountry/${countryName}`)
+    .then((response) => dispatch(getStateInfoResponse(response.data?.states)));
+
+export const getCityByStateInfo = (state, countryName) => (dispatch) =>
+  axios
+    .get(`/contract/getCityByStateANDCountry/${state}/${countryName}`)
+    .then((response) => dispatch(getCityInfoResponse(response.data?.cities)));
 
 export const getCountryInfoResponse = (countryData) => {
   return { type: GET_COUNTRY_DATA, payload: countryData };
+};
+
+export const getStateInfoResponse = (stateData) => {
+  return { type: GET_STATE_DATA, payload: stateData };
+};
+export const getCityInfoResponse = (cityData) => {
+  return { type: GET_CITY_DATA, payload: cityData };
 };
 
 // Delete Single Contract

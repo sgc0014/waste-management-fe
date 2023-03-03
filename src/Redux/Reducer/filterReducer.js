@@ -275,6 +275,7 @@ const filterReducer = (state = initialState, action) => {
         loading: false
       }
 
+
     case FETCH_BIN_DATA_COUNT:
       return {
         ...state,

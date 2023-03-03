@@ -3,6 +3,7 @@ import { Box, } from '@mui/system';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { filterStart, setFilter } from '../../../../Redux/Action/filterAction';
+import { translate } from '../../../../helpers/common';
 
 
 const ITEM_HEIGHT = 48;
@@ -65,13 +66,13 @@ function FilterMenu({ handleClose, selectedSort, setSelectedSort }) {
 
   return (
     <Box sx={{ p: 1 }}>
-      <Typography sx={{ p: 2 }}>Filter Option</Typography>
+      <Typography sx={{ p: 2 }}>{translate("Filter Option")}</Typography>
       <Divider />
       <Grid container direction="column" spacing={2}>
 
         <Grid item xs={6}>
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>Sort</FormLabel>
+            <FormLabel>{translate("Sort")}</FormLabel>
             <Autocomplete
               fullWidth
               id="vechile-select-demo"
@@ -109,7 +110,7 @@ function FilterMenu({ handleClose, selectedSort, setSelectedSort }) {
           aria-label="Explore Bahamas Islands"
           onClick={handleReset}
         >
-          Reset
+          {translate("Reset")}
         </Button>
         <Button
           variant="contained"
@@ -119,7 +120,7 @@ function FilterMenu({ handleClose, selectedSort, setSelectedSort }) {
           sx={{ ml: '12px', fontWeight: 600 }}
           onClick={handleApply}
         >
-          Apply
+          {translate("Apply")}
         </Button>
       </Box>
     </Box >

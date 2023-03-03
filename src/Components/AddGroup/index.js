@@ -7,13 +7,14 @@ import addLocation from "../../assets/images/add_location.svg";
 import {
   getLocationDetail,
   saveLocationGroup,
-  setInitialVal,
   getLocationGroupsList,
+  setInitialVal,
 } from "../../Redux/Action/locationAction.js";
 
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomMultiSelect from "../CustomMultiSelect/CustomMultiSelect";
+import { translate } from "../../helpers/common";
 
 const AddGroup = (props) => {
   const { show, handleClose } = props;
@@ -54,10 +55,10 @@ const AddGroup = (props) => {
   }, [allCustomer]);
 
   useEffect(() => {
-    if (successAddLocationGroup?.id) {
+    if (successAddLocationGroup.status === 201) {
       toast.success("Location Group Added Sucessfully.");
       if (buttonType === "save") {
-        handleClose();
+        handleClose(false);
         setLocationTypeGroupName("");
         setLocationTypeGroupLocation([]);
         setLocationTypeGroupDescription("");
@@ -68,12 +69,18 @@ const AddGroup = (props) => {
       }
       dispatch(getLocationGroupsList());
       dispatch(setInitialVal());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    } else if (
+      successAddLocationGroup.status === 400 ||
+      successAddLocationGroup.status === 500
+    ) {
+      toast.error(successAddLocationGroup?.data?.detail || "Server Error");
+      dispatch(setInitialVal());
+    }
   }, [successAddLocationGroup]);
 
   useEffect(() => {
     dispatch(getLocationDetail());
-    dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -117,19 +124,20 @@ const AddGroup = (props) => {
     <>
       <Modal className="new-wastemgmt-model " show={show} onHide={handleClose}>
         <Modal.Header closeButton>
-          <Modal.Title>Add New Location Group</Modal.Title>
+          <Modal.Title>{translate("Add New Location Group")}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>
             <Row>
               {/* <div className="multiple-select-block">
-                <span class="badge rounded-pill bg-light">Light</span>
-                <span class="badge rounded-pill bg-light">Light</span>
+                <span className="badge rounded-pill bg-light">Light</span>
+                <span className="badge rounded-pill bg-light">Light</span>
               </div> */}
               <Col lg={6}>
                 <Form.Group className="zone-type-name" controlId="">
                   <Form.Label>
-                    Location Group Name <span className="require-star">*</span>{" "}
+                    {translate("Location Group Name")}{" "}
+                    <span className="require-star">*</span>{" "}
                   </Form.Label>
                   <Form.Control
                     type="name"
@@ -141,7 +149,7 @@ const AddGroup = (props) => {
               </Col>
               <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
-                  <Form.Label>Description </Form.Label>
+                  <Form.Label>{translate("Description")} </Form.Label>
                   <FloatingLabel controlId="floatingTextarea2">
                     <Form.Control
                       as="textarea"
@@ -161,7 +169,7 @@ const AddGroup = (props) => {
                   controlId=""
                 >
                   <Form.Label>
-                    Add Location(s)
+                    {translate("Add Location(s)")}
                     <span className="require-star">*</span>{" "}
                   </Form.Label>
                   <CustomMultiSelect
@@ -175,7 +183,7 @@ const AddGroup = (props) => {
               </Col>
               {CheckIsItAccessible("assignCustomer", "location_group") && (
                 <Col lg={12} className="my-3">
-                  <Form.Label>Assign Customer(s)</Form.Label>
+                  <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
                   <CustomMultiSelect
                     options={CustomersOptions}
                     displayValue="name"
@@ -191,7 +199,7 @@ const AddGroup = (props) => {
         <Modal.Footer>
           <div className="model-footer-left">
             <Button className="btn-null" variant="" onClick={handleClose}>
-              Cancel
+              {translate("Cancel")}
             </Button>
           </div>
           <div className="model-footer-right">
@@ -201,7 +209,7 @@ const AddGroup = (props) => {
               variant=""
               onClick={(e) => createLocationTypeGroup(e)}
             >
-              Save & Add Another
+              {translate("Save & Add Another")}
             </Button>
             <Button
               name="save"
@@ -209,7 +217,7 @@ const AddGroup = (props) => {
               variant=""
               onClick={(e) => createLocationTypeGroup(e)}
             >
-              Save
+              {translate("Save")}
             </Button>
           </div>
         </Modal.Footer>
