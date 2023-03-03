@@ -27,7 +27,7 @@ import ContainerRoute from './ContainerRoute';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 
 
-function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles, setPickDate,
+function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles, setPickDate, handleSelectCity,
   setVechilesList,
   vechilesList,
   pickDate, }) {
@@ -48,6 +48,7 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
             pickDate={pickDate} handleGetCity={handleGetCity} newVechiles={newVechiles} setNewVechiles={setNewVechiles}
             setVechilesList={setVechilesList}
             vechilesList={vechilesList}
+            handleSelectCity={handleSelectCity}
           />
         </Box>
       </Grid>
@@ -135,6 +136,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   pickDate,
   setVechilesList,
   vechilesList,
+  handleSelectCity
 }) => {
   const dispatch = useDispatch()
   const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.mapReducer);
@@ -228,6 +230,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
         }
       }), ...locationsData?.map(el => {
         return {
+          ...el,
           name: el?.address, type: 'location',
           lat: el?.latitude,
           lng: el?.longitude
@@ -247,24 +250,19 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
         mapSearchType === 'All' ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() && el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       )
-      setFilteredList(data)
-      setGroubByData(groupBy(filteredList, 'type'))
+
+      var debounce_fun = _.debounce(function () {
+        setFilteredList(data)
+        setGroubByData(groupBy(filteredList, 'type'))
+      }, 2000);
+
+      debounce_fun();
 
     }
   }, [mapSearch, allList])
 
 
-  const handlelistClick = (data) => {
-    if (data?.type === 'city' || data?.type === 'location') {
-      handleGetCity(data)
-    }
-    if (data?.type === 'vehicle') {
-      dispatch(setAllFilter({
-        selectedVechile: [data?.name]
-      }))
-      dispatch(filterStart())
-    }
-  }
+
 
   useEffect(() => {
     if (!!filteredList.length) {
@@ -419,7 +417,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                   </Box>
                   <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
                     {filteredList && filteredList.map(data => (
-                      <Box sx={{ cursor: 'pointer' }} onClick={() => handlelistClick(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
+                      <Box sx={{ cursor: 'pointer' }} onClick={() => handleSelectCity(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
 
                         <Box display={'flex'} gap={'14px'} alignItems={'center'}>
                           <RoomIcon sx={{ color: 'grey1.main' }} />

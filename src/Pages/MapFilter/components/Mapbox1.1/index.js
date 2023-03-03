@@ -60,14 +60,23 @@ const Content = styled((props) => {
 
 const CustomMarker = (props) => {
 
-  const { lat, lng, } = props;
-
-
+  const { lat, lng, num } = props;
+  const svg = `
+  <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill= "#41C76D"/>
+  <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
+  <text x="12" y="22" fill="#41C76D" font-size="12" alignment-baseline="middle">${num}</text>
+  </svg>`
 
   return (
     <Marker
       position={{ lat, lng }}
-
+      icon={{
+        // path: google.maps.SymbolPath.CIRCLE,
+        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
+        fillColor: '#EB00FF',
+      }
+      }
     >
     </Marker>
   );
@@ -282,7 +291,6 @@ const CityMarker = (props) => {
   };
 
 
-  console.log("data", data)
   const svg = `
   <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
@@ -639,7 +647,10 @@ export default function Index() {
       ))
 
       map.fitBounds(bounds);
+
       setCityMarkers(cityList)
+      setZoom(10);
+
     } else {
       setZoom(6);
       setCenter({
@@ -655,6 +666,7 @@ export default function Index() {
 
   };
   const authState = useSelector(state => state.authReducer)
+
   const handleVehicleClick = async (vehicle) => {
     setMapLoading(true)
     try {
@@ -736,6 +748,51 @@ export default function Index() {
 
   }
 
+  const handleSelectCity = async (city) => {
+    setMapLoading(true)
+    try {
+      const finalVechile = !!vechilesList.length
+        ? vechilesList.map(el => el?.name).reduce((f, s) => `${f}','${s}`)
+        : undefined;
+      console.log('city', city)
+      if (city?.geofence_radius) {
+        const { data: mapEvents } = await axios1.get(`/radius_event_data_by_lat_lng`, {
+          params: {
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            occurence_from: dateFrom,
+            occurence_to: dateFrom,
+            lat: city?.lat ?? '',
+            lng: city?.lng ?? '',
+            distance: 10000,
+            plate_id_list: `'${finalVechile}'` ?? ''
+          }
+        })
+      } else {
+        const { data } = await axios1.get(`/map_list`, {
+          params: {
+            cid: authState?.AuthData?.user_id ?? undefined,
+            city_list: city?.name,
+            occurence_from: dateFrom,
+            occurence_to: dateFrom,
+            plate_id_list: finalVechile ?? ''
+
+          }
+        })
+
+      }
+
+
+
+      setMapLoading(false)
+
+    } catch {
+      setMapLoading(false)
+
+    }
+  }
+
+
   return (
     <Card >
       <Header
@@ -751,6 +808,7 @@ export default function Index() {
         pickDate={pickDate}
         setVechilesList={setVechilesList}
         vechilesList={vechilesList}
+        handleSelectCity={handleSelectCity}
       />
 
       {isLoaded ? (
@@ -794,14 +852,14 @@ export default function Index() {
                   />
                 }
                 {allMarkers && allMarkers.map(
-                  mark => (
+                  (mark, i) => (
                     <CustomMarker
                       key={mark['EVENT_ID']}
                       lat={mark?.lat}
                       lng={mark?.lng}
                       onClick={onClickMarker}
                       id={mark['EVENT_ID']}
-
+                      num={i + 1}
                       selectedMarker={selectedMarker}
                       setSelectedMarker={setSelectedMarker}
                       mark={mark}
@@ -809,6 +867,23 @@ export default function Index() {
                   )
                 )
 
+                }
+                {
+                  newVechiles &&
+                  newVechiles?.filter(el => el?.device_gps_data && el?.show).map((mark) => {
+                    return (
+                      <VechileMarker
+                        lat={mark?.device_gps_data[0].latitude}
+                        lng={mark?.device_gps_data[0].longitude}
+                        data={mark}
+                        handleClick={(name) => {
+                          handleVehicleClick(name)
+                        }}
+                        singleVehicleMode={singleVehicleMode}
+                        setSingleVehicleMode={setSingleVehicleMode}
+                      />
+                    );
+                  })
                 }
 
               </>
