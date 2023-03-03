@@ -254,5 +254,6 @@
   "Filter Option": "Filter Option",
   "Select Capacity": "Select Capacity",
   "Sort":"Sort",
-  "Select City, Zone, Location":"Select City, Zone, Location"
+  "Select City, Zone, Location":"Select City, Zone, Location",
+  "comma between each mail": "comma between each mail"
 }
