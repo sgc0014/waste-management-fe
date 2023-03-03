@@ -5,6 +5,7 @@ import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import zoneIcon from "../../assets/images/activity_zone.svg";
 import deleteIcon from "../../assets/images/delete.svg";
+import { translate } from "../../helpers/common";
 
 export const EditZone = ({
   EditZoneName,
@@ -35,7 +36,6 @@ export const EditZone = ({
   VehicleGroupOptions,
 }) => {
   return (
-
     <div className="zone-map">
       <div className="zone-map-top">
         <div className="zone-map-left">
@@ -54,30 +54,30 @@ export const EditZone = ({
             onChange={(e) => setEditZoneType(e.target.value)}
             disabled={!MapEditMode}
           >
-            <option>Select Zone Type</option>
+            <option>{translate("Select Zone Type")}</option>
             {allZoneType?.results?.map((data, index) => {
               return (
-                <option key={index} value={data.id} selected={EditZoneType === data.id}>
+                <option
+                  key={index}
+                  value={data.id}
+                  selected={EditZoneType === data.id}
+                >
                   {data.name}
                 </option>
-              )
+              );
             })}
           </Form.Select>
         </div>
         <div className="zone-map-right">
           {CheckIsItAccessible("change", "zone") && (
-            <Button
-              variant=""
-              className="btn-null"
-              onClick={handleEditMode}
-            >
-              Edit Mode
+            <Button variant="" className="btn-null" onClick={handleEditMode}>
+              {translate("Edit Mode")}
             </Button>
           )}
           <div className="zone-map-save-cancel">
             {UpdatedZone ? (
               <Button variant="" className="zone-btn-saved">
-                Saved
+                {translate("Saved")}
               </Button>
             ) : (
               <>
@@ -86,7 +86,7 @@ export const EditZone = ({
                   className="zone-btn-cancel"
                   onClick={handleEditZoneClose}
                 >
-                  Cancel
+                  {translate("Cancel")}
                 </Button>
                 {CheckIsItAccessible("change", "zone") && (
                   <Button
@@ -95,16 +95,18 @@ export const EditZone = ({
                     onClick={saveModelHandleShow}
                     disabled={!MapEditMode}
                   >
-                    Save
+                    {translate("Save")}
                   </Button>
                 )}
               </>
             )}
             <Modal show={ModelShow} onHide={saveModelHandleClose}>
               <Modal.Header closeButton>
-                <Modal.Title className="save-zone">Save Zone?</Modal.Title>
+                <Modal.Title className="save-zone">
+                  {translate("Save Zone?")}
+                </Modal.Title>
               </Modal.Header>
-              <Modal.Body>Save zone before leaving?</Modal.Body>
+              <Modal.Body>{translate("Save zone before leaving?")}</Modal.Body>
               <Modal.Footer>
                 <div className="model-footer-left"></div>
                 <div className="model-footer-right">
@@ -113,7 +115,7 @@ export const EditZone = ({
                     variant=""
                     onClick={saveModelHandleClose}
                   >
-                    Cancel
+                    {translate("Cancel")}
                   </Button>
 
                   <Button
@@ -121,7 +123,7 @@ export const EditZone = ({
                     variant=""
                     onClick={handleUpdateZone}
                   >
-                    Save
+                    {translate("Save")}
                   </Button>
                 </div>
               </Modal.Footer>
@@ -170,30 +172,30 @@ export const EditZone = ({
         ></Wrapper>
       </div>
       <Row>
-        {
-          (CheckIsItAccessible("assignCustomer", "customer") && (
-            <Form.Group
-              className="mb-6 zone-type-created add-location-field vehicle-label"
-              controlId=""
-            >
-              <Form.Label>Assign Customer(s) to Zone(s)</Form.Label>
-              <CustomMultiSelect
-                options={CustomersOptions}
-                displayValue="customer_name"
-                selectedValues={EditCustomers}
-                onSelect={setEditCustomers}
-                onRemove={setEditCustomers}
-                disable={!MapEditMode}
-              />
-            </Form.Group>
-          ))
-        }
+        {CheckIsItAccessible("assignCustomer", "customer") && (
+          <Form.Group
+            className="mb-6 zone-type-created add-location-field vehicle-label"
+            controlId=""
+          >
+            <Form.Label>
+              {translate("Assign Customer(s) to Zone(s)")}
+            </Form.Label>
+            <CustomMultiSelect
+              options={CustomersOptions}
+              displayValue="customer_name"
+              selectedValues={EditCustomers}
+              onSelect={setEditCustomers}
+              onRemove={setEditCustomers}
+              disable={!MapEditMode}
+            />
+          </Form.Group>
+        )}
         <Col lg={12}>
           <Form.Group
             className="my-3 zone-type-created add-location-field vehicle-label"
             controlId=""
           >
-            <Form.Label>Add Vehicles to Zone</Form.Label>
+            <Form.Label>{translate("Add Vehicles to Zone")}</Form.Label>
             <CustomMultiSelect
               options={MultipleVehicle}
               displayValue="name"
@@ -207,7 +209,7 @@ export const EditZone = ({
             className="mb-3 zone-type-created add-location-field vehicle-label"
             controlId=""
           >
-            <Form.Label>Add Vehicle Group(s) to Zone</Form.Label>
+            <Form.Label>{translate("Add Vehicle Group(s) to Zone")}</Form.Label>
             <CustomMultiSelect
               options={VehicleGroupOptions}
               displayValue="name"

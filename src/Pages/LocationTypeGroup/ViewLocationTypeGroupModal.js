@@ -14,6 +14,7 @@ import { Tooltip } from 'react-bootstrap';
 import { OverlayTrigger } from 'react-bootstrap';
 import { Button } from 'react-bootstrap';
 import { CheckIsItAccessible } from '../../Helper';
+import { translate } from "../../helpers/common";
 
 function ViewLocationTypeGroupModal(props) {
     const dispatch = useDispatch();
@@ -57,132 +58,118 @@ function ViewLocationTypeGroupModal(props) {
     );
 
     return (
-        <Modal
-            show={props.visibility}
-            className="new-wastemgmt-model location-group-view-model location-group-view-model-new"
-            onHide={props.onHide}
-        >
-            <Modal.Header closeButton>
-                <Modal.Title>View New Location Group</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-                <Form>
-                    <Row>
-                        <Col lg={6}>
-                            <Form.Group className="zone-type-name" controlId="">
-                                <Form.Label>
-                                    Location Type Group Name
-                                    <span className="require-star">*</span>
-                                </Form.Label>
-                                <Form.Control
-                                    type="name"
-                                    placeholder="Name Here"
-                                    value={locationTypeGroupName}
-                                    disabled
-                                />
-                            </Form.Group>
-                        </Col>
+      <Modal
+        show={props.visibility}
+        className="new-wastemgmt-model location-group-view-model location-group-view-model-new"
+        onHide={props.onHide}
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>{translate("View New Location Group")}</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form>
+            <Row>
+              <Col lg={6}>
+                <Form.Group className="zone-type-name" controlId="">
+                  <Form.Label>
+                    {translate("Location Type Group Name")}
+                    <span className="require-star">*</span>
+                  </Form.Label>
+                  <Form.Control
+                    type="name"
+                    placeholder={"Name Here"}
+                    value={locationTypeGroupName}
+                    disabled
+                  />
+                </Form.Group>
+              </Col>
 
-                        <Col lg={12}>
-                            <Form.Group className="mb-3" controlId="">
-                                <Form.Label>Description </Form.Label>
-                                <FloatingLabel controlId="floatingTextarea2">
-                                    <Form.Control
-                                        as="textarea"
-                                        placeholder="Short Description Here (50 words)"
-                                        style={{ height: "100px" }}
-                                        value={locationTypeGroupDescription}
-                                        disabled
-                                    />
-                                </FloatingLabel>
-                            </Form.Group>
-                        </Col>
+              <Col lg={12}>
+                <Form.Group className="mb-3" controlId="">
+                  <Form.Label>{translate("Description")} </Form.Label>
+                  <FloatingLabel controlId="floatingTextarea2">
+                    <Form.Control
+                      as="textarea"
+                      placeholder="Short Description Here (50 words)"
+                      style={{ height: "100px" }}
+                      value={locationTypeGroupDescription}
+                      disabled
+                    />
+                  </FloatingLabel>
+                </Form.Group>
+              </Col>
 
-                        <Col lg={12}>
-                            <Form.Group
-                                className="mb-3 zone-type-created"
-                                controlId=""
-                            >
-                                <Form.Label>Grouped Locations</Form.Label>
-                                <div className="grouped-locations-box">
-                                    {
-                                        selectedLocationList?.map(
-                                            (data, index) => (
-                                                <div className="grouped-locations-list" key={index}>
-                                                    <h3>{data.name}</h3>
-                                                    <OverlayTrigger
-                                                        placement="right"
-                                                        delay={{ show: 250, hide: 400 }}
-                                                        overlay={(e) => renderTooltip(e, data.address)}
-                                                    >
-                                                        <div className="grouped-address-cite">
-                                                            <span>{data.address}</span>
-                                                        </div>
-                                                    </OverlayTrigger>
-                                                    <a
-                                                        href="#"
-                                                        onClick={() => {
-                                                            selectedLocationList.splice(index, 1);
-                                                            setSelectedLocationList(selectedLocationList);
-                                                        }}
-                                                        className="location-list-close-icon"
-                                                    >
-                                                        <img src={LocationClose} alt="" />
-                                                    </a>
-                                                </div >
-                                            )
-                                        )
-                                    }
-                                </div >
-                            </Form.Group >
-                        </Col >
-                        <Col lg={6}>
-                            <Form.Group
-                                className="mb-3 zone-type-created"
-                                controlId=""
-                            >
-                                <Form.Label>Created by</Form.Label>
-                                <Form.Control
-                                    type="text"
-                                    placeholder="Admin 24-08-2022"
-                                    value={createdBy}
-                                    disabled
-                                />
-                            </Form.Group>
-                        </Col>
-                    </Row >
-                </Form >
-            </Modal.Body >
-            <Modal.Footer>
-                <div className="model-footer-left">
-                    <Button
-                        className="btn-null"
-                        variant=""
-                        onClick={props.onCancel}
-                    >
-                        Cancel
-                    </Button>
-                </div>
-                <div className="model-footer-right">
-                    {CheckIsItAccessible("delete", "locationgroup") && (
-                        <Button
-                            className="btn-outline"
-                            variant=""
-                            onClick={() => props.onDelete(locationTypeGroupDetails, 'VIEW')}
+              <Col lg={12}>
+                <Form.Group className="mb-3 zone-type-created" controlId="">
+                  <Form.Label>{translate("Grouped Locations")}</Form.Label>
+                  <div className="grouped-locations-box">
+                    {selectedLocationList?.map((data, index) => (
+                      <div className="grouped-locations-list" key={index}>
+                        <h3>{data.name}</h3>
+                        <OverlayTrigger
+                          placement="right"
+                          delay={{ show: 250, hide: 400 }}
+                          overlay={(e) => renderTooltip(e, data.address)}
                         >
-                            Delete
-                        </Button>
-                    )}
-                    <Button
-                        className="btn-fill"
-                        variant=""
-                        onClick={() => props.onEdit(locationTypeGroupDetails, 'VIEW')}
-                    >
-                        Edit
-                    </Button>
-                </div>
-            </Modal.Footer>
-        </Modal >
+                          <div className="grouped-address-cite">
+                            <span>{data.address}</span>
+                          </div>
+                        </OverlayTrigger>
+                        <a
+                          href="#"
+                          onClick={() => {
+                            selectedLocationList.splice(index, 1);
+                            setSelectedLocationList(selectedLocationList);
+                          }}
+                          className="location-list-close-icon"
+                        >
+                          <img src={LocationClose} alt="" />
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </Form.Group>
+              </Col>
+              <Col lg={6}>
+                <Form.Group className="mb-3 zone-type-created" controlId="">
+                  <Form.Label>{translate("Created by")}</Form.Label>
+                  <Form.Control
+                    type="text"
+                    placeholder="Admin 24-08-2022"
+                    value={createdBy}
+                    disabled
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+          </Form>
+        </Modal.Body>
+        <Modal.Footer>
+          <div className="model-footer-left">
+            <Button className="btn-null" variant="" onClick={props.onCancel}>
+              {translate("Cancel")}
+            </Button>
+          </div>
+          <div className="model-footer-right">
+            {CheckIsItAccessible("delete", "locationgroup") && (
+              <Button
+                className="btn-outline"
+                variant=""
+                onClick={() => props.onDelete(locationTypeGroupDetails, "VIEW")}
+              >
+                {translate("Delete")}
+              </Button>
+            )}
+            <Button
+              className="btn-fill"
+              variant=""
+              onClick={() => props.onEdit(locationTypeGroupDetails, "VIEW")}
+            >
+              {translate("Edit")}
+            </Button>
+          </div>
+        </Modal.Footer>
+      </Modal>
     );
 }
 

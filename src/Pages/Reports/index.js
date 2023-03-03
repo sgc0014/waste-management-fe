@@ -46,6 +46,7 @@ import { ToastContainer, toast } from 'react-toastify';
 
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import moment from 'moment';
+import { translate } from './../../helpers/common';
 
 
 
@@ -91,7 +92,7 @@ export default function EnhancedTable() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: 'Lift ID',
+      label: translate('Lift ID'),
       visible: true,
       sortKey: 'LIFT_ID'
     },
@@ -100,7 +101,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: 'License Plate ID',
+      label: translate('License Plate ID'),
       visible: true,
       sortKey: 'LICENSE_PLATE_ID'
     },
@@ -109,7 +110,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: 'Event Start',
+      label: translate('Event Start'),
       visible: true,
       sortKey: 'EVENT_START'
 
@@ -119,7 +120,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: 'Event End',
+      label: translate('Event End'),
       visible: true,
       sortKey: 'EVENT_END'
     },
@@ -128,7 +129,7 @@ export default function EnhancedTable() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: 'City',
+      label: translate('City'),
       visible: true,
       sortKey: 'CITY'
 
@@ -139,7 +140,7 @@ export default function EnhancedTable() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: 'Zone',
+      label: translate('Zone'),
       visible: true,
       sortKey: 'ZONE'
 
@@ -151,7 +152,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: 'Total Bins',
+      label: translate('Total Bins'),
       visible: true,
       sortKey: 'TOTAL_BINS'
 
@@ -670,7 +671,7 @@ function EnhancedTableToolbar(props) {
       <Button variant="outlined" startIcon={<FilterListIcon />}
         onClick={handleClick}
       >
-        Filter
+        {translate("Filter")}
       </Button>
       <Popover
         id={id}
@@ -699,7 +700,7 @@ function EnhancedTableToolbar(props) {
             <Button onClick={handleSelect} fullWidth >
               <Typography5>
 
-                {isAllSelected ? 'Select' : 'Deselect'} all
+                {isAllSelected ? translate('Select') : translate('Deselect')} {translate("all")}
               </Typography5>
             </Button>
 
@@ -727,12 +728,12 @@ function EnhancedTableToolbar(props) {
       <div style={{ flexGrow: 1 }} />
       <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> Summary Reports</Typography>
+          <Typography fontSize={'small'}> {translate("Summary Reports")}</Typography>
 
           <CustomSwitch checked={detailedReports} onChange={() => {
             setDetailedReports(!detailedReports)
           }} inputProps={{ 'aria-label': 'ant design' }} />
-          <Typography fontSize={'small'}> Detailed Reports</Typography>
+          <Typography fontSize={'small'}> {translate("Detailed Reports")}</Typography>
 
         </Stack>
       </FormGroup>
@@ -744,10 +745,10 @@ function EnhancedTableToolbar(props) {
       </Box>
       <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> Page events</Typography>
+          <Typography fontSize={'small'}> {translate("Page events")}</Typography>
 
           <CustomSwitch checked={allEvents} onChange={() => setAllEvents(!allEvents)} inputProps={{ 'aria-label': 'ant design' }} />
-          <Typography fontSize={'small'}> All events</Typography>
+          <Typography fontSize={'small'}> {translate("All events")}</Typography>
 
 
         </Stack>
@@ -1066,13 +1067,13 @@ function TreeTable(props) {
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell>Lift Status</TableCell>
-                    <TableCell>Position</TableCell>
-                    <TableCell>Capacity</TableCell>
-                    <TableCell>Color</TableCell>
-                    <TableCell>Size</TableCell>
-                    <TableCell>Category Picture Url</TableCell>
-                    <TableCell>Category Video Url</TableCell>
+                    <TableCell>{translate("Lift Status")}</TableCell>
+                    <TableCell>{translate("Position")}</TableCell>
+                    <TableCell>{translate("Capacity")}</TableCell>
+                    <TableCell>{translate("Color")}</TableCell>
+                    <TableCell>{translate("Size")}</TableCell>
+                    <TableCell>{translate("Category Picture Url")}</TableCell>
+                    <TableCell>{translate("Category Video Url")}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>

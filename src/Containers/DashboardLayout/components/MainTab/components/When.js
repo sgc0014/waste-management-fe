@@ -8,6 +8,7 @@ import {
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
+import { translate } from '../../../../../helpers/common';
 import styles from '../../../layout.module.css';
 import Calendar from './Calendar';
 import ResetButton from './ResetButton';
@@ -66,7 +67,7 @@ function When({
             sx={{}}
             className={styles.box}
           >
-            <Typography color="black">When</Typography>
+            <Typography color="black">{translate("When")}</Typography>
           </Box>
         ) : (
           <Box
@@ -78,12 +79,12 @@ function When({
               [styles.active]: activeTab === 'when'
             })}
           >
-            <Typography1 color="black">Compare</Typography1>
+            <Typography1 color="black">{translate("Compare")}</Typography1>
 
             {activeTab === 'when' ? (
-              <Typography1 color="black">Week, Month</Typography1>
+              <Typography1 color="black">{translate("Week, Month")}</Typography1>
             ) : (
-              <Typography2 color="black">Week, Month</Typography2>
+              <Typography2 color="black">{translate("Week, Month")}</Typography2>
             )}
           </Box>
         )}
